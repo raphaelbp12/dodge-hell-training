@@ -4,7 +4,7 @@
 
 ### Step 107.1 - Static Audit Of The Spec
 
-Status: pending. Dependencies: phase 106.
+Status: complete. Dependencies: phase 106.
 
 **Implementation prompt**
 
@@ -14,9 +14,14 @@ Read every test in `app/tests/app.spec.ts` for flake patterns (D-29-2, D-29-7): 
 
 **Acceptance:** the findings list is in the execution record, including "none found" per pattern; every changed test passes ten of ten; `npx tsc -b` passes; the `verifier` runs the full non-soak browser suite once at the end; no file outside `app/tests/` changes.
 
+**Execution and verification**
+
+Findings (line numbers before the edit): fixed sleeps `waitForTimeout` at 1075 (200 ms), 1184 (150 ms), 1217 (200 ms), 1377 (200 ms), 2059 (250 ms), 3012 and 3058 (600 ms, `goTo`) were replaced by the new helper `waitAnimationFrames(page, n)` (browser animation frames, count noted beside each call); the `@soak` sleeps at 1646 and 1822 are exempt. Real-time assertions outside `@soak`: 1377 compared a whole snapshot including `audio.activeVoices`, which decays on the audio clock (the 390px death-results test failed 1 of 10 before); the test now polls until `activeVoices` is 0, takes a settled snapshot, checks it equals `ended` apart from `audio.activeVoices` (every other audio counter is still compared), waits 12 frames and requires the whole snapshot, voices included, to equal the settled one (no field excluded from the frozen check); 2064 read `hitNumbers` after a poll that had seen them, and they fade in real time, so the poll now keeps the snapshot it accepted (2 of 10 failed before). `stepUntil` budgets: all 17 calls carry a "measured: N frames" note and a budget of about five times it (for example 250 against 34-48, 80 against 14-15, 20 against 1-5); the counts were taken in earlier phases and not re-measured here, so "none found near their need" rests on those notes. Test timeouts: the changed tests have 90 s or 120 s limits against 9-24 s observed in the final runs, none near. Shared state between tests: none found. The timeline tagger `goTo` poll failed once of 10 under the default 4 workers (it saw 1.842 s, wanted above 1.9 s, within the default 5 s poll timeout): a seek under load needs longer than 5 s. Fixed in the spec by giving that poll an explicit 20 s timeout in both `goTo` helpers (the assertion is unchanged); no product change is needed.
+Checks: after the final edit the death-results (two widths), attacks-step and tagger tests, 40 runs, all passed at the default worker count with `--repeat-each=10 --retries=0`: the two fixed tests 10 of 10 each after the fix, the remaining four 10 of 10; `npx tsc -b` passes. Full non-soak browser suite (`CI=true npm run test:e2e -- --grep-invert @soak`): 50 passed, exit 0, run by the orchestrator; `npm run verify` passed. Only `app/tests/app.spec.ts` changed under `app/`.
+
 ### Step 107.2 - Record The Anti-Flake Rule
 
-Status: pending. Dependencies: 107.1.
+Status: complete. Dependencies: 107.1.
 
 **Implementation prompt**
 
@@ -25,3 +30,7 @@ Add a short rule to `AGENTS.md` (Verification section) and to the "Flaky tests" 
 **Focused checks:** none (documentation only); `npm run verify` is skipped as `AGENTS.md` allows for documentation changes.
 
 **Acceptance:** the rule appears once in `AGENTS.md` and is linked from `docs/quality-gates.md`; no other instruction file repeats it.
+
+**Execution and verification**
+
+Added one rule bullet to `AGENTS.md` (Verification) and a link to it from the "Flaky tests" paragraph of `docs/quality-gates.md`. No CI, gate, Playwright configuration or retry change. Acceptance: the rule appears once, in `AGENTS.md`; the other file only links to it. `npm run verify` skipped (documentation only).
