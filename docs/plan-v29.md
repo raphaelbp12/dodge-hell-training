@@ -56,7 +56,7 @@ Review gates:
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
 | 106 | Diagnose And Fix The Failing Browser Tests | complete | none |
-| 107 | Audit The Browser Spec And Record The Rule | pending | Phase 106 |
+| 107 | Audit The Browser Spec And Record The Rule | complete | Phase 106 |
 
 ## Phase 106: Diagnose And Fix The Failing Browser Tests
 
@@ -72,5 +72,5 @@ Outcome: the two audio tests were CPU-bound at 28-29 s of the 30 s default timeo
 
 [Step prompts](plan/phase-107.md).
 
-- 107.1 - Static Audit Of The Spec: pending. Dependencies: phase 106.
-- 107.2 - Record The Anti-Flake Rule: pending. Dependencies: 107.1.
+- 107.1 - Static Audit Of The Spec: complete. Dependencies: phase 106.
+- 107.2 - Record The Anti-Flake Rule: complete. Dependencies: 107.1.
