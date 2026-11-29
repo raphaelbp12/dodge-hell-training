@@ -1661,7 +1661,10 @@ test("sustained play for 60 seconds and 25 retries retain bounded runtime resour
     expect(reset.enemies).toHaveLength(1);
     expect(reset.enemies[0].spawnedAtSeconds).toBe(0);
     expect(reset.nextEnemyId).toBe(2);
-    expect(reset.nextSpawnSeconds).toBeCloseTo(10, 6);
+    expect(reset.nextSpawnSeconds).toBeCloseTo(
+      encounterData.encounters["crystal-worm"].spawns.firstSpawnSeconds,
+      6,
+    );
     expect(reset.shards).toEqual([]);
     expect(reset.player.healthHp).toBe(775);
     expect(reset.keydownListeners).toBe(1);
@@ -2062,6 +2065,10 @@ for (const mode of ["muted", "unavailable"] as const) {
   test(`${mode} audio never blocks hits, results or retry`, async ({
     page,
   }) => {
+    // The stepped frames are CPU-bound (about 1.7 ms of wall time per
+    // simulated ms): a local run takes 28-29 s of the 30 s default, so a
+    // slower runner timed out although the frame budgets below were ample.
+    test.setTimeout(90_000);
     if (mode === "unavailable")
       await page.addInitScript(() => {
         Object.defineProperty(window, "AudioContext", { value: undefined });
