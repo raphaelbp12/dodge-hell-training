@@ -8,8 +8,8 @@ import {
   bulletOf,
   validateEncounterConfig,
 } from "../config/encounter";
-// Periodic spawning and the large arena are exercised on the pre-V24 swarm
-// fixture (DC-V24-12, plan V24).
+// Periodic spawning and the large arena are exercised on the pre-V29 swarm
+// fixture (DC-V29-12, plan V29).
 import { SWARM_CONFIG as ENCOUNTER_CONFIG } from "../../test/swarm-config";
 // The shipped worm, for tests of the debug build, which always rebuilds it.
 import { ENCOUNTER_CONFIG as SHIPPED_CONFIG } from "../config/encounter";
@@ -128,7 +128,7 @@ test("matched player size controls movement and immediate live-resize wall conta
   const state = freshShippedSimulation();
   if (SHIPPED_CONFIG.arena.shape.kind !== "circle")
     throw new RangeError("The Crystal Worm's arena must stay circular");
-  // 0.7 tiles inside the wall, as 18.5 was in the pre-V24 19.2-tile arena.
+  // 0.7 tiles inside the wall, as 18.5 was in the pre-V29 19.2-tile arena.
   const nearWallX = SHIPPED_CONFIG.arena.shape.radiusTiles - 0.7;
   const selected = {
     ...loadSelectedDebugValues(DEFAULT_DEBUG_SETTINGS),
@@ -1690,7 +1690,7 @@ test("spawning is reproducible for a seed, including under catch-up", () => {
     // and truncate the loop - that would be a property of the test, not of
     // spawning. Both runs reconcile identically.
     // Set directly: setDebugSettings would swap in the shipped single-worm
-    // config and drop the swarm fixture's cadence (plan V24).
+    // config and drop the swarm fixture's cadence (plan V29).
     state.debugSettings = { ...DEFAULT_DEBUG_SETTINGS, godMode: true };
     const seconds = 40;
     const updates = (seconds / stepSeconds) / stepsPerUpdate;

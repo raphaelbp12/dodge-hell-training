@@ -15,7 +15,7 @@ This skill never implements anything. It never edits `app/`. Its only output is 
 
 ## 1. Orient
 
-- Read `implementation-plan.md`'s Current Plan table: the highest plan number in use, and the highest phase number in use anywhere. The new plan is always `docs/plan-v<highest + 1>.md`, even if an earlier plan is still mid-implementation - never append to an existing plan-vN file. Its phases continue numbering from the global highest phase number; its decisions are numbered `DC-V<N>-<n>` (plan V24 DC-V24-14).
+- Read `implementation-plan.md`'s Current Plan table: the highest plan number in use, and the highest phase number in use anywhere. The new plan is always `docs/plan-v<highest + 1>.md`, even if an earlier plan is still mid-implementation - never append to an existing plan-vN file. Its phases continue numbering from the global highest phase number; its decisions are numbered `DC-V<N>-<n>` (plan V29 DC-V29-14).
 - Read the active plan-vN file's "Confirmed Design" and "Approved Scope And Review Gates" sections (not its full step prompts) so the new plan's scope is stated as a delta against what already stands, not a restatement of it.
 - Read `AGENTS.md`'s Scope and design section, and the out-of-scope list there and in [the deferred register](../../../docs/deferred-work.md) (titles and one-line reasons only). A brainstormed topic that collides with something already deferred or declared out of scope is a question for round 1 ("re-open D0x?"), not a silent decision either way.
 - For anything requiring ROTMG fidelity (an encounter, a mechanic, a stat table), research it now, before drafting questions: `curl` the relevant RealmEye wiki pages with a desktop user agent (`WebFetch` returns empty documents for them), strip script/style tags, and transcribe exact numbers with their page as the cited source. Never propose an invented number as if it were sourced, and never guess a fidelity claim.
@@ -40,7 +40,7 @@ After the user answers a batch, check whether any answer exposes a _new_ fork th
 
 Once every question is settled:
 
-- Number every recorded decision `DC-V<N>-<n>`, where `<N>` is the new plan's number, unpadded, and `<n>` counts from 1 (for example `DC-V24-1`).
+- Number every recorded decision `DC-V<N>-<n>`, where `<N>` is the new plan's number, unpadded, and `<n>` counts from 1 (for example `DC-V29-1`).
 - Group the approved work into phases of related, dependency-ordered steps - small enough that each phase is a sensible single `/implement-phase` unit, the way phases 19-24 each covered one coherent slice. Continue phase numbers from the global highest.
 - For each step, work out its dependencies (the previous step, or an earlier phase) before writing prompts - a step whose prerequisites are unclear is a sign the phase needs to be split differently, not a detail to fix later.
 
