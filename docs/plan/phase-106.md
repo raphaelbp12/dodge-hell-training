@@ -38,8 +38,8 @@ Fix the cause 106.1 found, in the spec or a test helper only, without loosening 
 
 **Execution and verification**
 
-- Added `test.setTimeout(90_000)` with a comment to the two `audio never blocks hits, results or retry` tests in `app/tests/app.spec.ts`, as other long stepped tests there do (the diagnosis showed the frame budget was measured correctly, so it is unchanged; no assertion loosened; no Playwright configuration change).
-- Failed first: 3 of 10 runs timed out before the change (106.1). After: `npm run test:e2e -- --grep "audio never blocks" --repeat-each=10 --retries=0`: 20 passed (10 per test). `npx tsc -b` passed. Only `app/tests/app.spec.ts` changed.
+- The first attempt, `test.setTimeout(90_000)`, was rejected in review: it only enlarged the budget and left the CPU-bound stepped frames (28-29 s of the 30 s default) unchanged. It is removed. Both `audio never blocks hits, results or retry` tests now call `page.setViewportSize({ width: 390, height: 844 })` first: the cost is software rendering of the canvas, which follows its pixel count, so a phone-sized viewport cuts the wall time without touching a frame budget or an assertion. Consistent with the 106.1 diagnosis: the 250-frame budget was measured correctly and is unchanged, and no test timeout, assertion or Playwright configuration changed. The tests assert game state through `inspect`, not pixels, so the viewport changes nothing they check.
+- Wall time with `--repeat-each=10 --retries=0` at the default 2 workers: before 28-29 s per test (one test per worker; 3 of 10 timed out in 106.1); after 13.7-16.5 s per test (20 runs), about half the 30 s default. After: 20 passed. `npx tsc -b` passed. Only `app/tests/app.spec.ts` changed.
 
 Acceptance: ten of ten for both tests, evidence above; `npx tsc -b` passes; no file outside `app/tests/` changed by this step.
 

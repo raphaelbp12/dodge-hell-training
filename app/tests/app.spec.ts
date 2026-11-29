@@ -2096,10 +2096,10 @@ for (const mode of ["muted", "unavailable"] as const) {
   test(`${mode} audio never blocks hits, results or retry`, async ({
     page,
   }) => {
-    // The stepped frames are CPU-bound (about 1.7 ms of wall time per
-    // simulated ms): a local run takes 28-29 s of the 30 s default, so a
-    // slower runner timed out although the frame budgets below were ample.
-    test.setTimeout(90_000);
+    // The stepped frames are CPU-bound (software rendering), so the cost
+    // follows the canvas size: a phone-sized viewport halves the wall time and
+    // keeps the test well inside the 30 s default.
+    await page.setViewportSize({ width: 390, height: 844 });
     if (mode === "unavailable")
       await page.addInitScript(() => {
         Object.defineProperty(window, "AudioContext", { value: undefined });
@@ -2744,7 +2744,7 @@ test("the live phase panel pauses, applies, resumes, and handles result/retry/ho
       page,
       async () => (await inspect(page)).sessionPhase,
       (phase) => phase === "ended",
-      20, // measured: 3 one-second frames
+      65, // measured: 13 one-second frames (re-measured in phase 107)
       1000,
     ),
   ).toBe("ended");
@@ -2856,7 +2856,7 @@ test("the Killer Bee Queen plays a bomb detonation effect", async ({
         return state.bombsDetonated > 0 && state.bombExplosionsActive > 0;
       },
       (exploding) => exploding,
-      220, // measured: 44 50-millisecond frames
+      220, // measured: 9 50-millisecond frames (re-measured in phase 107)
       50,
     ),
   ).toBe(true);
