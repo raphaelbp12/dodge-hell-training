@@ -65,14 +65,14 @@ const controlledFrameMilliseconds = 250;
 const REPOSITORY_URL = "https://github.com/raphaelbp12/dodge-hell-training";
 const SPAWN_RING_TILES = 0.84375 * 8.645;
 // Pins spawn placement so the opening bearing is deterministic. This seed
-// reproduces the north opening at (0, -7.29421875) to six decimals (plan V24).
+// reproduces the north opening at (0, -7.29421875) to six decimals (plan V29).
 const NORTH_SEED = 229521;
 // Step 23.1: the Home screen now defaults to the Killer Bee Queen (K14), but
 // this whole spec's shard counts, spawn geometry and timings are authored
 // against the Crystal Worm, so every navigation pins that encounter.
 const seededUrl = (path = "./") =>
   `${path}${path.includes("?") ? "&" : "?"}seed=${NORTH_SEED}&encounter=crystal-worm`;
-// The Crystal Worm spawns one worm, never repeated (DC-V24-5, plan V24).
+// The Crystal Worm spawns one worm, never repeated (DC-V29-5, plan V29).
 const MAX_CONCURRENT_ENEMIES = 1;
 const LIVE_SHARD_BOUND_PER_ENEMY = 6 * 11 * Math.ceil(3 / 4.9);
 /** Distance of a position from the arena centre, in tiles. */
@@ -441,7 +441,7 @@ for (const width of [1440, 390]) {
     const sliders = page.getByRole("slider");
     // Tracks DEBUG_PARAMETERS: 17 tuning sliders after Spawn X/Y retired
     // (G05), plus two player-size sliders (G08) and the Spawn ring slider;
-    // plan V24 retired First spawn, Spawn interval and Max concurrent (DC-V24-8).
+    // plan V29 retired First spawn, Spawn interval and Max concurrent (DC-V29-8).
     await expect(sliders).toHaveCount(20);
     await page.getByRole("button", { name: "Load selected values" }).click();
     await expect

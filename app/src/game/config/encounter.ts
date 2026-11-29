@@ -694,7 +694,7 @@ export function buildEncounterConfig(
     rulesVersion: options.rulesVersion,
     spawns: {
       archetypeId: AUTHORED_ENCOUNTER.spawns.archetype,
-      // The spawn schedule is authored, not tunable (DC-V24-8, plan V24).
+      // The spawn schedule is authored, not tunable (DC-V29-8, plan V29).
       firstSpawnSeconds: AUTHORED_ENCOUNTER.spawns.firstSpawnSeconds,
       everySeconds: AUTHORED_ENCOUNTER.spawns.everySeconds,
       maxConcurrent: AUTHORED_ENCOUNTER.spawns.maxConcurrent,
@@ -705,7 +705,7 @@ export function buildEncounterConfig(
       // keeps the approved farthest-from-player rule unchanged (step 40.1).
       placement: {
         rule: "farthest-from-player",
-        // Clamp like the spawn point above: in the 8.645-tile arena (plan V24)
+        // Clamp like the spawn point above: in the 8.645-tile arena (plan V29)
         // a large head on a wide ring would otherwise cross the wall.
         ringRadiusTiles: Math.min(
           values.spawnRingFraction * ARENA_SHAPE.radiusTiles,

@@ -32,7 +32,7 @@
       "primaryArchetype": "crystal-worm-child-head",
       "arenaId": "crystal-worm-circle",
       "spawns": {
-        "comment": "A single worm at t=0, never repeated (DC-V24-5, plan V24). ringRadiusFraction 0.84375 now places it 0.84375 * 8.645 = 7.29421875 tiles from the centre (DC-V24-6); goldenAngleDegrees has no effect with one worm.",
+        "comment": "A single worm at t=0, never repeated (DC-V29-5, plan V29). ringRadiusFraction 0.84375 now places it 0.84375 * 8.645 = 7.29421875 tiles from the centre (DC-V29-6); goldenAngleDegrees has no effect with one worm.",
         "archetype": "crystal-worm-child-head",
         "firstSpawnSeconds": 0,
         "everySeconds": null,

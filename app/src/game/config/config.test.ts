@@ -831,7 +831,7 @@ test("the Spawns group exposes the rule and replaces the spawn-point sliders", (
   const spawnKeys = DEBUG_PARAMETERS.filter(
     (parameter) => parameter.group === "Spawns",
   ).map((parameter) => parameter.key);
-  // The spawn cadence is authored, not tunable (DC-V24-8, plan V24).
+  // The spawn cadence is authored, not tunable (DC-V29-8, plan V29).
   expect(spawnKeys).toEqual(["spawnRingFraction"]);
   // Rule-driven placement means there is no single spawn point to edit (G05).
   const keys = DEBUG_PARAMETERS.map((parameter) => parameter.key);
