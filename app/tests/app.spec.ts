@@ -141,6 +141,8 @@ type Inspection = {
   result: AttemptResult | null;
   paused: boolean;
   zoom: number;
+  cameraRotationRadians: number;
+  cameraRotationTurningSeconds: number;
   camera: Vector2;
   viewport: { width: number; height: number };
   keydownListeners: number;
@@ -3213,4 +3215,74 @@ test.describe("live phase preview", () => {
     await expect(page.locator("canvas")).toHaveCount(1);
     await expect(page.locator("[data-phase-preview]")).toHaveCount(0);
   });
+});
+
+test("holding E turns the camera at the module's rate and Z resets it", async ({
+  page,
+}) => {
+  await launch(page);
+  const rate = (await sourceExport(
+    page,
+    "src/game/phaser/camera-rotation.ts",
+    "CAMERA_ROTATION_RADIANS_PER_SECOND",
+  )) as number;
+  await page
+    .getByRole("region", { name: "Encounter", exact: true })
+    .evaluate((element) => (element as HTMLElement).focus());
+  expect((await inspect(page)).cameraRotationRadians).toBe(0);
+  const before = await inspect(page);
+  await page.keyboard.down("e");
+  await page.waitForTimeout(400);
+  await page.keyboard.up("e");
+  const after = await inspect(page);
+  // The rotation model's own clock: the frame deltas it was stepped with.
+  const turningSeconds =
+    after.cameraRotationTurningSeconds - before.cameraRotationTurningSeconds;
+  expect(turningSeconds).toBeGreaterThan(0.2);
+  expect(after.cameraRotationRadians).toBeGreaterThan(
+    rate * turningSeconds * 0.99,
+  );
+  expect(after.cameraRotationRadians).toBeLessThan(
+    rate * turningSeconds * 1.01,
+  );
+  // Wall-clock sanity: the held time is about the 400 ms waited.
+  expect(turningSeconds).toBeGreaterThan(0.4 * 0.85);
+  expect(turningSeconds).toBeLessThan(0.4 * 1.15 + 0.1);
+  await page.keyboard.press("z");
+  const reset = await inspect(page);
+  expect(reset.cameraRotationRadians).toBe(0);
+  expect(reset.cameraRotationTurningSeconds).toBe(0);
+});
+
+test("with the camera turned, A moves the player to the screen-left, not along world x", async ({
+  page,
+}) => {
+  await launch(page);
+  await page
+    .getByRole("region", { name: "Encounter", exact: true })
+    .evaluate((element) => (element as HTMLElement).focus());
+  await page.keyboard.down("e");
+  await expect
+    .poll(async () => (await inspect(page)).cameraRotationRadians)
+    .toBeGreaterThan(0.6);
+  await page.keyboard.up("e");
+  const turned = await inspect(page);
+  const angle = turned.cameraRotationRadians;
+  // Released early at 0.6 rad so poll lag cannot carry the angle near π.
+  expect(Math.sin(angle)).toBeGreaterThan(0.3);
+  await page.keyboard.down("a");
+  await page.waitForTimeout(300);
+  await page.keyboard.up("a");
+  const moved = await inspect(page);
+  const dx = moved.player.positionTiles.x - turned.player.positionTiles.x;
+  const dy = moved.player.positionTiles.y - turned.player.positionTiles.y;
+  const distance = Math.hypot(dx, dy);
+  expect(distance).toBeGreaterThan(0.5);
+  // Screen-left (-1, 0) turned clockwise by the camera angle (y down).
+  const expectedX = -Math.cos(angle);
+  const expectedY = -Math.sin(angle);
+  expect(dx / distance).toBeCloseTo(expectedX, 1);
+  expect(dy / distance).toBeCloseTo(expectedY, 1);
+  // Not the world-fixed direction: A at angle 0 would move along -x only.
+  expect(Math.abs(dy) / distance).toBeGreaterThan(0.3);
 });
