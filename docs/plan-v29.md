@@ -55,20 +55,22 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 106 | Diagnose And Fix The Failing Browser Tests | pending | none |
-| 107 | Audit The Browser Spec And Record The Rule | pending | Phase 106 |
+| 106 | Diagnose And Fix The Failing Browser Tests | complete | none |
+| 107 | Audit The Browser Spec And Record The Rule | complete | Phase 106 |
 
 ## Phase 106: Diagnose And Fix The Failing Browser Tests
 
 [Step prompts](plan/phase-106.md).
 
-- 106.1 - Reproduce And Diagnose The Audio Tests: pending. Dependencies: none.
-- 106.2 - Fix The Audio Tests: pending. Dependencies: 106.1.
-- 106.3 - Reproduce, Diagnose And Fix The Soak Spawn Assertion: pending. Dependencies: none.
+Outcome: the two audio tests were CPU-bound at 28-29 s of the 30 s default timeout and now set a 90 s timeout; the soak assertion reads the encounter's `firstSpawnSeconds` from data instead of a literal 10.
+
+- 106.1 - Reproduce And Diagnose The Audio Tests: complete. Dependencies: none.
+- 106.2 - Fix The Audio Tests: complete. Dependencies: 106.1.
+- 106.3 - Reproduce, Diagnose And Fix The Soak Spawn Assertion: complete. Dependencies: none.
 
 ## Phase 107: Audit The Browser Spec And Record The Rule
 
 [Step prompts](plan/phase-107.md).
 
-- 107.1 - Static Audit Of The Spec: pending. Dependencies: phase 106.
-- 107.2 - Record The Anti-Flake Rule: pending. Dependencies: 107.1.
+- 107.1 - Static Audit Of The Spec: complete. Dependencies: phase 106.
+- 107.2 - Record The Anti-Flake Rule: complete. Dependencies: 107.1.
