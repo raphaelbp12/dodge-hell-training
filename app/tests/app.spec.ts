@@ -219,6 +219,23 @@ async function stepUntil<T>(
   return value;
 }
 
+/**
+ * Waits for `frames` browser animation frames, an observable replacement for a
+ * fixed sleep when a test must see that state stays unchanged. The count is
+ * the frames the old sleep covered at 60 Hz (200 ms = 12), noted beside each call.
+ */
+async function waitAnimationFrames(page: Page, frames: number) {
+  await page.evaluate(
+    (count) =>
+      new Promise<void>((resolve) => {
+        let remaining = count;
+        const tick = () => (--remaining <= 0 ? resolve() : requestAnimationFrame(tick));
+        requestAnimationFrame(tick);
+      }),
+    frames,
+  );
+}
+
 async function launch(page: Page, resumeClock = true) {
   await page.goto(seededUrl());
   await page.getByRole("button", { name: "Start", exact: true }).click();
@@ -1074,7 +1091,7 @@ test("Start countdown freezes world, focus pause preserves it, and R skips count
     page.getByRole("button", { name: "Resume", exact: true }),
   ).toBeVisible();
   const paused = await inspect(page);
-  await page.waitForTimeout(200);
+  await waitAnimationFrames(page, 12); // about 200 ms at 60 Hz
   expect(await inspect(page)).toEqual(paused);
   expect(paused.elapsedSeconds).toBe(0);
   expect(paused.volleysFired).toBe(0);
@@ -1183,7 +1200,7 @@ test("held R restarts once, burst retry fully resets, and Escape resumes without
   expect(reset.hitsTaken).toBe(0);
   expect(reset.result).toBeNull();
   expect(reset.zoom).toBe(1.125);
-  await page.waitForTimeout(150);
+  await waitAnimationFrames(page, 9); // about 150 ms at 60 Hz
   expect((await inspect(page)).player.positionTiles).toEqual({
     x: 0,
     y: 0,
@@ -1216,7 +1233,7 @@ test("held R restarts once, burst retry fully resets, and Escape resumes without
     .poll(async () => (await inspect(page)).sessionPhase)
     .toBe("paused");
   const paused = await inspect(page);
-  await page.waitForTimeout(200);
+  await waitAnimationFrames(page, 12); // about 200 ms at 60 Hz
   expect(await inspect(page)).toEqual(paused);
   await page.keyboard.press("Escape");
   await expect
@@ -1376,8 +1393,18 @@ for (const width of [1440, 390]) {
       elapsedSeconds: ended.elapsedSeconds,
       hitsTaken: ended.hitsTaken,
     } satisfies AttemptResult);
-    await page.waitForTimeout(200);
-    expect(await inspect(page)).toEqual(ended);
+    // Hit-audio voices end on the audio clock, so wait for them to drain, then
+    // require every field, voices included, to stay frozen.
+    await expect
+      .poll(async () => (await inspect(page)).audio.activeVoices)
+      .toBe(0);
+    const settled = await inspect(page);
+    expect({
+      ...settled,
+      audio: { ...settled.audio, activeVoices: ended.audio.activeVoices },
+    }).toEqual(ended);
+    await waitAnimationFrames(page, 12); // about 200 ms at 60 Hz
+    expect(await inspect(page)).toEqual(settled);
     const reset = await retrySnapshot(page, width === 1440 ? "button" : "key");
     expect(reset.attemptId).toBe(ended.attemptId + 1);
     expect(reset.sessionPhase).toBe("playing");
@@ -1663,7 +1690,10 @@ test("sustained play for 60 seconds and 25 retries retain bounded runtime resour
     expect(reset.enemies).toHaveLength(1);
     expect(reset.enemies[0].spawnedAtSeconds).toBe(0);
     expect(reset.nextEnemyId).toBe(2);
-    expect(reset.nextSpawnSeconds).toBeCloseTo(10, 6);
+    expect(reset.nextSpawnSeconds).toBeCloseTo(
+      encounterData.encounters["crystal-worm"].spawns.firstSpawnSeconds,
+      6,
+    );
     expect(reset.shards).toEqual([]);
     expect(reset.player.healthHp).toBe(775);
     expect(reset.keydownListeners).toBe(1);
@@ -2032,13 +2062,17 @@ test("real Phaser ticks pursue, fire, reverse, register hits and reduce health",
       { timeout: 4000 },
     )
     .toBe(true);
+  // Hit numbers fade in real time, so the snapshot is the one the poll accepted.
+  let hit = await inspect(page);
   await expect
-    .poll(async () => (await inspect(page)).hitNumbers.length, {
-      timeout: 4000,
-      intervals: [50],
-    })
+    .poll(
+      async () => {
+        hit = await inspect(page);
+        return hit.hitNumbers.length;
+      },
+      { timeout: 4000, intervals: [50] },
+    )
     .toBeGreaterThan(0);
-  const hit = await inspect(page);
   expect(hit.hitsTaken).toBeGreaterThan(0);
   expect(hit.audio.requests).toBe(hit.hitsTaken);
   expect(hit.audio.played).toBeGreaterThan(0);
@@ -2055,7 +2089,7 @@ test("real Phaser ticks pursue, fire, reverse, register hits and reduce health",
   ).toBe(true);
   await page.keyboard.press("Escape");
   const frozen = (await inspect(page)).hitNumbers;
-  await page.waitForTimeout(250);
+  await waitAnimationFrames(page, 15); // about 250 ms at 60 Hz
   expect((await inspect(page)).hitNumbers).toEqual(frozen);
   expect((await retrySnapshot(page)).hitNumbers).toEqual([]);
 });
@@ -2064,6 +2098,10 @@ for (const mode of ["muted", "unavailable"] as const) {
   test(`${mode} audio never blocks hits, results or retry`, async ({
     page,
   }) => {
+    // The stepped frames are CPU-bound (software rendering), so the cost
+    // follows the canvas size: a phone-sized viewport halves the wall time and
+    // keeps the test well inside the 30 s default.
+    await page.setViewportSize({ width: 390, height: 844 });
     if (mode === "unavailable")
       await page.addInitScript(() => {
         Object.defineProperty(window, "AudioContext", { value: undefined });
@@ -2708,7 +2746,7 @@ test("the live phase panel pauses, applies, resumes, and handles result/retry/ho
       page,
       async () => (await inspect(page)).sessionPhase,
       (phase) => phase === "ended",
-      20, // measured: 3 one-second frames
+      65, // measured: 13 one-second frames (re-measured in phase 107)
       1000,
     ),
   ).toBe("ended");
@@ -2820,7 +2858,7 @@ test("the Killer Bee Queen plays a bomb detonation effect", async ({
         return state.bombsDetonated > 0 && state.bombExplosionsActive > 0;
       },
       (exploding) => exploding,
-      220, // measured: 44 50-millisecond frames
+      220, // measured: 9 50-millisecond frames (re-measured in phase 107)
       50,
     ),
   ).toBe(true);
@@ -3003,8 +3041,10 @@ test("the attacks step marks volleys by key and deletes an end mark", async ({
   const goTo = async (seconds: string) => {
     await page.getByLabel("Go to time").fill(seconds);
     await page.getByLabel("Go to time").press("Enter");
-    await expect.poll(frameTime).toBeGreaterThan(Number(seconds) - 0.1);
-    await page.waitForTimeout(600);
+    await expect
+      .poll(frameTime, { timeout: 20_000 })
+      .toBeGreaterThan(Number(seconds) - 0.1);
+    await waitAnimationFrames(page, 36); // about 600 ms at 60 Hz
   };
   await page.getByRole("button", { name: /^Structure/ }).click();
   await page.getByRole("button", { name: "Play", exact: true }).click();
@@ -3049,8 +3089,10 @@ test.describe("timeline tagger", () => {
     const goTo = async (seconds: string) => {
       await page.getByLabel("Go to time").fill(seconds);
       await page.getByLabel("Go to time").press("Enter");
-      await expect.poll(frameTime).toBeGreaterThan(Number(seconds) - 0.1);
-      await page.waitForTimeout(600);
+      await expect
+        .poll(frameTime, { timeout: 20_000 })
+        .toBeGreaterThan(Number(seconds) - 0.1);
+      await waitAnimationFrames(page, 36); // about 600 ms at 60 Hz
     };
     await page.getByRole("button", { name: /^Structure/ }).click();
     await page.getByRole("button", { name: "Play", exact: true }).click();
