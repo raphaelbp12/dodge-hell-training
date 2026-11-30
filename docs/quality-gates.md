@@ -120,7 +120,7 @@ Stryker is interrupted after `DIFF_BUDGET_MINUTES` (24), inside the 30-minute jo
 
 The three 60-second Playwright `@soak` tests, their tag policy and their CI artifacts are unchanged. Run with `PLAYWRIGHT_SOAK=1`, or `CI=true`.
 
-**Flaky tests (report item 2.9):** in CI Playwright keeps `retries: 2` so a failing test leaves its retry trace, but `failOnFlakyTests` is on, so a test that passes only on retry fails the job. Locally there are no retries. To reproduce, run `npm run test:e2e -- --grep "<pattern>" --repeat-each=10`.
+**Flaky tests (report item 2.9):** in CI Playwright keeps `retries: 2` so a failing test leaves its retry trace, but `failOnFlakyTests` is on, so a test that passes only on retry fails the job. Locally there are no retries. To reproduce, run `npm run test:e2e -- --grep "<pattern>" --repeat-each=10`. The rule for writing and changing specs is in [AGENTS.md](../AGENTS.md#verification) (anti-flake rule).
 
 ## Mutation baseline
 
