@@ -37,13 +37,14 @@ export function markedVolleysBetween(
   const last = bursts[bursts.length - 1][bursts[bursts.length - 1].length - 1];
   let firstCycle = 0;
   let lastCycle = 0;
-  if (periodSeconds !== undefined) {
+  const repeats = periodSeconds !== undefined && periodSeconds > 0;
+  if (repeats) {
     firstCycle = Math.max(0, Math.floor((fromOffsetSeconds - last) / periodSeconds) - 1);
     lastCycle = Math.floor((toOffsetSeconds - first) / periodSeconds) + 1;
   }
   const volleys: MarkedVolley[] = [];
   for (let cycle = firstCycle; cycle <= lastCycle; cycle++) {
-    const shift = periodSeconds === undefined ? 0 : cycle * periodSeconds;
+    const shift = repeats ? cycle * periodSeconds : 0;
     if (stopAfterSeconds !== undefined && !dueBy(first + shift, stopAfterSeconds)) break;
     for (let burst = 0; burst < bursts.length; burst++) {
       for (let shot = 0; shot < bursts[burst].length; shot++) {
@@ -57,7 +58,7 @@ export function markedVolleysBetween(
       }
     }
   }
-  if (periodSeconds !== undefined)
+  if (repeats)
     volleys.sort(
       (a, b) =>
         a.offsetSeconds - b.offsetSeconds ||
@@ -79,6 +80,8 @@ const MIN_MARKS_FOR_CYCLE = 2;
  * over the flattened mark list. An attack without marks has no period.
  * Returns `undefined` when no attack yields a cycle and no period is derived
  * (the open edge of plan V30: an all-single-mark segment).
+ * Production calls `derivedMarkPeriod`; this per-attack view is kept for the
+ * parity and draft-preview tests, which need each attack's effective period.
  */
 export function effectiveMarkPeriods(
   attacks: readonly Readonly<{ marks?: AttackMarks }>[],
@@ -104,10 +107,9 @@ export function derivedMarkPeriod(
     const firstMark = bursts[0][0];
     const lastBurst = bursts[bursts.length - 1];
     const lastMark = lastBurst[lastBurst.length - 1];
-    derived = Math.max(
-      derived,
-      lastMark + (lastMark - firstMark) / (markCount - 1),
-    );
+    const cycle = lastMark + (lastMark - firstMark) / (markCount - 1);
+    // A cycle must be positive: marks all at 0 s derive no period (phase 108).
+    if (cycle > 0) derived = Math.max(derived, cycle);
   }
   return derived === -Infinity ? undefined : derived;
 }

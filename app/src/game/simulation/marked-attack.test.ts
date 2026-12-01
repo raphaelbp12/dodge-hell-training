@@ -359,3 +359,12 @@ test("a sub-phase's single-mark attack repeats on the period derived from the ph
   expect(state.enemies[0].subPhaseIndex).toBe(1);
   expect(periods()).toEqual([2.5, 2.5]);
 });
+
+// Phase 108 review fix: marks all at 0 s derive no period and must not hang the engine.
+test("a segment whose marks are all at 0 s runs and fires once", () => {
+  const config = configWith({ attacks: [markedAttack("a", { bursts: [[0, 0]] })] });
+  const state = createSimulation(config, 1);
+  expect(state.enemies[0].attackClocks[0].marks?.resolved.periodSeconds).toBeUndefined();
+  for (let step = 0; step < 120; step++) advanceSimulation(state, stepSeconds, idle);
+  expect(state.elapsedSeconds).toBeGreaterThan(1);
+});

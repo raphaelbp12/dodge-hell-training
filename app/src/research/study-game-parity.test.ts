@@ -70,10 +70,7 @@ function gameOffsets(track: AttackTrack, spanSeconds: number): Readonly<{ offset
   while (state.phase === "playing" && state.elapsedSeconds < entrySeconds + spanSeconds) {
     advanceSimulation(state, fixedStepSeconds, IDLE);
     // The step a segment exits fires its due volleys on the outgoing clock first.
-    for (; fired < clock.volleysFired; fired++) {
-      const offset = state.elapsedSeconds - entrySeconds;
-      offsets.push(offset);
-    }
+    for (; fired < clock.volleysFired; fired++) offsets.push(state.elapsedSeconds - entrySeconds);
     const current = clockOf();
     if (current?.marks?.entrySeconds !== entrySeconds) break;
     if (current !== clock) {
@@ -128,11 +125,18 @@ describe("study-game parity: marks", () => {
   );
   test.each(labelled(exported))("%s repeats its first cycle's volleys one cycle period later", (_label, track) => {
     const { first, later, cycleSeconds } = repeatedVolleys(track);
+    // A segment may end mid-cycle, cutting the repeat short, but never adds volleys.
+    expect(later.length).toBeLessThanOrEqual(first.length);
     later.forEach((offset, index) =>
       expect(Math.abs(offset - (first[index] + cycleSeconds))).toBeLessThanOrEqual(TOLERANCE_SECONDS),
     );
   });
-  test("at least one exported track repeats within its segment", () => {
-    expect(exported.some((track) => repeatedVolleys(track).later.length > 0)).toBe(true);
+  test("at least one exported track repeats its whole first cycle within its segment", () => {
+    expect(
+      exported.some((track) => {
+        const { first, later } = repeatedVolleys(track);
+        return later.length > 0 && later.length === first.length;
+      }),
+    ).toBe(true);
   });
 });
