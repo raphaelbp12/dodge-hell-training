@@ -8,7 +8,7 @@ import {
   type AttackMarks,
   type EncounterConfig,
 } from "../game/config/encounter";
-import { effectiveMarkPeriods } from "../game/simulation/marks";
+import { effectiveMarkPeriods } from "../game/simulation/test-support";
 import { advanceSimulation, createSimulation, setDebugSettings } from "../game/simulation/simulation";
 import { previewAt, previewVolleysOf } from "./draftPreview";
 import type { AttackTrack, Mark, SegmentWindow, StudyV6 } from "./study";
