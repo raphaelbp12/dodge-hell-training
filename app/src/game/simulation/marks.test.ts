@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import type { AttackMarks } from "../config/encounter";
-import { effectiveMarkPeriods, markedVolleysBetween } from "./marks";
+import { derivedMarkPeriod, effectiveMarkPeriods, markedVolleysBetween } from "./marks";
 
 const offsets = (volleys: ReturnType<typeof markedVolleysBetween>) =>
   volleys.map((volley) => volley.offsetSeconds);
@@ -109,5 +109,16 @@ describe("effectiveMarkPeriods (plan V30 D-30-4 to D-30-9)", () => {
 
   test("an attack without marks has no period", () => {
     expect(periodsOf(undefined, { bursts: [[0], [2]] })).toEqual([undefined, 4]);
+  });
+});
+
+describe("non-positive periods never loop (phase 108)", () => {
+  test("marks all at 0 s derive no period", () => {
+    expect(derivedMarkPeriod([{ marks: { bursts: [[0, 0]] } }])).toBeUndefined();
+  });
+
+  test("a zero period fires the marks once and terminates", () => {
+    const marks = { bursts: [[0, 0]], periodSeconds: 0 } as never;
+    expect(markedVolleysBetween(marks, -1, 1)).toHaveLength(2);
   });
 });
