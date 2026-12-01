@@ -169,6 +169,25 @@ test("a phase attack keeps counting from the phase's entry across its sub-phases
   expect(times.map((time) => Math.round(time * 10) / 10)).toEqual([0.5, 2.5]);
 });
 
+test("a phase attack keeps its resolved period when a later sub-phase's attacks would derive a longer one", () => {
+  const subPhase = (id: string, attacks: AttackSpec[]): SubPhaseSpec => ({
+    id,
+    durationSeconds: 2.5,
+    telegraphSeconds: 0,
+    invulnerableOnEnterSeconds: 0,
+    movement: null,
+    attacks,
+    spawns: null,
+  });
+  const config = configWith({
+    attacks: [markedAttack("m", { bursts: [[0.5], [1.5]] })],
+    subPhases: [subPhase("a", []), subPhase("b", [markedAttack("b-m", { bursts: [[0.5], [9.5]] })])],
+  });
+  // The phase attack's cycle (2.5 s) was resolved at phase entry; entering "b" must not change it.
+  const times = volleyTimes(config, 6, 0).map((time) => Math.round(time * 10) / 10);
+  expect(times).toEqual([0.5, 1.5, 3, 4, 5.5]);
+});
+
 test("the debug burst sliders do not move a marked volley (Q12)", () => {
   const config = configWith({ attacks: [markedAttack("m", { bursts: [[1], [2]] })] });
   const state = createSimulation(config, 1);
@@ -235,6 +254,26 @@ test("a segment that ends before its first cycle ends repeats nothing", () => {
   expect(times.map((time) => Math.round(time * 10) / 10)).toEqual([0.5, 1.5, 2.5, 3.5]);
 });
 
+test("the default derivation of createEnemy and enterPhase agrees with enterSubPhase's explicit one", () => {
+  const attacks = [markedAttack("m", { bursts: [[0.5], [1.5]] }), markedAttack("n", { bursts: [[0.25]] })];
+  const periodsOf = (config: EncounterConfig) =>
+    createSimulation(config, 1).enemies[0].attackClocks.map((clock) => clock.marks?.resolved.periodSeconds);
+  const subPhase: SubPhaseSpec = {
+    id: "s",
+    durationSeconds: 5,
+    telegraphSeconds: 0,
+    invulnerableOnEnterSeconds: 0,
+    movement: null,
+    attacks: [],
+    spawns: null,
+  };
+  // Phase attacks only (default derivation) versus the same attacks through a sub-phase (explicit one).
+  expect(periodsOf(configWith({ attacks, subPhases: [subPhase] }))).toEqual(periodsOf(configWith({ attacks })));
+  expect(periodsOf(configWith({ attacks }))).toEqual([2.5, 2.5]);
+  // The same attacks held by the sub-phase instead of the phase.
+  expect(periodsOf(configWith({ attacks: [], subPhases: [{ ...subPhase, attacks }] }))).toEqual([2.5, 2.5]);
+});
+
 test("the effective cycle is resolved once at segment entry and stored on each marked clock", () => {
   const config = configWith({
     attacks: [
@@ -263,15 +302,14 @@ test("the Queen's phase 1 keeps firing to its 90% boundary, every cycle like the
   const nearBoundaryFraction = 0.96;
   const times: number[] = [];
   let nearBoundaryFrom = Infinity;
-  const volleys = () =>
-    state.enemies[0].attackClocks.reduce((sum, clock) => sum + clock.volleysFired, 0);
+  // Clocks are rebuilt on sub-phase entry and reset their counters, so count the shards minted.
   while (state.enemies[0].phaseIndex === 0) {
     expect(state.elapsedSeconds).toBeLessThan(120);
-    const before = volleys();
+    const before = state.nextShardId;
     state.player.healthHp = fullHealthHp;
     advanceSimulation(state, stepSeconds, idle);
     if (state.enemies[0].phaseIndex !== 0) break;
-    for (let n = before; n < volleys(); n++) times.push(state.elapsedSeconds);
+    for (let n = before; n < state.nextShardId; n++) times.push(state.elapsedSeconds);
     if (
       nearBoundaryFrom === Infinity &&
       (state.enemies[0].healthHp as number) / maxHp <= nearBoundaryFraction
