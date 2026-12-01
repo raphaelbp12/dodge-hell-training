@@ -331,3 +331,31 @@ test("the Queen's phase 1 keeps firing to its 90% boundary, every cycle like the
   expect(perCycle[0]).toBeGreaterThan(0);
   for (const count of perCycle) expect(count).toBe(perCycle[0]);
 });
+
+test("a sub-phase's single-mark attack repeats on the period derived from the phase and sub-phase attacks together", () => {
+  const sub = (id: string, attacks: AttackSpec[]): SubPhaseSpec => ({
+    id,
+    durationSeconds: 1,
+    telegraphSeconds: 0,
+    invulnerableOnEnterSeconds: 0,
+    movement: null,
+    attacks,
+    spawns: null,
+  });
+  const config = configWith({
+    attacks: [markedAttack("m", { bursts: [[0.5], [1.5]] })],
+    subPhases: [
+      sub("a", [markedAttack("n", { bursts: [[0.25]] })]),
+      sub("b", [markedAttack("o", { bursts: [[0.25]] })]),
+    ],
+  });
+  const state = createSimulation(config, 1);
+  const periods = () => state.enemies[0].attackClocks.map((clock) => clock.marks?.resolved.periodSeconds);
+  // Entered with the phase: phase mark pair (period 2.5) and the lone sub-phase mark share it.
+  expect(state.enemies[0].subPhaseIndex).toBe(0);
+  expect(periods()).toEqual([2.5, 2.5]);
+  for (let step = 0; state.enemies[0].subPhaseIndex === 0 && step < 1000; step++)
+    advanceSimulation(state, stepSeconds, idle);
+  expect(state.enemies[0].subPhaseIndex).toBe(1);
+  expect(periods()).toEqual([2.5, 2.5]);
+});

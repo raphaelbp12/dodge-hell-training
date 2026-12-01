@@ -20,7 +20,7 @@ The Queen's `rulesVersion` is now `killer-bee-queen-nest-paladin-v15` in `encoun
 
 ### Step 109.2 - Phase 1 Full-Length Regression Test
 
-Status: gates pending re-run. Dependencies: 109.1.
+Status: complete. Dependencies: 109.1.
 
 **Implementation prompt**
 
