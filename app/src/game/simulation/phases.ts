@@ -1,6 +1,7 @@
 import { archetypeOf, resolveProgression } from "../config/encounter";
 import { nextDrillPhaseIndex } from "../config/drill";
 import type {
+  AttackMarks,
   AttackSpec,
   EnemyArchetype,
   MovementSpec,
@@ -8,6 +9,7 @@ import type {
   PhaseSpec,
 } from "../config/encounter";
 import type { AttackClockState, EnemyState } from "../models";
+import { derivedMarkPeriod } from "./marks";
 import { arenaInradiusTiles, pointOnRing } from "./geometry";
 import { createEnemy, fireDueMarkedVolleys, type SimulationState } from "./simulation";
 
@@ -23,6 +25,12 @@ function setHealthToPhaseEntry(enemy: EnemyState, phase: PhaseSpec): void {
   enemy.healthHp = phase.enterAtHpFraction * enemy.maxHealthHp;
 }
 
+/** Plan V30 D-30-6: the marks with their authored period, else the segment's derived one. */
+function resolvedMarks(marks: AttackMarks, derivedPeriodSeconds: number | undefined): AttackMarks {
+  const periodSeconds = marks.periodSeconds ?? derivedPeriodSeconds;
+  return periodSeconds === undefined ? marks : { ...marks, periodSeconds };
+}
+
 /**
  * One clock per authored attack, anchored at `epochSeconds`. The telegraph is
  * implemented by this anchor alone (step 22.3): a phase entry anchors the
@@ -33,6 +41,7 @@ export function createAttackClocks(
   attacks: readonly AttackSpec[],
   epochSeconds: number,
   entrySeconds: number,
+  derivedPeriodSeconds: number | undefined = derivedMarkPeriod(attacks),
 ): AttackClockState[] {
   return attacks.map((attack) => ({
     attackId: attack.id,
@@ -42,7 +51,7 @@ export function createAttackClocks(
     // Offsets are at least 0, so -1 lets the first step fire a volley at entry.
     ...(attack.marks === undefined
       ? {}
-      : { marks: { entrySeconds, throughOffsetSeconds: -1 } }),
+      : { marks: { entrySeconds, throughOffsetSeconds: -1, resolved: resolvedMarks(attack.marks, derivedPeriodSeconds) } }),
     rotationEpochSeconds: epochSeconds,
     rotationPhaseAtEpoch:
       attack.pattern.kind === "ring" ? attack.pattern.initialPhaseRadians : 0,
@@ -211,18 +220,20 @@ export function enterSubPhase(
   enemy.invulnerableUntilSeconds =
     elapsedSeconds + subPhase.invulnerableOnEnterSeconds;
   const epochSeconds = elapsedSeconds + subPhase.telegraphSeconds;
+  const derivedPeriodSeconds = derivedMarkPeriod([...phase.attacks, ...subPhase.attacks]);
   enemy.attackClocks = [
     ...createAttackClocks(
       phase.attacks,
       epochSeconds,
       enemy.phaseEnteredAtSeconds,
+      derivedPeriodSeconds,
     ).map((clock) => {
       const previous = previousClocks.find((entry) => entry.attackId === clock.attackId)?.marks;
       return phaseContinues && clock.marks && previous
-        ? { ...clock, marks: { ...previous } }
+        ? { ...clock, marks: { ...previous, resolved: clock.marks.resolved } }
         : clock;
     }),
-    ...createAttackClocks(subPhase.attacks, epochSeconds, elapsedSeconds),
+    ...createAttackClocks(subPhase.attacks, epochSeconds, elapsedSeconds, derivedPeriodSeconds),
   ];
   resolveSpawns(state, enemy, subPhase.spawns);
 }

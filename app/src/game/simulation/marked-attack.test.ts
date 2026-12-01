@@ -232,3 +232,18 @@ test("a segment that ends before its first cycle ends repeats nothing", () => {
   // Each segment fires its own two marks once; the next entry restarts them, no cycle two.
   expect(times.map((time) => Math.round(time * 10) / 10)).toEqual([0.5, 1.5, 2.5, 3.5]);
 });
+
+test("the effective cycle is resolved once at segment entry and stored on each marked clock", () => {
+  const config = configWith({
+    attacks: [
+      markedAttack("a", { bursts: [[0.5], [1]] }),
+      markedAttack("b", { bursts: [[0.25]], periodSeconds: 7 }),
+      markedAttack("c", { bursts: [[0.1]] }),
+    ],
+  });
+  const state = createSimulation(config, 1);
+  const periods = () => state.enemies[0].attackClocks.map((clock) => clock.marks?.resolved.periodSeconds);
+  expect(periods()).toEqual([1.5, 7, 1.5]);
+  for (let step = 0; step < 10; step++) advanceSimulation(state, stepSeconds, idle);
+  expect(periods()).toEqual([1.5, 7, 1.5]);
+});
