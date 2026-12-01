@@ -12,11 +12,7 @@
   },
   "health": {
     "comment": "maxHealthHp 112,500 is the source's Base HP. progression.hpPerSecond 375 is K15 (approved simulated raid DPS), not a published value.",
-    "maxHealthHp": 112500,
-    "progression": {
-      "kind": "simulated-dps",
-      "hpPerSecond": 375
-    }
+    "maxHealthHp": 112500
   },
   "contactDamageHp": 0,
   "contactConditions": [],
@@ -1259,10 +1255,7 @@
         "kind": "chase",
         "speedTilesPerSecond": 3
       },
-      "progression": {
-        "kind": "simulated-dps",
-        "hpPerSecond": 195
-      },
+      "progression": null,
       "attacks": [],
       "spawns": [
         {

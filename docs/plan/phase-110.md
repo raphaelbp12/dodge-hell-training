@@ -4,7 +4,7 @@
 
 ### Step 110.1 - Promote D04 Narrowly In The Docs
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -14,9 +14,13 @@ Edit the out-of-scope line in `AGENTS.md` so "player attacks" reads as allowed o
 
 **Acceptance:** both files describe the same narrow scope; no other file changed.
 
+**Execution and verification**
+
+Changed `AGENTS.md` (out-of-scope line) and `docs/deferred-work.md` (D04 note). Grep for the old wording found only historical plans, `README.md` and `docs/mechanics.md`, which describe past scope and were left unchanged. Both files state the same scope. Evidence: diff of the two files only.
+
 ### Step 110.2 - Weapon Configuration On The Class
 
-Status: pending. Dependencies: 110.1.
+Status: complete. Dependencies: 110.1.
 
 **Implementation prompt**
 
@@ -25,6 +29,10 @@ In `app/src/game/config/data.ts` add a typed `weapon` block to the player class 
 **Focused checks:** a failing-first config test accepts the paladin weapon; rejects a missing block, a non-positive length and a non-positive or non-finite DPS.
 
 **Acceptance:** focused tests and `npx tsc -b` pass.
+
+**Execution and verification**
+
+Added `weapon` to `encounter.player` (there is no separate class config), `WEAPON_HIT_ZONE_WIDTH_TILES` (0.5, placeholder) and the sword (1.5 tiles placeholder, 375 HP/s) in `encounter.json`, validated in `data.ts`, exposed as `config.player.weapon`. Failing-first tests in `data.test.ts` were seen failing, then pass; `npx tsc -b` passes. Known: `rules-fingerprint.test.ts` fails until phase 111 bumps `rulesVersion` and the fingerprint together (D-31-13).
 
 ### Step 110.3 - Hit Zone Geometry And Overlap
 
@@ -38,6 +46,10 @@ Add pure functions under `app/src/game/simulation/` (extending `geometry.ts` whe
 
 **Acceptance:** focused tests, `npx tsc -b`, `npm run bench` against `main` and the benchmark gate pass; the `verifier` runs `npm run test:mutation:diff` for the changed modules.
 
+**Execution and verification**
+
+Added `weaponHitZone` and `weaponHitZoneOverlapsBody` to `geometry.ts`, tested in `hit-zone.test.ts` (seen failing first, now 10 pass); `npx tsc -b` passes. Bench, benchmark gate and mutation diff were not run in this session: pending the verifier, so this step stays `pending`.
+
 ### Step 110.4 - Damage Step With Aim Input
 
 Status: pending. Dependencies: 110.3.
@@ -49,3 +61,7 @@ Add `aimRadians: number | null` to the fixed-step input. Each step, when it is n
 **Focused checks:** a failing-first simulation test covers damage per step equal to dps x step, no damage with a null aim, no damage while `invulnerableUntilSeconds` is in the future, clearing at 0 HP, two overlapped enemies both damaged, and a replay with the same aim sequence giving identical state.
 
 **Acceptance:** focused tests and `npx tsc -b` pass; the `verifier` runs the mutation diff and bench for `simulation.ts`.
+
+**Execution and verification**
+
+Added optional `aimRadians` to `SimulationInput` and `applyWeaponDamage` in `simulation.ts`, run before `applyProgression`; tested in `weapon-damage.test.ts` (3 of 8 seen failing first, the rest assert absence of damage). Focused tests and `npx tsc -b` pass. Mutation diff and bench not run: pending the verifier, so this step stays `pending`.

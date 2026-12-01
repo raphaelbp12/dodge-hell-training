@@ -90,8 +90,8 @@ Review gates:
 
 [Step prompts](plan/phase-110.md).
 
-- 110.1 - Promote D04 Narrowly In The Docs: pending. Dependencies: none.
-- 110.2 - Weapon Configuration On The Class: pending. Dependencies: 110.1.
+- 110.1 - Promote D04 Narrowly In The Docs: complete. Dependencies: none.
+- 110.2 - Weapon Configuration On The Class: complete. Dependencies: 110.1.
 - 110.3 - Hit Zone Geometry And Overlap: pending. Dependencies: 110.2.
 - 110.4 - Damage Step With Aim Input: pending. Dependencies: 110.3.
 
@@ -99,7 +99,7 @@ Review gates:
 
 [Step prompts](plan/phase-111.md).
 
-- 111.1 - Remove The Progression Kind And The Debug Setting: pending. Dependencies: phase 110.
+- 111.1 - Remove The Progression Kind And The Debug Setting: complete. Dependencies: phase 110.
 - 111.2 - Update Fixtures And Tests, Bump The Rules Identity: pending. Dependencies: 111.1.
 
 ## Phase 112: Mouse Aim, Hit Zone Drawing And Shared Health Bars

@@ -14,6 +14,7 @@ import {
   type SubPhaseSpec,
 } from "../config/encounter";
 import type { EnemyState, SimulationInput } from "../models";
+import { unsafeFixture } from "../../test/fixture";
 import { advanceSimulation, createSimulation } from "./simulation";
 import {
   enterDrillPhase,
@@ -34,14 +35,42 @@ const TEST_SEED = 20261028;
 /** ENCOUNTER_CONFIG with the primary archetype's health block replaced (or removed). */
 function withHealth(health: HealthSpec | undefined): EncounterConfig {
   const archetype: EnemyArchetype = { ...PRIMARY, health };
-  return { ...ENCOUNTER_CONFIG, archetypes: { [PRIMARY.id]: archetype } };
+  return { ...TEST_CONFIG, archetypes: { [PRIMARY.id]: archetype } };
 }
 
 function freshStateWith(health: HealthSpec | undefined) {
   return createSimulation(withHealth(health), TEST_SEED);
 }
 
+/** Test base config: the player's weapon deals 10 HP/s (D-31-19: damage comes through the weapon path). */
+const BASE_DPS = 10;
+function withWeaponDps(config: EncounterConfig, dps: number): EncounterConfig {
+  return {
+    ...config,
+    player: { ...config.player, weapon: { ...config.player.weapon, dpsHpPerSecond: dps } },
+  };
+}
+const TEST_CONFIG = withWeaponDps(ENCOUNTER_CONFIG, BASE_DPS);
+
+/** Puts the player in weapon reach of the primary enemy and returns the aim at it. */
+function aimAtPrimary(state: ReturnType<typeof createSimulation>): SimulationInput {
+  const enemy = state.enemies[0];
+  const reach = state.config.player.weapon.lengthTiles / 2;
+  state.player.positionTiles = { x: enemy.positionTiles.x - reach, y: enemy.positionTiles.y };
+  return { ...idle, aimRadians: 0 };
+}
+
+/** Advances ticks with the weapon aimed at the primary enemy, the player in god mode. */
 function runTicks(
+  state: ReturnType<typeof createSimulation>,
+  ticks: number,
+): void {
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  for (let i = 0; i < ticks; i++) advanceSimulation(state, stepSeconds, aimAtPrimary(state));
+}
+
+/** Advances ticks with no aim, so nothing damages the enemy. */
+function runTicksUnaimed(
   state: ReturnType<typeof createSimulation>,
   ticks: number,
 ): void {
@@ -59,40 +88,40 @@ test("an archetype with no health block has null health and a healthFraction of 
   expect(state.phase).toBe("playing");
 });
 
-test("a simulated-dps enemy loses exactly hpPerSecond * stepSeconds each step", () => {
+test("a weapon-hit enemy loses exactly dps * stepSeconds each step", () => {
   const state = freshStateWith({
     maxHealthHp: 100,
-    progression: { kind: "simulated-dps", hpPerSecond: 10 },
+    progression: { kind: "none" },
   });
-  advanceSimulation(state, stepSeconds, idle);
+  runTicks(state, 1);
   expect(state.enemies[0].healthHp).toBeCloseTo(100 - 10 * stepSeconds, 10);
 });
 
 test("health clamps at zero and never goes negative", () => {
-  const state = freshStateWith({
-    maxHealthHp: 1,
-    progression: { kind: "simulated-dps", hpPerSecond: 1000 },
-  });
-  advanceSimulation(state, stepSeconds, idle);
+  const state = createSimulation(
+    withWeaponDps(withHealth({ maxHealthHp: 1, progression: { kind: "none" } }), 1000),
+    TEST_SEED,
+  );
+  runTicks(state, 1);
   expect(state.enemies[0].healthHp).toBe(0);
 });
 
 test("invulnerability suppresses the drain for exactly its duration, resuming the step after", () => {
   const state = freshStateWith({
     maxHealthHp: 100,
-    progression: { kind: "simulated-dps", hpPerSecond: 10 },
+    progression: { kind: "none" },
   });
   state.enemies[0].invulnerableUntilSeconds = stepSeconds * 3;
   runTicks(state, 2);
   expect(state.enemies[0].healthHp).toBe(100);
-  advanceSimulation(state, stepSeconds, idle);
+  runTicks(state, 1);
   expect(state.enemies[0].healthHp).toBeCloseTo(100 - 10 * stepSeconds, 10);
 });
 
 test("reaching zero health sets cleared and stops further advancement", () => {
   const state = freshStateWith({
     maxHealthHp: 10 * stepSeconds,
-    progression: { kind: "simulated-dps", hpPerSecond: 10 },
+    progression: { kind: "none" },
   });
   runTicks(state, 1);
   expect(state.phase).toBe("cleared");
@@ -102,26 +131,23 @@ test("reaching zero health sets cleared and stops further advancement", () => {
   expect(state.enemies[0]).toBe(enemyBefore);
 });
 
-test("pauseProgression suppresses the drain and leaves health unchanged over many steps", () => {
-  const state = freshStateWith({
-    maxHealthHp: 100,
-    progression: { kind: "simulated-dps", hpPerSecond: 10 },
-  });
-  state.debugSettings = { ...state.debugSettings, pauseProgression: true };
-  runTicks(state, 60);
+test("without an aim nothing drains the enemy over many steps", () => {
+  const state = freshStateWith({ maxHealthHp: 100, progression: { kind: "none" } });
+  runTicksUnaimed(state, 60);
   expect(state.enemies[0].healthHp).toBe(100);
 });
 
 test("the drain is identical at 30, 60 and 120 Hz for the same elapsed time", () => {
   const health: HealthSpec = {
     maxHealthHp: 1000,
-    progression: { kind: "simulated-dps", hpPerSecond: 10 },
+    progression: { kind: "none" },
   };
   const validationSeconds = 1;
   const outcomes = [30, 60, 120].map((frameRate) => {
     const state = freshStateWith(health);
+    state.debugSettings = { ...state.debugSettings, godMode: true };
     for (let frame = 0; frame < validationSeconds * frameRate; frame++)
-      advanceSimulation(state, 1 / frameRate, idle);
+      advanceSimulation(state, 1 / frameRate, aimAtPrimary(state));
     return state.enemies[0].healthHp;
   });
   expect(outcomes[0]).toBe(outcomes[1]);
@@ -157,7 +183,7 @@ function threePhaseConfig(baseHpPerSecond = 10): EncounterConfig {
       invulnerableOnEnterSeconds: 0.5,
       telegraphColor: "red",
       movement: STATIONARY_MOVEMENT,
-      progression: { kind: "simulated-dps", hpPerSecond: 5 },
+      progression: { kind: "none" },
       subPhases: null,
       spawns: null,
       attacks: [{ ...PRIMARY_ATTACK, id: "p2-attack" }],
@@ -180,11 +206,14 @@ function threePhaseConfig(baseHpPerSecond = 10): EncounterConfig {
     ...PRIMARY,
     health: {
       maxHealthHp: 100,
-      progression: { kind: "simulated-dps", hpPerSecond: baseHpPerSecond },
+      progression: { kind: "none" },
     },
     phases,
   };
-  return { ...ENCOUNTER_CONFIG, archetypes: { [PRIMARY.id]: archetype } };
+  return withWeaponDps(
+    { ...TEST_CONFIG, archetypes: { [PRIMARY.id]: archetype } },
+    baseHpPerSecond,
+  );
 }
 
 test("a three-phase archetype enters phase 2 at its authored HP fraction", () => {
@@ -218,7 +247,7 @@ test("a single step crossing two thresholds lands in the later phase with both e
 
 test("exitAfterSeconds exits on duration while health is untouched", () => {
   // A dedicated two-phase config whose first phase is scripted (K09): it
-  // exits after its authored duration regardless of the (paused) drain.
+  // exits after its authored duration regardless of the (absent) drain.
   const scriptedPhases: PhaseSpec[] = [
     {
       id: "scripted",
@@ -249,19 +278,18 @@ test("exitAfterSeconds exits on duration while health is untouched", () => {
   ];
   const archetype: EnemyArchetype = {
     ...PRIMARY,
-    health: { maxHealthHp: 100, progression: { kind: "simulated-dps", hpPerSecond: 10 } },
+    health: { maxHealthHp: 100, progression: { kind: "none" } },
     phases: scriptedPhases,
   };
   const config: EncounterConfig = {
-    ...ENCOUNTER_CONFIG,
+    ...TEST_CONFIG,
     archetypes: { [PRIMARY.id]: archetype },
   };
   const state = createSimulation(config, TEST_SEED);
-  state.debugSettings = { ...state.debugSettings, pauseProgression: true };
   const healthAtEntry = state.enemies[0].healthHp;
-  runTicks(state, Math.round(2 / stepSeconds) - 1);
+  runTicksUnaimed(state, Math.round(2 / stepSeconds) - 1);
   expect(state.enemies[0].phaseIndex).toBe(0);
-  runTicks(state, 1);
+  runTicksUnaimed(state, 1);
   expect(state.enemies[0].phaseIndex).toBe(1);
   expect(state.enemies[0].healthHp).toBe(healthAtEntry);
 });
@@ -300,11 +328,11 @@ test("a duplicated threshold after a scripted phase waits for its duration, not 
   ];
   const archetype: EnemyArchetype = {
     ...PRIMARY,
-    health: { maxHealthHp: 100, progression: { kind: "simulated-dps", hpPerSecond: 10 } },
+    health: { maxHealthHp: 100, progression: { kind: "none" } },
     phases: duplicatedPhases,
   };
   const config: EncounterConfig = {
-    ...ENCOUNTER_CONFIG,
+    ...TEST_CONFIG,
     archetypes: { [PRIMARY.id]: archetype },
   };
   const state = createSimulation(config, TEST_SEED);
@@ -365,26 +393,6 @@ test("the invulnerability window set on entry suppresses the drain for exactly i
   expect(state.enemies[0].healthHp).toBeLessThan(healthOnEntry);
 });
 
-test("a phase authoring a progression override drains at its own rate, and the next phase reverts to the archetype's", () => {
-  const state = createSimulation(threePhaseConfig(), TEST_SEED);
-  while (state.enemies[0].phaseIndex === 0) runTicks(state, 1);
-  // Past the invulnerability window, p2 drains at its own 5 hp/s, not 10.
-  runTicks(state, Math.round(0.5 / stepSeconds));
-  const before = state.enemies[0].healthHp as number;
-  runTicks(state, 1);
-  expect(before - (state.enemies[0].healthHp as number)).toBeCloseTo(
-    5 * stepSeconds,
-    9,
-  );
-  while (state.enemies[0].phaseIndex === 1) runTicks(state, 1);
-  const beforeP3 = state.enemies[0].healthHp as number;
-  runTicks(state, 1);
-  expect(beforeP3 - (state.enemies[0].healthHp as number)).toBeCloseTo(
-    10 * stepSeconds,
-    9,
-  );
-});
-
 test("validateEncounterConfig rejects a malformed health block and accepts a well-formed one", () => {
   expect(() =>
     validateEncounterConfig(
@@ -395,16 +403,13 @@ test("validateEncounterConfig rejects a malformed health block and accepts a wel
     validateEncounterConfig(
       withHealth({
         maxHealthHp: 100,
-        progression: { kind: "simulated-dps", hpPerSecond: -1 },
+        progression: unsafeFixture<never>({ kind: "simulated-dps", hpPerSecond: 5 }),
       }),
     ),
   ).toThrow(RangeError);
   expect(() =>
     validateEncounterConfig(
-      withHealth({
-        maxHealthHp: 100,
-        progression: { kind: "simulated-dps", hpPerSecond: 5 },
-      }),
+      withHealth({ maxHealthHp: 100, progression: { kind: "none" } }),
     ),
   ).not.toThrow();
 });
@@ -569,7 +574,7 @@ function ownerConfig(
       invulnerableOnEnterSeconds: 0,
       telegraphColor: "amber",
       movement: STATIONARY_MOVEMENT,
-      progression: { kind: "simulated-dps", hpPerSecond: 1000 },
+      progression: { kind: "none" },
       subPhases,
       spawns: null,
       attacks: [{ ...PRIMARY_ATTACK, id: "owner-attack" }],
@@ -579,15 +584,18 @@ function ownerConfig(
     ...PRIMARY,
     health: {
       maxHealthHp: 100000,
-      progression: { kind: "simulated-dps", hpPerSecond: 1000 },
+      progression: { kind: "none" },
     },
     phases,
   };
-  return {
-    ...ENCOUNTER_CONFIG,
-    maxConcurrentMinions,
-    archetypes: { [PRIMARY.id]: archetype, ...extraArchetypes },
-  };
+  return withWeaponDps(
+    {
+      ...TEST_CONFIG,
+      maxConcurrentMinions,
+      archetypes: { [PRIMARY.id]: archetype, ...extraArchetypes },
+    },
+    1000,
+  );
 }
 
 function minionsOf(enemies: readonly EnemyState[]): readonly EnemyState[] {

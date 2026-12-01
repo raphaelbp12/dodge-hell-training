@@ -12,7 +12,7 @@ import {
   loadSelectedDebugValues,
   isDefaultDebugSettings,
 } from "./debug";
-import type { ShardState } from "../models";
+import type { ShardState, SimulationInput } from "../models";
 import {
   archetypeOf,
   attackShardBound,
@@ -40,6 +40,39 @@ import {
 } from "./encounter";
 import { loadOutline } from "./data";
 import { advanceSimulation, createSimulation } from "../simulation/simulation";
+
+/**
+ * D-31-19: the player's weapon is the only thing that drains HP. Puts the
+ * player in reach of the primary enemy and returns the aim at it, so a
+ * full-fight test damages the enemy through the weapon path.
+ */
+function aimAtPrimary(state: ReturnType<typeof createSimulation>): SimulationInput {
+  const enemy = state.enemies[0];
+  state.player.positionTiles = {
+    x: enemy.positionTiles.x - state.config.player.weapon.lengthTiles / 2,
+    y: enemy.positionTiles.y,
+  };
+  return { north: false, south: false, east: false, west: false, aimRadians: 0 };
+}
+
+/**
+ * D-31-19: full-fight tests set HP directly. Lowers the primary's HP by one
+ * fixed step of the weapon's rate unless it is invulnerable, clearing the run
+ * at zero, and returns an idle input. The weapon path itself is covered in
+ * weapon-damage.test.ts; here it would also hit the Queen's minions.
+ */
+function drainPrimary(state: ReturnType<typeof createSimulation>): SimulationInput {
+  const enemy = state.enemies[0];
+  const { fixedStepSeconds } = state.config.simulation;
+  if (enemy.healthHp !== null && state.elapsedSeconds + fixedStepSeconds >= enemy.invulnerableUntilSeconds) {
+    enemy.healthHp = Math.max(
+      0,
+      enemy.healthHp - state.config.player.weapon.dpsHpPerSecond * fixedStepSeconds,
+    );
+    if (enemy.healthHp === 0) state.phase = "cleared";
+  }
+  return { north: false, south: false, east: false, west: false };
+}
 import { arenaInradiusTiles } from "../simulation/geometry";
 import { applyPlayerHit } from "../simulation/health";
 import {
@@ -189,7 +222,7 @@ test("the player body is the symmetric 5 x 7 body core", () => {
 });
 
 test("selected values are the normal scoring-eligible defaults", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-swarm-paladin-v7");
+  expect(RULES_VERSION).toBe("crystal-worm-child-swarm-paladin-v8");
   expect(DEFAULT_DEBUG_SETTINGS).toMatchObject(SELECTED_DEBUG_VALUES);
   expect(DEFAULT_DEBUG_SETTINGS.matchPlayerToHead).toBe(true);
   expect(
@@ -504,7 +537,7 @@ test.each([-1, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
 );
 
 test("encodes approved tuning and independent reversal/lifetime values with explicit units", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-swarm-paladin-v7");
+  expect(RULES_VERSION).toBe("crystal-worm-child-swarm-paladin-v8");
   expect(ENCOUNTER_CONFIG.rulesVersion).toBe(RULES_VERSION);
   expect(ENCOUNTER_CONFIG.arena).toEqual({
     shape: {
@@ -517,6 +550,7 @@ test("encodes approved tuning and independent reversal/lifetime values with expl
   expect(ENCOUNTER_CONFIG.player).toEqual({
     spawnTiles: { x: 0, y: 0 },
     verticesTiles: SYMMETRIC_BODY_TILES,
+    weapon: { type: "sword", lengthTiles: 1.5, dpsHpPerSecond: 375 },
   });
   expect(Object.keys(ENCOUNTER_CONFIG.archetypes)).toEqual([
     "crystal-worm-child-head",
@@ -817,7 +851,6 @@ test("debug parameter groups and toggles are derived from the registry", () => {
   expect(DEBUG_TOGGLES.map((toggle) => toggle.key)).toEqual([
     "godMode",
     "chaseArenaCenter",
-    "pauseProgression",
     "matchPlayerToHead",
   ]);
   for (const group of DEBUG_GROUPS)
@@ -918,7 +951,7 @@ test("the Killer Bee Queen is the default selection and spawns exactly one enemy
   const queenConfig = encounterConfigOf("killer-bee-queen");
   expect(queenConfig.spawns.maxConcurrent).toBe(1);
   expect(queenConfig.spawns.everySeconds).toBeNull();
-  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v14");
+  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v15");
   const state = createSimulation(queenConfig, 1);
   expect(state.enemies).toHaveLength(1);
   const idle = { north: false, south: false, east: false, west: false };
@@ -934,7 +967,7 @@ test("the Killer Bee Queen is the default selection and spawns exactly one enemy
 // from the new rules version's best.
 test("older Killer Bee Queen attempt records are retained but excluded from the v13 best", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
-  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v14");
+  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v15");
   const records = [
     {
       id: "a",
@@ -968,7 +1001,7 @@ test("older Killer Bee Queen attempt records are retained but excluded from the 
 });
 
 test("an older Crystal Worm v6 attempt record is retained but excluded from the v7 best", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-swarm-paladin-v7");
+  expect(RULES_VERSION).toBe("crystal-worm-child-swarm-paladin-v8");
   const records = [
     {
       id: "old",
@@ -1017,10 +1050,7 @@ test("the Killer Bee Queen's eight phases carry phases 1, 3, 4, 6 and 8's attack
   ))
     expect(phase.attacks).toHaveLength(0);
   expect(archetype.health?.maxHealthHp).toBe(112_500);
-  expect(archetype.health?.progression).toEqual({
-    kind: "simulated-dps",
-    hpPerSecond: 375,
-  });
+  expect(archetype.health?.progression).toEqual({ kind: "none" });
   // Plan V23 Q13: the study's measured phase 6 length, superseding 29 s.
   expect(archetype.phases[5].exitAfterSeconds).toBe(33.133);
   expect(archetype.phases[5].enterAtHpFraction).toBe(0.25);
@@ -1034,22 +1064,19 @@ test("the Killer Bee Queen's eight phases carry phases 1, 3, 4, 6 and 8's attack
   // the run before every phase transition is observed).
   state.debugSettings = { ...state.debugSettings, godMode: true };
   const enemy = state.enemies[0];
-  const idle = { north: false, south: false, east: false, west: false };
-  // Step 23.9 gave phase 7 a progression override of 195 HP/s (375 minus
-  // the three Beehemoths' 180 HP/s of healing, K15/phase 7's own cited
-  // numbers) instead of the encounter's default 375, so phase 8's entry
-  // time shifts later: draining from 25% to 12.5% of 112,500 HP (14,062.5
-  // HP) now takes ~72.1s instead of ~37.5s.
+  // Plan V31 D-31-2 removed phase 7's 195 HP/s override, so the weapon's
+  // 375 HP/s applies throughout and phase 8's entry moved earlier, from
+  // 409.98 s to about 358.92 s (measured 2026-12-01 on the shipped data).
   // Plan V23 Q13, Q22: every observed segment's telegraph, invulnerable time
   // and sub-phase duration are the study's measured medians, so every entry
   // after phase 1 moves; measured 2026-11-19 on the shipped data.
   const expectedPhaseEntrySeconds = [
-    0, 38.133333, 97.8, 147.666667, 195.083333, 271.8, 304.933333, 409.983333,
+    0, 38.133333, 97.8, 147.666667, 195.083333, 271.8, 304.933333, 358.916667,
   ];
   const observedPhaseEntrySeconds: number[] = [0];
   let previousPhaseIndex = 0;
   for (let tick = 0; tick < 28000 && state.phase === "playing"; tick++) {
-    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
+    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, drainPrimary(state));
     if (enemy.phaseIndex !== previousPhaseIndex) {
       observedPhaseEntrySeconds.push(state.elapsedSeconds);
       previousPhaseIndex = enemy.phaseIndex;
@@ -1081,12 +1108,11 @@ test("the Killer Bee Queen's phase 1 fires its five sourced projectiles", () => 
 
   const state = createSimulation(queenConfig, 1);
   state.debugSettings = { ...state.debugSettings, godMode: true };
-  const idle = { north: false, south: false, east: false, west: false };
   const observedProjectileIds = new Set<string>();
   // Plan V23: phase 1 fires its marked volleys over the study's 13.4 s window,
   // so the stingers no longer share one cadence and fire together.
   for (let tick = 0; tick < 840; tick++) {
-    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
+    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, drainPrimary(state));
     for (const shard of [...state.shards, ...state.bombs]) observedProjectileIds.add(shard.projectileId);
   }
   for (const attack of phase1Attacks)
@@ -1842,29 +1868,26 @@ test("the Killer Bee Queen's phase 7 new projectiles match their cited rows", ()
 // minus the three Beehemoths healing the Queen 600 HP each every 10
 // seconds (180 HP/s total), cited to the source's phase 7 Quantitative
 // Facts row - a progression override, not new machinery.
-test("the Killer Bee Queen's phase 7 drains at 195 HP per second, not 375", () => {
+test("the Killer Bee Queen's phase 7 has no rate override and drains at the weapon's 375 HP per second", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const archetype = primaryArchetype(queenConfig);
   const phase7 = archetype.phases[6];
-  expect(phase7.progression).toEqual({
-    kind: "simulated-dps",
-    hpPerSecond: 195,
-  });
+  expect(phase7.progression).toBeNull();
 
   const state = createSimulation(queenConfig, 1, { startPhaseIndex: 6 });
   const queen = state.enemies.find((enemy) => enemy.spawnedByEnemyId === null)!;
   const idle = { north: false, south: false, east: false, west: false };
   state.debugSettings = { ...state.debugSettings, godMode: true };
   const stepSeconds = queenConfig.simulation.fixedStepSeconds;
-  // Plan V23 Q13: the first sub-phase's measured invulnerability pauses the
-  // drain first (K08), so the drain is sampled after it.
+  // Plan V23 Q13: the first sub-phase's measured invulnerability blocks
+  // damage first (K08), so the drain is sampled after it.
   while (state.elapsedSeconds < queen.invulnerableUntilSeconds)
     advanceSimulation(state, stepSeconds, idle);
   const healthBefore = queen.healthHp!;
   const ticksForOneSecond = Math.round(1 / stepSeconds);
   for (let tick = 0; tick < ticksForOneSecond; tick++)
-    advanceSimulation(state, stepSeconds, idle);
-  expect(healthBefore - queen.healthHp!).toBeCloseTo(195, 0);
+    advanceSimulation(state, stepSeconds, aimAtPrimary(state));
+  expect(healthBefore - queen.healthHp!).toBeCloseTo(375, 0);
 });
 
 // Step 23.9: the three Beehemoths spawn at phase index 0 (the aimed-pairs
@@ -1942,15 +1965,14 @@ test("the Killer Bee Queen's phase 8 fires nothing the study did not mark, at th
   const state = createSimulation(queenConfig, 1, { startPhaseIndex: 7 });
   const queen = state.enemies.find((enemy) => enemy.spawnedByEnemyId === null)!;
   state.debugSettings = { ...state.debugSettings, godMode: true };
-  const idle = { north: false, south: false, east: false, west: false };
   const stepSeconds = queenConfig.simulation.fixedStepSeconds;
   // The measured invulnerability pauses the drain first (K08).
   while (state.elapsedSeconds < queen.invulnerableUntilSeconds)
-    advanceSimulation(state, stepSeconds, idle);
+    advanceSimulation(state, stepSeconds, aimAtPrimary(state));
   const healthBefore = queen.healthHp!;
   const ticksForOneSecond = Math.round(1 / stepSeconds);
   for (let tick = 0; tick < ticksForOneSecond; tick++)
-    advanceSimulation(state, stepSeconds, idle);
+    advanceSimulation(state, stepSeconds, aimAtPrimary(state));
   expect(healthBefore - queen.healthHp!).toBeCloseTo(375, 0);
 
   const beehemoths = state.enemies.filter(
@@ -1980,11 +2002,10 @@ test("the Killer Bee Queen's full fight clears through all eight phases", () => 
   const state = createSimulation(queenConfig, 1);
   state.debugSettings = { ...state.debugSettings, godMode: true };
   const enemy = state.enemies[0];
-  const idle = { north: false, south: false, east: false, west: false };
   const observedPhaseIndices = new Set<number>([0]);
   // Plan V23: the measured timeline clears at about 449.6 s.
   for (let tick = 0; tick < 28000 && state.phase === "playing"; tick++) {
-    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
+    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, drainPrimary(state));
     observedPhaseIndices.add(enemy.phaseIndex);
   }
   expect(state.phase).toBe("cleared");
@@ -2070,12 +2091,11 @@ test("the Killer Bee Queen's full fight never exceeds the derived live-shard bou
   const bound = liveShardBoundForEncounter(queenConfig);
   const state = createSimulation(queenConfig, 1);
   state.debugSettings = { ...state.debugSettings, godMode: true };
-  const idle = { north: false, south: false, east: false, west: false };
   let peakShards = 0;
   let peakEnemies = 0;
   let peakParts = 0;
   for (let tick = 0; tick < 28000 && state.phase === "playing"; tick++) {
-    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
+    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, drainPrimary(state));
     // Bombs count toward the live-projectile totals as before the split (N26).
     peakShards = Math.max(peakShards, state.shards.length + state.bombs.length);
     peakEnemies = Math.max(peakEnemies, state.enemies.length);
@@ -2119,38 +2139,95 @@ test("the live collision-part bound is the shard bound times the largest compoun
 // time or batched up to `maxStepsPerUpdate`, mirroring the Crystal Worm's
 // own cross-rate equivalence test in simulation.test.ts.
 test("the Killer Bee Queen's full fight is deterministic across frame rates and step batching", () => {
-  // Four full fights (~373s of simulated time each) run here sequentially.
+  // Four full fights (~400s of simulated time each) run here sequentially.
+  // The input is a function of simulation time only: a fixed player position
+  // and an outward aim run the weapon path inside every fixed step, and HP is driven
+  // directly on every eighth fixed step (the common boundary of 1/30 s,
+  // 1/120 s, one-step and maxStepsPerUpdate-step frames), as the other
+  // full-fight tests do, since a weapon that reached her would also hit her minions and end the run early.
   const queenConfig = encounterConfigOf("killer-bee-queen");
-  const idle = { north: false, south: false, east: false, west: false };
-  const runToCleared = (
-    advance: (state: ReturnType<typeof createSimulation>) => void,
-  ) => {
+  const stepSeconds = queenConfig.simulation.fixedStepSeconds;
+  const driveEvery = 8;
+  const runToCleared = (frameSeconds: number) => {
     const state = createSimulation(queenConfig, 1);
     state.debugSettings = { ...state.debugSettings, godMode: true };
-    for (let frame = 0; frame < 200_000 && state.phase === "playing"; frame++) {
-      advance(state);
+    state.player.positionTiles = { x: 3.5, y: 3.5 };
+    const input = {
+      north: false,
+      south: false,
+      east: false,
+      west: false,
+      aimRadians: Math.PI / 4,
+    };
+    let lastDrivenIndex = -1;
+    for (let frame = 0; frame < 400_000 && state.phase === "playing"; frame++) {
+      const stepIndex = Math.round(state.elapsedSeconds / stepSeconds);
+      if (stepIndex % driveEvery === 0 && stepIndex !== lastDrivenIndex) {
+        lastDrivenIndex = stepIndex;
+        const [enemy, ...minions] = state.enemies;
+        // The weapon also reaches the minions that chase the player; restore
+        // them so only the driven HP of the primary ends the run.
+        for (const minion of minions)
+          if (minion.healthHp !== null)
+            minion.healthHp =
+              queenConfig.archetypes[minion.archetypeId].health?.maxHealthHp ??
+              minion.healthHp;
+        if (
+          enemy.healthHp !== null &&
+          state.elapsedSeconds >= enemy.invulnerableUntilSeconds
+        ) {
+          enemy.healthHp = Math.max(
+            0,
+            enemy.healthHp -
+              state.config.player.weapon.dpsHpPerSecond * stepSeconds * driveEvery,
+          );
+          if (enemy.healthHp === 0) state.phase = "cleared";
+        }
+      }
+      advanceSimulation(state, frameSeconds, input);
     }
     expect(state.phase).toBe("cleared");
     return state;
   };
+  const reference = runToCleared(stepSeconds);
+  expect(reference.elapsedSeconds).toBeGreaterThan(300);
+  for (const frameSeconds of [
+    1 / 30,
+    1 / 120,
+    queenConfig.simulation.maxStepsPerUpdate * stepSeconds,
+  ])
+    expect(runToCleared(frameSeconds)).toEqual(reference);
+}, 120_000);
+
+test("the Killer Bee Queen's phases are deterministic across frame rates and step batching", () => {
+  // Plan V31 D-31-19: no aim, so nothing drains her. A per-frame weapon aim
+  // would move the player differently at each frame rate, so every phase is
+  // entered by its start index and run for a fixed time instead.
+  const queenConfig = encounterConfigOf("killer-bee-queen");
+  const idle = { north: false, south: false, east: false, west: false };
   const stepSeconds = queenConfig.simulation.fixedStepSeconds;
-  const reference = runToCleared((state) =>
-    advanceSimulation(state, stepSeconds, idle),
-  );
-  for (const frameRate of [30, 120]) {
-    const state = runToCleared((state) =>
-      advanceSimulation(state, 1 / frameRate, idle),
-    );
-    expect(state).toEqual(reference);
-  }
+  const runPhase = (
+    startPhaseIndex: number,
+    advance: (state: ReturnType<typeof createSimulation>) => void,
+  ) => {
+    const state = createSimulation(queenConfig, 1, { startPhaseIndex });
+    state.debugSettings = { ...state.debugSettings, godMode: true };
+    for (let frame = 0; frame < 200_000 && state.elapsedSeconds < 30; frame++)
+      advance(state);
+    expect(state.phase).toBe("playing");
+    return state;
+  };
   const burstSeconds = queenConfig.simulation.maxStepsPerUpdate * stepSeconds;
-  const burstState = runToCleared((state) =>
-    advanceSimulation(state, burstSeconds, idle),
-  );
-  expect(burstState).toEqual(reference);
-  // Measured 18.3 s without coverage on 2026-11-18 and about twice that under
-  // v8 coverage (npm test). The slow-test reporter fails a run that uses half
-  // a timeout, so 120 s keeps a covered run on a loaded runner under 60 s.
+  for (let phaseIndex = 0; phaseIndex < 8; phaseIndex++) {
+    const reference = runPhase(phaseIndex, (state) =>
+      advanceSimulation(state, stepSeconds, idle),
+    );
+    for (const frameSeconds of [1 / 30, 1 / 120, burstSeconds])
+      expect(
+        runPhase(phaseIndex, (state) => advanceSimulation(state, frameSeconds, idle)),
+      ).toEqual(reference);
+  }
+  // Eight phases, four runs each, 30 simulated seconds per run.
 }, 120_000);
 
 // Step 24.1: every fixed step advances alone here, so this cannot exercise
@@ -2335,15 +2412,16 @@ test("every phase-3 attack cites the tagged video observation", () => {
 // Plan V23 Q13 measured every observed telegraph, invulnerable time and
 // sub-phase duration from the solo-nest study, which moved the length to
 // 449.55 s (measured 2026-11-19); attack timing still never governs it.
+// Plan V31 D-31-2 removed phase 7's 195 HP/s override, which moved it to
+// 398.47 s (measured 2026-12-01).
 test("the Killer Bee Queen's full fight length follows only the progression and its measured overheads", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const state = createSimulation(queenConfig, 1);
   state.debugSettings = { ...state.debugSettings, godMode: true };
-  const idle = { north: false, south: false, east: false, west: false };
   for (let tick = 0; tick < 28000 && state.phase === "playing"; tick++)
-    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
+    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, drainPrimary(state));
   expect(state.phase).toBe("cleared");
-  expect(state.elapsedSeconds).toBeCloseTo(449.55, 0);
+  expect(state.elapsedSeconds).toBeCloseTo(398.47, 0);
 });
 
 // Step 38.3's guard: every orbit/wander radius, plus the moving body's own
