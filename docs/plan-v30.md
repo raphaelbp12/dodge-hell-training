@@ -40,9 +40,13 @@ Evidence, stated as a delta against V23 (no new enemy, projectile or pattern kin
 - **D-30-9. Authored values win.** An attack with its own `periodSeconds` keeps it, is left out of the derived period, and `stopAfterSeconds` still stops an attack. V23's schema and tagger output are unchanged. (Question 12a.)
 - **D-30-10. A regression test covers the bug.** One focused simulation test runs phase 1 for its full length and requires the Queen to still fire near the 90% boundary. (Question 5a.)
 
+## Recorded User Decision - 2026-12-01
+
+- **D-30-11. The derived period is computed once and stored.** The owner asked, in the issue comments, to compute the period once before the fight and reuse it, which keeps the bench gate. The effective period is resolved at segment entry and stored on the marks clock (`clock.marks.resolved`); the per-tick path derives nothing. This overrides step 108.2's original "no stored state" wording. Rule for sub-phases: a phase attack that continues into a later sub-phase keeps the clock, and the period, it was given at phase entry (never re-resolved, so its `throughOffsetSeconds` and period stay consistent); only the entered sub-phase's own attacks are resolved, over the phase's attacks plus that sub-phase's (D-30-6).
+
 ## Approved Scope And Review Gates
 
-In scope: D-30-1 to D-30-10 only.
+In scope: D-30-1 to D-30-11 only.
 
 Out of scope: new authored timing values, a per-phase loop flag, changes to the `periodSeconds` / `stopAfterSeconds` schema or the tagger, changes to any other enemy's data, new patterns, and any gameplay tuning.
 
@@ -61,8 +65,8 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 108 | Derived Repeating Marks In The Engine | complete | none |
-| 109 | Ship The Rules Change And Guard Phase 1 | complete | Phase 108 |
+| 108 | Derived Repeating Marks In The Engine | gates pending re-run | none |
+| 109 | Ship The Rules Change And Guard Phase 1 | gates pending re-run | Phase 108 |
 
 ## Phase 108: Derived Repeating Marks In The Engine
 
@@ -71,7 +75,7 @@ Review gates:
 Outcome: the engine derives each segment's repeat period once at segment entry and repeats all its marks together from it, with the benchmark, mutation and browser checks passing.
 
 - 108.1 - Derive The Cycle Length And Phase Period: complete. Dependencies: none.
-- 108.2 - Repeat Marks From The Derived Period In The Simulation: complete. Dependencies: 108.1.
+- 108.2 - Repeat Marks From The Derived Period In The Simulation: gates pending re-run. Dependencies: 108.1.
 
 ## Phase 109: Ship The Rules Change And Guard Phase 1
 
@@ -80,4 +84,4 @@ Outcome: the engine derives each segment's repeat period once at segment entry a
 Outcome: the Queen ships as `killer-bee-queen-nest-paladin-v15` and a full-length phase 1 simulation test guards that she keeps firing to the 90% boundary.
 
 - 109.1 - Bump The Rules Identity: complete. Dependencies: phase 108.
-- 109.2 - Phase 1 Full-Length Regression Test: complete. Dependencies: 109.1.
+- 109.2 - Phase 1 Full-Length Regression Test: gates pending re-run. Dependencies: 109.1.

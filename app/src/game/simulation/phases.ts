@@ -213,7 +213,9 @@ export function enterSubPhase(
   if (!subPhase) throw new RangeError("Unknown sub-phase index");
   const previousClocks = enemy.attackClocks;
   // A later sub-phase of the same phase: the phase's own marked attacks keep
-  // counting from the phase's entry instead of replaying their marks.
+  // counting from the phase's entry instead of replaying their marks, and keep
+  // the period resolved when the phase was entered (plan V30 D-30-11 rule: a
+  // continuing attack is never re-resolved; only the new sub-phase's attacks are).
   const phaseContinues = enemy.phaseEnteredAtSeconds < elapsedSeconds;
   enemy.subPhaseIndex = subPhaseIndex;
   enemy.subPhaseEnteredAtSeconds = elapsedSeconds;
@@ -230,7 +232,7 @@ export function enterSubPhase(
     ).map((clock) => {
       const previous = previousClocks.find((entry) => entry.attackId === clock.attackId)?.marks;
       return phaseContinues && clock.marks && previous
-        ? { ...clock, marks: { ...previous, resolved: clock.marks.resolved } }
+        ? { ...clock, marks: previous }
         : clock;
     }),
     ...createAttackClocks(subPhase.attacks, epochSeconds, elapsedSeconds, derivedPeriodSeconds),
