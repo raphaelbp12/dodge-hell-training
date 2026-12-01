@@ -61,15 +61,17 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 108 | Derived Repeating Marks In The Engine | pending | none |
+| 108 | Derived Repeating Marks In The Engine | complete | none |
 | 109 | Ship The Rules Change And Guard Phase 1 | pending | Phase 108 |
 
 ## Phase 108: Derived Repeating Marks In The Engine
 
 [Step prompts](plan/phase-108.md).
 
+Outcome: the engine derives each segment's repeat period once at segment entry and repeats all its marks together from it, with the benchmark, mutation and browser checks passing.
+
 - 108.1 - Derive The Cycle Length And Phase Period: complete. Dependencies: none.
-- 108.2 - Repeat Marks From The Derived Period In The Simulation: pending. Dependencies: 108.1.
+- 108.2 - Repeat Marks From The Derived Period In The Simulation: complete. Dependencies: 108.1.
 
 ## Phase 109: Ship The Rules Change And Guard Phase 1
 
