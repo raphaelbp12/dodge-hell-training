@@ -5,7 +5,10 @@ import {
   pursueBody,
   sweptConvexOverlap,
   transformBodyVertices,
+  weaponHitZone,
+  weaponHitZoneOverlapsBody,
 } from "./geometry";
+import { WEAPON_HIT_ZONE_WIDTH_TILES } from "../config/data";
 import {
   applyConditions,
   createConditionSeconds,
@@ -74,7 +77,6 @@ import {
   activeAttacks,
   activeMovement,
   applyPhaseTransitions,
-  applyProgression,
   createAttackClocks,
   enterDrillPhase,
   resolveEntrySpawns,
@@ -230,7 +232,7 @@ export function createSimulation(
     : null;
   // The legacy `startPhaseIndex` without `loopPhase` keeps its old
   // start-and-continue behaviour: it starts in that phase but is not an active
-  // drill, so authored progression continues. `loopPhase` still arms the old
+  // drill, so the phase gates keep reading HP. `loopPhase` still arms the old
   // single-phase loop. The explicit `drill` option is the one-shot/group model.
   const legacyDrill =
     !hasExplicitDrill && options.startPhaseIndex !== undefined
@@ -835,6 +837,41 @@ function advanceProjectiles(
  * charging minion applies. Uses the same swept-convex-overlap test as shards
  * so a fast enemy cannot tunnel through the player within one step.
  */
+/**
+ * Plan V31 D-31-3 to D-31-5: while the aim is a finite angle, every enemy with
+ * health that is not invulnerable and whose body overlaps the weapon hit zone
+ * loses `dps x step`. At zero HP the run is cleared, as the former progression drain did.
+ */
+function applyWeaponDamage(
+  state: SimulationState,
+  aimRadians: number | null | undefined,
+  stepSeconds: number,
+): void {
+  if (aimRadians === null || aimRadians === undefined) return;
+  if (!Number.isFinite(aimRadians)) return;
+  const { weapon } = state.config.player;
+  const zone = weaponHitZone(
+    state.player.positionTiles,
+    aimRadians,
+    weapon.lengthTiles,
+    WEAPON_HIT_ZONE_WIDTH_TILES,
+  );
+  for (const enemy of state.enemies) {
+    if (enemy.healthHp === null || enemy.healthHp === 0) continue;
+    if (state.elapsedSeconds < enemy.invulnerableUntilSeconds) continue;
+    const archetype = archetypeOf(state.config, enemy.archetypeId);
+    if (
+      !weaponHitZoneOverlapsBody(
+        zone,
+        transformBodyVertices(archetype.verticesTiles, enemy.positionTiles),
+      )
+    )
+      continue;
+    enemy.healthHp = Math.max(0, enemy.healthHp - weapon.dpsHpPerSecond * stepSeconds);
+    if (enemy.healthHp === 0) state.phase = "cleared";
+  }
+}
+
 function resolveEnemyContact(
   state: SimulationState,
   enemyStarts: ReadonlyMap<number, Vector2>,
@@ -1113,7 +1150,7 @@ export function advanceSimulation(
       state.player.honeyContactSeconds = 0;
       state.player.nextHoneyDamageAtSeconds = 0;
     }
-    applyProgression(state, fixedStepSeconds);
+    applyWeaponDamage(state, input.aimRadians, fixedStepSeconds);
     applyPhaseTransitions(state);
     if (state.player.healthHp > 0 && currentPhase(state) === "playing")
       resolveEnemyContact(

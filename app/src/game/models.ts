@@ -78,6 +78,12 @@ export type SimulationInput = Readonly<{
    * behaviour is exactly the boolean path.
    */
   moveVector?: Vector2;
+  /**
+   * Weapon aim in world space, radians (plan V31 D-31-11). A finite number
+   * turns the weapon hit zone on for this step; `null` or absent leaves it
+   * off, so every existing caller deals no damage.
+   */
+  aimRadians?: number | null;
 }>;
 
 export type PlayerState = {

@@ -11,7 +11,6 @@ import {
   liveShardBoundForEncounter,
   liveShardBoundPerEnemy,
   movementSpeedTilesPerSecond,
-  resolveProgression,
   validateAttackSpec,
   validateEncounterConfig,
   validateShippedEncounter,
@@ -19,7 +18,6 @@ import {
   type EncounterConfig,
   type MovementSpec,
   type PhaseSpec,
-  type Progression,
 } from "./encounter";
 
 type Mut<T> = { -readonly [K in keyof T]: Mut<T[K]> };
@@ -331,19 +329,13 @@ describe("archetype validation", () => {
     rejects((c) => {
       primary(c).health = {
         maxHealthHp: 10,
-        progression: { kind: "simulated-dps", hpPerSecond: 0 },
-      };
-    });
-    rejects((c) => {
-      primary(c).health = {
-        maxHealthHp: 10,
         progression: unsafeFixture<never>({ kind: "bogus" }),
       };
     });
     accepts((c) => {
       primary(c).health = {
         maxHealthHp: 10,
-        progression: { kind: "simulated-dps", hpPerSecond: 1 },
+        progression: { kind: "none" },
       };
     });
   });
@@ -435,13 +427,12 @@ describe("phase spec validation", () => {
     rejects((c) => (phase0(c).progression = unsafeFixture<never>({ kind: "bogus" })));
     rejects(
       (c) =>
-        (phase0(c).progression = { kind: "simulated-dps", hpPerSecond: 0 }),
+        (phase0(c).progression = unsafeFixture<never>({
+          kind: "simulated-dps",
+          hpPerSecond: 2,
+        })),
     );
     accepts((c) => (phase0(c).progression = { kind: "none" }));
-    accepts(
-      (c) =>
-        (phase0(c).progression = { kind: "simulated-dps", hpPerSecond: 2 }),
-    );
   });
   test("empty subPhases / spawns arrays rejected", () => {
     rejects((c) => (phase0(c).subPhases = []));
@@ -632,37 +623,6 @@ describe("movement validation", () => {
       movementSpeedTilesPerSecond(orbit({ approachSpeedTilesPerSecond: 6 }) as MovementSpec),
     ).toBe(6);
     expect(movementSpeedTilesPerSecond({ kind: "stationary" })).toBe(0);
-  });
-});
-
-describe("resolveProgression", () => {
-  const arch = primary(clone()) as unknown as Parameters<
-    typeof resolveProgression
-  >[0];
-  test("override wins, then archetype health, then none", () => {
-    const over: Progression = { kind: "simulated-dps", hpPerSecond: 9 };
-    expect(resolveProgression(arch, over)).toBe(over);
-    const withHealth: typeof arch = {
-      ...arch,
-      health: {
-        maxHealthHp: 5,
-        progression: { kind: "simulated-dps", hpPerSecond: 3 },
-      },
-    };
-    expect(resolveProgression(withHealth, null)).toEqual({
-      kind: "simulated-dps",
-      hpPerSecond: 3,
-    });
-    expect(resolveProgression(withHealth)).toEqual({
-      kind: "simulated-dps",
-      hpPerSecond: 3,
-    });
-    const noHealth = unsafeFixture<typeof arch>({ ...arch, health: undefined });
-    expect(resolveProgression(noHealth)).toEqual({ kind: "none" });
-    expect(resolveProgression(noHealth, null)).toEqual({ kind: "none" });
-    expect(resolveProgression(noHealth, { kind: "none" })).toEqual({
-      kind: "none",
-    });
   });
 });
 

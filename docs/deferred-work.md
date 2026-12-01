@@ -47,6 +47,8 @@ Rules for this register:
 
 **What.** A player weapon, projectiles, damage, fire rate, and the ability slot.
 
+**Promoted narrowly (plan V31, D-31-1).** Only the weapon hit zone that deals damage per second shipped under plan V31. Projectiles, fire rate, abilities and the stat surface remain deferred.
+
 **Why deferred.** Excluded from the vertical slice since the original draft: "The character won't attack in this first version." The training goal is dodging, and every phase of this boss can be practised without attacking.
 
 **Blocked on.** An explicit decision to widen the project's goal. This is the single largest scope change available and would pull in weapon and ability tuning, DPS modelling and a much larger stat surface.
