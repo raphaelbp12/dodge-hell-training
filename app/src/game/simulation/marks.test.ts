@@ -176,3 +176,34 @@ describe("non-positive periods never loop (phase 108)", () => {
     expect(markedVolleysBetween(marks, -1, 1)).toHaveLength(2);
   });
 });
+
+describe("once-only marks never take the repeat path (phase 108 mutant)", () => {
+  const marks: AttackMarks = { bursts: [[1, 2], [4]] };
+  const list = (from: number, to: number) =>
+    markedVolleysBetween(marks, from, to).map((v) => [
+      v.offsetSeconds,
+      v.burstIndex,
+      v.shotIndex,
+    ]);
+
+  test("exact volleys for windows before, across, and after the marks", () => {
+    expect(list(-5, 0.5)).toEqual([]);
+    expect(list(-5, 10)).toEqual([
+      [1, 0, 0],
+      [2, 0, 1],
+      [4, 1, 0],
+    ]);
+    expect(list(1, 4)).toEqual([
+      [2, 0, 1],
+      [4, 1, 0],
+    ]);
+    expect(list(4, 100)).toEqual([]);
+    expect(list(50, 100)).toEqual([]);
+  });
+
+  test("no NaN offsets appear without a period", () => {
+    for (const v of markedVolleysBetween(marks, -5, 10)) {
+      expect(Number.isNaN(v.offsetSeconds)).toBe(false);
+    }
+  });
+});
