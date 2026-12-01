@@ -14,9 +14,7 @@ export type MarkedVolley = Readonly<{
  */
 function dueBy(offsetSeconds: number, atSeconds: number): boolean {
   const tolerance =
-    Math.max(Math.abs(offsetSeconds), Math.abs(atSeconds)) *
-    Number.EPSILON *
-    16;
+    Math.max(Math.abs(offsetSeconds), Math.abs(atSeconds)) * Number.EPSILON * 16;
   return offsetSeconds <= atSeconds + tolerance;
 }
 
@@ -41,27 +39,17 @@ export function markedVolleysBetween(
   let lastCycle = 0;
   const repeats = periodSeconds !== undefined && periodSeconds > 0;
   if (repeats) {
-    firstCycle = Math.max(
-      0,
-      Math.floor((fromOffsetSeconds - last) / periodSeconds) - 1,
-    );
+    firstCycle = Math.max(0, Math.floor((fromOffsetSeconds - last) / periodSeconds) - 1);
     lastCycle = Math.floor((toOffsetSeconds - first) / periodSeconds) + 1;
   }
   const volleys: MarkedVolley[] = [];
   for (let cycle = firstCycle; cycle <= lastCycle; cycle++) {
     const shift = repeats ? cycle * periodSeconds : 0;
-    if (
-      stopAfterSeconds !== undefined &&
-      !dueBy(first + shift, stopAfterSeconds)
-    )
-      break;
+    if (stopAfterSeconds !== undefined && !dueBy(first + shift, stopAfterSeconds)) break;
     for (let burst = 0; burst < bursts.length; burst++) {
       for (let shot = 0; shot < bursts[burst].length; shot++) {
         const offsetSeconds = bursts[burst][shot] + shift;
-        if (
-          dueBy(offsetSeconds, toOffsetSeconds) &&
-          !dueBy(offsetSeconds, fromOffsetSeconds)
-        )
+        if (dueBy(offsetSeconds, toOffsetSeconds) && !dueBy(offsetSeconds, fromOffsetSeconds))
           volleys.push({
             offsetSeconds,
             burstIndex: cycle * bursts.length + burst,
