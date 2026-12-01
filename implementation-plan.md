@@ -37,6 +37,7 @@ This file is the reusable process for every planning effort in this repository: 
 | V28 | 105 | drafted | D-28 | [`docs/plan-v28.md`](docs/plan-v28.md) |
 | V29 | 106-107 | complete | D-29 | [`docs/plan-v29.md`](docs/plan-v29.md) |
 | V30 | 108-109 | complete | D-30 | [`docs/plan-v30.md`](docs/plan-v30.md) |
+| V31 | 110-112 | drafted | D-31 | [`docs/plan-v31.md`](docs/plan-v31.md) |
 
 (V3 was superseded before archiving; see the V4 archive's own history if that gap matters.) The active row holds the decisions, confirmed design, data shapes, scope and phase index that are specific to that effort; read it, not this file, for what that plan's phases actually build. When no plan is active, the newest archive holds the same information.
 
