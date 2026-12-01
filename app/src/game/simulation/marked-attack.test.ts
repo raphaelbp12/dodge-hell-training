@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import {
   ENCOUNTER_CONFIG,
+  encounterConfigOf,
   primaryArchetype,
   validateEncounterConfig,
   type AttackMarks,
@@ -12,6 +13,7 @@ import {
 import { DEFAULT_DEBUG_SETTINGS } from "../config/debug";
 import type { SimulationInput } from "../models";
 import { advanceSimulation, createSimulation, setDebugSettings } from "./simulation";
+import { derivedMarkPeriod } from "./marks";
 import { cadenced } from "./test-support";
 
 /** Plan V23 step 97.3: a marked attack fires its marks from the segment's entry. */
@@ -246,4 +248,48 @@ test("the effective cycle is resolved once at segment entry and stored on each m
   expect(periods()).toEqual([1.5, 7, 1.5]);
   for (let step = 0; step < 10; step++) advanceSimulation(state, stepSeconds, idle);
   expect(periods()).toEqual([1.5, 7, 1.5]);
+});
+
+// Plan V30 D-30-10: the Queen's first phase, drained for its whole length, still
+// fires near the boundary (the bug was every mark firing once, then silence).
+test("the Queen's phase 1 keeps firing to its 90% boundary, every cycle like the first", () => {
+  const queen = encounterConfigOf("killer-bee-queen");
+  const phase = primaryArchetype(queen).phases[0];
+  const period = derivedMarkPeriod(phase.attacks);
+  expect(period).toBeDefined();
+  const state = createSimulation(queen, 1);
+  const fullHealthHp = state.player.healthHp;
+  const maxHp = state.enemies[0].maxHealthHp as number;
+  const nearBoundaryFraction = 0.96;
+  const times: number[] = [];
+  let nearBoundaryFrom = Infinity;
+  const volleys = () =>
+    state.enemies[0].attackClocks.reduce((sum, clock) => sum + clock.volleysFired, 0);
+  while (state.enemies[0].phaseIndex === 0) {
+    expect(state.elapsedSeconds).toBeLessThan(120);
+    const before = volleys();
+    state.player.healthHp = fullHealthHp;
+    advanceSimulation(state, stepSeconds, idle);
+    if (state.enemies[0].phaseIndex !== 0) break;
+    for (let n = before; n < volleys(); n++) times.push(state.elapsedSeconds);
+    if (
+      nearBoundaryFrom === Infinity &&
+      (state.enemies[0].healthHp as number) / maxHp <= nearBoundaryFraction
+    )
+      nearBoundaryFrom = state.elapsedSeconds;
+  }
+  const boundary = state.elapsedSeconds;
+  expect(nearBoundaryFrom).toBeLessThan(boundary);
+  expect(times.filter((time) => time > nearBoundaryFrom).length).toBeGreaterThan(0);
+  expect(times.filter((time) => time > boundary - (period as number)).length).toBeGreaterThan(0);
+  const cycles = Math.floor(boundary / (period as number));
+  expect(cycles).toBeGreaterThan(1);
+  const perCycle = Array.from(
+    { length: cycles },
+    (_, k) =>
+      times.filter((time) => time > k * (period as number) && time <= (k + 1) * (period as number))
+        .length,
+  );
+  expect(perCycle[0]).toBeGreaterThan(0);
+  for (const count of perCycle) expect(count).toBe(perCycle[0]);
 });

@@ -62,7 +62,7 @@ Review gates:
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
 | 108 | Derived Repeating Marks In The Engine | complete | none |
-| 109 | Ship The Rules Change And Guard Phase 1 | pending | Phase 108 |
+| 109 | Ship The Rules Change And Guard Phase 1 | complete | Phase 108 |
 
 ## Phase 108: Derived Repeating Marks In The Engine
 
@@ -77,5 +77,7 @@ Outcome: the engine derives each segment's repeat period once at segment entry a
 
 [Step prompts](plan/phase-109.md).
 
-- 109.1 - Bump The Rules Identity: pending. Dependencies: phase 108.
-- 109.2 - Phase 1 Full-Length Regression Test: pending. Dependencies: 109.1.
+Outcome: the Queen ships as `killer-bee-queen-nest-paladin-v15` and a full-length phase 1 simulation test guards that she keeps firing to the 90% boundary.
+
+- 109.1 - Bump The Rules Identity: complete. Dependencies: phase 108.
+- 109.2 - Phase 1 Full-Length Regression Test: complete. Dependencies: 109.1.
