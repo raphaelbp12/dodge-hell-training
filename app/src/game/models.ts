@@ -1,3 +1,5 @@
+import type { AttackMarks } from "./config/encounter";
+
 export type ConditionKey =
   | "paralyzed"
   | "slowed"
@@ -110,7 +112,12 @@ export type AttackClockState = {
    * Plan V23 Q03: only on a marked attack. Its volleys count from the
    * segment's entry, and every volley up to `throughOffsetSeconds` has fired.
    */
-  marks?: { entrySeconds: number; throughOffsetSeconds: number };
+  marks?: {
+    entrySeconds: number;
+    throughOffsetSeconds: number;
+    /** The attack's marks with the segment's effective period resolved at entry (plan V30 D-30-6). */
+    resolved: AttackMarks;
+  };
 };
 
 export type EnemyState = {
