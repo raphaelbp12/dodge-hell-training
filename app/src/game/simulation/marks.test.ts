@@ -118,7 +118,7 @@ describe("non-positive periods never loop (phase 108)", () => {
   });
 
   test("a zero period fires the marks once and terminates", () => {
-    const marks = { bursts: [[0, 0]], periodSeconds: 0 } as never;
+    const marks: AttackMarks = { bursts: [[0, 0]], periodSeconds: 0 };
     expect(markedVolleysBetween(marks, -1, 1)).toHaveLength(2);
   });
 });
