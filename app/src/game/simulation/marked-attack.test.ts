@@ -69,15 +69,23 @@ function volleyTimes(config: EncounterConfig, seconds: number, index = 0): numbe
 const stepAt = (seconds: number) => Math.ceil(seconds / stepSeconds - 1e-9) * stepSeconds;
 
 test("volleys fire on the step that reaches each marked offset from entry", () => {
-  const times = volleyTimes(configWith({ attacks: [markedAttack("m", { bursts: [[1.5], [2.25]] })] }), 5);
+  const times = volleyTimes(configWith({ attacks: [markedAttack("m", { bursts: [[1.5], [2.25]] })] }), 4); // the derived cycle (3 s) repeats from 4.5 s
   expect(times).toHaveLength(2);
   expect(times[0]).toBeCloseTo(stepAt(1.5), 9);
   expect(times[1]).toBeCloseTo(stepAt(2.25), 9);
 });
 
+test("the derived cycle repeats the marks of a once-only attack (original 5 s window)", () => {
+  const times = volleyTimes(configWith({ attacks: [markedAttack("m", { bursts: [[1.5], [2.25]] })] }), 5);
+  expect(times).toHaveLength(3);
+  expect(times[2]).toBeCloseTo(stepAt(1.5 + 3), 9);
+});
+
 test("a mark inside the telegraph fires before the epoch, and a mark at 0 fires at entry", () => {
-  const times = volleyTimes(configWith({ attacks: [markedAttack("m", { bursts: [[0, 0.5]] })] }), 2);
+  const times = volleyTimes(configWith({ attacks: [markedAttack("m", { bursts: [[0, 0.5]] })] }), 0.9); // the derived cycle (1 s) repeats from 1 s
   expect(times).toHaveLength(2);
+  // The derived cycle (1 s) repeats both marks: a 1.9 s window sees four volleys.
+  expect(volleyTimes(configWith({ attacks: [markedAttack("m", { bursts: [[0, 0.5]] })] }), 1.9)).toHaveLength(4);
   // The first step after entry, exactly as a cadence attack with no delay.
   expect(times[0]).toBeCloseTo(stepSeconds, 9);
   expect(times[1]).toBeLessThan(basePhase.telegraphSeconds);
@@ -166,4 +174,61 @@ test("the debug burst sliders do not move a marked volley (Q12)", () => {
   const before = structuredClone(state.enemies[0].attackClocks[0]);
   setDebugSettings(state, { ...DEFAULT_DEBUG_SETTINGS, godMode: true });
   expect(state.enemies[0].attackClocks[0]).toEqual(before);
+});
+
+test("a two-attack segment repeats both attacks together after the derived period, opening volleys included", () => {
+  const config = configWith({
+    attacks: [
+      markedAttack("a", { bursts: [[0.033], [1]] }),
+      markedAttack("b", { bursts: [[0.5]] }),
+    ],
+  });
+  // Cycle of "a": 1 + (1 - 0.033) / 1 = 1.967; "b" is single-mark and follows it.
+  const period = 1 + (1 - 0.033);
+  const expected = (marks: number[]) =>
+    [...marks, ...marks.map((mark) => mark + period)].map((time) => Math.round(stepAt(time) * 100) / 100);
+  const rounded = (times: number[]) => times.map((time) => Math.round(time * 100) / 100);
+  expect(rounded(volleyTimes(config, 3.5, 0))).toEqual(expected([0.033, 1]));
+  expect(rounded(volleyTimes(config, 3.5, 1))).toEqual(expected([0.5]));
+});
+
+test("an attack with its own period repeats on it, outside the derived period", () => {
+  const config = configWith({
+    attacks: [
+      markedAttack("a", { bursts: [[0.5]], periodSeconds: 1 }),
+      markedAttack("b", { bursts: [[0.5], [1]] }),
+    ],
+  });
+  expect(volleyTimes(config, 3.2, 0)).toHaveLength(3);
+  // "b" cycles at 1 + 0.5 = 1.5 seconds: marks at 0.5, 1, 2, 2.5.
+  expect(volleyTimes(config, 3.2, 1)).toHaveLength(4);
+});
+
+test("stopAfterSeconds still stops a derived repeat", () => {
+  const config = configWith({
+    attacks: [markedAttack("a", { bursts: [[0.5], [1]], stopAfterSeconds: 2.8 })],
+  });
+  // Cycle 0 at 0.5 and 1, cycle 1 at 2 and 2.5; cycle 2 would start at 3.5, after the stop.
+  expect(volleyTimes(config, 6, 0)).toHaveLength(4);
+});
+
+test("marks in a segment with no derivable period fire exactly once", () => {
+  const config = configWith({ attacks: [markedAttack("a", { bursts: [[0.5]] })] });
+  expect(volleyTimes(config, 6, 0)).toHaveLength(1);
+});
+
+test("a segment that ends before its first cycle ends repeats nothing", () => {
+  const subPhase = (id: string): SubPhaseSpec => ({
+    id,
+    durationSeconds: 2,
+    telegraphSeconds: 0,
+    invulnerableOnEnterSeconds: 0,
+    movement: null,
+    // Derived cycle 1.5 + 1 = 2.5 s, longer than the 2 s segment.
+    attacks: [markedAttack(`${id}-m`, { bursts: [[0.5], [1.5]] })],
+    spawns: null,
+  });
+  const times = volleyTimes(configWith({ attacks: [], subPhases: [subPhase("a"), subPhase("b")] }), 4);
+  // Each segment fires its own two marks once; the next entry restarts them, no cycle two.
+  expect(times.map((time) => Math.round(time * 10) / 10)).toEqual([0.5, 1.5, 2.5, 3.5]);
 });

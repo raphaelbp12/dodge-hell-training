@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { markedVolleysBetween } from "./marks";
+import type { AttackMarks } from "../config/encounter";
+import { effectiveMarkPeriods, markedVolleysBetween } from "./marks";
 
 const offsets = (volleys: ReturnType<typeof markedVolleysBetween>) =>
   volleys.map((volley) => volley.offsetSeconds);
@@ -70,5 +71,43 @@ describe("markedVolleysBetween (plan V23 Q05-Q09)", () => {
       { offsetSeconds: 0.9, burstIndex: 0, shotIndex: 1 },
       { offsetSeconds: 1, burstIndex: 1, shotIndex: 0 },
     ]);
+  });
+});
+
+describe("effectiveMarkPeriods (plan V30 D-30-4 to D-30-9)", () => {
+  const ring = Array.from({ length: 17 }, (_, index) => 0.067 + (index * 13) / 16);
+  const periodsOf = (...marks: (AttackMarks | undefined)[]) =>
+    effectiveMarkPeriods(marks.map((m) => ({ marks: m })));
+
+  test("a multi-mark attack's cycle is its last mark plus the average spacing", () => {
+    const periods = periodsOf({ bursts: ring.map((mark) => [mark]) });
+    expect(periods?.[0]).toBeCloseTo(13.067 + 13 / 16, 9);
+  });
+
+  test("the largest cycle wins across attacks", () => {
+    expect(periodsOf({ bursts: [[0], [2]] }, { bursts: [[0], [5]] })).toEqual([10, 10]);
+  });
+
+  test("a single-mark attack follows the period and adds none", () => {
+    expect(periodsOf({ bursts: [[1]] }, { bursts: [[0], [2]] })).toEqual([4, 4]);
+  });
+
+  test("an authored period is kept and left out of the maximum", () => {
+    expect(
+      periodsOf({ bursts: [[0], [50]], periodSeconds: 7 }, { bursts: [[0], [2]] }),
+    ).toEqual([7, 4]);
+  });
+
+  test("an all-single-mark segment has no derived period", () => {
+    expect(periodsOf({ bursts: [[1]] }, { bursts: [[2]] })).toBeUndefined();
+  });
+
+  test("duplicate marks count in the flattened list", () => {
+    // flattened 0.033, 0.033, 1.033: 1.033 + (1.033 - 0.033) / 2
+    expect(periodsOf({ bursts: [[0.033, 0.033], [1.033]] })?.[0]).toBeCloseTo(1.533, 3);
+  });
+
+  test("an attack without marks has no period", () => {
+    expect(periodsOf(undefined, { bursts: [[0], [2]] })).toEqual([undefined, 4]);
   });
 });

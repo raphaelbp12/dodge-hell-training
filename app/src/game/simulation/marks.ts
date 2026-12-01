@@ -66,3 +66,48 @@ export function markedVolleysBetween(
     );
   return volleys;
 }
+
+/** The fewest marks an attack needs to have a cycle of its own (D-30-5). */
+const MIN_MARKS_FOR_CYCLE = 2;
+
+/**
+ * Plan V30 D-30-4 to D-30-9: each attack's effective repeat period, in the
+ * order of `attacks`. An authored `periodSeconds` wins and stays out of the
+ * maximum. Every other marked attack, single-mark ones included, uses the
+ * segment's derived period: the largest cycle `lastMark + (lastMark -
+ * firstMark) / (markCount - 1)` among those with two or more marks, counted
+ * over the flattened mark list. An attack without marks has no period.
+ * Returns `undefined` when no attack yields a cycle and no period is derived
+ * (the open edge of plan V30: an all-single-mark segment).
+ */
+export function effectiveMarkPeriods(
+  attacks: readonly Readonly<{ marks?: AttackMarks }>[],
+): (number | undefined)[] | undefined {
+  const derived = derivedMarkPeriod(attacks);
+  if (derived === undefined) return undefined;
+  return attacks.map(({ marks }) =>
+    marks === undefined ? undefined : (marks.periodSeconds ?? derived),
+  );
+}
+
+/** The segment's derived period alone (see `effectiveMarkPeriods`), without allocating. */
+export function derivedMarkPeriod(
+  attacks: readonly Readonly<{ marks?: AttackMarks }>[],
+): number | undefined {
+  let derived = -Infinity;
+  for (const { marks } of attacks) {
+    if (marks === undefined || marks.periodSeconds !== undefined) continue;
+    const { bursts } = marks;
+    let markCount = 0;
+    for (const burst of bursts) markCount += burst.length;
+    if (markCount < MIN_MARKS_FOR_CYCLE) continue;
+    const firstMark = bursts[0][0];
+    const lastBurst = bursts[bursts.length - 1];
+    const lastMark = lastBurst[lastBurst.length - 1];
+    derived = Math.max(
+      derived,
+      lastMark + (lastMark - firstMark) / (markCount - 1),
+    );
+  }
+  return derived === -Infinity ? undefined : derived;
+}
