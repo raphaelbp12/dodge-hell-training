@@ -1,10 +1,7 @@
 import { describe, expect, test } from "vitest";
 import type { AttackMarks } from "../config/encounter";
-import {
-  derivedMarkPeriod,
-  effectiveMarkPeriods,
-  markedVolleysBetween,
-} from "./marks";
+import { derivedMarkPeriod, markedVolleysBetween } from "./marks";
+import { effectiveMarkPeriods } from "./test-support";
 
 const offsets = (volleys: ReturnType<typeof markedVolleysBetween>) =>
   volleys.map((volley) => volley.offsetSeconds);
@@ -27,17 +24,11 @@ describe("markedVolleysBetween (plan V23 Q05-Q09)", () => {
   });
 
   test("the phase 6 escalation repeats every period until the stop", () => {
-    const marks = {
-      bursts: [[4.867], [5.067]],
-      periodSeconds: 4,
-      stopAfterSeconds: 20,
-    };
+    const marks = { bursts: [[4.867], [5.067]], periodSeconds: 4, stopAfterSeconds: 20 };
     const volleys = markedVolleysBetween(marks, -1, 60);
     // Cycles start at 4.867 + 4k for k = 0..3; 20.867 is after the stop.
     expect(volleys).toHaveLength(8);
-    expect(volleys.map((volley) => volley.burstIndex)).toEqual([
-      0, 1, 2, 3, 4, 5, 6, 7,
-    ]);
+    expect(volleys.map((volley) => volley.burstIndex)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
     expect(volleys[6].offsetSeconds).toBeCloseTo(16.867, 9);
     expect(volleys[7].offsetSeconds).toBeCloseTo(17.067, 9);
   });
@@ -52,17 +43,9 @@ describe("markedVolleysBetween (plan V23 Q05-Q09)", () => {
   });
 
   test("a stop between two cycles stops the next; a stop inside a cycle lets it finish", () => {
-    const between = {
-      bursts: [[0], [1]],
-      periodSeconds: 3,
-      stopAfterSeconds: 2,
-    };
+    const between = { bursts: [[0], [1]], periodSeconds: 3, stopAfterSeconds: 2 };
     expect(offsets(markedVolleysBetween(between, -1, 10))).toEqual([0, 1]);
-    const inside = {
-      bursts: [[0], [1]],
-      periodSeconds: 3,
-      stopAfterSeconds: 3.5,
-    };
+    const inside = { bursts: [[0], [1]], periodSeconds: 3, stopAfterSeconds: 3.5 };
     expect(offsets(markedVolleysBetween(inside, -1, 10))).toEqual([0, 1, 3, 4]);
   });
 

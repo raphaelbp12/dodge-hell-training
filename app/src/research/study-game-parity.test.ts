@@ -10,7 +10,7 @@ import { describe, expect, test } from "vitest";
 import { AUTHORED_MONSTER_FILES } from "../game/config/data";
 import { DEFAULT_DEBUG_SETTINGS } from "../game/config/debug";
 import { encounterConfigOf, primaryArchetype } from "../game/config/encounter";
-import { effectiveMarkPeriods } from "../game/simulation/marks";
+import { effectiveMarkPeriods } from "../game/simulation/test-support";
 import { activeAttacks, forceNextSubPhase } from "../game/simulation/phases";
 import { advanceSimulation, createSimulation, setDebugSettings } from "../game/simulation/simulation";
 import { firstMismatch } from "./parity";

@@ -8,6 +8,8 @@ import {
   type BulletSpec,
   type EncounterConfig,
 } from "../config/encounter";
+import type { AttackMarks } from "../config/encounter";
+import { derivedMarkPeriod } from "./marks";
 
 export type CatalogEntry<Spec> = Readonly<{
   encounterId: string;
@@ -80,4 +82,25 @@ export const SHIPPED_BULLETS: readonly CatalogEntry<BulletSpec>[] = bullets;
 export function cadenced<T extends AttackSpec>(attack: T | undefined): T & CadencedAttackSpec {
   if (!attack || attack.cadence === undefined) throw new Error("expected a cadence attack");
   return attack as T & CadencedAttackSpec;
+}
+
+/**
+ * Plan V30 D-30-4 to D-30-9: each attack's effective repeat period, in the
+ * order of `attacks`. An authored `periodSeconds` wins and stays out of the
+ * maximum. Every other marked attack, single-mark ones included, uses the
+ * segment's derived period: the largest cycle `lastMark + (lastMark -
+ * firstMark) / (markCount - 1)` among those with two or more marks, counted
+ * over the flattened mark list. An attack without marks has no period.
+ * Returns `undefined` when no attack yields a cycle and no period is derived
+ * (the open edge of plan V30: an all-single-mark segment).
+ * Test-only: production calls `derivedMarkPeriod`.
+ */
+export function effectiveMarkPeriods(
+  attacks: readonly Readonly<{ marks?: AttackMarks }>[],
+): (number | undefined)[] | undefined {
+  const derived = derivedMarkPeriod(attacks);
+  if (derived === undefined) return undefined;
+  return attacks.map(({ marks }) =>
+    marks === undefined ? undefined : (marks.periodSeconds ?? derived),
+  );
 }
