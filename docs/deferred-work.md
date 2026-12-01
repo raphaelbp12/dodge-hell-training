@@ -493,6 +493,16 @@ Rules for this register:
 
 **Fidelity gap this leaves.** After rotating, W no longer means "away from the viewer", which may differ from ROTMG.
 
+### D50 - Weapon Types Other Than The Sword
+
+**What.** Dagger, bow, staff and wand weapons for the player hit zone, each with its own length (and later its own behaviour), and the classes that use them.
+
+**Why deferred.** Plan V31 (D-31-9) authors only the sword, the paladin's weapon; the weapon block is data, so another type is a new entry rather than new code.
+
+**Blocked on.** A second playable class, and the user's values for each weapon's length and DPS.
+
+**Fidelity gap this leaves.** Only the paladin's close-range sword can be practised; ranged weapons change how a player positions against a boss.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.
