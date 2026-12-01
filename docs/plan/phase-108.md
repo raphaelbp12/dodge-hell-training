@@ -4,7 +4,7 @@
 
 ### Step 108.1 - Derive The Cycle Length And Phase Period
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -13,6 +13,10 @@ In `app/src/game/simulation/marks.ts` add a pure function that, for one segment'
 **Focused checks:** a failing-first test covers a multi-mark attack (phase 1's blue bomb ring: 17 marks from 0.067 s to 13.067 s gives a cycle of about 13.867 s); the largest cycle wins across attacks; a single-mark attack follows the period and adds none; an authored `periodSeconds` is kept and left out of the maximum; an all-single-mark segment returns no period; duplicate marks (two at 0.033 s) count in the flattened list.
 
 **Acceptance:** the function is pure and independent of React and Phaser; the focused tests pass; `npx tsc -b` passes.
+
+**Execution and verification**
+
+Added `effectiveMarkPeriods` and `MIN_MARKS_FOR_CYCLE` to `app/src/game/simulation/marks.ts`; it returns `undefined` when no period is derived. Seven new tests in `marks.test.ts` failed first (function missing), then passed. `npx tsc -b` passes. Acceptance: pure, no React or Phaser import (code); focused tests pass; tsc passes. The plan's "about 13.867 s" for phase 1's ring is 13.067 + 13/16 = 13.879 s with evenly spaced marks; the test asserts the formula.
 
 ### Step 108.2 - Repeat Marks From The Derived Period In The Simulation
 
@@ -25,3 +29,7 @@ Make the simulation use the effective period from step 108.1 when it asks `marke
 **Focused checks:** a failing-first simulation test with a two-attack segment shows both attacks fire again together after the period, opening volleys included; an attack with an authored period repeats on its own period; `stopAfterSeconds` still stops; an enemy whose segment ends before its first cycle ends behaves as today; marks authored without a period in a phase with no later cycle still fire exactly once.
 
 **Acceptance:** the focused tests and the existing marks and simulation tests pass; `npx tsc -b`; `npm run bench` against `main` and the benchmark gate pass; the `verifier` runs `npm run test:mutation:diff` for `marks.ts`.
+
+**Execution and verification**
+
+`fireMarkedVolleys` in `simulation.ts` now passes the effective period from `effectiveMarkPeriods` (computed per call from the segment's active attacks, no stored state) to `markedVolleysBetween`. Four new tests in `marked-attack.test.ts` (three failed first; the once-only test passed already, as a guard). Two existing tests that expected once-only firing now use a window before the first repeat. `src/game` focused run: 1450 passed; `npx tsc -b` passes. Not yet run: `npm run bench`, `npm run test:mutation:diff` for `marks.ts`; the step stays `pending` until they pass. `npm run verify` then failed five tests that still assumed once-only firing: `draftPreview.test.ts` (once-only marks) and four `study-game-parity.test.ts` marks cases. They now compare only the first cycle (the study window and the draft preview record one cycle; the game repeats), using `effectiveMarkPeriods` for the cut in the parity test; the old once-only expectations no longer hold, so two `marked-attack.test.ts` windows were shortened (each keeps a new assertion at its original window that the marks repeat), and the preview and parity tests now check the first cycle plus that later game volleys equal the first cycle's shifted by the engine's cycle period. The draft preview itself does not repeat unperioded marks; that is outside this plan's scope. Review gates: the mutant `cycle >= derived` in `marks.ts` was equivalent (equal cycles assign the same value), so the running maximum is now `Math.max` in a new allocation-free `derivedMarkPeriod` (`effectiveMarkPeriods` uses it). Bench `queen-densest-phase`: 14.8 ms (main) to 51.9 ms (head) was mostly per-tick allocation (`flat()`, `map`, spread) in `fireMarkedVolleys`; the simulation now calls `derivedMarkPeriod` only for attacks without an authored period, which brought it to about 22.6 ms. A control run with repeating switched off measured about 16.2 ms, so the remaining ~6 ms (+50%) is the inherent cost of the Queen firing for the whole phase as specified; not tuned or loosened.

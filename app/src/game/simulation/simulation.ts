@@ -39,7 +39,7 @@ import {
   shardOverlapsPlayer,
 } from "./projectiles";
 import { advanceBomb, createBomb } from "./bombs";
-import { markedVolleysBetween } from "./marks";
+import { derivedMarkPeriod, markedVolleysBetween } from "./marks";
 import { resolveBearings, scatterDrawCount } from "./patterns";
 import {
   DEFAULT_DEBUG_SETTINGS,
@@ -958,8 +958,16 @@ function fireMarkedVolleys(
 ): void {
   const marked = clock.marks!;
   const offsetSeconds = state.elapsedSeconds - marked.entrySeconds;
+  // Plan V30 D-30-6, D-30-7: every cycle shifts the segment's attacks together.
+  const periodSeconds =
+    attack.marks!.periodSeconds ??
+    derivedMarkPeriod(
+      activeAttacks(archetypeOf(state.config, enemy.archetypeId), enemy),
+    );
   const volleys = markedVolleysBetween(
-    attack.marks,
+    periodSeconds === undefined
+      ? attack.marks
+      : { ...attack.marks, periodSeconds },
     marked.throughOffsetSeconds,
     offsetSeconds,
   );

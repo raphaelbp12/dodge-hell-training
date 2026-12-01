@@ -68,7 +68,7 @@ Review gates:
 
 [Step prompts](plan/phase-108.md).
 
-- 108.1 - Derive The Cycle Length And Phase Period: pending. Dependencies: none.
+- 108.1 - Derive The Cycle Length And Phase Period: complete. Dependencies: none.
 - 108.2 - Repeat Marks From The Derived Period In The Simulation: pending. Dependencies: 108.1.
 
 ## Phase 109: Ship The Rules Change And Guard Phase 1
