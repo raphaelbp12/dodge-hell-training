@@ -555,3 +555,4 @@ The lockfile records installed dependency versions. The initial installation rep
 - [Original draft](first-draft.md): initial design intent.
 
 Implement one phase at a time with `/implement-phase <phase-id>`. Completing a phase does not automatically authorize later phases, a commit, or a push.
+test
