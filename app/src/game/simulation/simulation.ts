@@ -958,8 +958,9 @@ function fireMarkedVolleys(
 ): void {
   const marked = clock.marks!;
   const offsetSeconds = state.elapsedSeconds - marked.entrySeconds;
+  // Plan V30 D-30-6, D-30-7: the period was resolved at the segment's entry.
   const volleys = markedVolleysBetween(
-    attack.marks,
+    marked.resolved,
     marked.throughOffsetSeconds,
     offsetSeconds,
   );
