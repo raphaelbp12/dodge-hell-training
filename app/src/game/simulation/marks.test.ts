@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { markedVolleysBetween } from "./marks";
+import type { AttackMarks } from "../config/encounter";
+import { derivedMarkPeriod, markedVolleysBetween } from "./marks";
+import { effectiveMarkPeriods } from "./test-support";
 
 const offsets = (volleys: ReturnType<typeof markedVolleysBetween>) =>
   volleys.map((volley) => volley.offsetSeconds);
@@ -70,5 +72,121 @@ describe("markedVolleysBetween (plan V23 Q05-Q09)", () => {
       { offsetSeconds: 0.9, burstIndex: 0, shotIndex: 1 },
       { offsetSeconds: 1, burstIndex: 1, shotIndex: 0 },
     ]);
+  });
+});
+
+describe("effectiveMarkPeriods (plan V30 D-30-4 to D-30-9)", () => {
+  const ring = Array.from(
+    { length: 17 },
+    (_, index) => 0.067 + (index * 13) / 16,
+  );
+  const periodsOf = (...marks: (AttackMarks | undefined)[]) =>
+    effectiveMarkPeriods(marks.map((m) => ({ marks: m })));
+
+  test("a multi-mark attack's cycle is its last mark plus the average spacing", () => {
+    const periods = periodsOf({ bursts: ring.map((mark) => [mark]) });
+    expect(periods?.[0]).toBeCloseTo(13.067 + 13 / 16, 9);
+  });
+
+  test("the largest cycle wins across attacks", () => {
+    expect(periodsOf({ bursts: [[0], [2]] }, { bursts: [[0], [5]] })).toEqual([
+      10, 10,
+    ]);
+  });
+
+  test("a single-mark attack follows the period and adds none", () => {
+    expect(periodsOf({ bursts: [[1]] }, { bursts: [[0], [2]] })).toEqual([
+      4, 4,
+    ]);
+  });
+
+  test("an authored period is kept and left out of the maximum", () => {
+    expect(
+      periodsOf(
+        { bursts: [[0], [50]], periodSeconds: 7 },
+        { bursts: [[0], [2]] },
+      ),
+    ).toEqual([7, 4]);
+  });
+
+  test("an all-single-mark segment has no derived period", () => {
+    expect(periodsOf({ bursts: [[1]] }, { bursts: [[2]] })).toBeUndefined();
+  });
+
+  test("duplicate marks count in the flattened list", () => {
+    // flattened 0.033, 0.033, 1.033: 1.033 + (1.033 - 0.033) / 2
+    expect(periodsOf({ bursts: [[0.033, 0.033], [1.033]] })?.[0]).toBeCloseTo(
+      1.533,
+      3,
+    );
+  });
+
+  test("an attack without marks has no period", () => {
+    expect(periodsOf(undefined, { bursts: [[0], [2]] })).toEqual([
+      undefined,
+      4,
+    ]);
+  });
+});
+
+describe("marks edge cases (phase 108 mutants)", () => {
+  test("once-only marks keep the authored burst order without sorting", () => {
+    expect(
+      offsets(markedVolleysBetween({ bursts: [[2], [1]] }, -1, 10)),
+    ).toEqual([2, 1]);
+  });
+
+  test("a single-mark attack derives no period of its own", () => {
+    expect(derivedMarkPeriod([{ marks: { bursts: [[1]] } }])).toBeUndefined();
+    expect(
+      derivedMarkPeriod([
+        { marks: { bursts: [[1]] } },
+        { marks: { bursts: [[0], [2]] } },
+      ]),
+    ).toBe(4);
+  });
+});
+
+describe("non-positive periods never loop (phase 108)", () => {
+  test("marks all at 0 s derive no period", () => {
+    expect(
+      derivedMarkPeriod([{ marks: { bursts: [[0, 0]] } }]),
+    ).toBeUndefined();
+  });
+
+  test("a zero period fires the marks once and terminates", () => {
+    const marks: AttackMarks = { bursts: [[0, 0]], periodSeconds: 0 };
+    expect(markedVolleysBetween(marks, -1, 1)).toHaveLength(2);
+  });
+});
+
+describe("once-only marks never take the repeat path (phase 108 mutant)", () => {
+  const marks: AttackMarks = { bursts: [[1, 2], [4]] };
+  const list = (from: number, to: number) =>
+    markedVolleysBetween(marks, from, to).map((v) => [
+      v.offsetSeconds,
+      v.burstIndex,
+      v.shotIndex,
+    ]);
+
+  test("exact volleys for windows before, across, and after the marks", () => {
+    expect(list(-5, 0.5)).toEqual([]);
+    expect(list(-5, 10)).toEqual([
+      [1, 0, 0],
+      [2, 0, 1],
+      [4, 1, 0],
+    ]);
+    expect(list(1, 4)).toEqual([
+      [2, 0, 1],
+      [4, 1, 0],
+    ]);
+    expect(list(4, 100)).toEqual([]);
+    expect(list(50, 100)).toEqual([]);
+  });
+
+  test("no NaN offsets appear without a period", () => {
+    for (const v of markedVolleysBetween(marks, -5, 10)) {
+      expect(Number.isNaN(v.offsetSeconds)).toBe(false);
+    }
   });
 });
