@@ -167,3 +167,35 @@ test("the debug burst sliders do not move a marked volley (Q12)", () => {
   setDebugSettings(state, { ...DEFAULT_DEBUG_SETTINGS, godMode: true });
   expect(state.enemies[0].attackClocks[0]).toEqual(before);
 });
+
+test("a mark due on the step a health threshold ends the phase still fires (F100-1)", () => {
+  const config = {
+    ...ENCOUNTER_CONFIG,
+    archetypes: {
+      [PRIMARY.id]: {
+        ...PRIMARY,
+        health: { maxHealthHp: 100, progression: { kind: "none" as const } },
+        phases: [
+          { ...basePhase, attacks: [markedAttack("m", { bursts: [[1]] })] },
+          { ...basePhase, id: "q", enterAtHpFraction: 0.5, attacks: [] },
+        ],
+      },
+    },
+  };
+  validateEncounterConfig(config);
+  const state = createSimulation(config, 1);
+  const fullHealthHp = state.player.healthHp;
+  const idBeforeAnyVolley = state.nextShardId;
+  const lastStepBeforeMark = Math.round(1 / stepSeconds) - 1;
+  for (let step = 0; step < lastStepBeforeMark; step++) {
+    state.player.healthHp = fullHealthHp;
+    advanceSimulation(state, stepSeconds, idle);
+  }
+  expect(state.nextShardId).toBe(idBeforeAnyVolley);
+  // The next step reaches offset 1 and ends the phase on health in the same step.
+  state.enemies[0].healthHp = 50;
+  state.player.healthHp = fullHealthHp;
+  advanceSimulation(state, stepSeconds, idle);
+  expect(state.enemies[0].phaseIndex).toBe(1);
+  expect(state.nextShardId).toBeGreaterThan(idBeforeAnyVolley);
+});

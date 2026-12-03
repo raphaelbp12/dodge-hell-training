@@ -36,7 +36,7 @@ Added `weapon` to `encounter.player` (there is no separate class config), `WEAPO
 
 ### Step 110.3 - Hit Zone Geometry And Overlap
 
-Status: pending. Dependencies: 110.2.
+Status: complete. Dependencies: 110.2.
 
 **Implementation prompt**
 
@@ -52,7 +52,7 @@ Added `weaponHitZone` and `weaponHitZoneOverlapsBody` to `geometry.ts`, tested i
 
 ### Step 110.4 - Damage Step With Aim Input
 
-Status: pending. Dependencies: 110.3.
+Status: complete. Dependencies: 110.3.
 
 **Implementation prompt**
 

@@ -236,6 +236,17 @@ test("entry happens at exactly the threshold, not one step late", () => {
   expect(state.enemies[0].phaseIndex).toBe(1);
 });
 
+test("health exactly at the next phase's fraction advances, and just above it does not", () => {
+  const above = createSimulation(threePhaseConfig(), TEST_SEED);
+  above.enemies[0].healthHp = 50 + 1e-6;
+  runTicksUnaimed(above, 1);
+  expect(above.enemies[0].phaseIndex).toBe(0);
+  const exact = createSimulation(threePhaseConfig(), TEST_SEED);
+  exact.enemies[0].healthHp = 50;
+  runTicksUnaimed(exact, 1);
+  expect(exact.enemies[0].phaseIndex).toBe(1);
+});
+
 test("a single step crossing two thresholds lands in the later phase with both entries' effects applied", () => {
   // A very high drain rate so one 1/60s fixed step crosses both the 0.5 and
   // 0.2 thresholds at once.
