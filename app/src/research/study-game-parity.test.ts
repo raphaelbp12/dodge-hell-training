@@ -45,7 +45,7 @@ function markedOffsets(track: AttackTrack): Readonly<{ spanSeconds: number; offs
 }
 
 /**
- * The attack's volleys in a god-mode, progression-paused drill of its phase
+ * The attack's volleys in a god-mode, unaimed drill of its phase
  * (its sub-phase forced active), as seconds after the attack clock's segment
  * entry, until `spanSeconds` pass or the clock is re-entered, with the
  * engine's cycle period for the attack. Plan V30 repeats the marks every cycle;
@@ -54,7 +54,7 @@ function markedOffsets(track: AttackTrack): Readonly<{ spanSeconds: number; offs
 function gameOffsets(track: AttackTrack, spanSeconds: number): Readonly<{ offsets: number[]; cycleSeconds: number }> {
   const phaseIndex = archetype.phases.findIndex((phase) => phase.id === track.location.phaseId);
   const state = createSimulation(config, 1, { drill: { phaseIndices: [phaseIndex], loop: false } });
-  setDebugSettings(state, { ...DEFAULT_DEBUG_SETTINGS, godMode: true, pauseProgression: true });
+  setDebugSettings(state, { ...DEFAULT_DEBUG_SETTINGS, godMode: true });
   const enemy = state.enemies.find((candidate) => candidate.archetypeId === archetype.id)!;
   const subIndex =
     archetype.phases[phaseIndex].subPhases?.findIndex((sub) => sub.id === track.location.subPhaseId) ?? -1;

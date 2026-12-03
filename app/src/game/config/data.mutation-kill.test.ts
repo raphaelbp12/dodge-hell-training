@@ -691,14 +691,7 @@ describe("validateArchetypes", () => {
     expect(one([phase()])).not.toHaveProperty("initialHeadingDegrees");
   });
 
-  test("keeps a real progression and a null one on a phase", () => {
-    const withProgression = one([
-      phase({ progression: { kind: "simulated-dps", hpPerSecond: 3 } }),
-    ]);
-    expect(withProgression.phases[0].progression).toEqual({
-      kind: "simulated-dps",
-      hpPerSecond: 3,
-    });
+  test("keeps a none progression and a null one on a phase", () => {
     expect(one([phase()]).phases[0].progression).toBeNull();
     const none = one([phase({ progression: { kind: "none" } })]);
     expect(none.phases[0].progression).toEqual({ kind: "none" });

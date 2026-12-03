@@ -1,4 +1,4 @@
-import { archetypeOf, resolveProgression } from "../config/encounter";
+import { archetypeOf } from "../config/encounter";
 import { nextDrillPhaseIndex } from "../config/drill";
 import type {
   AttackMarks,
@@ -335,9 +335,8 @@ function tryAdvancePhase(
       state.phase = "cleared";
       return false;
     }
-    // `applyProgression` sets "cleared" for any enemy at zero health. Only the
-    // primary's own health-zero exit is the drill loop boundary; a minion's
-    // clear must survive the primary's jump.
+    // `applyWeaponDamage` sets "cleared" when the primary reaches zero health;
+    // that health-zero exit is the drill loop boundary, so the jump undoes it.
     const primaryHealthReachedZero = enemy.healthHp === 0;
     enterDrillPhase(state, enemy, archetype, nextDrillIndex);
     if (primaryHealthReachedZero && state.phase === "cleared")
@@ -390,7 +389,7 @@ export function forceNextSubPhase(
 }
 
 /**
- * Evaluated once per fixed step, after the progression drain (K09). Loops so
+ * Evaluated once per fixed step, after the weapon damage step (K09). Loops so
  * a single high-drain step can cross more than one threshold, applying every
  * crossed phase's entry effects in turn. Progression is monotonic: this never
  * re-enters the current phase or returns to an earlier one. Sub-phase cycling
@@ -404,32 +403,5 @@ export function applyPhaseTransitions(state: SimulationState): void {
     let advancedSubPhase = true;
     while (advancedSubPhase)
       advancedSubPhase = tryAdvanceSubPhase(state, enemy, archetype);
-  }
-}
-
-/**
- * Drains every enemy's simulated-dps progression by one fixed step, after
- * movement and before attacks (K01, K08). Sets `state.phase` to "cleared"
- * the step an enemy's health reaches zero, stopping the simulation the way
- * "ended" already does. K08: invulnerability blocks progression drain only -
- * the player cannot deal damage, so there is nothing else for it to block.
- */
-export function applyProgression(
-  state: SimulationState,
-  stepSeconds: number,
-): void {
-  for (const enemy of state.enemies) {
-    if (enemy.healthHp === null) continue;
-    if (state.elapsedSeconds < enemy.invulnerableUntilSeconds) continue;
-    if (state.debugSettings.pauseProgression) continue;
-    const archetype = archetypeOf(state.config, enemy.archetypeId);
-    const phase = currentPhaseOf(archetype, enemy);
-    const progression = resolveProgression(archetype, phase.progression);
-    if (progression.kind !== "simulated-dps") continue;
-    enemy.healthHp = Math.max(
-      0,
-      enemy.healthHp - progression.hpPerSecond * stepSeconds,
-    );
-    if (enemy.healthHp === 0) state.phase = "cleared";
   }
 }

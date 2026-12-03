@@ -531,6 +531,17 @@ for (const width of [1440, 390]) {
     await page.keyboard.up("d");
     const separation = await inspect(page);
     expect(separation.player.positionTiles.x).toBeLessThan(5.2);
+    // The player's health bar is hidden under god mode (plan V31 D-31-16) and
+    // debug enemies carry no health, so measure the bar with god mode off.
+    const godMode = page.getByRole("checkbox", {
+      name: "God mode",
+      exact: true,
+    });
+    await godMode.uncheck();
+    await expect
+      .poll(async () => (await inspect(page)).debugSettings.godMode)
+      .toBe(false);
+    await waitAnimationFrames(page, 3); // let the bar draw
     const matchingBodies = await page.locator("canvas").evaluate((canvas) => {
       const image = document.createElement("canvas");
       image.width = (canvas as HTMLCanvasElement).width;
@@ -580,6 +591,7 @@ for (const width of [1440, 390]) {
     }
     expect(matchingBodies.barGap).toBeGreaterThanOrEqual(5);
     expect(matchingBodies.barGap).toBeLessThanOrEqual(7);
+    await godMode.check();
     await page.screenshot({
       path: testInfo.outputPath(`selected-values-${width}.png`),
       fullPage: true,

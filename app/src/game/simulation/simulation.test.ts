@@ -266,7 +266,7 @@ test("arena-center chase reaches the exact center and ignores the player silhoue
 
 test("activates the selected v3 preset and eleven-volley first group atomically", () => {
   expect(ENCOUNTER_CONFIG.rulesVersion).toBe(
-    "crystal-worm-child-swarm-paladin-v7",
+    "crystal-worm-child-swarm-paladin-v9",
   );
   expect(ARENA_SHAPE.radiusTiles).toBe(19.2);
   expect(PRIMARY.spawnTiles).toEqual({ x: 0, y: -16.2 });
@@ -2421,4 +2421,31 @@ test("repositionPrimaryEnemy resolves the Crystal Worm's farthest-from-player ru
   expect(
     Math.hypot(primary.positionTiles.x, primary.positionTiles.y),
   ).toBeCloseTo(spawnRingRadiusTiles, 9);
+});
+
+// Covers: the dead-player guard in the shard-hit loop (reported as a mutation survivor in the owner's diff run).
+test("a second simultaneous shard cannot hit an already dead player, and the run stops after that step", () => {
+  const state = freshSimulation();
+  state.player.healthHp = 1;
+  state.shards.push(makeShard({ id: 1 }), makeShard({ id: 2 }));
+  const result = advanceSimulation(state, stepSeconds * 3, idle);
+  expect(state.player.healthHp).toBe(0);
+  expect(result.acceptedHits).toHaveLength(1);
+  expect(result.acceptedHits[0].shardId).toBe(1);
+  expect(state.hitsTaken).toBe(1);
+  expect(state.shards.find((shard) => shard.id === 2)?.hasHitPlayer).toBe(false);
+  expect(result.stepsExecuted).toBe(1);
+  expect(result.discardedSeconds).toBeCloseTo(stepSeconds * 2, 9);
+  expect(state.accumulatorSeconds).toBe(0);
+});
+
+// Covers: the dead-player guard in the shard-hit loop (reported as a mutation survivor in the owner's diff run).
+test("a shard reaching a player already at zero health is not an accepted hit", () => {
+  const state = freshSimulation();
+  state.player.healthHp = 0;
+  state.shards.push(makeShard({ id: 1 }));
+  const result = advanceSimulation(state, stepSeconds, idle);
+  expect(result.acceptedHits).toEqual([]);
+  expect(state.hitsTaken).toBe(0);
+  expect(state.shards.find((shard) => shard.id === 1)?.hasHitPlayer).toBe(false);
 });

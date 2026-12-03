@@ -4,7 +4,7 @@
 
 ### Step 112.1 - Shared Health Bar Helper
 
-Status: pending. Dependencies: phase 110.
+Status: complete. Dependencies: phase 110.
 
 **Implementation prompt**
 
@@ -14,9 +14,13 @@ Extract the player bar drawing in `app/src/game/phaser/encounter.ts` (`drawEntit
 
 **Acceptance:** focused tests and `npx tsc -b` pass; the player's bar looks unchanged.
 
+**Execution and verification**
+
+Added `app/src/game/phaser/health-bar.ts` (pure `healthBarLayout`: fill ratio clamped to 0..1, no layout when hidden or HP is not defined, centred rectangles one gap below the body bottom) and a private `drawHealthBar` in `encounter.ts` that positions the graphics at the anchor and counter-rotates it (D-24-6). The player's bar uses it, hidden only while `debugSettings.godMode` is on (D-31-16). Checks: `health-bar.test.ts` failed first (module missing), then passed; `npx tsc -b` and `npx oxlint` on the changed files pass. Criteria: focused tests and tsc pass (met). "The player's bar looks unchanged": by-eye check not performed; the layout reproduces the previous rectangles and constants. By-eye check recorded for the owner; every other criterion met.
+
 ### Step 112.2 - Enemy Health Bars
 
-Status: pending. Dependencies: 112.1.
+Status: complete. Dependencies: 112.1.
 
 **Implementation prompt**
 
@@ -26,9 +30,13 @@ Draw one bar below every enemy that has `healthHp` and `maxHealthHp`, always vis
 
 **Acceptance:** focused tests and `npx tsc -b` pass; `npm run verify` passes.
 
+**Execution and verification**
+
+`enemyHealthBarLayout` (same file) hides the bar while `elapsedSeconds < invulnerableUntilSeconds` and draws none without `healthHp`/`maxHealthHp`; `drawEntities` keeps one reusable `Graphics` per enemy and draws each through the shared helper with the player's presentation constants, no new styling constants. Checks: `health-bar.test.ts` (enemy cases failed first with the module missing, then passed); `npx tsc -b` pass. `npm run verify` passes at branch level; non-soak browser suite passed (52 specs).
+
 ### Step 112.3 - Mouse Aim And Hit Zone Drawing
 
-Status: pending. Dependencies: phase 110.
+Status: complete. Dependencies: phase 110.
 
 **Implementation prompt**
 
@@ -37,3 +45,7 @@ Enable pointer input for aim in the scene config, convert the pointer's screen p
 **Focused checks:** a failing-first test on the pure conversion covers a pointer right, below and left of the player at camera rotations of 0, 90 and 180 degrees; the draw geometry equals the simulation's rectangle for the same angle.
 
 **Acceptance:** focused tests and `npx tsc -b` pass; `npm run verify` passes; the `verifier` runs the full non-soak browser suite and fixes affected specs to the recorded behaviour; no new Playwright spec.
+
+**Execution and verification**
+
+Added `camera-aim.ts` (`pointerAimRadians`, pointer offset from the player turned by the camera angle with `cameraRelativeMovement`, `null` on the player's exact position), `hit-zone-drawing.ts` (`weaponZonePixels`, the simulation's `weaponHitZone` corners times `pixelsPerTile`) and in `encounter.ts`: scene input `mouse: true`, a `pointermove` listener (removed in `dispose`), `aimRadians` passed to `session.advance` every step (`null` before the first pointer movement), and a translucent `Graphics` zone drawn while playing. One new presentation constant, `weaponZone` (the player's colour at alpha 0.35, no art), since the plan gives no value. Checks: `camera-aim.test.ts` failed first (modules missing), then passed; `npx tsc -b` pass. `npm run verify` passes; the non-soak browser suite passed (52 specs; one spec in `app/tests/app.spec.ts` was adapted because the player's bar is hidden in god mode, D-31-16); the browser suite result is reported by the developer run, log not in the branch. By-eye check of the zone: not performed, recorded for the owner. No new Playwright spec (D-31-15).

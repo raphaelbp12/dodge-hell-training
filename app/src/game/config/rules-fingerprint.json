@@ -1,10 +1,10 @@
 {
   "crystal-worm": {
-    "rulesVersion": "crystal-worm-child-swarm-paladin-v7",
-    "sha256": "88b130ebc87956bf932c2daa8a1ca6c7b6bd06eb103e472a2e120672865dbe96"
+    "rulesVersion": "crystal-worm-child-swarm-paladin-v9",
+    "sha256": "1629282cc8c2bb1f59e10ffb82694e86cfa584678a079cb88ea27fd97919bff2"
   },
   "killer-bee-queen": {
-    "rulesVersion": "killer-bee-queen-nest-paladin-v15",
-    "sha256": "eda014950d83ceb68a2c87fb14ea7ffe36814cae8c66c2c01a0ee99564f29aae"
+    "rulesVersion": "killer-bee-queen-nest-paladin-v17",
+    "sha256": "dfb466681e4b11f24bd8aa162a9f4adba0813f6403d079a3a99635a3698dbef2"
   }
 }

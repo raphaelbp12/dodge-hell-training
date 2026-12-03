@@ -47,6 +47,8 @@ Rules for this register:
 
 **What.** A player weapon, projectiles, damage, fire rate, and the ability slot.
 
+**Promoted narrowly (plan V31, D-31-1).** Only the weapon hit zone that deals damage per second shipped under plan V31. Projectiles, fire rate, abilities and the stat surface remain deferred.
+
 **Why deferred.** Excluded from the vertical slice since the original draft: "The character won't attack in this first version." The training goal is dodging, and every phase of this boss can be practised without attacking.
 
 **Blocked on.** An explicit decision to widen the project's goal. This is the single largest scope change available and would pull in weapon and ability tuning, DPS modelling and a much larger stat surface.
@@ -500,6 +502,8 @@ Rules for this register:
 **Why deferred.** Plan V31 (D-31-9) authors only the sword, the paladin's weapon; the weapon block is data, so another type is a new entry rather than new code.
 
 **Blocked on.** A second playable class, and the user's values for each weapon's length and DPS.
+
+**Reference ranges (game documentation, recorded 2026-12-03, not implemented).** Swords (Warrior, Knight, Paladin) 3.5 tiles, shipped for the Paladin at the owner's request; staves 8.55, wands 9, daggers 5.6, bows 7.04, katana 4.75 tiles. DPS values are still unknown.
 
 **Fidelity gap this leaves.** Only the paladin's close-range sword can be practised; ranged weapons change how a player positions against a boss.
 

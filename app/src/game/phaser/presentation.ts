@@ -58,6 +58,11 @@ export const presentation = {
     empty: hexToNumber(palette.health.empty),
     border: hexToNumber(palette.health.border),
   },
+  // Translucent weapon hit zone (plan V31 D-31-14): the player's colour, no art.
+  weaponZone: {
+    color: hexToNumber(palette.entity.player),
+    alpha: 0.35,
+  },
   conditionChip: {
     gapAboveHealthBarCssPixels: 4,
     gapBetweenCssPixels: 3,

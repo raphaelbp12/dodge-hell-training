@@ -855,3 +855,42 @@ export function pursueBody(
     y: startPositionTiles.y + direction.y * travelTiles,
   };
 }
+
+/**
+ * The weapon hit zone as an oriented rectangle (plan V31 D-31-6, D-31-7). It
+ * starts at the player centre, which is also the rotation pivot, and extends
+ * `lengthTiles` along `aimRadians`; `widthTiles` is split evenly across the
+ * aim axis. Returns the four corners in a consistent winding.
+ */
+export function weaponHitZone(
+  centerTiles: Vector2,
+  aimRadians: number,
+  lengthTiles: number,
+  widthTiles: number,
+): Vector2[] {
+  const cos = Math.cos(aimRadians);
+  const sin = Math.sin(aimRadians);
+  const half = widthTiles / 2;
+  return [
+    [0, -half],
+    [lengthTiles, -half],
+    [lengthTiles, half],
+    [0, half],
+  ].map(([along, across]) => ({
+    x: centerTiles.x + along * cos - across * sin,
+    y: centerTiles.y + along * sin + across * cos,
+  }));
+}
+
+/** Whether the hit zone overlaps an enemy's world-space convex body; touching counts. */
+export function weaponHitZoneOverlapsBody(
+  zoneVerticesTiles: readonly Vector2[],
+  bodyWorldVerticesTiles: readonly Vector2[],
+): boolean {
+  return sweptConvexOverlap(
+    zoneVerticesTiles,
+    originTiles,
+    bodyWorldVerticesTiles,
+    originTiles,
+  );
+}
