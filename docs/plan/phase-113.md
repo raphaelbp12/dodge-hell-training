@@ -4,7 +4,7 @@
 
 ### Step 113.1 - Manual Trigger And Per-Attempt Artifact
 
-Status: complete. Dependencies: none.
+Status: pending. Dependencies: none.
 
 **Implementation prompt**
 
