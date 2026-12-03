@@ -4,7 +4,7 @@
 
 ### Step 113.1 - Manual Trigger And Per-Attempt Artifact
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -14,9 +14,16 @@ In `.github/workflows/pages.yml` (D-33-1, D-33-2): add `workflow_dispatch:` to t
 
 **Acceptance:** the YAML parses; the checks above hold; only `pages.yml` changes in this step. After the change is merged: the run it starts publishes the site, and a manual run on `main` and a re-run of a failed or cancelled deploy are recorded as performed or blocked (D-33-4).
 
+**Execution and verification**
+
+Changed `.github/workflows/pages.yml` only: `workflow_dispatch:` added to `on`; the `deploy` `if` is now `(github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'`; `actions/upload-pages-artifact` has `name: github-pages-${{ github.run_attempt }}` and `actions/deploy-pages` has `artifact_name` of the same value; the header comment says a deploy can be started by hand. Check: a local Python YAML parse showed `on` with `pull_request`, `workflow_dispatch` and `push`, the same per-attempt name on both steps, and the job list unchanged (`checks`, `audit`, `bench`, `build`, `browser`, `deploy`). The `if` is false for `pull_request` by its form (both clauses need push or dispatch). No npm gate or browser test ran (workflow and doc change only).
+
+- YAML parses; checks above hold; only `pages.yml` changed in this step: met.
+- After merge: the run the merge starts publishes the site; a manual run on `main`; a re-run of a failed or cancelled deploy: not performed yet (pending merge), per D-33-4.
+
 ### Step 113.2 - Document The Deploy Options
 
-Status: pending. Dependencies: 113.1.
+Status: complete. Dependencies: 113.1.
 
 **Implementation prompt**
 
@@ -25,3 +32,9 @@ Add one sentence to `docs/quality-gates.md`, next to the Pages checks, saying th
 **Focused checks:** none beyond reading the diff.
 
 **Acceptance:** one added sentence, no other change.
+
+**Execution and verification**
+
+Added one sentence to `docs/quality-gates.md`, after the paragraph on doc-only pull requests; nothing else changed. Read in the diff.
+
+- One added sentence, no other change: met.
