@@ -23,7 +23,7 @@ Changed `.github/workflows/pages.yml` only: `workflow_dispatch:` added to `on`; 
 
 ### Step 113.2 - Document The Deploy Options
 
-Status: complete. Dependencies: 113.1.
+Status: pending. Dependencies: 113.1.
 
 **Implementation prompt**
 

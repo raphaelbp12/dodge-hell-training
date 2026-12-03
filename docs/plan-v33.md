@@ -64,6 +64,6 @@ Review gates:
 [Step prompts](plan/phase-113.md).
 
 - 113.1 - Manual Trigger And Per-Attempt Artifact: pending. Dependencies: none.
-- 113.2 - Document The Deploy Options: complete. Dependencies: 113.1.
+- 113.2 - Document The Deploy Options: pending. Dependencies: 113.1.
 
 Outcome: `pages.yml` can be started by hand on `main` and uploads a per-attempt Pages artifact so a failed deploy can be re-run; `docs/quality-gates.md` says so. The post-merge checks (publish, manual run, re-run) are not performed yet.
