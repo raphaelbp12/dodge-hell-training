@@ -48,7 +48,7 @@ Add pure functions under `app/src/game/simulation/` (extending `geometry.ts` whe
 
 **Execution and verification**
 
-Added `weaponHitZone` and `weaponHitZoneOverlapsBody` to `geometry.ts`, tested in `hit-zone.test.ts` (seen failing first, now 10 pass); `npx tsc -b` passes. Bench gate and mutation diff: see below. Verification at branch level: `npm run verify` passes; bench gate passed (5 rounds vs origin/main, worst +3.2% on queen-densest-phase, threshold 20%); non-soak browser suite passed (52 specs); mutation diff run by the owner (batch1 data/encounter/geometry/phases 95.4%, batch2 simulation 96.2%): survivors on this branch's changed lines were killed with new tests, the remaining survivors are on unchanged lines and `simulation.ts:1187` is equivalent.
+Added `weaponHitZone` and `weaponHitZoneOverlapsBody` to `geometry.ts`, tested in `hit-zone.test.ts` (seen failing first, now 10 pass); `npx tsc -b` passes. Branch-level verification is recorded in 110.4.
 
 ### Step 110.4 - Damage Step With Aim Input
 
@@ -64,4 +64,4 @@ Add `aimRadians: number | null` to the fixed-step input. Each step, when it is n
 
 **Execution and verification**
 
-Added optional `aimRadians` to `SimulationInput` and `applyWeaponDamage` in `simulation.ts`, run before `applyProgression`; tested in `weapon-damage.test.ts` (3 of 8 seen failing first, the rest assert absence of damage). Focused tests and `npx tsc -b` pass.  Bench and mutation diff: Verification at branch level: `npm run verify` passes; bench gate passed (5 rounds vs origin/main, worst +3.2% on queen-densest-phase, threshold 20%); non-soak browser suite passed (52 specs); mutation diff run by the owner (batch1 data/encounter/geometry/phases 95.4%, batch2 simulation 96.2%): survivors on this branch's changed lines were killed with new tests, the remaining survivors are on unchanged lines and `simulation.ts:1187` is equivalent.
+Added optional `aimRadians` to `SimulationInput` and `applyWeaponDamage` in `simulation.ts`, run before `applyProgression`; tested in `weapon-damage.test.ts` (3 of 8 seen failing first, the rest assert absence of damage). Focused tests and `npx tsc -b` pass. Verification at branch level: `npm run verify` passes. Reported by the developer run, log not in the branch: bench gate passed (5 rounds vs origin/main, worst +3.2% on queen-densest-phase, threshold 20%) and the non-soak browser suite passed (52 specs). The owner ran the mutation diff (reported in the issue comment 01a23afa on SAFE-29: batch1 95.4%, batch2 96.2%).

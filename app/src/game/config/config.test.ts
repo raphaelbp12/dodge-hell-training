@@ -955,7 +955,7 @@ test("the Killer Bee Queen is the default selection and spawns exactly one enemy
   const queenConfig = encounterConfigOf("killer-bee-queen");
   expect(queenConfig.spawns.maxConcurrent).toBe(1);
   expect(queenConfig.spawns.everySeconds).toBeNull();
-  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v15");
+  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v16");
   const state = createSimulation(queenConfig, 1);
   expect(state.enemies).toHaveLength(1);
   const idle = { north: false, south: false, east: false, west: false };
@@ -971,7 +971,7 @@ test("the Killer Bee Queen is the default selection and spawns exactly one enemy
 // from the new rules version's best.
 test("older Killer Bee Queen attempt records are retained but excluded from the v13 best", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
-  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v15");
+  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v16");
   const records = [
     {
       id: "a",
@@ -1070,7 +1070,8 @@ test("the Killer Bee Queen's eight phases carry phases 1, 3, 4, 6 and 8's attack
   const enemy = state.enemies[0];
   // Plan V31 D-31-2 removed phase 7's 195 HP/s override, so the weapon's
   // 375 HP/s applies throughout and phase 8's entry moved earlier, from
-  // 409.98 s to about 358.92 s (measured 2026-12-01 on the shipped data).
+  // 409.98 s to about 358.92 s (measured 2026-12-01 on the shipped data);
+  // the owner accepted this shorter pacing (D-31-20).
   // Plan V23 Q13, Q22: every observed segment's telegraph, invulnerable time
   // and sub-phase duration are the study's measured medians, so every entry
   // after phase 1 moves; measured 2026-11-19 on the shipped data.
@@ -1868,10 +1869,9 @@ test("the Killer Bee Queen's phase 7 new projectiles match their cited rows", ()
   );
 });
 
-// Step 23.9: phase 7's progression override is the encounter's own 375 HP/s
-// minus the three Beehemoths healing the Queen 600 HP each every 10
-// seconds (180 HP/s total), cited to the source's phase 7 Quantitative
-// Facts row - a progression override, not new machinery.
+// Step 23.9 gave phase 7 a 195 HP/s override (375 HP/s minus the three
+// Beehemoths' healing). Plan V31 D-31-2 removed it, and the owner accepted
+// that this shortens the fight; this test guards that the override is gone.
 test("the Killer Bee Queen's phase 7 has no rate override and drains at the weapon's 375 HP per second", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const archetype = primaryArchetype(queenConfig);
@@ -2143,64 +2143,60 @@ test("the live collision-part bound is the shard bound times the largest compoun
 // time or batched up to `maxStepsPerUpdate`, mirroring the Crystal Worm's
 // own cross-rate equivalence test in simulation.test.ts.
 test("the Killer Bee Queen's full fight is deterministic across frame rates and step batching", () => {
-  // Four full fights (~400s of simulated time each) run here sequentially.
-  // The input is a function of simulation time only: a fixed player position
-  // and an outward aim run the weapon path inside every fixed step, and HP is driven
-  // directly on every eighth fixed step (the common boundary of 1/30 s,
-  // 1/120 s, one-step and maxStepsPerUpdate-step frames), as the other
-  // full-fight tests do, since a weapon that reached her would also hit her minions and end the run early.
+  // Four full fights (~400s of simulated time each) run here sequentially,
+  // and each drains the Queen through the real weapon path in
+  // `advanceSimulation`, crossing every HP gate. The input is a function of
+  // simulation time only. The player stands on the Queen's position and the
+  // aim turns by a fixed angle, both set on every eighth fixed step (the
+  // common boundary of 1/30 s, 1/120 s, one-step and maxStepsPerUpdate-step
+  // frames). The reference run (one step per frame) records the player
+  // position per boundary; the other frame rates replay that table, so no
+  // run reads its own state to decide its input.
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const stepSeconds = queenConfig.simulation.fixedStepSeconds;
   const driveEvery = 8;
-  const runToCleared = (frameSeconds: number) => {
+  const aimTurnRadiansPerBoundary = 0.5;
+  type PlayerPositions = Map<number, { x: number; y: number }>;
+  const runToCleared = (frameSeconds: number, positions: PlayerPositions) => {
+    const recording = positions.size === 0;
     const state = createSimulation(queenConfig, 1);
     state.debugSettings = { ...state.debugSettings, godMode: true };
-    state.player.positionTiles = { x: 3.5, y: 3.5 };
-    const input = {
-      north: false,
-      south: false,
-      east: false,
-      west: false,
-      aimRadians: Math.PI / 4,
-    };
+    const input = { north: false, south: false, east: false, west: false, aimRadians: 0 as number };
     let lastDrivenIndex = -1;
     for (let frame = 0; frame < 400_000 && state.phase === "playing"; frame++) {
       const stepIndex = Math.round(state.elapsedSeconds / stepSeconds);
       if (stepIndex % driveEvery === 0 && stepIndex !== lastDrivenIndex) {
         lastDrivenIndex = stepIndex;
-        const [enemy, ...minions] = state.enemies;
-        // The weapon also reaches the minions that chase the player; restore
-        // them so only the driven HP of the primary ends the run.
-        for (const minion of minions)
+        const boundary = stepIndex / driveEvery;
+        if (recording) positions.set(boundary, { ...state.enemies[0].positionTiles });
+        const position = positions.get(boundary);
+        if (position === undefined) throw new Error(`no recorded position for boundary ${boundary}`);
+        state.player.positionTiles = { ...position };
+        input.aimRadians = boundary * aimTurnRadiansPerBoundary;
+        // HP is set here only to keep the weapon from ending the run early:
+        // it also reaches the minions standing near the Queen, and any enemy
+        // at 0 HP clears the run, so their HP is restored to full on each
+        // boundary. The Queen's HP is never touched.
+        for (const minion of state.enemies.slice(1))
           if (minion.healthHp !== null)
             minion.healthHp =
               queenConfig.archetypes[minion.archetypeId].health?.maxHealthHp ??
               minion.healthHp;
-        if (
-          enemy.healthHp !== null &&
-          state.elapsedSeconds >= enemy.invulnerableUntilSeconds
-        ) {
-          enemy.healthHp = Math.max(
-            0,
-            enemy.healthHp -
-              state.config.player.weapon.dpsHpPerSecond * stepSeconds * driveEvery,
-          );
-          if (enemy.healthHp === 0) state.phase = "cleared";
-        }
       }
       advanceSimulation(state, frameSeconds, input);
     }
     expect(state.phase).toBe("cleared");
     return state;
   };
-  const reference = runToCleared(stepSeconds);
+  const positions: PlayerPositions = new Map();
+  const reference = runToCleared(stepSeconds, positions);
   expect(reference.elapsedSeconds).toBeGreaterThan(300);
   for (const frameSeconds of [
     1 / 30,
     1 / 120,
     queenConfig.simulation.maxStepsPerUpdate * stepSeconds,
   ])
-    expect(runToCleared(frameSeconds)).toEqual(reference);
+    expect(runToCleared(frameSeconds, positions)).toEqual(reference);
 }, 120_000);
 
 test("the Killer Bee Queen's phases are deterministic across frame rates and step batching", () => {
@@ -2417,7 +2413,8 @@ test("every phase-3 attack cites the tagged video observation", () => {
 // sub-phase duration from the solo-nest study, which moved the length to
 // 449.55 s (measured 2026-11-19); attack timing still never governs it.
 // Plan V31 D-31-2 removed phase 7's 195 HP/s override, which moved it to
-// 398.47 s (measured 2026-12-01).
+// 398.47 s (measured 2026-12-01). The owner accepted the shorter pacing
+// (D-31-20: HP and gates unchanged, pacing shortened).
 test("the Killer Bee Queen's full fight length follows only the progression and its measured overheads", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const state = createSimulation(queenConfig, 1);

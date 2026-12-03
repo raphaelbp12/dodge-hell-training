@@ -2460,7 +2460,7 @@
     },
     {
       "id": "phase-7-beehemoths",
-      "comment": "Source: swells in size and reverts to colour attacks with Beehemoth escorts - yellow stays central, red circles slowly, blue chases. Plan V31 D-31-2 removed the former progression override of 195 HP/s (the encounter's 375 HP/s minus 180 HP/s (3 Beehemoths healing 600 HP each every 10s at the <5-player rate, killer-bee-queen-source.md phase 7 Quantitative Facts row); the Beehemoths' own 7,500 HP self-heal has no referent since they are not damageable, and is omitted (D06 covers the group-size healing tiers)); the weapon now deals one rate in every phase. Armored windows are not modelled.",
+      "comment": "Source: swells in size and reverts to colour attacks with Beehemoth escorts - yellow stays central, red circles slowly, blue chases. Plan V31 D-31-2 removed the former progression override of 195 HP/s (the encounter's 375 HP/s minus 180 HP/s (3 Beehemoths healing 600 HP each every 10s at the <5-player rate, killer-bee-queen-source.md phase 7 Quantitative Facts row); the Beehemoths' own 7,500 HP self-heal has no referent since they are not damageable, and is omitted (D06 covers the group-size healing tiers)); the weapon now deals one rate in every phase, which shortens the fight (phase 8 entry about 358.92 s instead of 409.98 s), accepted by the owner (D-31-20). Armored windows are not modelled.",
       "enterAtHpFraction": 0.25,
       "exitAfterSeconds": null,
       "telegraphSeconds": 2,
