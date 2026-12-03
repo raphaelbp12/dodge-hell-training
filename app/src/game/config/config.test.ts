@@ -226,7 +226,7 @@ test("the player body is the symmetric 5 x 7 body core", () => {
 });
 
 test("selected values are the normal scoring-eligible defaults", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-swarm-paladin-v9");
+  expect(RULES_VERSION).toBe("crystal-worm-child-swarm-paladin-v10");
   expect(DEFAULT_DEBUG_SETTINGS).toMatchObject(SELECTED_DEBUG_VALUES);
   expect(DEFAULT_DEBUG_SETTINGS.matchPlayerToHead).toBe(true);
   expect(
@@ -541,7 +541,7 @@ test.each([-1, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
 );
 
 test("encodes approved tuning and independent reversal/lifetime values with explicit units", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-swarm-paladin-v9");
+  expect(RULES_VERSION).toBe("crystal-worm-child-swarm-paladin-v10");
   expect(ENCOUNTER_CONFIG.rulesVersion).toBe(RULES_VERSION);
   expect(ENCOUNTER_CONFIG.arena).toEqual({
     shape: {
@@ -554,7 +554,7 @@ test("encodes approved tuning and independent reversal/lifetime values with expl
   expect(ENCOUNTER_CONFIG.player).toEqual({
     spawnTiles: { x: 0, y: 0 },
     verticesTiles: SYMMETRIC_BODY_TILES,
-    weapon: { type: "sword", lengthTiles: 3.5, dpsHpPerSecond: 375 },
+    weapon: { type: "sword", lengthTiles: 3.778, dpsHpPerSecond: 375 },
   });
   expect(Object.keys(ENCOUNTER_CONFIG.archetypes)).toEqual([
     "crystal-worm-child-head",
@@ -955,7 +955,7 @@ test("the Killer Bee Queen is the default selection and spawns exactly one enemy
   const queenConfig = encounterConfigOf("killer-bee-queen");
   expect(queenConfig.spawns.maxConcurrent).toBe(1);
   expect(queenConfig.spawns.everySeconds).toBeNull();
-  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v17");
+  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v18");
   const state = createSimulation(queenConfig, 1);
   expect(state.enemies).toHaveLength(1);
   const idle = { north: false, south: false, east: false, west: false };
@@ -971,7 +971,7 @@ test("the Killer Bee Queen is the default selection and spawns exactly one enemy
 // from the new rules version's best.
 test("older Killer Bee Queen attempt records are retained but excluded from the v13 best", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
-  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v17");
+  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v18");
   const records = [
     {
       id: "a",
@@ -1005,7 +1005,7 @@ test("older Killer Bee Queen attempt records are retained but excluded from the 
 });
 
 test("an older Crystal Worm v6 attempt record is retained but excluded from the v7 best", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-swarm-paladin-v9");
+  expect(RULES_VERSION).toBe("crystal-worm-child-swarm-paladin-v10");
   const records = [
     {
       id: "old",
