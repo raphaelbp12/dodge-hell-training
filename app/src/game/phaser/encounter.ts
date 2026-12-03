@@ -460,6 +460,7 @@ class EncounterScene extends Phaser.Scene {
         rotationSeconds,
       );
     }
+    // Intentional (D-31-4): the weapon is always on, so aim is passed every step regardless of `gameplayFocused`.
     const aimRadians = this.aimRadians();
     const result = this.session.advance(
       delta / presentation.millisecondsPerSecond,

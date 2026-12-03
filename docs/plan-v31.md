@@ -47,7 +47,7 @@ Stated as a delta against the current game (no new enemy, projectile or pattern 
 - **D-31-17. The `pauseProgression` debug setting is removed.** (Question 17a.)
 - **D-31-18. The loader rejects `simulated-dps` strictly.** Fixtures and tests that author it are updated in this plan. No compatibility code. (Question 18a.)
 - **D-31-19. Drill mode, the tagger preview and the parity tests are not adapted.** They run with no aim and deal no damage. Tests that relied on the drain damage enemies through the weapon path or set HP directly. No second damage path. (Question 19a.)
-- **D-31-20. The Queen's HP, gates and timers are unchanged.** Pace equals today's while the zone covers her body. (Question 20a.)
+- **D-31-20. The Queen's HP, gates and timers are unchanged; her pacing is shortened.** Her HP and HP gates are unchanged. Removing phase 7's 195 HP/s progression override (D-31-2) makes the weapon's 375 HP/s apply in every phase while the zone covers her body, so phase 8's entry moves from about 409.98 s to about 358.92 s and the whole fight from about 449.55 s to about 398.47 s. The owner accepted this shorter pacing. (Question 20a; acceptance recorded 2026-12-03.)
 
 ## Architecture
 

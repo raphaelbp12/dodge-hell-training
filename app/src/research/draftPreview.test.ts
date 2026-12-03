@@ -8,6 +8,7 @@ import {
   type AttackMarks,
   type EncounterConfig,
 } from "../game/config/encounter";
+import { effectiveMarkPeriods } from "../game/simulation/test-support";
 import { advanceSimulation, createSimulation, setDebugSettings } from "../game/simulation/simulation";
 import { previewAt, previewVolleysOf } from "./draftPreview";
 import type { AttackTrack, Mark, SegmentWindow, StudyV6 } from "./study";
@@ -173,11 +174,28 @@ describe("the preview and the game fire the same volleys (Q01)", () => {
       const windows = [window(0, 12, queen.archetypes[queen.primaryArchetypeId].phases[2].telegraphSeconds)];
       const config = oneMarkedAttackConfig(trackMarksOf(marked, windows)!);
       const step = config.simulation.fixedStepSeconds;
-      const real = simulatedVolleyTimes(config, 12);
+      const attacks = archetypeOf(config, config.primaryArchetypeId).phases[0].attacks;
+      const all = simulatedVolleyTimes(config, 12);
       const drawn = timesOf(previewVolleysOf(marked, windows, 12, 1e9));
+      if (periodSeconds !== undefined) {
+        // An authored period is unchanged by plan V30: the whole 12 s window still agrees.
+        expect(attacks[0].marks?.periodSeconds).toBe(periodSeconds);
+        expect(all.length).toBeGreaterThan(3);
+        expect(drawn.length).toBe(all.length);
+        drawn.forEach((time, index) => expect(Math.abs(all[index] - time)).toBeLessThanOrEqual(step));
+        return;
+      }
+      // Plan V30: the game repeats unperioded marks every derived cycle, while
+      // the draft preview shows the one cycle the study observed.
+      const cycleSeconds = effectiveMarkPeriods(attacks)![0]!;
+      const real = all.filter((time) => time < cycleSeconds);
+      const later = all.filter((time) => time >= cycleSeconds && time < 2 * cycleSeconds);
       expect(real.length).toBeGreaterThan(3);
       expect(drawn.length).toBe(real.length);
       drawn.forEach((time, index) => expect(Math.abs(real[index] - time)).toBeLessThanOrEqual(step));
+      // After the first cycle the game repeats it, one cycle period later.
+      expect(later.length).toBe(real.length);
+      later.forEach((time, index) => expect(Math.abs(time - (real[index] + cycleSeconds))).toBeLessThanOrEqual(step));
     });
   }
 });
