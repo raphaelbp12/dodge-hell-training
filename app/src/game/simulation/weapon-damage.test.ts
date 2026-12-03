@@ -98,6 +98,15 @@ test("an enemy at zero health is cleared and the run stops", () => {
   expect(state.phase).toBe("cleared");
 });
 
+test("an enemy already at zero health takes no further damage and is not cleared again", () => {
+  const { state, enemy } = setup();
+  enemy.healthHp = 0;
+  state.phase = "playing";
+  advanceSimulation(state, STEP, aimed(aimAt(state, enemy)));
+  expect(enemy.healthHp).toBe(0);
+  expect(state.phase).toBe("playing");
+});
+
 test("two overlapped enemies are both damaged", () => {
   const { state, enemy } = setup();
   const second: EnemyState = {

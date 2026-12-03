@@ -168,6 +168,7 @@ test("the debug burst sliders do not move a marked volley (Q12)", () => {
   expect(state.enemies[0].attackClocks[0]).toEqual(before);
 });
 
+// Kills the owner-reported mutation survivor on the marked-attack/phase-threshold ordering lines changed by this branch (F100-1).
 test("a mark due on the step a health threshold ends the phase still fires (F100-1)", () => {
   const config = {
     ...ENCOUNTER_CONFIG,

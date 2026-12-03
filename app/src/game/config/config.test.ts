@@ -64,7 +64,11 @@ function aimAtPrimary(state: ReturnType<typeof createSimulation>): SimulationInp
 function drainPrimary(state: ReturnType<typeof createSimulation>): SimulationInput {
   const enemy = state.enemies[0];
   const { fixedStepSeconds } = state.config.simulation;
-  if (enemy.healthHp !== null && state.elapsedSeconds + fixedStepSeconds >= enemy.invulnerableUntilSeconds) {
+  // The simulation advances the clock before the weapon step and skips the
+  // enemy while `elapsedSeconds < invulnerableUntilSeconds`; mirror that on the
+  // clock value the coming step will see.
+  const elapsedAtWeaponStep = state.elapsedSeconds + fixedStepSeconds;
+  if (enemy.healthHp !== null && !(elapsedAtWeaponStep < enemy.invulnerableUntilSeconds)) {
     enemy.healthHp = Math.max(
       0,
       enemy.healthHp - state.config.player.weapon.dpsHpPerSecond * fixedStepSeconds,
