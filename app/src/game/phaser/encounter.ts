@@ -679,7 +679,6 @@ class EncounterScene extends Phaser.Scene {
     }
   }
 
-  /** Draws one labelled chip per active-or-visible condition, below the health bar. */
   /** Shared bar drawing: positioned at `anchor` and counter-rotated so it stays upright (D-24-6, D-31-12). */
   private drawHealthBar(
     graphics: Phaser.GameObjects.Graphics,
@@ -721,6 +720,7 @@ class EncounterScene extends Phaser.Scene {
       );
   }
 
+  /** Draws one labelled chip per active-or-visible condition, below the health bar. */
   private drawConditionChips(
     player: typeof this.state.player,
     anchor: { x: number; y: number },

@@ -830,14 +830,6 @@ function advanceProjectiles(
 }
 
 /**
- * Resolves enemy contact damage (K17), once per fixed step, after enemy
- * movement and before shard advance. Unlike a shard's once-per-shard rule,
- * contact repeats on its cooldown for as long as the bodies overlap - that is
- * deliberate, not a bug to "fix" into once-only: it is the pressure a
- * charging minion applies. Uses the same swept-convex-overlap test as shards
- * so a fast enemy cannot tunnel through the player within one step.
- */
-/**
  * Plan V31 D-31-3 to D-31-5: while the aim is a finite angle, every enemy with
  * health that is not invulnerable and whose body overlaps the weapon hit zone
  * loses `dps x step`. At zero HP the run is cleared, as the former progression drain did.
@@ -872,6 +864,14 @@ function applyWeaponDamage(
   }
 }
 
+/**
+ * Resolves enemy contact damage (K17), once per fixed step, after enemy
+ * movement and before shard advance. Unlike a shard's once-per-shard rule,
+ * contact repeats on its cooldown for as long as the bodies overlap - that is
+ * deliberate, not a bug to "fix" into once-only: it is the pressure a
+ * charging minion applies. Uses the same swept-convex-overlap test as shards
+ * so a fast enemy cannot tunnel through the player within one step.
+ */
 function resolveEnemyContact(
   state: SimulationState,
   enemyStarts: ReadonlyMap<number, Vector2>,
@@ -1070,7 +1070,7 @@ function fireVolley(
 /**
  * Reads `state.phase` through an opaque call so TS does not keep narrowing
  * it to an earlier-checked literal across the fixed-step loop below, where
- * `applyProgression` can reassign it mid-iteration.
+ * the weapon step can reassign it mid-iteration.
  */
 function currentPhase(state: SimulationState): SimulationState["phase"] {
   return state.phase;

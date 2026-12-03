@@ -2423,6 +2423,7 @@ test("repositionPrimaryEnemy resolves the Crystal Worm's farthest-from-player ru
   ).toBeCloseTo(spawnRingRadiusTiles, 9);
 });
 
+// Kills the owner-reported mutation survivor on the dead-player guard in the shard-hit loop (simulation.ts, changed by this branch).
 test("a second simultaneous shard cannot hit an already dead player, and the run stops after that step", () => {
   const state = freshSimulation();
   state.player.healthHp = 1;
@@ -2438,6 +2439,7 @@ test("a second simultaneous shard cannot hit an already dead player, and the run
   expect(state.accumulatorSeconds).toBe(0);
 });
 
+// Kills the owner-reported mutation survivor on the dead-player guard in the shard-hit loop (simulation.ts, changed by this branch).
 test("a shard reaching a player already at zero health is not an accepted hit", () => {
   const state = freshSimulation();
   state.player.healthHp = 0;
