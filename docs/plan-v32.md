@@ -56,10 +56,10 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 114 | Lengthen The Sword To Reach 3.5 Tiles From The Body Edge | pending | none |
+| 114 | Lengthen The Sword To Reach 3.5 Tiles From The Body Edge | complete | none |
 
 ## Phase 114: Lengthen The Sword To Reach 3.5 Tiles From The Body Edge
 
 Steps live in [phase 114](plan/phase-114.md).
 
-- Step 114.1 - Sword Length 3.778 And Rules Version Bump: pending. Dependencies: none.
+- Step 114.1 - Sword Length 3.778 And Rules Version Bump: complete. Dependencies: none.

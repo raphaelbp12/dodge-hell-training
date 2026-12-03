@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { archetypeOf, encounterConfigOf } from "../config/encounter";
 import type { EnemyState, SimulationInput } from "../models";
+import { weaponHitZone } from "./geometry";
 import { advanceSimulation, createSimulation } from "./simulation";
 
 const config = encounterConfigOf("killer-bee-queen");
@@ -161,10 +162,19 @@ test("clearing the run ends the update after that step and discards the remainin
   expect(state.accumulatorSeconds).toBe(0);
 });
 
-// Owner-requested 2026-12-03: the game documentation gives swords a range of
-// 3.5 tiles. The zone starts at the player's centre and runs along the aim.
-test("the Paladin sword is 3.5 tiles and reaches a body edge 3.4 tiles away but not 3.6", () => {
-  expect(lengthTiles).toBe(3.5);
+// Plan V32 D-32-3 to D-32-5: the documented 3.5-tile reach is measured from the
+// body edge, so the zone (which starts at the player's centre) is 3.5 plus half
+// the 0.556-tile body width = 3.778 tiles.
+test("the sword is 3.778 tiles and its zone's far edge lies 3.778 tiles from the player centre", () => {
+  expect(lengthTiles).toBeCloseTo(3.778, 9);
+  const aim = Math.PI / 3;
+  const zone = weaponHitZone({ x: 0, y: 0 }, aim, lengthTiles, 1);
+  const farEdge = { x: (zone[1].x + zone[2].x) / 2, y: (zone[1].y + zone[2].y) / 2 };
+  expect(Math.hypot(farEdge.x, farEdge.y)).toBeCloseTo(3.778, 9);
+  expect(Math.atan2(farEdge.y, farEdge.x)).toBeCloseTo(aim, 9);
+});
+
+test("the Paladin sword reaches a body edge 3.7 tiles away but not 3.85", () => {
   const { state, enemy } = setup();
   const archetype = archetypeOf(config, enemy.archetypeId);
   const westEdge = enemy.positionTiles.x + Math.min(...archetype.verticesTiles.map((vertex) => vertex.x));
@@ -178,6 +188,6 @@ test("the Paladin sword is 3.5 tiles and reaches a body edge 3.4 tiles away but 
     return before - (target.healthHp as number);
   };
   expect(state.enemies[0]).toBe(enemy);
-  expect(hpAt(3.4)).toBeCloseTo(dpsHpPerSecond * STEP, 9);
-  expect(hpAt(3.6)).toBe(0);
+  expect(hpAt(3.7)).toBeCloseTo(dpsHpPerSecond * STEP, 9);
+  expect(hpAt(3.85)).toBe(0);
 });
