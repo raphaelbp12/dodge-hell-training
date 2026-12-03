@@ -16,7 +16,7 @@ One reference for every gate that raises trust in a change before it is committe
 | Simulated soak | `npm run test:soak:sim` | CI `Simulated Soak` check |
 | Browser soak | `PLAYWRIGHT_SOAK=1 npm run test:e2e -- --grep @soak` | CI Playwright `soak` job |
 
-A pull request that changes only `*.md` or `.claude/**` files runs the Pages checks as no-ops that report success, because branch protection requires each check by name and a required check that never runs would block the merge.
+A pull request that changes only `*.md` or `.claude/**` files runs the Pages checks as no-ops that report success, because branch protection requires each check by name and a required check that never runs would block the merge. A deploy can be started by hand from the Actions page on `main`, and a failed deploy can be re-run because each attempt uploads its own Pages artifact.
 
 ## Lint boundaries (A01)
 
