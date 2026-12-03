@@ -444,7 +444,7 @@ function minionHealthConfig(): EncounterConfig {
   };
 }
 
-test("a minion's health-zero clear survives a primary drill jump", () => {
+test("a minion's death neither clears the run nor disturbs a primary drill", () => {
   const config = minionHealthConfig();
   const state = createSimulation(config, TEST_SEED, {
     drill: { phaseIndices: [0], loop: true },
@@ -462,7 +462,7 @@ test("a minion's health-zero clear survives a primary drill jump", () => {
     advanceSimulation(state, stepSeconds, { ...idle, aimRadians: Math.PI });
   }
   expect(minion.healthHp).toBe(0);
-  expect(state.phase).toBe("cleared");
+  expect(state.phase).toBe("playing");
 });
 
 /** A primary whose phase 0 exits by duration, spawns a despawn-on-exit minion and fires once. */

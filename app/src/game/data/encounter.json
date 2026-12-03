@@ -14,7 +14,7 @@
     "weapon": {
       "comment": "Placeholder, user approval pending tuning (plan V31 D-31-10): the sword length is a trainer-chosen value; its DPS is the former simulated-dps rate.",
       "type": "sword",
-      "lengthTiles": 1.5,
+      "lengthTiles": 3.5,
       "dpsHpPerSecond": 375
     }
   },
@@ -33,7 +33,7 @@
   "defaultEncounter": "killer-bee-queen",
   "encounters": {
     "crystal-worm": {
-      "rulesVersion": "crystal-worm-child-swarm-paladin-v8",
+      "rulesVersion": "crystal-worm-child-swarm-paladin-v9",
       "displayName": "Crystal Worm Swarm",
       "primaryArchetype": "crystal-worm-child-head",
       "arenaId": "crystal-worm-circle",
@@ -56,7 +56,7 @@
       }
     },
     "killer-bee-queen": {
-      "rulesVersion": "killer-bee-queen-nest-paladin-v16",
+      "rulesVersion": "killer-bee-queen-nest-paladin-v17",
       "displayName": "Killer Bee Queen",
       "primaryArchetype": "killer-bee-queen",
       "arenaId": "nest-boss-room",
