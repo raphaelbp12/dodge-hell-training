@@ -32,7 +32,7 @@ In `app/src/game/config/data.ts` add a typed `weapon` block to the player class 
 
 **Execution and verification**
 
-Added `weapon` to `encounter.player` (there is no separate class config), `WEAPON_HIT_ZONE_WIDTH_TILES` (0.5, placeholder) and the sword (1.5 tiles placeholder, 375 HP/s) in `encounter.json`, validated in `data.ts`, exposed as `config.player.weapon`. Failing-first tests in `data.test.ts` were seen failing, then pass; `npx tsc -b` passes. Known: `rules-fingerprint.test.ts` fails until phase 111 bumps `rulesVersion` and the fingerprint together (D-31-13).
+Added `weapon` to `encounter.player` (there is no separate class config), `WEAPON_HIT_ZONE_WIDTH_TILES` (0.5, placeholder) and the sword (1.5 tiles placeholder, later set to 3.5 tiles from the game documentation, owner-requested 2026-12-03; 375 HP/s) in `encounter.json`, validated in `data.ts`, exposed as `config.player.weapon`. Failing-first tests in `data.test.ts` were seen failing, then pass; `npx tsc -b` passes. Known: `rules-fingerprint.test.ts` fails until phase 111 bumps `rulesVersion` and the fingerprint together (D-31-13).
 
 ### Step 110.3 - Hit Zone Geometry And Overlap
 
@@ -56,9 +56,9 @@ Status: complete. Dependencies: 110.3.
 
 **Implementation prompt**
 
-Add `aimRadians: number | null` to the fixed-step input. Each step, when it is not null, every enemy with health that is not invulnerable and not cleared and whose body overlaps the zone loses `dpsHpPerSecond x stepSeconds`; at 0 HP it is cleared exactly as `applyProgression` clears it today (D-31-3 to D-31-5, D-31-11). Run it where `applyProgression` runs, before phase gates. Leave `applyProgression` in place until phase 111.
+Add `aimRadians: number | null` to the fixed-step input. Each step, when it is not null, every enemy with health that is not invulnerable and not cleared and whose body overlaps the zone loses `dpsHpPerSecond x stepSeconds`; at 0 HP only the primary enemy's death clears the run, exactly as `applyProgression` clears it today (a minion at 0 HP stays dead and the run continues) (D-31-3 to D-31-5, D-31-11). Run it where `applyProgression` runs, before phase gates. Leave `applyProgression` in place until phase 111.
 
-**Focused checks:** a failing-first simulation test covers damage per step equal to dps x step, no damage with a null aim, no damage while `invulnerableUntilSeconds` is in the future, clearing at 0 HP, two overlapped enemies both damaged, and a replay with the same aim sequence giving identical state.
+**Focused checks:** a failing-first simulation test covers damage per step equal to dps x step, no damage with a null aim, no damage while `invulnerableUntilSeconds` is in the future, clearing at 0 HP of the primary enemy only (a killed minion does not clear), two overlapped enemies both damaged, and a replay with the same aim sequence giving identical state.
 
 **Acceptance:** focused tests and `npx tsc -b` pass; the `verifier` runs the mutation diff and bench for `simulation.ts`.
 

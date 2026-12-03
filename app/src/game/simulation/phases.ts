@@ -335,9 +335,8 @@ function tryAdvancePhase(
       state.phase = "cleared";
       return false;
     }
-    // `applyWeaponDamage` sets "cleared" for any enemy at zero health. Only the
-    // primary's own health-zero exit is the drill loop boundary; a minion's
-    // clear must survive the primary's jump.
+    // `applyWeaponDamage` sets "cleared" when the primary reaches zero health;
+    // that health-zero exit is the drill loop boundary, so the jump undoes it.
     const primaryHealthReachedZero = enemy.healthHp === 0;
     enterDrillPhase(state, enemy, archetype, nextDrillIndex);
     if (primaryHealthReachedZero && state.phase === "cleared")

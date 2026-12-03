@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { encounterConfigOf } from "../config/encounter";
+import { archetypeOf, encounterConfigOf } from "../config/encounter";
 import type { EnemyState, SimulationInput } from "../models";
 import { advanceSimulation, createSimulation } from "./simulation";
 
@@ -98,6 +98,26 @@ test("an enemy at zero health is cleared and the run stops", () => {
   expect(state.phase).toBe("cleared");
 });
 
+test("killing a minion does not clear the run and leaves the boss alive", () => {
+  const { state, enemy } = setup();
+  const bossHp = enemy.healthHp;
+  const minion: EnemyState = {
+    ...enemy,
+    id: enemy.id + 1000,
+    archetypeId: "red-killer-bee",
+    healthHp: 1,
+    invulnerableUntilSeconds: 0,
+    attackClocks: enemy.attackClocks.map((clock) => ({ ...clock })),
+  };
+  state.enemies.push(minion);
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  advanceSimulation(state, 0.5, aimed(0));
+  expect(minion.healthHp).toBe(0);
+  expect(state.phase).toBe("playing");
+  expect(enemy.healthHp as number).toBeGreaterThan(0);
+  expect(enemy.healthHp as number).toBeLessThanOrEqual(bossHp as number);
+});
+
 test("an enemy already at zero health takes no further damage and is not cleared again", () => {
   const { state, enemy } = setup();
   enemy.healthHp = 0;
@@ -139,4 +159,25 @@ test("clearing the run ends the update after that step and discards the remainin
   expect(result.stepsExecuted).toBe(1);
   expect(result.discardedSeconds).toBeCloseTo(STEP * 2, 9);
   expect(state.accumulatorSeconds).toBe(0);
+});
+
+// Owner-requested 2026-12-03: the game documentation gives swords a range of
+// 3.5 tiles. The zone starts at the player's centre and runs along the aim.
+test("the Paladin sword is 3.5 tiles and reaches a body edge 3.4 tiles away but not 3.6", () => {
+  expect(lengthTiles).toBe(3.5);
+  const { state, enemy } = setup();
+  const archetype = archetypeOf(config, enemy.archetypeId);
+  const westEdge = enemy.positionTiles.x + Math.min(...archetype.verticesTiles.map((vertex) => vertex.x));
+  const hpAt = (gapTiles: number): number => {
+    const probe = createSimulation(config, SEED);
+    const target = probe.enemies[0];
+    target.invulnerableUntilSeconds = 0;
+    probe.player.positionTiles = { x: westEdge - gapTiles, y: target.positionTiles.y };
+    const before = target.healthHp as number;
+    advanceSimulation(probe, STEP, aimed(0));
+    return before - (target.healthHp as number);
+  };
+  expect(state.enemies[0]).toBe(enemy);
+  expect(hpAt(3.4)).toBeCloseTo(dpsHpPerSecond * STEP, 9);
+  expect(hpAt(3.6)).toBe(0);
 });
