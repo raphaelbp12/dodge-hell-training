@@ -503,7 +503,7 @@ Rules for this register:
 
 **Blocked on.** A second playable class, and the user's values for each weapon's length and DPS.
 
-**Reference ranges (game documentation, recorded 2026-12-03, not implemented).** Swords (Warrior, Knight, Paladin) 3.5 tiles, shipped for the Paladin at the owner's request; staves 8.55, wands 9, daggers 5.6, bows 7.04, katana 4.75 tiles. DPS values are still unknown.
+**Reference ranges (game documentation, recorded 2026-12-03, not implemented).** Swords (Warrior, Knight, Paladin) 3.5 tiles from the body edge, shipped for the Paladin as a 3.778-tile zone from the player centre (3.5 plus half the 0.556-tile body width; plan V32 phase 114); staves 8.55, wands 9, daggers 5.6, bows 7.04, katana 4.75 tiles. DPS values are still unknown.
 
 **Fidelity gap this leaves.** Only the paladin's close-range sword can be practised; ranged weapons change how a player positions against a boss.
 
