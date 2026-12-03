@@ -1,6 +1,7 @@
 import type { Arena, ArenaShape, Vector2 } from "../models";
 import type { ConditionApplication } from "../simulation/conditions";
 import {
+  type AuthoredWeapon,
   AUTHORED_APPEARANCES,
   AUTHORED_ARCHETYPES,
   AUTHORED_ARENAS,
@@ -246,9 +247,7 @@ export type MovementSpec =
       radiusTiles: number;
     }>;
 
-export type Progression =
-  | Readonly<{ kind: "none" }>
-  | Readonly<{ kind: "simulated-dps"; hpPerSecond: number }>;
+export type Progression = Readonly<{ kind: "none" }>;
 
 export type HealthSpec = Readonly<{
   maxHealthHp: number;
@@ -380,7 +379,11 @@ export type EncounterConfig = Readonly<{
     maxStepsPerUpdate: number;
   }>;
   arena: Arena;
-  player: Readonly<{ spawnTiles: Vector2; verticesTiles: readonly Vector2[] }>;
+  player: Readonly<{
+    spawnTiles: Vector2;
+    verticesTiles: readonly Vector2[];
+    weapon: AuthoredWeapon;
+  }>;
   primaryArchetypeId: string;
   archetypes: Readonly<Record<string, EnemyArchetype>>;
   projectiles: Readonly<Record<string, ProjectileSpec>>;
@@ -725,6 +728,7 @@ export function buildEncounterConfig(
     arena: ARENA,
     player: {
       spawnTiles: AUTHORED_ENCOUNTER.player.spawnTiles,
+      weapon: AUTHORED_ENCOUNTER.player.weapon,
       verticesTiles: options.matchPlayerToHead
         ? scaleBody(playerOutline, values.headWidth, values.headHeight)
         : scaleBody(playerOutline, values.playerWidth, values.playerHeight),
@@ -1112,6 +1116,7 @@ function buildStaticEncounterConfig(
     arena,
     player: {
       spawnTiles: entry.playerSpawnTiles ?? AUTHORED_ENCOUNTER_DATA.player.spawnTiles,
+      weapon: AUTHORED_ENCOUNTER_DATA.player.weapon,
       verticesTiles: scaleBody(
         loadOutline(AUTHORED_ENCOUNTER_DATA.player.body.shape),
         AUTHORED_ENCOUNTER_DATA.player.body.widthTiles,
@@ -1691,18 +1696,8 @@ function validateMovementSpec(movement: MovementSpec): void {
   }
 }
 
-/** Resolves one enemy's active progression: an authored phase override, else its archetype's. */
-export function resolveProgression(
-  archetype: EnemyArchetype,
-  phaseOverride?: Progression | null,
-): Progression {
-  return phaseOverride ?? archetype.health?.progression ?? { kind: "none" };
-}
-
 function validateProgressionSpec(progression: Progression): void {
-  if (progression.kind === "simulated-dps")
-    assertPositive(progression.hpPerSecond, "hpPerSecond");
-  else if (progression.kind !== "none")
+  if (progression.kind !== "none")
     throw new RangeError(
       `Unknown progression kind: ${(progression as { kind: string }).kind}`,
     );

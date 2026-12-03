@@ -197,6 +197,39 @@ test("the debug burst sliders do not move a marked volley (Q12)", () => {
   expect(state.enemies[0].attackClocks[0]).toEqual(before);
 });
 
+// Covers: a mark due on the step a health threshold ends the phase still fires (a guard reported as a mutation survivor in the owner's diff run, F100-1).
+test("a mark due on the step a health threshold ends the phase still fires (F100-1)", () => {
+  const config = {
+    ...ENCOUNTER_CONFIG,
+    archetypes: {
+      [PRIMARY.id]: {
+        ...PRIMARY,
+        health: { maxHealthHp: 100, progression: { kind: "none" as const } },
+        phases: [
+          { ...basePhase, attacks: [markedAttack("m", { bursts: [[1]] })] },
+          { ...basePhase, id: "q", enterAtHpFraction: 0.5, attacks: [] },
+        ],
+      },
+    },
+  };
+  validateEncounterConfig(config);
+  const state = createSimulation(config, 1);
+  const fullHealthHp = state.player.healthHp;
+  const idBeforeAnyVolley = state.nextShardId;
+  const lastStepBeforeMark = Math.round(1 / stepSeconds) - 1;
+  for (let step = 0; step < lastStepBeforeMark; step++) {
+    state.player.healthHp = fullHealthHp;
+    advanceSimulation(state, stepSeconds, idle);
+  }
+  expect(state.nextShardId).toBe(idBeforeAnyVolley);
+  // The next step reaches offset 1 and ends the phase on health in the same step.
+  state.enemies[0].healthHp = 50;
+  state.player.healthHp = fullHealthHp;
+  advanceSimulation(state, stepSeconds, idle);
+  expect(state.enemies[0].phaseIndex).toBe(1);
+  expect(state.nextShardId).toBeGreaterThan(idBeforeAnyVolley);
+});
+
 test("a two-attack segment repeats both attacks together after the derived period, opening volleys included", () => {
   const config = configWith({
     attacks: [
@@ -297,6 +330,7 @@ test("the Queen's phase 1 keeps firing to its 90% boundary, every cycle like the
   const period = derivedMarkPeriod(phase.attacks);
   expect(period).toBeDefined();
   const state = createSimulation(queen, 1);
+  setDebugSettings(state, { ...DEFAULT_DEBUG_SETTINGS, godMode: true });
   const fullHealthHp = state.player.healthHp;
   const maxHp = state.enemies[0].maxHealthHp as number;
   const nearBoundaryFraction = 0.96;
@@ -307,7 +341,9 @@ test("the Queen's phase 1 keeps firing to its 90% boundary, every cycle like the
     expect(state.elapsedSeconds).toBeLessThan(120);
     const before = state.nextShardId;
     state.player.healthHp = fullHealthHp;
-    advanceSimulation(state, stepSeconds, idle);
+    // Drain through the weapon (plan V31): stand on the Queen with the zone aimed at her (god mode keeps the player alive there).
+    state.player.positionTiles = { ...state.enemies[0].positionTiles };
+    advanceSimulation(state, stepSeconds, { ...idle, aimRadians: 0 });
     if (state.enemies[0].phaseIndex !== 0) break;
     for (let n = before; n < state.nextShardId; n++) times.push(state.elapsedSeconds);
     if (

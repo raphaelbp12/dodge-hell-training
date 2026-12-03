@@ -11,12 +11,8 @@
     "heightTiles": 2
   },
   "health": {
-    "comment": "maxHealthHp 112,500 is the source's Base HP. progression.hpPerSecond 375 is K15 (approved simulated raid DPS), not a published value.",
-    "maxHealthHp": 112500,
-    "progression": {
-      "kind": "simulated-dps",
-      "hpPerSecond": 375
-    }
+    "comment": "maxHealthHp 112,500 is the source's Base HP. Only the player's weapon drains it (plan V31 D-31-2); the former K15 simulated raid DPS of 375 HP/s is now the weapon's dpsHpPerSecond.",
+    "maxHealthHp": 112500
   },
   "contactDamageHp": 0,
   "contactConditions": [],
@@ -2464,7 +2460,7 @@
     },
     {
       "id": "phase-7-beehemoths",
-      "comment": "Source: swells in size and reverts to colour attacks with Beehemoth escorts - yellow stays central, red circles slowly, blue chases. Progression override 195 HP/s = encounter's 375 HP/s minus 180 HP/s (3 Beehemoths healing 600 HP each every 10s at the <5-player rate, killer-bee-queen-source.md phase 7 Quantitative Facts row); the Beehemoths' own 7,500 HP self-heal has no referent since they are not damageable, and is omitted (D06 covers the group-size healing tiers). Armored windows are not modelled: Armored only changes how fast a real group kills her, and the authored progression rate already abstracts group DPS entirely.",
+      "comment": "Source: swells in size and reverts to colour attacks with Beehemoth escorts - yellow stays central, red circles slowly, blue chases. Plan V31 D-31-2 removed the former progression override of 195 HP/s (the encounter's 375 HP/s minus 180 HP/s (3 Beehemoths healing 600 HP each every 10s at the <5-player rate, killer-bee-queen-source.md phase 7 Quantitative Facts row); the Beehemoths' own 7,500 HP self-heal has no referent since they are not damageable, and is omitted (D06 covers the group-size healing tiers)); the weapon now deals one rate in every phase, which shortens the fight (phase 8 entry about 358.92 s instead of 409.98 s), accepted by the owner (D-31-20). Armored windows are not modelled.",
       "enterAtHpFraction": 0.25,
       "exitAfterSeconds": null,
       "telegraphSeconds": 2,
@@ -2474,10 +2470,7 @@
         "kind": "chase",
         "speedTilesPerSecond": 3
       },
-      "progression": {
-        "kind": "simulated-dps",
-        "hpPerSecond": 195
-      },
+      "progression": null,
       "attacks": [],
       "spawns": [
         {
@@ -3030,7 +3023,7 @@
     },
     {
       "id": "phase-8-final",
-      "comment": "Source: at 12.5% HP she returns to the centre and fires slow radial bursts of Large Red Stingers, Small Yellow Stingers, Blue Balls, Hive Range Shots and all three Glaives until death. Plan V23 (Q16): the solo-nest video study shows this phase but marks none of those volleys, so the export drops every attack and the phase fires nothing until its attacks are marked. No sub-phases; runs until death since there is no further phase. No progression override here (unlike phase 7's 195 HP/s) - implements the source's 'they will cease healing the boss if her HP decreases further' by using the encounter's full 375 HP/s drain. The three Beehemoths are re-spawned at startPhaseIndex 1 (final-phase behaviour authored in 23.9) with despawnOnExit false, since this phase ends only at death; the source's 'orbit her closely' reuses phase 7's placements.",
+      "comment": "Source: at 12.5% HP she returns to the centre and fires slow radial bursts of Large Red Stingers, Small Yellow Stingers, Blue Balls, Hive Range Shots and all three Glaives until death. Plan V23 (Q16): the solo-nest video study shows this phase but marks none of those volleys, so the export drops every attack and the phase fires nothing until its attacks are marked. No sub-phases; runs until death since there is no further phase. The weapon deals the same damage rate here as in every phase - implements the source's 'they will cease healing the boss if her HP decreases further' with the weapon's one damage rate. The three Beehemoths are re-spawned at startPhaseIndex 1 (final-phase behaviour authored in 23.9) with despawnOnExit false, since this phase ends only at death; the source's 'orbit her closely' reuses phase 7's placements.",
       "enterAtHpFraction": 0.125,
       "exitAfterSeconds": null,
       "telegraphSeconds": 1.033,

@@ -1441,9 +1441,7 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
   );
 }
 
-export type AuthoredProgression =
-  | Readonly<{ kind: "none" }>
-  | Readonly<{ kind: "simulated-dps"; hpPerSecond: number }>;
+export type AuthoredProgression = Readonly<{ kind: "none" }>;
 
 export type AuthoredHealth = Readonly<{
   maxHealthHp: number;
@@ -1456,23 +1454,18 @@ export function validateProgression(
 ): AuthoredProgression {
   const progression = record(value, path);
   if (progression.kind === "none") return Object.freeze({ kind: "none" });
-  if (progression.kind === "simulated-dps") {
-    return Object.freeze({
-      kind: "simulated-dps",
-      hpPerSecond: positiveNumber(
-        progression.hpPerSecond,
-        `${path}.hpPerSecond`,
-      ),
-    });
-  }
-  reject(`${path}.kind`, 'must be "none" or "simulated-dps"');
+  // D-31-2, D-31-18: "simulated-dps" is removed; only the player drains HP.
+  reject(`${path}.kind`, 'must be "none" ("simulated-dps" was removed)');
 }
 
 function validateHealth(value: unknown, path: string): AuthoredHealth {
   const health = record(value, path);
   return Object.freeze({
     maxHealthHp: positiveNumber(health.maxHealthHp, `${path}.maxHealthHp`),
-    progression: validateProgression(health.progression, `${path}.progression`),
+    progression:
+      health.progression === undefined
+        ? Object.freeze({ kind: "none" })
+        : validateProgression(health.progression, `${path}.progression`),
   });
 }
 
@@ -1904,11 +1897,43 @@ export type AuthoredEncounterEntry = Readonly<{
   }>;
 }>;
 
+/**
+ * Width of the player's weapon hit zone, in tiles, shared by every weapon
+ * (D-31-8). Source: placeholder, user approval pending tuning (D-31-10).
+ */
+export const WEAPON_HIT_ZONE_WIDTH_TILES = 0.5;
+
+/** The player's weapon (plan V31 D-31-8): inline on the player, no weapon table. */
+export type AuthoredWeapon = Readonly<{
+  /** Weapon kind label; only "sword" is authored (D-31-9). */
+  type: string;
+  /** Hit zone length from the player centre, in tiles. Placeholder until approved (D-31-10). */
+  lengthTiles: number;
+  /** Damage dealt to each overlapped enemy, in HP per second. */
+  dpsHpPerSecond: number;
+}>;
+
+function validateWeapon(value: unknown, path: string): AuthoredWeapon {
+  const weapon = record(value, path);
+  return Object.freeze({
+    type: text(weapon.type, `${path}.type`),
+    lengthTiles: positiveNumber(weapon.lengthTiles, `${path}.lengthTiles`),
+    dpsHpPerSecond: positiveNumber(
+      weapon.dpsHpPerSecond,
+      `${path}.dpsHpPerSecond`,
+    ),
+  });
+}
+
 export type AuthoredEncounterData = Readonly<{
   /** Caps phase/sub-phase-driven minions; a phase spawns fewer than its count rather than exceed it. */
   maxConcurrentMinions: number;
   simulation: Readonly<{ fixedStepSeconds: number; maxStepsPerUpdate: number }>;
-  player: Readonly<{ spawnTiles: Vector2; body: AuthoredBody }>;
+  player: Readonly<{
+    spawnTiles: Vector2;
+    body: AuthoredBody;
+    weapon: AuthoredWeapon;
+  }>;
   camera: Readonly<{
     cssPixelsPerTile: number;
     defaultZoom: number;
@@ -2080,6 +2105,7 @@ export function validateEncounterData(value: unknown): AuthoredEncounterData {
     player: Object.freeze({
       spawnTiles: readPoint(player.spawnTiles, "encounter.player.spawnTiles"),
       body: validateBody(player.body, "encounter.player.body"),
+      weapon: validateWeapon(player.weapon, "encounter.player.weapon"),
     }),
     camera: Object.freeze({
       cssPixelsPerTile: positiveNumber(
