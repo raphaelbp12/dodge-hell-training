@@ -100,7 +100,7 @@ Review gates:
 [Step prompts](plan/phase-111.md).
 
 - 111.1 - Remove The Progression Kind And The Debug Setting: complete. Dependencies: phase 110.
-- 111.2 - Update Fixtures And Tests, Bump The Rules Identity: pending. Dependencies: 111.1.
+- 111.2 - Update Fixtures And Tests, Bump The Rules Identity: complete. Dependencies: 111.1.
 
 ## Phase 112: Mouse Aim, Hit Zone Drawing And Shared Health Bars
 
