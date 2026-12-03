@@ -121,3 +121,13 @@ test("the same aim sequence replays to identical state", () => {
   };
   expect(run()).toBe(run());
 });
+
+test("clearing the run ends the update after that step and discards the remaining time", () => {
+  const { state, enemy } = setup();
+  enemy.healthHp = dpsHpPerSecond * STEP * 0.5;
+  const result = advanceSimulation(state, STEP * 3, aimed(aimAt(state, enemy)));
+  expect(state.phase).toBe("cleared");
+  expect(result.stepsExecuted).toBe(1);
+  expect(result.discardedSeconds).toBeCloseTo(STEP * 2, 9);
+  expect(state.accumulatorSeconds).toBe(0);
+});

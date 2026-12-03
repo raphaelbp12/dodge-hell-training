@@ -92,8 +92,8 @@ Review gates:
 
 - 110.1 - Promote D04 Narrowly In The Docs: complete. Dependencies: none.
 - 110.2 - Weapon Configuration On The Class: complete. Dependencies: 110.1.
-- 110.3 - Hit Zone Geometry And Overlap: pending. Dependencies: 110.2.
-- 110.4 - Damage Step With Aim Input: pending. Dependencies: 110.3.
+- 110.3 - Hit Zone Geometry And Overlap: complete. Dependencies: 110.2.
+- 110.4 - Damage Step With Aim Input: complete. Dependencies: 110.3.
 
 ## Phase 111: Remove Simulated DPS And Ship The Rules Change
 
