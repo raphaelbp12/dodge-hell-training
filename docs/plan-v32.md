@@ -1,6 +1,6 @@
 # Plan V32: Sword Reach Measured From The Body Edge
 
-Phase 113. [The implementation plan](../implementation-plan.md) is the reusable process and the authority for how to work. This file is the authority for what phase 113 builds and why. It is not authorization to implement it by itself.
+Phase 114. [The implementation plan](../implementation-plan.md) is the reusable process and the authority for how to work. This file is the authority for what phase 114 builds and why. It is not authorization to implement it by itself.
 
 Multica issue SAFE-34. Plan V31 set the Paladin's sword length to 3.5 tiles, measured from the player centre (D-31-7, D-31-10). The owner reports that the documented range of 3.5 tiles is measured from the player's body edge, so the sword reaches less than documented. This plan lengthens the sword by the body's half-width.
 
@@ -9,7 +9,7 @@ Multica issue SAFE-34. Plan V31 set the Paladin's sword length to 3.5 tiles, mea
 - [The implementation plan](../implementation-plan.md): the reusable process.
 - [Plan V31](plan-v31.md): D-31-7 (zone starts at the player centre), D-31-10 (sword length 3.5), D-31-13 (`rulesVersion` and fingerprint change together). [The deferred register](deferred-work.md), D50, records the documented ranges.
 - `app/src/game/config/data.ts` (`WEAPON_HIT_ZONE_WIDTH_TILES`, weapon `lengthTiles`), `app/src/game/data/encounter.json` (player weapon, player body, `rulesVersion`).
-- This file: the decisions for phase 113. Later explicit user decisions override older statements; record changes here.
+- This file: the decisions for phase 114. Later explicit user decisions override older statements; record changes here.
 - The user's answers of 2026-12-03 to the `/brainstorm` questions 1-12, recorded below as D-32-1 to D-32-6.
 
 ## Completed Baseline
@@ -56,10 +56,10 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 113 | Lengthen The Sword To Reach 3.5 Tiles From The Body Edge | pending | none |
+| 114 | Lengthen The Sword To Reach 3.5 Tiles From The Body Edge | pending | none |
 
-## Phase 113: Lengthen The Sword To Reach 3.5 Tiles From The Body Edge
+## Phase 114: Lengthen The Sword To Reach 3.5 Tiles From The Body Edge
 
-Steps live in [phase 113](plan/phase-113.md).
+Steps live in [phase 114](plan/phase-114.md).
 
-- Step 113.1 - Sword Length 3.778 And Rules Version Bump: pending. Dependencies: none.
+- Step 114.1 - Sword Length 3.778 And Rules Version Bump: pending. Dependencies: none.
