@@ -82,9 +82,9 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 110 | Weapon Hit Zone And Damage In The Engine | pending | none |
-| 111 | Remove Simulated DPS And Ship The Rules Change | pending | Phase 110 |
-| 112 | Mouse Aim, Hit Zone Drawing And Shared Health Bars | pending | Phase 110 |
+| 110 | Weapon Hit Zone And Damage In The Engine | complete | none |
+| 111 | Remove Simulated DPS And Ship The Rules Change | complete | Phase 110 |
+| 112 | Mouse Aim, Hit Zone Drawing And Shared Health Bars | complete | Phase 110 |
 
 ## Phase 110: Weapon Hit Zone And Damage In The Engine
 
@@ -106,6 +106,6 @@ Review gates:
 
 [Step prompts](plan/phase-112.md).
 
-- 112.1 - Shared Health Bar Helper: pending. Dependencies: phase 110.
-- 112.2 - Enemy Health Bars: pending. Dependencies: 112.1.
-- 112.3 - Mouse Aim And Hit Zone Drawing: pending. Dependencies: phase 110.
+- 112.1 - Shared Health Bar Helper: complete. Dependencies: phase 110.
+- 112.2 - Enemy Health Bars: complete. Dependencies: 112.1.
+- 112.3 - Mouse Aim And Hit Zone Drawing: complete. Dependencies: phase 110.

@@ -34,6 +34,10 @@ import {
 import { uprightPlacement } from "./camera-upright";
 import { ArenaRenderer } from "./arena-renderer";
 import { pixelsPerTile, presentation } from "./presentation";
+import { enemyHealthBarLayout, healthBarLayout, type HealthBarLayout } from "./health-bar";
+import { pointerAimRadians } from "./camera-aim";
+import { weaponZonePixels } from "./hit-zone-drawing";
+import { WEAPON_HIT_ZONE_WIDTH_TILES } from "../config/data";
 
 export type EncounterView = {
   healthHp: number;
@@ -98,6 +102,14 @@ class EncounterScene extends Phaser.Scene {
   }
   private arenaRenderer!: ArenaRenderer;
   private healthBar!: Phaser.GameObjects.Graphics;
+  /** One bar per enemy, grown on demand and reused; surplus bars are cleared. */
+  private enemyHealthBars: Phaser.GameObjects.Graphics[] = [];
+  private weaponZone!: Phaser.GameObjects.Graphics;
+  /** Last pointer position in canvas pixels; null until the first pointer movement (D-31-11). */
+  private pointerScreen: { x: number; y: number } | null = null;
+  private onPointerMove = (pointer: Phaser.Input.Pointer): void => {
+    this.pointerScreen = { x: pointer.x, y: pointer.y };
+  };
   private conditionChips!: Phaser.GameObjects.Graphics;
   private conditionChipTexts: Phaser.GameObjects.Text[] = [];
   private hitNumbers: {
@@ -159,6 +171,8 @@ class EncounterScene extends Phaser.Scene {
     this.arenaRenderer = new ArenaRenderer(this, () => this.state);
     this.healthBar = this.add.graphics().setDepth(3);
     this.conditionChips = this.add.graphics().setDepth(3);
+    this.weaponZone = this.add.graphics().setDepth(2);
+    this.input.on(Phaser.Input.Events.POINTER_MOVE, this.onPointerMove);
     const keyboard = this.input.keyboard!;
     this.keys = keyboard.addKeys(
       {
@@ -446,9 +460,11 @@ class EncounterScene extends Phaser.Scene {
         rotationSeconds,
       );
     }
+    const aimRadians = this.aimRadians();
     const result = this.session.advance(
       delta / presentation.millisecondsPerSecond,
-      cameraRelativeInput(
+      {
+        ...cameraRelativeInput(
         {
           north:
             gameplayFocused &&
@@ -469,7 +485,9 @@ class EncounterScene extends Phaser.Scene {
         },
         this.rotation.angleRadians,
         hasCondition(this.state.player, "confused"),
-      ),
+        ),
+        aimRadians,
+      },
       (hit) => {
         currentHits.push(hit);
         this.addHitNumber(hit);
@@ -530,6 +548,19 @@ class EncounterScene extends Phaser.Scene {
     return 0 - this.rotation.angleRadians;
   }
 
+  /** The pointer's world aim angle, or null before the first pointer movement (D-31-11). */
+  private aimRadians(): number | null {
+    if (!this.pointerScreen || !this.cameras?.main) return null;
+    const camera = this.cameras.main;
+    return pointerAimRadians(
+      {
+        x: this.pointerScreen.x - camera.centerX,
+        y: this.pointerScreen.y - camera.centerY,
+      },
+      this.rotation.angleRadians,
+    );
+  }
+
   private centerCamera(): void {
     if (!this.cameras?.main) return;
     this.cameras.main
@@ -568,41 +599,59 @@ class EncounterScene extends Phaser.Scene {
     const { player } = this.state;
     this.arenaRenderer.drawWorld(this.zoom, this.cameraRotation);
     const bar = presentation.healthBar;
-    const width = bar.widthCssPixels / this.zoom;
-    const height = bar.heightCssPixels / this.zoom;
-    const border = bar.borderCssPixels / this.zoom;
-    const bottom = Math.max(
-      ...this.state.config.player.verticesTiles.map((vertex) => vertex.y),
-    );
-    // The bar and chips are drawn relative to the player and counter-rotated,
-    // so they stay upright on screen at every camera angle (D-24-6).
+    const bottomOf = (vertices: readonly { y: number }[]) =>
+      Math.max(...vertices.map((vertex) => vertex.y));
+    const barInput = {
+      pixelsPerTile,
+      zoom: this.zoom,
+      style: bar,
+    };
     const anchor = {
       x: player.positionTiles.x * pixelsPerTile,
       y: player.positionTiles.y * pixelsPerTile,
     };
+    const bottom = bottomOf(this.state.config.player.verticesTiles);
+    // The player's bar is hidden only while the debug immortal setting is on (D-31-16).
+    this.drawHealthBar(
+      this.healthBar,
+      anchor,
+      healthBarLayout({
+        ...barInput,
+        healthHp: player.healthHp,
+        maxHealthHp: PALADIN_STATS.healthHp,
+        hidden: this.state.debugSettings.godMode,
+        bottomTiles: bottom,
+      }),
+    );
+    // Chips are drawn relative to the player and counter-rotated too (D-24-6).
     const upright = uprightPlacement(anchor, { x: 0, y: 0 }, this.cameraRotation);
-    this.healthBar.setPosition(anchor.x, anchor.y).setRotation(upright.rotation);
     this.conditionChips.setPosition(anchor.x, anchor.y).setRotation(upright.rotation);
-    const left = -width / 2;
-    const top = bottom * pixelsPerTile + bar.gapCssPixels / this.zoom;
-    this.healthBar
-      .clear()
-      .fillStyle(bar.border)
-      .fillRect(
-        left - border,
-        top - border,
-        width + border * 2,
-        height + border * 2,
-      )
-      .fillStyle(bar.empty)
-      .fillRect(left, top, width, height)
-      .fillStyle(bar.fill)
-      .fillRect(
-        left,
-        top,
-        (width * player.healthHp) / PALADIN_STATS.healthHp,
-        height,
+    const { enemies } = this.state;
+    while (this.enemyHealthBars.length < enemies.length)
+      this.enemyHealthBars.push(this.add.graphics().setDepth(3));
+    this.enemyHealthBars.forEach((graphics, index) => {
+      const enemy = enemies[index];
+      if (!enemy) {
+        graphics.clear();
+        return;
+      }
+      this.drawHealthBar(
+        graphics,
+        {
+          x: enemy.positionTiles.x * pixelsPerTile,
+          y: enemy.positionTiles.y * pixelsPerTile,
+        },
+        enemyHealthBarLayout(enemy, this.state.elapsedSeconds, {
+          ...barInput,
+          bottomTiles: bottomOf(archetypeOf(this.state.config, enemy.archetypeId).verticesTiles),
+        }),
       );
+    });
+    this.drawWeaponZone();
+    const border = bar.borderCssPixels / this.zoom;
+    const left = -(bar.widthCssPixels / this.zoom) / 2;
+    const height = bar.heightCssPixels / this.zoom;
+    const top = bottom * pixelsPerTile + bar.gapCssPixels / this.zoom;
     this.drawConditionChips(player, anchor, left, top + height, border);
     const policy = presentation.hitNumbers;
     for (const number of this.hitNumbers) {
@@ -631,6 +680,47 @@ class EncounterScene extends Phaser.Scene {
   }
 
   /** Draws one labelled chip per active-or-visible condition, below the health bar. */
+  /** Shared bar drawing: positioned at `anchor` and counter-rotated so it stays upright (D-24-6, D-31-12). */
+  private drawHealthBar(
+    graphics: Phaser.GameObjects.Graphics,
+    anchor: { x: number; y: number },
+    layout: HealthBarLayout | null,
+  ): HealthBarLayout | null {
+    graphics.clear();
+    if (!layout) return null;
+    const bar = presentation.healthBar;
+    const upright = uprightPlacement(anchor, { x: 0, y: 0 }, this.cameraRotation);
+    graphics.setPosition(anchor.x, anchor.y).setRotation(upright.rotation);
+    const { border, empty, fill } = layout;
+    graphics
+      .fillStyle(bar.border)
+      .fillRect(border.x, border.y, border.width, border.height)
+      .fillStyle(bar.empty)
+      .fillRect(empty.x, empty.y, empty.width, empty.height)
+      .fillStyle(bar.fill)
+      .fillRect(fill.x, fill.y, fill.width, fill.height);
+    return layout;
+  }
+
+  /** Translucent weapon hit zone from the simulation's own geometry (D-31-14). */
+  private drawWeaponZone(): void {
+    this.weaponZone.clear();
+    const aim = this.aimRadians();
+    if (aim === null || this.session.phase !== "playing") return;
+    const zone = presentation.weaponZone;
+    this.weaponZone
+      .fillStyle(zone.color, zone.alpha)
+      .fillPoints(
+        weaponZonePixels(
+          this.state.player.positionTiles,
+          aim,
+          this.state.config.player.weapon.lengthTiles,
+          WEAPON_HIT_ZONE_WIDTH_TILES,
+        ).map((corner) => new Phaser.Math.Vector2(corner.x, corner.y)),
+        true,
+      );
+  }
+
   private drawConditionChips(
     player: typeof this.state.player,
     anchor: { x: number; y: number },
@@ -735,6 +825,7 @@ class EncounterScene extends Phaser.Scene {
     this.input?.keyboard?.resetKeys();
     this.input?.keyboard?.off("keydown", this.onKeyDown);
     this.input?.keyboard?.off("keyup", this.onKeyUp);
+    this.input?.off(Phaser.Input.Events.POINTER_MOVE, this.onPointerMove);
     if (this.input?.keyboard) this.input.keyboard.enabled = false;
     this.host.removeEventListener("focusout", this.onFocusOut);
     this.host.removeEventListener("pointerdown", this.unlockAudio);
@@ -775,7 +866,7 @@ export function createEncounter(
         width: host.clientWidth,
         height: host.clientHeight,
       },
-      input: { keyboard: true, mouse: false, touch: false },
+      input: { keyboard: true, mouse: true, touch: false },
       scene,
       banner: false,
     });
