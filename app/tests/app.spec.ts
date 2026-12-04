@@ -2545,6 +2545,11 @@ test("a direct Queen ?phase= link starts the requested phase", async ({
 test("a Queen phase-3 drill spawns her at the arena centre; the pond damages an idle player and slows a moving one", async ({
   page,
 }) => {
+  // About 150 sequential inspect() round trips (each a dynamic import plus an
+  // evaluate) take over 30s on a CPU-starved runner, so the default timeout
+  // failed this test twice in a row on CI (SAFE-39). Every slice is bounded
+  // by its loop, so a longer budget cannot hide a hang.
+  test.setTimeout(120_000);
   await page.goto(
     `./?seed=${NORTH_SEED}&encounter=killer-bee-queen&phase=2&loop=1`,
   );
