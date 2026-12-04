@@ -252,6 +252,7 @@ export type Progression = Readonly<{ kind: "none" }>;
 export type HealthSpec = Readonly<{
   maxHealthHp: number;
   progression: Progression;
+  respawnOnDeath?: boolean;
 }>;
 
 export type AttackCadence = Readonly<{
@@ -626,6 +627,7 @@ export function buildEncounterConfig(
       ARENA,
     ),
     verticesTiles,
+    ...(authoredPrimary.health ? { health: authoredPrimary.health } : {}),
     contactDamageHp: authoredPrimary.contactDamageHp,
     contactConditions: authoredPrimary.contactConditions,
     contactArmorPiercing: authoredPrimary.contactArmorPiercing,
@@ -708,7 +710,7 @@ export function buildEncounterConfig(
       // keeps the approved farthest-from-player rule unchanged (step 40.1).
       placement: {
         rule: "farthest-from-player",
-        // Clamp like the spawn point above: in the 8.645-tile arena (plan V34)
+        // Clamp like the spawn point above: in the 4.3225-tile arena (plan V35)
         // a large head on a wide ring would otherwise cross the wall.
         ringRadiusTiles: Math.min(
           values.spawnRingFraction * ARENA_SHAPE.radiusTiles,

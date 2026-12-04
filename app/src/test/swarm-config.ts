@@ -9,7 +9,7 @@ import {
  * The pre-V34 Crystal Worm swarm as a synthetic fixture: the shipped worm in
  * a 19.2-tile circle, spawning on a 16.2-tile ring at 0, 10, 20 and 30 s up to
  * four at once. Plan V34 made the shipped encounter a single worm in an
- * 8.645-tile arena (DC-V34-5), so periodic-spawn and large-arena coverage
+ * 4.3225-tile arena (DC-V35-2), so periodic-spawn and large-arena coverage
  * lives here instead (DC-V34-12).
  */
 const primary = primaryArchetype(ENCOUNTER_CONFIG);

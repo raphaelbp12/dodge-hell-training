@@ -226,7 +226,7 @@ test("the player body is the symmetric 5 x 7 body core", () => {
 });
 
 test("selected values are the normal scoring-eligible defaults", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v1");
+  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v2");
   expect(DEFAULT_DEBUG_SETTINGS).toMatchObject(SELECTED_DEBUG_VALUES);
   expect(DEFAULT_DEBUG_SETTINGS.matchPlayerToHead).toBe(true);
   expect(
@@ -541,13 +541,13 @@ test.each([-1, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
 );
 
 test("encodes approved tuning and independent reversal/lifetime values with explicit units", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v1");
+  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v2");
   expect(ENCOUNTER_CONFIG.rulesVersion).toBe(RULES_VERSION);
   expect(ENCOUNTER_CONFIG.arena).toEqual({
     shape: {
       kind: "circle",
       centerTiles: { x: 0, y: 0 },
-      radiusTiles: 8.645,
+      radiusTiles: 4.3225,
     },
     hazards: [],
   });
@@ -562,7 +562,7 @@ test("encodes approved tuning and independent reversal/lifetime values with expl
   expect(ENCOUNTER_CONFIG.primaryArchetypeId).toBe("crystal-worm-child-head");
   expect(PRIMARY).toEqual({
     id: "crystal-worm-child-head",
-    spawnTiles: { x: 0, y: -7.29421875 },
+    spawnTiles: { x: 0, y: -3.647109375 },
     verticesTiles: BEVELED_BODY_1_25_TILES,
     contactDamageHp: 0,
     contactConditions: [],
@@ -995,7 +995,7 @@ test("older Killer Bee Queen attempt records are retained but excluded from the 
 });
 
 test("an older Crystal Worm v7 attempt record is retained but excluded from the solo v1 best", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v1");
+  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v2");
   const records = [
     {
       id: "old",
