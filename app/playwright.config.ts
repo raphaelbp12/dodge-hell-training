@@ -32,6 +32,10 @@ const runSoak = !!process.env.CI || process.env.PLAYWRIGHT_SOAK === "1";
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
+  // Software-rendered, stepped-frame specs are CPU-bound, so a loaded CI
+  // runner ran several past the 30 s default (SAFE-39). The bound still fails
+  // a hang; it only stops a slow runner from failing a correct test.
+  timeout: process.env.CI ? 90_000 : 30_000,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   // Quality report item 2.9: a test that passes only on retry must fail the CI
