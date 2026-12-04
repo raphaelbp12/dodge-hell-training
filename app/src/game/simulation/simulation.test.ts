@@ -8,8 +8,8 @@ import {
   bulletOf,
   validateEncounterConfig,
 } from "../config/encounter";
-// Periodic spawning and the large arena are exercised on the pre-V29 swarm
-// fixture (DC-V29-12, plan V29).
+// Periodic spawning and the large arena are exercised on the pre-V34 swarm
+// fixture (DC-V34-12, plan V34).
 import { SWARM_CONFIG as ENCOUNTER_CONFIG } from "../../test/swarm-config";
 // The shipped worm, for tests of the debug build, which always rebuilds it.
 import { ENCOUNTER_CONFIG as SHIPPED_CONFIG } from "../config/encounter";
@@ -128,7 +128,7 @@ test("matched player size controls movement and immediate live-resize wall conta
   const state = freshShippedSimulation();
   if (SHIPPED_CONFIG.arena.shape.kind !== "circle")
     throw new RangeError("The Crystal Worm's arena must stay circular");
-  // 0.7 tiles inside the wall, as 18.5 was in the pre-V29 19.2-tile arena.
+  // 0.7 tiles inside the wall, as 18.5 was in the pre-V34 19.2-tile arena.
   const nearWallX = SHIPPED_CONFIG.arena.shape.radiusTiles - 0.7;
   const selected = {
     ...loadSelectedDebugValues(DEFAULT_DEBUG_SETTINGS),
@@ -1690,7 +1690,7 @@ test("spawning is reproducible for a seed, including under catch-up", () => {
     // and truncate the loop - that would be a property of the test, not of
     // spawning. Both runs reconcile identically.
     // Set directly: setDebugSettings would swap in the shipped single-worm
-    // config and drop the swarm fixture's cadence (plan V29).
+    // config and drop the swarm fixture's cadence (plan V34).
     state.debugSettings = { ...DEFAULT_DEBUG_SETTINGS, godMode: true };
     const seconds = 40;
     const updates = (seconds / stepSeconds) / stepsPerUpdate;
@@ -2414,4 +2414,31 @@ test("repositionPrimaryEnemy resolves the Crystal Worm's farthest-from-player ru
   expect(
     Math.hypot(primary.positionTiles.x, primary.positionTiles.y),
   ).toBeCloseTo(spawnRingRadiusTiles, 9);
+});
+
+// Covers: the dead-player guard in the shard-hit loop (reported as a mutation survivor in the owner's diff run).
+test("a second simultaneous shard cannot hit an already dead player, and the run stops after that step", () => {
+  const state = freshSimulation();
+  state.player.healthHp = 1;
+  state.shards.push(makeShard({ id: 1 }), makeShard({ id: 2 }));
+  const result = advanceSimulation(state, stepSeconds * 3, idle);
+  expect(state.player.healthHp).toBe(0);
+  expect(result.acceptedHits).toHaveLength(1);
+  expect(result.acceptedHits[0].shardId).toBe(1);
+  expect(state.hitsTaken).toBe(1);
+  expect(state.shards.find((shard) => shard.id === 2)?.hasHitPlayer).toBe(false);
+  expect(result.stepsExecuted).toBe(1);
+  expect(result.discardedSeconds).toBeCloseTo(stepSeconds * 2, 9);
+  expect(state.accumulatorSeconds).toBe(0);
+});
+
+// Covers: the dead-player guard in the shard-hit loop (reported as a mutation survivor in the owner's diff run).
+test("a shard reaching a player already at zero health is not an accepted hit", () => {
+  const state = freshSimulation();
+  state.player.healthHp = 0;
+  state.shards.push(makeShard({ id: 1 }));
+  const result = advanceSimulation(state, stepSeconds, idle);
+  expect(result.acceptedHits).toEqual([]);
+  expect(state.hitsTaken).toBe(0);
+  expect(state.shards.find((shard) => shard.id === 1)?.hasHitPlayer).toBe(false);
 });

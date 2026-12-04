@@ -19,6 +19,7 @@ import {
   wavyDeviationTiles,
   loadOutline,
   validateEncounterData,
+  AUTHORED_ENCOUNTER_DATA,
   validateMovement,
 } from "./data";
 
@@ -544,12 +545,29 @@ test("an archetype with no health block loads with health left undefined", () =>
 test("validateArchetypes accepts a well-formed health block", () => {
   const archetypes = withArchetypeHealth({
     maxHealthHp: 500,
-    progression: { kind: "simulated-dps", hpPerSecond: 10 },
+    progression: { kind: "none" },
   });
   expect(archetypes["crystal-worm-child-head"].health).toEqual({
     maxHealthHp: 500,
-    progression: { kind: "simulated-dps", hpPerSecond: 10 },
+    progression: { kind: "none" },
   });
+});
+
+test("validateArchetypes treats a health block without progression as none", () => {
+  const archetypes = withArchetypeHealth({ maxHealthHp: 500 });
+  expect(archetypes["crystal-worm-child-head"].health).toEqual({
+    maxHealthHp: 500,
+    progression: { kind: "none" },
+  });
+});
+
+test("validateArchetypes rejects simulated-dps with the path of its kind (D-31-18)", () => {
+  expect(() =>
+    withArchetypeHealth({
+      maxHealthHp: 500,
+      progression: { kind: "simulated-dps", hpPerSecond: 10 },
+    }),
+  ).toThrow(/health\.progression\.kind.*simulated-dps/);
 });
 
 test.each([
@@ -557,13 +575,6 @@ test.each([
   [
     "unknown progression kind",
     { maxHealthHp: 500, progression: { kind: "bogus" } },
-  ],
-  [
-    "nonpositive simulated-dps hpPerSecond",
-    {
-      maxHealthHp: 500,
-      progression: { kind: "simulated-dps", hpPerSecond: 0 },
-    },
   ],
 ] as const)("validateArchetypes rejects a health block with %s", (_name, health) => {
   expect(() => withArchetypeHealth(health)).toThrow(RangeError);
@@ -1118,13 +1129,17 @@ test("validateProjectile requires exactly one of body or appearance", () => {
 
 // Step 40.1: the encounter-level spawn placement is a rule union - the
 // approved farthest-from-player ring (unchanged) or the new arena-center rule.
-function minimalEncounterData(placement: unknown) {
+function minimalEncounterData(
+  placement: unknown,
+  weapon: unknown = { type: "sword", lengthTiles: 1.5, dpsHpPerSecond: 375 },
+) {
   return {
     maxConcurrentMinions: 12,
     simulation: { fixedStepHz: 60, maxStepsPerUpdate: 8 },
     player: {
       spawnTiles: { x: 0, y: 0 },
       body: { shape: "beveled-octagon", widthTiles: 0.889, heightTiles: 0.889 },
+      ...(weapon === null ? {} : { weapon }),
     },
     camera: {
       cssPixelsPerTile: 32,
@@ -1170,6 +1185,38 @@ test("validateEncounterData accepts the farthest-from-player placement rule", ()
     rule: "farthest-from-player",
     ringRadiusFraction: 0.84375,
     goldenAngleDegrees: 137.5,
+  });
+});
+
+const ANY_PLACEMENT = { rule: "arena-center" };
+const SWORD = { type: "sword", lengthTiles: 1.5, dpsHpPerSecond: 375 };
+
+test("validateEncounterData accepts the player weapon block", () => {
+  const data = validateEncounterData(minimalEncounterData(ANY_PLACEMENT, SWORD));
+  expect(data.player.weapon).toEqual(SWORD);
+});
+
+test.each([
+  ["a missing block", null],
+  ["a non-object block", 5],
+  ["an empty type", { ...SWORD, type: "" }],
+  ["a missing length", { type: "sword", dpsHpPerSecond: 375 }],
+  ["a zero length", { ...SWORD, lengthTiles: 0 }],
+  ["a negative length", { ...SWORD, lengthTiles: -1 }],
+  ["a zero dps", { ...SWORD, dpsHpPerSecond: 0 }],
+  ["a negative dps", { ...SWORD, dpsHpPerSecond: -5 }],
+  ["an infinite dps", { ...SWORD, dpsHpPerSecond: Infinity }],
+  ["a NaN dps", { ...SWORD, dpsHpPerSecond: NaN }],
+])("validateEncounterData rejects %s in the player weapon", (_name, weapon) => {
+  expect(() =>
+    validateEncounterData(minimalEncounterData(ANY_PLACEMENT, weapon)),
+  ).toThrow(RangeError);
+});
+
+test("the shipped paladin weapon is a sword with 375 HP per second", () => {
+  expect(AUTHORED_ENCOUNTER_DATA.player.weapon).toMatchObject({
+    type: "sword",
+    dpsHpPerSecond: 375,
   });
 });
 

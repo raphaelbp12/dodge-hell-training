@@ -4,8 +4,8 @@ import type { SimulationInput } from "../models";
 import { convexBodyFitsArenaShape, transformBodyVertices } from "./geometry";
 import { advanceSimulation, createSimulation } from "./simulation";
 
-// Plan V29, phase 106: the Crystal Worm is a single worm in an arena sized from
-// its attack's reach (DC-V29-1 to DC-V29-10).
+// Plan V34, phase 106: the Crystal Worm is a single worm in an arena sized from
+// its attack's reach (DC-V34-1 to DC-V34-10).
 const config = encounterConfigOf("crystal-worm");
 const primary = config.archetypes[config.primaryArchetypeId];
 const attack = primary.phases[0].attacks[0];
@@ -26,7 +26,7 @@ function inputAt(seconds: number): SimulationInput {
   };
 }
 
-describe("Crystal Worm reach-sized arena (DC-V29-1, DC-V29-2, DC-V29-4)", () => {
+describe("Crystal Worm reach-sized arena (DC-V34-1, DC-V34-2, DC-V34-4)", () => {
   test("the arena radius is 70 percent of the shard's maximum reach", () => {
     if (attack.pattern.kind !== "ring") throw new Error("expected a ring");
     if (projectile.type !== "bullet" || projectile.motion.kind !== "boomerang")
@@ -44,7 +44,7 @@ describe("Crystal Worm reach-sized arena (DC-V29-1, DC-V29-2, DC-V29-4)", () => 
   });
 });
 
-describe("Crystal Worm single spawn (DC-V29-5 to DC-V29-7)", () => {
+describe("Crystal Worm single spawn (DC-V34-5 to DC-V34-7)", () => {
   test("the spawn rule is one worm at t = 0, never repeated", () => {
     expect(config.spawns.firstSpawnSeconds).toBe(0);
     expect(config.spawns.everySeconds).toBeNull();
@@ -104,7 +104,7 @@ describe("Crystal Worm single spawn (DC-V29-5 to DC-V29-7)", () => {
   });
 });
 
-describe("Crystal Worm identity (DC-V29-9, DC-V29-10)", () => {
+describe("Crystal Worm identity (DC-V34-9, DC-V34-10)", () => {
   test("the rules version is the solo v1 slug", () => {
     expect(config.rulesVersion).toBe("crystal-worm-child-solo-paladin-v1");
   });

@@ -7,9 +7,11 @@ name: Validate And Deploy Pages
 # pending for ever (trust plan 2026-11-19, T3). When every file a pull request
 # changes is `*.md` or under `.claude/`, each job detects that in its first
 # step and skips its remaining steps, so the required checks still report
-# success under their own names (plan V26).
+# success under their own names (plan V26). A deploy can also be started by
+# hand from the Actions page on main (workflow_dispatch, plan V33).
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
     paths-ignore: ["**/*.md", ".claude/**"]
@@ -367,7 +369,7 @@ jobs:
 
   deploy:
     name: Deploy Pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     needs: [checks, browser]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -386,6 +388,7 @@ jobs:
       - name: Upload validated site
         uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: app/dist
       - name: Read existing Pages configuration
         uses: actions/configure-pages@v6
@@ -394,3 +397,5 @@ jobs:
       - name: Deploy validated site
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

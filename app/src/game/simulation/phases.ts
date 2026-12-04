@@ -1,6 +1,7 @@
-import { archetypeOf, resolveProgression } from "../config/encounter";
+import { archetypeOf } from "../config/encounter";
 import { nextDrillPhaseIndex } from "../config/drill";
 import type {
+  AttackMarks,
   AttackSpec,
   EnemyArchetype,
   MovementSpec,
@@ -8,6 +9,7 @@ import type {
   PhaseSpec,
 } from "../config/encounter";
 import type { AttackClockState, EnemyState } from "../models";
+import { derivedMarkPeriod } from "./marks";
 import { arenaInradiusTiles, pointOnRing } from "./geometry";
 import { createEnemy, fireDueMarkedVolleys, type SimulationState } from "./simulation";
 
@@ -23,6 +25,12 @@ function setHealthToPhaseEntry(enemy: EnemyState, phase: PhaseSpec): void {
   enemy.healthHp = phase.enterAtHpFraction * enemy.maxHealthHp;
 }
 
+/** Plan V30 D-30-6: the marks with their authored period, else the segment's derived one. */
+function resolvedMarks(marks: AttackMarks, derivedPeriodSeconds: number | undefined): AttackMarks {
+  const periodSeconds = marks.periodSeconds ?? derivedPeriodSeconds;
+  return periodSeconds === undefined ? marks : { ...marks, periodSeconds };
+}
+
 /**
  * One clock per authored attack, anchored at `epochSeconds`. The telegraph is
  * implemented by this anchor alone (step 22.3): a phase entry anchors the
@@ -33,6 +41,7 @@ export function createAttackClocks(
   attacks: readonly AttackSpec[],
   epochSeconds: number,
   entrySeconds: number,
+  derivedPeriodSeconds: number | undefined = derivedMarkPeriod(attacks),
 ): AttackClockState[] {
   return attacks.map((attack) => ({
     attackId: attack.id,
@@ -42,7 +51,7 @@ export function createAttackClocks(
     // Offsets are at least 0, so -1 lets the first step fire a volley at entry.
     ...(attack.marks === undefined
       ? {}
-      : { marks: { entrySeconds, throughOffsetSeconds: -1 } }),
+      : { marks: { entrySeconds, throughOffsetSeconds: -1, resolved: resolvedMarks(attack.marks, derivedPeriodSeconds) } }),
     rotationEpochSeconds: epochSeconds,
     rotationPhaseAtEpoch:
       attack.pattern.kind === "ring" ? attack.pattern.initialPhaseRadians : 0,
@@ -204,25 +213,29 @@ export function enterSubPhase(
   if (!subPhase) throw new RangeError("Unknown sub-phase index");
   const previousClocks = enemy.attackClocks;
   // A later sub-phase of the same phase: the phase's own marked attacks keep
-  // counting from the phase's entry instead of replaying their marks.
+  // counting from the phase's entry instead of replaying their marks, and keep
+  // the period resolved when the phase was entered (plan V30 D-30-11 rule: a
+  // continuing attack is never re-resolved; only the new sub-phase's attacks are).
   const phaseContinues = enemy.phaseEnteredAtSeconds < elapsedSeconds;
   enemy.subPhaseIndex = subPhaseIndex;
   enemy.subPhaseEnteredAtSeconds = elapsedSeconds;
   enemy.invulnerableUntilSeconds =
     elapsedSeconds + subPhase.invulnerableOnEnterSeconds;
   const epochSeconds = elapsedSeconds + subPhase.telegraphSeconds;
+  const derivedPeriodSeconds = derivedMarkPeriod([...phase.attacks, ...subPhase.attacks]);
   enemy.attackClocks = [
     ...createAttackClocks(
       phase.attacks,
       epochSeconds,
       enemy.phaseEnteredAtSeconds,
+      derivedPeriodSeconds,
     ).map((clock) => {
       const previous = previousClocks.find((entry) => entry.attackId === clock.attackId)?.marks;
       return phaseContinues && clock.marks && previous
-        ? { ...clock, marks: { ...previous } }
+        ? { ...clock, marks: previous }
         : clock;
     }),
-    ...createAttackClocks(subPhase.attacks, epochSeconds, elapsedSeconds),
+    ...createAttackClocks(subPhase.attacks, epochSeconds, elapsedSeconds, derivedPeriodSeconds),
   ];
   resolveSpawns(state, enemy, subPhase.spawns);
 }
@@ -322,9 +335,8 @@ function tryAdvancePhase(
       state.phase = "cleared";
       return false;
     }
-    // `applyProgression` sets "cleared" for any enemy at zero health. Only the
-    // primary's own health-zero exit is the drill loop boundary; a minion's
-    // clear must survive the primary's jump.
+    // `applyWeaponDamage` sets "cleared" when the primary reaches zero health;
+    // that health-zero exit is the drill loop boundary, so the jump undoes it.
     const primaryHealthReachedZero = enemy.healthHp === 0;
     enterDrillPhase(state, enemy, archetype, nextDrillIndex);
     if (primaryHealthReachedZero && state.phase === "cleared")
@@ -377,7 +389,7 @@ export function forceNextSubPhase(
 }
 
 /**
- * Evaluated once per fixed step, after the progression drain (K09). Loops so
+ * Evaluated once per fixed step, after the weapon damage step (K09). Loops so
  * a single high-drain step can cross more than one threshold, applying every
  * crossed phase's entry effects in turn. Progression is monotonic: this never
  * re-enters the current phase or returns to an earlier one. Sub-phase cycling
@@ -391,32 +403,5 @@ export function applyPhaseTransitions(state: SimulationState): void {
     let advancedSubPhase = true;
     while (advancedSubPhase)
       advancedSubPhase = tryAdvanceSubPhase(state, enemy, archetype);
-  }
-}
-
-/**
- * Drains every enemy's simulated-dps progression by one fixed step, after
- * movement and before attacks (K01, K08). Sets `state.phase` to "cleared"
- * the step an enemy's health reaches zero, stopping the simulation the way
- * "ended" already does. K08: invulnerability blocks progression drain only -
- * the player cannot deal damage, so there is nothing else for it to block.
- */
-export function applyProgression(
-  state: SimulationState,
-  stepSeconds: number,
-): void {
-  for (const enemy of state.enemies) {
-    if (enemy.healthHp === null) continue;
-    if (state.elapsedSeconds < enemy.invulnerableUntilSeconds) continue;
-    if (state.debugSettings.pauseProgression) continue;
-    const archetype = archetypeOf(state.config, enemy.archetypeId);
-    const phase = currentPhaseOf(archetype, enemy);
-    const progression = resolveProgression(archetype, phase.progression);
-    if (progression.kind !== "simulated-dps") continue;
-    enemy.healthHp = Math.max(
-      0,
-      enemy.healthHp - progression.hpPerSecond * stepSeconds,
-    );
-    if (enemy.healthHp === 0) state.phase = "cleared";
   }
 }

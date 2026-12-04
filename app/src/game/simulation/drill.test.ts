@@ -7,8 +7,8 @@ import {
   type PhaseSpec,
   type PhaseSpawnSpec,
 } from "../config/encounter";
-// Periodic spawning and the large arena are exercised on the pre-V29 swarm
-// fixture (DC-V29-12, plan V29).
+// Periodic spawning and the large arena are exercised on the pre-V34 swarm
+// fixture (DC-V34-12, plan V34).
 import { SWARM_CONFIG as ENCOUNTER_CONFIG } from "../../test/swarm-config";
 import type { SimulationInput } from "../models";
 import { advanceSimulation, createSimulation } from "./simulation";
@@ -20,6 +20,14 @@ const idle: SimulationInput = {
   west: false,
 };
 const stepSeconds = ENCOUNTER_CONFIG.simulation.fixedStepSeconds;
+/** The weapon deals 10 HP/s in these fixtures (D-31-19: the drain now comes through the weapon path). */
+const TEST_CONFIG: EncounterConfig = {
+  ...ENCOUNTER_CONFIG,
+  player: {
+    ...ENCOUNTER_CONFIG.player,
+    weapon: { ...ENCOUNTER_CONFIG.player.weapon, dpsHpPerSecond: 10 },
+  },
+};
 const PRIMARY = primaryArchetype(ENCOUNTER_CONFIG);
 const PRIMARY_ATTACK = cadenced(PRIMARY.phases[0].attacks[0]);
 const STATIONARY = { kind: "stationary" as const };
@@ -45,11 +53,22 @@ function drillConfig(phaseCount = 8): EncounterConfig {
     ...PRIMARY,
     health: {
       maxHealthHp: 100,
-      progression: { kind: "simulated-dps", hpPerSecond: 10 },
+      progression: { kind: "none" },
     },
     phases,
   };
-  return { ...ENCOUNTER_CONFIG, archetypes: { [PRIMARY.id]: archetype } };
+  return { ...TEST_CONFIG, archetypes: { [PRIMARY.id]: archetype } };
+}
+
+/** One fixed step with the player in reach of the primary and the weapon aimed at it, in god mode. */
+function advanceWithWeapon(state: ReturnType<typeof createSimulation>): void {
+  const enemy = state.enemies[0];
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  state.player.positionTiles = {
+    x: enemy.positionTiles.x - state.config.player.weapon.lengthTiles / 2,
+    y: enemy.positionTiles.y,
+  };
+  advanceSimulation(state, stepSeconds, { ...idle, aimRadians: 0 });
 }
 
 function runUntil(
@@ -58,7 +77,7 @@ function runUntil(
   maxTicks = 2000,
 ): void {
   for (let tick = 0; tick < maxTicks && !predicate(); tick++)
-    advanceSimulation(state, stepSeconds, idle);
+    advanceWithWeapon(state);
 }
 
 /** The primary's phase index each time it changes over `ticks` fixed steps. */
@@ -68,7 +87,7 @@ function phaseSequence(
 ): number[] {
   const sequence = [state.enemies[0].phaseIndex];
   for (let tick = 0; tick < ticks; tick++) {
-    advanceSimulation(state, stepSeconds, idle);
+    advanceWithWeapon(state);
     const index = state.enemies[0].phaseIndex;
     if (index !== sequence[sequence.length - 1]) sequence.push(index);
   }
@@ -152,7 +171,7 @@ test("single phase, Loop on: re-enters the same phase and resets health", () => 
   let sawReset = false;
   for (let tick = 0; tick < 500 && !sawReset; tick++) {
     const before = state.enemies[0].healthHp as number;
-    advanceSimulation(state, stepSeconds, idle);
+    advanceWithWeapon(state);
     if ((state.enemies[0].healthHp as number) > before) sawReset = true;
   }
   expect(sawReset).toBe(true);
@@ -205,7 +224,7 @@ test("phase 8, Loop on: resets at health zero and re-enters instead of clearing"
   let sawReset = false;
   for (let tick = 0; tick < 500 && !sawReset; tick++) {
     const before = state.enemies[0].healthHp as number;
-    advanceSimulation(state, stepSeconds, idle);
+    advanceWithWeapon(state);
     if ((state.enemies[0].healthHp as number) > before) sawReset = true;
   }
   expect(sawReset).toBe(true);
@@ -331,12 +350,12 @@ function minionConfig(): EncounterConfig {
     ...PRIMARY,
     health: {
       maxHealthHp: 100,
-      progression: { kind: "simulated-dps", hpPerSecond: 10 },
+      progression: { kind: "none" },
     },
     phases: primaryPhases,
   };
   return {
-    ...ENCOUNTER_CONFIG,
+    ...TEST_CONFIG,
     archetypes: { [PRIMARY.id]: primary, [MINION_ID]: minion },
   };
 }
@@ -364,7 +383,7 @@ function minionHealthConfig(): EncounterConfig {
     id: MINION_ID,
     health: {
       maxHealthHp: 100,
-      progression: { kind: "simulated-dps", hpPerSecond: 10 },
+      progression: { kind: "none" },
     },
     phases: [
       {
@@ -422,20 +441,30 @@ function minionHealthConfig(): EncounterConfig {
     ],
   };
   return {
-    ...ENCOUNTER_CONFIG,
+    ...TEST_CONFIG,
     archetypes: { [PRIMARY.id]: primary, [MINION_ID]: minion },
   };
 }
 
-test("a minion's health-zero clear survives a primary drill jump", () => {
+test("a minion's death neither clears the run nor disturbs a primary drill", () => {
   const config = minionHealthConfig();
   const state = createSimulation(config, TEST_SEED, {
     drill: { phaseIndices: [0], loop: true },
   });
   const minion = state.enemies.find((enemy) => enemy.spawnedByEnemyId !== null)!;
-  runUntil(state, () => state.elapsedSeconds >= 10, 700);
+  // D-31-19: the weapon kills the minion, aimed along -x from its right side
+  // so the zone covers it; the primary is not in reach.
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  const reach = state.config.player.weapon.lengthTiles / 2;
+  for (let tick = 0; tick < 700 && state.elapsedSeconds < 10; tick++) {
+    state.player.positionTiles = {
+      x: minion.positionTiles.x + reach,
+      y: minion.positionTiles.y,
+    };
+    advanceSimulation(state, stepSeconds, { ...idle, aimRadians: Math.PI });
+  }
   expect(minion.healthHp).toBe(0);
-  expect(state.phase).toBe("cleared");
+  expect(state.phase).toBe("playing");
 });
 
 /** A primary whose phase 0 exits by duration, spawns a despawn-on-exit minion and fires once. */
@@ -510,12 +539,12 @@ function jumpConfig(): EncounterConfig {
     ...PRIMARY,
     health: {
       maxHealthHp: 100,
-      progression: { kind: "simulated-dps", hpPerSecond: 10 },
+      progression: { kind: "none" },
     },
     phases: primaryPhases,
   };
   return {
-    ...ENCOUNTER_CONFIG,
+    ...TEST_CONFIG,
     archetypes: { [PRIMARY.id]: primary, [MINION_ID]: minion },
   };
 }
@@ -528,7 +557,7 @@ test("fired shards survive a drill jump and only despawnOnExit minions disappear
   const firstMinion = state.enemies.find(
     (enemy) => enemy.spawnedByEnemyId !== null,
   )!;
-  advanceSimulation(state, stepSeconds, idle);
+  advanceWithWeapon(state);
   const shardIds = state.shards.map((shard) => shard.id);
   expect(shardIds.length).toBeGreaterThan(0);
   runUntil(state, () => state.elapsedSeconds >= 0.25, 100);

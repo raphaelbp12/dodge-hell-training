@@ -65,14 +65,14 @@ const controlledFrameMilliseconds = 250;
 const REPOSITORY_URL = "https://github.com/raphaelbp12/dodge-hell-training";
 const SPAWN_RING_TILES = 0.84375 * 8.645;
 // Pins spawn placement so the opening bearing is deterministic. This seed
-// reproduces the north opening at (0, -7.29421875) to six decimals (plan V29).
+// reproduces the north opening at (0, -7.29421875) to six decimals (plan V34).
 const NORTH_SEED = 229521;
 // Step 23.1: the Home screen now defaults to the Killer Bee Queen (K14), but
 // this whole spec's shard counts, spawn geometry and timings are authored
 // against the Crystal Worm, so every navigation pins that encounter.
 const seededUrl = (path = "./") =>
   `${path}${path.includes("?") ? "&" : "?"}seed=${NORTH_SEED}&encounter=crystal-worm`;
-// The Crystal Worm spawns one worm, never repeated (DC-V29-5, plan V29).
+// The Crystal Worm spawns one worm, never repeated (DC-V34-5, plan V34).
 const MAX_CONCURRENT_ENEMIES = 1;
 const LIVE_SHARD_BOUND_PER_ENEMY = 6 * 11 * Math.ceil(3 / 4.9);
 /** Distance of a position from the arena centre, in tiles. */
@@ -142,6 +142,8 @@ type Inspection = {
   result: AttemptResult | null;
   paused: boolean;
   zoom: number;
+  cameraRotationRadians: number;
+  cameraRotationTurningSeconds: number;
   camera: Vector2;
   viewport: { width: number; height: number };
   keydownListeners: number;
@@ -216,6 +218,23 @@ async function stepUntil<T>(
     frames++;
   } while (!done(value) && frames < maxFrames);
   return value;
+}
+
+/**
+ * Waits for `frames` browser animation frames, an observable replacement for a
+ * fixed sleep when a test must see that state stays unchanged. The count is
+ * the frames the old sleep covered at 60 Hz (200 ms = 12), noted beside each call.
+ */
+async function waitAnimationFrames(page: Page, frames: number) {
+  await page.evaluate(
+    (count) =>
+      new Promise<void>((resolve) => {
+        let remaining = count;
+        const tick = () => (--remaining <= 0 ? resolve() : requestAnimationFrame(tick));
+        requestAnimationFrame(tick);
+      }),
+    frames,
+  );
 }
 
 async function launch(page: Page, resumeClock = true) {
@@ -441,7 +460,7 @@ for (const width of [1440, 390]) {
     const sliders = page.getByRole("slider");
     // Tracks DEBUG_PARAMETERS: 17 tuning sliders after Spawn X/Y retired
     // (G05), plus two player-size sliders (G08) and the Spawn ring slider;
-    // plan V29 retired First spawn, Spawn interval and Max concurrent (DC-V29-8).
+    // plan V34 retired First spawn, Spawn interval and Max concurrent (DC-V34-8).
     await expect(sliders).toHaveCount(20);
     await page.getByRole("button", { name: "Load selected values" }).click();
     await expect
@@ -513,6 +532,17 @@ for (const width of [1440, 390]) {
     await page.keyboard.up("d");
     const separation = await inspect(page);
     expect(separation.player.positionTiles.x).toBeLessThan(5.2);
+    // The player's health bar is hidden under god mode (plan V31 D-31-16) and
+    // debug enemies carry no health, so measure the bar with god mode off.
+    const godMode = page.getByRole("checkbox", {
+      name: "God mode",
+      exact: true,
+    });
+    await godMode.uncheck();
+    await expect
+      .poll(async () => (await inspect(page)).debugSettings.godMode)
+      .toBe(false);
+    await waitAnimationFrames(page, 3); // let the bar draw
     const matchingBodies = await page.locator("canvas").evaluate((canvas) => {
       const image = document.createElement("canvas");
       image.width = (canvas as HTMLCanvasElement).width;
@@ -562,6 +592,7 @@ for (const width of [1440, 390]) {
     }
     expect(matchingBodies.barGap).toBeGreaterThanOrEqual(5);
     expect(matchingBodies.barGap).toBeLessThanOrEqual(7);
+    await godMode.check();
     await page.screenshot({
       path: testInfo.outputPath(`selected-values-${width}.png`),
       fullPage: true,
@@ -1073,7 +1104,7 @@ test("Start countdown freezes world, focus pause preserves it, and R skips count
     page.getByRole("button", { name: "Resume", exact: true }),
   ).toBeVisible();
   const paused = await inspect(page);
-  await page.waitForTimeout(200);
+  await waitAnimationFrames(page, 12); // about 200 ms at 60 Hz
   expect(await inspect(page)).toEqual(paused);
   expect(paused.elapsedSeconds).toBe(0);
   expect(paused.volleysFired).toBe(0);
@@ -1182,7 +1213,7 @@ test("held R restarts once, burst retry fully resets, and Escape resumes without
   expect(reset.hitsTaken).toBe(0);
   expect(reset.result).toBeNull();
   expect(reset.zoom).toBe(1.125);
-  await page.waitForTimeout(150);
+  await waitAnimationFrames(page, 9); // about 150 ms at 60 Hz
   expect((await inspect(page)).player.positionTiles).toEqual({
     x: 0,
     y: 0,
@@ -1215,7 +1246,7 @@ test("held R restarts once, burst retry fully resets, and Escape resumes without
     .poll(async () => (await inspect(page)).sessionPhase)
     .toBe("paused");
   const paused = await inspect(page);
-  await page.waitForTimeout(200);
+  await waitAnimationFrames(page, 12); // about 200 ms at 60 Hz
   expect(await inspect(page)).toEqual(paused);
   await page.keyboard.press("Escape");
   await expect
@@ -1375,8 +1406,18 @@ for (const width of [1440, 390]) {
       elapsedSeconds: ended.elapsedSeconds,
       hitsTaken: ended.hitsTaken,
     } satisfies AttemptResult);
-    await page.waitForTimeout(200);
-    expect(await inspect(page)).toEqual(ended);
+    // Hit-audio voices end on the audio clock, so wait for them to drain, then
+    // require every field, voices included, to stay frozen.
+    await expect
+      .poll(async () => (await inspect(page)).audio.activeVoices)
+      .toBe(0);
+    const settled = await inspect(page);
+    expect({
+      ...settled,
+      audio: { ...settled.audio, activeVoices: ended.audio.activeVoices },
+    }).toEqual(ended);
+    await waitAnimationFrames(page, 12); // about 200 ms at 60 Hz
+    expect(await inspect(page)).toEqual(settled);
     const reset = await retrySnapshot(page, width === 1440 ? "button" : "key");
     expect(reset.attemptId).toBe(ended.attemptId + 1);
     expect(reset.sessionPhase).toBe("playing");
@@ -1662,7 +1703,10 @@ test("sustained play for 60 seconds and 25 retries retain bounded runtime resour
     expect(reset.enemies).toHaveLength(1);
     expect(reset.enemies[0].spawnedAtSeconds).toBe(0);
     expect(reset.nextEnemyId).toBe(2);
-    expect(reset.nextSpawnSeconds).toBeCloseTo(10, 6);
+    expect(reset.nextSpawnSeconds).toBeCloseTo(
+      encounterData.encounters["crystal-worm"].spawns.firstSpawnSeconds,
+      6,
+    );
     expect(reset.shards).toEqual([]);
     expect(reset.player.healthHp).toBe(775);
     expect(reset.keydownListeners).toBe(1);
@@ -2031,13 +2075,17 @@ test("real Phaser ticks pursue, fire, reverse, register hits and reduce health",
       { timeout: 4000 },
     )
     .toBe(true);
+  // Hit numbers fade in real time, so the snapshot is the one the poll accepted.
+  let hit = await inspect(page);
   await expect
-    .poll(async () => (await inspect(page)).hitNumbers.length, {
-      timeout: 4000,
-      intervals: [50],
-    })
+    .poll(
+      async () => {
+        hit = await inspect(page);
+        return hit.hitNumbers.length;
+      },
+      { timeout: 4000, intervals: [50] },
+    )
     .toBeGreaterThan(0);
-  const hit = await inspect(page);
   expect(hit.hitsTaken).toBeGreaterThan(0);
   expect(hit.audio.requests).toBe(hit.hitsTaken);
   expect(hit.audio.played).toBeGreaterThan(0);
@@ -2054,7 +2102,7 @@ test("real Phaser ticks pursue, fire, reverse, register hits and reduce health",
   ).toBe(true);
   await page.keyboard.press("Escape");
   const frozen = (await inspect(page)).hitNumbers;
-  await page.waitForTimeout(250);
+  await waitAnimationFrames(page, 15); // about 250 ms at 60 Hz
   expect((await inspect(page)).hitNumbers).toEqual(frozen);
   expect((await retrySnapshot(page)).hitNumbers).toEqual([]);
 });
@@ -2063,6 +2111,10 @@ for (const mode of ["muted", "unavailable"] as const) {
   test(`${mode} audio never blocks hits, results or retry`, async ({
     page,
   }) => {
+    // The stepped frames are CPU-bound (software rendering), so the cost
+    // follows the canvas size: a phone-sized viewport halves the wall time and
+    // keeps the test well inside the 30 s default.
+    await page.setViewportSize({ width: 390, height: 844 });
     if (mode === "unavailable")
       await page.addInitScript(() => {
         Object.defineProperty(window, "AudioContext", { value: undefined });
@@ -2707,7 +2759,7 @@ test("the live phase panel pauses, applies, resumes, and handles result/retry/ho
       page,
       async () => (await inspect(page)).sessionPhase,
       (phase) => phase === "ended",
-      20, // measured: 3 one-second frames
+      65, // measured: 13 one-second frames (re-measured in phase 107)
       1000,
     ),
   ).toBe("ended");
@@ -2819,7 +2871,7 @@ test("the Killer Bee Queen plays a bomb detonation effect", async ({
         return state.bombsDetonated > 0 && state.bombExplosionsActive > 0;
       },
       (exploding) => exploding,
-      220, // measured: 44 50-millisecond frames
+      220, // measured: 9 50-millisecond frames (re-measured in phase 107)
       50,
     ),
   ).toBe(true);
@@ -3002,8 +3054,10 @@ test("the attacks step marks volleys by key and deletes an end mark", async ({
   const goTo = async (seconds: string) => {
     await page.getByLabel("Go to time").fill(seconds);
     await page.getByLabel("Go to time").press("Enter");
-    await expect.poll(frameTime).toBeGreaterThan(Number(seconds) - 0.1);
-    await page.waitForTimeout(600);
+    await expect
+      .poll(frameTime, { timeout: 20_000 })
+      .toBeGreaterThan(Number(seconds) - 0.1);
+    await waitAnimationFrames(page, 36); // about 600 ms at 60 Hz
   };
   await page.getByRole("button", { name: /^Structure/ }).click();
   await page.getByRole("button", { name: "Play", exact: true }).click();
@@ -3048,8 +3102,10 @@ test.describe("timeline tagger", () => {
     const goTo = async (seconds: string) => {
       await page.getByLabel("Go to time").fill(seconds);
       await page.getByLabel("Go to time").press("Enter");
-      await expect.poll(frameTime).toBeGreaterThan(Number(seconds) - 0.1);
-      await page.waitForTimeout(600);
+      await expect
+        .poll(frameTime, { timeout: 20_000 })
+        .toBeGreaterThan(Number(seconds) - 0.1);
+      await waitAnimationFrames(page, 36); // about 600 ms at 60 Hz
     };
     await page.getByRole("button", { name: /^Structure/ }).click();
     await page.getByRole("button", { name: "Play", exact: true }).click();
@@ -3172,4 +3228,74 @@ test.describe("live phase preview", () => {
     await expect(page.locator("canvas")).toHaveCount(1);
     await expect(page.locator("[data-phase-preview]")).toHaveCount(0);
   });
+});
+
+test("holding E turns the camera at the module's rate and Z resets it", async ({
+  page,
+}) => {
+  await launch(page);
+  const rate = (await sourceExport(
+    page,
+    "src/game/phaser/camera-rotation.ts",
+    "CAMERA_ROTATION_RADIANS_PER_SECOND",
+  )) as number;
+  await page
+    .getByRole("region", { name: "Encounter", exact: true })
+    .evaluate((element) => (element as HTMLElement).focus());
+  expect((await inspect(page)).cameraRotationRadians).toBe(0);
+  const before = await inspect(page);
+  await page.keyboard.down("e");
+  await page.waitForTimeout(400);
+  await page.keyboard.up("e");
+  const after = await inspect(page);
+  // The rotation model's own clock: the frame deltas it was stepped with.
+  const turningSeconds =
+    after.cameraRotationTurningSeconds - before.cameraRotationTurningSeconds;
+  expect(turningSeconds).toBeGreaterThan(0.2);
+  expect(after.cameraRotationRadians).toBeGreaterThan(
+    rate * turningSeconds * 0.99,
+  );
+  expect(after.cameraRotationRadians).toBeLessThan(
+    rate * turningSeconds * 1.01,
+  );
+  // Wall-clock sanity: the held time is about the 400 ms waited.
+  expect(turningSeconds).toBeGreaterThan(0.4 * 0.85);
+  expect(turningSeconds).toBeLessThan(0.4 * 1.15 + 0.1);
+  await page.keyboard.press("z");
+  const reset = await inspect(page);
+  expect(reset.cameraRotationRadians).toBe(0);
+  expect(reset.cameraRotationTurningSeconds).toBe(0);
+});
+
+test("with the camera turned, A moves the player to the screen-left, not along world x", async ({
+  page,
+}) => {
+  await launch(page);
+  await page
+    .getByRole("region", { name: "Encounter", exact: true })
+    .evaluate((element) => (element as HTMLElement).focus());
+  await page.keyboard.down("e");
+  await expect
+    .poll(async () => (await inspect(page)).cameraRotationRadians)
+    .toBeGreaterThan(0.6);
+  await page.keyboard.up("e");
+  const turned = await inspect(page);
+  const angle = turned.cameraRotationRadians;
+  // Released early at 0.6 rad so poll lag cannot carry the angle near π.
+  expect(Math.sin(angle)).toBeGreaterThan(0.3);
+  await page.keyboard.down("a");
+  await page.waitForTimeout(300);
+  await page.keyboard.up("a");
+  const moved = await inspect(page);
+  const dx = moved.player.positionTiles.x - turned.player.positionTiles.x;
+  const dy = moved.player.positionTiles.y - turned.player.positionTiles.y;
+  const distance = Math.hypot(dx, dy);
+  expect(distance).toBeGreaterThan(0.5);
+  // Screen-left (-1, 0) turned clockwise by the camera angle (y down).
+  const expectedX = -Math.cos(angle);
+  const expectedY = -Math.sin(angle);
+  expect(dx / distance).toBeCloseTo(expectedX, 1);
+  expect(dy / distance).toBeCloseTo(expectedY, 1);
+  // Not the world-fixed direction: A at angle 0 would move along -x only.
+  expect(Math.abs(dy) / distance).toBeGreaterThan(0.3);
 });

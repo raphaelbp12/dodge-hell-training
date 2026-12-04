@@ -5,7 +5,10 @@ import {
   pursueBody,
   sweptConvexOverlap,
   transformBodyVertices,
+  weaponHitZone,
+  weaponHitZoneOverlapsBody,
 } from "./geometry";
+import { WEAPON_HIT_ZONE_WIDTH_TILES } from "../config/data";
 import {
   applyConditions,
   createConditionSeconds,
@@ -74,7 +77,6 @@ import {
   activeAttacks,
   activeMovement,
   applyPhaseTransitions,
-  applyProgression,
   createAttackClocks,
   enterDrillPhase,
   resolveEntrySpawns,
@@ -230,7 +232,7 @@ export function createSimulation(
     : null;
   // The legacy `startPhaseIndex` without `loopPhase` keeps its old
   // start-and-continue behaviour: it starts in that phase but is not an active
-  // drill, so authored progression continues. `loopPhase` still arms the old
+  // drill, so the phase gates keep reading HP. `loopPhase` still arms the old
   // single-phase loop. The explicit `drill` option is the one-shot/group model.
   const legacyDrill =
     !hasExplicitDrill && options.startPhaseIndex !== undefined
@@ -660,20 +662,36 @@ function updateMovement(state: SimulationState, input: SimulationInput): void {
   const config = state.config;
   const stepSeconds = config.simulation.fixedStepSeconds;
   const conditionedInput = effectiveInput(state.player, input);
-  const directionX =
-    Number(conditionedInput.east) - Number(conditionedInput.west);
-  const directionY =
-    Number(conditionedInput.south) - Number(conditionedInput.north);
-  const directionLength = Math.hypot(directionX, directionY) || 1;
+  const vector = conditionedInput.moveVector;
+  // A non-finite vector component means no analogue direction: stand still.
+  const vectorUsable =
+    vector !== undefined && Number.isFinite(vector.x) && Number.isFinite(vector.y);
+  const directionX = vector
+    ? vectorUsable
+      ? vector.x
+      : 0
+    : Number(conditionedInput.east) - Number(conditionedInput.west);
+  const directionY = vector
+    ? vectorUsable
+      ? vector.y
+      : 0
+    : Number(conditionedInput.south) - Number(conditionedInput.north);
+  // Scale by the largest component first so a finite huge vector cannot
+  // overflow Math.hypot to Infinity.
+  const directionScale =
+    Math.max(Math.abs(directionX), Math.abs(directionY)) || 1;
+  const unitX = directionX / directionScale;
+  const unitY = directionY / directionScale;
+  const directionLength = Math.hypot(unitX, unitY) || 1;
   const playerTravel = playerTravelTiles(state.player, stepSeconds);
   state.player.positionTiles = constrainToArena(
     {
       x:
         state.player.positionTiles.x +
-        (directionX / directionLength) * playerTravel,
+        (unitX / directionLength) * playerTravel,
       y:
         state.player.positionTiles.y +
-        (directionY / directionLength) * playerTravel,
+        (unitY / directionLength) * playerTravel,
     },
     config.player.verticesTiles,
     config.arena,
@@ -812,6 +830,43 @@ function advanceProjectiles(
 }
 
 /**
+ * Plan V31 D-31-3 to D-31-5: while the aim is a finite angle, every enemy with
+ * health that is not invulnerable and whose body overlaps the weapon hit zone
+ * loses `dps x step`. At zero HP the primary enemy clears the run, as the former progression drain did;
+ * a minion at zero HP just stays dead (skipped by the weapon) and the run goes on.
+ */
+function applyWeaponDamage(
+  state: SimulationState,
+  aimRadians: number | null | undefined,
+  stepSeconds: number,
+): void {
+  if (aimRadians === null || aimRadians === undefined) return;
+  if (!Number.isFinite(aimRadians)) return;
+  const { weapon } = state.config.player;
+  const zone = weaponHitZone(
+    state.player.positionTiles,
+    aimRadians,
+    weapon.lengthTiles,
+    WEAPON_HIT_ZONE_WIDTH_TILES,
+  );
+  for (const enemy of state.enemies) {
+    if (enemy.healthHp === null || enemy.healthHp === 0) continue;
+    if (state.elapsedSeconds < enemy.invulnerableUntilSeconds) continue;
+    const archetype = archetypeOf(state.config, enemy.archetypeId);
+    if (
+      !weaponHitZoneOverlapsBody(
+        zone,
+        transformBodyVertices(archetype.verticesTiles, enemy.positionTiles),
+      )
+    )
+      continue;
+    enemy.healthHp = Math.max(0, enemy.healthHp - weapon.dpsHpPerSecond * stepSeconds);
+    if (enemy.healthHp === 0 && enemy.archetypeId === state.config.primaryArchetypeId)
+      state.phase = "cleared";
+  }
+}
+
+/**
  * Resolves enemy contact damage (K17), once per fixed step, after enemy
  * movement and before shard advance. Unlike a shard's once-per-shard rule,
  * contact repeats on its cooldown for as long as the bodies overlap - that is
@@ -942,8 +997,9 @@ function fireMarkedVolleys(
 ): void {
   const marked = clock.marks!;
   const offsetSeconds = state.elapsedSeconds - marked.entrySeconds;
+  // Plan V30 D-30-6, D-30-7: the period was resolved at the segment's entry.
   const volleys = markedVolleysBetween(
-    attack.marks,
+    marked.resolved,
     marked.throughOffsetSeconds,
     offsetSeconds,
   );
@@ -1017,7 +1073,7 @@ function fireVolley(
 /**
  * Reads `state.phase` through an opaque call so TS does not keep narrowing
  * it to an earlier-checked literal across the fixed-step loop below, where
- * `applyProgression` can reassign it mid-iteration.
+ * the weapon step can reassign it mid-iteration.
  */
 function currentPhase(state: SimulationState): SimulationState["phase"] {
   return state.phase;
@@ -1097,7 +1153,7 @@ export function advanceSimulation(
       state.player.honeyContactSeconds = 0;
       state.player.nextHoneyDamageAtSeconds = 0;
     }
-    applyProgression(state, fixedStepSeconds);
+    applyWeaponDamage(state, input.aimRadians, fixedStepSeconds);
     applyPhaseTransitions(state);
     if (state.player.healthHp > 0 && currentPhase(state) === "playing")
       resolveEnemyContact(

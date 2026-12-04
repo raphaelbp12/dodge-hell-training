@@ -30,12 +30,17 @@ This file is the reusable process for every planning effort in this repository: 
 | V21 | 89 | complete | B | [`docs/plan-v21.md`](docs/plan-v21.md) |
 | V22 | 90-96 | complete | A | [`docs/plan-v22.md`](docs/plan-v22.md) |
 | V23 | 97-100 | 97-99 complete; 100 implemented, findings await a decision | Q | [`docs/plan-v23.md`](docs/plan-v23.md) |
-| V24 | 101 | drafted | D-24 | [`docs/plan-v24.md`](docs/plan-v24.md) |
+| V24 | 101 | complete | D-24 | [`docs/plan-v24.md`](docs/plan-v24.md) |
 | V25 | 102 | drafted | D-25 | [`docs/plan-v25.md`](docs/plan-v25.md) |
 | V26 | 103 | in progress | D-26 | [`docs/plan-v26.md`](docs/plan-v26.md) |
 | V27 | 104 | drafted | D-27 | [`docs/plan-v27.md`](docs/plan-v27.md) |
 | V28 | 105 | drafted | D-28 | [`docs/plan-v28.md`](docs/plan-v28.md) |
-| V29 | 106 | complete | DC-V29 | [`docs/plan-v29.md`](docs/plan-v29.md) |
+| V29 | 106-107 | complete | D-29 | [`docs/plan-v29.md`](docs/plan-v29.md) |
+| V30 | 108-109 | complete | D-30 | [`docs/plan-v30.md`](docs/plan-v30.md) |
+| V31 | 110-112 | drafted | D-31 | [`docs/plan-v31.md`](docs/plan-v31.md) |
+| V32 | 114 | drafted | D-32 | [`docs/plan-v32.md`](docs/plan-v32.md) |
+| V33 | 113 | in progress | D-33 | [`docs/plan-v33.md`](docs/plan-v33.md) |
+| V34 | 115 | complete | DC-V34 | [`docs/plan-v34.md`](docs/plan-v34.md) |
 
 (V3 was superseded before archiving; see the V4 archive's own history if that gap matters.) The active row holds the decisions, confirmed design, data shapes, scope and phase index that are specific to that effort; read it, not this file, for what that plan's phases actually build. When no plan is active, the newest archive holds the same information.
 
