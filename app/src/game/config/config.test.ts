@@ -562,8 +562,13 @@ test("encodes approved tuning and independent reversal/lifetime values with expl
   expect(ENCOUNTER_CONFIG.primaryArchetypeId).toBe("crystal-worm-child-head");
   expect(PRIMARY).toEqual({
     id: "crystal-worm-child-head",
-    spawnTiles: { x: 0, y: -3.647109375 },
+    spawnTiles: { x: 0, y: -3.241875 },
     verticesTiles: BEVELED_BODY_1_25_TILES,
+    health: {
+      maxHealthHp: 15000,
+      progression: { kind: "none" },
+      respawnOnDeath: true,
+    },
     contactDamageHp: 0,
     contactConditions: [],
     contactArmorPiercing: false,
@@ -894,6 +899,27 @@ test("spawn sliders reach the config and stay inside the arena at both ends", ()
       );
     }
   }
+});
+
+test("the spawn ring slider at its maximum keeps the worm body inside the arena", () => {
+  const parameter = DEBUG_PARAMETERS.find((p) => p.key === "spawnRingFraction");
+  if (!parameter) throw new Error("spawnRingFraction slider missing");
+  const config = debugEncounterConfig(
+    updateDebugParameter(DEFAULT_DEBUG_SETTINGS, parameter.key, parameter.max),
+  );
+  if (config.arena.shape.kind !== "circle")
+    throw new RangeError("The debug-tunable encounter must stay circular");
+  if (config.spawns.placement.rule !== "farthest-from-player")
+    throw new RangeError("The debug-tunable encounter must stay farthest-from-player");
+  const farthest = Math.max(
+    ...config.archetypes[config.spawns.archetypeId].verticesTiles.map((v) =>
+      Math.hypot(v.x, v.y),
+    ),
+  );
+  expect(config.arena.shape.radiusTiles).toBe(4.3225);
+  expect(config.spawns.placement.ringRadiusTiles + farthest).toBeLessThanOrEqual(
+    config.arena.shape.radiusTiles + 1e-9,
+  );
 });
 
 test("validateEncounterConfig accepts every optional ring field", () => {
@@ -2074,8 +2100,8 @@ test("a Killer Bee Queen phase-1 drill starts at the arena centre, and her orbit
 test("the Crystal Worm's opening spawn for a fixed seed is unchanged by the placement-rule union", () => {
   const state = createSimulation(ENCOUNTER_CONFIG, 1);
   expect(state.enemies[0].positionTiles).toEqual({
-    x: 0.5367364393286831,
-    y: 7.274444388924032,
+    x: 0.23854952859052583,
+    y: 3.233086395077347,
   });
 });
 

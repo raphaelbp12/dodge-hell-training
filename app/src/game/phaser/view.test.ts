@@ -63,9 +63,9 @@ test("phaseProgressOf clamps and handles a boss without health", () => {
   expect(phaseProgressOf(worm, 0, null, 3)).toBe(0);
 });
 
-test("the Crystal Worm view has no boss health fraction and zero progress", () => {
+test("the Crystal Worm view has a full boss health fraction (DC-V35-1) and zero progress", () => {
   const state = createSimulation(encounterConfigOf("crystal-worm"), 7);
   const view = phaseViewOf(state);
-  expect(view.bossHealthFraction).toBeNull();
+  expect(view.bossHealthFraction).toBe(1);
   expect(view.phaseProgress).toBe(0);
 });

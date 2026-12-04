@@ -280,7 +280,7 @@ test("activates the selected v3 preset and eleven-volley first group atomically"
   expect(SHIPPED_CONFIG.arena.shape).toMatchObject({ radiusTiles: 4.3225 });
   expect(primaryArchetype(SHIPPED_CONFIG).spawnTiles).toEqual({
     x: 0,
-    y: -3.647109375,
+    y: -3.241875,
   });
   const state = freshShippedSimulation();
   for (let tick = 0; tick < 234; tick++) {
