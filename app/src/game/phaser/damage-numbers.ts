@@ -11,25 +11,41 @@ export interface DamageNumberPolicy {
 export interface DamageNumberEntry<T> {
   key: string | number;
   ageSeconds: number;
-  /** X offset from the entity's X in tiles, within its hitbox width (D-36-3). */
+  /** X offset from the entity's X in tiles, within its hitbox X extent (D-36-3). */
   offsetXTiles: number;
   payload: T;
 }
 
-/** Width in tiles of the body's collision hitbox along X. */
-export function hitboxWidthTiles(vertices: readonly { x: number; y?: number }[]): number {
-  const xs = vertices.map((vertex) => vertex.x);
-  return Math.max(...xs) - Math.min(...xs);
+export interface HitboxXRange {
+  minTiles: number;
+  maxTiles: number;
 }
 
-/** A random X offset in tiles inside `[-width / 2, width / 2]`, from the injected `random` in `[0, 1)`. */
-export function damageNumberOffsetXTiles(random: () => number, widthTiles: number): number {
-  return (random() - 0.5) * widthTiles;
+/** The body's collision hitbox extent along X, relative to the entity position. */
+export function hitboxXRangeTiles(
+  vertices: readonly { x: number; y?: number }[],
+): HitboxXRange {
+  const xs = vertices.map((vertex) => vertex.x);
+  return { minTiles: Math.min(...xs), maxTiles: Math.max(...xs) };
+}
+
+/** A random X offset in tiles inside `[minTiles, maxTiles]` (the real hitbox, even if asymmetric), from the injected `random` in `[0, 1)`. */
+export function damageNumberOffsetXTiles(
+  random: () => number,
+  range: HitboxXRange,
+): number {
+  return range.minTiles + random() * (range.maxTiles - range.minTiles);
 }
 
 /** Screen-space Y offset in CSS pixels (negative is up): the gap plus the rise at `ageSeconds`. */
-export function damageNumberOffsetYPixels(policy: DamageNumberPolicy, ageSeconds: number): number {
-  return -(policy.gapCssPixels + (policy.riseCssPixels * ageSeconds) / policy.lifetimeSeconds);
+export function damageNumberOffsetYPixels(
+  policy: DamageNumberPolicy,
+  ageSeconds: number,
+): number {
+  return -(
+    policy.gapCssPixels +
+    (policy.riseCssPixels * ageSeconds) / policy.lifetimeSeconds
+  );
 }
 
 export class DamageNumberField<T> {
@@ -49,7 +65,11 @@ export class DamageNumberField<T> {
     this.destroy = destroy;
   }
 
-  add(key: string | number, widthTiles: number, payload: T): DamageNumberEntry<T> {
+  add(
+    key: string | number,
+    range: HitboxXRange,
+    payload: T,
+  ): DamageNumberEntry<T> {
     const own = this.entries.filter((entry) => entry.key === key);
     for (let i = 0; i <= own.length - this.policy.maxPerEntity; i += 1) {
       this.destroy(own[i]!.payload);
@@ -58,7 +78,7 @@ export class DamageNumberField<T> {
     const entry = {
       key,
       ageSeconds: 0,
-      offsetXTiles: damageNumberOffsetXTiles(this.random, widthTiles),
+      offsetXTiles: damageNumberOffsetXTiles(this.random, range),
       payload,
     };
     this.entries.push(entry);

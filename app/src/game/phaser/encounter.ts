@@ -27,9 +27,12 @@ import { HitAudio } from "./hit-audio";
 import {
   DamageNumberField,
   damageNumberOffsetYPixels,
-  hitboxWidthTiles,
+  hitboxXRangeTiles,
 } from "./damage-numbers";
-import { EnemyDamageWindows } from "./enemy-damage-window";
+import {
+  addEnemyDamageNumbers,
+  EnemyDamageWindows,
+} from "./enemy-damage-window";
 import { phaseViewOf, type PhaseView } from "./view";
 import {
   initialCameraRotation,
@@ -40,7 +43,11 @@ import {
 import { uprightPlacement } from "./camera-upright";
 import { ArenaRenderer } from "./arena-renderer";
 import { pixelsPerTile, presentation } from "./presentation";
-import { enemyHealthBarLayout, healthBarLayout, type HealthBarLayout } from "./health-bar";
+import {
+  enemyHealthBarLayout,
+  healthBarLayout,
+  type HealthBarLayout,
+} from "./health-bar";
 import { pointerAimRadians } from "./camera-aim";
 import { weaponZonePixels } from "./hit-zone-drawing";
 import { WEAPON_HIT_ZONE_WIDTH_TILES } from "../config/data";
@@ -107,6 +114,8 @@ interface DamageNumberLabel {
   shardId: number | null;
   damageHp: number;
   text: Phaser.GameObjects.Text;
+  /** Last known owner anchor, so an enemy's numbers finish their life after it leaves (D-36-9). */
+  anchor?: { positionTiles: { x: number; y: number }; bottomTiles: number };
 }
 
 const encounters = new WeakMap<HTMLElement, EncounterScene>();
@@ -420,10 +429,15 @@ class EncounterScene extends Phaser.Scene {
   advanceSubPhase(): void {
     if (this.disposed || this.state.phase !== "playing") return;
     const enemy = this.state.enemies.find(
-      (candidate) => candidate.archetypeId === this.state.config.primaryArchetypeId,
+      (candidate) =>
+        candidate.archetypeId === this.state.config.primaryArchetypeId,
     );
     if (!enemy) return;
-    forceNextSubPhase(this.state, enemy, archetypeOf(this.state.config, enemy.archetypeId));
+    forceNextSubPhase(
+      this.state,
+      enemy,
+      archetypeOf(this.state.config, enemy.archetypeId),
+    );
     if (this.arenaRenderer) this.drawEntities();
     this.publishView();
   }
@@ -486,26 +500,26 @@ class EncounterScene extends Phaser.Scene {
       delta / presentation.millisecondsPerSecond,
       {
         ...cameraRelativeInput(
-        {
-          north:
-            gameplayFocused &&
-            this.keys.north.isDown &&
-            !this.suppressedMovement.has("KeyW"),
-          south:
-            gameplayFocused &&
-            this.keys.south.isDown &&
-            !this.suppressedMovement.has("KeyS"),
-          east:
-            gameplayFocused &&
-            this.keys.east.isDown &&
-            !this.suppressedMovement.has("KeyD"),
-          west:
-            gameplayFocused &&
-            this.keys.west.isDown &&
-            !this.suppressedMovement.has("KeyA"),
-        },
-        this.rotation.angleRadians,
-        hasCondition(this.state.player, "confused"),
+          {
+            north:
+              gameplayFocused &&
+              this.keys.north.isDown &&
+              !this.suppressedMovement.has("KeyW"),
+            south:
+              gameplayFocused &&
+              this.keys.south.isDown &&
+              !this.suppressedMovement.has("KeyS"),
+            east:
+              gameplayFocused &&
+              this.keys.east.isDown &&
+              !this.suppressedMovement.has("KeyD"),
+            west:
+              gameplayFocused &&
+              this.keys.west.isDown &&
+              !this.suppressedMovement.has("KeyA"),
+          },
+          this.rotation.angleRadians,
+          hasCondition(this.state.player, "confused"),
         ),
         aimRadians,
       },
@@ -522,7 +536,8 @@ class EncounterScene extends Phaser.Scene {
     this.addEnemyDamageNumbers();
     this.arenaRenderer.advanceExplosions(activeSeconds);
     if (this.session.phase === "playing")
-      for (const event of newDetonations) this.arenaRenderer.addBombExplosion(event);
+      for (const event of newDetonations)
+        this.arenaRenderer.addBombExplosion(event);
     else this.arenaRenderer.clearExplosions();
     this.drawEntities();
     this.centerCamera();
@@ -588,7 +603,10 @@ class EncounterScene extends Phaser.Scene {
       );
   }
 
-  private createNumberText(damageHp: number, color: string): Phaser.GameObjects.Text {
+  private createNumberText(
+    damageHp: number,
+    color: string,
+  ): Phaser.GameObjects.Text {
     const policy = presentation.hitNumbers;
     return this.add
       .text(0, 0, `-${damageHp}`, {
@@ -604,32 +622,37 @@ class EncounterScene extends Phaser.Scene {
   }
 
   private addPlayerHitNumber(hit: AcceptedHit): void {
-    const text = this.createNumberText(hit.damageHp, presentation.hitNumbers.color);
+    const text = this.createNumberText(
+      hit.damageHp,
+      presentation.hitNumbers.color,
+    );
     this.damageNumbers.add(
       PLAYER_NUMBER_KEY,
-      hitboxWidthTiles(this.state.config.player.verticesTiles),
+      hitboxXRangeTiles(this.state.config.player.verticesTiles),
       { shardId: hit.shardId, damageHp: hit.damageHp, text },
     );
   }
 
   /** One summed number per enemy per window, read from health changes (D-36-4, D-36-7). */
   private addEnemyDamageNumbers(): void {
-    const { enemies, elapsedSeconds } = this.state;
-    this.enemyDamageWindows.retainOnly(new Set(enemies.map((enemy) => enemy.id)));
-    for (const enemy of enemies) {
-      for (const number of this.enemyDamageWindows.observe(
-        enemy.id,
-        enemy.healthHp,
-        elapsedSeconds,
-      )) {
-        const text = this.createNumberText(number.damageHp, presentation.hitNumbers.enemyColor);
-        this.damageNumbers.add(
-          enemy.id,
-          hitboxWidthTiles(archetypeOf(this.state.config, enemy.archetypeId).verticesTiles),
-          { shardId: null, damageHp: number.damageHp, text },
-        );
-      }
-    }
+    addEnemyDamageNumbers(
+      this.enemyDamageWindows,
+      this.damageNumbers,
+      this.state.enemies,
+      this.state.elapsedSeconds,
+      (archetypeId) =>
+        hitboxXRangeTiles(
+          archetypeOf(this.state.config, archetypeId).verticesTiles,
+        ),
+      (damageHp) => ({
+        shardId: null,
+        damageHp,
+        text: this.createNumberText(
+          damageHp,
+          presentation.hitNumbers.enemyColor,
+        ),
+      }),
+    );
   }
 
   private clearHitNumbers(): void {
@@ -666,8 +689,14 @@ class EncounterScene extends Phaser.Scene {
       }),
     );
     // Chips are drawn relative to the player and counter-rotated too (D-24-6).
-    const upright = uprightPlacement(anchor, { x: 0, y: 0 }, this.cameraRotation);
-    this.conditionChips.setPosition(anchor.x, anchor.y).setRotation(upright.rotation);
+    const upright = uprightPlacement(
+      anchor,
+      { x: 0, y: 0 },
+      this.cameraRotation,
+    );
+    this.conditionChips
+      .setPosition(anchor.x, anchor.y)
+      .setRotation(upright.rotation);
     const { enemies } = this.state;
     while (this.enemyHealthBars.length < enemies.length)
       this.enemyHealthBars.push(this.add.graphics().setDepth(3));
@@ -685,7 +714,9 @@ class EncounterScene extends Phaser.Scene {
         },
         enemyHealthBarLayout(enemy, this.state.elapsedSeconds, {
           ...barInput,
-          bottomTiles: bottomOf(archetypeOf(this.state.config, enemy.archetypeId).verticesTiles),
+          bottomTiles: bottomOf(
+            archetypeOf(this.state.config, enemy.archetypeId).verticesTiles,
+          ),
         }),
       );
     });
@@ -698,25 +729,32 @@ class EncounterScene extends Phaser.Scene {
     const policy = presentation.hitNumbers;
     const enemyById = new Map(enemies.map((enemy) => [enemy.id, enemy]));
     for (const number of this.damageNumbers.entries) {
-      const owner =
-        number.key === PLAYER_NUMBER_KEY
-          ? { positionTiles: player.positionTiles, bottomTiles: bottom }
-          : enemyById.get(number.key as number);
+      const live = enemyById.get(number.key as number);
+      if (number.key === PLAYER_NUMBER_KEY)
+        number.payload.anchor = {
+          positionTiles: player.positionTiles,
+          bottomTiles: bottom,
+        };
+      else if (live)
+        number.payload.anchor = {
+          positionTiles: live.positionTiles,
+          bottomTiles: bottomOf(
+            archetypeOf(this.state.config, live.archetypeId).verticesTiles,
+          ),
+        };
+      const owner = number.payload.anchor;
       if (!owner) {
         number.payload.text.setVisible(false);
         continue;
       }
-      const ownerBottom =
-        "bottomTiles" in owner
-          ? owner.bottomTiles
-          : bottomOf(archetypeOf(this.state.config, owner.archetypeId).verticesTiles);
+      const ownerBottom = owner.bottomTiles;
       const placed = uprightPlacement(
         {
           x: owner.positionTiles.x * pixelsPerTile,
           y: owner.positionTiles.y * pixelsPerTile,
         },
         {
-          x: (number.offsetXTiles * pixelsPerTile),
+          x: number.offsetXTiles * pixelsPerTile,
           y:
             -ownerBottom * pixelsPerTile +
             damageNumberOffsetYPixels(policy, number.ageSeconds) / this.zoom,
@@ -740,7 +778,11 @@ class EncounterScene extends Phaser.Scene {
     graphics.clear();
     if (!layout) return null;
     const bar = presentation.healthBar;
-    const upright = uprightPlacement(anchor, { x: 0, y: 0 }, this.cameraRotation);
+    const upright = uprightPlacement(
+      anchor,
+      { x: 0, y: 0 },
+      this.cameraRotation,
+    );
     graphics.setPosition(anchor.x, anchor.y).setRotation(upright.rotation);
     const { border, empty, fill } = layout;
     graphics
@@ -759,17 +801,15 @@ class EncounterScene extends Phaser.Scene {
     const aim = this.aimRadians();
     if (aim === null || this.session.phase !== "playing") return;
     const zone = presentation.weaponZone;
-    this.weaponZone
-      .fillStyle(zone.color, zone.alpha)
-      .fillPoints(
-        weaponZonePixels(
-          this.state.player.positionTiles,
-          aim,
-          this.state.config.player.weapon.lengthTiles,
-          WEAPON_HIT_ZONE_WIDTH_TILES,
-        ).map((corner) => new Phaser.Math.Vector2(corner.x, corner.y)),
-        true,
-      );
+    this.weaponZone.fillStyle(zone.color, zone.alpha).fillPoints(
+      weaponZonePixels(
+        this.state.player.positionTiles,
+        aim,
+        this.state.config.player.weapon.lengthTiles,
+        WEAPON_HIT_ZONE_WIDTH_TILES,
+      ).map((corner) => new Phaser.Math.Vector2(corner.x, corner.y)),
+      true,
+    );
   }
 
   /** Draws one labelled chip per active-or-visible condition, below the health bar. */
@@ -794,13 +834,16 @@ class EncounterScene extends Phaser.Scene {
           fontFamily: '"Barlow Semi Condensed", sans-serif',
           fontStyle: "600",
           fontSize: `${policy.fontSizeCssPixels}px`,
-          color: condition.inert ? policy.inertTextColor : policy.activeTextColor,
+          color: condition.inert
+            ? policy.inertTextColor
+            : policy.activeTextColor,
         })
         .setOrigin(0, 0)
         .setScale(1 / this.zoom)
         .setDepth(4);
       const width =
-        text.width / this.zoom + (policy.horizontalPaddingCssPixels * 2) / this.zoom;
+        text.width / this.zoom +
+        (policy.horizontalPaddingCssPixels * 2) / this.zoom;
       const height = policy.heightCssPixels / this.zoom;
       this.conditionChips
         .fillStyle(condition.inert ? policy.inertFill : policy.activeFill)
