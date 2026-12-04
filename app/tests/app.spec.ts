@@ -63,9 +63,9 @@ const shardColourValues = (() => {
 const controlledFrameMilliseconds = 250;
 // Spawn geometry (G11-G15), kept in step with app/src/game/data/encounter.json.
 const REPOSITORY_URL = "https://github.com/raphaelbp12/dodge-hell-training";
-const SPAWN_RING_TILES = 0.84375 * 8.645;
+const SPAWN_RING_TILES = 0.84375 * 4.3225;
 // Pins spawn placement so the opening bearing is deterministic. This seed
-// reproduces the north opening at (0, -7.29421875) to six decimals (plan V34).
+// reproduces the north opening at (0, -3.647109375) to six decimals (plan V34).
 const NORTH_SEED = 229521;
 // Step 23.1: the Home screen now defaults to the Killer Bee Queen (K14), but
 // this whole spec's shard counts, spawn geometry and timings are authored
@@ -1971,7 +1971,7 @@ test("WASD uses world speed and camera stays centered at the arena edge through 
   // arena clamps that vertex against the wall.
   await expect
     .poll(async () => (await inspect(page)).player.positionTiles.x)
-    .toBeCloseTo(Math.sqrt(8.645 ** 2 - 0.375 ** 2) - 0.625, 5);
+    .toBeCloseTo(Math.sqrt(4.3225 ** 2 - 0.375 ** 2) - 0.625, 5);
   await page.keyboard.up("d");
   const edge = await inspect(page);
   expect(edge.camera.x).toBeCloseTo(edge.player.positionTiles.x, 6);
