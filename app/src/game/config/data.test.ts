@@ -63,7 +63,7 @@ test("both authored arenas load with their approved values (W05)", () => {
     shape: {
       kind: "circle",
       centerTiles: { x: 0, y: 0 },
-      radiusTiles: 8.645,
+      radiusTiles: 4.3225,
     },
     hazards: [],
   });
@@ -578,6 +578,22 @@ test.each([
   ],
 ] as const)("validateArchetypes rejects a health block with %s", (_name, health) => {
   expect(() => withArchetypeHealth(health)).toThrow(RangeError);
+});
+
+test.each([true, false])("validateArchetypes carries respawnOnDeath %s", (flag) => {
+  const archetypes = withArchetypeHealth({ maxHealthHp: 500, respawnOnDeath: flag });
+  expect(archetypes["crystal-worm-child-head"].health?.respawnOnDeath).toBe(flag);
+});
+
+test("validateArchetypes leaves respawnOnDeath absent when not authored", () => {
+  const archetypes = withArchetypeHealth({ maxHealthHp: 500 });
+  expect(archetypes["crystal-worm-child-head"].health).not.toHaveProperty("respawnOnDeath");
+});
+
+test("validateArchetypes rejects a non-boolean respawnOnDeath with its path", () => {
+  expect(() => withArchetypeHealth({ maxHealthHp: 500, respawnOnDeath: "yes" })).toThrow(
+    /health\.respawnOnDeath/,
+  );
 });
 
 function withPhases(phases: readonly unknown[]) {

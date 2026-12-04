@@ -226,7 +226,7 @@ test("the player body is the symmetric 5 x 7 body core", () => {
 });
 
 test("selected values are the normal scoring-eligible defaults", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v1");
+  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v2");
   expect(DEFAULT_DEBUG_SETTINGS).toMatchObject(SELECTED_DEBUG_VALUES);
   expect(DEFAULT_DEBUG_SETTINGS.matchPlayerToHead).toBe(true);
   expect(
@@ -541,13 +541,13 @@ test.each([-1, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
 );
 
 test("encodes approved tuning and independent reversal/lifetime values with explicit units", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v1");
+  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v2");
   expect(ENCOUNTER_CONFIG.rulesVersion).toBe(RULES_VERSION);
   expect(ENCOUNTER_CONFIG.arena).toEqual({
     shape: {
       kind: "circle",
       centerTiles: { x: 0, y: 0 },
-      radiusTiles: 8.645,
+      radiusTiles: 4.3225,
     },
     hazards: [],
   });
@@ -562,8 +562,13 @@ test("encodes approved tuning and independent reversal/lifetime values with expl
   expect(ENCOUNTER_CONFIG.primaryArchetypeId).toBe("crystal-worm-child-head");
   expect(PRIMARY).toEqual({
     id: "crystal-worm-child-head",
-    spawnTiles: { x: 0, y: -7.29421875 },
+    spawnTiles: { x: 0, y: -3.241875 },
     verticesTiles: BEVELED_BODY_1_25_TILES,
+    health: {
+      maxHealthHp: 15000,
+      progression: { kind: "none" },
+      respawnOnDeath: true,
+    },
     contactDamageHp: 0,
     contactConditions: [],
     contactArmorPiercing: false,
@@ -896,6 +901,27 @@ test("spawn sliders reach the config and stay inside the arena at both ends", ()
   }
 });
 
+test("the spawn ring slider at its maximum keeps the worm body inside the arena", () => {
+  const parameter = DEBUG_PARAMETERS.find((p) => p.key === "spawnRingFraction");
+  if (!parameter) throw new Error("spawnRingFraction slider missing");
+  const config = debugEncounterConfig(
+    updateDebugParameter(DEFAULT_DEBUG_SETTINGS, parameter.key, parameter.max),
+  );
+  if (config.arena.shape.kind !== "circle")
+    throw new RangeError("The debug-tunable encounter must stay circular");
+  if (config.spawns.placement.rule !== "farthest-from-player")
+    throw new RangeError("The debug-tunable encounter must stay farthest-from-player");
+  const farthest = Math.max(
+    ...config.archetypes[config.spawns.archetypeId].verticesTiles.map((v) =>
+      Math.hypot(v.x, v.y),
+    ),
+  );
+  expect(config.arena.shape.radiusTiles).toBe(4.3225);
+  expect(config.spawns.placement.ringRadiusTiles + farthest).toBeLessThanOrEqual(
+    config.arena.shape.radiusTiles + 1e-9,
+  );
+});
+
 test("validateEncounterConfig accepts every optional ring field", () => {
   expect(() =>
     validateEncounterConfig(
@@ -995,7 +1021,7 @@ test("older Killer Bee Queen attempt records are retained but excluded from the 
 });
 
 test("an older Crystal Worm v7 attempt record is retained but excluded from the solo v1 best", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v1");
+  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v2");
   const records = [
     {
       id: "old",
@@ -2074,8 +2100,8 @@ test("a Killer Bee Queen phase-1 drill starts at the arena centre, and her orbit
 test("the Crystal Worm's opening spawn for a fixed seed is unchanged by the placement-rule union", () => {
   const state = createSimulation(ENCOUNTER_CONFIG, 1);
   expect(state.enemies[0].positionTiles).toEqual({
-    x: 0.5367364393286831,
-    y: 7.274444388924032,
+    x: 0.23854952859052583,
+    y: 3.233086395077347,
   });
 });
 
