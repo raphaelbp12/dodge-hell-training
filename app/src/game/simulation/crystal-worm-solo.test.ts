@@ -27,7 +27,7 @@ function inputAt(seconds: number): SimulationInput {
 }
 
 describe("Crystal Worm reach-sized arena (DC-V34-1, DC-V34-2, DC-V34-4)", () => {
-  test("the arena radius is 70 percent of the shard's maximum reach", () => {
+  test("the arena radius is 35 percent of the shard's maximum reach", () => {
     if (attack.pattern.kind !== "ring") throw new Error("expected a ring");
     if (projectile.type !== "bullet" || projectile.motion.kind !== "boomerang")
       throw new Error("expected a boomerang bullet");
@@ -35,12 +35,12 @@ describe("Crystal Worm reach-sized arena (DC-V34-1, DC-V34-2, DC-V34-4)", () => 
     const reachTiles =
       attack.pattern.emitterRadiusTiles +
       projectile.speedTilesPerSecond * projectile.motion.reversalAgeSeconds;
-    expect(Math.abs(shape.radiusTiles - 0.7 * reachTiles)).toBeLessThan(1e-9);
+    expect(Math.abs(shape.radiusTiles - 0.35 * reachTiles)).toBeLessThan(1e-9);
   });
 
-  test("the arena radius is the authored 8.645 tiles", () => {
+  test("the arena radius is the authored 4.3225 tiles", () => {
     if (shape.kind !== "circle") throw new Error("expected a circle arena");
-    expect(shape.radiusTiles).toBe(8.645);
+    expect(shape.radiusTiles).toBe(4.3225);
   });
 });
 
@@ -51,18 +51,18 @@ describe("Crystal Worm single spawn (DC-V34-5 to DC-V34-7)", () => {
     expect(config.spawns.maxConcurrent).toBe(1);
   });
 
-  test("the opening worm spawns 7.29421875 tiles from the arena centre", () => {
+  test("the opening worm spawns 3.241875 tiles from the arena centre", () => {
     const state = createSimulation(config, seed);
     const [worm] = state.enemies;
     const distance = Math.hypot(
       worm.positionTiles.x - shape.centerTiles.x,
       worm.positionTiles.y - shape.centerTiles.y,
     );
-    expect(Math.abs(distance - 7.29421875)).toBeLessThan(1e-9);
+    expect(Math.abs(distance - 3.241875)).toBeLessThan(1e-9);
   });
 
   test("the archetype spawn point is the ring point due north and fits the arena", () => {
-    expect(primary.spawnTiles).toEqual({ x: 0, y: -7.29421875 });
+    expect(primary.spawnTiles).toEqual({ x: 0, y: -3.241875 });
     expect(
       convexBodyFitsArenaShape(
         transformBodyVertices(primary.verticesTiles, primary.spawnTiles),
@@ -105,8 +105,8 @@ describe("Crystal Worm single spawn (DC-V34-5 to DC-V34-7)", () => {
 });
 
 describe("Crystal Worm identity (DC-V34-9, DC-V34-10)", () => {
-  test("the rules version is the solo v1 slug", () => {
-    expect(config.rulesVersion).toBe("crystal-worm-child-solo-paladin-v1");
+  test("the rules version is the solo v2 slug", () => {
+    expect(config.rulesVersion).toBe("crystal-worm-child-solo-paladin-v2");
   });
 
   test("the encounter list names it Crystal Worm", () => {

@@ -1,8 +1,8 @@
 {
-  "comment": "spawnTiles is the spawn-ring point due north, 0.84375 * 4.3225 = 3.647109375 tiles from the centre inside the 4.3225-tile arena (DC-V35-3, plan V35). health: 15000 HP drained by the weapon, and the worm respawns at 0 HP (DC-V35-1, DC-V35-4, DC-V35-5).",
+  "comment": "spawnTiles is the spawn-ring point due north, 0.75 * 4.3225 = 3.241875 tiles from the centre inside the 4.3225-tile arena (DC-V35-3 as amended, plan V35). health: 15000 HP drained by the weapon, and the worm respawns at 0 HP (DC-V35-1, DC-V35-4, DC-V35-5).",
   "spawnTiles": {
     "x": 0,
-    "y": -3.647109375
+    "y": -3.241875
   },
   "health": {
     "maxHealthHp": 15000,

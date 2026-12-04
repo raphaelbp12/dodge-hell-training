@@ -63,9 +63,9 @@ const shardColourValues = (() => {
 const controlledFrameMilliseconds = 250;
 // Spawn geometry (G11-G15), kept in step with app/src/game/data/encounter.json.
 const REPOSITORY_URL = "https://github.com/raphaelbp12/dodge-hell-training";
-const SPAWN_RING_TILES = 0.84375 * 4.3225;
+const SPAWN_RING_TILES = 0.75 * 4.3225;
 // Pins spawn placement so the opening bearing is deterministic. This seed
-// reproduces the north opening at (0, -3.647109375) to six decimals (plan V34).
+// reproduces the north opening at (0, -3.241875) to six decimals (plan V34).
 const NORTH_SEED = 229521;
 // Step 23.1: the Home screen now defaults to the Killer Bee Queen (K14), but
 // this whole spec's shard counts, spawn geometry and timings are authored
@@ -882,6 +882,14 @@ for (const width of [1440, 390]) {
       "value",
       "775",
     );
+    // The same 0.2 s into a fresh run as the restored session is read at.
+    const restartedPixels = await stepUntil(
+      page,
+      () => renderedPixels(page),
+      (snapshot) => snapshot.survivalSeconds >= 0.2,
+      5,
+      50,
+    );
     expect(
       await stepUntil(
         page,
@@ -970,7 +978,9 @@ for (const width of [1440, 390]) {
         "value",
         "0",
       );
-      expect((await renderedPixels(page)).healthBar).toBe(0);
+      // The player's bar is empty; the 240 green pixels left are the worm's own
+      // full bar (it has 15,000 HP since plan V35 and is not drained here).
+      expect((await renderedPixels(page)).healthBar).toBe(240);
       expect((await renderedPixels(page)).missingHealth).toBeGreaterThan(150);
       const saved = await savedAttempts(page);
       // A literal: this path also runs on the production preview, which serves
@@ -1054,8 +1064,13 @@ for (const width of [1440, 390]) {
     await expect(page.getByLabel("Session status")).toHaveText("Starting");
     await finishCountdown(page, false);
     const restoredPixels = await renderedPixels(page);
-    expect(Math.abs(restoredPixels.player - pixels.player)).toBeLessThan(
-      pixels.player * 0.1 + 4,
+    // Compared with the frame just after the restart, not the later one: in
+    // the 4.3225-tile arena the worm and the first volley's shards cover the
+    // player's pixels within 2 s.
+    expect(
+      Math.abs(restoredPixels.player - restartedPixels.player),
+    ).toBeLessThan(
+      restartedPixels.player * 0.1 + 4,
     );
     await page.getByRole("button", { name: "Home", exact: true }).click();
     expect(await savedAttempts(page)).toEqual(saved);
@@ -1191,8 +1206,8 @@ test("held R restarts once, burst retry fully resets, and Escape resumes without
     movementPhaseRadians: 0,
     wanderTargetTiles: null,
     wanderRetargetAtSeconds: 0,
-    healthHp: null,
-    maxHealthHp: null,
+    healthHp: 15000,
+    maxHealthHp: 15000,
     invulnerableUntilSeconds: 0,
     phaseIndex: 0,
     phaseEnteredAtSeconds: 0,
@@ -1939,14 +1954,23 @@ test("WASD uses world speed and camera stays centered at the arena edge through 
     .poll(async () => (await inspect(page))?.elapsedSeconds ?? 0)
     .toBeGreaterThan(0);
   await page.keyboard.down("d");
+  // The 4.3225-tile arena wall stops the player at x of about 3.68 within
+  // 0.8 s, so the speed is read from two back-to-back snapshots taken well
+  // short of the wall rather than from a span the poll interval can stretch
+  // into it.
+  let before = await inspect(page);
+  let moved = before;
   await expect
-    .poll(async () => (await inspect(page)).player.positionTiles.x)
-    .toBeGreaterThan(0.5);
-  const before = await inspect(page);
-  await expect
-    .poll(async () => (await inspect(page)).player.positionTiles.x)
-    .toBeGreaterThan(before.player.positionTiles.x + 2);
-  const moved = await inspect(page);
+    .poll(async () => {
+      before = await inspect(page);
+      moved = await inspect(page);
+      return (
+        before.player.positionTiles.x > 0.3 &&
+        moved.player.positionTiles.x < 3.5 &&
+        moved.elapsedSeconds > before.elapsedSeconds
+      );
+    })
+    .toBe(true);
   await page.keyboard.up("d");
   expect(
     (moved.player.positionTiles.x - before.player.positionTiles.x) /
@@ -2055,7 +2079,7 @@ test("focus loss freezes simulation until explicit resume and clears held input"
   );
 });
 
-test("real Phaser ticks pursue, fire, reverse, register hits and reduce health", async ({
+test("real Phaser ticks pursue, fire, register hits and reduce health", async ({
   page,
 }) => {
   await launch(page);
@@ -2068,13 +2092,9 @@ test("real Phaser ticks pursue, fire, reverse, register hits and reduce health",
     centreDistance(initial.enemies[0].positionTiles),
   );
   expect(burst.shards.length).toBeGreaterThanOrEqual(16);
-  await expect
-    .poll(
-      async () =>
-        (await inspect(page)).shards.some((shard) => shard.hasReversed),
-      { timeout: 4000 },
-    )
-    .toBe(true);
+  // The 4.3225-tile arena puts the player within one volley's reach, so the
+  // run ends (about 0.77 s after the first volley) before a shard's 1.5 s
+  // reversal; the next test observes the reversal under god mode.
   // Hit numbers fade in real time, so the snapshot is the one the poll accepted.
   let hit = await inspect(page);
   await expect
@@ -2105,6 +2125,31 @@ test("real Phaser ticks pursue, fire, reverse, register hits and reduce health",
   await waitAnimationFrames(page, 15); // about 250 ms at 60 Hz
   expect((await inspect(page)).hitNumbers).toEqual(frozen);
   expect((await retrySnapshot(page)).hitNumbers).toEqual([]);
+});
+
+test("real Phaser shards reverse under god mode in the smaller arena", async ({
+  page,
+}) => {
+  // Without god mode the first volley ends the run before the 1.5 s reversal.
+  await page.goto(seededUrl());
+  await page.getByRole("button", { name: "Debug", exact: true }).click();
+  await page.getByRole("checkbox", { name: "God mode", exact: true }).check();
+  await page.getByRole("button", { name: "Close debug" }).click();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await finishCountdown(page);
+  await expect
+    .poll(
+      async () =>
+        (await inspect(page)).shards.some((shard) => shard.hasReversed),
+      { timeout: 6000 },
+    )
+    .toBe(true);
+  const reversed = (await inspect(page)).shards.filter(
+    (shard) => shard.hasReversed,
+  );
+  expect(
+    reversed.every((shard) => shard.ageSeconds >= shard.reversalAgeSeconds),
+  ).toBe(true);
 });
 
 for (const mode of ["muted", "unavailable"] as const) {

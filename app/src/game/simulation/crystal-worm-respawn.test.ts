@@ -11,7 +11,7 @@ const attack = primary.phases[0].attacks[0];
 const shape = config.arena.shape;
 const stepSeconds = config.simulation.fixedStepSeconds;
 const seed = 20261204;
-const spawnRingTiles = 3.647109375;
+const spawnRingTiles = 3.241875;
 
 function aimed(aimRadians: number): SimulationInput {
   return { north: false, south: false, east: false, west: false, aimRadians };
@@ -71,7 +71,7 @@ describe("Crystal Worm health and arena (DC-V35-1 to DC-V35-3)", () => {
     expect(Math.abs(shape.radiusTiles - 0.35 * reachTiles)).toBeLessThan(1e-9);
   });
 
-  test("the opening worm spawns 3.647109375 tiles from the centre", () => {
+  test("the opening worm spawns 3.241875 tiles from the centre", () => {
     const [worm] = createSimulation(config, seed).enemies;
     expect(Math.abs(centreDistance(worm.positionTiles) - spawnRingTiles)).toBeLessThan(1e-9);
     expect(primary.spawnTiles).toEqual({ x: 0, y: -spawnRingTiles });
