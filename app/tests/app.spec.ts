@@ -1658,7 +1658,11 @@ test("sustained play for 60 seconds and 25 retries retain bounded runtime resour
     peakEnemies = Math.max(peakEnemies, state.enemies.length);
     peakHitNumbers = Math.max(peakHitNumbers, state.hitNumbers.length);
     peakAudioVoices = Math.max(peakAudioVoices, state.audio.activeVoices);
-    expect(state.hitNumbers.length).toBeLessThanOrEqual(16);
+    // The cap is per entity (D-36-9): the player's numbers (shardId set) stay
+    // within 16; enemy numbers (shardId null) have their own per-enemy caps.
+    expect(
+      state.hitNumbers.filter((number) => number.shardId !== null).length,
+    ).toBeLessThanOrEqual(16);
     expect(state.audio.activeVoices).toBeLessThanOrEqual(4);
     expect(state.audio.requests).toBe(state.hitsTaken);
     // The bound scales with the concurrency cap.
@@ -2112,9 +2116,9 @@ test("real Phaser ticks pursue, fire, register hits and reduce health", async ({
   expect(hit.player.healthHp).toBeLessThan(775);
   expect(hit.hitNumbers.length).toBeGreaterThan(0);
   expect(
-    hit.hitNumbers.every(
-      (number) => number.damageHp === 128 && number.text === "-128",
-    ),
+    hit.hitNumbers
+      .filter((number) => number.shardId !== null)
+      .every((number) => number.damageHp === 128 && number.text === "-128"),
   ).toBe(true);
   expect(hit.shards.some((shard) => shard.hasHitPlayer)).toBe(true);
   expect(
@@ -2381,7 +2385,9 @@ for (const width of [1440, 390]) {
       const state = await inspect(page);
       expect(state.zoom).toBe(zoom);
       expect(state.hitNumbers.length).toBeGreaterThan(0);
-      for (const number of state.hitNumbers) {
+      for (const number of state.hitNumbers.filter(
+        (hitNumber) => hitNumber.shardId !== null,
+      )) {
         expect(number.text).toBe("-128");
         expect(number.widthCssPixels).toBeGreaterThan(30);
         expect(number.widthCssPixels).toBeLessThan(70);
