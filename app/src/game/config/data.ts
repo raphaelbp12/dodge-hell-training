@@ -1446,6 +1446,8 @@ export type AuthoredProgression = Readonly<{ kind: "none" }>;
 export type AuthoredHealth = Readonly<{
   maxHealthHp: number;
   progression: AuthoredProgression;
+  /** DC-V35-5: at 0 HP the primary enemy is replaced instead of clearing the run. */
+  respawnOnDeath?: boolean;
 }>;
 
 export function validateProgression(
@@ -1466,6 +1468,9 @@ function validateHealth(value: unknown, path: string): AuthoredHealth {
       health.progression === undefined
         ? Object.freeze({ kind: "none" })
         : validateProgression(health.progression, `${path}.progression`),
+    ...(health.respawnOnDeath !== undefined
+      ? { respawnOnDeath: boolean(health.respawnOnDeath, `${path}.respawnOnDeath`) }
+      : {}),
   });
 }
 

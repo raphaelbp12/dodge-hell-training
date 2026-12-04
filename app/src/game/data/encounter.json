@@ -33,18 +33,18 @@
   "defaultEncounter": "killer-bee-queen",
   "encounters": {
     "crystal-worm": {
-      "rulesVersion": "crystal-worm-child-solo-paladin-v1",
+      "rulesVersion": "crystal-worm-child-solo-paladin-v2",
       "displayName": "Crystal Worm",
       "primaryArchetype": "crystal-worm-child-head",
       "arenaId": "crystal-worm-circle",
       "spawns": {
-        "comment": "A single worm at t=0, never repeated (DC-V34-5, plan V34). ringRadiusFraction 0.84375 now places it 0.84375 * 8.645 = 7.29421875 tiles from the centre (DC-V34-6); goldenAngleDegrees has no effect with one worm.",
+        "comment": "A single worm at t=0, never repeated (DC-V34-5, plan V34). ringRadiusFraction 0.75 places it 0.75 * 4.3225 = 3.241875 tiles from the centre (DC-V34-6, DC-V35-3 as amended); goldenAngleDegrees has no effect with one worm.",
         "archetype": "crystal-worm-child-head",
         "firstSpawnSeconds": 0,
         "everySeconds": null,
         "maxConcurrent": 1,
         "placement": {
-          "ringRadiusFraction": 0.84375,
+          "ringRadiusFraction": 0.75,
           "rule": "farthest-from-player",
           "goldenAngleDegrees": 137.5
         }

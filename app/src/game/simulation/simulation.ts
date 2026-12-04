@@ -861,8 +861,15 @@ function applyWeaponDamage(
     )
       continue;
     enemy.healthHp = Math.max(0, enemy.healthHp - weapon.dpsHpPerSecond * stepSeconds);
-    if (enemy.healthHp === 0 && enemy.archetypeId === state.config.primaryArchetypeId)
+    if (enemy.healthHp === 0 && enemy.archetypeId === state.config.primaryArchetypeId) {
+      if (archetype.health?.respawnOnDeath === true) {
+        // DC-V35-4, DC-V35-6: replaced on the same step; shards are untouched.
+        state.enemies.splice(state.enemies.indexOf(enemy), 1);
+        spawnEnemy(state);
+        break;
+      }
       state.phase = "cleared";
+    }
   }
 }
 

@@ -44,6 +44,7 @@ This plan adds, as a delta:
 - **DC-V35-1 - The worm has 15,000 HP, drained by the existing weapon.** `crystal-worm-child-head.json` gains `health.maxHealthHp: 15000`. No simulated-DPS rule and no new damage code. The existing enemy health bar shows it. (Questions 1a, 6a.)
 - **DC-V35-2 - The arena radius is halved.** `radiusTiles` becomes 8.645 / 2 = **4.3225 tiles**, which is 0.35 x the shard's 12.35-tile reach. The area drops to a quarter. The arena stays fixed during play. (Question 5a.)
 - **DC-V35-3 - The spawn ring scales with the arena.** `ringRadiusFraction` stays 0.84375, which now resolves to 0.84375 x 4.3225 = **3.647109375 tiles**. The archetype's `spawnTiles` becomes (0, -3.647109375). Placement stays `farthest-from-player`. (Question 4a.)
+- **DC-V35-3 amendment (owner decision 2026-12-04, SAFE-41 comment "you can make the spawn ring smaller").** 0.84375 is infeasible: the worm body would cross the 4.3225-tile wall. `ringRadiusFraction` becomes **0.75** for the Crystal Worm only, so the ring is 0.75 x 4.3225 = **3.241875 tiles** and `spawnTiles` is (0, -3.241875). The arena radius, worm body and fit rule are unchanged. The Queen keeps 0.84375. Every earlier mention of 3.647109375 in this plan and in phase 116 is superseded.
 - **DC-V35-4 - Death respawns the worm in the same run.** When the worm's HP reaches 0 it is removed and a new worm spawns on that step, at full 15,000 HP, using the same placement rule as the opening spawn. The run does not become `cleared`; only the player's death ends it. (Questions 2, 3a, 4a, 7b.)
 - **DC-V35-5 - Respawn is an authored flag, and the Queen is unaffected.** `health` gains an optional `respawnOnDeath` boolean, `true` only for the worm. Without it the primary enemy at 0 HP still sets `cleared`. The validator rejects a non-boolean value.
 - **DC-V35-6 - The dead worm's shards keep flying.** They expire by their own lifetime and per-shard rules; nothing despawns on death. (Question 8a.)
@@ -88,6 +89,6 @@ Review gates:
 
 ## Phase 116 - A Respawning Crystal Worm With Health In A Smaller Arena
 
-- Step 116.1 - pending: failing behaviour tests define the new worm. Dependencies: none.
-- Step 116.2 - pending: the `respawnOnDeath` field and the respawn rule. Dependencies: 116.1.
+- Step 116.1 - pending (red-run output not saved): failing behaviour tests define the new worm. Dependencies: none.
+- Step 116.2 - complete: the `respawnOnDeath` field and the respawn rule. Dependencies: 116.1.
 - Step 116.3 - pending: data, fingerprint and the tests that name the old values. Dependencies: 116.2.

@@ -275,12 +275,12 @@ test("arena-center chase reaches the exact center and ignores the player silhoue
 
 test("activates the selected v3 preset and eleven-volley first group atomically", () => {
   expect(SHIPPED_CONFIG.rulesVersion).toBe(
-    "crystal-worm-child-solo-paladin-v1",
+    "crystal-worm-child-solo-paladin-v2",
   );
-  expect(SHIPPED_CONFIG.arena.shape).toMatchObject({ radiusTiles: 8.645 });
+  expect(SHIPPED_CONFIG.arena.shape).toMatchObject({ radiusTiles: 4.3225 });
   expect(primaryArchetype(SHIPPED_CONFIG).spawnTiles).toEqual({
     x: 0,
-    y: -7.29421875,
+    y: -3.241875,
   });
   const state = freshShippedSimulation();
   for (let tick = 0; tick < 234; tick++) {
