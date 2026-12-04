@@ -10,6 +10,12 @@
       "shape": "beveled-octagon",
       "widthTiles": 0.556,
       "heightTiles": 0.778
+    },
+    "weapon": {
+      "comment": "Placeholder, user approval pending tuning (plan V31 D-31-10): its DPS is the former simulated-dps rate. The sword length 3.778 is the documented 3.5-tile reach from the body edge plus half the 0.556-tile body width (0.278), because the zone starts at the player centre (plan V32 D-32-3 to D-32-5).",
+      "type": "sword",
+      "lengthTiles": 3.778,
+      "dpsHpPerSecond": 375
     }
   },
   "camera": {
@@ -32,7 +38,7 @@
       "primaryArchetype": "crystal-worm-child-head",
       "arenaId": "crystal-worm-circle",
       "spawns": {
-        "comment": "A single worm at t=0, never repeated (DC-V29-5, plan V29). ringRadiusFraction 0.84375 now places it 0.84375 * 8.645 = 7.29421875 tiles from the centre (DC-V29-6); goldenAngleDegrees has no effect with one worm.",
+        "comment": "A single worm at t=0, never repeated (DC-V34-5, plan V34). ringRadiusFraction 0.84375 now places it 0.84375 * 8.645 = 7.29421875 tiles from the centre (DC-V34-6); goldenAngleDegrees has no effect with one worm.",
         "archetype": "crystal-worm-child-head",
         "firstSpawnSeconds": 0,
         "everySeconds": null,
@@ -50,7 +56,7 @@
       }
     },
     "killer-bee-queen": {
-      "rulesVersion": "killer-bee-queen-nest-paladin-v14",
+      "rulesVersion": "killer-bee-queen-nest-paladin-v18",
       "displayName": "Killer Bee Queen",
       "primaryArchetype": "killer-bee-queen",
       "arenaId": "nest-boss-room",

@@ -16,7 +16,7 @@ One reference for every gate that raises trust in a change before it is committe
 | Simulated soak | `npm run test:soak:sim` | CI `Simulated Soak` check |
 | Browser soak | `PLAYWRIGHT_SOAK=1 npm run test:e2e -- --grep @soak` | CI Playwright `soak` job |
 
-A pull request that changes only `*.md` or `.claude/**` files runs the Pages checks as no-ops that report success, because branch protection requires each check by name and a required check that never runs would block the merge.
+A pull request that changes only `*.md` or `.claude/**` files runs the Pages checks as no-ops that report success, because branch protection requires each check by name and a required check that never runs would block the merge. A deploy can be started by hand from the Actions page on `main`, and a failed deploy can be re-run because each attempt uploads its own Pages artifact.
 
 ## Lint boundaries (A01)
 
@@ -120,7 +120,7 @@ Stryker is interrupted after `DIFF_BUDGET_MINUTES` (24), inside the 30-minute jo
 
 The three 60-second Playwright `@soak` tests, their tag policy and their CI artifacts are unchanged. Run with `PLAYWRIGHT_SOAK=1`, or `CI=true`.
 
-**Flaky tests (report item 2.9):** in CI Playwright keeps `retries: 2` so a failing test leaves its retry trace, but `failOnFlakyTests` is on, so a test that passes only on retry fails the job. Locally there are no retries. To reproduce, run `npm run test:e2e -- --grep "<pattern>" --repeat-each=10`.
+**Flaky tests (report item 2.9):** in CI Playwright keeps `retries: 2` so a failing test leaves its retry trace, but `failOnFlakyTests` is on, so a test that passes only on retry fails the job. Locally there are no retries. To reproduce, run `npm run test:e2e -- --grep "<pattern>" --repeat-each=10`. The rule for writing and changing specs is in [AGENTS.md](../AGENTS.md#verification) (anti-flake rule).
 
 ## Mutation baseline
 

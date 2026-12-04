@@ -1,3 +1,5 @@
+import type { AttackMarks } from "./config/encounter";
+
 export type ConditionKey =
   | "paralyzed"
   | "slowed"
@@ -69,6 +71,21 @@ export type SimulationInput = Readonly<{
   south: boolean;
   east: boolean;
   west: boolean;
+  /**
+   * Optional movement direction (y down). When present it drives player
+   * movement instead of the four booleans. Only the direction counts: any
+   * non-zero vector is normalised to unit length and its magnitude is
+   * ignored, so speed never exceeds the boolean speed. Components must be
+   * finite; a non-finite component is treated as the zero vector. Absent,
+   * behaviour is exactly the boolean path.
+   */
+  moveVector?: Vector2;
+  /**
+   * Weapon aim in world space, radians (plan V31 D-31-11). A finite number
+   * turns the weapon hit zone on for this step; `null` or absent leaves it
+   * off, so every existing caller deals no damage.
+   */
+  aimRadians?: number | null;
 }>;
 
 export type PlayerState = {
@@ -101,7 +118,12 @@ export type AttackClockState = {
    * Plan V23 Q03: only on a marked attack. Its volleys count from the
    * segment's entry, and every volley up to `throughOffsetSeconds` has fired.
    */
-  marks?: { entrySeconds: number; throughOffsetSeconds: number };
+  marks?: {
+    entrySeconds: number;
+    throughOffsetSeconds: number;
+    /** The attack's marks with the segment's effective period resolved at entry (plan V30 D-30-6). */
+    resolved: AttackMarks;
+  };
 };
 
 export type EnemyState = {

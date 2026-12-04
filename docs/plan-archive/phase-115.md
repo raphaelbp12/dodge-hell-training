@@ -1,23 +1,23 @@
-# Phase 106: Solo Crystal Worm In A Reach-Sized Arena
+# Phase 115: Solo Crystal Worm In A Reach-Sized Arena
 
-> Step prompts and execution records for phase 106 of [plan v29](../plan-v29.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 106.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-106.md` and replace the plan's step lines with one-sentence outcomes.
+> Step prompts and execution records for phase 115 of [plan v34](../plan-v34.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 115.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-115.md` and replace the plan's step lines with one-sentence outcomes.
 
-### Step 106.1 - Write The Failing Behaviour Tests
+### Step 115.1 - Write The Failing Behaviour Tests
 
 Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
-Express the new Crystal Worm rules as Vitest behaviour tests before any data or code changes (DC-V29-13). Change no file outside the new test file in this step.
+Express the new Crystal Worm rules as Vitest behaviour tests before any data or code changes (DC-V34-13). Change no file outside the new test file in this step.
 
 Create `app/src/game/simulation/crystal-worm-solo.test.ts` in the `node` project. Resolve the shipped config with `encounterConfigOf("crystal-worm")` and read authored values through the config, not by duplicating literals, except where a decision fixes a literal. Cover:
 
-- **Reach-sized arena (DC-V29-1, DC-V29-2, DC-V29-4).** Take the primary archetype's single attack and its projectile. Assert the arena shape is a circle whose `radiusTiles` equals `0.7 * (emitterRadiusTiles + speedTilesPerSecond * reversalAgeSeconds)` within `1e-9`, and separately that it equals the literal 8.645, so a later retune of the shard cannot silently move the arena without failing one of the two.
-- **One spawn, never repeated (DC-V29-5).** Assert the config's spawn rule has `firstSpawnSeconds` 0, `everySeconds` null and `maxConcurrent` 1. Then run the behaviour: `createSimulation(config, <fixed seed>)`, advance it in fixed steps for 60 simulated seconds with an input that moves the player around the arena (so a chase and wall contact both occur), and assert after every step that exactly one enemy exists and that it is the opening enemy (its id never changes). This is the core behavioural test the user asked for.
-- **Spawn placement (DC-V29-6).** Immediately after `createSimulation`, the worm's centre is 7.29421875 tiles from the arena centre within `1e-9`.
+- **Reach-sized arena (DC-V34-1, DC-V34-2, DC-V34-4).** Take the primary archetype's single attack and its projectile. Assert the arena shape is a circle whose `radiusTiles` equals `0.7 * (emitterRadiusTiles + speedTilesPerSecond * reversalAgeSeconds)` within `1e-9`, and separately that it equals the literal 8.645, so a later retune of the shard cannot silently move the arena without failing one of the two.
+- **One spawn, never repeated (DC-V34-5).** Assert the config's spawn rule has `firstSpawnSeconds` 0, `everySeconds` null and `maxConcurrent` 1. Then run the behaviour: `createSimulation(config, <fixed seed>)`, advance it in fixed steps for 60 simulated seconds with an input that moves the player around the arena (so a chase and wall contact both occur), and assert after every step that exactly one enemy exists and that it is the opening enemy (its id never changes). This is the core behavioural test the user asked for.
+- **Spawn placement (DC-V34-6).** Immediately after `createSimulation`, the worm's centre is 7.29421875 tiles from the arena centre within `1e-9`.
 - **Containment.** On every step of the 60-second run, every player vertex and every worm vertex lies inside the arena circle, using the existing geometry helpers (`transformBodyVertices` and the arena-fit check the validator uses).
-- **Archetype spawn point (DC-V29-7).** The primary archetype's `spawnTiles` is (0, -7.29421875) and its body fits inside the arena there.
-- **Identity (DC-V29-9, DC-V29-10).** The config's `rulesVersion` is `crystal-worm-child-solo-paladin-v1`, and the encounter's display name, read where the encounter list exposes it, is `Crystal Worm`.
+- **Archetype spawn point (DC-V34-7).** The primary archetype's `spawnTiles` is (0, -7.29421875) and its body fits inside the arena there.
+- **Identity (DC-V34-9, DC-V34-10).** The config's `rulesVersion` is `crystal-worm-child-solo-paladin-v1`, and the encounter's display name, read where the encounter list exposes it, is `Crystal Worm`.
 
 Run the file alone. Every test except those that already hold on current data must fail, each for the expected reason (radius 19.2, spawn cadence 10 s, four worms, ring 16.2, old slug and name). Record the failing output in this step's execution record. These are intended TDD red tests for a requested change, not A10 findings on existing invariants: do not mark them `test.fails`.
 
@@ -46,13 +46,13 @@ Created `app/src/game/simulation/crystal-worm-solo.test.ts` (8 tests). Red run o
 
 Fixture fix recorded before green: the first draft of the 60-second run passed on old data because the player died and the clock stopped; the test now sets god mode, so it exercises the full minute. No other edit was made to the file afterwards.
 
-### Step 106.2 - Move Periodic-Spawn Coverage Onto Synthetic Fixtures
+### Step 115.2 - Move Periodic-Spawn Coverage Onto Synthetic Fixtures
 
 Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
-Keep the periodic-spawn engine path covered once no shipped encounter uses it (DC-V29-12). This step changes tests only, and every test must pass both before and after step 106.3.
+Keep the periodic-spawn engine path covered once no shipped encounter uses it (DC-V34-12). This step changes tests only, and every test must pass both before and after Step 115.3.
 
 Find every existing test that reaches periodic spawning, the 19.2-tile Crystal Worm arena, the 16.2-tile spawn ring or the (0, -16.2) spawn point through the shipped Crystal Worm data. Start with `src/game/simulation/simulation.test.ts`, `src/game/config/config.test.ts`, `src/game/config/data.test.ts`, `src/game/simulation/geometry.test.ts`, `src/game/simulation/terrain.test.ts`, `src/game/phaser/arena-plate.test.ts` and `src/App.test.tsx`, and grep `src` and `tests` for `19.2`, `16.2`, `everySeconds`, `crystal-worm` and `Crystal Worm Swarm` to find the rest.
 
@@ -60,7 +60,7 @@ Sort each hit into one of three groups:
 
 - **Tests the engine's periodic spawning** (spawns at 10, 20 and 30 s, the concurrency cap, golden-angle placement, a suppressed spawn not being banked). Rebuild its input from a synthetic `EncounterConfig` that authors a repeating cadence, derived from the shipped config with an override and passed through `validateEncounterConfig`, the way existing fixtures such as `withSpawn` in `encounter.mutation-kill.test.ts` do. Keep every assertion.
 - **Uses the Crystal Worm only as a convenient circular arena** (geometry, clamps, rendering). Give it a synthetic circular arena of radius 19.2, so its numbers stay meaningful.
-- **Asserts the shipped Crystal Worm values themselves.** Leave these for step 106.3, which updates them to the new values. List them in this step's execution record.
+- **Asserts the shipped Crystal Worm values themselves.** Leave these for Step 115.3, which updates them to the new values. List them in this step's execution record.
 
 Do not change any production file. Do not change Playwright tests here.
 
@@ -74,22 +74,22 @@ Do not change any production file. Do not change Playwright tests here.
 - No test outside the third group still depends on the Crystal Worm's shipped cadence, radius or spawn point.
 - The number of periodic-spawn assertions is unchanged (none deleted), and the execution record lists the third group.
 
-### Step 106.3 - Apply The Encounter Change And Remove The Debug Spawn Sliders
+### Step 115.3 - Apply The Encounter Change And Remove The Debug Spawn Sliders
 
-Status: complete. Dependencies: 106.1, 106.2.
+Status: complete. Dependencies: 115.1, 115.2.
 
 **Implementation prompt**
 
-Make the step 106.1 tests pass with the smallest data and code change.
+Make the Step 115.1 tests pass with the smallest data and code change.
 
-Data (DC-V29-2, DC-V29-4 to DC-V29-7, DC-V29-9, DC-V29-10):
+Data (DC-V34-2, DC-V34-4 to DC-V34-7, DC-V34-9, DC-V34-10):
 
-- `app/src/game/data/arena.json`, `crystal-worm-circle`: `radiusTiles` 8.645. Extend the file's comment: the radius is 70 percent of the Crystal Worm shard's maximum reach, `0.7 * (0.35 + 8 * 1.5) = 8.645` tiles, measured from the worm's centre to the shard centre at reversal (DC-V29-1, DC-V29-2, plan V29).
-- `app/src/game/data/encounter.json`, `crystal-worm`: `rulesVersion` `crystal-worm-child-solo-paladin-v1`, `displayName` `Crystal Worm`, spawns `firstSpawnSeconds` 0, `everySeconds` null, `maxConcurrent` 1. Keep the placement block. Rewrite the spawns comment: a single worm at t = 0, never repeated (DC-V29-5); `ringRadiusFraction` 0.84375 now places it 7.29421875 tiles from the centre (DC-V29-6).
-- `app/src/game/data/enemies/crystal-worm-child-head.json`: `spawnTiles` (0, -7.29421875), with its comment rewritten to say it is the spawn-ring point due north inside the 8.645-tile arena (DC-V29-7).
+- `app/src/game/data/arena.json`, `crystal-worm-circle`: `radiusTiles` 8.645. Extend the file's comment: the radius is 70 percent of the Crystal Worm shard's maximum reach, `0.7 * (0.35 + 8 * 1.5) = 8.645` tiles, measured from the worm's centre to the shard centre at reversal (DC-V34-1, DC-V34-2, plan V34).
+- `app/src/game/data/encounter.json`, `crystal-worm`: `rulesVersion` `crystal-worm-child-solo-paladin-v1`, `displayName` `Crystal Worm`, spawns `firstSpawnSeconds` 0, `everySeconds` null, `maxConcurrent` 1. Keep the placement block. Rewrite the spawns comment: a single worm at t = 0, never repeated (DC-V34-5); `ringRadiusFraction` 0.84375 now places it 7.29421875 tiles from the centre (DC-V34-6).
+- `app/src/game/data/enemies/crystal-worm-child-head.json`: `spawnTiles` (0, -7.29421875), with its comment rewritten to say it is the spawn-ring point due north inside the 8.645-tile arena (DC-V34-7).
 - `app/src/game/config/rules-fingerprint.json`: replace the `crystal-worm` entry's `rulesVersion` and `sha256` with what `rules-fingerprint.test.ts` reports (A12).
 
-Code (DC-V29-8):
+Code (DC-V34-8):
 
 - In `app/src/game/config/encounter.ts`, delete the module-load guard that requires a repeating spawn cadence and `authoredPrimaryEverySeconds`. Remove `firstSpawnSeconds`, `spawnEverySeconds` and `maxConcurrentEnemies` from the tuning values type and from `AUTHORED_TUNING`. In `buildEncounterConfig`, take `firstSpawnSeconds`, `everySeconds` and `maxConcurrent` from the authored encounter entry, as `buildStaticEncounterConfig` does. Keep the ring fraction tunable.
 - In `app/src/game/config/debug.ts`, delete those three entries from `DEBUG_PARAMETERS`. The Spawns group keeps the Spawn ring slider.
@@ -97,10 +97,10 @@ Code (DC-V29-8):
 
 Tests and fixtures:
 
-- Update the third group recorded in step 106.2 to the new values.
-- Update every test, fixture and Playwright spec that names `Crystal Worm Swarm` or the v7 slug as the current encounter (DC-V29-10). Leave frozen persistence fixtures (`__fixtures__/*.v*.json`) alone: they pin old saved formats, and the old slug in them is correct history.
+- Update the third group recorded in Step 115.2 to the new values.
+- Update every test, fixture and Playwright spec that names `Crystal Worm Swarm` or the v7 slug as the current encounter (DC-V34-10). Leave frozen persistence fixtures (`__fixtures__/*.v*.json`) alone: they pin old saved formats, and the old slug in them is correct history.
 
-Change nothing else about the worm (DC-V29-11). Do not touch the Killer Bee Queen or the periodic-spawn engine path (DC-V29-12).
+Change nothing else about the worm (DC-V34-11). Do not touch the Killer Bee Queen or the periodic-spawn engine path (DC-V34-12).
 
 **Focused checks**
 
@@ -110,7 +110,7 @@ Change nothing else about the worm (DC-V29-11). Do not touch the Killer Bee Quee
 
 **Acceptance**
 
-- Every step 106.1 test passes with no edit to that file other than a recorded fix to a wrong fixture.
+- Every Step 115.1 test passes with no edit to that file other than a recorded fix to a wrong fixture.
 - The debug panel shows no First spawn, Spawn interval or Max concurrent slider, and its default settings still equal the authored values.
 - `npm run verify` passes, run by the `verifier` subagent.
 - `npm run test:mutation:diff` is reported by the `verifier` subagent, with no edits under `app/` while it runs.
@@ -118,11 +118,11 @@ Change nothing else about the worm (DC-V29-11). Do not touch the Killer Bee Quee
 
 **Execution record (2026-11-19)**
 
-Steps 106.2 and 106.3 were done in one pass: the data change was applied, and the full Vitest run named every dependent test. Each was sorted as below.
+Steps 115.2 and 115.3 were done in one pass: the data change was applied, and the full Vitest run named every dependent test. Each was sorted as below.
 
-- Group 1 (periodic spawning) and group 2 (large circular arena): `simulation.test.ts`, `movement.test.ts` and `drill.test.ts` now take their `ENCOUNTER_CONFIG` from `app/src/test/swarm-config.ts`, a synthetic pre-V29 swarm (19.2-tile circle, 16.2-tile ring, spawns at 0, 10, 20 and 30 s up to four) built from the shipped config and passed through `validateEncounterConfig`. Every assertion is kept, including the schedule, cap, golden-angle, suppressed-spawn, catch-up and later-arrival tests. Tests that exercise the debug build, which always rebuilds the shipped worm, use the shipped config instead (`SHIPPED_CONFIG`); the catch-up test sets god mode directly so it stays on the fixture. The fixture is allowlisted in `lint/test-presence-allowlist.json`.
+- Group 1 (periodic spawning) and group 2 (large circular arena): `simulation.test.ts`, `movement.test.ts` and `drill.test.ts` now take their `ENCOUNTER_CONFIG` from `app/src/test/swarm-config.ts`, a synthetic pre-V34 swarm (19.2-tile circle, 16.2-tile ring, spawns at 0, 10, 20 and 30 s up to four) built from the shipped config and passed through `validateEncounterConfig`. Every assertion is kept, including the schedule, cap, golden-angle, suppressed-spawn, catch-up and later-arrival tests. Tests that exercise the debug build, which always rebuilds the shipped worm, use the shipped config instead (`SHIPPED_CONFIG`); the catch-up test sets god mode directly so it stays on the fixture. The fixture is allowlisted in `lint/test-presence-allowlist.json`.
 - Group 3 (shipped values), updated to the new values: `config.test.ts` (rules version x3, arena radius, archetype spawn point, fixed-seed opening spawn now (0.5367364393286831, 7.274444388924032), the Spawns slider list now only `spawnRingFraction`, the spawn-slider test without its cadence branches, the old-record test now pinning v7 against v1); `data.test.ts` (arena radius); `simulation.test.ts` (the v3-preset test's shipped identity, run on the shipped config; the near-wall movement test now 0.7 tiles inside the shipped wall); `zoom.test.ts` (slug); `App.test.tsx` and `tests/app.spec.ts` (name `Crystal Worm`; spawn ring 0.84375 x 8.645; one concurrent enemy; wall clamp at 8.645; debug slider count 23 to 20; the removed Max concurrent slider call dropped).
-- Removed: the `lowering the concurrency cap despawns the newest enemies at once` test, which drove the deleted Max concurrent slider (DC-V29-8). It was a debug-panel test, not a periodic-spawn assertion. The G20 trim in `setDebugSettings` stays in `simulation.ts`, unchanged, and is no longer reachable from the panel.
+- Removed: the `lowering the concurrency cap despawns the newest enemies at once` test, which drove the deleted Max concurrent slider (DC-V34-8). It was a debug-panel test, not a periodic-spawn assertion. The G20 trim in `setDebugSettings` stays in `simulation.ts`, unchanged, and is no longer reachable from the panel.
 
 Production changes: `arena.json`, `encounter.json`, `crystal-worm-child-head.json` and `rules-fingerprint.json` as prescribed; `encounter.ts` drops the repeating-cadence guard and the three tuning values, and `buildEncounterConfig` reads the spawn schedule from the authored entry; `debug.ts` drops the three sliders.
 

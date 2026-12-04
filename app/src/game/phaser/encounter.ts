@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { cameraRelativeInput } from "./camera-relative-input";
 import {
   archetypeOf,
   ENCOUNTER_CONFIG,
@@ -15,6 +16,7 @@ import {
   visibleConditions,
   type VisibleCondition,
 } from "../simulation/conditions";
+import { hasCondition } from "../simulation/conditions";
 import { currentPhaseOf, forceNextSubPhase } from "../simulation/phases";
 import type { CreateSimulationOptions } from "../simulation/simulation";
 import { arbitrarySeed } from "../simulation/random";
@@ -23,8 +25,19 @@ import { SessionController, type AttemptResult } from "../session/session";
 import type { DetonationEvent } from "../simulation/simulation";
 import { HitAudio } from "./hit-audio";
 import { phaseViewOf, type PhaseView } from "./view";
+import {
+  initialCameraRotation,
+  resetCameraRotation,
+  rotationInputOf,
+  stepCameraRotation,
+} from "./camera-rotation";
+import { uprightPlacement } from "./camera-upright";
 import { ArenaRenderer } from "./arena-renderer";
 import { pixelsPerTile, presentation } from "./presentation";
+import { enemyHealthBarLayout, healthBarLayout, type HealthBarLayout } from "./health-bar";
+import { pointerAimRadians } from "./camera-aim";
+import { weaponZonePixels } from "./hit-zone-drawing";
+import { WEAPON_HIT_ZONE_WIDTH_TILES } from "../config/data";
 
 export type EncounterView = {
   healthHp: number;
@@ -89,6 +102,14 @@ class EncounterScene extends Phaser.Scene {
   }
   private arenaRenderer!: ArenaRenderer;
   private healthBar!: Phaser.GameObjects.Graphics;
+  /** One bar per enemy, grown on demand and reused; surplus bars are cleared. */
+  private enemyHealthBars: Phaser.GameObjects.Graphics[] = [];
+  private weaponZone!: Phaser.GameObjects.Graphics;
+  /** Last pointer position in canvas pixels; null until the first pointer movement (D-31-11). */
+  private pointerScreen: { x: number; y: number } | null = null;
+  private onPointerMove = (pointer: Phaser.Input.Pointer): void => {
+    this.pointerScreen = { x: pointer.x, y: pointer.y };
+  };
   private conditionChips!: Phaser.GameObjects.Graphics;
   private conditionChipTexts: Phaser.GameObjects.Text[] = [];
   private hitNumbers: {
@@ -104,10 +125,13 @@ class EncounterScene extends Phaser.Scene {
   );
   private unlockAudio = (): void => this.hitAudio.unlock();
   private keys!: Record<
-    "north" | "south" | "east" | "west",
+    "north" | "south" | "east" | "west" | "rotateLeft" | "rotateRight",
     Phaser.Input.Keyboard.Key
   >;
   private zoom: number;
+  private rotation = initialCameraRotation();
+  /** Seconds of frame delta the rotation model was stepped with a net turn input since the last reset. */
+  private rotationTurningSeconds = 0;
   private heldControls = new Set<string>();
   private controlsOpen = false;
   private suppressedMovement = new Set<string>();
@@ -147,9 +171,18 @@ class EncounterScene extends Phaser.Scene {
     this.arenaRenderer = new ArenaRenderer(this, () => this.state);
     this.healthBar = this.add.graphics().setDepth(3);
     this.conditionChips = this.add.graphics().setDepth(3);
+    this.weaponZone = this.add.graphics().setDepth(2);
+    this.input.on(Phaser.Input.Events.POINTER_MOVE, this.onPointerMove);
     const keyboard = this.input.keyboard!;
     this.keys = keyboard.addKeys(
-      { north: "W", south: "S", east: "D", west: "A" },
+      {
+        north: "W",
+        south: "S",
+        east: "D",
+        west: "A",
+        rotateLeft: "Q",
+        rotateRight: "E",
+      },
       false,
       false,
     ) as typeof this.keys;
@@ -179,7 +212,7 @@ class EncounterScene extends Phaser.Scene {
         "[data-debug-tools]",
       )
     ) {
-      if (["KeyW", "KeyA", "KeyS", "KeyD"].includes(event.code))
+      if (["KeyW", "KeyA", "KeyS", "KeyD", "KeyQ", "KeyE"].includes(event.code))
         this.suppressedMovement.add(event.code);
       return;
     }
@@ -210,11 +243,27 @@ class EncounterScene extends Phaser.Scene {
       !["countdown", "playing"].includes(this.session.phase)
     )
       return;
-    if (!["KeyW", "KeyA", "KeyS", "KeyD", "KeyO", "KeyP"].includes(event.code))
+    if (
+      ![
+        "KeyW",
+        "KeyA",
+        "KeyS",
+        "KeyD",
+        "KeyO",
+        "KeyP",
+        "KeyQ",
+        "KeyE",
+        "KeyZ",
+      ].includes(event.code)
+    )
       return;
     event.preventDefault();
     if (event.repeat) return;
     this.suppressedMovement.delete(event.code);
+    if (event.code === "KeyZ" && this.session.phase === "playing") {
+      this.rotation = resetCameraRotation();
+      this.rotationTurningSeconds = 0;
+    }
     const { minZoom, maxZoom, zoomStep } = ENCOUNTER_CONFIG.camera;
     const previousZoom = this.zoom;
     if (event.code === "KeyO")
@@ -242,6 +291,8 @@ class EncounterScene extends Phaser.Scene {
       south: "KeyS",
       east: "KeyD",
       west: "KeyA",
+      rotateLeft: "KeyQ",
+      rotateRight: "KeyE",
     })) {
       if (this.keys[direction as keyof typeof this.keys].isDown)
         this.suppressedMovement.add(code);
@@ -327,6 +378,8 @@ class EncounterScene extends Phaser.Scene {
     this.hitAudio.reset();
     this.hitAudio.unlock();
     this.finalHitAmounts = [];
+    this.rotation = resetCameraRotation();
+    this.rotationTurningSeconds = 0;
     this.clearMovement();
     this.hudRemainingMilliseconds = 0;
   }
@@ -392,25 +445,49 @@ class EncounterScene extends Phaser.Scene {
     const previousSeconds = this.state.elapsedSeconds;
     const currentHits: AcceptedHit[] = [];
     const newDetonations: DetonationEvent[] = [];
+    if (this.session.phase === "playing") {
+      const rotationInput = rotationInputOf(
+        { q: this.keys.rotateLeft.isDown, e: this.keys.rotateRight.isDown },
+        gameplayFocused,
+        this.suppressedMovement,
+      );
+      const rotationSeconds = delta / presentation.millisecondsPerSecond;
+      if (rotationInput.clockwise !== rotationInput.counterClockwise)
+        this.rotationTurningSeconds += rotationSeconds;
+      this.rotation = stepCameraRotation(
+        this.rotation,
+        rotationInput,
+        rotationSeconds,
+      );
+    }
+    // Intentional (D-31-4): the weapon is always on, so aim is passed every step regardless of `gameplayFocused`.
+    const aimRadians = this.aimRadians();
     const result = this.session.advance(
       delta / presentation.millisecondsPerSecond,
       {
-        north:
-          gameplayFocused &&
-          this.keys.north.isDown &&
-          !this.suppressedMovement.has("KeyW"),
-        south:
-          gameplayFocused &&
-          this.keys.south.isDown &&
-          !this.suppressedMovement.has("KeyS"),
-        east:
-          gameplayFocused &&
-          this.keys.east.isDown &&
-          !this.suppressedMovement.has("KeyD"),
-        west:
-          gameplayFocused &&
-          this.keys.west.isDown &&
-          !this.suppressedMovement.has("KeyA"),
+        ...cameraRelativeInput(
+        {
+          north:
+            gameplayFocused &&
+            this.keys.north.isDown &&
+            !this.suppressedMovement.has("KeyW"),
+          south:
+            gameplayFocused &&
+            this.keys.south.isDown &&
+            !this.suppressedMovement.has("KeyS"),
+          east:
+            gameplayFocused &&
+            this.keys.east.isDown &&
+            !this.suppressedMovement.has("KeyD"),
+          west:
+            gameplayFocused &&
+            this.keys.west.isDown &&
+            !this.suppressedMovement.has("KeyA"),
+        },
+        this.rotation.angleRadians,
+        hasCondition(this.state.player, "confused"),
+        ),
+        aimRadians,
       },
       (hit) => {
         currentHits.push(hit);
@@ -467,10 +544,29 @@ class EncounterScene extends Phaser.Scene {
     });
   }
 
+  /** Phaser rotates the world, so a clockwise camera turn is a negative rotation. */
+  private get cameraRotation(): number {
+    return 0 - this.rotation.angleRadians;
+  }
+
+  /** The pointer's world aim angle, or null before the first pointer movement (D-31-11). */
+  private aimRadians(): number | null {
+    if (!this.pointerScreen || !this.cameras?.main) return null;
+    const camera = this.cameras.main;
+    return pointerAimRadians(
+      {
+        x: this.pointerScreen.x - camera.centerX,
+        y: this.pointerScreen.y - camera.centerY,
+      },
+      this.rotation.angleRadians,
+    );
+  }
+
   private centerCamera(): void {
     if (!this.cameras?.main) return;
     this.cameras.main
       .setZoom(this.zoom)
+      .setRotation(this.cameraRotation)
       .centerOn(
         this.state.player.positionTiles.x * pixelsPerTile,
         this.state.player.positionTiles.y * pixelsPerTile,
@@ -502,57 +598,133 @@ class EncounterScene extends Phaser.Scene {
 
   private drawEntities(): void {
     const { player } = this.state;
-    this.arenaRenderer.drawWorld(this.zoom);
+    this.arenaRenderer.drawWorld(this.zoom, this.cameraRotation);
     const bar = presentation.healthBar;
-    const width = bar.widthCssPixels / this.zoom;
-    const height = bar.heightCssPixels / this.zoom;
-    const border = bar.borderCssPixels / this.zoom;
-    const bottom = Math.max(
-      ...this.state.config.player.verticesTiles.map((vertex) => vertex.y),
+    const bottomOf = (vertices: readonly { y: number }[]) =>
+      Math.max(...vertices.map((vertex) => vertex.y));
+    const barInput = {
+      pixelsPerTile,
+      zoom: this.zoom,
+      style: bar,
+    };
+    const anchor = {
+      x: player.positionTiles.x * pixelsPerTile,
+      y: player.positionTiles.y * pixelsPerTile,
+    };
+    const bottom = bottomOf(this.state.config.player.verticesTiles);
+    // The player's bar is hidden only while the debug immortal setting is on (D-31-16).
+    this.drawHealthBar(
+      this.healthBar,
+      anchor,
+      healthBarLayout({
+        ...barInput,
+        healthHp: player.healthHp,
+        maxHealthHp: PALADIN_STATS.healthHp,
+        hidden: this.state.debugSettings.godMode,
+        bottomTiles: bottom,
+      }),
     );
-    const left = player.positionTiles.x * pixelsPerTile - width / 2;
-    const top =
-      (player.positionTiles.y + bottom) * pixelsPerTile +
-      bar.gapCssPixels / this.zoom;
-    this.healthBar
-      .clear()
-      .fillStyle(bar.border)
-      .fillRect(
-        left - border,
-        top - border,
-        width + border * 2,
-        height + border * 2,
-      )
-      .fillStyle(bar.empty)
-      .fillRect(left, top, width, height)
-      .fillStyle(bar.fill)
-      .fillRect(
-        left,
-        top,
-        (width * player.healthHp) / PALADIN_STATS.healthHp,
-        height,
+    // Chips are drawn relative to the player and counter-rotated too (D-24-6).
+    const upright = uprightPlacement(anchor, { x: 0, y: 0 }, this.cameraRotation);
+    this.conditionChips.setPosition(anchor.x, anchor.y).setRotation(upright.rotation);
+    const { enemies } = this.state;
+    while (this.enemyHealthBars.length < enemies.length)
+      this.enemyHealthBars.push(this.add.graphics().setDepth(3));
+    this.enemyHealthBars.forEach((graphics, index) => {
+      const enemy = enemies[index];
+      if (!enemy) {
+        graphics.clear();
+        return;
+      }
+      this.drawHealthBar(
+        graphics,
+        {
+          x: enemy.positionTiles.x * pixelsPerTile,
+          y: enemy.positionTiles.y * pixelsPerTile,
+        },
+        enemyHealthBarLayout(enemy, this.state.elapsedSeconds, {
+          ...barInput,
+          bottomTiles: bottomOf(archetypeOf(this.state.config, enemy.archetypeId).verticesTiles),
+        }),
       );
-    this.drawConditionChips(player, left, top + height, border);
+    });
+    this.drawWeaponZone();
+    const border = bar.borderCssPixels / this.zoom;
+    const left = -(bar.widthCssPixels / this.zoom) / 2;
+    const height = bar.heightCssPixels / this.zoom;
+    const top = bottom * pixelsPerTile + bar.gapCssPixels / this.zoom;
+    this.drawConditionChips(player, anchor, left, top + height, border);
     const policy = presentation.hitNumbers;
     for (const number of this.hitNumbers) {
       const lane = (number.hit.shardId % policy.lanes) - (policy.lanes - 1) / 2;
-      number.text
-        .setScale(1 / this.zoom)
-        .setPosition(
-          number.hit.positionTiles.x * pixelsPerTile +
-            (lane * policy.laneWidthCssPixels) / this.zoom,
-          (number.hit.positionTiles.y - bottom) * pixelsPerTile -
+      const placed = uprightPlacement(
+        {
+          x: number.hit.positionTiles.x * pixelsPerTile,
+          y: number.hit.positionTiles.y * pixelsPerTile,
+        },
+        {
+          x: (lane * policy.laneWidthCssPixels) / this.zoom,
+          y:
+            -bottom * pixelsPerTile -
             (policy.gapCssPixels +
               (policy.riseCssPixels * number.ageSeconds) /
                 policy.lifetimeSeconds) /
               this.zoom,
-        );
+        },
+        this.cameraRotation,
+      );
+      number.text
+        .setScale(1 / this.zoom)
+        .setRotation(placed.rotation)
+        .setPosition(placed.x, placed.y);
     }
+  }
+
+  /** Shared bar drawing: positioned at `anchor` and counter-rotated so it stays upright (D-24-6, D-31-12). */
+  private drawHealthBar(
+    graphics: Phaser.GameObjects.Graphics,
+    anchor: { x: number; y: number },
+    layout: HealthBarLayout | null,
+  ): HealthBarLayout | null {
+    graphics.clear();
+    if (!layout) return null;
+    const bar = presentation.healthBar;
+    const upright = uprightPlacement(anchor, { x: 0, y: 0 }, this.cameraRotation);
+    graphics.setPosition(anchor.x, anchor.y).setRotation(upright.rotation);
+    const { border, empty, fill } = layout;
+    graphics
+      .fillStyle(bar.border)
+      .fillRect(border.x, border.y, border.width, border.height)
+      .fillStyle(bar.empty)
+      .fillRect(empty.x, empty.y, empty.width, empty.height)
+      .fillStyle(bar.fill)
+      .fillRect(fill.x, fill.y, fill.width, fill.height);
+    return layout;
+  }
+
+  /** Translucent weapon hit zone from the simulation's own geometry (D-31-14). */
+  private drawWeaponZone(): void {
+    this.weaponZone.clear();
+    const aim = this.aimRadians();
+    if (aim === null || this.session.phase !== "playing") return;
+    const zone = presentation.weaponZone;
+    this.weaponZone
+      .fillStyle(zone.color, zone.alpha)
+      .fillPoints(
+        weaponZonePixels(
+          this.state.player.positionTiles,
+          aim,
+          this.state.config.player.weapon.lengthTiles,
+          WEAPON_HIT_ZONE_WIDTH_TILES,
+        ).map((corner) => new Phaser.Math.Vector2(corner.x, corner.y)),
+        true,
+      );
   }
 
   /** Draws one labelled chip per active-or-visible condition, below the health bar. */
   private drawConditionChips(
     player: typeof this.state.player,
+    anchor: { x: number; y: number },
     left: number,
     topOfBar: number,
     border: number,
@@ -582,10 +754,15 @@ class EncounterScene extends Phaser.Scene {
       this.conditionChips
         .fillStyle(condition.inert ? policy.inertFill : policy.activeFill)
         .fillRect(left, top, width, height);
-      text.setPosition(
-        left + policy.horizontalPaddingCssPixels / this.zoom,
-        top + (height - text.height / this.zoom) / 2,
+      const placed = uprightPlacement(
+        anchor,
+        {
+          x: left + policy.horizontalPaddingCssPixels / this.zoom,
+          y: top + (height - text.height / this.zoom) / 2,
+        },
+        this.cameraRotation,
       );
+      text.setRotation(placed.rotation).setPosition(placed.x, placed.y);
       this.conditionChipTexts.push(text);
       top += height + policy.gapBetweenCssPixels / this.zoom;
     }
@@ -618,6 +795,8 @@ class EncounterScene extends Phaser.Scene {
       countdownRemainingSeconds: this.session.countdownRemainingSeconds,
       result: this.session.result ? { ...this.session.result } : null,
       zoom: this.zoom,
+      cameraRotationRadians: this.rotation.angleRadians,
+      cameraRotationTurningSeconds: this.rotationTurningSeconds,
       camera: {
         x: this.cameras.main.midPoint.x / pixelsPerTile,
         y: this.cameras.main.midPoint.y / pixelsPerTile,
@@ -647,6 +826,7 @@ class EncounterScene extends Phaser.Scene {
     this.input?.keyboard?.resetKeys();
     this.input?.keyboard?.off("keydown", this.onKeyDown);
     this.input?.keyboard?.off("keyup", this.onKeyUp);
+    this.input?.off(Phaser.Input.Events.POINTER_MOVE, this.onPointerMove);
     if (this.input?.keyboard) this.input.keyboard.enabled = false;
     this.host.removeEventListener("focusout", this.onFocusOut);
     this.host.removeEventListener("pointerdown", this.unlockAudio);
@@ -687,7 +867,7 @@ export function createEncounter(
         width: host.clientWidth,
         height: host.clientHeight,
       },
-      input: { keyboard: true, mouse: false, touch: false },
+      input: { keyboard: true, mouse: true, touch: false },
       scene,
       banner: false,
     });

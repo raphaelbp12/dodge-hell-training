@@ -39,7 +39,7 @@ describe("the catalogue", () => {
 });
 
 describe("isDefaultDebugSettings", () => {
-  test.each(["godMode", "chaseArenaCenter", "pauseProgression"] as const)("%s turned on is not default", (key) => {
+  test.each(["godMode", "chaseArenaCenter"] as const)("%s turned on is not default", (key) => {
     expect(isDefaultDebugSettings({ ...DEFAULT_DEBUG_SETTINGS, [key]: true })).toBe(false);
   });
 
@@ -55,6 +55,12 @@ describe("isDefaultDebugSettings", () => {
 });
 
 describe("validateDebugSettings", () => {
+  test("a stored object that still carries pauseProgression is accepted and the key is not a default", () => {
+    const stored = { ...DEFAULT_DEBUG_SETTINGS, pauseProgression: true };
+    expect(() => validateDebugSettings(stored)).not.toThrow();
+    expect("pauseProgression" in DEFAULT_DEBUG_SETTINGS).toBe(false);
+  });
+
   test("rejects a parameter outside its bounds, with the key in the message", () => {
     const parameter = DEBUG_PARAMETERS[0];
     expect(() =>
