@@ -55,6 +55,8 @@ export const palette = {
     cyan: "#69E8EA",
   } satisfies Record<TelegraphColorName, string>,
   hitNumber: { fill: "#FF8FA3", stroke: "#15111B" },
+  /** Enemy damage numbers: white fill, the player's stroke (D-36-5). */
+  enemyHitNumber: { fill: "#ffffff", stroke: "#15111B" },
   conditionChip: {
     activeFill: "#55303A",
     inertFill: "#2A2A2A",

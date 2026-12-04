@@ -41,12 +41,14 @@ export const presentation = {
     lifetimeSeconds: 0.9,
     riseCssPixels: 28,
     gapCssPixels: 12,
-    laneWidthCssPixels: 54,
-    lanes: 7,
+    /** Seconds over which one enemy's weapon damage is summed into one number (D-36-4). */
+    enemyIntervalSeconds: 0.25,
     fontSizeCssPixels: 20,
-    maxVisible: 16,
+    /** Visible numbers kept per entity (D-36-9). */
+    maxPerEntity: 16,
     color: palette.hitNumber.fill,
     stroke: palette.hitNumber.stroke,
+    enemyColor: palette.enemyHitNumber.fill,
     strokeCssPixels: 3,
   },
   healthBar: {
