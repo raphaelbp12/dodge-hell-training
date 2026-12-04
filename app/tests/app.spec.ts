@@ -2479,7 +2479,15 @@ for (const viewport of [
           return pixels.enemy;
         })
         .toBeGreaterThan(10);
-    expect(pixels.player).toBeGreaterThan(10);
+    // Shards draw above bodies and can cover the small player for a frame, so
+    // poll for a sample that shows it instead of asserting on a single frame
+    // (SAFE-39: one 390px sample read 0 on CI).
+    await expect
+      .poll(async () => {
+        pixels = await renderedPixels(page);
+        return pixels.player;
+      })
+      .toBeGreaterThan(10);
     // Pursuit brings the enemy into a viewport only ~11 tiles tall, and
     // shards cover bodies, so wait for one sample that shows both.
     await expect
