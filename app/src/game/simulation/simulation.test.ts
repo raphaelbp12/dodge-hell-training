@@ -345,6 +345,7 @@ test("does not advance movement or survival time without a full tick", () => {
     discardedSeconds: 0,
     acceptedHits: [],
     detonations: [],
+    events: [],
   });
   advanceSimulation(state, stepSeconds / 4, east);
   expect(state.player.positionTiles).toEqual({ x: 0, y: 0 });

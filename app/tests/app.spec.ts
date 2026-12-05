@@ -153,6 +153,10 @@ type Inspection = {
     damageHp: number;
     ageSeconds: number;
     text: string;
+    color: string;
+    capGroupId: string | number;
+    anchorWorldY: number;
+    textWorldY: number;
     widthCssPixels: number;
     heightCssPixels: number;
   }[];
@@ -2204,6 +2208,102 @@ test("real Phaser ticks pursue, fire, register hits and reduce health", async ({
   await waitAnimationFrames(page, 15); // about 250 ms at 60 Hz
   expect((await inspect(page)).hitNumbers).toEqual(frozen);
   expect((await retrySnapshot(page)).hitNumbers).toEqual([]);
+});
+
+test("enemy damage numbers appear white above the enemy", async ({
+  page,
+}) => {
+  test.setTimeout(240_000); // 360 real Phaser frames of the worm fight are slow
+  await page.goto(seededUrl());
+  await page.getByRole("button", { name: "Debug", exact: true }).click();
+  await page.getByRole("checkbox", { name: "God mode", exact: true }).check();
+  await page.getByRole("button", { name: "Close debug" }).click();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await finishCountdown(page, false);
+  // Aim the always-on weapon at the enemy: the aim is the pointer direction from
+  // the canvas centre, which is the player (the camera starts unrotated).
+  const start = await inspect(page);
+  const box = (await page.locator("canvas").boundingBox())!;
+  const toEnemy = {
+    x: start.enemies[0].positionTiles.x - start.player.positionTiles.x,
+    y: start.enemies[0].positionTiles.y - start.player.positionTiles.y,
+  };
+  const length = Math.hypot(toEnemy.x, toEnemy.y);
+  await page.mouse.move(
+    box.x + box.width / 2 + (toEnemy.x / length) * 100,
+    box.y + box.height / 2 + (toEnemy.y / length) * 100,
+  );
+  const cap = (await sourceExport(
+    page,
+    "src/game/phaser/presentation.ts",
+    "presentation",
+  )) as { hitNumbers: { maxPerEntity: number } };
+  const maxPerEntity = cap.hitNumbers.maxPerEntity;
+  const pixelsPerTile = (await sourceExport(
+    page,
+    "src/game/phaser/presentation.ts",
+    "pixelsPerTile",
+  )) as number;
+  // The weapon sums damage per 0.25 s window and numbers live 0.9 s, so only
+  // about four coexist per enemy and the cap of 16 never binds. The page's
+  // `presentation` module is the app's own instance (same URL), and the number
+  // field holds its `hitNumbers` object by reference, so lengthening the
+  // lifetime here lets more than the cap's worth coexist. No production change.
+  await page.evaluate(async () => {
+    const module = await import(
+      /* @vite-ignore */ new URL("src/game/phaser/presentation.ts", document.baseURI).href
+    );
+    module.presentation.hitNumbers.lifetimeSeconds = 60;
+  });
+  // Top edge of an enemy body, in tiles relative to its centre, from its data.
+  const topOffsetTiles = new Map<string, number>();
+  const topOffsetOf = async (archetypeId: string) => {
+    if (!topOffsetTiles.has(archetypeId))
+      topOffsetTiles.set(
+        archetypeId,
+        await page.evaluate(async (id) => {
+          const module = await import(
+            /* @vite-ignore */ new URL("src/game/config/encounter.ts", document.baseURI).href
+          );
+          const config = module.encounterConfigOf("crystal-worm");
+          const vertices = module.archetypeOf(config, id).verticesTiles as { y: number }[];
+          return Math.min(...vertices.map((vertex) => vertex.y));
+        }, archetypeId),
+      );
+    return topOffsetTiles.get(archetypeId)!;
+  };
+  let sawNumber = false;
+  // Enemies can die (or others spawn) while numbers fade; keep each enemy's last seen top edge.
+  const enemyTopWorldY = new Map<string | number, number>();
+  const mostByGroup = new Map<string | number, number>();
+  // Inspect every sixth frame (100 ms): well under the 0.25 s window, so peaks are seen.
+  for (let step = 0; step < 60; step++) {
+    await page.clock.runFor(controlledFrameMilliseconds * 6);
+    const view = await inspect(page);
+    for (const e of view.enemies)
+      enemyTopWorldY.set(
+        e.id,
+        (e.positionTiles.y + (await topOffsetOf(e.archetypeId))) * pixelsPerTile,
+      );
+    const numbers = view.hitNumbers.filter((n) => n.shardId === null);
+    const counts = new Map<string | number, number>();
+    for (const number of numbers) {
+      sawNumber = true;
+      counts.set(number.capGroupId, (counts.get(number.capGroupId) ?? 0) + 1);
+      expect(number.color).toBe(palette.enemyHitNumber.fill);
+      expect(number.text).toMatch(/^-\d+$/);
+      // Screen y grows downward: above the enemy means the number's bottom edge
+      // (text origin is bottom-centre) is at a smaller world y than the enemy's top edge.
+      expect(number.textWorldY).toBeLessThan(enemyTopWorldY.get(number.capGroupId)!);
+    }
+    for (const [group, count] of counts) {
+      expect(count).toBeLessThanOrEqual(maxPerEntity);
+      mostByGroup.set(group, Math.max(mostByGroup.get(group) ?? 0, count));
+    }
+  }
+  expect(sawNumber).toBe(true);
+  // The cap binds: some enemy reached exactly the cap and none went above it.
+  expect(Math.max(...mostByGroup.values())).toBe(maxPerEntity);
 });
 
 test("real Phaser shards reverse under god mode in the smaller arena", async ({
