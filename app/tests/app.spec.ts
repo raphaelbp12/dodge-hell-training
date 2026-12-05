@@ -1716,6 +1716,7 @@ test("sustained play for 60 seconds and 25 retries retain bounded runtime resour
       await page.keyboard.down(heldKey);
     }
     previous = state;
+    // oxlint-disable-next-line test-pixel-reads/no-wait-for-timeout -- : the fixed real-time sampling interval is what this test measures
     await page.waitForTimeout(sampleMilliseconds);
   }
   if (heldKey) await page.keyboard.up(heldKey);
@@ -1892,6 +1893,7 @@ for (const [phaseIndex, label, phaseLabel, phaseId] of [
         heldKey = nextKey;
         await page.keyboard.down(heldKey);
       }
+      // oxlint-disable-next-line test-pixel-reads/no-wait-for-timeout -- : the fixed real-time sampling interval is what this test measures
       await page.waitForTimeout(sampleMilliseconds);
     }
     if (heldKey) await page.keyboard.up(heldKey);
@@ -3313,17 +3315,25 @@ test("holding E turns the camera at the module's rate and Z resets it", async ({
     .evaluate((element) => (element as HTMLElement).focus());
   expect((await inspect(page)).cameraRotationRadians).toBe(0);
   const before = await inspect(page);
-  const heldFrom = Date.now();
   await page.keyboard.down("e");
+  // Time the hold from the first sample that shows the key took effect, so a
+  // late key registration under load does not count as held time.
+  let turningAtStart = 0;
+  let startedAt = 0;
   await expect
-    .poll(
-      async () =>
+    .poll(async () => {
+      const turning =
         (await inspect(page)).cameraRotationTurningSeconds -
-        before.cameraRotationTurningSeconds,
-    )
+        before.cameraRotationTurningSeconds;
+      if (turning > 0 && startedAt === 0) {
+        turningAtStart = turning;
+        startedAt = Date.now();
+      }
+      return turning;
+    })
     .toBeGreaterThan(0.4);
   await page.keyboard.up("e");
-  const heldSeconds = (Date.now() - heldFrom) / 1000;
+  const heldSeconds = (Date.now() - startedAt) / 1000;
   const after = await inspect(page);
   // The rotation model's own clock: the frame deltas it was stepped with.
   const turningSeconds =
@@ -3336,8 +3346,8 @@ test("holding E turns the camera at the module's rate and Z resets it", async ({
     rate * turningSeconds * 1.01,
   );
   // Wall-clock sanity: the model's turning time is about the time the key was held.
-  expect(turningSeconds).toBeGreaterThan(heldSeconds * 0.85);
-  expect(turningSeconds).toBeLessThan(heldSeconds * 1.15 + 0.1);
+  expect(turningSeconds - turningAtStart).toBeGreaterThan(heldSeconds * 0.85);
+  expect(turningSeconds - turningAtStart).toBeLessThan(heldSeconds * 1.15 + 0.1);
   await page.keyboard.press("z");
   const reset = await inspect(page);
   expect(reset.cameraRotationRadians).toBe(0);

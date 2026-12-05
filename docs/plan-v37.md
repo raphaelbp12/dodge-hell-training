@@ -67,12 +67,12 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 118 | Deterministic Pixel Reads And A Flake Guard | pending | none |
+| 118 | Deterministic Pixel Reads And A Flake Guard | complete | none |
 
 ## Phase 118: Deterministic Pixel Reads And A Flake Guard
 
 Steps live in [phase 118](plan/phase-118.md).
 
-- Step 118.1 - Confirm The Cause And Scope The Pixel Reads: pending. Dependencies: none.
-- Step 118.2 - Unit Assertion On The Player's Bar Gap: pending. Dependencies: none.
-- Step 118.3 - Lint Against Raw Pixel Scans And Fixed Waits: pending. Dependencies: 118.1, 118.2.
+- Step 118.1 - Confirm The Cause And Scope The Pixel Reads: complete. Dependencies: none.
+- Step 118.2 - Unit Assertion On The Player's Bar Gap: complete. Dependencies: none.
+- Step 118.3 - Lint Against Raw Pixel Scans And Fixed Waits: complete. Dependencies: 118.1, 118.2.

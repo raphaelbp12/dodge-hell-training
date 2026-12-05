@@ -48,7 +48,7 @@ The test fails if the gap constant or the layout changes, and passes on the curr
 
 ### Step 118.3 - Lint Against Raw Pixel Scans And Fixed Waits
 
-Status: blocked (two `waitForTimeout` calls are intrinsic sampling intervals). Dependencies: 118.1, 118.2.
+Status: complete. Dependencies: 118.1, 118.2.
 
 **Implementation prompt**
 
@@ -64,7 +64,7 @@ The lint passes on the repository and fails on a sample with either banned call.
 
 **Execution and verification**
 
-- Added `app/lint/test-pixel-reads.js` and its test (failing before the plugin existed, then 4 passed). `no-get-image-data` is on for `tests/**/*.spec.ts`; the repository passes. `no-wait-for-timeout` is defined and tested but not enabled.
+- Added `app/lint/test-pixel-reads.js` and its test (failing before the plugin existed, then 4 passed). `no-get-image-data` is on for `tests/**/*.spec.ts`; the repository passes. `no-wait-for-timeout` is now on for the same files.
 - Replaced the two `waitForTimeout` calls in the camera specs with polls; 20 of 20 passed at `--repeat-each=10`. The plan counted seven calls; the file had four.
-- Blocked: the other two calls, in the two `@soak` tests (`page.waitForTimeout(sampleMilliseconds)` in the route-driving loops), set a fixed real-time sampling interval the test measures, so they cannot become conditions; no exemption was added. Enabling the rule needs a decision on them.
-- `npm run verify` passed (lint, typecheck, test, build). Not run: the full non-soak browser suite (about 10 minutes; CI runs it). `docs/quality-gates.md` has the new section. Acceptance: not met.
+- The other two calls, in the two `@soak` tests (`page.waitForTimeout(sampleMilliseconds)` in the route-driving loops), set a fixed real-time sampling interval the test measures, so they cannot become conditions. The owner chose to exempt them (SAFE-46): each carries an `oxlint-disable-next-line` comment with the reason. Virtual time (`page.clock`) was rejected because the soak tests measure real frames.
+- `npm run verify` passed (lint, typecheck, test, build). The full non-soak browser suite ran in two shards: 52 passed. One run of the camera spec "holding E turns the camera" failed once, because its new poll timed the hold from before the key registered under load; the hold is now timed from the first sample that shows the key took effect, and the spec passed 40 of 40 at `--repeat-each`. `npm run verify` passed on the third run: the first two runs failed only the slow-test reporter on an unchanged Killer Bee Queen test while other jobs loaded the host. `docs/quality-gates.md` has the new section. Acceptance: met.

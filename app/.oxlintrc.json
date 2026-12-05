@@ -30,7 +30,8 @@
     {
       "files": ["tests/**/*.spec.ts"],
       "rules": {
-        "test-pixel-reads/no-get-image-data": "error"
+        "test-pixel-reads/no-get-image-data": "error",
+        "test-pixel-reads/no-wait-for-timeout": "error"
       }
     },
     {
