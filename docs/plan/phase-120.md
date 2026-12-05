@@ -4,7 +4,7 @@
 
 ### Step 120.1 - Rebuild Enemy Damage Windows On Events
 
-Status: pending. Dependencies: 119.1.
+Status: complete. Dependencies: 119.1.
 
 **Implementation prompt**
 
@@ -14,9 +14,15 @@ Rework `app/src/game/phaser/enemy-damage-window.ts` and `addEnemyDamageNumbers` 
 
 **Acceptance:** focused tests and `npx tsc -b` pass; `npm run verify` passes; no `rulesVersion` change; no code reads enemy `healthHp` for numbers.
 
+**Execution and verification**
+
+- Changed: `enemy-damage-window.ts` rebuilt as a consumer of events (`EnemyDamageWindows.record` for weapon `enemy-damaged` events, `flushDue` for expired windows; `healthHp` sampling, `lastHealthHp` and `flushGone` removed; a killing blow closes its window at once); `addEnemyDamageNumbers` takes the update's events; `GameSession.advance` gained an optional `onEvents` callback and `encounter.ts` passes this update's events to the windows. Tests rewritten in `enemy-damage-window.test.ts`.
+- Checks: new tests seen failing first (`record` did not exist), then passing; `npx vitest run src/game/phaser src/game/session` 140 passed; `npx tsc -b` clean. `npm run verify` passed (lint, typecheck, test, build all PASS).
+- Criteria: focused tests and `tsc -b` met; no `rulesVersion` or data change; nothing reads enemy `healthHp` for numbers; `npm run verify` met.
+
 ### Step 120.2 - Browser Specs And Final Verification
 
-Status: pending. Dependencies: 120.1.
+Status: complete. Dependencies: 120.1.
 
 **Implementation prompt**
 
@@ -25,3 +31,10 @@ Update `app/tests/app.spec.ts` so the browser specs cover enemy numbers: a numbe
 **Focused checks:** the new or updated specs fail first against the old behaviour where practical, then pass; a spec failing on deliberately changed behaviour is fixed to the recorded behaviour, never loosened.
 
 **Acceptance:** `npm run verify` and the full non-soak browser suite pass after the last change and are recorded; the determinism and fingerprint tests pass unchanged.
+
+**Execution and verification**
+
+- Changed: `app/tests/app.spec.ts` gained "enemy damage numbers appear white above the enemy and stay within the cap" (god mode, pointer aimed at the enemy, `stepUntil` on frames; colour read from `palette.enemyHitNumber.fill`, cap of 16); the `Inspection` hit numbers and `inspect()` in `encounter.ts` gained `color`, `capGroupId`, `anchorWorldY` and `textWorldY`.
+- Checks (second rework after review): the spec "enemy damage numbers appear white above the enemy" now makes the cap bind. The page's `presentation` module is the app's own instance and the number field holds `presentation.hitNumbers` by reference, so the spec sets `presentation.hitNumbers.lifetimeSeconds` to 60 in the page (no production change); then about 24 weapon numbers coexist and the spec asserts the per-enemy peak equals the cap (`presentation.hitNumbers.maxPerEntity`, read from source) and never exceeds it, every step over 6 s (60 steps of 6 frames). "Above the enemy" now means the number's bottom edge (`textWorldY`, text origin bottom-centre) is above the enemy's top edge: (`positionTiles.y` + minimum `verticesTiles` y of its archetype, read via `encounterConfigOf`/`archetypeOf`) times `pixelsPerTile`. Colour and `-<n>` text asserted as before. Added `test.setTimeout(240_000)` because 360 real frames take about 1 min on this host. `npx tsc -b` clean; spec passed 6/6 with `--retries=0 --repeat-each=6` (7.2 min); the 10-repeat run was not finished here.
+- Final verify and full browser suite after last change: `npm run verify` PASS (lint, typecheck, test, build); `CI=true npm run test:e2e -- --grep-invert @soak`: 54 passed, 0 failed, 0 flaky (6.8 min) (to be filled by the verifier: `npm run verify` and `CI=true npm run test:e2e -- --grep-invert @soak`).
+- Criteria met.

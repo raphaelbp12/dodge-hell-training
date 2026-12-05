@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { palette } from "../config/palette";
+import type { SimulationEvent } from "../models";
 import { presentation } from "./presentation";
 import { DamageNumberField, damageNumberOffsetYPixels } from "./damage-numbers";
 import {
@@ -9,76 +10,108 @@ import {
 
 const at = { x: 5, y: 6 };
 
+const damaged = (
+  enemyId: number,
+  amountHp: number,
+  elapsedSeconds: number,
+  extra: {
+    source?: "weapon" | "other";
+    killed?: boolean;
+    positionTiles?: { x: number; y: number };
+    archetypeId?: string;
+  } = {},
+): SimulationEvent => ({
+  kind: "enemy-damaged",
+  enemyId,
+  archetypeId: extra.archetypeId ?? "grunt",
+  amountHp,
+  source: extra.source ?? "weapon",
+  positionTiles: extra.positionTiles ?? at,
+  killed: extra.killed ?? false,
+  elapsedSeconds,
+});
+
 describe("enemy damage windows", () => {
   it("sums damage inside one window into one number, then starts the next", () => {
     const windows = new EnemyDamageWindows(0.25);
-    expect(windows.observe(1, "grunt", 100, 0, at)).toEqual([]);
-    expect(windows.observe(1, "grunt", 98, 0.1, at)).toEqual([]);
-    expect(windows.observe(1, "grunt", 95, 0.2, at)).toEqual([]);
-    expect(windows.observe(1, "grunt", 95, 0.4, at)).toEqual([
+    expect(windows.record(damaged(1, 2, 0))).toEqual([]);
+    expect(windows.record(damaged(1, 3, 0.1))).toEqual([]);
+    expect(windows.flushDue(0.2)).toEqual([]);
+    expect(windows.flushDue(0.25)).toEqual([
       { enemyId: 1, archetypeId: "grunt", damageHp: 5, positionTiles: at },
     ]);
-    expect(windows.observe(1, "grunt", 90, 0.45, at)).toEqual([]);
-    expect(windows.observe(1, "grunt", 90, 0.8, at)).toEqual([
+    expect(windows.record(damaged(1, 5, 0.45))).toEqual([]);
+    expect(windows.flushDue(0.8)).toEqual([
       { enemyId: 1, archetypeId: "grunt", damageHp: 5, positionTiles: at },
+    ]);
+  });
+
+  it("closes a window whose event arrives after it expired, then opens a new one", () => {
+    const windows = new EnemyDamageWindows(0.25);
+    windows.record(damaged(1, 4, 0));
+    expect(windows.record(damaged(1, 6, 0.3))).toEqual([
+      { enemyId: 1, archetypeId: "grunt", damageHp: 4, positionTiles: at },
+    ]);
+    expect(windows.flushDue(0.55)).toEqual([
+      { enemyId: 1, archetypeId: "grunt", damageHp: 6, positionTiles: at },
     ]);
   });
 
   it("keeps enemies separate", () => {
     const windows = new EnemyDamageWindows(0.25);
-    windows.observe(1, "grunt", 100, 0, at);
-    windows.observe(2, "grunt", 50, 0, at);
-    windows.observe(1, "grunt", 97, 0.1, at);
-    windows.observe(2, "grunt", 49, 0.1, at);
-    const emitted = [
-      ...windows.observe(1, "grunt", 97, 0.4, at),
-      ...windows.observe(2, "grunt", 49, 0.4, at),
-    ];
-    expect(emitted).toEqual([
+    windows.record(damaged(1, 3, 0));
+    windows.record(damaged(2, 1, 0.05));
+    expect(windows.flushDue(0.4)).toEqual([
       { enemyId: 1, archetypeId: "grunt", damageHp: 3, positionTiles: at },
       { enemyId: 2, archetypeId: "grunt", damageHp: 1, positionTiles: at },
     ]);
   });
 
-  it("rounds fractional damage up to at least 1 and ignores healing and null health", () => {
+  it("uses the last event's position", () => {
     const windows = new EnemyDamageWindows(0.25);
-    windows.observe(1, "grunt", 100, 0, at);
-    windows.observe(1, "grunt", 99.6, 0.1, at);
-    expect(windows.observe(1, "grunt", 99.6, 0.4, at)).toEqual([
-      { enemyId: 1, archetypeId: "grunt", damageHp: 1, positionTiles: at },
-    ]);
-    expect(windows.observe(2, "grunt", null, 0, at)).toEqual([]);
-    expect(windows.observe(2, "grunt", null, 1, at)).toEqual([]);
+    windows.record(damaged(1, 1, 0, { positionTiles: { x: 1, y: 1 } }));
+    windows.record(damaged(1, 1, 0.1, { positionTiles: { x: 2, y: 3 } }));
+    expect(windows.flushDue(0.3)[0]!.positionTiles).toEqual({ x: 2, y: 3 });
   });
 
-  it("emits the pending damage of an enemy that left, then forgets it", () => {
+  it("emits a one-hit kill at once with the full damage", () => {
     const windows = new EnemyDamageWindows(0.25);
-    windows.observe(1, "grunt", 100, 0, at);
-    windows.observe(1, "grunt", 90, 0.1, at);
-    expect(windows.flushGone(new Set([2]))).toEqual([
-      { enemyId: 1, archetypeId: "grunt", damageHp: 10, positionTiles: at },
+    expect(windows.record(damaged(1, 40, 0, { killed: true }))).toEqual([
+      { enemyId: 1, archetypeId: "grunt", damageHp: 40, positionTiles: at },
     ]);
-    expect(windows.flushGone(new Set([2]))).toEqual([]);
-    expect(windows.observe(1, "grunt", 90, 1, at)).toEqual([]);
+    expect(windows.flushDue(1)).toEqual([]);
   });
 
-  it("does not flush live enemies or windows without damage", () => {
+  it("emits one number summing earlier damage when a kill follows", () => {
     const windows = new EnemyDamageWindows(0.25);
-    windows.observe(1, "grunt", 100, 0, at);
-    windows.observe(2, "grunt", 100, 0, at);
-    windows.observe(2, "grunt", 90, 0.1, at);
-    expect(windows.flushGone(new Set([2]))).toEqual([]);
+    windows.record(damaged(1, 10, 0));
+    windows.record(damaged(1, 5, 0.1));
+    expect(windows.record(damaged(1, 7, 0.15, { killed: true }))).toEqual([
+      { enemyId: 1, archetypeId: "grunt", damageHp: 22, positionTiles: at },
+    ]);
+    expect(windows.flushDue(1)).toEqual([]);
   });
 
-  it("never nets healing against loss", () => {
+  it("ignores other-source and heal events", () => {
     const windows = new EnemyDamageWindows(0.25);
-    windows.observe(1, "grunt", 100, 0, at);
-    windows.observe(1, "grunt", 90, 0.05, at);
-    windows.observe(1, "grunt", 100, 0.1, at);
-    windows.observe(1, "grunt", 97, 0.15, at);
-    expect(windows.observe(1, "grunt", 97, 0.4, at)).toEqual([
-      { enemyId: 1, archetypeId: "grunt", damageHp: 13, positionTiles: at },
-    ]);
+    expect(windows.record(damaged(1, 9, 0, { source: "other" }))).toEqual([]);
+    expect(
+      windows.record({
+        kind: "enemy-healed",
+        enemyId: 1,
+        archetypeId: "grunt",
+        amountHp: 9,
+        positionTiles: at,
+        elapsedSeconds: 0,
+      }),
+    ).toEqual([]);
+    expect(windows.flushDue(1)).toEqual([]);
+  });
+
+  it("rounds fractional damage up to at least 1", () => {
+    const windows = new EnemyDamageWindows(0.25);
+    windows.record(damaged(1, 0.4, 0));
+    expect(windows.flushDue(0.3)[0]!.damageHp).toBe(1);
   });
 
   it("uses a 0.25 s interval and a white enemy colour", () => {
@@ -94,7 +127,7 @@ describe("enemy damage number wiring", () => {
     lifetimeSeconds: 0.9,
     riseCssPixels: 28,
     gapCssPixels: 12,
-    maxPerEntity: 2,
+    maxPerEntity: 16,
   };
   const ranges: Record<string, { minTiles: number; maxTiles: number }> = {
     grunt: { minTiles: -0.5, maxTiles: 0.5 },
@@ -109,19 +142,11 @@ describe("enemy damage number wiring", () => {
       (n) => destroyed.push(n),
     );
     const windows = new EnemyDamageWindows(0.25);
-    const step = (
-      enemies: {
-        id: number;
-        healthHp: number | null;
-        archetypeId: string;
-        positionTiles: { x: number; y: number };
-      }[],
-      t: number,
-    ) =>
+    const step = (events: SimulationEvent[], t: number) =>
       addEnemyDamageNumbers(
         windows,
         field,
-        enemies,
+        events,
         t,
         (id) => ranges[id]!,
         (id) => bottoms[id]!,
@@ -130,59 +155,20 @@ describe("enemy damage number wiring", () => {
     return { field, windows, destroyed, step };
   };
 
-  it("keys numbers by enemy id and sizes them by archetype", () => {
+  it("keys numbers by enemy id, sizes them by archetype and places them at the event", () => {
     const { field, step } = setup();
     step(
       [
-        {
-          id: 1,
-          healthHp: 100,
-          archetypeId: "grunt",
-          positionTiles: { x: 10, y: 1 },
-        },
-        {
-          id: 2,
-          healthHp: 100,
+        damaged(1, 5, 0, { positionTiles: { x: 10, y: 1 } }),
+        damaged(2, 10, 0, {
           archetypeId: "brute",
           positionTiles: { x: 20, y: 1 },
-        },
+        }),
       ],
       0,
     );
-    step(
-      [
-        {
-          id: 1,
-          healthHp: 95,
-          archetypeId: "grunt",
-          positionTiles: { x: 10, y: 1 },
-        },
-        {
-          id: 2,
-          healthHp: 90,
-          archetypeId: "brute",
-          positionTiles: { x: 20, y: 1 },
-        },
-      ],
-      0.1,
-    );
-    step(
-      [
-        {
-          id: 1,
-          healthHp: 95,
-          archetypeId: "grunt",
-          positionTiles: { x: 10, y: 1 },
-        },
-        {
-          id: 2,
-          healthHp: 90,
-          archetypeId: "brute",
-          positionTiles: { x: 20, y: 1 },
-        },
-      ],
-      0.4,
-    );
+    expect(field.entries).toHaveLength(0);
+    step([], 0.4);
     expect(
       field.entries.map((e) => [
         e.capGroupId,
@@ -197,31 +183,12 @@ describe("enemy damage number wiring", () => {
     ]);
   });
 
-  it("creates a drawable number at the last known position when the enemy dies", () => {
+  it("creates a drawable number at once for a killing blow", () => {
     const { field, step } = setup();
     step(
-      [
-        {
-          id: 1,
-          healthHp: 100,
-          archetypeId: "grunt",
-          positionTiles: { x: 10, y: 1 },
-        },
-      ],
-      0,
-    );
-    step(
-      [
-        {
-          id: 1,
-          healthHp: 60,
-          archetypeId: "grunt",
-          positionTiles: { x: 10, y: 1 },
-        },
-      ],
+      [damaged(1, 40, 0.1, { killed: true, positionTiles: { x: 10, y: 1 } })],
       0.1,
     );
-    step([], 0.15);
     expect(field.entries).toHaveLength(1);
     const [number] = field.entries;
     expect(number!.payload).toBe(40);
@@ -232,100 +199,24 @@ describe("enemy damage number wiring", () => {
     expect(damageNumberOffsetYPixels(policy, number!.ageSeconds)).toBe(-12);
   });
 
-  it("caps numbers per enemy", () => {
+  it("caps numbers per enemy at 16", () => {
     const { field, destroyed, step } = setup();
-    let health = 100;
-    for (let i = 0; i < 4; i += 1) {
-      step(
-        [
-          {
-            id: 1,
-            healthHp: health,
-            archetypeId: "grunt",
-            positionTiles: { x: 10, y: 1 },
-          },
-        ],
-        i,
-      );
-      health -= 1;
-      step(
-        [
-          {
-            id: 1,
-            healthHp: health,
-            archetypeId: "grunt",
-            positionTiles: { x: 10, y: 1 },
-          },
-        ],
-        i + 0.01,
-      );
-      step(
-        [
-          {
-            id: 1,
-            healthHp: health,
-            archetypeId: "grunt",
-            positionTiles: { x: 10, y: 1 },
-          },
-        ],
-        i + 0.5,
-      );
-    }
-    expect(field.entries.filter((e) => e.capGroupId === 1)).toHaveLength(2);
-    expect(destroyed.length).toBe(2);
+    for (let i = 0; i < 20; i += 1)
+      step([damaged(1, 1, i, { killed: true })], i);
+    expect(field.entries.filter((e) => e.capGroupId === 1)).toHaveLength(16);
+    expect(destroyed.length).toBe(4);
   });
 
-  it("restart clearing removes enemy numbers", () => {
+  it("restart clearing removes enemy numbers and open windows", () => {
     const { field, windows, destroyed, step } = setup();
-    step(
-      [
-        {
-          id: 1,
-          healthHp: 100,
-          archetypeId: "grunt",
-          positionTiles: { x: 10, y: 1 },
-        },
-      ],
-      0,
-    );
-    step(
-      [
-        {
-          id: 1,
-          healthHp: 90,
-          archetypeId: "grunt",
-          positionTiles: { x: 10, y: 1 },
-        },
-      ],
-      0.3,
-    );
-    step(
-      [
-        {
-          id: 1,
-          healthHp: 90,
-          archetypeId: "grunt",
-          positionTiles: { x: 10, y: 1 },
-        },
-      ],
-      0.6,
-    );
+    step([damaged(1, 10, 0.3, { killed: true })], 0.3);
+    step([damaged(2, 3, 0.4)], 0.4);
     expect(field.entries).toHaveLength(1);
     field.clear();
     windows.clear();
     expect(field.entries).toHaveLength(0);
     expect(destroyed).toEqual([10]);
-    step(
-      [
-        {
-          id: 1,
-          healthHp: 90,
-          archetypeId: "grunt",
-          positionTiles: { x: 10, y: 1 },
-        },
-      ],
-      1,
-    );
+    step([], 1);
     expect(field.entries).toHaveLength(0);
   });
 });

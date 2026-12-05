@@ -69,6 +69,7 @@ import type {
   PlayerState,
   BombState,
   ShardState,
+  SimulationEvent,
   SimulationInput,
   Vector2,
 } from "../models";
@@ -129,7 +130,17 @@ export type AdvanceResult = Readonly<{
   discardedSeconds: number;
   acceptedHits: readonly AcceptedHit[];
   detonations: readonly DetonationEvent[];
+  /** Plan V38 D-38-1: this update's damage and heal events, in emission order. */
+  events: readonly SimulationEvent[];
 }>;
+
+/** The one place events are appended, so later kinds reuse it (plan V38 D-38-1). */
+export function pushSimulationEvent(
+  events: SimulationEvent[],
+  event: SimulationEvent,
+): void {
+  events.push(Object.freeze(event));
+}
 
 const timeRoundingToleranceSeconds =
   ENCOUNTER_CONFIG.simulation.fixedStepSeconds * Number.EPSILON * 16;
@@ -839,6 +850,7 @@ function applyWeaponDamage(
   state: SimulationState,
   aimRadians: number | null | undefined,
   stepSeconds: number,
+  events: SimulationEvent[],
 ): void {
   if (aimRadians === null || aimRadians === undefined) return;
   if (!Number.isFinite(aimRadians)) return;
@@ -860,7 +872,19 @@ function applyWeaponDamage(
       )
     )
       continue;
+    const healthBeforeHp = enemy.healthHp;
     enemy.healthHp = Math.max(0, enemy.healthHp - weapon.dpsHpPerSecond * stepSeconds);
+    // Emitted before any removal or replacement below, so a killing blow always emits.
+    pushSimulationEvent(events, {
+      kind: "enemy-damaged",
+      enemyId: enemy.id,
+      archetypeId: enemy.archetypeId,
+      amountHp: healthBeforeHp - enemy.healthHp,
+      source: "weapon",
+      positionTiles: { ...enemy.positionTiles },
+      killed: enemy.healthHp === 0,
+      elapsedSeconds: state.elapsedSeconds,
+    });
     if (enemy.healthHp === 0 && enemy.archetypeId === state.config.primaryArchetypeId) {
       if (archetype.health?.respawnOnDeath === true) {
         // DC-V35-4, DC-V35-6: replaced on the same step; shards are untouched.
@@ -1094,12 +1118,14 @@ export function advanceSimulation(
   assertNonnegative(elapsedSeconds, "elapsedSeconds");
   const acceptedHits: AcceptedHit[] = [];
   const detonations: DetonationEvent[] = [];
+  const events: SimulationEvent[] = [];
   if (currentPhase(state) !== "playing")
     return {
       stepsExecuted: 0,
       discardedSeconds: elapsedSeconds,
       acceptedHits,
       detonations,
+      events,
     };
   const pendingSeconds = state.accumulatorSeconds + elapsedSeconds;
   assertNonnegative(pendingSeconds, "pendingSeconds");
@@ -1160,8 +1186,8 @@ export function advanceSimulation(
       state.player.honeyContactSeconds = 0;
       state.player.nextHoneyDamageAtSeconds = 0;
     }
-    applyWeaponDamage(state, input.aimRadians, fixedStepSeconds);
-    applyPhaseTransitions(state);
+    applyWeaponDamage(state, input.aimRadians, fixedStepSeconds, events);
+    applyPhaseTransitions(state, events);
     if (state.player.healthHp > 0 && currentPhase(state) === "playing")
       resolveEnemyContact(
         state,
@@ -1205,6 +1231,7 @@ export function advanceSimulation(
         stepsExecuted,
         acceptedHits,
         detonations,
+        events,
         discardedSeconds: Math.max(
           0,
           pendingSeconds - stepsExecuted * fixedStepSeconds,
@@ -1213,5 +1240,5 @@ export function advanceSimulation(
     }
   }
   state.accumulatorSeconds = remainderSeconds;
-  return { stepsExecuted, discardedSeconds, acceptedHits, detonations };
+  return { stepsExecuted, discardedSeconds, acceptedHits, detonations, events };
 }
