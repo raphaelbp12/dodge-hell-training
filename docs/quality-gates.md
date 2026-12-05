@@ -90,6 +90,12 @@ Stryker is interrupted after `DIFF_BUDGET_MINUTES` (24), inside the 30-minute jo
 **Catches:** a runtime module under `src/` with no sibling `.test.ts`, `.test.tsx` or `.property.test.ts` and no entry in `app/lint/test-presence-allowlist.json`; an allowlisted module that now has a test; an allowlisted path that no longer exists.
 **Run:** `npx vitest run lint/test-presence.test.ts`.
 
+## Pixel reads and fixed waits in browser specs (plan V37)
+
+**Catches:** a raw `getImageData` call in any `app/tests/**/*.{ts,tsx,mts,cts,js,mjs}` file (also written `ctx["getImageData"]`, destructured, in a sequence expression or through `.call`, `.apply` or `.bind`); tests read canvas pixels only through `readCanvasPixels` in `app/tests/canvas-pixels.ts`, which takes a region. The rule `test-pixel-reads/no-get-image-data` is on in `.oxlintrc.json`. The rule `test-pixel-reads/no-wait-for-timeout` is also on for all those files, with the same indirect forms; an oxlint override turns `no-get-image-data` off for `tests/canvas-pixels.ts` only. The two `@soak` tests in `app.spec.ts` sample on a fixed real-time interval that the test measures, so each of those two lines carries an `oxlint-disable-next-line` comment with that reason (owner decision, SAFE-46). A disable comment with a written reason is the only escape from either rule, and those two lines are its only use.
+**Root cause of the SAFE-44 flake:** the player's bar-gap measurement took the topmost pixel of the whole canvas that matched the bar green, and an enemy's bar (same layout and colour) drawn higher than the player's set it, so the gap read 2 instead of 5-7 in about 1 run in 15 at 1440px and 390px. The measurement now reads only the player's columns and a 16 px band below its body.
+**Run:** `npx vitest run lint/test-pixel-reads.test.ts`; `npm run lint`.
+
 ## Component tests (A21, A22)
 
 **Catches:** UI and tagger regressions in jsdom: roles, labels, visible text, accessible state and callbacks. Conventions: query by role or label, drive input with `userEvent.setup()`, no markup snapshots, import constants instead of copying values.

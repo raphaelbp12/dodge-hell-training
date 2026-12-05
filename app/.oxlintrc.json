@@ -2,7 +2,7 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc"],
   "categories": { "correctness": "error", "suspicious": "error" },
-  "jsPlugins": ["./lint/test-drift.js", "./lint/determinism.js", "./lint/test-strictness.js"],
+  "jsPlugins": ["./lint/test-drift.js", "./lint/determinism.js", "./lint/test-strictness.js", "./lint/test-pixel-reads.js"],
   "rules": {
     // The project uses the automatic JSX runtime (tsconfig "jsx": "react-jsx"), so React need not be in scope.
     "react/react-in-jsx-scope": "off",
@@ -20,12 +20,24 @@
       }
     },
     {
-      "files": ["tests/**/*.ts"],
+      "files": ["tests/**/*.{ts,tsx,mts,cts,js,mjs}"],
       "rules": {
         "test-drift/no-hardcoded-rules-version": "error",
         "test-drift/typed-exact-expectation": "error",
         "test-drift/no-clock-step-in-poll": "error"
       }
+    },
+    {
+      "files": ["tests/**/*.{ts,tsx,mts,cts,js,mjs}"],
+      "rules": {
+        "test-pixel-reads/no-get-image-data": "error",
+        "test-pixel-reads/no-wait-for-timeout": "error"
+      }
+    },
+    {
+      // The one file that may read canvas pixels: the region-scoped helper.
+      "files": ["tests/canvas-pixels.ts"],
+      "rules": { "test-pixel-reads/no-get-image-data": "off" }
     },
     {
       "files": [
