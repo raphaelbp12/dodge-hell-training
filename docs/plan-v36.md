@@ -65,11 +65,11 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 117 | Shared Damage Numbers For The Player And Enemies | pending | none |
+| 117 | Shared Damage Numbers For The Player And Enemies | complete | none |
 
 ## Phase 117: Shared Damage Numbers For The Player And Enemies
 
 Steps live in [phase 117](plan/phase-117.md).
 
-- Step 117.1 - Shared Damage-Number Module, Player Migrated: pending. Dependencies: none.
-- Step 117.2 - Enemy Damage Numbers: pending. Dependencies: 117.1.
+- Step 117.1 - Shared Damage-Number Module, Player Migrated: complete. Dependencies: none.
+- Step 117.2 - Enemy Damage Numbers: complete. Dependencies: 117.1.
