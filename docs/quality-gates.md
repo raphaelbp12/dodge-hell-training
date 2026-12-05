@@ -92,7 +92,7 @@ Stryker is interrupted after `DIFF_BUDGET_MINUTES` (24), inside the 30-minute jo
 
 ## Pixel reads and fixed waits in browser specs (plan V37)
 
-**Catches:** a raw `getImageData` call in `app/tests/*.spec.ts`; specs read canvas pixels only through `readCanvasPixels` in `app/tests/canvas-pixels.ts`, which takes a region. The rule `test-pixel-reads/no-get-image-data` is on in `.oxlintrc.json`. The rule `test-pixel-reads/no-wait-for-timeout` exists and is tested but is not enabled yet: the two `@soak` tests in `app.spec.ts` sample on a fixed real-time interval (plan V37 step 118.3, blocked).
+**Catches:** a raw `getImageData` call in `app/tests/*.spec.ts`; specs read canvas pixels only through `readCanvasPixels` in `app/tests/canvas-pixels.ts`, which takes a region. The rule `test-pixel-reads/no-get-image-data` is on in `.oxlintrc.json`. The rule `test-pixel-reads/no-wait-for-timeout` is also on. The two `@soak` tests in `app.spec.ts` sample on a fixed real-time interval that the test measures, so each of those two lines carries an `oxlint-disable-next-line` comment with that reason (owner decision, SAFE-46).
 **Root cause of the SAFE-44 flake:** the player's bar-gap measurement took the topmost pixel of the whole canvas that matched the bar green, and an enemy's bar (same layout and colour) drawn higher than the player's set it, so the gap read 2 instead of 5-7 in about 1 run in 15 at 1440px and 390px. The measurement now reads only the player's columns and a 16 px band below its body.
 **Run:** `npx vitest run lint/test-pixel-reads.test.ts`; `npm run lint`.
 
