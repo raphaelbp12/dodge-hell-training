@@ -68,6 +68,31 @@ describe("no-get-image-data", () => {
   });
 });
 
+describe("indirect forms", () => {
+  const forms: [string, string, string][] = [
+    ["computed string key", 'ctx["getImageData"](0, 0, 1, 1);', "no-get-image-data"],
+    ["computed template key", "ctx[`getImageData`](0, 0, 1, 1);", "no-get-image-data"],
+    ["sequence expression", "(0, ctx.getImageData)(0, 0, 1, 1);", "no-get-image-data"],
+    ["call", "ctx.getImageData.call(ctx, 0, 0, 1, 1);", "no-get-image-data"],
+    ["apply", "ctx.getImageData.apply(ctx, [0, 0, 1, 1]);", "no-get-image-data"],
+    ["bind", "const read = ctx.getImageData.bind(ctx);", "no-get-image-data"],
+    ["destructuring", "const { getImageData } = ctx;", "no-get-image-data"],
+    ["renamed destructuring", "const { getImageData: read } = ctx;", "no-get-image-data"],
+    ["optional chain", "ctx?.getImageData(0, 0, 1, 1);", "no-get-image-data"],
+    ["computed wait", 'page["waitForTimeout"](1);', "no-wait-for-timeout"],
+    ["destructured wait", "const { waitForTimeout } = page;\nwaitForTimeout(1);", "no-wait-for-timeout"],
+    ["wait sequence", "(0, page.waitForTimeout)(1);", "no-wait-for-timeout"],
+    ["wait call", "page.waitForTimeout.call(page, 1);", "no-wait-for-timeout"],
+  ];
+  for (const [label, body, rule] of forms) {
+    it(`flags ${label}`, () => {
+      const found = lint(`declare const ctx: any;\ndeclare const page: any;\n${body}`);
+      expect(found.length).toBeGreaterThan(0);
+      expect(new Set(found.map((entry) => entry.split(":")[0]))).toEqual(new Set([rule]));
+    });
+  }
+});
+
 describe("no-wait-for-timeout", () => {
   it("flags a fixed wait", () => {
     expect(

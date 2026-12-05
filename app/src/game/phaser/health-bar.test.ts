@@ -55,10 +55,12 @@ describe("the player's bar gap (SAFE-44, plan V37 D-37-1)", () => {
       expect((layout.empty.y - bodyBottomWorldPixels) * zoom).toBeCloseTo(
         healthBar.gapCssPixels,
       );
-      // The browser spec's bounds on the drawn gap (tests/app.spec.ts), so a
-      // changed constant fails here and not only in a browser run.
-      expect(healthBar.gapCssPixels).toBeGreaterThanOrEqual(5);
-      expect(healthBar.gapCssPixels).toBeLessThanOrEqual(7);
+      // The gap is one bar height, give or take one border width: the range
+      // the browser spec measures on screen (tests/app.spec.ts), stated from
+      // the named style values so a changed constant fails here too.
+      expect(
+        Math.abs(healthBar.gapCssPixels - healthBar.heightCssPixels),
+      ).toBeLessThanOrEqual(healthBar.borderCssPixels);
       // The border draws one border width above the bar, inside the gap.
       expect((layout.border.y - bodyBottomWorldPixels) * zoom).toBeCloseTo(
         healthBar.gapCssPixels - healthBar.borderCssPixels,

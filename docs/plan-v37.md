@@ -71,8 +71,4 @@ Review gates:
 
 ## Phase 118: Deterministic Pixel Reads And A Flake Guard
 
-Steps live in [phase 118](plan/phase-118.md).
-
-- Step 118.1 - Confirm The Cause And Scope The Pixel Reads: complete. Dependencies: none.
-- Step 118.2 - Unit Assertion On The Player's Bar Gap: complete. Dependencies: none.
-- Step 118.3 - Lint Against Raw Pixel Scans And Fixed Waits: complete. Dependencies: 118.1, 118.2.
+[Phase 118](plan-archive/phase-118.md) is complete: browser specs read canvas pixels only through a region-scoped helper, the player's bar-gap flake (an enemy's bar matched by a whole-canvas scan) is fixed and unit-pinned, and lint rejects raw `getImageData` and fixed `waitForTimeout` in `app/tests`, with two owner-approved exemptions in the `@soak` tests.
