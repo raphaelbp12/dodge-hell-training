@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { archetypeOf, encounterConfigOf } from "../config/encounter";
 import type { EncounterConfig } from "../config/encounter";
 import type { SimulationEvent, SimulationInput } from "../models";
-import { enterDrillPhase } from "./phases";
+import { applyPhaseTransitions, enterDrillPhase } from "./phases";
 import { advanceSimulation, createSimulation } from "./simulation";
 
 // Plan V38 D-38-1 to D-38-6: simulation damage and heal events.
@@ -144,3 +144,55 @@ test("a phase-entry reset that raises health emits a positive heal event", () =>
 test("an unchanged phase-entry reset emits nothing", () => {
   expect(phaseEntry("entry").events).toEqual([]);
 });
+
+// The real path (step 119.2 rework): a drill jump from phase 1 to phase 3 runs
+// advanceSimulation -> applyPhaseTransitions -> tryAdvancePhase -> enterDrillPhase,
+// so a break that stops passing `events` along that chain is caught here.
+function driveDrillJump(
+  healthFromEntries: (thresholdHp: number, entryHp: number) => number,
+  run: "advanceSimulation" | "applyPhaseTransitions",
+) {
+  const state = createSimulation(queen, 12345, { drill: { phaseIndices: [1, 3], loop: false } });
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  const enemy = state.enemies[0];
+  const archetype = archetypeOf(queen, enemy.archetypeId);
+  const max = enemy.maxHealthHp as number;
+  const thresholdHp = archetype.phases[2].enterAtHpFraction * max;
+  const entryHp = archetype.phases[3].enterAtHpFraction * max;
+  expect(enemy.phaseIndex).toBe(1);
+  expect(thresholdHp).toBeGreaterThan(entryHp);
+  enemy.healthHp = healthFromEntries(thresholdHp, entryHp);
+  const before = enemy.healthHp;
+  let events: readonly SimulationEvent[];
+  if (run === "advanceSimulation") {
+    state.elapsedSeconds += 1000; // clear any minimum dwell of phase 1
+    events = advanceSimulation(state, STEP, aimed(null)).events;
+  } else {
+    state.elapsedSeconds += 1000;
+    const collected: SimulationEvent[] = [];
+    applyPhaseTransitions(state, collected);
+    events = collected;
+  }
+  expect(enemy.phaseIndex).toBe(3);
+  return { enemy, events, before, entryHp };
+}
+
+for (const run of ["advanceSimulation", "applyPhaseTransitions"] as const) {
+  test(`${run}: a real drill jump that lowers health reports an other-source damage event`, () => {
+    const { enemy, events, before, entryHp } = driveDrillJump((threshold) => threshold, run);
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({ kind: "enemy-damaged", source: "other", enemyId: enemy.id });
+    expect((events[0] as { amountHp: number }).amountHp).toBeCloseTo(before - entryHp, 3);
+  });
+
+  test(`${run}: a real drill jump that raises health reports a heal event`, () => {
+    const { enemy, events, before, entryHp } = driveDrillJump((_, entry) => entry - 1, run);
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({ kind: "enemy-healed", enemyId: enemy.id });
+    expect((events[0] as { amountHp: number }).amountHp).toBeCloseTo(entryHp - before, 6);
+  });
+
+  test(`${run}: a real drill jump that leaves health unchanged reports nothing`, () => {
+    expect(driveDrillJump((_, entry) => entry, run).events).toEqual([]);
+  });
+}
