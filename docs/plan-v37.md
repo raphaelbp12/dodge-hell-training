@@ -24,6 +24,7 @@ Stated as a delta against the current game:
 
 - The game, the simulation, `rulesVersion`, `rules-fingerprint.json` and all data files stay unchanged. Only tests, a lint and documentation change.
 - Root cause (a hypothesis from reading the code; the CI trace was not examined): `barGap` is `barTop - player.bottom - 1`, where `barTop` is the topmost pixel of the whole canvas that matches the bar green `(85,214,160)`. Enemies use the same bar layout and colour, and the test runs with "Chase arena center" on and live enemies, so an enemy's bar above the player can set `barTop` and make the gap negative. Which pixels exist at the read depends on frame timing, hence the flake. Step 118.1 must confirm or correct this before fixing.
+- Confirmed in step 118.1 (3 failures in 40 and 3 in 60 local runs before the fix): `barTop` matched an enemy's bar (x outside the player's columns), and the gap was a small positive number (2), not negative. The same test also failed once on the later exact enemy position `{x: 0, y: 0}` assertion because the chase was still arriving; a poll now waits for it.
 
 ## Recorded User Decisions - 2026-12-05
 

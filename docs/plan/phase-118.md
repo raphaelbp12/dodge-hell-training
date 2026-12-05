@@ -4,7 +4,7 @@
 
 ### Step 118.1 - Confirm The Cause And Scope The Pixel Reads
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -18,9 +18,16 @@ Run the 1440px and 390px cases of the spec with `--repeat-each` (choose a count 
 
 The repeated run passes at both widths, no bound is loosened, and `app.spec.ts` no longer calls `getImageData` directly.
 
+**Execution and verification**
+
+- Reproduced before the fix: `--repeat-each=20` failed 3 of 40; a diagnostic run showed `barTop` matching an enemy's bar (x 314-318, player columns 408-447), gap 2. Cause confirmed: the enemy bar (D-37-2).
+- Added `app/tests/canvas-pixels.ts` (`readCanvasPixels`, region-scoped). `barGap` reads the player's columns and a 16 px band below the body; `renderedPixels` and the phase-preview scan use the helper. Bounds unchanged. One extra test-only fix: a poll waits for the enemy to reach `{0,0}` (a 1-in-40 failure seen in a repeat run).
+- After: `--repeat-each=25` at both widths, 50 of 50 passed; the `production assets` and `live phase preview` specs passed once. `npx tsc -b` and `npm run lint` clean.
+- Acceptance: met.
+
 ### Step 118.2 - Unit Assertion On The Player's Bar Gap
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -34,9 +41,14 @@ Traces to D-37-1. In `app/src/game/phaser/health-bar.test.ts`, add a failing-fir
 
 The test fails if the gap constant or the layout changes, and passes on the current layout.
 
+**Execution and verification**
+
+- The existing assertion used literals (3 px at zoom 2) and not the named constant, so a describe block was added in `health-bar.test.ts` using `presentation.healthBar` at three zooms, plus the browser spec's 5-7 bounds on the constant (two literals; without them the test would follow the constant).
+- Passes on the current layout; fails with the constant set to 9 and with the layout offset by 1. `npx vitest run src/game/phaser/health-bar.test.ts`: 11 passed. Acceptance: met.
+
 ### Step 118.3 - Lint Against Raw Pixel Scans And Fixed Waits
 
-Status: pending. Dependencies: 118.1, 118.2.
+Status: blocked (two `waitForTimeout` calls are intrinsic sampling intervals). Dependencies: 118.1, 118.2.
 
 **Implementation prompt**
 
@@ -49,3 +61,10 @@ Traces to D-37-7, D-37-8, D-37-9, D-37-10. Add a script in `app/lint/` (with its
 **Acceptance**
 
 The lint passes on the repository and fails on a sample with either banned call. `npm run verify` passes. The `verifier` runs the full non-soak browser suite. `docs/quality-gates.md` has the new section.
+
+**Execution and verification**
+
+- Added `app/lint/test-pixel-reads.js` and its test (failing before the plugin existed, then 4 passed). `no-get-image-data` is on for `tests/**/*.spec.ts`; the repository passes. `no-wait-for-timeout` is defined and tested but not enabled.
+- Replaced the two `waitForTimeout` calls in the camera specs with polls; 20 of 20 passed at `--repeat-each=10`. The plan counted seven calls; the file had four.
+- Blocked: the other two calls, in the two `@soak` tests (`page.waitForTimeout(sampleMilliseconds)` in the route-driving loops), set a fixed real-time sampling interval the test measures, so they cannot become conditions; no exemption was added. Enabling the rule needs a decision on them.
+- `npm run verify` passed (lint, typecheck, test, build). Not run: the full non-soak browser suite (about 10 minutes; CI runs it). `docs/quality-gates.md` has the new section. Acceptance: not met.

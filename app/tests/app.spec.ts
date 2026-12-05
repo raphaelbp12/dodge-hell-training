@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { readCanvasPixels } from "./canvas-pixels.ts";
 import { loadTestClip } from "./tagger-clip.ts";
 import { hexToNumber, palette } from "../src/game/config/palette.ts";
 import appearanceData from "../src/game/data/projectile-appearances.json" with { type: "json" };
@@ -268,59 +269,52 @@ async function sourceExport(page: Page, path: string, name: string): Promise<unk
 }
 
 async function renderedPixels(page: Page) {
-  return page.locator("canvas").evaluate((canvas, { shardColours, groundColour }) => {
-    if (!(canvas instanceof HTMLCanvasElement))
-      throw new Error("Expected encounter canvas");
-    const copy = document.createElement("canvas");
-    copy.width = canvas.width;
-    copy.height = canvas.height;
-    const context = copy.getContext("2d")!;
-    context.drawImage(canvas, 0, 0);
-    const data = context.getImageData(0, 0, copy.width, copy.height).data;
-    const shardColourSet = new Set(shardColours);
-    const shardColoursSeen = new Set<number>();
-    const counts = {
-      player: 0,
-      enemy: 0,
-      shards: 0,
-      ground: 0,
-      healthBar: 0,
-      missingHealth: 0,
-      hitText: 0,
-    };
-    let enemyX = 0;
-    let enemyY = 0;
-    for (let offset = 0; offset < data.length; offset += 4) {
-      const red = data[offset]!;
-      const green = data[offset + 1]!;
-      const blue = data[offset + 2]!;
-      if (red > 225 && green > 235 && blue > 225) counts.player++;
-      if (red > 200 && green > 70 && green < 160 && blue < 150) {
-        counts.enemy++;
-        enemyX += (offset / 4) % copy.width;
-        enemyY += Math.floor(offset / 4 / copy.width);
-      }
-      if (shardColourSet.has((red << 16) | (green << 8) | blue)) {
-        counts.shards++;
-        shardColoursSeen.add((red << 16) | (green << 8) | blue);
-      }
-      if (((red << 16) | (green << 8) | blue) === groundColour) counts.ground++;
-      if (red === 85 && green === 214 && blue === 160) counts.healthBar++;
-      if (red === 89 && green === 46 && blue === 57) counts.missingHealth++;
-      if (red > 130 && green > 50 && green < 160 && blue > green && blue < red)
-        counts.hitText++;
+  const { data, region } = await readCanvasPixels(page.locator("canvas"));
+  const width = region.width;
+  const shardColourSet = new Set(shardColourValues);
+  const shardColoursSeen = new Set<number>();
+  const counts = {
+    player: 0,
+    enemy: 0,
+    shards: 0,
+    ground: 0,
+    healthBar: 0,
+    missingHealth: 0,
+    hitText: 0,
+  };
+  let enemyX = 0;
+  let enemyY = 0;
+  for (let offset = 0; offset < data.length; offset += 4) {
+    const red = data[offset]!;
+    const green = data[offset + 1]!;
+    const blue = data[offset + 2]!;
+    if (red > 225 && green > 235 && blue > 225) counts.player++;
+    if (red > 200 && green > 70 && green < 160 && blue < 150) {
+      counts.enemy++;
+      enemyX += (offset / 4) % width;
+      enemyY += Math.floor(offset / 4 / width);
     }
-    return {
-      ...counts,
-      survivalSeconds: Number.parseFloat(
-        document.querySelector('[aria-label="Survival time"]')?.textContent ??
-          "NaN",
-      ),
-      enemyX: counts.enemy ? enemyX / counts.enemy : null,
-      enemyY: counts.enemy ? enemyY / counts.enemy : null,
-      shardColoursSeen: [...shardColoursSeen],
-    };
-  }, { shardColours: shardColourValues, groundColour: groundColourValue });
+    if (shardColourSet.has((red << 16) | (green << 8) | blue)) {
+      counts.shards++;
+      shardColoursSeen.add((red << 16) | (green << 8) | blue);
+    }
+    if (((red << 16) | (green << 8) | blue) === groundColourValue) counts.ground++;
+    if (red === 85 && green === 214 && blue === 160) counts.healthBar++;
+    if (red === 89 && green === 46 && blue === 57) counts.missingHealth++;
+    if (red > 130 && green > 50 && green < 160 && blue > green && blue < red)
+      counts.hitText++;
+  }
+  const survivalText = await page
+    .locator('[aria-label="Survival time"]')
+    .first()
+    .textContent();
+  return {
+    ...counts,
+    survivalSeconds: Number.parseFloat(survivalText ?? "NaN"),
+    enemyX: counts.enemy ? enemyX / counts.enemy : null,
+    enemyY: counts.enemy ? enemyY / counts.enemy : null,
+    shardColoursSeen: [...shardColoursSeen],
+  };
 }
 
 async function retrySnapshot(
@@ -543,47 +537,60 @@ for (const width of [1440, 390]) {
       .poll(async () => (await inspect(page)).debugSettings.godMode)
       .toBe(false);
     await waitAnimationFrames(page, 3); // let the bar draw
-    const matchingBodies = await page.locator("canvas").evaluate((canvas) => {
-      const image = document.createElement("canvas");
-      image.width = (canvas as HTMLCanvasElement).width;
-      image.height = (canvas as HTMLCanvasElement).height;
-      const context = image.getContext("2d")!;
-      context.drawImage(canvas as HTMLCanvasElement, 0, 0);
-      const pixels = context.getImageData(0, 0, image.width, image.height).data;
-      const bounds = {
-        player: { left: image.width, right: -1, top: image.height, bottom: -1 },
-        enemy: { left: image.width, right: -1, top: image.height, bottom: -1 },
-      };
-      let barTop = image.height;
-      for (let offset = 0; offset < pixels.length; offset += 4) {
-        const red = pixels[offset]!,
-          green = pixels[offset + 1]!,
-          blue = pixels[offset + 2]!;
-        const x = (offset / 4) % image.width,
-          y = Math.floor(offset / 4 / image.width);
-        const body =
-          red > 225 && green > 235 && blue > 225
-            ? bounds.player
-            : red > 200 && green > 70 && green < 160 && blue < 150
-              ? bounds.enemy
-              : null;
-        if (body) {
-          body.left = Math.min(body.left, x);
-          body.right = Math.max(body.right, x);
-          body.top = Math.min(body.top, y);
-          body.bottom = Math.max(body.bottom, y);
-        }
-        if (red === 85 && green === 214 && blue === 160)
-          barTop = Math.min(barTop, y);
+    const canvas = page.locator("canvas");
+    const frame = await readCanvasPixels(canvas);
+    const bounds = {
+      player: { left: frame.region.width, right: -1, top: frame.region.height, bottom: -1 },
+      enemy: { left: frame.region.width, right: -1, top: frame.region.height, bottom: -1 },
+    };
+    for (let offset = 0; offset < frame.data.length; offset += 4) {
+      const red = frame.data[offset]!,
+        green = frame.data[offset + 1]!,
+        blue = frame.data[offset + 2]!;
+      const x = (offset / 4) % frame.region.width,
+        y = Math.floor(offset / 4 / frame.region.width);
+      const body =
+        red > 225 && green > 235 && blue > 225
+          ? bounds.player
+          : red > 200 && green > 70 && green < 160 && blue < 150
+            ? bounds.enemy
+            : null;
+      if (body) {
+        body.left = Math.min(body.left, x);
+        body.right = Math.max(body.right, x);
+        body.top = Math.min(body.top, y);
+        body.bottom = Math.max(body.bottom, y);
       }
-      return {
-        sizes: Object.values(bounds).map((body) => ({
-          width: body.right - body.left + 1,
-          height: body.bottom - body.top + 1,
-        })),
-        barGap: barTop - bounds.player.bottom - 1,
-      };
+    }
+    // The bar is searched only in the player's own columns, in a band below
+    // the body: an enemy's bar is the same green and set barTop before
+    // (SAFE-44, plan V37 D-37-2).
+    const barBandPixels = 16;
+    const band = await readCanvasPixels(canvas, {
+      x: bounds.player.left,
+      y: bounds.player.bottom + 1,
+      width: bounds.player.right - bounds.player.left + 1,
+      height: barBandPixels,
     });
+    let barTop = Number.POSITIVE_INFINITY;
+    for (let offset = 0; offset < band.data.length; offset += 4) {
+      if (
+        band.data[offset] === 85 &&
+        band.data[offset + 1] === 214 &&
+        band.data[offset + 2] === 160
+      )
+        barTop = Math.min(
+          barTop,
+          band.region.y + Math.floor(offset / 4 / band.region.width),
+        );
+    }
+    const matchingBodies = {
+      sizes: Object.values(bounds).map((body) => ({
+        width: body.right - body.left + 1,
+        height: body.bottom - body.top + 1,
+      })),
+      barGap: barTop - bounds.player.bottom - 1,
+    };
     for (const body of matchingBodies.sizes) {
       expect(body.width).toBeGreaterThanOrEqual(39);
       expect(body.width).toBeLessThanOrEqual(41);
@@ -615,6 +622,11 @@ for (const width of [1440, 390]) {
     await expect
       .poll(async () => (await inspect(page)).elapsedSeconds)
       .toBeGreaterThan(before.elapsedSeconds + 1);
+    // The chase may still be closing the last fraction of a tile after one
+    // second (SAFE-44 repeat run), so wait for it to arrive.
+    await expect
+      .poll(async () => (await inspect(page)).enemies[0].positionTiles)
+      .toEqual({ x: 0, y: 0 } satisfies Vector2);
     const protectedState = await inspect(page);
     expect(protectedState.hitsTaken).toBe(0);
     expect(protectedState.player.healthHp).toBe(775);
@@ -3271,22 +3283,15 @@ test.describe("live phase preview", () => {
     ).toBeFocused();
     await page.getByRole("checkbox", { name: "Phase 3 - Pond Barrage" }).check();
     await expect
-      .poll(async () =>
-        preview.evaluate((canvas) => {
-          const copy = document.createElement("canvas");
-          copy.width = (canvas as HTMLCanvasElement).width;
-          copy.height = (canvas as HTMLCanvasElement).height;
-          const context = copy.getContext("2d")!;
-          context.drawImage(canvas as HTMLCanvasElement, 0, 0);
-          const { data } = context.getImageData(0, 0, copy.width, copy.height);
-          const colours = new Set<number>();
-          for (let offset = 0; offset < data.length; offset += 40)
-            colours.add(
-              (data[offset]! << 16) | (data[offset + 1]! << 8) | data[offset + 2]!,
-            );
-          return colours.size;
-        }),
-      )
+      .poll(async () => {
+        const { data } = await readCanvasPixels(preview);
+        const colours = new Set<number>();
+        for (let offset = 0; offset < data.length; offset += 40)
+          colours.add(
+            (data[offset]! << 16) | (data[offset + 1]! << 8) | data[offset + 2]!,
+          );
+        return colours.size;
+      })
       .toBeGreaterThan(3);
     await page.getByRole("button", { name: "Start", exact: true }).click();
     await expect(page.locator("canvas")).toHaveCount(1);
@@ -3308,9 +3313,17 @@ test("holding E turns the camera at the module's rate and Z resets it", async ({
     .evaluate((element) => (element as HTMLElement).focus());
   expect((await inspect(page)).cameraRotationRadians).toBe(0);
   const before = await inspect(page);
+  const heldFrom = Date.now();
   await page.keyboard.down("e");
-  await page.waitForTimeout(400);
+  await expect
+    .poll(
+      async () =>
+        (await inspect(page)).cameraRotationTurningSeconds -
+        before.cameraRotationTurningSeconds,
+    )
+    .toBeGreaterThan(0.4);
   await page.keyboard.up("e");
+  const heldSeconds = (Date.now() - heldFrom) / 1000;
   const after = await inspect(page);
   // The rotation model's own clock: the frame deltas it was stepped with.
   const turningSeconds =
@@ -3322,9 +3335,9 @@ test("holding E turns the camera at the module's rate and Z resets it", async ({
   expect(after.cameraRotationRadians).toBeLessThan(
     rate * turningSeconds * 1.01,
   );
-  // Wall-clock sanity: the held time is about the 400 ms waited.
-  expect(turningSeconds).toBeGreaterThan(0.4 * 0.85);
-  expect(turningSeconds).toBeLessThan(0.4 * 1.15 + 0.1);
+  // Wall-clock sanity: the model's turning time is about the time the key was held.
+  expect(turningSeconds).toBeGreaterThan(heldSeconds * 0.85);
+  expect(turningSeconds).toBeLessThan(heldSeconds * 1.15 + 0.1);
   await page.keyboard.press("z");
   const reset = await inspect(page);
   expect(reset.cameraRotationRadians).toBe(0);
@@ -3348,7 +3361,15 @@ test("with the camera turned, A moves the player to the screen-left, not along w
   // Released early at 0.6 rad so poll lag cannot carry the angle near π.
   expect(Math.sin(angle)).toBeGreaterThan(0.3);
   await page.keyboard.down("a");
-  await page.waitForTimeout(300);
+  await expect
+    .poll(async () => {
+      const { x, y } = (await inspect(page)).player.positionTiles;
+      return Math.hypot(
+        x - turned.player.positionTiles.x,
+        y - turned.player.positionTiles.y,
+      );
+    })
+    .toBeGreaterThan(0.6);
   await page.keyboard.up("a");
   const moved = await inspect(page);
   const dx = moved.player.positionTiles.x - turned.player.positionTiles.x;

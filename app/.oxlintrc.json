@@ -2,7 +2,7 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc"],
   "categories": { "correctness": "error", "suspicious": "error" },
-  "jsPlugins": ["./lint/test-drift.js", "./lint/determinism.js", "./lint/test-strictness.js"],
+  "jsPlugins": ["./lint/test-drift.js", "./lint/determinism.js", "./lint/test-strictness.js", "./lint/test-pixel-reads.js"],
   "rules": {
     // The project uses the automatic JSX runtime (tsconfig "jsx": "react-jsx"), so React need not be in scope.
     "react/react-in-jsx-scope": "off",
@@ -25,6 +25,12 @@
         "test-drift/no-hardcoded-rules-version": "error",
         "test-drift/typed-exact-expectation": "error",
         "test-drift/no-clock-step-in-poll": "error"
+      }
+    },
+    {
+      "files": ["tests/**/*.spec.ts"],
+      "rules": {
+        "test-pixel-reads/no-get-image-data": "error"
       }
     },
     {
