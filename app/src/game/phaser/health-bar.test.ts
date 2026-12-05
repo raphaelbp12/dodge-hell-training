@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { enemyHealthBarLayout, healthBarLayout } from "./health-bar";
+import { presentation } from "./presentation";
 
 const style = {
   widthCssPixels: 48,
@@ -33,6 +34,37 @@ describe("healthBarLayout (plan V31 D-31-12, D-31-16)", () => {
     expect(layout.fill.x).toBe(layout.empty.x);
     expect(layout.fill.y).toBe(layout.empty.y);
   });
+});
+
+describe("the player's bar gap (SAFE-44, plan V37 D-37-1)", () => {
+  test.each([1, 2, 3])(
+    "sits presentation.healthBar.gapCssPixels below the body on screen at zoom %d",
+    (zoom) => {
+      const { healthBar } = presentation;
+      const input = {
+        bottomTiles: 0.5,
+        pixelsPerTile: 32,
+        zoom,
+        style: healthBar,
+        healthHp: 10,
+        maxHealthHp: 10,
+        hidden: false,
+      };
+      const layout = healthBarLayout(input)!;
+      const bodyBottomWorldPixels = input.bottomTiles * input.pixelsPerTile;
+      expect((layout.empty.y - bodyBottomWorldPixels) * zoom).toBeCloseTo(
+        healthBar.gapCssPixels,
+      );
+      // The browser spec's bounds on the drawn gap (tests/app.spec.ts), so a
+      // changed constant fails here and not only in a browser run.
+      expect(healthBar.gapCssPixels).toBeGreaterThanOrEqual(5);
+      expect(healthBar.gapCssPixels).toBeLessThanOrEqual(7);
+      // The border draws one border width above the bar, inside the gap.
+      expect((layout.border.y - bodyBottomWorldPixels) * zoom).toBeCloseTo(
+        healthBar.gapCssPixels - healthBar.borderCssPixels,
+      );
+    },
+  );
 });
 
 describe("enemyHealthBarLayout", () => {
