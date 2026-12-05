@@ -507,6 +507,16 @@ Rules for this register:
 
 **Fidelity gap this leaves.** Only the paladin's close-range sword can be practised; ranged weapons change how a player positions against a boss.
 
+### D51 - Green Heal Numbers For Enemies
+
+**What.** A green damage-style number shown on an enemy when it heals, built from the `enemy-healed` simulation event.
+
+**Why deferred.** Plan V38 (D-38-6) emits the event with a positive amount but draws nothing: no heal feature in the game needs the number yet.
+
+**Blocked on.** A game feature that heals enemies in a way a player can see, and the user's colour value for the heal number.
+
+**Fidelity gap this leaves.** An enemy's heal is silent; only its health bar shows it.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.
