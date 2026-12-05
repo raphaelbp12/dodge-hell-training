@@ -73,15 +73,15 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 119 | Simulation Damage Events | pending | none |
+| 119 | Simulation Damage Events | complete | none |
 | 120 | Enemy Numbers From Events | pending | 119 |
 
 ## Phase 119: Simulation Damage Events
 
 Steps live in [phase 119](plan/phase-119.md).
 
-- Step 119.1 - Event Output And Weapon Damage Events: pending. Dependencies: none.
-- Step 119.2 - Phase-Entry Damage And Heal Events: pending. Dependencies: 119.1.
+- Step 119.1 - Event Output And Weapon Damage Events: complete. Dependencies: none.
+- Step 119.2 - Phase-Entry Damage And Heal Events: complete. Dependencies: 119.1.
 
 ## Phase 120: Enemy Numbers From Events
 
