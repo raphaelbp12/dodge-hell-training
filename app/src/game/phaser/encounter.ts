@@ -24,6 +24,15 @@ import type { AcceptedHit, DrillSelection } from "../models";
 import { SessionController, type AttemptResult } from "../session/session";
 import type { DetonationEvent } from "../simulation/simulation";
 import { HitAudio } from "./hit-audio";
+import {
+  DamageNumberField,
+  damageNumberOffsetYPixels,
+  hitboxXRangeTiles,
+} from "./damage-numbers";
+import {
+  addEnemyDamageNumbers,
+  EnemyDamageWindows,
+} from "./enemy-damage-window";
 import { phaseViewOf, type PhaseView } from "./view";
 import {
   initialCameraRotation,
@@ -93,6 +102,16 @@ type EncounterOptions = {
   onResult?: (result: AttemptResult) => void;
 };
 
+/** Cap group of the player's numbers (D-36-9); enemies use their numeric id. Used only for the cap. */
+const PLAYER_CAP_GROUP = "player";
+
+interface DamageNumberLabel {
+  /** The shard that hit the player; null for an enemy number. */
+  shardId: number | null;
+  damageHp: number;
+  text: Phaser.GameObjects.Text;
+}
+
 const encounters = new WeakMap<HTMLElement, EncounterScene>();
 
 class EncounterScene extends Phaser.Scene {
@@ -112,11 +131,15 @@ class EncounterScene extends Phaser.Scene {
   };
   private conditionChips!: Phaser.GameObjects.Graphics;
   private conditionChipTexts: Phaser.GameObjects.Text[] = [];
-  private hitNumbers: {
-    hit: AcceptedHit;
-    ageSeconds: number;
-    text: Phaser.GameObjects.Text;
-  }[] = [];
+  /** Presentation-only random source for number placement; never the simulation seed (D-36-2). */
+  private damageNumbers = new DamageNumberField<DamageNumberLabel>(
+    () => Math.random(),
+    presentation.hitNumbers,
+    (label) => label.text.destroy(),
+  );
+  private enemyDamageWindows = new EnemyDamageWindows(
+    presentation.hitNumbers.enemyIntervalSeconds,
+  );
   private finalHitAmounts: number[] = [];
   private hitAudio = new HitAudio(() =>
     this.sound instanceof Phaser.Sound.WebAudioSoundManager
@@ -491,20 +514,15 @@ class EncounterScene extends Phaser.Scene {
       },
       (hit) => {
         currentHits.push(hit);
-        this.addHitNumber(hit);
+        this.addPlayerHitNumber(hit);
         this.hitAudio.play();
       },
       (event) => newDetonations.push(event),
     );
     if (result) this.finalHitAmounts = currentHits.map((hit) => hit.damageHp);
     const activeSeconds = this.state.elapsedSeconds - previousSeconds;
-    this.hitNumbers = this.hitNumbers.filter((number) => {
-      number.ageSeconds += activeSeconds;
-      if (number.ageSeconds < presentation.hitNumbers.lifetimeSeconds)
-        return true;
-      number.text.destroy();
-      return false;
-    });
+    this.damageNumbers.age(activeSeconds);
+    this.addEnemyDamageNumbers();
     this.arenaRenderer.advanceExplosions(activeSeconds);
     if (this.session.phase === "playing")
       for (const event of newDetonations) this.arenaRenderer.addBombExplosion(event);
@@ -573,27 +591,64 @@ class EncounterScene extends Phaser.Scene {
       );
   }
 
-  private addHitNumber(hit: AcceptedHit): void {
+  private createNumberText(
+    damageHp: number,
+    color: string,
+  ): Phaser.GameObjects.Text {
     const policy = presentation.hitNumbers;
-    while (this.hitNumbers.length >= policy.maxVisible)
-      this.hitNumbers.shift()!.text.destroy();
-    const text = this.add
-      .text(0, 0, `-${hit.damageHp}`, {
+    return this.add
+      .text(0, 0, `-${damageHp}`, {
         fontFamily: '"Barlow Semi Condensed", sans-serif',
         fontStyle: "600",
         fontSize: `${policy.fontSizeCssPixels}px`,
-        color: policy.color,
+        color,
         stroke: policy.stroke,
         strokeThickness: policy.strokeCssPixels,
       })
       .setOrigin(0.5, 1)
       .setDepth(4);
-    this.hitNumbers.push({ hit, ageSeconds: 0, text });
+  }
+
+  private addPlayerHitNumber(hit: AcceptedHit): void {
+    const vertices = this.state.config.player.verticesTiles;
+    this.damageNumbers.add({
+      capGroupId: PLAYER_CAP_GROUP,
+      positionTiles: hit.positionTiles,
+      bottomTiles: Math.max(...vertices.map((vertex) => vertex.y)),
+      range: hitboxXRangeTiles(vertices),
+      payload: {
+        shardId: hit.shardId,
+        damageHp: hit.damageHp,
+        text: this.createNumberText(hit.damageHp, presentation.hitNumbers.color),
+      },
+    });
+  }
+
+  /** One summed number per enemy per window, created at the enemy's last known position (D-36-4, D-36-7). */
+  private addEnemyDamageNumbers(): void {
+    const vertices = (archetypeId: string) =>
+      archetypeOf(this.state.config, archetypeId).verticesTiles;
+    addEnemyDamageNumbers(
+      this.enemyDamageWindows,
+      this.damageNumbers,
+      this.state.enemies,
+      this.state.elapsedSeconds,
+      (archetypeId) => hitboxXRangeTiles(vertices(archetypeId)),
+      (archetypeId) => Math.max(...vertices(archetypeId).map((v) => v.y)),
+      (damageHp) => ({
+        shardId: null,
+        damageHp,
+        text: this.createNumberText(
+          damageHp,
+          presentation.hitNumbers.enemyColor,
+        ),
+      }),
+    );
   }
 
   private clearHitNumbers(): void {
-    for (const number of this.hitNumbers) number.text.destroy();
-    this.hitNumbers = [];
+    this.damageNumbers.clear();
+    this.enemyDamageWindows.clear();
   }
 
   private drawEntities(): void {
@@ -655,25 +710,21 @@ class EncounterScene extends Phaser.Scene {
     const top = bottom * pixelsPerTile + bar.gapCssPixels / this.zoom;
     this.drawConditionChips(player, anchor, left, top + height, border);
     const policy = presentation.hitNumbers;
-    for (const number of this.hitNumbers) {
-      const lane = (number.hit.shardId % policy.lanes) - (policy.lanes - 1) / 2;
+    for (const number of this.damageNumbers.entries) {
       const placed = uprightPlacement(
         {
-          x: number.hit.positionTiles.x * pixelsPerTile,
-          y: number.hit.positionTiles.y * pixelsPerTile,
+          x: number.positionTiles.x * pixelsPerTile,
+          y: number.positionTiles.y * pixelsPerTile,
         },
         {
-          x: (lane * policy.laneWidthCssPixels) / this.zoom,
+          x: number.offsetXTiles * pixelsPerTile,
           y:
-            -bottom * pixelsPerTile -
-            (policy.gapCssPixels +
-              (policy.riseCssPixels * number.ageSeconds) /
-                policy.lifetimeSeconds) /
-              this.zoom,
+            -number.bottomTiles * pixelsPerTile +
+            damageNumberOffsetYPixels(policy, number.ageSeconds) / this.zoom,
         },
         this.cameraRotation,
       );
-      number.text
+      number.payload.text
         .setScale(1 / this.zoom)
         .setRotation(placed.rotation)
         .setPosition(placed.x, placed.y);
@@ -803,13 +854,13 @@ class EncounterScene extends Phaser.Scene {
       },
       viewport: { width: this.scale.width, height: this.scale.height },
       keydownListeners: this.input.keyboard?.listenerCount("keydown"),
-      hitNumbers: this.hitNumbers.map((number) => ({
-        shardId: number.hit.shardId,
-        damageHp: number.hit.damageHp,
+      hitNumbers: this.damageNumbers.entries.map((number) => ({
+        shardId: number.payload.shardId,
+        damageHp: number.payload.damageHp,
         ageSeconds: number.ageSeconds,
-        text: number.text.text,
-        widthCssPixels: number.text.displayWidth * this.zoom,
-        heightCssPixels: number.text.displayHeight * this.zoom,
+        text: number.payload.text.text,
+        widthCssPixels: number.payload.text.displayWidth * this.zoom,
+        heightCssPixels: number.payload.text.displayHeight * this.zoom,
       })),
       ...this.arenaRenderer.counters,
       audio: this.hitAudio.inspect(),
