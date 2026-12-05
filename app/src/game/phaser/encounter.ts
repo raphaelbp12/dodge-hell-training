@@ -20,7 +20,11 @@ import { hasCondition } from "../simulation/conditions";
 import { currentPhaseOf, forceNextSubPhase } from "../simulation/phases";
 import type { CreateSimulationOptions } from "../simulation/simulation";
 import { arbitrarySeed } from "../simulation/random";
-import type { AcceptedHit, DrillSelection } from "../models";
+import type {
+  AcceptedHit,
+  DrillSelection,
+  SimulationEvent,
+} from "../models";
 import { SessionController, type AttemptResult } from "../session/session";
 import type { DetonationEvent } from "../simulation/simulation";
 import { HitAudio } from "./hit-audio";
@@ -468,6 +472,7 @@ class EncounterScene extends Phaser.Scene {
     const previousSeconds = this.state.elapsedSeconds;
     const currentHits: AcceptedHit[] = [];
     const newDetonations: DetonationEvent[] = [];
+    const newEvents: SimulationEvent[] = [];
     if (this.session.phase === "playing") {
       const rotationInput = rotationInputOf(
         { q: this.keys.rotateLeft.isDown, e: this.keys.rotateRight.isDown },
@@ -518,11 +523,12 @@ class EncounterScene extends Phaser.Scene {
         this.hitAudio.play();
       },
       (event) => newDetonations.push(event),
+      (events) => newEvents.push(...events),
     );
     if (result) this.finalHitAmounts = currentHits.map((hit) => hit.damageHp);
     const activeSeconds = this.state.elapsedSeconds - previousSeconds;
     this.damageNumbers.age(activeSeconds);
-    this.addEnemyDamageNumbers();
+    this.addEnemyDamageNumbers(newEvents);
     this.arenaRenderer.advanceExplosions(activeSeconds);
     if (this.session.phase === "playing")
       for (const event of newDetonations) this.arenaRenderer.addBombExplosion(event);
@@ -624,14 +630,14 @@ class EncounterScene extends Phaser.Scene {
     });
   }
 
-  /** One summed number per enemy per window, created at the enemy's last known position (D-36-4, D-36-7). */
-  private addEnemyDamageNumbers(): void {
+  /** One summed number per enemy per window, created at the last event position (D-36-4, D-38-9). */
+  private addEnemyDamageNumbers(events: readonly SimulationEvent[]): void {
     const vertices = (archetypeId: string) =>
       archetypeOf(this.state.config, archetypeId).verticesTiles;
     addEnemyDamageNumbers(
       this.enemyDamageWindows,
       this.damageNumbers,
-      this.state.enemies,
+      events,
       this.state.elapsedSeconds,
       (archetypeId) => hitboxXRangeTiles(vertices(archetypeId)),
       (archetypeId) => Math.max(...vertices(archetypeId).map((v) => v.y)),
@@ -859,6 +865,10 @@ class EncounterScene extends Phaser.Scene {
         damageHp: number.payload.damageHp,
         ageSeconds: number.ageSeconds,
         text: number.payload.text.text,
+        color: number.payload.text.style.color,
+        capGroupId: number.capGroupId,
+        anchorWorldY: number.positionTiles.y * pixelsPerTile,
+        textWorldY: number.payload.text.y,
         widthCssPixels: number.payload.text.displayWidth * this.zoom,
         heightCssPixels: number.payload.text.displayHeight * this.zoom,
       })),

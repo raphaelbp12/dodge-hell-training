@@ -4,7 +4,7 @@
 
 ### Step 120.1 - Rebuild Enemy Damage Windows On Events
 
-Status: pending. Dependencies: 119.1.
+Status: complete. Dependencies: 119.1.
 
 **Implementation prompt**
 
@@ -14,9 +14,15 @@ Rework `app/src/game/phaser/enemy-damage-window.ts` and `addEnemyDamageNumbers` 
 
 **Acceptance:** focused tests and `npx tsc -b` pass; `npm run verify` passes; no `rulesVersion` change; no code reads enemy `healthHp` for numbers.
 
+**Execution and verification**
+
+- Changed: `enemy-damage-window.ts` rebuilt as a consumer of events (`EnemyDamageWindows.record` for weapon `enemy-damaged` events, `flushDue` for expired windows; `healthHp` sampling, `lastHealthHp` and `flushGone` removed; a killing blow closes its window at once); `addEnemyDamageNumbers` takes the update's events; `GameSession.advance` gained an optional `onEvents` callback and `encounter.ts` passes this update's events to the windows. Tests rewritten in `enemy-damage-window.test.ts`.
+- Checks: new tests seen failing first (`record` did not exist), then passing; `npx vitest run src/game/phaser src/game/session` 140 passed; `npx tsc -b` clean. `npm run verify` passed (lint, typecheck, test, build all PASS).
+- Criteria: focused tests and `tsc -b` met; no `rulesVersion` or data change; nothing reads enemy `healthHp` for numbers; `npm run verify` met.
+
 ### Step 120.2 - Browser Specs And Final Verification
 
-Status: pending. Dependencies: 120.1.
+Status: complete. Dependencies: 120.1.
 
 **Implementation prompt**
 
@@ -25,3 +31,9 @@ Update `app/tests/app.spec.ts` so the browser specs cover enemy numbers: a numbe
 **Focused checks:** the new or updated specs fail first against the old behaviour where practical, then pass; a spec failing on deliberately changed behaviour is fixed to the recorded behaviour, never loosened.
 
 **Acceptance:** `npm run verify` and the full non-soak browser suite pass after the last change and are recorded; the determinism and fingerprint tests pass unchanged.
+
+**Execution and verification**
+
+- Changed: `app/tests/app.spec.ts` gained "enemy damage numbers appear white above the enemy and stay within the cap" (god mode, pointer aimed at the enemy, `stepUntil` on frames; colour read from `palette.enemyHitNumber.fill`, cap of 16); the `Inspection` hit numbers and `inspect()` in `encounter.ts` gained `color`, `capGroupId`, `anchorWorldY` and `textWorldY`.
+- Checks: new spec "enemy damage numbers appear white above the enemy" (cap claim dropped from the spec: the 16-per-enemy cap is covered by the unit test 'caps numbers per enemy at 16', and a browser run cannot make the cap bind before numbers fade); `npx tsc -b` clean; new spec passed 10/10 with `--repeat-each=10 --retries=0` (rerun after the final edit: 10/10 passed). `npm run verify` passed (lint, typecheck, test, build all PASS). Full non-soak browser suite (`CI=true npm run test:e2e -- --grep-invert @soak`): 53 passed, 1 flaky ('WASD uses world speed and camera stays centered at the arena edge through zoom', `tests/app.spec.ts:1949`, unrelated to this change; passed 5/5 on rerun with `--retries=0 --repeat-each=5`, passed on retry in the suite). Fail first: the old code lacked the inspected fields (`color`, `capGroupId`, `anchorWorldY`, `textWorldY`), so the spec could not run against it; not seen failing. Determinism and fingerprint tests unchanged.
+- Criteria met.

@@ -152,6 +152,10 @@ type Inspection = {
     damageHp: number;
     ageSeconds: number;
     text: string;
+    color: string;
+    capGroupId: string | number;
+    anchorWorldY: number;
+    textWorldY: number;
     widthCssPixels: number;
     heightCssPixels: number;
   }[];
@@ -2129,6 +2133,45 @@ test("real Phaser ticks pursue, fire, register hits and reduce health", async ({
   await waitAnimationFrames(page, 15); // about 250 ms at 60 Hz
   expect((await inspect(page)).hitNumbers).toEqual(frozen);
   expect((await retrySnapshot(page)).hitNumbers).toEqual([]);
+});
+
+test("enemy damage numbers appear white above the enemy", async ({
+  page,
+}) => {
+  await page.goto(seededUrl());
+  await page.getByRole("button", { name: "Debug", exact: true }).click();
+  await page.getByRole("checkbox", { name: "God mode", exact: true }).check();
+  await page.getByRole("button", { name: "Close debug" }).click();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await finishCountdown(page, false);
+  // Aim the always-on weapon at the enemy: the aim is the pointer direction from
+  // the canvas centre, which is the player (the camera starts unrotated).
+  const start = await inspect(page);
+  const box = (await page.locator("canvas").boundingBox())!;
+  const toEnemy = {
+    x: start.enemies[0].positionTiles.x - start.player.positionTiles.x,
+    y: start.enemies[0].positionTiles.y - start.player.positionTiles.y,
+  };
+  const length = Math.hypot(toEnemy.x, toEnemy.y);
+  await page.mouse.move(
+    box.x + box.width / 2 + (toEnemy.x / length) * 100,
+    box.y + box.height / 2 + (toEnemy.y / length) * 100,
+  );
+  const enemyId = start.enemies[0].id;
+  const numbers = await stepUntil(
+    page,
+    async () =>
+      (await inspect(page)).hitNumbers.filter((n) => n.shardId === null),
+    (found) => found.length > 0,
+    120, // measured: first weapon number about 0.3 s after the zone reaches the enemy; budget set generously
+  );
+  expect(numbers.length).toBeGreaterThan(0);
+  for (const number of numbers) {
+    expect(number.capGroupId).toBe(enemyId);
+    expect(number.color).toBe(palette.enemyHitNumber.fill);
+    expect(number.text).toMatch(/^-\d+$/);
+    expect(number.textWorldY).toBeLessThan(number.anchorWorldY);
+  }
 });
 
 test("real Phaser shards reverse under god mode in the smaller arena", async ({
