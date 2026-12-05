@@ -1,13 +1,14 @@
-/** Sums weapon-zone damage per enemy into one number per window (D-36-4); read from health changes, so the simulation is untouched. */
+/** Sums weapon-zone damage per enemy into one number per window (D-36-4), read from the simulation's `enemy-damaged` events (D-38-7 to D-38-9). */
 
 export interface EnemyDamageNumber {
   enemyId: number;
   archetypeId: string;
   damageHp: number;
-  /** The enemy's last known position, where the number is created. */
+  /** The last event's position in the window, where the number is created. */
   positionTiles: TilePoint;
 }
 
+import type { SimulationEvent } from "../models";
 import {
   DamageNumberField,
   type HitboxXRange,
@@ -17,9 +18,8 @@ import {
 interface Window {
   archetypeId: string;
   lastPositionTiles: TilePoint;
-  lastHealthHp: number;
   pendingHp: number;
-  openedAtSeconds: number | null;
+  openedAtSeconds: number;
 }
 
 export class EnemyDamageWindows {
@@ -31,64 +31,53 @@ export class EnemyDamageWindows {
     this.intervalSeconds = intervalSeconds;
   }
 
-  /** Records the enemy's health at `elapsedSeconds`; returns a number when its window has closed. */
-  observe(
-    enemyId: number,
-    archetypeId: string,
-    healthHp: number | null,
-    elapsedSeconds: number,
-    positionTiles: TilePoint,
-  ): EnemyDamageNumber[] {
-    if (healthHp === null) return [];
-    const window = this.windows.get(enemyId) ?? {
-      archetypeId,
-      lastPositionTiles: positionTiles,
-      lastHealthHp: healthHp,
-      pendingHp: 0,
-      openedAtSeconds: null,
-    };
-    this.windows.set(enemyId, window);
-    // Only drops count; healing moves the baseline up but never cancels earlier loss.
-    const lost = window.lastHealthHp - healthHp;
-    window.lastHealthHp = healthHp;
-    window.lastPositionTiles = { x: positionTiles.x, y: positionTiles.y };
-    if (lost > 0) {
-      window.pendingHp += lost;
-      window.openedAtSeconds ??= elapsedSeconds;
-    }
+  /** Adds a weapon `enemy-damaged` event; returns the numbers it closes (an expired earlier window, or this one when it is a killing blow). */
+  record(event: SimulationEvent): EnemyDamageNumber[] {
+    if (event.kind !== "enemy-damaged" || event.source !== "weapon") return [];
+    const closed: EnemyDamageNumber[] = [];
+    let window = this.windows.get(event.enemyId);
     if (
-      window.openedAtSeconds === null ||
-      elapsedSeconds - window.openedAtSeconds < this.intervalSeconds
-    )
-      return [];
-    const damageHp = Math.max(1, Math.round(window.pendingHp));
-    window.pendingHp = 0;
-    window.openedAtSeconds = null;
-    return [
-      {
-        enemyId,
-        archetypeId,
-        damageHp,
-        positionTiles: window.lastPositionTiles,
-      },
-    ];
+      window &&
+      event.elapsedSeconds - window.openedAtSeconds >= this.intervalSeconds
+    ) {
+      closed.push(this.close(event.enemyId, window));
+      window = undefined;
+    }
+    if (!window) {
+      window = {
+        archetypeId: event.archetypeId,
+        lastPositionTiles: event.positionTiles,
+        pendingHp: 0,
+        openedAtSeconds: event.elapsedSeconds,
+      };
+      this.windows.set(event.enemyId, window);
+    }
+    window.pendingHp += event.amountHp;
+    window.lastPositionTiles = {
+      x: event.positionTiles.x,
+      y: event.positionTiles.y,
+    };
+    if (event.killed) closed.push(this.close(event.enemyId, window));
+    return closed;
   }
 
-  /** Forgets enemies that left; returns the damage still pending in their open windows so it is not lost. */
-  flushGone(liveIds: ReadonlySet<number>): EnemyDamageNumber[] {
-    const flushed: EnemyDamageNumber[] = [];
-    for (const [id, window] of [...this.windows]) {
-      if (liveIds.has(id)) continue;
-      if (window.pendingHp > 0)
-        flushed.push({
-          enemyId: id,
-          archetypeId: window.archetypeId,
-          damageHp: Math.max(1, Math.round(window.pendingHp)),
-          positionTiles: window.lastPositionTiles,
-        });
-      this.windows.delete(id);
-    }
-    return flushed;
+  /** Closes every window that has been open for the interval at `elapsedSeconds`. */
+  flushDue(elapsedSeconds: number): EnemyDamageNumber[] {
+    const due: EnemyDamageNumber[] = [];
+    for (const [id, window] of [...this.windows])
+      if (elapsedSeconds - window.openedAtSeconds >= this.intervalSeconds)
+        due.push(this.close(id, window));
+    return due;
+  }
+
+  private close(enemyId: number, window: Window): EnemyDamageNumber {
+    this.windows.delete(enemyId);
+    return {
+      enemyId,
+      archetypeId: window.archetypeId,
+      damageHp: Math.max(1, Math.round(window.pendingHp)),
+      positionTiles: window.lastPositionTiles,
+    };
   }
 
   clear(): void {
@@ -96,31 +85,18 @@ export class EnemyDamageWindows {
   }
 }
 
-/** The enemy-number wiring: observes live enemies first, then flushes departed ones at their last known position, adding each number to `field` fixed there (the enemy id is only its cap group). */
+/** The enemy-number wiring: records this update's events, then closes due windows, adding each number to `field` fixed at its event position (the enemy id is only its cap group). */
 export function addEnemyDamageNumbers<T>(
   windows: EnemyDamageWindows,
   field: DamageNumberField<T>,
-  enemies: readonly {
-    id: number;
-    healthHp: number | null;
-    archetypeId: string;
-    positionTiles: TilePoint;
-  }[],
+  events: readonly SimulationEvent[],
   elapsedSeconds: number,
   rangeOf: (archetypeId: string) => HitboxXRange,
   bottomOf: (archetypeId: string) => number,
   payloadOf: (damageHp: number) => T,
 ): void {
-  const emitted = enemies.flatMap((enemy) =>
-    windows.observe(
-      enemy.id,
-      enemy.archetypeId,
-      enemy.healthHp,
-      elapsedSeconds,
-      enemy.positionTiles,
-    ),
-  );
-  emitted.push(...windows.flushGone(new Set(enemies.map((enemy) => enemy.id))));
+  const emitted = events.flatMap((event) => windows.record(event));
+  emitted.push(...windows.flushDue(elapsedSeconds));
   for (const number of emitted)
     field.add({
       capGroupId: number.enemyId,

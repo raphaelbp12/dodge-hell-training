@@ -4,6 +4,7 @@ import type {
   AcceptedHit,
   DrillSelection,
   SessionPhase,
+  SimulationEvent,
   SimulationInput,
 } from "../models";
 import type {
@@ -145,6 +146,7 @@ export class SessionController {
     input: SimulationInput,
     onHit?: (hit: AcceptedHit) => void,
     onDetonation?: (event: DetonationEvent) => void,
+    onEvents?: (events: readonly SimulationEvent[]) => void,
   ): AttemptResult | null {
     assertNonnegative(elapsedSeconds, "elapsedSeconds");
     if (this.phase === "countdown") {
@@ -162,6 +164,7 @@ export class SessionController {
     const advance = advanceSimulation(this.simulation, elapsedSeconds, input);
     for (const hit of advance.acceptedHits) onHit?.(hit);
     for (const event of advance.detonations) onDetonation?.(event);
+    onEvents?.(advance.events);
     if (
       this.simulation.phase !== "ended" &&
       this.simulation.phase !== "cleared"

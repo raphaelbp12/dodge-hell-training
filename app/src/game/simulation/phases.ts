@@ -8,10 +8,15 @@ import type {
   PhaseSpawnSpec,
   PhaseSpec,
 } from "../config/encounter";
-import type { AttackClockState, EnemyState } from "../models";
+import type { AttackClockState, EnemyState, SimulationEvent } from "../models";
 import { derivedMarkPeriod } from "./marks";
 import { arenaInradiusTiles, pointOnRing } from "./geometry";
-import { createEnemy, fireDueMarkedVolleys, type SimulationState } from "./simulation";
+import {
+  createEnemy,
+  fireDueMarkedVolleys,
+  pushSimulationEvent,
+  type SimulationState,
+} from "./simulation";
 
 /** 1 for an archetype with no `health` block, so callers need one query for both kinds. */
 export function healthFraction(enemy: EnemyState): number {
@@ -19,10 +24,41 @@ export function healthFraction(enemy: EnemyState): number {
   return enemy.healthHp / enemy.maxHealthHp;
 }
 
-/** Resets health to a phase's own entry fraction (step 22.5's drill entry/loop). */
-function setHealthToPhaseEntry(enemy: EnemyState, phase: PhaseSpec): void {
+/**
+ * Resets health to a phase's own entry fraction (step 22.5's drill entry/loop).
+ * Plan V38 D-38-5, D-38-6: a lowering reset emits `enemy-damaged` (source
+ * "other"), a raising one `enemy-healed`, an unchanged one nothing.
+ */
+function setHealthToPhaseEntry(
+  enemy: EnemyState,
+  phase: PhaseSpec,
+  elapsedSeconds: number,
+  events: SimulationEvent[] | undefined,
+): void {
   if (enemy.healthHp === null || enemy.maxHealthHp === null) return;
+  const beforeHp = enemy.healthHp;
   enemy.healthHp = phase.enterAtHpFraction * enemy.maxHealthHp;
+  if (events === undefined || enemy.healthHp === beforeHp) return;
+  const common = {
+    enemyId: enemy.id,
+    archetypeId: enemy.archetypeId,
+    positionTiles: { ...enemy.positionTiles },
+    elapsedSeconds,
+  };
+  if (enemy.healthHp < beforeHp)
+    pushSimulationEvent(events, {
+      kind: "enemy-damaged",
+      ...common,
+      amountHp: beforeHp - enemy.healthHp,
+      source: "other",
+      killed: false,
+    });
+  else
+    pushSimulationEvent(events, {
+      kind: "enemy-healed",
+      ...common,
+      amountHp: enemy.healthHp - beforeHp,
+    });
 }
 
 /** Plan V30 D-30-6: the marks with their authored period, else the segment's derived one. */
@@ -294,8 +330,9 @@ export function enterDrillPhase(
   enemy: EnemyState,
   archetype: EnemyArchetype,
   index: number,
+  events?: SimulationEvent[],
 ): void {
-  setHealthToPhaseEntry(enemy, archetype.phases[index]);
+  setHealthToPhaseEntry(enemy, archetype.phases[index], state.elapsedSeconds, events);
   enterPhase(state, enemy, archetype, index);
 }
 
@@ -304,6 +341,7 @@ function tryAdvancePhase(
   state: SimulationState,
   enemy: EnemyState,
   archetype: EnemyArchetype,
+  events: SimulationEvent[] | undefined,
 ): boolean {
   const phase = currentPhaseOf(archetype, enemy);
   const nextIndex = enemy.phaseIndex + 1;
@@ -338,7 +376,7 @@ function tryAdvancePhase(
     // `applyWeaponDamage` sets "cleared" when the primary reaches zero health;
     // that health-zero exit is the drill loop boundary, so the jump undoes it.
     const primaryHealthReachedZero = enemy.healthHp === 0;
-    enterDrillPhase(state, enemy, archetype, nextDrillIndex);
+    enterDrillPhase(state, enemy, archetype, nextDrillIndex, events);
     if (primaryHealthReachedZero && state.phase === "cleared")
       state.phase = "playing";
     return true;
@@ -395,11 +433,14 @@ export function forceNextSubPhase(
  * re-enters the current phase or returns to an earlier one. Sub-phase cycling
  * (step 22.4) is then advanced for whichever phase is now active.
  */
-export function applyPhaseTransitions(state: SimulationState): void {
+export function applyPhaseTransitions(
+  state: SimulationState,
+  events?: SimulationEvent[],
+): void {
   for (const enemy of state.enemies) {
     const archetype = archetypeOf(state.config, enemy.archetypeId);
     let advancedPhase = true;
-    while (advancedPhase) advancedPhase = tryAdvancePhase(state, enemy, archetype);
+    while (advancedPhase) advancedPhase = tryAdvancePhase(state, enemy, archetype, events);
     let advancedSubPhase = true;
     while (advancedSubPhase)
       advancedSubPhase = tryAdvanceSubPhase(state, enemy, archetype);
