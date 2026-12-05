@@ -17,6 +17,31 @@ export type ConditionKey =
 
 export type Vector2 = Readonly<{ x: number; y: number }>;
 
+/** Plan V38 D-38-3: HP an enemy lost (clamped to its remaining health, D-38-4). */
+export type EnemyDamagedEvent = Readonly<{
+  kind: "enemy-damaged";
+  enemyId: number;
+  archetypeId: string;
+  amountHp: number;
+  source: "weapon" | "other";
+  positionTiles: Vector2;
+  killed: boolean;
+  elapsedSeconds: number;
+}>;
+
+/** Plan V38 D-38-6: HP an enemy gained from a phase-entry reset; `amountHp` is positive. */
+export type EnemyHealedEvent = Readonly<{
+  kind: "enemy-healed";
+  enemyId: number;
+  archetypeId: string;
+  amountHp: number;
+  positionTiles: Vector2;
+  elapsedSeconds: number;
+}>;
+
+/** Plan V38 D-38-1: a per-update output, never part of `SimulationState`. */
+export type SimulationEvent = EnemyDamagedEvent | EnemyHealedEvent;
+
 export type DrillSelection = Readonly<{
   /** Sorted, unique, authored top-level phase indices. Nonempty when present. */
   phaseIndices: readonly number[];
