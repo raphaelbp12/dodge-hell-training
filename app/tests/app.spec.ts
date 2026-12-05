@@ -547,6 +547,24 @@ for (const width of [1440, 390]) {
       "src/game/phaser/presentation.ts",
       "pixelsPerTile",
     )) as number;
+    // Measure only once nothing moves: two consecutive samples agree on the
+    // player and the enemy, so the +-40 px regions cannot clip a moving body.
+    let previousPositions = "";
+    await expect
+      .poll(
+        async () => {
+          const sample = await inspect(page);
+          const positions = JSON.stringify([
+            sample.player.positionTiles,
+            sample.enemies[0].positionTiles,
+          ]);
+          const settled = positions === previousPositions;
+          previousPositions = positions;
+          return settled;
+        },
+        { intervals: [50] },
+      )
+      .toBe(true);
     const measured = await inspect(page);
     const canvasScale = await canvas.evaluate(
       (element) => (element as HTMLCanvasElement).width / element.clientWidth,
@@ -3363,26 +3381,28 @@ test("holding E turns the camera at the module's rate and Z resets it", async ({
   // effect, so a late key registration under load is not counted as held time.
   const holdMilliseconds = 400;
   let turningAtStart = 0;
-  let startedAt = 0;
   await expect
     .poll(
       async () => {
         const turning =
           (await inspect(page)).cameraRotationTurningSeconds -
           before.cameraRotationTurningSeconds;
-        if (turning > 0 && startedAt === 0) {
-          turningAtStart = turning;
-          startedAt = Date.now();
-        }
+        if (turning > 0 && turningAtStart === 0) turningAtStart = turning;
         return turning;
       },
       { intervals: [20] },
     )
     .toBeGreaterThan(0);
-  // Hold for the fixed real-time window, observed as a condition on the clock.
+  // Hold until the rotation model's own clock has advanced by the window.
   await expect
-    .poll(() => Date.now() - startedAt, { intervals: [10] })
-    .toBeGreaterThanOrEqual(holdMilliseconds);
+    .poll(
+      async () =>
+        (await inspect(page)).cameraRotationTurningSeconds -
+        before.cameraRotationTurningSeconds -
+        turningAtStart,
+      { intervals: [10] },
+    )
+    .toBeGreaterThanOrEqual(holdMilliseconds / 1000);
   await page.keyboard.up("e");
   const after = await inspect(page);
   // The rotation model's own clock: the frame deltas it was stepped with.

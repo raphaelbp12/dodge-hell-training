@@ -5,9 +5,12 @@
 // - no-get-image-data: a spec reads canvas pixels only through
 //   `readCanvasPixels` in tests/canvas-pixels.ts, which takes a region. That
 //   helper is not a `*.spec.ts` file, so it is the one place the call lives.
-//   There is no escape comment.
 // - no-wait-for-timeout: a fixed sleep passes or fails with machine speed.
 //   Wait on observable state (a poll, `stepUntil`, `waitAnimationFrames`).
+//
+// The only escape from either rule is an `oxlint-disable-next-line` comment
+// with a written reason. Today it is used on the two @soak waits in
+// tests/app.spec.ts, whose fixed real-time interval is what they measure.
 
 /** The static name of a property key, or null when it is computed from a variable. */
 function keyName(key, computed) {

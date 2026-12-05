@@ -36,6 +36,27 @@ describe("healthBarLayout (plan V31 D-31-12, D-31-16)", () => {
   });
 });
 
+describe("the gap and the bar height are separate style values", () => {
+  test("a gap that differs from the height offsets the bar by the gap alone", () => {
+    const distinct = {
+      widthCssPixels: 48,
+      heightCssPixels: 4,
+      gapCssPixels: 10,
+      borderCssPixels: 1,
+    };
+    const layout = healthBarLayout({
+      ...base,
+      zoom: 1,
+      style: distinct,
+      healthHp: 10,
+      maxHealthHp: 10,
+      hidden: false,
+    })!;
+    expect(layout.empty.y - 0.5 * 32).toBe(distinct.gapCssPixels);
+    expect(layout.empty.height).toBe(distinct.heightCssPixels);
+  });
+});
+
 describe("the player's bar gap (SAFE-44, plan V37 D-37-1)", () => {
   test.each([1, 2, 3])(
     "sits presentation.healthBar.gapCssPixels below the body on screen at zoom %d",
