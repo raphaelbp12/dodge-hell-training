@@ -538,30 +538,73 @@ for (const width of [1440, 390]) {
       .toBe(false);
     await waitAnimationFrames(page, 3); // let the bar draw
     const canvas = page.locator("canvas");
-    const frame = await readCanvasPixels(canvas);
-    const bounds = {
-      player: { left: frame.region.width, right: -1, top: frame.region.height, bottom: -1 },
-      enemy: { left: frame.region.width, right: -1, top: frame.region.height, bottom: -1 },
-    };
-    for (let offset = 0; offset < frame.data.length; offset += 4) {
-      const red = frame.data[offset]!,
-        green = frame.data[offset + 1]!,
-        blue = frame.data[offset + 2]!;
-      const x = (offset / 4) % frame.region.width,
-        y = Math.floor(offset / 4 / frame.region.width);
-      const body =
-        red > 225 && green > 235 && blue > 225
-          ? bounds.player
-          : red > 200 && green > 70 && green < 160 && blue < 150
-            ? bounds.enemy
-            : null;
-      if (body) {
-        body.left = Math.min(body.left, x);
-        body.right = Math.max(body.right, x);
-        body.top = Math.min(body.top, y);
-        body.bottom = Math.max(body.bottom, y);
+    // Each body is measured in a region around where it is drawn: the camera
+    // follows the player, so the player sits at the canvas centre and an
+    // enemy at its tile offset (SAFE-44, plan V37 D-37-2). A whole-canvas
+    // scan would also match the other entity's pixels.
+    const tilePixels = (await sourceExport(
+      page,
+      "src/game/phaser/presentation.ts",
+      "pixelsPerTile",
+    )) as number;
+    const measured = await inspect(page);
+    const canvasScale = await canvas.evaluate(
+      (element) => (element as HTMLCanvasElement).width / element.clientWidth,
+    );
+    const canvasCentre = await canvas.evaluate((element) => ({
+      x: (element as HTMLCanvasElement).width / 2,
+      y: (element as HTMLCanvasElement).height / 2,
+    }));
+    const bodyMarginPixels = 40;
+    const bodyBounds = async (
+      tiles: { x: number; y: number },
+      matches: (red: number, green: number, blue: number) => boolean,
+    ) => {
+      const pixelsPerTileOnCanvas = tilePixels * measured.zoom * canvasScale;
+      const frame = await readCanvasPixels(canvas, {
+        x: Math.round(
+          canvasCentre.x +
+            (tiles.x - measured.player.positionTiles.x) * pixelsPerTileOnCanvas -
+            bodyMarginPixels,
+        ),
+        y: Math.round(
+          canvasCentre.y +
+            (tiles.y - measured.player.positionTiles.y) * pixelsPerTileOnCanvas -
+            bodyMarginPixels,
+        ),
+        width: bodyMarginPixels * 2,
+        height: bodyMarginPixels * 2,
+      });
+      const box = { left: Infinity, right: -1, top: Infinity, bottom: -1 };
+      for (let offset = 0; offset < frame.data.length; offset += 4) {
+        if (
+          !matches(
+            frame.data[offset]!,
+            frame.data[offset + 1]!,
+            frame.data[offset + 2]!,
+          )
+        )
+          continue;
+        const x = frame.region.x + ((offset / 4) % frame.region.width),
+          y = frame.region.y + Math.floor(offset / 4 / frame.region.width);
+        box.left = Math.min(box.left, x);
+        box.right = Math.max(box.right, x);
+        box.top = Math.min(box.top, y);
+        box.bottom = Math.max(box.bottom, y);
       }
-    }
+      return box;
+    };
+    const bounds = {
+      player: await bodyBounds(
+        measured.player.positionTiles,
+        (red, green, blue) => red > 225 && green > 235 && blue > 225,
+      ),
+      enemy: await bodyBounds(
+        measured.enemies[0].positionTiles,
+        (red, green, blue) =>
+          red > 200 && green > 70 && green < 160 && blue < 150,
+      ),
+    };
     // The bar is searched only in the player's own columns, in a band below
     // the body: an enemy's bar is the same green and set barTop before
     // (SAFE-44, plan V37 D-37-2).
@@ -3316,24 +3359,31 @@ test("holding E turns the camera at the module's rate and Z resets it", async ({
   expect((await inspect(page)).cameraRotationRadians).toBe(0);
   const before = await inspect(page);
   await page.keyboard.down("e");
-  // Time the hold from the first sample that shows the key took effect, so a
-  // late key registration under load does not count as held time.
+  // The fixed hold window starts at the first sample that shows the key took
+  // effect, so a late key registration under load is not counted as held time.
+  const holdMilliseconds = 400;
   let turningAtStart = 0;
   let startedAt = 0;
   await expect
-    .poll(async () => {
-      const turning =
-        (await inspect(page)).cameraRotationTurningSeconds -
-        before.cameraRotationTurningSeconds;
-      if (turning > 0 && startedAt === 0) {
-        turningAtStart = turning;
-        startedAt = Date.now();
-      }
-      return turning;
-    })
-    .toBeGreaterThan(0.4);
+    .poll(
+      async () => {
+        const turning =
+          (await inspect(page)).cameraRotationTurningSeconds -
+          before.cameraRotationTurningSeconds;
+        if (turning > 0 && startedAt === 0) {
+          turningAtStart = turning;
+          startedAt = Date.now();
+        }
+        return turning;
+      },
+      { intervals: [20] },
+    )
+    .toBeGreaterThan(0);
+  // Hold for the fixed real-time window, observed as a condition on the clock.
+  await expect
+    .poll(() => Date.now() - startedAt, { intervals: [10] })
+    .toBeGreaterThanOrEqual(holdMilliseconds);
   await page.keyboard.up("e");
-  const heldSeconds = (Date.now() - startedAt) / 1000;
   const after = await inspect(page);
   // The rotation model's own clock: the frame deltas it was stepped with.
   const turningSeconds =
@@ -3345,9 +3395,10 @@ test("holding E turns the camera at the module's rate and Z resets it", async ({
   expect(after.cameraRotationRadians).toBeLessThan(
     rate * turningSeconds * 1.01,
   );
-  // Wall-clock sanity: the model's turning time is about the time the key was held.
-  expect(turningSeconds - turningAtStart).toBeGreaterThan(heldSeconds * 0.85);
-  expect(turningSeconds - turningAtStart).toBeLessThan(heldSeconds * 1.15 + 0.1);
+  // Wall-clock sanity: the model's turning time inside the window is about the
+  // 0.4 s the key was held.
+  expect(turningSeconds - turningAtStart).toBeGreaterThan(0.4 * 0.85);
+  expect(turningSeconds - turningAtStart).toBeLessThan(0.4 * 1.15 + 0.1);
   await page.keyboard.press("z");
   const reset = await inspect(page);
   expect(reset.cameraRotationRadians).toBe(0);

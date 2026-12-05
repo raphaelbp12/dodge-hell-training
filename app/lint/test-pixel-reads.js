@@ -9,20 +9,37 @@
 // - no-wait-for-timeout: a fixed sleep passes or fails with machine speed.
 //   Wait on observable state (a poll, `stepUntil`, `waitAnimationFrames`).
 
-/** A rule that reports every call of `<expr>.<name>(...)`. */
+/** The static name of a property key, or null when it is computed from a variable. */
+function keyName(key, computed) {
+  if (!computed && key.type === "Identifier") return key.name;
+  if (key.type === "Literal" && typeof key.value === "string") return key.value;
+  if (key.type === "TemplateLiteral" && key.expressions.length === 0)
+    return key.quasis[0].value.cooked;
+  return null;
+}
+
+/**
+ * A rule that reports every reference to the member `name`: `x.name`,
+ * `x["name"]`, `x?.name`, `x.name.call(...)`, `(0, x.name)(...)` (all member
+ * accesses) and `const { name } = x` (a destructuring key).
+ */
 function bannedCall(name, message) {
   return {
     meta: { type: "problem", docs: { description: message } },
     create(context) {
       return {
-        CallExpression(node) {
-          const { callee } = node;
-          if (
-            callee.type === "MemberExpression" &&
-            callee.property.type === "Identifier" &&
-            callee.property.name === name
-          )
+        MemberExpression(node) {
+          if (keyName(node.property, node.computed) === name)
             context.report({ node, message });
+        },
+        // Property inside an ObjectPattern; an object literal key is not a read.
+        ObjectPattern(node) {
+          for (const property of node.properties)
+            if (
+              property.type === "Property" &&
+              keyName(property.key, property.computed) === name
+            )
+              context.report({ node: property, message });
         },
       };
     },
