@@ -17,8 +17,8 @@ Add the `SimulationEvent` union (D-38-1) with the `enemy-damaged` event (D-38-3)
 **Execution and verification**
 
 - Changed: `SimulationEvent`, `EnemyDamagedEvent`, `EnemyHealedEvent` in `app/src/game/models.ts`; `events` on `AdvanceResult` and `pushSimulationEvent` in `simulation.ts`, with the weapon-zone emission before any removal; new `simulation/damage-events.test.ts`; one exact-equality assertion in `simulation.test.ts` gained `events: []`.
-- Checks: new tests seen failing first, then passing; `npx vitest run src/game` 1567 passed; `npx tsc -b` clean. `npm run verify` was not run in this session (the brief excludes it), so this step stays `pending`.
-- Criteria: focused tests and `tsc -b` met; no `rulesVersion` or fingerprint file touched, and the events are not in `SimulationState`; `npm run verify` outstanding.
+- Checks: new tests seen failing first, then passing; `npx vitest run src/game` 1567 passed; `npx tsc -b` clean. `npm run verify` was run after phase 119 and passed (lint, typecheck, test, build all PASS).
+- Criteria: focused tests and `tsc -b` met; no `rulesVersion` or fingerprint file touched, and the events are not in `SimulationState`; `npm run verify` met.
 
 ### Step 119.2 - Phase-Entry Damage And Heal Events
 
@@ -35,4 +35,4 @@ Where a phase entry sets `enemy.healthHp` (`phases.ts`, the `enterAtHpFraction` 
 **Execution and verification**
 
 - Changed: `setHealthToPhaseEntry` in `phases.ts` emits through `pushSimulationEvent`; `enterDrillPhase`, `tryAdvancePhase` and `applyPhaseTransitions` take an optional events list (`createSimulation`'s drill start passes none). Tests in `damage-events.test.ts` (lowering, raising, unchanged).
-- Checks: as step 119.1. Existing determinism and fingerprint tests pass unchanged. `npm run verify` not run, so this step stays `pending`.
+- Checks: as step 119.1. Existing determinism and fingerprint tests pass unchanged. `npm run verify` was run after phase 119 and passed (lint, typecheck, test, build all PASS).

@@ -2158,20 +2158,48 @@ test("enemy damage numbers appear white above the enemy", async ({
     box.y + box.height / 2 + (toEnemy.y / length) * 100,
   );
   const enemyId = start.enemies[0].id;
-  const numbers = await stepUntil(
+  const cap = (await sourceExport(
     page,
-    async () =>
-      (await inspect(page)).hitNumbers.filter((n) => n.shardId === null),
-    (found) => found.length > 0,
-    120, // measured: first weapon number about 0.3 s after the zone reaches the enemy; budget set generously
-  );
-  expect(numbers.length).toBeGreaterThan(0);
-  for (const number of numbers) {
-    expect(number.capGroupId).toBe(enemyId);
-    expect(number.color).toBe(palette.enemyHitNumber.fill);
-    expect(number.text).toMatch(/^-\d+$/);
-    expect(number.textWorldY).toBeLessThan(number.anchorWorldY);
+    "src/game/phaser/presentation.ts",
+    "presentation",
+  )) as { hitNumbers: { maxPerEntity: number } };
+  const maxPerEntity = cap.hitNumbers.maxPerEntity;
+  const pixelsPerTile = (await sourceExport(
+    page,
+    "src/game/phaser/presentation.ts",
+    "pixelsPerTile",
+  )) as number;
+  let sawNumber = false;
+  // Enemies can die (or others spawn) while numbers fade; keep each enemy's last seen world y.
+  const enemyWorldY = new Map<string | number, number>();
+  const mostByGroup = new Map<string | number, number>();
+  // Step a long window (about 6 s) so many numbers come and go; the weapon sums
+  // damage per 0.25 s interval and numbers live 0.9 s, so the cap may not bind.
+  for (let frame = 0; frame < 360; frame++) {
+    await page.clock.runFor(controlledFrameMilliseconds);
+    const view = await inspect(page);
+    for (const e of view.enemies)
+      enemyWorldY.set(e.id, e.positionTiles.y * pixelsPerTile);
+    const numbers = view.hitNumbers.filter((n) => n.shardId === null);
+    const counts = new Map<string | number, number>();
+    for (const number of numbers) {
+      sawNumber = true;
+      counts.set(number.capGroupId, (counts.get(number.capGroupId) ?? 0) + 1);
+      expect(number.color).toBe(palette.enemyHitNumber.fill);
+      expect(number.text).toMatch(/^-\d+$/);
+      // Screen y grows downward: above the enemy means a smaller world y than
+      // the enemy's own position (tiles converted with the same pixelsPerTile).
+      expect(number.textWorldY).toBeLessThan(
+        enemyWorldY.get(number.capGroupId)!,
+      );
+    }
+    for (const [group, count] of counts) {
+      expect(count).toBeLessThanOrEqual(maxPerEntity);
+      mostByGroup.set(group, Math.max(mostByGroup.get(group) ?? 0, count));
+    }
   }
+  expect(mostByGroup.has(enemyId)).toBe(true);
+  expect(sawNumber).toBe(true);
 });
 
 test("real Phaser shards reverse under god mode in the smaller arena", async ({
