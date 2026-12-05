@@ -1,0 +1,51 @@
+# Phase 118: Deterministic Pixel Reads And A Flake Guard
+
+> Step prompts and execution records for phase 118 of [plan V37](../plan-v37.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 118.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-118.md` and replace the phase's line in the plan file with a one-sentence outcome.
+
+### Step 118.1 - Confirm The Cause And Scope The Pixel Reads
+
+Status: pending. Dependencies: none.
+
+**Implementation prompt**
+
+Traces to D-37-2, D-37-3, D-37-4, D-37-5. First confirm the root cause: reproduce the failure locally (for example `--repeat-each` on the 1440px case) and record what `barTop` matched when the gap was negative. If the cause is the enemy bar, fix per D-37-2. If it is something else, fix inside the test per D-37-3 and record the real cause in the plan's Confirmed Design. Add one helper in `app/tests/` that reads pixels for a given rectangle only (the only file that may call `getImageData`). Rewrite the `barGap` measurement to scan only the player's body and bar band, and migrate the other two whole-canvas `getImageData` scans in `app.spec.ts` to the helper. Do not change any bound (`>= 5`, `<= 7`, body size 39-41) and do not change game code.
+
+**Focused checks**
+
+Run the 1440px and 390px cases of the spec with `--repeat-each` (choose a count large enough to have failed before the fix, at least 20) and record the pass count. Run the two migrated specs once.
+
+**Acceptance**
+
+The repeated run passes at both widths, no bound is loosened, and `app.spec.ts` no longer calls `getImageData` directly.
+
+### Step 118.2 - Unit Assertion On The Player's Bar Gap
+
+Status: pending. Dependencies: none.
+
+**Implementation prompt**
+
+Traces to D-37-1. In `app/src/game/phaser/health-bar.test.ts`, add a failing-first test asserting that the player's bar layout places the bar the specified number of pixels below the player's body, using the named constants the layout already uses (no new literal). If an equivalent assertion already exists, strengthen it only if it does not state the gap, and record that in the execution record.
+
+**Focused checks**
+
+`npx vitest run src/game/phaser/health-bar.test.ts`; `npx tsc -b`.
+
+**Acceptance**
+
+The test fails if the gap constant or the layout changes, and passes on the current layout.
+
+### Step 118.3 - Lint Against Raw Pixel Scans And Fixed Waits
+
+Status: pending. Dependencies: 118.1, 118.2.
+
+**Implementation prompt**
+
+Traces to D-37-7, D-37-8, D-37-9, D-37-10. Add a script in `app/lint/` (with its own test, following `test-drift.js` and `test-strictness.js`) that scans `app/tests/*.spec.ts` and fails on `getImageData` and on `waitForTimeout`. The helper from step 118.1 is the only file exempt from the `getImageData` ban. Write the failing test first with a sample containing each banned call. Replace the seven existing `waitForTimeout` calls in `app.spec.ts` with condition-based waits (polling `inspect`, the existing animation-frame wait). Where a fixed sampling interval is intrinsic to what a test measures and cannot become a condition, mark this step `blocked` with the call and its reason instead of adding an exemption. Add a section to `docs/quality-gates.md` (Catches / Run, like the others) describing the guard and recording the root cause of the SAFE-44 flake, and record the same in plan V37's Confirmed Design.
+
+**Focused checks**
+
+`npx vitest run lint/<new test>`; run each spec that lost a `waitForTimeout` once; `npx tsc -b`.
+
+**Acceptance**
+
+The lint passes on the repository and fails on a sample with either banned call. `npm run verify` passes. The `verifier` runs the full non-soak browser suite. `docs/quality-gates.md` has the new section.
