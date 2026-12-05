@@ -74,7 +74,7 @@ Review gates:
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
 | 119 | Simulation Damage Events | complete | none |
-| 120 | Enemy Numbers From Events | pending | 119 |
+| 120 | Enemy Numbers From Events | complete | 119 |
 
 ## Phase 119: Simulation Damage Events
 
@@ -87,5 +87,5 @@ Steps live in [phase 119](plan/phase-119.md).
 
 Steps live in [phase 120](plan/phase-120.md).
 
-- Step 120.1 - Rebuild Enemy Damage Windows On Events: pending. Dependencies: 119.1.
-- Step 120.2 - Browser Specs And Final Verification: pending. Dependencies: 120.1.
+- Step 120.1 - Rebuild Enemy Damage Windows On Events: complete. Dependencies: 119.1.
+- Step 120.2 - Browser Specs And Final Verification: complete. Dependencies: 120.1.
