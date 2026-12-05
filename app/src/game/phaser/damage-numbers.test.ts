@@ -6,6 +6,14 @@ import {
   hitboxXRangeTiles,
 } from "./damage-numbers";
 
+const origin = { x: 3, y: 4 };
+const spawn = <T>(capGroupId: string | number, payload: T) => ({
+  capGroupId,
+  positionTiles: origin,
+  bottomTiles: 0.5,
+  range: wide,
+  payload,
+});
 const wide = { minTiles: -0.5, maxTiles: 0.5 };
 const policy = {
   lifetimeSeconds: 0.9,
@@ -81,8 +89,8 @@ describe("damage numbers", () => {
       policy,
       () => {},
     );
-    const a = field.add("e1", wide, "a");
-    const b = field.add("e1", wide, "b");
+    const a = field.add(spawn("e1", "a"));
+    const b = field.add(spawn("e1", "b"));
     expect(a.offsetXTiles).toBe(-0.25);
     expect(b.offsetXTiles).toBe(0.25);
   });
@@ -94,13 +102,36 @@ describe("damage numbers", () => {
       policy,
       (t) => destroyed.push(t),
     );
-    for (let i = 0; i < 16; i += 1) field.add("a", wide, `a${i}`);
-    field.add("b", wide, "b0");
+    for (let i = 0; i < 16; i += 1) field.add(spawn("a", `a${i}`));
+    field.add(spawn("b", "b0"));
     expect(field.entries).toHaveLength(17);
-    field.add("a", wide, "a16");
+    field.add(spawn("a", "a16"));
     expect(destroyed).toEqual(["a0"]);
-    expect(field.entries.filter((e) => e.key === "a")).toHaveLength(16);
+    expect(field.entries.filter((e) => e.capGroupId === "a")).toHaveLength(16);
     expect(field.entries.some((e) => e.payload === "b0")).toBe(true);
+  });
+
+  it("fixes position and bottom at creation and holds no entity reference", () => {
+    const field = new DamageNumberField<string>(
+      () => 0.5,
+      policy,
+      () => {},
+    );
+    const source = { x: 3, y: 4 };
+    const entry = field.add({ ...spawn("a", "x"), positionTiles: source });
+    source.x = 99;
+    field.age(0.5);
+    expect(entry.positionTiles).toEqual({ x: 3, y: 4 });
+    expect(entry.bottomTiles).toBe(0.5);
+    expect(entry.offsetXTiles).toBe(0);
+    expect(Object.keys(entry).sort()).toEqual([
+      "ageSeconds",
+      "bottomTiles",
+      "capGroupId",
+      "offsetXTiles",
+      "payload",
+      "positionTiles",
+    ]);
   });
 
   it("ages out numbers and clears all", () => {
@@ -110,9 +141,9 @@ describe("damage numbers", () => {
       policy,
       (t) => destroyed.push(t),
     );
-    field.add("a", wide, "x");
+    field.add(spawn("a", "x"));
     field.age(0.5);
-    field.add("b", wide, "y");
+    field.add(spawn("b", "y"));
     field.age(0.5);
     expect(destroyed).toEqual(["x"]);
     field.clear();

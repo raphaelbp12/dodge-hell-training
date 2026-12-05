@@ -4,15 +4,34 @@ export interface DamageNumberPolicy {
   lifetimeSeconds: number;
   riseCssPixels: number;
   gapCssPixels: number;
-  /** Visible numbers kept per entity key (D-36-9). */
+  /** Visible numbers kept per cap group (D-36-9). */
   maxPerEntity: number;
 }
 
+export interface TilePoint {
+  x: number;
+  y: number;
+}
+
+/** A number is fixed where it was created and only rises with age; it holds no entity reference. */
 export interface DamageNumberEntry<T> {
-  key: string | number;
+  /** Opaque id used only for the per-group cap (D-36-9), never for placement or lookup. */
+  capGroupId: string | number;
   ageSeconds: number;
-  /** X offset from the entity's X in tiles, within its hitbox X extent (D-36-3). */
+  /** World position at creation, in tiles. */
+  positionTiles: TilePoint;
+  /** Bottom of the source hitbox at creation, in tiles below the position. */
+  bottomTiles: number;
+  /** X offset from the creation X in tiles, drawn once inside the hitbox X extent (D-36-3). */
   offsetXTiles: number;
+  payload: T;
+}
+
+export interface DamageNumberSpawn<T> {
+  capGroupId: string | number;
+  positionTiles: TilePoint;
+  bottomTiles: number;
+  range: HitboxXRange;
   payload: T;
 }
 
@@ -65,21 +84,21 @@ export class DamageNumberField<T> {
     this.destroy = destroy;
   }
 
-  add(
-    key: string | number,
-    range: HitboxXRange,
-    payload: T,
-  ): DamageNumberEntry<T> {
-    const own = this.entries.filter((entry) => entry.key === key);
+  add(spawn: DamageNumberSpawn<T>): DamageNumberEntry<T> {
+    const own = this.entries.filter(
+      (entry) => entry.capGroupId === spawn.capGroupId,
+    );
     for (let i = 0; i <= own.length - this.policy.maxPerEntity; i += 1) {
       this.destroy(own[i]!.payload);
       this.entries.splice(this.entries.indexOf(own[i]!), 1);
     }
     const entry = {
-      key,
+      capGroupId: spawn.capGroupId,
       ageSeconds: 0,
-      offsetXTiles: damageNumberOffsetXTiles(this.random, range),
-      payload,
+      positionTiles: { x: spawn.positionTiles.x, y: spawn.positionTiles.y },
+      bottomTiles: spawn.bottomTiles,
+      offsetXTiles: damageNumberOffsetXTiles(this.random, spawn.range),
+      payload: spawn.payload,
     };
     this.entries.push(entry);
     return entry;
