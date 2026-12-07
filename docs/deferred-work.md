@@ -517,6 +517,46 @@ Rules for this register:
 
 **Fidelity gap this leaves.** An enemy's heal is silent; only its health bar shows it.
 
+### D52 - A Survive-For-N-Seconds Goal, Exits And Camera Zoom
+
+**What.** A goal that clears an encounter once the player has survived a set time, optional further time goals, an exit the player must reach afterwards, and a camera that zooms in after a set time to raise the difficulty.
+
+**Why deferred.** Plan V40 (DC-V40-18) makes Loom endless, with the time survived as the result, because that needs no new win rule. An encounter is still cleared only by killing its primary monster.
+
+**Blocked on.** The user wanting an encounter with nothing to kill to have a win state, and the goal times for it.
+
+**Fidelity gap this leaves.** None to ROTMG. Loom can never be won, only survived for longer.
+
+### D53 - Difficulty Presets
+
+**What.** Named difficulty levels that scale an encounter's values, for example bullet speed and damage, from one baseline.
+
+**Why deferred.** Plan V40 (DC-V40-5) authors one set of values. A preset system is a new layer across every encounter and would split each encounter's attempt history by difficulty.
+
+**Blocked on.** The user asking for an easier or harder version of an encounter, and a decision on how presets and `rulesVersion` interact.
+
+**Fidelity gap this leaves.** None. Every player plays the same values.
+
+### D54 - Enemy Art
+
+**What.** A drawn look for enemies, in place of the body outline in the entity colour that every enemy uses today.
+
+**Why deferred.** Plan V40 (DC-V40-20) keeps today's look for Loom's core, shuttles and posts. Enemy art is a new art system, and Loom's three kinds of emitter are told apart by size and position.
+
+**Blocked on.** Emitters that players cannot tell apart, or the user asking for enemy art. D24 covers the player's own sprite.
+
+**Fidelity gap this leaves.** None to gameplay. Loom's emitters look like plain outlines.
+
+### D55 - Loom Value Tuning After Play-Testing
+
+**What.** A pass over Loom's values (speeds, damage, cooldowns, the ramp, track sizes, emitter counts and the arena size) after the user has played it.
+
+**Why deferred.** Plan V40 (DC-V40-4) approves the Loom Value Sheet as placeholders: the values were proposed before anyone could play the encounter. The user asked to note that these decisions may be revisited.
+
+**Blocked on.** Phase 124 being implemented and the user playing Loom. Each changed value is a new user decision and a `rulesVersion` bump.
+
+**Fidelity gap this leaves.** None; Loom claims no fidelity. Its difficulty is untested until then.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.
