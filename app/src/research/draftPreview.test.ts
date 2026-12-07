@@ -10,7 +10,8 @@ import {
 } from "../game/config/encounter";
 import { effectiveMarkPeriods } from "../game/simulation/test-support";
 import { advanceSimulation, createSimulation, setDebugSettings } from "../game/simulation/simulation";
-import { previewAt, previewVolleysOf } from "./draftPreview";
+import { previewAt, previewVolleysOf, projectilesOfVolley } from "./draftPreview";
+import { scatterDrawsFor } from "./previewModel";
 import type { AttackTrack, Mark, SegmentWindow, StudyV6 } from "./study";
 import { trackMarksOf } from "./trackMarks";
 
@@ -44,6 +45,42 @@ const window = (startSeconds: number, endSeconds: number, telegraphSeconds = 1):
 });
 const timesOf = (entries: ReturnType<typeof previewVolleysOf>) =>
   entries.map((entry) => Math.round(entry.volley.timeSeconds * 1000) / 1000);
+
+// Study-parity P08 (2026-12-07): scatter is drawn from the game's generator,
+// seeded by the volley's place in the study, never as an even fan.
+describe("projectilesOfVolley: scatter", () => {
+  const scatter = attackSpecFromAuthored({
+    ...attack,
+    pattern: { kind: "scatter", shots: 4, coneDegrees: 90, aim: "fixed", fixedBearingDegrees: 0, emitterRadiusTiles: 0 },
+  });
+  const bearingsOf = (tagIndex: number, burstIndex: number, volleyIndex: number) =>
+    projectilesOfVolley({
+      attack: scatter,
+      projectile: queen.projectiles[bullet],
+      volley: { timeSeconds: 10, burstIndex, volleyIndex },
+      ageSeconds: 0,
+      epochSeconds: 10,
+      emitterTiles: { x: 0, y: 0 },
+      playerTiles: { x: 1, y: 0 },
+      headingRadians: 0,
+      tagIndex,
+    }).projectiles.map((projectile) => projectile.orientationRadians);
+
+  test("a volley redraws the same shots, each from the seed of its track, burst and shot", () => {
+    const bearings = bearingsOf(2, 3, 1);
+    expect(bearingsOf(2, 3, 1)).toEqual(bearings);
+    const draws = scatterDrawsFor(scatter.pattern, (2 * 1_000_003 + 3) * 1009 + 1);
+    expect(bearings).toHaveLength(4);
+    bearings.forEach((bearing, shot) => expect(bearing).toBeCloseTo((draws[shot] - 0.5) * (Math.PI / 2), 12));
+  });
+
+  test("another track, burst or shot draws other shots", () => {
+    const bearings = bearingsOf(2, 3, 1);
+    expect(bearingsOf(3, 3, 1)).not.toEqual(bearings);
+    expect(bearingsOf(2, 4, 1)).not.toEqual(bearings);
+    expect(bearingsOf(2, 3, 2)).not.toEqual(bearings);
+  });
+});
 
 describe("previewVolleysOf (plan V23 step 99.1)", () => {
   const windows = [window(10, 20), window(30, 40)];

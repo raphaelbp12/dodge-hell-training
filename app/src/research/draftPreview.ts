@@ -6,7 +6,6 @@
  */
 import {
   attackSpecFromAuthored,
-  degreesToRadians,
   type AttackSpec,
   type EncounterConfig,
   type ProjectileSpec,
@@ -15,15 +14,15 @@ import type { Vector2 } from "../game/models";
 import { BOMB_EXPLOSION_FRAME_SECONDS } from "../game/phaser/appearance-pixels";
 import { resolveBombDestination } from "../game/simulation/bombs";
 import { markedVolleysBetween } from "../game/simulation/marks";
-import { resolveBearings } from "../game/simulation/patterns";
+import { resolveBearings, ringPhaseRadiansAt, shotSpawnTiles } from "../game/simulation/patterns";
 import { measuredRangeTilesOf, measuredTravelSeconds } from "./studyExport";
 import { windowAt, windowsForTrack, type AttackTrack, type SegmentWindow, type StudyV6 } from "./study";
 import { trackMarksOf, trackWindowsOf } from "./trackMarks";
 import {
   drawnLifetimeSeconds,
   emitterTilesOf,
-  evenDrawsFor,
   poseAtAge,
+  scatterDrawsFor,
   type PreviewDetonation,
   type PreviewFrame,
   type PreviewProjectile,
@@ -36,6 +35,10 @@ export type DraftVolley = Readonly<{
   /** The shot inside the burst, the game's `volleyIndexInBurst`. */
   volleyIndex: number;
 }>;
+
+/** Primes that keep a volley's scatter seed distinct from its neighbours' in a track and across tracks. */
+const SCATTER_SEED_TRACK_STRIDE = 1_000_003;
+const SCATTER_SEED_BURST_STRIDE = 1009;
 
 /** How long a projectile's shot stays drawn: flight, plus a bomb's explosion. */
 function explosionSecondsOf(projectile: ProjectileSpec): number {
@@ -89,20 +92,19 @@ export function projectilesOfVolley(input: {
     enemyHeadingRadians: headingRadians,
     ringPhaseRadians:
       pattern.kind === "ring"
-        ? pattern.initialPhaseRadians +
-          degreesToRadians(pattern.clockwiseDegreesPerSecond) *
-            (volley.timeSeconds - epochSeconds)
+        ? ringPhaseRadiansAt(pattern, pattern.initialPhaseRadians, volley.timeSeconds - epochSeconds)
         : 0,
     volleyIndexInBurst: volley.volleyIndex,
     burstsFired: volley.burstIndex,
     secondsSinceEpoch: sinceEpochSeconds,
-    drawnUnitRandoms: evenDrawsFor(pattern),
+    // Seeded by the volley's place in the study, so every frame redraws the same shots.
+    drawnUnitRandoms: scatterDrawsFor(
+      pattern,
+      (tagIndex * SCATTER_SEED_TRACK_STRIDE + volley.burstIndex) * SCATTER_SEED_BURST_STRIDE + volley.volleyIndex,
+    ),
   });
   for (const bearing of bearings) {
-    const spawnTiles = {
-      x: emitterTiles.x + Math.cos(bearing.bearingRadians) * bearing.emitterRadiusTiles,
-      y: emitterTiles.y + Math.sin(bearing.bearingRadians) * bearing.emitterRadiusTiles,
-    };
+    const spawnTiles = shotSpawnTiles(emitterTiles, bearing);
     const pose = poseAtAge(
       projectile,
       spawnTiles,
@@ -150,7 +152,7 @@ export type TimelinePreviewInput = Readonly<{
  * Plan V23 Q14: a bomb track fires its measured variant, so its measured
  * flight time and range replace the catalog's, as export writes them.
  */
-function withMeasuredBomb(projectile: ProjectileSpec, track: AttackTrack): ProjectileSpec {
+export function withMeasuredBomb(projectile: ProjectileSpec, track: AttackTrack): ProjectileSpec {
   if (projectile.type !== "bomb") return projectile;
   const travelSeconds = measuredTravelSeconds(track);
   const rangeTiles = track.attack.target === "player" ? null : measuredRangeTilesOf(track);

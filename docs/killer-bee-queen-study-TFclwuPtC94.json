@@ -2417,9 +2417,9 @@
           "initialPhaseDegrees": 0,
           "clockwiseDegreesPerSecond": 0,
           "armPattern": {
-            "kind": "scatter",
+            "kind": "spread",
             "shots": 4,
-            "coneDegrees": 30
+            "arcDegrees": 22.5
           }
         },
         "cadence": {
@@ -3755,9 +3755,9 @@
           "initialPhaseDegrees": 0,
           "clockwiseDegreesPerSecond": 0,
           "armPattern": {
-            "kind": "scatter",
+            "kind": "spread",
             "shots": 1,
-            "coneDegrees": 30
+            "arcDegrees": 0
           }
         },
         "cadence": {
@@ -3796,9 +3796,9 @@
           "initialPhaseDegrees": 10,
           "clockwiseDegreesPerSecond": 0,
           "armPattern": {
-            "kind": "scatter",
+            "kind": "spread",
             "shots": 3,
-            "coneDegrees": 30
+            "arcDegrees": 20
           }
         },
         "cadence": {
@@ -3841,9 +3841,9 @@
           "initialPhaseDegrees": 20,
           "clockwiseDegreesPerSecond": 0,
           "armPattern": {
-            "kind": "scatter",
+            "kind": "spread",
             "shots": 5,
-            "coneDegrees": 50
+            "arcDegrees": 40
           }
         },
         "cadence": {
@@ -3882,9 +3882,9 @@
           "initialPhaseDegrees": 30,
           "clockwiseDegreesPerSecond": 0,
           "armPattern": {
-            "kind": "scatter",
+            "kind": "spread",
             "shots": 7,
-            "coneDegrees": 70
+            "arcDegrees": 60
           }
         },
         "cadence": {
@@ -3923,9 +3923,9 @@
           "initialPhaseDegrees": 40,
           "clockwiseDegreesPerSecond": 0,
           "armPattern": {
-            "kind": "scatter",
+            "kind": "spread",
             "shots": 9,
-            "coneDegrees": 90
+            "arcDegrees": 80
           }
         },
         "cadence": {
@@ -3964,9 +3964,9 @@
           "initialPhaseDegrees": 0,
           "clockwiseDegreesPerSecond": 30,
           "armPattern": {
-            "kind": "scatter",
+            "kind": "spread",
             "shots": 10,
-            "coneDegrees": 100
+            "arcDegrees": 90
           }
         },
         "cadence": {

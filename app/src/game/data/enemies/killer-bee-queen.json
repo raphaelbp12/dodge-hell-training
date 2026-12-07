@@ -1769,9 +1769,9 @@
                 "initialPhaseDegrees": 0,
                 "clockwiseDegreesPerSecond": 0,
                 "armPattern": {
-                  "kind": "scatter",
+                  "kind": "spread",
                   "shots": 4,
-                  "coneDegrees": 30
+                  "arcDegrees": 22.5
                 }
               },
               "marks": {
@@ -1853,7 +1853,7 @@
     },
     {
       "id": "phase-6-nests",
-      "comment": "Source: at 25% HP she returns to the centre, flashing red, invulnerable for the sourced 29 seconds while 3 Nests spawn (K08: no health cost, so phase 7 re-enters at the same 25%). Step 23.8: the three Nests, one per colour, despawnOnExit false so they survive into phase 7. The solo-nest video study (docs/killer-bee-queen-study-TFclwuPtC94.json, approved by the user as correct on 2026-11-18) adds six 2-arm machine-gun rings firing 1, 3, 5, 7, 9 and 10 scattered shots per arm. Plan V23: each ring fires only the volleys the study marks, at their times from the phase's entry, so the machine gun escalates as the video shows; the earlier 2-arm stinger machinegun has no marked volley and is dropped (Q16). The telegraph, invulnerable time and exitAfterSeconds are the study's measured values.",
+      "comment": "Source: at 25% HP she returns to the centre, flashing red, invulnerable for the sourced 29 seconds while 3 Nests spawn (K08: no health cost, so phase 7 re-enters at the same 25%). Step 23.8: the three Nests, one per colour, despawnOnExit false so they survive into phase 7. The solo-nest video study (docs/killer-bee-queen-study-TFclwuPtC94.json, approved by the user as correct on 2026-11-18) adds six 2-arm machine-gun rings firing 1, 3, 5, 7, 9 and 10 shots per arm, spread evenly as the study's preview draws them (docs/study-parity-plan.md P08, user decision 2026-12-07). Plan V23: each ring fires only the volleys the study marks, at their times from the phase's entry, so the machine gun escalates as the video shows; the earlier 2-arm stinger machinegun has no marked volley and is dropped (Q16). The telegraph, invulnerable time and exitAfterSeconds are the study's measured values.",
       "enterAtHpFraction": 0.25,
       "exitAfterSeconds": 33.133,
       "telegraphSeconds": 4.067,
@@ -1877,9 +1877,9 @@
             "initialPhaseDegrees": 0,
             "clockwiseDegreesPerSecond": 0,
             "armPattern": {
-              "kind": "scatter",
+              "kind": "spread",
               "shots": 1,
-              "coneDegrees": 30
+              "arcDegrees": 0
             }
           },
           "marks": {
@@ -1904,9 +1904,9 @@
             "initialPhaseDegrees": 10,
             "clockwiseDegreesPerSecond": 0,
             "armPattern": {
-              "kind": "scatter",
+              "kind": "spread",
               "shots": 3,
-              "coneDegrees": 30
+              "arcDegrees": 20
             }
           },
           "marks": {
@@ -1934,9 +1934,9 @@
             "initialPhaseDegrees": 20,
             "clockwiseDegreesPerSecond": 0,
             "armPattern": {
-              "kind": "scatter",
+              "kind": "spread",
               "shots": 5,
-              "coneDegrees": 50
+              "arcDegrees": 40
             }
           },
           "marks": {
@@ -1961,9 +1961,9 @@
             "initialPhaseDegrees": 30,
             "clockwiseDegreesPerSecond": 0,
             "armPattern": {
-              "kind": "scatter",
+              "kind": "spread",
               "shots": 7,
-              "coneDegrees": 70
+              "arcDegrees": 60
             }
           },
           "marks": {
@@ -1988,9 +1988,9 @@
             "initialPhaseDegrees": 40,
             "clockwiseDegreesPerSecond": 0,
             "armPattern": {
-              "kind": "scatter",
+              "kind": "spread",
               "shots": 9,
-              "coneDegrees": 90
+              "arcDegrees": 80
             }
           },
           "marks": {
@@ -2015,9 +2015,9 @@
             "initialPhaseDegrees": 0,
             "clockwiseDegreesPerSecond": 30,
             "armPattern": {
-              "kind": "scatter",
+              "kind": "spread",
               "shots": 10,
-              "coneDegrees": 100
+              "arcDegrees": 90
             }
           },
           "marks": {
