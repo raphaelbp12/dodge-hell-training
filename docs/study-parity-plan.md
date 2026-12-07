@@ -89,6 +89,30 @@ These change when attacks fire, but no test covers them yet:
 - **Unobserved segments.** The blue sub-phases of phases 2 and 5 never appear in this video. Their 8 tracks ship authored values that no measurement supports.
 - **Tracks with no marks.** 22 tracks have no marks, but the game fires them. The Observed preview draws nothing for them. In phase 6 this includes `stinger-machinegun`, which fires every 0.1 s for the whole phase.
 
+### P08 - Scatter is random in the game and even in the preview (2026-12-07, resolved)
+
+Found by the first version of `app/src/research/study-game-shot-parity.test.ts`, which drilled phase 6 in god mode with seed 1 and compared each marked volley's shots with the preview's. The step a volley fires on, its shot count, the Queen's position and each arm's bearing all agreed. The bearing of each shot inside its arm's cone did not, on all 143 volleys:
+
+- **Cause.** The preview passes `resolveBearings` evenly spaced draws, `(i + 0.5) / shots` (plan V14 M09). The game passes draws from its seeded generator (K11). Every phase 6 track is a 2-arm ring with a `scatter` arm, so every shot is affected. "Not in this plan" below excluded this difference; the user reported it as a defect on 2026-12-07.
+- **Counterexample, first volley** (`machine-gun`, step 245, 4.083 s after entry): the preview draws bearings 0 and 180 degrees; the game fires 352.1 and 183.7.
+- **Counterexample, first 10-shot volley** (`machine-gun-10-shots`, step 365): the preview draws each arm as 10 shots exactly 10 degrees apart. The game's first arm fires at 25.9, 26.5, 53.8, 62.6, 69.9, 81.6, 88.4, 90.4, 93.5 and 95.3 degrees. Across the phase, about 19% of the gaps between neighbouring shots of an arm are under 2 degrees and about 10% are over 20.
+- **Control.** The test replaced each scatter arm with a `spread` arm of the same `shots` and an arc of `coneDegrees * (shots - 1) / shots`, which is the preview's fan. The game then fired every shot within 1 degree of the preview's bearing, so nothing else separated the two in this phase.
+- **Whole fight.** The test was then widened to one continuous, undrilled fight with the Nests and minions alive, comparing every shot of all 46 exported tracks: spawn point, bearing, speed, lifetime and a bomb's landing point, with the preview given the Queen's and the player's positions from the game. 39 tracks matched on every shot. The 7 that did not were the 7 marked scatter tracks: the six phase 6 machine-gun rings and phase 5 yellow `yellow-glaive-ring`.
+
+**Decision (user, 2026-12-07): the game must show what the preview shows; the Queen's walking and the minions are respected, only the shots are compared.** Two changes follow:
+
+1. **The seven marked scatter arms are authored as `spread`** in the committed study and in the Queen's file, each with its `shots` unchanged and an arc of `coneDegrees * (shots - 1) / shots`: 1 shot 0, 3 shots 20, 4 shots 22.5, 5 shots 40, 7 shots 60, 9 shots 80 and 10 shots 90 degrees. The preview draws exactly what it drew before, and the game now fires it. Rules version `killer-bee-queen-nest-paladin-v19`, with its fingerprint (plan V22 A12).
+2. **The preview draws scatter from the game's generator** (`scatterDrawsFor`), seeded by the volley's track, burst and shot so a frame redraws the same shots. This reverses plan V14 M09. A scatter track now looks random while it is tagged, as it does in the game, so it can no longer be mistaken for a spread.
+
+Two guards were added the same day, at the user's request, so the two sides cannot drift apart again unnoticed:
+
+3. **One rule for a ring's phase and a shot's spawn point.** `ringPhaseRadiansAt` and `shotSpawnTiles` in `patterns.ts` are called by both the game's attack clock and the preview, which each computed them separately before. The game's arithmetic is unchanged, so its results are bit-identical.
+4. **Every committed study must be compared.** The whole-fight test fails when `docs/` holds a `*-study-*.json` it does not play. Its fight paces only an encounter's primary enemy, so a minion's study needs a fight of its own before it can be committed.
+
+The whole-fight test passes on all 46 tracks and stays as the guard. A scatter shot is random on both sides, so the test cannot pair them and refuses an exported scatter track; the two scatter attacks left in the Queen's file are in the blue sub-phases the video never shows, which have no marks and export nothing.
+
+Not covered: the fight is played with the player standing still, on seed 1, and each track is compared over its first study window only. Later cycles (plan V30) and the sub-phase order (decision 3 below) are outside it. The minions' own shots are not in the Queen's study and are not compared.
+
 ## Decisions (user, 2026-11-19)
 
 1. **Schedule (P04, P05): both, per track.** An attack keeps its periodic cadence plus an optional `cadence.stopAfterSeconds`, counted from the epoch and exported from the track's end mark. A track whose periodic fit misses its marks by more than the parity tolerance (about two frames) exports an explicit `cadence.volleyOffsetsSeconds` instead: the volley times after the epoch, taken from the marks, replacing the periodic fields. This is a gameplay schema change that needs a `rulesVersion` bump and a new rules fingerprint (plan V22 A12).
@@ -125,7 +149,7 @@ Remove the duplicate marks, resolve `target-white-bomb` and the pre-epoch marks 
 
 ## Not in this plan
 
-Monster positioning and movement; the order of attacks inside one volley; scatter randomness, which the preview draws evenly and the game draws from its generator; and projectile motion, which an existing preview test already shares with the game.
+Monster positioning and movement; the order of attacks inside one volley; scatter randomness, which the preview draws evenly and the game draws from its generator (taken up later as P08); and projectile motion, which an existing preview test already shares with the game.
 
 ## Risks
 
