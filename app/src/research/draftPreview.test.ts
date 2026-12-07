@@ -53,11 +53,11 @@ describe("projectilesOfVolley: scatter", () => {
     ...attack,
     pattern: { kind: "scatter", shots: 4, coneDegrees: 90, aim: "fixed", fixedBearingDegrees: 0, emitterRadiusTiles: 0 },
   });
-  const bearingsOf = (tagIndex: number, burstIndex: number, volleyIndex: number) =>
+  const bearingsOf = (tagIndex: number, timeSeconds: number, volleyIndex: number) =>
     projectilesOfVolley({
       attack: scatter,
       projectile: queen.projectiles[bullet],
-      volley: { timeSeconds: 10, burstIndex, volleyIndex },
+      volley: { timeSeconds, burstIndex: 3, volleyIndex },
       ageSeconds: 0,
       epochSeconds: 10,
       emitterTiles: { x: 0, y: 0 },
@@ -66,19 +66,20 @@ describe("projectilesOfVolley: scatter", () => {
       tagIndex,
     }).projectiles.map((projectile) => projectile.orientationRadians);
 
-  test("a volley redraws the same shots, each from the seed of its track, burst and shot", () => {
-    const bearings = bearingsOf(2, 3, 1);
-    expect(bearingsOf(2, 3, 1)).toEqual(bearings);
-    const draws = scatterDrawsFor(scatter.pattern, (2 * 1_000_003 + 3) * 1009 + 1);
+  test("a volley redraws the same shots, each from the seed of its track, time and shot", () => {
+    const bearings = bearingsOf(2, 10, 1);
+    expect(bearingsOf(2, 10, 1)).toEqual(bearings);
+    const draws = scatterDrawsFor(scatter.pattern, (2 * 10_000_019 + 10_000) * 1009 + 1);
     expect(bearings).toHaveLength(4);
     bearings.forEach((bearing, shot) => expect(bearing).toBeCloseTo((draws[shot] - 0.5) * (Math.PI / 2), 12));
   });
 
-  test("another track, burst or shot draws other shots", () => {
-    const bearings = bearingsOf(2, 3, 1);
-    expect(bearingsOf(3, 3, 1)).not.toEqual(bearings);
-    expect(bearingsOf(2, 4, 1)).not.toEqual(bearings);
-    expect(bearingsOf(2, 3, 2)).not.toEqual(bearings);
+  // PR #75 review: a repeat cycle restarts burstIndex, so the time must tell windows apart.
+  test("another track, time or shot draws other shots, so each window of a track draws its own", () => {
+    const bearings = bearingsOf(2, 10, 1);
+    expect(bearingsOf(3, 10, 1)).not.toEqual(bearings);
+    expect(bearingsOf(2, 40, 1)).not.toEqual(bearings);
+    expect(bearingsOf(2, 10, 2)).not.toEqual(bearings);
   });
 });
 
