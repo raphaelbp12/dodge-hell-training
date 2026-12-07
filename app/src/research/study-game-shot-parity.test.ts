@@ -15,7 +15,7 @@ import { AUTHORED_MONSTER_FILES } from "../game/config/data";
 import { DEFAULT_DEBUG_SETTINGS } from "../game/config/debug";
 import { attackSpecFromAuthored, encounterConfigOf, primaryArchetype } from "../game/config/encounter";
 import type { Vector2 } from "../game/models";
-import { scatterDrawCount } from "../game/simulation/patterns";
+import { scatterDrawCount, shotSpawnTiles } from "../game/simulation/patterns";
 import { activeAttacks } from "../game/simulation/phases";
 import { resolveShardLifetime } from "../game/simulation/projectiles";
 import { advanceSimulation, createSimulation, setDebugSettings } from "../game/simulation/simulation";
@@ -193,34 +193,70 @@ const sameShot = (drawn: Shot, fired: Shot) =>
   (drawn.landsAtTiles === null ||
     distanceTiles(drawn.landsAtTiles, fired.landsAtTiles!) <= LANDING_TOLERANCE_TILES);
 
-type Miss = Readonly<{ offsetSeconds: number; drawn: Shot; fired: readonly Shot[] }>;
+/** A drawn shot the game did not fire; `drawn` is null when the volley was due after the fight stopped. */
+type Miss = Readonly<{ offsetSeconds: number; tick: number; drawn: Shot | null; fired: readonly Shot[] }>;
+
+type Comparison = Readonly<{
+  byTrack: ReadonlyMap<string, Readonly<{ drawn: number; misses: readonly Miss[] }>>;
+  /** Queen shots fired on a compared step that no drawn shot answered. */
+  extra: readonly Readonly<{ tick: number; shot: Shot }>[];
+}>;
+
+const queenRadiiTiles = new Set(
+  archetype.phases
+    .flatMap((phase) => [...phase.attacks, ...(phase.subPhases ?? []).flatMap((sub) => sub.attacks)])
+    .map((attack) => attack.pattern.emitterRadiusTiles),
+);
+
+/** Whether `shot` left the Queen as `step` has her: on some radius of hers, along its own bearing. */
+const firedByQueen = (shot: Shot, step: FightStep) =>
+  [...queenRadiiTiles].some(
+    (emitterRadiusTiles) =>
+      distanceTiles(
+        shotSpawnTiles(step.queenTiles, { bearingRadians: (shot.bearingDegrees * Math.PI) / 180, emitterRadiusTiles }),
+        shot.spawnTiles,
+      ) <= POSITION_TOLERANCE_TILES,
+  );
 
 /**
- * The shots the preview draws for `track`'s first window that the game did not
- * fire on the step the volley was due, each game shot answering one drawn shot.
+ * Pairs every shot the preview draws for each exported track's first window
+ * with a shot the game fired on the step the volley was due. One pool per step
+ * is shared by all tracks, so each game shot answers at most one drawn shot in
+ * the whole fight, and a Queen shot left unanswered on a compared step is extra.
  */
-function missedShots(fight: Fight, track: AttackTrack): Readonly<{ drawn: number; misses: Miss[] }> {
-  const window = firstWindowOf(track, windows)!;
-  const entered = fight.entrySeconds.get(keyOf(track));
-  if (entered === undefined) throw new Error(`The fight never entered ${keyOf(track)}.`);
-  const misses: Miss[] = [];
-  let drawn = 0;
+function compareFight(fight: Fight): Comparison {
   const unusedOf = new Map<number, Shot[]>();
-  for (const volley of previewVolleysOf(track, windows, window.endSeconds, spanOf(track) + 1)) {
-    const offsetSeconds = volley.volley.timeSeconds - window.startSeconds;
-    // A marked volley fires on the first step at or after its time.
-    const tick = Math.ceil((entered + offsetSeconds) / fixedStepSeconds - 1e-6);
-    const step = fight.steps[tick];
-    if (!unusedOf.has(tick)) unusedOf.set(tick, [...step.shots]);
-    const unused = unusedOf.get(tick)!;
-    for (const shot of previewShots(track, volley, step)) {
-      drawn++;
-      const index = unused.findIndex((fired) => sameShot(shot, fired));
-      if (index < 0) misses.push({ offsetSeconds, drawn: shot, fired: step.shots });
-      else unused.splice(index, 1);
+  const byTrack = new Map<string, Readonly<{ drawn: number; misses: readonly Miss[] }>>();
+  for (const track of exported) {
+    const window = firstWindowOf(track, windows)!;
+    const entered = fight.entrySeconds.get(keyOf(track));
+    if (entered === undefined) throw new Error(`The fight never entered ${keyOf(track)}.`);
+    const misses: Miss[] = [];
+    let drawn = 0;
+    for (const volley of previewVolleysOf(track, windows, window.endSeconds, spanOf(track) + 1)) {
+      const offsetSeconds = volley.volley.timeSeconds - window.startSeconds;
+      // A marked volley fires on the first step at or after its time.
+      const tick = Math.ceil((entered + offsetSeconds) / fixedStepSeconds - 1e-6);
+      const step = fight.steps[tick];
+      if (step === undefined) {
+        misses.push({ offsetSeconds, tick, drawn: null, fired: [] });
+        continue;
+      }
+      if (!unusedOf.has(tick)) unusedOf.set(tick, [...step.shots]);
+      const unused = unusedOf.get(tick)!;
+      for (const shot of previewShots(track, volley, step)) {
+        drawn++;
+        const index = unused.findIndex((fired) => sameShot(shot, fired));
+        if (index < 0) misses.push({ offsetSeconds, tick, drawn: shot, fired: step.shots });
+        else unused.splice(index, 1);
+      }
     }
+    byTrack.set(keyOf(track), { drawn, misses });
   }
-  return { drawn, misses };
+  const extra = [...unusedOf].flatMap(([tick, unused]) =>
+    unused.filter((shot) => firedByQueen(shot, fight.steps[tick])).map((shot) => ({ tick, shot })),
+  );
+  return { byTrack, extra };
 }
 
 // A study committed without a fight here would ship shots nothing compares with
@@ -231,7 +267,7 @@ test("every committed study has its shots compared here", () => {
 });
 
 describe("study-game shot parity: the whole fight", () => {
-  const fight = playFight();
+  const comparison = compareFight(playFight());
 
   test("the study exports at least one marked track", () => expect(exported.length).toBeGreaterThan(0));
 
@@ -249,9 +285,13 @@ describe("study-game shot parity: the whole fight", () => {
   test.each(exported.map((track) => [keyOf(track), track] as const))(
     "%s fires every shot the preview draws",
     (_key, track) => {
-      const { drawn, misses } = missedShots(fight, track);
-      expect(drawn).toBeGreaterThan(0);
+      const { drawn, misses } = comparison.byTrack.get(keyOf(track))!;
       expect(misses.length, JSON.stringify({ drawn, missed: misses.length, first: misses[0] })).toBe(0);
+      expect(drawn).toBeGreaterThan(0);
     },
   );
+
+  test("the Queen fires no shot the preview does not draw, on any step a drawn volley is due", () => {
+    expect(comparison.extra.length, JSON.stringify(comparison.extra[0])).toBe(0);
+  });
 });

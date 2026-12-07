@@ -36,9 +36,21 @@ export type DraftVolley = Readonly<{
   volleyIndex: number;
 }>;
 
-/** Primes that keep a volley's scatter seed distinct from its neighbours' in a track and across tracks. */
-const SCATTER_SEED_TRACK_STRIDE = 1_000_003;
-const SCATTER_SEED_BURST_STRIDE = 1009;
+/** Primes that keep a volley's scatter seed distinct across tracks (above any video's length in ms) and shots. */
+const SCATTER_SEED_TRACK_STRIDE = 10_000_019;
+const SCATTER_SEED_SHOT_STRIDE = 1009;
+
+/**
+ * A volley's scatter seed, from its track, its time in the video and its shot,
+ * so every frame redraws the same shots and each window of a track (a repeat
+ * cycle, plan V30) draws its own, as the game's generator does.
+ */
+export function scatterSeedOf(tagIndex: number, volley: DraftVolley): number {
+  return (
+    (tagIndex * SCATTER_SEED_TRACK_STRIDE + Math.round(volley.timeSeconds * 1000)) * SCATTER_SEED_SHOT_STRIDE +
+    volley.volleyIndex
+  );
+}
 
 /** How long a projectile's shot stays drawn: flight, plus a bomb's explosion. */
 function explosionSecondsOf(projectile: ProjectileSpec): number {
@@ -97,11 +109,7 @@ export function projectilesOfVolley(input: {
     volleyIndexInBurst: volley.volleyIndex,
     burstsFired: volley.burstIndex,
     secondsSinceEpoch: sinceEpochSeconds,
-    // Seeded by the volley's place in the study, so every frame redraws the same shots.
-    drawnUnitRandoms: scatterDrawsFor(
-      pattern,
-      (tagIndex * SCATTER_SEED_TRACK_STRIDE + volley.burstIndex) * SCATTER_SEED_BURST_STRIDE + volley.volleyIndex,
-    ),
+    drawnUnitRandoms: scatterDrawsFor(pattern, scatterSeedOf(tagIndex, volley)),
   });
   for (const bearing of bearings) {
     const spawnTiles = shotSpawnTiles(emitterTiles, bearing);
