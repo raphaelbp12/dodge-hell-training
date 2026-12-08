@@ -24,6 +24,9 @@ import killerBeeNestYellowData from "../data/enemies/killer-bee-nest-yellow.json
 import adolescentRedBeehemothData from "../data/enemies/adolescent-red-beehemoth.json";
 import adolescentBlueBeehemothData from "../data/enemies/adolescent-blue-beehemoth.json";
 import adolescentYellowBeehemothData from "../data/enemies/adolescent-yellow-beehemoth.json";
+import loomCoreData from "../data/enemies/loom-core.json";
+import loomShuttleData from "../data/enemies/loom-shuttle.json";
+import loomPostData from "../data/enemies/loom-post.json";
 // One file per monster, in the order of the original single enemy file. Provenance of the
 // set: "Enemy archetypes. Body dimensions are in tiles and scale a named outline
 // from shapes.json. Weapon values are the approved v3 tuning; provenance
@@ -348,8 +351,8 @@ export type AuthoredAppearances = Readonly<{
   appearances: Readonly<Record<string, AuthoredAppearance>>;
 }>;
 
-const expectedAppearanceCount = 19;
-const expectedAppearanceTemplateCount = 7;
+const expectedAppearanceCount = 22;
+const expectedAppearanceTemplateCount = 10;
 
 function positiveSafeInteger(value: unknown, path: string): number {
   const number = positiveNumber(value, path);
@@ -714,8 +717,9 @@ export function validateProjectile(
   const projectile = record(value, path);
   const hasBody = "body" in projectile;
   const hasAppearance = "appearance" in projectile;
-  if (hasBody === hasAppearance)
-    reject(path, "must define exactly one of body or appearance");
+  // A body plus an appearance: the body collides, the appearance only draws (plan V40 DC-V40-4).
+  if (!hasBody && !hasAppearance)
+    reject(path, "must define a body, an appearance or both");
   const appearance = hasAppearance
     ? text(projectile.appearance, `${path}.appearance`)
     : undefined;
@@ -2334,6 +2338,9 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "adolescent-red-beehemoth": adolescentRedBeehemothData,
   "adolescent-blue-beehemoth": adolescentBlueBeehemothData,
   "adolescent-yellow-beehemoth": adolescentYellowBeehemothData,
+  "loom-core": loomCoreData,
+  "loom-shuttle": loomShuttleData,
+  "loom-post": loomPostData,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(
