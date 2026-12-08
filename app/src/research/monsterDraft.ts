@@ -5,7 +5,11 @@
  * The monster file text now comes from `studyExport.ts`. No React, DOM,
  * storage or simulation here, and nothing is written anywhere (L02, L23).
  */
-import { validateAttack, type CadencedAuthoredAttack } from "../game/config/data";
+import {
+  validateAttack,
+  type AuthoredCooldownRamp,
+  type CadencedAuthoredAttack,
+} from "../game/config/data";
 import {
   attackSpecFromAuthored,
   ENCOUNTER_CONFIGS,
@@ -149,6 +153,12 @@ const KIND_DEFAULTS: Readonly<Record<string, Readonly<Record<string, unknown>>>>
   ring: { arms: 4, emitterRadiusTiles: 0, initialPhaseDegrees: 0, clockwiseDegreesPerSecond: 0 },
   spread: { shots: 1, arcDegrees: 0, aim: "player", emitterRadiusTiles: 0 },
   scatter: { shots: 1, coneDegrees: 30, aim: "player", emitterRadiusTiles: 0 },
+  "one-of": {
+    patterns: [
+      { kind: "spread", shots: 1, arcDegrees: 0, aim: "player", emitterRadiusTiles: 0 },
+      { kind: "scatter", shots: 1, coneDegrees: 30, aim: "player", emitterRadiusTiles: 0 },
+    ],
+  },
 };
 
 /** Fields each pattern kind owns; a kind change keeps the ones that still apply. */
@@ -160,6 +170,7 @@ const KIND_FIELDS: Readonly<Record<string, readonly string[]>> = {
   ],
   spread: ["kind", "shots", "arcDegrees", "aim", "offsetDegrees", "fixedBearingDegrees", "emitterRadiusTiles"],
   scatter: ["kind", "shots", "coneDegrees", "aim", "offsetDegrees", "fixedBearingDegrees", "emitterRadiusTiles"],
+  "one-of": ["kind", "patterns"],
 };
 
 export type AttackChange =
@@ -170,8 +181,16 @@ export type AttackChange =
       key: keyof CadencedAuthoredAttack["cadence"];
       value: number;
     }>
-  | Readonly<{ field: "patternKind"; value: "ring" | "spread" | "scatter" }>
-  | Readonly<{ field: "aim"; value: "player" | "front" | "fixed" }>
+  | Readonly<{ field: "patternKind"; value: "ring" | "spread" | "scatter" | "one-of" }>
+  | Readonly<{ field: "aim"; value: "player" | "front" | "fixed" | "arena-center" }>
+  /** DC-V40-21: add, remove or edit (with any pattern change) one entry of a `one-of`. */
+  | Readonly<{ field: "oneOfEntry"; op: "add" }>
+  | Readonly<{ field: "oneOfEntry"; op: "remove"; index: number }>
+  | Readonly<{ field: "oneOfEntry"; op: "edit"; index: number; change: AttackChange }>
+  /** One fixed cooldown, or a list that starts as two copies of it. */
+  | Readonly<{ field: "cooldownMode"; value: "fixed" | "list" }>
+  | Readonly<{ field: "cooldownChoices"; value: readonly number[] }>
+  | Readonly<{ field: "cooldownRamp"; value: AuthoredCooldownRamp | null }>
   /** Any other pattern field; an undefined value removes it. */
   | Readonly<{ field: "pattern"; key: string; value: unknown }>;
 
@@ -218,6 +237,27 @@ function applyChange(
     }
     if (change.value === pattern.kind) removed = [];
     next.pattern = { kind: change.value, ...KIND_DEFAULTS[change.value], ...rebuilt };
+  } else if (change.field === "oneOfEntry") {
+    const entries = [...((pattern.patterns as Record<string, unknown>[] | undefined) ?? [])];
+    if (change.op === "add") entries.push({ ...KIND_DEFAULTS.spread, kind: "spread" });
+    else if (change.op === "remove") entries.splice(change.index, 1);
+    else
+      entries[change.index] = applyChange(
+        { ...attack, pattern: entries[change.index] } as unknown as CadencedAuthoredAttack,
+        change.change,
+      ).attack.pattern as unknown as Record<string, unknown>;
+    next.pattern = { ...pattern, patterns: entries };
+  } else if (change.field === "cooldownMode") {
+    const { cooldownAfterLastShotSeconds: fixed, cooldownChoicesSeconds: list, ...rest } = attack.cadence;
+    next.cadence =
+      change.value === "list"
+        ? { ...rest, cooldownChoicesSeconds: list ?? [fixed, fixed] }
+        : { ...rest, cooldownAfterLastShotSeconds: fixed ?? list?.[0] };
+  } else if (change.field === "cooldownChoices")
+    next.cadence = { ...attack.cadence, cooldownChoicesSeconds: change.value };
+  else if (change.field === "cooldownRamp") {
+    const { cooldownRamp: _dropped, ...rest } = attack.cadence;
+    next.cadence = change.value === null ? rest : { ...rest, cooldownRamp: change.value };
   } else if (change.field === "aim") {
     delete pattern.offsetDegrees;
     delete pattern.fixedBearingDegrees;

@@ -15,12 +15,14 @@ import {
   type AuthoredAppearanceTemplate,
   type AuthoredArchetype,
   type AuthoredAttack,
+  type AuthoredAttackCadence,
   type AuthoredAttackMarks,
   type AuthoredBody,
   type AuthoredEncounterEntry,
   type AuthoredPhase,
   type AuthoredPhaseSpawn,
   type AuthoredProjectile,
+  type AuthoredSpawnPlacement,
   type AuthoredSpawnPlacementRule,
   type AuthoredSubPhase,
   type TelegraphColorName,
@@ -173,6 +175,13 @@ export type SpreadPattern =
       kind: "spread";
       shots: number;
       arcDegrees: number;
+      aim: "arena-center";
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "spread";
+      shots: number;
+      arcDegrees: number;
       aim: "fixed";
       fixedBearingDegrees: number;
       emitterRadiusTiles: number;
@@ -199,6 +208,13 @@ export type ScatterPattern =
       kind: "scatter";
       shots: number;
       coneDegrees: number;
+      aim: "arena-center";
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "scatter";
+      shots: number;
+      coneDegrees: number;
       aim: "fixed";
       fixedBearingDegrees: number;
       emitterRadiusTiles: number;
@@ -214,7 +230,16 @@ export type ScatterPattern =
 
 export type { ArmPattern };
 
-export type AttackPattern = RingPattern | SpreadPattern | ScatterPattern;
+export type OneOfPattern = Readonly<{
+  kind: "one-of";
+  patterns: readonly (RingPattern | SpreadPattern | ScatterPattern)[];
+}>;
+
+export type AttackPattern =
+  | RingPattern
+  | SpreadPattern
+  | ScatterPattern
+  | OneOfPattern;
 
 /**
  * An enemy's movement behaviour, authored per archetype (step 22.1). `chase`
@@ -245,7 +270,8 @@ export type MovementSpec =
       speedTilesPerSecond: number;
       retargetSeconds: number;
       radiusTiles: number;
-    }>;
+    }>
+  | Readonly<{ kind: "square-orbit"; speedTilesPerSecond: number }>;
 
 export type Progression = Readonly<{ kind: "none" }>;
 
@@ -255,12 +281,7 @@ export type HealthSpec = Readonly<{
   respawnOnDeath?: boolean;
 }>;
 
-export type AttackCadence = Readonly<{
-  shotsPerBurst: number;
-  shotIntervalSeconds: number;
-  cooldownAfterLastShotSeconds: number;
-  initialDelaySeconds: number;
-}>;
+export type AttackCadence = AuthoredAttackCadence;
 
 /** Plan V23 Q06-Q10: offsets in seconds from the segment's entry. */
 export type AttackMarks = AuthoredAttackMarks;
@@ -313,9 +334,7 @@ export type SubPhaseSpec = Readonly<{
   spawns: readonly PhaseSpawnSpec[] | null;
 }>;
 
-export type SpawnPlacement =
-  | Readonly<{ kind: "ring-around-owner"; radiusTiles: number }>
-  | Readonly<{ kind: "arena-ring"; ringRadiusFraction: number }>;
+export type SpawnPlacement = AuthoredSpawnPlacement;
 
 /** Resolved once on entering the phase or sub-phase that authors it (step 22.4). */
 export type PhaseSpawnSpec = Readonly<{
@@ -548,7 +567,7 @@ export const AUTHORED_TUNING: TuningValues = Object.freeze({
     authoredPrimaryPattern.clockwiseDegreesPerSecond,
   shotsPerEmitter: authoredPrimaryAttack.cadence.shotsPerBurst,
   shotIntervalSeconds: authoredPrimaryAttack.cadence.shotIntervalSeconds,
-  cooldownSeconds: authoredPrimaryAttack.cadence.cooldownAfterLastShotSeconds,
+  cooldownSeconds: shortestCooldownSeconds(authoredPrimaryAttack.cadence),
   initialCooldownSeconds: authoredPrimaryAttack.cadence.initialDelaySeconds,
   projectileDamageHp: authoredProjectile.damageHp,
   projectileSpeedTilesPerSecond: authoredProjectile.speedTilesPerSecond,
@@ -751,6 +770,15 @@ export const ENCOUNTER_CONFIG = buildEncounterConfig(AUTHORED_TUNING, {
  * authored angle, converted once here to the radians the simulation uses.
  */
 function patternFromAuthored(pattern: AuthoredAttack["pattern"]): AttackPattern {
+  if (pattern.kind === "one-of")
+    return Object.freeze({
+      kind: "one-of",
+      patterns: Object.freeze(
+        pattern.patterns.map(
+          (entry) => patternFromAuthored(entry) as Exclude<AttackPattern, OneOfPattern>,
+        ),
+      ),
+    });
   if (pattern.kind !== "ring") return pattern;
   const { initialPhaseDegrees, ...rest } = pattern;
   return Object.freeze({
@@ -1016,7 +1044,7 @@ function projectileFromAuthored(authored: AuthoredProjectile): ProjectileSpec {
 
   let verticesTiles: readonly Vector2[];
   let collisionPartsTiles: readonly (readonly Vector2[])[];
-  if (appearance) {
+  if (appearance && !authored.body) {
     if (appearance.bomb) {
       const bombBody = scaleBody(
         loadOutline("beveled-octagon"),
@@ -1107,7 +1135,8 @@ function buildStaticEncounterConfig(
       ),
       placement: resolveSpawnPlacementRule(entry.spawns.placement, arena.shape),
     },
-    maxConcurrentMinions: AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions,
+    maxConcurrentMinions:
+      entry.maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions,
     simulation: AUTHORED_ENCOUNTER_DATA.simulation,
     arena,
     player: {
@@ -1188,8 +1217,19 @@ function armShotCount(armPattern: ArmPattern | undefined): number {
   return armPattern.shots;
 }
 
+/**
+ * The shortest wait a cadence can produce: the smallest authored cooldown less
+ * the most a ramp can take off. Bounds the live-shard count (K11).
+ */
+export function shortestCooldownSeconds(cadence: AttackCadence): number {
+  const cooldowns = cadence.cooldownChoicesSeconds ?? [cadence.cooldownAfterLastShotSeconds ?? 0];
+  return Math.min(...cooldowns) - (cadence.cooldownRamp?.maxShortenSeconds ?? 0);
+}
+
 /** Shots one volley of this pattern fires at once. */
 function shotsPerVolley(pattern: AttackPattern): number {
+  if (pattern.kind === "one-of")
+    return Math.max(...pattern.patterns.map(shotsPerVolley));
   return pattern.kind === "ring"
     ? pattern.arms * armShotCount(pattern.armPattern)
     : pattern.shots;
@@ -1206,7 +1246,7 @@ export function attackShardBound(
     return shotsPerVolley(pattern) * markedVolleyBound(attack.marks, lifetimeSecondsOf(projectile));
   const groupSeconds =
     (cadence.shotsPerBurst - 1) * cadence.shotIntervalSeconds +
-    cadence.cooldownAfterLastShotSeconds;
+    shortestCooldownSeconds(cadence);
   return (
     shotsPerVolley(pattern) *
     cadence.shotsPerBurst *
@@ -1597,15 +1637,49 @@ export function validateAttackSpec(
     const positiveValues = {
       shotsPerEmitter: cadence.shotsPerBurst,
       shotIntervalSeconds: cadence.shotIntervalSeconds,
-      cooldownAfterLastShotSeconds: cadence.cooldownAfterLastShotSeconds,
     };
     for (const [name, value] of Object.entries(positiveValues))
       assertPositive(value, name);
+    validateCooldowns(cadence);
     assertNonnegative(cadence.initialDelaySeconds, "initialCooldownSeconds");
     if (!Number.isSafeInteger(cadence.shotsPerBurst))
       throw new RangeError("Counts must be safe integers");
   } else if (attack.marks === undefined) {
     throw new RangeError("An attack must have exactly one of marks and cadence");
+  }
+  validatePatternShape(pattern);
+}
+
+/** Exactly one cooldown form; a list of at least two; a ramp that cannot reach zero. */
+function validateCooldowns(cadence: AttackCadence): void {
+  const { cooldownAfterLastShotSeconds: fixed, cooldownChoicesSeconds: list, cooldownRamp: ramp } = cadence;
+  if ((fixed === undefined) === (list === undefined))
+    throw new RangeError("A cadence must have exactly one of cooldownAfterLastShotSeconds and cooldownChoicesSeconds");
+  if (fixed !== undefined) assertPositive(fixed, "cooldownAfterLastShotSeconds");
+  if (list !== undefined) {
+    if (list.length < 2) throw new RangeError("cooldownChoicesSeconds needs at least two entries");
+    for (const entry of list) assertPositive(entry, "cooldownChoicesSeconds");
+  }
+  if (ramp !== undefined) {
+    assertNonnegative(ramp.startSeconds, "cooldownRamp.startSeconds");
+    assertPositive(ramp.shortenSecondsPerSecond, "cooldownRamp.shortenSecondsPerSecond");
+    assertPositive(ramp.maxShortenSeconds, "cooldownRamp.maxShortenSeconds");
+    if (shortestCooldownSeconds(cadence) <= 0)
+      throw new RangeError("cooldownRamp could bring a cooldown to zero or below");
+  }
+}
+
+/** Validates a ring, spread or scatter, or a one-of and each of its entries. */
+function validatePatternShape(pattern: AttackPattern): void {
+  if (pattern.kind === "one-of") {
+    if (pattern.patterns.length < 2)
+      throw new RangeError("A one-of needs at least two patterns");
+    for (const entry of pattern.patterns) {
+      if ((entry as { kind: string }).kind === "one-of")
+        throw new RangeError("A one-of must not nest another one-of");
+      validatePatternShape(entry);
+    }
+    return;
   }
   if (pattern.kind === "ring") {
     // Nonnegative: zero is a meaningful, supported value - an idle emitter.
@@ -1647,6 +1721,7 @@ export function movementSpeedTilesPerSecond(movement: MovementSpec): number {
     case "chase":
     case "move-to-point":
     case "wander":
+    case "square-orbit":
       return movement.speedTilesPerSecond;
     case "orbit":
       return movement.approachSpeedTilesPerSecond;
@@ -1685,6 +1760,8 @@ function validateMovementSpec(movement: MovementSpec): void {
     assertPositive(movement.speedTilesPerSecond, "speedTilesPerSecond");
     assertPositive(movement.retargetSeconds, "retargetSeconds");
     assertPositive(movement.radiusTiles, "wanderRadiusTiles");
+  } else if (movement.kind === "square-orbit") {
+    assertPositive(movement.speedTilesPerSecond, "speedTilesPerSecond");
   } else if (movement.kind !== "stationary") {
     throw new RangeError(
       `Unknown movement kind: ${(movement as { kind: string }).kind}`,
@@ -1742,7 +1819,10 @@ function validateSpawnSpec(
     throw new RangeError(
       "spawn startPhaseIndex must index the spawned archetype's phases",
     );
-  if (spawn.placement.kind === "ring-around-owner")
+  if (spawn.placement.kind === "offsets-from-owner") {
+    if (spawn.placement.instances.length !== spawn.count)
+      throw new RangeError("count must equal the number of placement instances");
+  } else if (spawn.placement.kind === "ring-around-owner")
     assertPositive(spawn.placement.radiusTiles, "radiusTiles");
   else {
     assertPositive(spawn.placement.ringRadiusFraction, "ringRadiusFraction");

@@ -86,6 +86,7 @@ test("both authored arenas load with their approved values (W05)", () => {
 test("authored outlines are normalized to a 1x1 tile box", () => {
   expect(Object.keys(AUTHORED_SHAPES).sort()).toEqual([
     "beveled-octagon",
+    "rectangle",
     "shard-hexagon",
   ]);
   for (const outline of Object.values(AUTHORED_SHAPES)) {
@@ -885,10 +886,10 @@ test.each([
   ).toThrow(RangeError);
 });
 
-test("the appearance catalog covers 19 families with 7 templates at 9.0 pixels per tile", () => {
+test("the appearance catalog covers 22 families with 10 templates at 9.0 pixels per tile", () => {
   expect(AUTHORED_APPEARANCES.pixelsPerTile).toBe(9.0);
-  expect(Object.keys(AUTHORED_APPEARANCES.appearances)).toHaveLength(19);
-  expect(Object.keys(AUTHORED_APPEARANCES.templates)).toHaveLength(7);
+  expect(Object.keys(AUTHORED_APPEARANCES.appearances)).toHaveLength(22);
+  expect(Object.keys(AUTHORED_APPEARANCES.templates)).toHaveLength(10);
 });
 
 test("sourceUpscale defaults to 1 when absent and is set on the three hive appearances", () => {
@@ -951,7 +952,7 @@ test.each([0, -1, 1.5, "4"])(
 
 test("every Killer Bee Queen projectile names an appearance, and the Crystal Worm keeps its body", () => {
   const queenIds = Object.keys(AUTHORED_PROJECTILES).filter(
-    (id) => id !== "crystal-worm-child-shard",
+    (id) => id !== "crystal-worm-child-shard" && !id.startsWith("loom-"),
   );
   expect(queenIds).toHaveLength(44);
   for (const id of queenIds) {
@@ -977,9 +978,15 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
       "hive-shot": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "bee-shot": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "bomb-explosion": { frameOuterPixels: [3], borderPixels: 1 },
+      "loom-orb": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "loom-dart": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "loom-bolt": { widthPixels: 1, heightPixels: 1, rows: ["."] },
     },
     appearances: Object.fromEntries(
       [
+        "loom-orb",
+        "loom-dart",
+        "loom-bolt",
         "red-stinger-small",
         "red-stinger-large",
         "yellow-stinger-small",
@@ -1115,19 +1122,19 @@ test("the appearance loader rejects malformed catalogs", () => {
   }
 });
 
-test("validateProjectile requires exactly one of body or appearance", () => {
+test("validateProjectile requires a body, an appearance or both", () => {
   const withBoth = {
     ...VALID_PROJECTILE,
     appearance: "red-stinger-small",
   };
   const withNeither = { ...VALID_PROJECTILE };
   delete (withNeither as { body?: unknown }).body;
-  expect(() =>
-    validateProjectile(withBoth, "test", TEST_STEP_SECONDS, new Set(["red-stinger-small"])),
-  ).toThrow(/exactly one/);
+  expect(
+    validateProjectile(withBoth, "test", TEST_STEP_SECONDS, new Set(["red-stinger-small"])).appearance,
+  ).toBe("red-stinger-small");
   expect(() =>
     validateProjectile(withNeither, "test", TEST_STEP_SECONDS, new Set()),
-  ).toThrow(/exactly one/);
+  ).toThrow(/a body, an appearance or both/);
   const missingAppearance: Record<string, unknown> = {
     ...VALID_PROJECTILE,
     appearance: "missing",
@@ -1365,7 +1372,7 @@ test.each([
   ],
   [
     "an unknown arena kind",
-    arenasWith((nest) => (nest.kind = "square")),
+    arenasWith((nest) => (nest.kind = "hexagon")),
     rejection("arena.arenas.nest-boss-room.kind", 'must be "circle" or "octagon"'),
   ],
   [
@@ -1417,6 +1424,26 @@ test.each([
     "an arena-ring spawn on the wall",
     archetypesWith((f) => (f["killer-bee-nest-red"].phases[0].spawns[0].placement = { kind: "arena-ring", ringRadiusFraction: 1 })),
     rejection(`${NEST}.phases[0].spawns[0].placement.ringRadiusFraction`, "must be inside the arena, below 1"),
+  ],
+  [
+    "an empty offsets list",
+    archetypesWith((f) => { f["killer-bee-nest-red"].phases[0].spawns[0].placement = { kind: "offsets-from-owner", instances: [] }; }),
+    rejection(`${NEST}.phases[0].spawns[0].placement.instances`, "must be a non-empty array"),
+  ],
+  [
+    "a non-finite offset",
+    archetypesWith((f) => { f["killer-bee-nest-red"].phases[0].spawns[0].placement = { kind: "offsets-from-owner", instances: [{ offsetTiles: { x: null, y: 0 } }] }; f["killer-bee-nest-red"].phases[0].spawns[0].count = 1; }),
+    rejection(`${NEST}.phases[0].spawns[0].placement.instances[0].offsetTiles.x`, "must be a finite number"),
+  ],
+  [
+    "a non-finite heading",
+    archetypesWith((f) => { f["killer-bee-nest-red"].phases[0].spawns[0].placement = { kind: "offsets-from-owner", instances: [{ offsetTiles: { x: 1, y: 0 }, headingDegrees: "up" }] }; f["killer-bee-nest-red"].phases[0].spawns[0].count = 1; }),
+    rejection(`${NEST}.phases[0].spawns[0].placement.instances[0].headingDegrees`, "must be a finite number"),
+  ],
+  [
+    "an offsets count that differs from its instances",
+    archetypesWith((f) => { f["killer-bee-nest-red"].phases[0].spawns[0].placement = { kind: "offsets-from-owner", instances: [{ offsetTiles: { x: 1, y: 0 } }] }; f["killer-bee-nest-red"].phases[0].spawns[0].count = 2; }),
+    rejection(`${NEST}.phases[0].spawns[0].count`, "must equal the number of placement instances"),
   ],
   [
     "spawns that are not an array",

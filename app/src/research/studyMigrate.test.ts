@@ -98,6 +98,38 @@ describe("studyV5FromLegacy", () => {
     expect(validateStudyV6(study)).toBe(study);
   });
 
+  test("a linked tag on an attack with a cooldown list keeps only the list form", () => {
+    const listConfig = structuredClone(config);
+    const phase = listConfig.archetypes[QUEEN].phases[2];
+    const attack = [...phase.attacks, ...(phase.subPhases ?? []).flatMap((sub) => sub.attacks)].find(
+      (candidate) =>
+        listConfig.projectiles[candidate.projectileId]?.appearance?.id === fields.spriteId &&
+        candidate.pattern.kind === "ring",
+    )!;
+    Object.assign(attack, { cadence: {
+      shotsPerBurst: 1,
+      initialDelaySeconds: 0,
+      cooldownChoicesSeconds: [1.5, 2.5],
+      cooldownRamp: { startSeconds: 5, shortenSecondsPerSecond: 0.1, maxShortenSeconds: 0.5 },
+    } });
+    const { study } = studyV5FromLegacy({
+      legacy: legacy({
+        tags: [{ timeSeconds: 10, phaseIndex: 2, savedAttackId: "s1" }],
+        savedAttacks: [
+          { id: "s1", name: "Listed", ...fields, cadence: { shotsPerBurst: 1, cooldownAfterLastShotSeconds: 2 } },
+        ],
+      }),
+      config: listConfig,
+      archetypeId: QUEEN,
+      rawFile,
+      recordedAt,
+    });
+    const cadence = study.tracks.find((entry) => entry.id === "listed")!.attack.cadence;
+    expect(cadence).not.toHaveProperty("cooldownAfterLastShotSeconds");
+    expect(cadence).toMatchObject({ cooldownChoicesSeconds: [1.5, 2.5] });
+    expect(validateStudyV6(study)).toBe(study);
+  });
+
   test("two unlinked tags of identical fields become one observed track", () => {
     const { study } = convert(
       legacy({

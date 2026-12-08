@@ -1,4 +1,5 @@
 import { Matrix } from "@flatten-js/core";
+import { squareAsOctagon } from "../models";
 import type { Arena, ArenaShape, CircularArena, Vector2 } from "../models";
 
 type OctagonArena = Extract<ArenaShape, { kind: "octagon" }>;
@@ -385,6 +386,7 @@ export function arenaInradiusTiles(shape: ArenaShape): number {
     assertCircle(shape);
     return shape.radiusTiles;
   }
+  if (shape.kind === "square") return arenaInradiusTiles(squareAsOctagon(shape));
   assertOctagon(shape);
   return Math.min(
     ...octagonHalfPlanes(shape).map((plane) => plane.offsetTiles),
@@ -431,9 +433,11 @@ export function convexBodyFitsArenaShape(
   worldVerticesTiles: readonly Vector2[],
   shape: ArenaShape,
 ): boolean {
-  return shape.kind === "circle"
-    ? convexBodyFitsCircle(worldVerticesTiles, shape)
-    : convexBodyFitsOctagon(worldVerticesTiles, shape);
+  if (shape.kind === "circle") return convexBodyFitsCircle(worldVerticesTiles, shape);
+  return convexBodyFitsOctagon(
+    worldVerticesTiles,
+    shape.kind === "square" ? squareAsOctagon(shape) : shape,
+  );
 }
 
 /**
@@ -760,7 +764,9 @@ export function constrainBodyToArena(
     : constrainBodyToOctagon(
         orientedLocalVerticesTiles,
         candidatePositionTiles,
-        arena.shape,
+        arena.shape.kind === "square"
+          ? squareAsOctagon(arena.shape)
+          : arena.shape,
       );
 }
 

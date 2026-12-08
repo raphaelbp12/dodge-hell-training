@@ -10,6 +10,7 @@ import {
   degreesToRadians,
   type ArmPattern,
   type AttackPattern,
+  type OneOfPattern,
   type AttackSpec,
   type EncounterConfig,
   type PhaseSpec,
@@ -111,7 +112,7 @@ type PatternProblem = "needs-bearing" | "needs-cone";
  *   anywhere has no pattern (S23).
  */
 function withTagGeometry(
-  pattern: AttackPattern,
+  pattern: Exclude<AttackPattern, OneOfPattern>,
   tag: Tag,
 ): AttackPattern | null {
   if (pattern.kind === "ring") {
@@ -264,6 +265,7 @@ function resolveTagMatch(
       return attack !== undefined;
     });
   if (!attack) return { ok: false, reason: "no-attack" };
+  if (attack.pattern.kind === "one-of") return { ok: false, reason: "no-attack" };
   const projectile = withTypedProjectileValues(config.projectiles[attack.projectileId], tag);
   const built =
     attack.pattern.kind === family
@@ -297,6 +299,11 @@ function toDegrees(radians: number): number {
 
 /** The runtime pattern in authored form: a ring's phase goes back to degrees. */
 function authoredPattern(pattern: AttackPattern): AuthoredAttack["pattern"] {
+  if (pattern.kind === "one-of")
+    return {
+      kind: "one-of",
+      patterns: pattern.patterns.map((entry) => authoredPattern(entry) as never),
+    };
   if (pattern.kind !== "ring") return pattern;
   const { initialPhaseRadians, ...rest } = pattern;
   return { ...rest, initialPhaseDegrees: toDegrees(initialPhaseRadians) };
@@ -333,7 +340,10 @@ function authoredAttackFromLegacyTag(
         savedAttack.cadence.shotIntervalSeconds !== undefined
           ? { shotIntervalSeconds: savedAttack.cadence.shotIntervalSeconds }
           : {}),
-        cooldownAfterLastShotSeconds: savedAttack.cadence.cooldownAfterLastShotSeconds,
+        // A cooldown list stays; adding the fixed form too would fail validation.
+        ...(attack.cadence?.cooldownChoicesSeconds
+          ? {}
+          : { cooldownAfterLastShotSeconds: savedAttack.cadence.cooldownAfterLastShotSeconds }),
       }
     : matchedCadence;
   return {

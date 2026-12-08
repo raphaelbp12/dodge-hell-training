@@ -876,3 +876,88 @@ test("forceNextSubPhase is a no-op for the Crystal Worm's sole phase", () => {
 
   expect(enemy.subPhaseIndex).toBe(0);
 });
+
+test("offsets-from-owner places instances at exact offsets, in list order, with an optional heading", () => {
+  const spawn: PhaseSpawnSpec = {
+    archetypeId: MINION_ID,
+    count: 3,
+    despawnOnExit: false,
+    startPhaseIndex: 0,
+    placement: {
+      kind: "offsets-from-owner",
+      instances: [
+        { offsetTiles: { x: 5, y: 0 }, headingDegrees: 90 },
+        { offsetTiles: { x: 0, y: -5 } },
+        { offsetTiles: { x: -2, y: 1 }, headingDegrees: 180 },
+      ],
+    },
+  };
+  const state = createSimulation(
+    ownerConfig({ spawns: [spawn] }, {}, { [MINION_ID]: minionArchetype() }, 9),
+    TEST_SEED,
+  );
+  const owner = state.enemies[0].positionTiles;
+  const minions = minionsOf(state.enemies);
+  expect(minions.map((m) => m.positionTiles)).toEqual([
+    { x: owner.x + 5, y: owner.y },
+    { x: owner.x, y: owner.y - 5 },
+    { x: owner.x - 2, y: owner.y + 1 },
+  ]);
+  expect(minions[0].headingRadians).toBeCloseTo(Math.PI / 2);
+  expect(minions[1].headingRadians).toBe(
+    (((minionArchetype().initialHeadingDegrees ?? 0) * Math.PI) / 180),
+  );
+  expect(minions[2].headingRadians).toBeCloseTo(Math.PI);
+});
+
+test("a stationary spawned enemy with a set heading fires an aim: front attack along it", () => {
+  const base = minionArchetype();
+  const frontMinion: EnemyArchetype = {
+    ...base,
+    phases: base.phases.map((phase, index) =>
+      index > 0
+        ? phase
+        : {
+            ...phase,
+            attacks: [
+              {
+                ...phase.attacks[0],
+                pattern: {
+                  kind: "spread",
+                  shots: 1,
+                  arcDegrees: 0,
+                  aim: "front",
+                  offsetDegrees: 0,
+                  emitterRadiusTiles: 0,
+                },
+              },
+            ],
+          },
+    ),
+  };
+  const spawn: PhaseSpawnSpec = {
+    archetypeId: MINION_ID,
+    count: 1,
+    despawnOnExit: false,
+    startPhaseIndex: 0,
+    placement: {
+      kind: "offsets-from-owner",
+      instances: [{ offsetTiles: { x: 1, y: 0 }, headingDegrees: 90 }],
+    },
+  };
+  const state = createSimulation(
+    ownerConfig({ spawns: [spawn] }, {}, { [MINION_ID]: frontMinion }),
+    TEST_SEED,
+  );
+  runTicks(state, 1);
+  const [minion] = minionsOf(state.enemies);
+  // The owner fires too, so pick the shard that left the minion.
+  const fromMinion = state.shards.filter(
+    (shard) => Math.hypot(shard.positionTiles.x - minion.positionTiles.x, shard.positionTiles.y - minion.positionTiles.y) < 0.5,
+  );
+  expect(fromMinion.length).toBeGreaterThan(0);
+  for (const shard of fromMinion) {
+    expect(Math.cos(shard.orientationRadians)).toBeCloseTo(0, 9);
+    expect(Math.sin(shard.orientationRadians)).toBeCloseTo(1, 9);
+  }
+});

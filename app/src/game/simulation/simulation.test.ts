@@ -6,6 +6,7 @@ import {
   primaryArchetype,
   bombOf,
   bulletOf,
+  type RingPattern,
   validateEncounterConfig,
 } from "../config/encounter";
 // Periodic spawning and the large arena are exercised on the pre-V34 swarm
@@ -275,7 +276,7 @@ test("arena-center chase reaches the exact center and ignores the player silhoue
 
 test("activates the selected v3 preset and eleven-volley first group atomically", () => {
   expect(SHIPPED_CONFIG.rulesVersion).toBe(
-    "crystal-worm-child-solo-paladin-v2",
+    "crystal-worm-child-solo-paladin-v3",
   );
   expect(SHIPPED_CONFIG.arena.shape).toMatchObject({ radiusTiles: 4.3225 });
   expect(primaryArchetype(SHIPPED_CONFIG).spawnTiles).toEqual({
@@ -674,12 +675,12 @@ test.each([0, 1, 2, 3, 4, 5])(
     const angle = Math.PI / 2 + (emitter * Math.PI) / 3;
     expect(shard.positionTiles.x).toBeCloseTo(
       state.enemies[0].positionTiles.x +
-        Math.cos(angle) * PRIMARY_ATTACK.pattern.emitterRadiusTiles,
+        Math.cos(angle) * (PRIMARY_ATTACK.pattern as RingPattern).emitterRadiusTiles,
       9,
     );
     expect(shard.positionTiles.y).toBeCloseTo(
       state.enemies[0].positionTiles.y +
-        Math.sin(angle) * PRIMARY_ATTACK.pattern.emitterRadiusTiles,
+        Math.sin(angle) * (PRIMARY_ATTACK.pattern as RingPattern).emitterRadiusTiles,
       9,
     );
     expect(shard.velocityTilesPerSecond.x).toBeCloseTo(Math.cos(angle) * 8, 9);
@@ -742,12 +743,12 @@ test("resamples the moving enemy and rotated direction for later shots", () => {
   expect(shard.velocityTilesPerSecond).not.toEqual(firstVelocity);
   expect(shard.positionTiles.x).toBeCloseTo(
     state.enemies[0].positionTiles.x +
-      Math.cos(angle) * PRIMARY_ATTACK.pattern.emitterRadiusTiles,
+      Math.cos(angle) * (PRIMARY_ATTACK.pattern as RingPattern).emitterRadiusTiles,
     9,
   );
   expect(shard.positionTiles.y).toBeCloseTo(
     state.enemies[0].positionTiles.y +
-      Math.sin(angle) * PRIMARY_ATTACK.pattern.emitterRadiusTiles,
+      Math.sin(angle) * (PRIMARY_ATTACK.pattern as RingPattern).emitterRadiusTiles,
     9,
   );
   expect(shard.velocityTilesPerSecond.x).toBeLessThan(firstVelocity.x);
@@ -1351,12 +1352,12 @@ test("does not sweep a newborn shard against player movement before its firing t
   runTicks(state, 119);
   state.enemies[0].positionTiles = { x: 0, y: 0 };
   state.player.positionTiles = {
-    x: horizontalContactTiles + PRIMARY_ATTACK.pattern.emitterRadiusTiles + 0.01,
+    x: horizontalContactTiles + (PRIMARY_ATTACK.pattern as RingPattern).emitterRadiusTiles + 0.01,
     y: 0,
   };
   runTicks(state, 1, east);
   expect(state.player.positionTiles.x).toBeGreaterThan(
-    horizontalContactTiles + PRIMARY_ATTACK.pattern.emitterRadiusTiles + 0.025,
+    horizontalContactTiles + (PRIMARY_ATTACK.pattern as RingPattern).emitterRadiusTiles + 0.025,
   );
   expect(state.shards).toHaveLength(6);
   expect(state.shards.every((shard) => shard.ageSeconds === 0)).toBe(true);

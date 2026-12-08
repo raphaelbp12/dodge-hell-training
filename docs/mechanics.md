@@ -919,3 +919,16 @@ Nothing shipped uses a composite (N01); `armPattern` is exercised by tests and f
 ### Repeating Marks (Plan V30)
 
 Marked attacks repeat on a derived period until their segment ends: each segment's period is computed once at entry from its marked attacks, so all of them repeat together instead of firing once and stopping (the Queen's phase 1 used to go silent at about 96% HP). An attack's own `periodSeconds` and `stopAfterSeconds` still apply. This changes the Queen's rules identity to `killer-bee-queen-nest-paladin-v15`; older attempts stay stored and are excluded from the new best. The Crystal Worm's identity is unchanged.
+
+## Square Arena And The Loom Encounter (Plan V40)
+
+Plan V40 (phases 122-125) added the mechanics the Loom encounter needs. Every value is trainer-authored (DC-V40-4, the Loom Value Sheet); no ROTMG fidelity claim is made (DC-V40-2).
+
+- **Arenas.** `arena.json` gains the `square` kind: `centerTiles` and `halfWidthTiles`. `loom-square` has half-width 12 (a 24-tile square) and no hazards. The player starts at (0, 7.5).
+- **Spawns.** A spawn placement `offsets-from-owner` puts each instance at an exact offset in tiles from its owner with an authored heading in degrees (0 east, 90 south, y south). Loom spawns 12 shuttles and 8 posts this way when the core enters. An encounter may set `maxConcurrentMinions` (Loom: 20).
+- **Movement.** A square path moves an emitter along the sides of a square at 2.5 tiles/s. The 4 inner shuttles go clockwise from (5, 0), (0, 5), (-5, 0), (0, -5); the 8 outer shuttles go counter-clockwise from the corners and side midpoints of the 10-tile square. The core and the 8 posts (1 x 1, on the walls at 11.5 tiles, facing away from the wall) are stationary.
+- **Aim.** An aim may target the arena centre. Combined with a one-of pattern, a shuttle dart picks with equal chance between a dart aimed at the player and a dart aimed at the arena centre inside a 4 degree scatter cone.
+- **Attack timing.** The core fires a ring of 5 arms, turning 12 degrees/s clockwise, one orb per arm every 0.5 s, first at 2 s. Shuttle cadence is a cooldown list (1.6, 2.2, 2.8 s, first at 1.5 s) that from 5 s shortens by 0.02 s per second, up to 1.0 s in total. Posts fire one bolt every 2.4 s, first at 2 s, together.
+- **Bullets.** All `linear`, hit once, no conditions, not armour piercing: `loom-orb` 3 tiles/s, 14 tiles, `beveled-octagon` 0.6 x 0.6, 70 HP; `loom-dart` 4.5 tiles/s, 20 tiles, `rectangle` 0.7 x 0.2, 100 HP; `loom-bolt` 12 tiles/s, 23 tiles, `rectangle` 1.0 x 0.35, 150 HP. A projectile may carry a body together with an appearance: the body collides and the appearance only draws.
+- **No boss, no win.** The core has no health (DC-V40-17) and there is no win state (DC-V40-18); a run ends only when the player dies, and the results record the survival time and show no boss health bar.
+- **Rules identity.** Loom is `loom-paladin-v1`. The `rectangle` shape changed the Crystal Worm and Killer Bee Queen hashes, so they became `crystal-worm-child-solo-paladin-v3` and `killer-bee-queen-nest-paladin-v20` (DC-V40-22).

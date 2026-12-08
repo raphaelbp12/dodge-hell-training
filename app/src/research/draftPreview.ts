@@ -74,6 +74,8 @@ export function projectilesOfVolley(input: {
   ageSeconds: number;
   epochSeconds: number;
   emitterTiles: Vector2;
+  /** Read by `aim: "arena-center"`; absent is the origin, as in the game. */
+  arenaCenterTiles?: Vector2;
   playerTiles: Vector2;
   headingRadians: number;
   tagIndex: number;
@@ -84,6 +86,7 @@ export function projectilesOfVolley(input: {
     volley,
     ageSeconds,
     emitterTiles,
+    arenaCenterTiles,
     playerTiles,
     headingRadians,
     tagIndex,
@@ -95,13 +98,18 @@ export function projectilesOfVolley(input: {
   if (!appearance) return { projectiles, detonations };
   const explosionSeconds = explosionSecondsOf(projectile);
   const targetTiles = attack.target === "player" ? playerTiles : undefined;
-  const { pattern } = attack;
+  // The preview has no seed: a `one-of` shows its entries in turn, one per burst.
+  const pattern =
+    attack.pattern.kind === "one-of"
+      ? attack.pattern.patterns[volley.burstIndex % attack.pattern.patterns.length]
+      : attack.pattern;
   const sinceEpochSeconds = Math.max(0, volley.timeSeconds - epochSeconds);
   // L14: the game's own inputs, so per-burst advance and arm spread show.
   const bearings = resolveBearings(pattern, {
     enemyPositionTiles: emitterTiles,
     playerPositionTiles: playerTiles,
     enemyHeadingRadians: headingRadians,
+    arenaCenterTiles,
     ringPhaseRadians:
       pattern.kind === "ring"
         ? ringPhaseRadiansAt(pattern, pattern.initialPhaseRadians, volley.timeSeconds - epochSeconds)
@@ -242,6 +250,7 @@ export function previewAt(input: TimelinePreviewInput): DraftFrame {
         ageSeconds: timeSeconds - volley.timeSeconds,
         epochSeconds,
         emitterTiles,
+        arenaCenterTiles: config.arena.shape.centerTiles,
         playerTiles,
         headingRadians,
         tagIndex,

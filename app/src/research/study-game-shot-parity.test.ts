@@ -205,7 +205,7 @@ type Comparison = Readonly<{
 const queenRadiiTiles = new Set(
   archetype.phases
     .flatMap((phase) => [...phase.attacks, ...(phase.subPhases ?? []).flatMap((sub) => sub.attacks)])
-    .map((attack) => attack.pattern.emitterRadiusTiles),
+    .flatMap((attack) => (attack.pattern.kind === "one-of" ? [] : [attack.pattern.emitterRadiusTiles])),
 );
 
 /** Whether `shot` left the Queen as `step` has her: on some radius of hers, along its own bearing. */

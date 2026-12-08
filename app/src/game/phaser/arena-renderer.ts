@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { uprightOrientation } from "./camera-upright";
+import { squareAsOctagon } from "../models";
 import {
   archetypeOf,
   bombOf,
@@ -234,7 +235,7 @@ export class ArenaRenderer {
   drawGround(): void {
     const { shape } = this.getState().config.arena;
     if (shape.kind === "circle") this.drawCircleGround(shape);
-    else this.drawOctagonGround(shape);
+    else this.drawOctagonGround(shape.kind === "square" ? squareAsOctagon(shape) : shape);
   }
 
   /**
