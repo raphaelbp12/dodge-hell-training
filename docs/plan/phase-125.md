@@ -39,3 +39,11 @@ Run `npm run verify` from `app/`, the mutation diff for the changed mutated modu
 **Focused checks:** a spec failing on deliberately changed behaviour is fixed to the recorded behaviour, never loosened.
 
 **Acceptance:** `npm run verify`, the mutation diff and the full non-soak browser suite pass after the last change and are recorded; no file under `app/src/game/data/` or `app/src/game/simulation/` changed in this phase.
+
+## Execution record (statuses unchanged)
+
+- 125.1: `AttackChange` gained `aim: "arena-center"`, `patternKind: "one-of"` and `oneOfEntry` (add, remove, edit by recursing into `applyChange`); `KIND_DEFAULTS` one-of is a spread plus a scatter entry. `AttackEditor.tsx` now has `PatternControls`, reused for the attack and for each one-of entry (no second control set). The validator's own messages refuse a nested one-of and fewer than two entries. `projectilesOfVolley` passes `arenaCenterTiles` and shows a one-of's entries in turn, one per burst.
+- 125.2: `cooldownMode`, `cooldownChoices` and `cooldownRamp` changes, cooldown-list and ramp controls, help texts `HELP_COOLDOWN_MODE`, `HELP_COOLDOWN_CHOICES`, `HELP_COOLDOWN_RAMP`, `HELP_ONE_OF`. Switching to a list makes two copies of the fixed cooldown; back restores the list's first entry.
+- Choices: the preview has no seed, so a one-of rotates by burst index instead of drawing. The preview plays marks only, so no cadence preview change. Parity compares marks, not cooldowns, so there was no single-cooldown comparison to mark not comparable (nothing changed there).
+- Finding: `studyMigrate.ts` (~line 337) spreads the matched attack's cadence and then sets `cooldownAfterLastShotSeconds` from a linked saved attack; for a shipped attack with `cooldownChoicesSeconds` that yields both forms and the validator refuses it. Not fixed (no such data is in the tree); needs a decision.
+- Checks run: focused vitest over `src/research` (682 pass), `npx oxlint` on changed files, `npx tsc -b`. Not run: 125.3 (`npm run verify`, mutation diff, browser suite), exported-file loader test (the draft passes through `validateAttack`, the loader's validator).

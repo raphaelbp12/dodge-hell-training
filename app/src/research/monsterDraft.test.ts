@@ -134,3 +134,79 @@ describe("one attack (plan V20 step 86.1)", () => {
     expect(newAttack("fresh", ["fresh"], queen).ok).toBe(false);
   });
 });
+
+describe("phase 125: the phase 123 attack fields", () => {
+  const spread = () => sample();
+  const patternOf = (attack: CadencedAuthoredAttack) => attack.pattern as unknown as Record<string, unknown>;
+  const change = (attack: CadencedAuthoredAttack, edit: Parameters<typeof changedAttack>[1]) =>
+    changedAttack(attack, edit, [], queen);
+  const asOneOf = () => {
+    const base = spread();
+    return must(change(base, { field: "patternKind", value: "one-of" })).attack;
+  };
+
+  test("choosing arena-center aim gives a valid draft without a bearing or offset", () => {
+    const { attack } = must(change(spread(), { field: "aim", value: "arena-center" }));
+    expect(patternOf(attack).aim).toBe("arena-center");
+    expect(patternOf(attack).fixedBearingDegrees).toBeUndefined();
+    expect(patternOf(attack).offsetDegrees).toBeUndefined();
+  });
+
+  test("choosing one-of creates a valid two-entry default", () => {
+    const pattern = patternOf(asOneOf());
+    expect(pattern.kind).toBe("one-of");
+    expect(pattern.patterns).toHaveLength(2);
+    expect(pattern.aim).toBeUndefined();
+  });
+
+  test("an entry can be added, edited and removed; one entry is refused", () => {
+    const added = must(change(asOneOf(), { field: "oneOfEntry", op: "add" })).attack;
+    expect(patternOf(added).patterns).toHaveLength(3);
+    const edited = must(
+      change(added, { field: "oneOfEntry", op: "edit", index: 0, change: { field: "aim", value: "arena-center" } }),
+    ).attack;
+    expect(((patternOf(edited).patterns as Record<string, unknown>[])[0]).aim).toBe("arena-center");
+    const removed = must(change(edited, { field: "oneOfEntry", op: "remove", index: 2 })).attack;
+    expect(patternOf(removed).patterns).toHaveLength(2);
+    const refused = change(removed, { field: "oneOfEntry", op: "remove", index: 1 });
+    expect(refused.ok).toBe(false);
+    if (!refused.ok) expect(refused.error).toMatch(/at least two/);
+  });
+
+  test("an entry cannot become a one-of", () => {
+    const refused = change(asOneOf(), {
+      field: "oneOfEntry",
+      op: "edit",
+      index: 0,
+      change: { field: "patternKind", value: "one-of" },
+    });
+    expect(refused.ok).toBe(false);
+    if (!refused.ok) expect(refused.error).toMatch(/must not be a one-of/);
+  });
+
+  test("a cadence switches between one cooldown and a list", () => {
+    const fixed = spread();
+    const list = must(change(fixed, { field: "cooldownMode", value: "list" })).attack;
+    expect(list.cadence.cooldownAfterLastShotSeconds).toBeUndefined();
+    expect(list.cadence.cooldownChoicesSeconds).toHaveLength(2);
+    const back = must(change(list, { field: "cooldownMode", value: "fixed" })).attack;
+    expect(back.cadence.cooldownChoicesSeconds).toBeUndefined();
+    expect(back.cadence.cooldownAfterLastShotSeconds).toBe(list.cadence.cooldownChoicesSeconds![0]);
+  });
+
+  test("a ramp is added, and one that reaches zero is refused", () => {
+    const ramp = { startSeconds: 0, shortenSecondsPerSecond: 0.1, maxShortenSeconds: 0.1 };
+    const withRamp = must(change(spread(), { field: "cooldownRamp", value: ramp })).attack;
+    expect(withRamp.cadence.cooldownRamp).toEqual(ramp);
+    const refused = change(spread(), { field: "cooldownRamp", value: { ...ramp, maxShortenSeconds: 99 } });
+    expect(refused.ok).toBe(false);
+    if (!refused.ok) expect(refused.error).toMatch(/shortest cooldown/);
+    expect(must(change(withRamp, { field: "cooldownRamp", value: null })).attack.cadence.cooldownRamp).toBeUndefined();
+  });
+
+  test("a list entry is edited as a whole list", () => {
+    const list = must(change(spread(), { field: "cooldownMode", value: "list" })).attack;
+    const edited = must(change(list, { field: "cooldownChoices", value: [1, 2, 3] })).attack;
+    expect(edited.cadence.cooldownChoicesSeconds).toEqual([1, 2, 3]);
+  });
+});
