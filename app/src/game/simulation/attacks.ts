@@ -2,7 +2,7 @@ import type { AttackCadence, AttackSpec, MarkedAttackSpec } from "../config/enco
 import type { AttackClockState, EnemyState } from "../models";
 import { nextUnitRandom } from "./state";
 import type { SimulationState } from "./state";
-import { activeAttacks } from "./phases";
+import { activeAttacks } from "./phase-queries";
 import { archetypeOf, projectileOf } from "../config/encounter/lookup";
 import { createBomb } from "./bombs";
 import { createShard } from "./projectiles";

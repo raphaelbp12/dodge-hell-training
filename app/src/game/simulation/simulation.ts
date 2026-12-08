@@ -18,7 +18,8 @@ import { ENCOUNTER_CONFIG, PRIMARY_ARCHETYPE_ID } from "../config/encounter/buil
 import type { EncounterConfig } from "../config/encounter/types";
 import { HONEY_DAMAGE_HP, HONEY_DAMAGE_INTERVAL_SECONDS, honeyAt } from "./terrain";
 import { PALADIN_STATS, assertNonnegative } from "../config/stats";
-import { activeAttacks, applyPhaseTransitions, enterDrillPhase } from "./phases";
+import { activeAttacks } from "./phase-queries";
+import { applyPhaseTransitions, enterDrillPhase } from "./phases";
 import {
   advanceProjectiles,
   applyAcceptedHit,

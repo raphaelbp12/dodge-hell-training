@@ -2,7 +2,7 @@ import type { EncounterConfig } from "../config/encounter/types";
 import type { EnemyState, Vector2 } from "../models";
 import { archetypeOf } from "../config/encounter/lookup";
 import { convexPartsBoundingRadiusTiles } from "./geometry";
-import { createAttackClocks } from "./phases";
+import { createAttackClocks } from "./phase-queries";
 
 /** Broadphase bound: player body plus the largest compound body across the projectile catalog. */
 export function boundingRadiusTiles(config: EncounterConfig): number {

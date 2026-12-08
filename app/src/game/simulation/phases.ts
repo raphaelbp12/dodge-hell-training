@@ -1,7 +1,9 @@
 import type { EnemyArchetype, PhaseSpawnSpec, PhaseSpec } from "../config/encounter/types";
 import type { EnemyState, SimulationEvent } from "../models";
-import { createEnemy, fireDueMarkedVolleys, pushSimulationEvent } from "./simulation";
-import type { SimulationState } from "./simulation";
+import { createEnemy } from "./enemies";
+import { fireDueMarkedVolleys } from "./attacks";
+import { pushSimulationEvent } from "./state";
+import type { SimulationState } from "./state";
 import { archetypeOf } from "../config/encounter/lookup";
 import { arenaInradiusTiles, pointOnRing } from "./geometry";
 import { createAttackClocks, currentPhaseOf } from "./phase-queries";
