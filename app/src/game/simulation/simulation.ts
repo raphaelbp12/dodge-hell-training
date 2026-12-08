@@ -19,23 +19,10 @@ import {
   tickConditions,
   type ConditionApplication,
 } from "./conditions";
-import {
-  archetypeOf,
-  degreesToRadians,
-  ENCOUNTER_CONFIG,
-  movementSpeedTilesPerSecond,
-  PRIMARY_ARCHETYPE_ID,
-  bombOf,
-  bulletOf,
-  projectileOf,
-  type AttackCadence,
-  type AttackSpec,
-  type MarkedAttackSpec,
-  type EncounterConfig,
-  type EnemyArchetype,
-  type MovementSpec,
-  type SpawnRule,
-} from "../config/encounter";
+import { archetypeOf, bombOf, bulletOf, projectileOf } from "../config/encounter/lookup";
+import { degreesToRadians, ENCOUNTER_CONFIG, PRIMARY_ARCHETYPE_ID } from "../config/encounter/build";
+import { movementSpeedTilesPerSecond } from "../config/encounter/validate";
+import { type AttackCadence, type AttackSpec, type MarkedAttackSpec, type EncounterConfig, type EnemyArchetype, type MovementSpec, type SpawnRule } from "../config/encounter/types";
 import {
   advanceShard,
   createShard,
