@@ -1,0 +1,39 @@
+diff --git a/app/scripts/mutation-diff.mjs b/app/scripts/mutation-diff.mjs
+index 8763e45..63457ed 100644
+--- a/app/scripts/mutation-diff.mjs
++++ b/app/scripts/mutation-diff.mjs
+@@ -152,7 +152,7 @@ function changedLinesAgainst(base, files) {
+ if (process.argv[1] === fileURLToPath(import.meta.url)) {
+   const base = baseRef();
+   const files = requestedFiles(process.argv.slice(2)) ?? selectMutatedFiles(changedFilesAgainst(base));
+-  const plan = diffPlan(files);
++  const plan = diffPlan(files, Number(process.env.MUTATION_DIFF_LIMIT) || DIFF_MODULE_LIMIT);
+   console.log(plan.message);
+   if (!plan.run) {
+     // A skipped run would otherwise look the same on the run page as a clean one.
+@@ -161,14 +161,23 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
+     process.exit(0);
+   }
+   mkdirSync(dirname(CHANGED_LINES_FILE), { recursive: true });
+-  writeFileSync(CHANGED_LINES_FILE, JSON.stringify(changedLinesAgainst(base, files)));
++  const changed = changedLinesAgainst(base, files);
++  writeFileSync(CHANGED_LINES_FILE, JSON.stringify(changed));
++  // Experiment: MUTATION_DIFF_RANGES=1 mutates only the changed ranges. A file with
++  // no recorded range (named, or selected by its test) or an untracked one stays whole.
++  const whole = (file) => !changed[file] || changed[file].some(([, last]) => last === Number.MAX_SAFE_INTEGER);
++  const mutate =
++    process.env.MUTATION_DIFF_RANGES === "1"
++      ? files.flatMap((file) => (whole(file) ? [file] : changed[file].map(([first, last]) => `${file}:${first}-${last}`)))
++      : files;
+   const result = spawnSync(
+     process.execPath,
+     [
+       fileURLToPath(new URL("../node_modules/@stryker-mutator/core/bin/stryker.js", import.meta.url)),
+       "run",
+       "--mutate",
+-      files.join(","),
++      mutate.join(","),
++      ...(process.env.MUTATION_DIFF_EXTRA?.split(/\s+/).filter(Boolean) ?? []),
+     ],
+     {
+       stdio: "inherit",
