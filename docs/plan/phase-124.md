@@ -26,7 +26,7 @@ Author the encounter from the value sheet (DC-V40-3, DC-V40-4, DC-V40-9, DC-V40-
 
 **Focused checks:** a failing-first test that a Loom simulation holds 1 core, 12 shuttles and 8 posts at the sheet's positions after the first step; after 2 seconds every inner shuttle has moved clockwise and every outer shuttle counter-clockwise, each still on its own square; each post's first bolt flies toward the opposite wall; a shuttle's darts fly either toward the player or toward the centre; the sword removes no health from any Loom enemy and the encounter never reaches `cleared`; the same seed gives the same run for 60 simulated seconds; the live bullet count stays under 200 over 120 simulated seconds.
 
-**Acceptance:** focused tests and `npx tsc -b` pass; the fingerprint test passes with the new Loom entry; the Killer Bee Queen and Crystal Worm entries are unchanged; Loom can be chosen and played in the game.
+**Acceptance:** focused tests and `npx tsc -b` pass; the fingerprint test passes with the new Loom entry; the Killer Bee Queen and Crystal Worm entries are refreshed with bumped `rulesVersion` values (`killer-bee-queen-nest-paladin-v19`, `crystal-worm-child-solo-paladin-v3`) per DC-V40-22, amended by the user on 2026-12-08; Loom can be chosen and played in the game.
 
 ### Step 124.3 - A Boss With No Health In The Interface
 

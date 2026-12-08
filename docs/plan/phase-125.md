@@ -24,9 +24,9 @@ Status: pending. Dependencies: 125.1.
 
 Make `cooldownChoicesSeconds` and `cooldownRamp` editable in the tagger's cadence controls (DC-V40-21). The user can switch a cadence between one fixed cooldown and a list, edit the list's entries, and add, edit or remove a ramp with its three values. Add a help text for each new field beside the existing cadence help texts. Check the study-to-game parity code and the mark-derived cadence code for any assumption that a cadence has exactly one cooldown: where a study's measured cadence is compared with a cadence that has a list or a ramp, report it as not comparable rather than comparing against a wrong single value. The preview plays the cadence through the simulation with its existing seed.
 
-**Focused checks:** a failing-first test that switching to a list produces a valid draft with two entries and removes the fixed cooldown; switching back restores a single cooldown; a ramp that would reach zero is refused with the validator's message; a parity check against a cadence with a list reports not comparable; an exported monster file with both fields loads in the game's loader.
+**Focused checks:** a failing-first test that switching to a list produces a valid draft with two entries and removes the fixed cooldown; switching back restores a single cooldown; a ramp that would reach zero is refused with the validator's message; an exported monster file with both fields loads in the game's loader.
 
-**Acceptance:** focused tests and `npx tsc -b` pass; existing tagger and parity tests pass unchanged.
+**Acceptance:** focused tests and `npx tsc -b` pass; existing tagger and parity tests pass unchanged, except count and type-cast updates that follow from approved scope (accepted by the user on 2026-12-08). The parity "not comparable" check was dropped by the user on 2026-12-08: parity compares marks only and never reads a cooldown.
 
 ### Step 125.3 - Final Verification
 
@@ -48,3 +48,4 @@ Run `npm run verify` from `app/`, the mutation diff for the changed mutated modu
 - Finding: `studyMigrate.ts` (~line 337) spreads the matched attack's cadence and then sets `cooldownAfterLastShotSeconds` from a linked saved attack; for a shipped attack with `cooldownChoicesSeconds` that yields both forms and the validator refuses it. Not fixed (no such data is in the tree); needs a decision.
 - Checks run: focused vitest over `src/research` (682 pass), `npx oxlint` on changed files, `npx tsc -b`. Not run: 125.3 (`npm run verify`, mutation diff, browser suite), exported-file loader test (the draft passes through `validateAttack`, the loader's validator).
 - Critic fix: `monsterDraft.test.ts` gained loader tests (a one-of draft, and a cooldown list with a ramp, replace an attack in a shipped monster file and pass `validateArchetypes`). Parity "not comparable" not implemented: `parityReport` compares marks with the schedule the marks produce and never reads a cooldown or cadence, so there is no cadence comparison to mark; needs a decision if the plan means something else.
+- Fixed: the finding above (list cadence plus linked saved attack carried both cooldown forms) is fixed in `studyMigrate.ts`; test `studyMigrate.test.ts` "a linked tag on an attack with a cooldown list keeps only the list form".

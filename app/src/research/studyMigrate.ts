@@ -340,7 +340,10 @@ function authoredAttackFromLegacyTag(
         savedAttack.cadence.shotIntervalSeconds !== undefined
           ? { shotIntervalSeconds: savedAttack.cadence.shotIntervalSeconds }
           : {}),
-        cooldownAfterLastShotSeconds: savedAttack.cadence.cooldownAfterLastShotSeconds,
+        // A cooldown list stays; adding the fixed form too would fail validation.
+        ...(attack.cadence?.cooldownChoicesSeconds
+          ? {}
+          : { cooldownAfterLastShotSeconds: savedAttack.cadence.cooldownAfterLastShotSeconds }),
       }
     : matchedCadence;
   return {
