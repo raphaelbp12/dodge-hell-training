@@ -62,4 +62,15 @@ Verification (orchestrator): `npm run verify` passes. `npm run bench` against `m
 | queen-densest-phase | 16.7509 | 17.4471 | 4.2% (rme 35.1%) |
 | swept-overlap-x1000 | 45.6254 | 46.7808 | 2.5% |
 
-Browser suites: the non-soak suite passed with one flaky test, `controls.spec.ts` "WASD uses world speed…", which passed on retry (54 passed, 1 flaky). The same test run alone 15 times with `--retries=0` failed 2 times on this branch and 1 time on current `main`, so the flake predates this phase (it is timing-sensitive: the player must be read between x of 0.3 and 3.5 before the wall at about 3.68). It is not fixed here because the plan forbids changing a test. The three soak tests passed with `PLAYWRIGHT_SOAK=1`. Their frame-timing JSON was not compared with the recorded baseline.
+Browser suites: the non-soak suite passed with one flaky test, `controls.spec.ts` "WASD uses world speed…", which passed on retry (54 passed, 1 flaky). The same test run alone 15 times with `--retries=0` failed 2 times on this branch and 1 time on current `main`, so the flake predates this phase (it is timing-sensitive: the player must be read between x of 0.3 and 3.5 before the wall at about 3.68). It is not fixed here because the plan forbids changing a test. The three soak tests passed with `PLAYWRIGHT_SOAK=1`.
+
+Soak frame timing (the recorded v4 baseline is median 16 ms, p95 19 ms, max 113 ms; CI and this host are not comparable with it, so `main` was measured on the same host in the same way, `PLAYWRIGHT_SOAK=1`, one worker, 60-second Queen drills). The frame-timing JSON files are not committed:
+
+| drill | build | frames | median ms | p95 ms | max ms | peak shards |
+| --- | --- | --- | --- | --- | --- | --- |
+| phase 3 | `main` | 3,209 | 17 | 40 | 282 | 108 |
+| phase 3 | this branch | 3,248 | 17 | 36 | 64 | 108 |
+| phase 6 | `main` | 3,136 | 17 | 43 | 288 | 152 |
+| phase 6 | this branch | 3,143 | 18 | 39 | 83 | 172 |
+
+The first branch run, made with two workers at once, read slower (phase 3 median 28 ms) because the host was loaded; with one worker the branch matches `main`.
