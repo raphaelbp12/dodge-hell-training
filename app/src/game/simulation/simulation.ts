@@ -8,7 +8,7 @@ import {
   weaponHitZone,
   weaponHitZoneOverlapsBody,
 } from "./geometry";
-import { WEAPON_HIT_ZONE_WIDTH_TILES } from "../config/data";
+import { WEAPON_HIT_ZONE_WIDTH_TILES } from "../config/validate/encounter-data";
 import {
   applyConditions,
   createConditionSeconds,
