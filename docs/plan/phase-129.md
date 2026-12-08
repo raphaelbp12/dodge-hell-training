@@ -32,7 +32,7 @@ Checks (baselines saved before the move: Vitest JSON report of the node and dom 
 
 ### Step 129.2 - Close The Cycle, Shard And Diff Gaps
 
-Status: pending. Dependencies: 129.1.
+Status: complete. Dependencies: 129.1.
 
 **Implementation prompt**
 
@@ -51,4 +51,15 @@ Run the benchmark as step 128.2 describes. The rehearsal measured `queen-densest
 
 **Execution and verification**
 
-Code and configuration done (commit after `94f85fc`); the benchmark, `npm run verify`, the browser suites and the benchmark table are still to be recorded, so the step stays `pending`. Shards: the six modules join `simulation-main` and `phase-queries.ts` joins `simulation-rules`; `mutation-shards.test.mjs` lists the seven `simulation-main` files. Diff map: `SPLIT_MODULES_TESTED_THROUGH` in `mutation-diff.mjs`; the two new `mutation-diff.test.mjs` tests failed first (`2 failed | 21 passed`) and pass. Test presence: six allowlist entries (none for `movement.ts`). The `import/no-cycle` override and the `simulation.ts` `max-lines` override are removed from `app/.oxlintrc.json`; `npm run lint` passes. Hot-path lists extended in `AGENTS.md`, `.github/pull_request_template.md` and `docs/quality-gates.md`. Check (1) after this step: only the two new tests differ.
+Code and configuration done. Shards: the six modules join `simulation-main` and `phase-queries.ts` joins `simulation-rules`; `mutation-shards.test.mjs` lists the seven `simulation-main` files. Diff map: `SPLIT_MODULES_TESTED_THROUGH` in `mutation-diff.mjs`; the two new `mutation-diff.test.mjs` tests failed first (`2 failed | 21 passed`) and pass. Test presence: six allowlist entries (none for `movement.ts`). The `import/no-cycle` override and the `simulation.ts` `max-lines` override are removed from `app/.oxlintrc.json`; `npm run lint` passes. Hot-path lists extended in `AGENTS.md`, `.github/pull_request_template.md` and `docs/quality-gates.md`. Check (1) after this step: only the two new tests differ.
+
+Verification (orchestrator): `npm run verify` passes. `npm run bench` against `main`, three alternating rounds, passes `bench-gate.mjs` (threshold 20%; tripwire 12%; the machine was shared, so `queen-densest-phase` has rme 35.1%):
+
+| benchmark | base ms | head ms | change |
+| --- | --- | --- | --- |
+| advance-shard-x1000 | 11.9998 | 11.3518 | -5.4% |
+| minion-encounter | 3.4061 | 3.4873 | 2.4% |
+| queen-densest-phase | 16.7509 | 17.4471 | 4.2% (rme 35.1%) |
+| swept-overlap-x1000 | 45.6254 | 46.7808 | 2.5% |
+
+Browser suites: the non-soak suite passed with one flaky test, `controls.spec.ts` "WASD uses world speed…", which passed on retry (54 passed, 1 flaky). The same test run alone 15 times with `--retries=0` failed 2 times on this branch and 1 time on current `main`, so the flake predates this phase (it is timing-sensitive: the player must be read between x of 0.3 and 3.5 before the wall at about 3.68). It is not fixed here because the plan forbids changing a test. The three soak tests passed with `PLAYWRIGHT_SOAK=1`. Their frame-timing JSON was not compared with the recorded baseline.
