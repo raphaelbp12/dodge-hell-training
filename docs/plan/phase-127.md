@@ -6,7 +6,7 @@
 
 ### Step 127.1 - Move The Validators
 
-Status: pending. Dependencies: phase 126.
+Status: complete. Dependencies: phase 126.
 
 **Implementation prompt**
 
@@ -31,11 +31,18 @@ Checks (baselines saved before the move: Vitest JSON report, and the mutant mult
 4. `import/no-cycle` is an `error` in `npm run lint`, which passes; nothing under `src/game/config/`.
 5. `compare-lines.mjs --before data.ts@before --after data.ts validate/*.ts`: `0 added, 0 removed`.
 The re-export module exports the same 59 names as before (compared by name). Every module under `validate/` is under 600 lines (largest `monster.ts` 494, `pattern.ts` 436).
-Not run here, left to the owner: `npm run bench` against `main` and `npm run verify`.
+`npm run verify` passes. `npm run bench` against `main`, three alternating rounds, passes the gate (threshold 20%; the machine was shared, so three rme values are above 5%):
+
+| benchmark | base ms | head ms | change |
+| --- | --- | --- | --- |
+| advance-shard-x1000 | 12.0855 | 12.3912 | 2.5% |
+| minion-encounter | 3.4874 | 3.3154 | -4.9% |
+| queen-densest-phase | 17.0235 | 16.5540 | -2.8% |
+| swept-overlap-x1000 | 46.0769 | 45.0120 | -2.3% |
 
 ### Step 127.2 - Move The Tests Beside Their Module
 
-Status: pending. Dependencies: 127.1.
+Status: complete. Dependencies: 127.1.
 
 **Implementation prompt**
 
@@ -61,4 +68,4 @@ Checks (against the baseline of step 127.1):
 5. Line comparison unchanged by this step (0 added, 0 removed for the sources).
 Mutation check of the new tests: with `loadOutline(shape)` removed from `validateBody`, `body.test.ts` fails "rejects an undefined outline and a blank shape name at the shape"; restored.
 Final sizes (lines): `data.ts` 186; `validate/`: `appearance.ts` 215, `arena.ts` 155, `attack.ts` 219, `body.ts` 19, `encounter-data.ts` 279, `monster.ts` 494, `movement.ts` 110, `outline.ts` 68, `pattern.ts` 436, `primitives.ts` 63, `projectile.ts` 299, `test-support.ts` 45; tests: `appearance.test.ts` 106 and `.mutation-kill` 226, `arena` 129 and 39, `attack` 194 and 99, `body.test.ts` 23, `encounter-data` 132 and 50, `monster` 250 and 166, `movement` 25 and 35, `outline` 48 and 46, `projectile` 213 and 157; `data.test.ts` 417, `data.mutation-kill.test.ts` 20.
-Not run here, left to the owner: `npm run verify`, `npm run bench`. Statuses stay `pending` until those pass.
+`npm run verify` passes (see step 127.1 for the benchmark table).

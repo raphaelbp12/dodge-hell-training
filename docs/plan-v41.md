@@ -147,7 +147,7 @@ Review gates:
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
 | 126 | Guards And The Split Tool | complete | none |
-| 127 | Split The Data Validators | pending | 126 |
+| 127 | Split The Data Validators | complete | 126 |
 | 128 | Split The Encounter Configuration | pending | 127 |
 | 129 | Split The Simulation Step And The Phase Queries | pending | 128 |
 | 130 | Split The Browser Spec | complete | 126 |
@@ -166,8 +166,8 @@ Steps live in [phase 126](plan/phase-126.md).
 
 Steps live in [phase 127](plan/phase-127.md).
 
-- Step 127.1 - Move The Validators: pending. Dependencies: phase 126.
-- Step 127.2 - Move The Tests Beside Their Module: pending. Dependencies: 127.1.
+- Step 127.1 - Move The Validators: complete. Dependencies: phase 126.
+- Step 127.2 - Move The Tests Beside Their Module: complete. Dependencies: 127.1.
 
 ## Phase 128: Split The Encounter Configuration
 
