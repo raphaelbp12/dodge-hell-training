@@ -2,7 +2,7 @@
 
 Phase 131. [The implementation plan](../implementation-plan.md) is the reusable process and the authority for how to work. This file is the authority for what phase 131 builds and why. It is not authorization to implement it by itself.
 
-The owner wants a community where players report bugs and send suggestions, and treats the Discord invitation as an important conversion point. This plan adds one link to the Home screen, in the classic Discord button form, and one plain link to the README. Nothing else changes.
+The owner wants a community where players report bugs and send suggestions, and treats the Discord invitation as an important conversion point. This plan adds one link to the Home header and one card to the Home body, both in the classic Discord button form, and one plain link to the README. Nothing else changes.
 
 ## Sources And Decision Authority
 
@@ -25,7 +25,7 @@ No ROTMG wiki research was done, because nothing in this plan touches gameplay.
 Stated as a delta against the repository at the time of writing:
 
 - Today the Home header (`app/src/App.tsx`) holds the brand name and a Controls button. The footer (`app/src/ui/Footer.tsx`) holds a References nav. Neither mentions Discord. `README.md` does not either.
-- After this plan the Home header also holds a Discord button next to Controls, and `README.md` has one plain text link to the same invitation.
+- After this plan the Home header also holds a Discord button next to Controls, the Home body holds a card that says where to send bug reports and suggestions, and `README.md` has one plain text link to the same invitation.
 - The footer, the session screens, the tagger guide and the Changelog do not change.
 - No gameplay value, rule, `rulesVersion` or fingerprint changes.
 
@@ -38,16 +38,20 @@ Stated as a delta against the repository at the time of writing:
 - **DC-V42-5. The link opens in a new tab.** `target="_blank"` with `rel="noopener noreferrer"`. (Question 6a.)
 - **DC-V42-6. No footer link.** (Question 3a.)
 - **DC-V42-7. No Changelog entry.** (Question 7a.)
+- **DC-V42-9. The header button stays.** The card is an extra. (Question 9a, 2026-12-08.)
+- **DC-V42-10. The card holds a short text and the same button.** The text is "Found a bug or have a suggestion? Tell us on Discord." and the button is the `DiscordLink` component, reused unchanged. (Question 10a.)
+- **DC-V42-11. The card sits under the phase selector,** below the main action, so it does not compete with starting a run. (Question 11a.)
 - **DC-V42-8. The README link is plain text.** One line: "Join our Discord to report bugs and send suggestions", linking to the invitation. No image, no SVG file in the docs. (Question 8a.)
 
 ## Architecture
 
-- A small component `DiscordLink` in `app/src/ui/DiscordLink.tsx` with a test and a CSS Module rule. It owns the URL as a named constant and the symbol as inline SVG, so the Home header only renders `<DiscordLink />`. No simulation, Phaser or storage code is touched.
+- A card component `DiscordCard` in `app/src/ui/DiscordCard.tsx`, with a test and a CSS Module rule, renders the text and a `DiscordLink`.
+- A small component `DiscordLink` in `app/src/ui/DiscordLink.tsx` with a test and a CSS Module rule. It owns the URL as a named constant and the symbol as inline SVG, so the Home header renders `<DiscordLink />` and the Home body renders `<DiscordCard />`. No simulation, Phaser or storage code is touched.
 - The symbol is the owner's white file, kept unchanged apart from sizing and `aria-hidden="true"`, because the link's text and name already describe it.
 
 ## Approved Scope And Review Gates
 
-In scope: DC-V42-1 to DC-V42-8 only.
+In scope: DC-V42-1 to DC-V42-11 only.
 
 Out of scope: a footer link, a session-screen link, a Changelog entry, a tagger-guide link, a README image, a Discord widget or invite-count display, analytics on the click, any other social link.
 
@@ -69,4 +73,5 @@ Review gates:
 Steps live in [phase 131](plan/phase-131.md).
 
 - Step 131.1 - The Discord Button On Home: pending. Dependencies: none.
-- Step 131.2 - The README Link: pending. Dependencies: none.
+- Step 131.2 - The Home Card: pending. Dependencies: 131.1.
+- Step 131.3 - The README Link: pending. Dependencies: none.

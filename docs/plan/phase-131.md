@@ -16,7 +16,19 @@ Style it with a CSS Module rule: background `#5865F2` as a named constant or cus
 
 **Acceptance:** the tests pass; `npx tsc -b` passes; `DiscordLink.tsx` is under 600 lines; the Home screen shows the Blurple button with the white symbol beside Controls, also at a narrow width; the footer is unchanged.
 
-### Step 131.2 - The README Link
+### Step 131.2 - The Home Card
+
+Status: pending. Dependencies: 131.1.
+
+**Implementation prompt**
+
+Add `app/src/ui/DiscordCard.tsx` (DC-V42-9 to DC-V42-11): a card with the text "Found a bug or have a suggestion? Tell us on Discord." and the `DiscordLink` from step 131.1, reused unchanged. Style it with a CSS Module rule that matches the existing Home cards or panels. Render it in the Home body in `app/src/App.tsx`, under the `PhaseSelector`, only when the game is not launched.
+
+**Focused checks:** a failing-first test in `app/src/ui/DiscordCard.test.tsx`: the card shows the text and contains the Discord link with the invitation URL. A test in `app/src/App.test.tsx`: the Home screen shows the card after the phase selector, and a launched session does not.
+
+**Acceptance:** the tests pass; `npx tsc -b` passes; `DiscordCard.tsx` is under 600 lines; the Home screen shows the card under the phase selector, also at a narrow width; the header button is still there.
+
+### Step 131.3 - The README Link
 
 Status: pending. Dependencies: none.
 
@@ -26,4 +38,4 @@ In `README.md`, add one line near the top, after the first paragraph or the live
 
 **Focused checks:** none to automate; read the rendered line and open the link target.
 
-**Acceptance:** `README.md` contains the link exactly once, `docs/tagger-guide.md` is unchanged, and `npm run verify` is skipped only if no file under `app/` changed in the whole phase (step 131.1 changes some, so run it once at the end of the phase).
+**Acceptance:** `README.md` contains the link exactly once, `docs/tagger-guide.md` is unchanged, and `npm run verify` is skipped only if no file under `app/` changed in the whole phase (steps 131.1 and 131.2 change some, so run it once at the end of the phase).
