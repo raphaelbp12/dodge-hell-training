@@ -105,6 +105,7 @@ function validateTerrainRegion(value: unknown, path: string): TerrainRegion {
 
 /** An arena shape's inradius: the distance from centre to its nearest wall. */
 function arenaShapeInradiusTiles(shape: ArenaShape): number {
+  if (shape.kind === "square") return shape.halfWidthTiles;
   return shape.kind === "circle"
     ? shape.radiusTiles
     : Math.min(shape.flatHalfWidthTiles, shape.cornerSumTiles * Math.SQRT1_2);
@@ -179,6 +180,14 @@ function validateArenaEntry(value: unknown, path: string): Arena {
       flatHalfWidthTiles,
       cornerSumTiles,
     });
+  } else if (value.kind === "square") {
+    const halfWidthTiles = finiteNumber(
+      value.halfWidthTiles,
+      `${path}.halfWidthTiles`,
+    );
+    if (halfWidthTiles <= 0)
+      reject(`${path}.halfWidthTiles`, "must be a positive number of tiles");
+    shape = Object.freeze({ kind: "square" as const, centerTiles, halfWidthTiles });
   } else {
     reject(`${path}.kind`, 'must be "circle" or "octagon"');
   }
@@ -1574,7 +1583,14 @@ function validateSubPhases(
 
 export type AuthoredSpawnPlacement =
   | Readonly<{ kind: "ring-around-owner"; radiusTiles: number }>
-  | Readonly<{ kind: "arena-ring"; ringRadiusFraction: number }>;
+  | Readonly<{ kind: "arena-ring"; ringRadiusFraction: number }>
+  | Readonly<{
+      kind: "offsets-from-owner";
+      instances: readonly Readonly<{
+        offsetTiles: Vector2;
+        headingDegrees?: number;
+      }>[];
+    }>;
 
 function validateSpawnPlacement(
   value: unknown,
@@ -1599,6 +1615,30 @@ function validateSpawnPlacement(
       reject(`${path}.ringRadiusFraction`, "must be inside the arena, below 1");
     return Object.freeze({ kind: "arena-ring", ringRadiusFraction });
   }
+  if (placement.kind === "offsets-from-owner") {
+    if (!Array.isArray(placement.instances) || placement.instances.length === 0)
+      reject(`${path}.instances`, "must be a non-empty array");
+    return Object.freeze({
+      kind: "offsets-from-owner",
+      instances: Object.freeze(
+        placement.instances.map((entry: unknown, index: number) => {
+          const at = `${path}.instances[${index}]`;
+          const instance = record(entry, at);
+          return Object.freeze({
+            offsetTiles: readPoint(instance.offsetTiles, `${at}.offsetTiles`),
+            ...(instance.headingDegrees === undefined
+              ? {}
+              : {
+                  headingDegrees: finiteNumber(
+                    instance.headingDegrees,
+                    `${at}.headingDegrees`,
+                  ),
+                }),
+          });
+        }),
+      ),
+    });
+  }
   reject(`${path}.kind`, 'must be "ring-around-owner" or "arena-ring"');
 }
 
@@ -1619,6 +1659,12 @@ function validatePhaseSpawn(
   const count = safeCount(spawn.count, `${path}.count`);
   if (count > maxConcurrentMinions)
     reject(`${path}.count`, "must not exceed encounter.maxConcurrentMinions");
+  const placement = validateSpawnPlacement(spawn.placement, `${path}.placement`);
+  if (
+    placement.kind === "offsets-from-owner" &&
+    placement.instances.length !== count
+  )
+    reject(`${path}.count`, "must equal the number of placement instances");
   return Object.freeze({
     archetype: text(spawn.archetype, `${path}.archetype`),
     count,
@@ -1627,7 +1673,7 @@ function validatePhaseSpawn(
       spawn.startPhaseIndex === undefined
         ? 0
         : safeNonnegativeCount(spawn.startPhaseIndex, `${path}.startPhaseIndex`),
-    placement: validateSpawnPlacement(spawn.placement, `${path}.placement`),
+    placement,
   });
 }
 
@@ -1892,6 +1938,8 @@ export type AuthoredEncounterEntry = Readonly<{
   displayName: string;
   primaryArchetype: string;
   arenaId: string;
+  /** This encounter's own minion cap; absent means the shared `maxConcurrentMinions`. */
+  maxConcurrentMinions?: number;
   /** Where this encounter's player starts; absent means the shared `player.spawnTiles`. */
   playerSpawnTiles?: Vector2;
   spawns: AuthoredSpawns;
@@ -2038,6 +2086,14 @@ function validateEncounterEntry(
     displayName: text(data.displayName, `${path}.displayName`),
     primaryArchetype: text(data.primaryArchetype, `${path}.primaryArchetype`),
     arenaId: text(data.arenaId, `${path}.arenaId`),
+    ...(data.maxConcurrentMinions === undefined
+      ? {}
+      : {
+          maxConcurrentMinions: safeCount(
+            data.maxConcurrentMinions,
+            `${path}.maxConcurrentMinions`,
+          ),
+        }),
     ...(data.playerSpawnTiles === undefined
       ? {}
       : { playerSpawnTiles: readPoint(data.playerSpawnTiles, `${path}.playerSpawnTiles`) }),
@@ -2175,7 +2231,13 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
 export const AUTHORED_ARCHETYPES = validateArchetypes(
   { archetypes: AUTHORED_MONSTER_FILES },
   new Set(Object.keys(AUTHORED_PROJECTILES)),
-  AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions,
+  // Archetypes are shared; each encounter's own cap is re-checked in validateSpawnSpec.
+  Math.max(
+    AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions,
+    ...Object.values(AUTHORED_ENCOUNTER_DATA.encounters).map(
+      (entry) => entry.maxConcurrentMinions ?? 0,
+    ),
+  ),
 );
 
 for (const [id, entry] of Object.entries(AUTHORED_ENCOUNTER_DATA.encounters)) {

@@ -1365,7 +1365,7 @@ test.each([
   ],
   [
     "an unknown arena kind",
-    arenasWith((nest) => (nest.kind = "square")),
+    arenasWith((nest) => (nest.kind = "hexagon")),
     rejection("arena.arenas.nest-boss-room.kind", 'must be "circle" or "octagon"'),
   ],
   [
@@ -1417,6 +1417,26 @@ test.each([
     "an arena-ring spawn on the wall",
     archetypesWith((f) => (f["killer-bee-nest-red"].phases[0].spawns[0].placement = { kind: "arena-ring", ringRadiusFraction: 1 })),
     rejection(`${NEST}.phases[0].spawns[0].placement.ringRadiusFraction`, "must be inside the arena, below 1"),
+  ],
+  [
+    "an empty offsets list",
+    archetypesWith((f) => { f["killer-bee-nest-red"].phases[0].spawns[0].placement = { kind: "offsets-from-owner", instances: [] }; }),
+    rejection(`${NEST}.phases[0].spawns[0].placement.instances`, "must be a non-empty array"),
+  ],
+  [
+    "a non-finite offset",
+    archetypesWith((f) => { f["killer-bee-nest-red"].phases[0].spawns[0].placement = { kind: "offsets-from-owner", instances: [{ offsetTiles: { x: null, y: 0 } }] }; f["killer-bee-nest-red"].phases[0].spawns[0].count = 1; }),
+    rejection(`${NEST}.phases[0].spawns[0].placement.instances[0].offsetTiles.x`, "must be a finite number"),
+  ],
+  [
+    "a non-finite heading",
+    archetypesWith((f) => { f["killer-bee-nest-red"].phases[0].spawns[0].placement = { kind: "offsets-from-owner", instances: [{ offsetTiles: { x: 1, y: 0 }, headingDegrees: "up" }] }; f["killer-bee-nest-red"].phases[0].spawns[0].count = 1; }),
+    rejection(`${NEST}.phases[0].spawns[0].placement.instances[0].headingDegrees`, "must be a finite number"),
+  ],
+  [
+    "an offsets count that differs from its instances",
+    archetypesWith((f) => { f["killer-bee-nest-red"].phases[0].spawns[0].placement = { kind: "offsets-from-owner", instances: [{ offsetTiles: { x: 1, y: 0 } }] }; f["killer-bee-nest-red"].phases[0].spawns[0].count = 2; }),
+    rejection(`${NEST}.phases[0].spawns[0].count`, "must equal the number of placement instances"),
   ],
   [
     "spawns that are not an array",

@@ -21,7 +21,11 @@ export const PREVIEW_ZOOM_STEPS: readonly PreviewZoom[] = [1, 2, 4];
 /** The arena's axis-aligned bounding box. */
 export function arenaBoundsTiles(shape: ArenaShape): TileBounds {
   const halfTiles =
-    shape.kind === "circle" ? shape.radiusTiles : shape.flatHalfWidthTiles;
+    shape.kind === "circle"
+      ? shape.radiusTiles
+      : shape.kind === "square"
+        ? shape.halfWidthTiles
+        : shape.flatHalfWidthTiles;
   return {
     minX: shape.centerTiles.x - halfTiles,
     maxX: shape.centerTiles.x + halfTiles,
