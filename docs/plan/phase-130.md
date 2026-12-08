@@ -6,7 +6,7 @@
 
 ### Step 130.1 - Shared Helpers And The Clock Hook
 
-Status: pending. Dependencies: phase 126.
+Status: complete. Dependencies: phase 126.
 
 **Implementation prompt**
 
@@ -20,9 +20,16 @@ The file-level `test.beforeEach` (it installs the controlled clock and the optio
 
 **Acceptance:** `npx tsc -b` and `npm run lint` pass; `helpers.ts` is under 600 lines; the test list is unchanged; `npm run test:e2e -- --grep "Loom starts|loaded history compares|the tagger preview panel"` passes.
 
+**Execution and verification**
+
+Created `app/tests/helpers.ts` (346 lines) with every non-test module-level declaration of `app.spec.ts`, exported unchanged, plus `installControlledClock(page)`, which holds the former `beforeEach` body; the hook itself is registered by each spec file, not by `helpers.ts`. Baselines saved before any edit: 55 instances with `CI` unset, 58 with `CI=true`.
+Checks run: `npx tsc -b` and `npm run lint` pass; the test list, by project and full title, equals both baselines; `npm run test:e2e -- --grep "Loom starts|loaded history compares|the tagger preview panel"` passes (3 tests).
+Hook-removal check: with the `test.beforeEach` line deleted, "Loom starts", "real Phaser ticks pursue" and "Start countdown freezes|queued control events|held R restarts" still passed, because Playwright installs the fake clock itself on the first `page.clock.pauseAt` or `runFor`. No clock-stepping test failed without the hook; the line was restored in each file. The hook still carries the CPU throttle.
+Acceptance: `tsc` and `lint` pass (above); `helpers.ts` is 346 lines; the test list is unchanged; the grep run passes. Met.
+
 ### Step 130.2 - One Spec Per Area
 
-Status: pending. Dependencies: 130.1.
+Status: complete. Dependencies: 130.1.
 
 **Implementation prompt**
 
@@ -48,3 +55,11 @@ Update the references to the old file name: the rule in `AGENTS.md` that cites `
 **Focused checks:** the test list, compared by project and full title with the file name left out, equals the baseline of step 130.1 for both listings: the same 58 instances per project selection, none missing and none twice.
 
 **Acceptance:** `npx tsc -b`, `npm run lint` and `npm run verify` pass; every spec file is under 1,000 lines. Delegated to the `verifier`: the full non-soak suite (`CI=true npm run test:e2e -- --grep-invert @soak`) passes on an idle machine; it passes again with `--retries=0` under CPU load, one busy loop per core as `AGENTS.md` describes; the soak tests pass with `PLAYWRIGHT_SOAK=1` (DC-V41-18). The three results are recorded in this file.
+
+**Execution and verification**
+
+Moved the 43 test declarations into ten spec files directly in `app/tests/` (`home`, `session`, `controls`, `production`, `crystal-worm`, `killer-bee-queen`, `drill`, `loom`, `tagger`, `soak`; the table lists ten, though the plan summary says nine), in their original order, each starting with `test.beforeEach(async ({ page }) => installControlledClock(page));` and importing only what it uses from `./helpers.ts`. Deleted `app/tests/app.spec.ts` and its `max-lines` override in `app/.oxlintrc.json`. Updated the old file name in `AGENTS.md` (now `tests/helpers.ts`), `app/lint/test-pixel-reads.js` (now `tests/soak.spec.ts`) and `app/src/game/phaser/health-bar.test.ts` (now "the specs in tests/"). The four `oxlint-disable-next-line` comments moved with their lines (two in `session.spec.ts`, two in `soak.spec.ts`). Bodies were moved by a script; no test body, title, tag, wait or timeout changed.
+Line counts: controls 665, crystal-worm 237, drill 210, home 241, killer-bee-queen 206, loom 36, production 450, session 703, soak 342, tagger 296; all under 1,000.
+Checks run: `npx tsc -b` and `npm run lint` pass; the test list by project and title (file name left out) equals the baseline of step 130.1 for both listings (55 with `CI` unset, 58 with `CI=true`), none missing and none twice.
+Checks run by the orchestrator: `npm run verify` passes; `CI=true npm run test:e2e -- --grep-invert @soak` passes on an idle machine (55 passed, 5.3 minutes); the soak tests pass with `PLAYWRIGHT_SOAK=1` (3 passed, 2.2 minutes). The `--retries=0` run under CPU load was run by the owner on their machine and passed. The step-130.1 check that a removed clock hook fails a test was tried by the implementer on five tests and did not fail any (Playwright installs the clock on first use); the hook was restored.
+Acceptance: met.
