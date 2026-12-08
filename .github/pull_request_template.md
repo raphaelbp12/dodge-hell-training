@@ -12,7 +12,7 @@
 Mark each gate "ran" with its result, or "not applicable" with the reason (see [quality gates](../docs/quality-gates.md)):
 
 - [ ] `npm run test:soak:sim`:
-- [ ] `npm run bench` and the base-versus-head gate (simulation hot path: `simulation.ts`, `projectiles.ts`, `bombs.ts`, `geometry.ts`):
+- [ ] `npm run bench` and the base-versus-head gate (simulation hot path: `simulation.ts`, `state.ts`, `enemies.ts`, `spawning.ts`, `movement.ts`, `combat.ts`, `attacks.ts`, `projectiles.ts`, `bombs.ts`, `geometry.ts`):
 - [ ] `npm run test:mutation:diff` (modules in the mutate globs), mutation score of the changed files, and `node scripts/mutation-summary.mjs reports/mutation/mutation.json --changed reports/mutation/changed-lines.json` exits 0 (a changed line no test runs fails it):
 
 ## Rules

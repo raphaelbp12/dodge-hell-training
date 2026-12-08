@@ -25,11 +25,6 @@
       "rules": { "max-lines": ["error", { "max": 1000 }] }
     },
     {
-      // Phase 129 removes this override together with the phases.ts and simulation.ts cycle.
-      "files": ["src/game/simulation/**"],
-      "rules": { "import/no-cycle": "off" }
-    },
-    {
       "files": ["src/**/*.test.ts", "src/**/*.test.tsx"],
       "rules": {
         "test-strictness/no-bare-to-throw": "error",
@@ -171,11 +166,6 @@
       // DC-V41-3: this file's line count when the cap landed. The value may only go down.
       "files": ["src/research/TaggerRoute.tsx"],
       "rules": { "max-lines": ["error", { "max": 1731 }] }
-    },
-    {
-      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
-      "files": ["src/game/simulation/simulation.ts"],
-      "rules": { "max-lines": ["error", { "max": 1349 }] }
     },
     {
       // DC-V41-3: this file's line count when the cap landed. The value may only go down.

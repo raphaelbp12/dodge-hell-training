@@ -166,3 +166,23 @@ test("the new config folders are mutated: validate/ and encounter/ files are sel
     ]),
   ).toEqual(["src/game/config/encounter/bounds.ts", "src/game/config/validate/arena.ts"]);
 });
+
+test("a changed simulation.test.ts selects simulation.ts and the six modules split out of it, which are tested only through the step", () => {
+  expect(
+    selectMutatedFiles(["src/game/simulation/simulation.test.ts"], undefined, () => true),
+  ).toEqual([
+    "src/game/simulation/attacks.ts",
+    "src/game/simulation/combat.ts",
+    "src/game/simulation/enemies.ts",
+    "src/game/simulation/movement.ts",
+    "src/game/simulation/simulation.ts",
+    "src/game/simulation/spawning.ts",
+    "src/game/simulation/state.ts",
+  ]);
+});
+
+test("a changed phases.test.ts selects phases.ts and phase-queries.ts", () => {
+  expect(
+    selectMutatedFiles(["src/game/simulation/phases.test.ts"], undefined, () => true),
+  ).toEqual(["src/game/simulation/phase-queries.ts", "src/game/simulation/phases.ts"]);
+});

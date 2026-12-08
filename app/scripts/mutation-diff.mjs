@@ -8,6 +8,23 @@ import { MUTATE_GLOBS } from "../stryker.config.mjs";
 const SIBLING_TEST = /\.(property\.)?test\.ts$/;
 
 /**
+ * Modules split out of `simulation.ts` and `phases.ts` (phase 129) that have no
+ * test beside them: they are tested only through `advanceSimulation`, so a
+ * changed `simulation.test.ts` or `phases.test.ts` must mutate them too (DC-V41-10).
+ */
+const SPLIT_MODULES_TESTED_THROUGH = {
+  "src/game/simulation/simulation.test.ts": [
+    "src/game/simulation/state.ts",
+    "src/game/simulation/enemies.ts",
+    "src/game/simulation/spawning.ts",
+    "src/game/simulation/movement.ts",
+    "src/game/simulation/combat.ts",
+    "src/game/simulation/attacks.ts",
+  ],
+  "src/game/simulation/phases.test.ts": ["src/game/simulation/phase-queries.ts"],
+};
+
+/**
  * The module a unit or property test file sits beside, when one exists. A
  * change to a test alone (a removed assertion, say) must still mutate the
  * module it tests, or the weakened test would never show as new survivors.
@@ -18,7 +35,8 @@ const SIBLING_TEST = /\.(property\.)?test\.ts$/;
 function testedModule(file, exists) {
   if (!SIBLING_TEST.test(file)) return [];
   const module = file.replace(SIBLING_TEST, ".ts");
-  return exists(module) ? [module] : [];
+  const split = SPLIT_MODULES_TESTED_THROUGH[file] ?? [];
+  return [module, ...split].filter((candidate) => exists(candidate));
 }
 
 /**
