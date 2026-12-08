@@ -30,7 +30,6 @@ Checks (baselines saved before the move: Vitest JSON report of the default proje
 4. `import/no-cycle` is an `error` in `npm run lint`, which passes; nothing under `src/game/config/`.
 5. `compare-lines.mjs --before encounter.ts@before --after encounter.ts encounter/*.ts`: `0 added, 0 removed`.
 `encounter.ts` exports the same 62 names as before (compared by name from the source of both). Sizes (lines): `encounter.ts` 82; `authored.ts` 462, `bounds.ts` 162, `build.ts` 376, `lookup.ts` 48, `types.ts` 374, `validate-attack.ts` 250, `validate.ts` 363.
-The status stays `pending` until the full gate (`npm run verify`) has run.
 
 ### Step 128.2 - Point The Simulation At The Declaring Modules
 
