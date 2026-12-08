@@ -149,7 +149,7 @@ Review gates:
 | 126 | Guards And The Split Tool | complete | none |
 | 127 | Split The Data Validators | complete | 126 |
 | 128 | Split The Encounter Configuration | complete | 127 |
-| 129 | Split The Simulation Step And The Phase Queries | pending | 128 |
+| 129 | Split The Simulation Step And The Phase Queries | complete | 128 |
 | 130 | Split The Browser Spec | complete | 126 |
 
 ## Phase 126: Guards And The Split Tool
@@ -180,8 +180,8 @@ Steps live in [phase 128](plan/phase-128.md).
 
 Steps live in [phase 129](plan/phase-129.md).
 
-- Step 129.1 - Move The Simulation Step: pending. Dependencies: phase 128.
-- Step 129.2 - Close The Cycle, Shard And Diff Gaps: pending. Dependencies: 129.1.
+- Step 129.1 - Move The Simulation Step: complete. Dependencies: phase 128.
+- Step 129.2 - Close The Cycle, Shard And Diff Gaps: complete. Dependencies: 129.1.
 
 ## Phase 130: Split The Browser Spec
 
