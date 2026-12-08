@@ -62,7 +62,30 @@ export type ArenaShape =
       flatHalfWidthTiles: number;
       /** The 45-degree corner faces, as |x| + |y| measured from centre (W03). */
       cornerSumTiles: number;
-    }>;
+    }>
+  | Readonly<{ kind: "square"; centerTiles: Vector2; halfWidthTiles: number }>;
+
+const squareOctagons = new WeakMap<
+  Extract<ArenaShape, { kind: "square" }>,
+  Extract<ArenaShape, { kind: "octagon" }>
+>();
+
+/** A square is the octagon with uncut corners. shortcut: the corner sum sits 8 epsilon under the exclusive limit of twice the flat half-width (a cut far below geometry tolerance); cached per shape so geometry's per-shape caches hold. */
+export function squareAsOctagon(
+  square: Extract<ArenaShape, { kind: "square" }>,
+): Extract<ArenaShape, { kind: "octagon" }> {
+  let octagon = squareOctagons.get(square);
+  if (!octagon) {
+    octagon = Object.freeze({
+      kind: "octagon" as const,
+      centerTiles: square.centerTiles,
+      flatHalfWidthTiles: square.halfWidthTiles,
+      cornerSumTiles: 2 * square.halfWidthTiles * (1 - 8 * Number.EPSILON),
+    });
+    squareOctagons.set(square, octagon);
+  }
+  return octagon;
+}
 
 /** Everything an arena does not list is safe floor (W06). */
 export type TerrainRegion =

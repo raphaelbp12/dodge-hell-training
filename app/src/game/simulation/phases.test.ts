@@ -876,3 +876,36 @@ test("forceNextSubPhase is a no-op for the Crystal Worm's sole phase", () => {
 
   expect(enemy.subPhaseIndex).toBe(0);
 });
+
+test("offsets-from-owner places instances at exact offsets, in list order, with an optional heading", () => {
+  const spawn: PhaseSpawnSpec = {
+    archetypeId: MINION_ID,
+    count: 3,
+    despawnOnExit: false,
+    startPhaseIndex: 0,
+    placement: {
+      kind: "offsets-from-owner",
+      instances: [
+        { offsetTiles: { x: 5, y: 0 }, headingDegrees: 90 },
+        { offsetTiles: { x: 0, y: -5 } },
+        { offsetTiles: { x: -2, y: 1 }, headingDegrees: 180 },
+      ],
+    },
+  };
+  const state = createSimulation(
+    ownerConfig({ spawns: [spawn] }, {}, { [MINION_ID]: minionArchetype() }, 9),
+    TEST_SEED,
+  );
+  const owner = state.enemies[0].positionTiles;
+  const minions = minionsOf(state.enemies);
+  expect(minions.map((m) => m.positionTiles)).toEqual([
+    { x: owner.x + 5, y: owner.y },
+    { x: owner.x, y: owner.y - 5 },
+    { x: owner.x - 2, y: owner.y + 1 },
+  ]);
+  expect(minions[0].headingRadians).toBeCloseTo(Math.PI / 2);
+  expect(minions[1].headingRadians).toBe(
+    (((minionArchetype().initialHeadingDegrees ?? 0) * Math.PI) / 180),
+  );
+  expect(minions[2].headingRadians).toBeCloseTo(Math.PI);
+});

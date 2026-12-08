@@ -39,3 +39,10 @@ Let one encounter set its own minion cap (DC-V40-9). An encounter entry in `enco
 **Focused checks:** a failing-first test that an encounter with its own cap spawns up to that cap while another encounter still stops at the shared one; a spawn `count` above the encounter's own cap is rejected at load; the validator rejects a zero, negative or non-integer override.
 
 **Acceptance:** focused tests and `npx tsc -b` pass; the Killer Bee Queen and Crystal Worm fingerprints and `rulesVersion` values are unchanged; `npm run verify` from `app/` passes and is recorded here, with the mutation diff for the changed mutated modules delegated to the `verifier`.
+
+## Execution record (steps 122.1 to 122.3, status unchanged)
+
+- 122.1: `square` arena kind in `models.ts`, `config/data.ts`, `geometry.ts`, `arena-plate.ts`, `arena-renderer.ts`, `ArenaPlate.tsx`, the tagger preview. A square reuses the octagon routines through `squareAsOctagon` (corner sum 8 epsilon under the exclusive limit; `shortcut` comment in `models.ts`). Tests: `simulation/square-arena.test.ts`. The unknown-arena-kind case in `data.test.ts` used "square" and now uses "hexagon".
+- 122.2: `offsets-from-owner` placement in `data.ts`, `encounter.ts`, `phases.ts`; tests in `phases.test.ts` and `data.test.ts`. Not tested: an `aim: "front"` attack from a stationary spawned enemy (existing front-aim code reads `headingRadians`, which is now set).
+- 122.3: optional `maxConcurrentMinions` per encounter entry; `validateArchetypes` gets the largest cap, the per-encounter count check stays in `validateSpawnSpec`. Tests: `config/encounter-cap.test.ts` (validator only; no encounter carries an override yet, so the runtime fallback is untested).
+- Checks run: focused vitest files and `npx tsc -b` (only the missing `fast-check` errors, present before this change). Known failure before and after: `data.test.ts` canonical-text test (CRLF). `npm run verify`, mutation diff and bench not run.

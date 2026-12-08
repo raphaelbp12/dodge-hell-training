@@ -21,6 +21,7 @@ import {
   type AuthoredPhase,
   type AuthoredPhaseSpawn,
   type AuthoredProjectile,
+  type AuthoredSpawnPlacement,
   type AuthoredSpawnPlacementRule,
   type AuthoredSubPhase,
   type TelegraphColorName,
@@ -313,9 +314,7 @@ export type SubPhaseSpec = Readonly<{
   spawns: readonly PhaseSpawnSpec[] | null;
 }>;
 
-export type SpawnPlacement =
-  | Readonly<{ kind: "ring-around-owner"; radiusTiles: number }>
-  | Readonly<{ kind: "arena-ring"; ringRadiusFraction: number }>;
+export type SpawnPlacement = AuthoredSpawnPlacement;
 
 /** Resolved once on entering the phase or sub-phase that authors it (step 22.4). */
 export type PhaseSpawnSpec = Readonly<{
@@ -1107,7 +1106,8 @@ function buildStaticEncounterConfig(
       ),
       placement: resolveSpawnPlacementRule(entry.spawns.placement, arena.shape),
     },
-    maxConcurrentMinions: AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions,
+    maxConcurrentMinions:
+      entry.maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions,
     simulation: AUTHORED_ENCOUNTER_DATA.simulation,
     arena,
     player: {
@@ -1742,7 +1742,10 @@ function validateSpawnSpec(
     throw new RangeError(
       "spawn startPhaseIndex must index the spawned archetype's phases",
     );
-  if (spawn.placement.kind === "ring-around-owner")
+  if (spawn.placement.kind === "offsets-from-owner") {
+    if (spawn.placement.instances.length !== spawn.count)
+      throw new RangeError("count must equal the number of placement instances");
+  } else if (spawn.placement.kind === "ring-around-owner")
     assertPositive(spawn.placement.radiusTiles, "radiusTiles");
   else {
     assertPositive(spawn.placement.ringRadiusFraction, "ringRadiusFraction");
