@@ -1,6 +1,5 @@
 import {
   primaryArchetype,
-  type ArmPattern,
   type AttackPattern,
   type EncounterConfig,
   type ProjectileAppearanceSpec,
@@ -8,11 +7,13 @@ import {
 } from "../game/config/encounter";
 import type { ArenaShape, Vector2 } from "../game/models";
 import { resolveBombDestination } from "../game/simulation/bombs";
+import { scatterDrawCount } from "../game/simulation/patterns";
 import {
   curvedShardOrientationAtAge,
   curvedShardPositionAtAge,
   resolveShardLifetime,
 } from "../game/simulation/projectiles";
+import { assertSeed, nextSeed, unitFromSeed } from "../game/simulation/random";
 
 export type PreviewProjectile = Readonly<{
   /** The index of the drawn track in the study, for the highlight (step 86.4). */
@@ -123,35 +124,15 @@ export function poseAtAge(
   };
 }
 
-/** `count` evenly spaced values in (0, 1), standing in for a seeded scatter draw (M09). */
-function evenDraws(count: number): number[] {
-  return Array.from({ length: count }, (_, index) => (index + 0.5) / count);
-}
-
-function armEvenDraws(armPattern: ArmPattern | undefined): number[] {
-  if (!armPattern) return [];
-  if (armPattern.kind === "scatter") return evenDraws(armPattern.shots);
-  if (armPattern.kind === "ring")
-    return Array.from({ length: armPattern.arms }, () =>
-      armEvenDraws(armPattern.armPattern),
-    ).flat();
-  return [];
-}
-
 /**
- * Even stand-ins for every scatter draw a volley of `pattern` takes, one run
- * per scatter instance in depth-first arm order, matching `scatterDrawCount`.
+ * Every scatter draw a volley of `pattern` takes, from the game's generator
+ * started at `seed`. The game fires scatter at random, so the preview does too
+ * (study-parity P08, user decision 2026-12-07, reversing plan V14 M09): an even
+ * fan here made `scatter` look like `spread`, which the game fires differently.
  */
-export function evenDrawsFor(pattern: AttackPattern): number[] | undefined {
-  const draws =
-    pattern.kind === "scatter"
-      ? evenDraws(pattern.shots)
-      : pattern.kind === "ring"
-        ? Array.from({ length: pattern.arms }, () =>
-            armEvenDraws(pattern.armPattern),
-          ).flat()
-        : [];
-  return draws.length > 0 ? draws : undefined;
+export function scatterDrawsFor(pattern: AttackPattern, seed: number): number[] {
+  let state = assertSeed(seed);
+  return Array.from({ length: scatterDrawCount(pattern) }, () => unitFromSeed((state = nextSeed(state))));
 }
 
 /** How long after firing a projectile can still be drawn: in flight, or exploding. */
