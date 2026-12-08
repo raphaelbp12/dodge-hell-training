@@ -1,0 +1,374 @@
+import type { Arena, Vector2 } from "../../models";
+import type {
+  ArmPattern,
+  AuthoredAttackCadence,
+  AuthoredAttackMarks,
+  AuthoredSpawnPlacement,
+  AuthoredWeapon,
+  TelegraphColorName,
+} from "../data";
+import type { ConditionApplication } from "../../simulation/conditions";
+
+export type ProjectileMotion =
+  | Readonly<{
+      kind: "boomerang";
+      reversalAgeSeconds: number;
+      lifetimeSeconds: number;
+    }>
+  | Readonly<{ kind: "linear"; rangeTiles: number }>
+  | Readonly<{
+      kind: "turning";
+      rangeTiles: number;
+      turnRateDegreesPerSecond: number;
+    }>
+  | Readonly<{
+      kind: "wavy";
+      rangeTiles: number;
+      amplitudeTiles: number;
+      frequencyHz: number;
+    }>;
+
+export type ProjectileBombSpec = Readonly<{
+  frameOuterPixels: readonly number[];
+  borderPixels: number;
+  bodyColor: string;
+}>;
+
+export type ProjectileAppearanceSpec = Readonly<{
+  id: string;
+  nativeWidthPixels: number;
+  nativeHeightPixels: number;
+  /** Resolved hex colours, or null for a transparent cell. */
+  pixels: readonly (readonly (string | null)[])[];
+  palette: Readonly<Record<string, string>>;
+  pixelsPerTile: number;
+  visualWidthTiles: number;
+  visualHeightTiles: number;
+  /** Compound collision rectangles derived from the opaque pixel runs. */
+  partsTiles: readonly (readonly Vector2[])[];
+  source: string;
+  bomb?: ProjectileBombSpec;
+}>;
+
+type ProjectileCommonSpec = Readonly<{
+  id: string;
+  damageHp: number;
+  armorPiercing: boolean;
+  conditions: readonly ConditionApplication[];
+  verticesTiles: readonly Vector2[];
+  collisionPartsTiles: readonly (readonly Vector2[])[];
+  appearance: ProjectileAppearanceSpec | null;
+  expiration: string;
+  hitPolicy: string;
+}>;
+
+export type BulletSpec = ProjectileCommonSpec &
+  Readonly<{
+    type: "bullet";
+    speedTilesPerSecond: number;
+    motion: ProjectileMotion;
+  }>;
+
+/**
+ * A bomb (N21): defined by where and when it explodes. Range is measured from
+ * the spawn point (N24); its speed is derived, never stored (N25).
+ */
+export type BombSpec = ProjectileCommonSpec &
+  Readonly<{
+    type: "bomb";
+    rangeTiles: number;
+    travelSeconds: number;
+    detonationRadiusTiles: number;
+  }>;
+
+export type ProjectileSpec = BulletSpec | BombSpec;
+
+/**
+ * One rotating ring of arms. The optional fields deliberately subsume the
+ * pattern names later phases might otherwise invent: a spiral is a ring with
+ * a nonzero `clockwiseDegreesPerSecond`; a static radial burst is a ring with
+ * a zero rotation rate; and the Queen's phase 6 machinegun is a ring with
+ * `arms: 2`, a high rotation rate, gap sectors and an arm spread.
+ *
+ * A gap sector is measured in the pattern's own frame, anchored at
+ * `initialPhaseRadians`, and an arm is suppressed while its current bearing
+ * falls inside one. The live rotation therefore sweeps arms through a fixed
+ * opening rather than carrying the opening with them.
+ *
+ * `armSpreadDegreesPerSecond` adds `armIndex * elapsed` degrees of lag to each
+ * successive arm, growing from zero at the clock epoch and clamping at
+ * `maxArmSpreadDegrees`. A maximum at or above `360 / (arms * (arms - 1))`
+ * would carry two arms onto the same bearing and is rejected.
+ */
+export type RingPattern = Readonly<{
+  kind: "ring";
+  arms: number;
+  emitterRadiusTiles: number;
+  initialPhaseRadians: number;
+  clockwiseDegreesPerSecond: number;
+  perBurstAdvanceDegrees?: number;
+  gapSectorsDegrees?: readonly (readonly [number, number])[];
+  armSpreadDegreesPerSecond?: number;
+  maxArmSpreadDegrees?: number;
+  /** What each arm fires; absent means a single shot (N03, N05). Inner angles stay in degrees. */
+  armPattern?: ArmPattern;
+}>;
+
+export type SpreadPattern =
+  | Readonly<{
+      kind: "spread";
+      shots: number;
+      arcDegrees: number;
+      aim: "player";
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "spread";
+      shots: number;
+      arcDegrees: number;
+      aim: "arena-center";
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "spread";
+      shots: number;
+      arcDegrees: number;
+      aim: "fixed";
+      fixedBearingDegrees: number;
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "spread";
+      shots: number;
+      arcDegrees: number;
+      aim: "front";
+      /** N16: 0 is ahead of the enemy's movement heading, 180 behind. */
+      offsetDegrees: number;
+      emitterRadiusTiles: number;
+    }>;
+
+export type ScatterPattern =
+  | Readonly<{
+      kind: "scatter";
+      shots: number;
+      coneDegrees: number;
+      aim: "player";
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "scatter";
+      shots: number;
+      coneDegrees: number;
+      aim: "arena-center";
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "scatter";
+      shots: number;
+      coneDegrees: number;
+      aim: "fixed";
+      fixedBearingDegrees: number;
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "scatter";
+      shots: number;
+      coneDegrees: number;
+      aim: "front";
+      offsetDegrees: number;
+      emitterRadiusTiles: number;
+    }>;
+
+export type { ArmPattern };
+
+export type OneOfPattern = Readonly<{
+  kind: "one-of";
+  patterns: readonly (RingPattern | SpreadPattern | ScatterPattern)[];
+}>;
+
+export type AttackPattern =
+  | RingPattern
+  | SpreadPattern
+  | ScatterPattern
+  | OneOfPattern;
+
+/**
+ * An enemy's movement behaviour, authored per archetype (step 22.1). `chase`
+ * is the sole kind the shipped Crystal Worm uses and the only one
+ * `validateShippedEncounter` holds below the Paladin's speed; the debug panel
+ * only ever edits a `chase` speed. `orbit`'s tangential speed is checked
+ * against the Paladin unconditionally, in `validateEncounterConfig` itself,
+ * because an orbiting boss must never be able to outrun the player under any
+ * configuration, debug included.
+ */
+export type MovementSpec =
+  | Readonly<{ kind: "chase"; speedTilesPerSecond: number }>
+  | Readonly<{ kind: "stationary" }>
+  | Readonly<{
+      kind: "move-to-point";
+      target: "arena-center";
+      speedTilesPerSecond: number;
+    }>
+  | Readonly<{
+      kind: "orbit";
+      radiusTiles: number;
+      degreesPerSecond: number;
+      direction: "cw" | "ccw";
+      approachSpeedTilesPerSecond: number;
+    }>
+  | Readonly<{
+      kind: "wander";
+      speedTilesPerSecond: number;
+      retargetSeconds: number;
+      radiusTiles: number;
+    }>
+  | Readonly<{ kind: "square-orbit"; speedTilesPerSecond: number }>;
+
+export type Progression = Readonly<{ kind: "none" }>;
+
+export type HealthSpec = Readonly<{
+  maxHealthHp: number;
+  progression: Progression;
+  respawnOnDeath?: boolean;
+}>;
+
+export type AttackCadence = AuthoredAttackCadence;
+
+/** Plan V23 Q06-Q10: offsets in seconds from the segment's entry. */
+export type AttackMarks = AuthoredAttackMarks;
+
+type AttackSpecBase = Readonly<{
+  id: string;
+  projectileId: string;
+  tuningSource: string;
+  pattern: AttackPattern;
+  /**
+   * N28-N30: a bomb thrown at the player's position at fire time. Only a
+   * single-shot, player-aimed spread firing a bomb may carry it.
+   */
+  target?: "player";
+}>;
+
+/** An attack timed by its cadence (Q11). */
+export type CadencedAttackSpec = AttackSpecBase &
+  Readonly<{ cadence: AttackCadence; marks?: undefined }>;
+
+/** An attack timed by its marked volleys (Q10). */
+export type MarkedAttackSpec = AttackSpecBase &
+  Readonly<{ marks: AttackMarks; cadence?: undefined }>;
+
+export type AttackSpec = CadencedAttackSpec | MarkedAttackSpec;
+
+export type { TelegraphColorName };
+
+/**
+ * One phase of an enemy's lifecycle (step 22.3): its own movement, attacks and
+ * optional progression override, entered on an HP threshold or on the
+ * previous phase's authored duration (K09). The telegraph is implemented by
+ * anchoring the rebuilt attack clocks' epoch past `telegraphSeconds`, not by a
+ * separate firing gate - see `simulation/phases.ts`.
+ */
+/**
+ * One sub-phase of a cycling attack rotation inside a phase (step 22.4),
+ * entered and advanced through the same mechanism as a phase: duration-based
+ * entry, its own invulnerability window and telegraph, and a rebuilt attack
+ * clock set. `movement` is `null` when the sub-phase leaves the phase's own
+ * movement in effect for its duration.
+ */
+export type SubPhaseSpec = Readonly<{
+  id: string;
+  durationSeconds: number;
+  telegraphSeconds: number;
+  invulnerableOnEnterSeconds: number;
+  movement: MovementSpec | null;
+  attacks: readonly AttackSpec[];
+  spawns: readonly PhaseSpawnSpec[] | null;
+}>;
+
+export type SpawnPlacement = AuthoredSpawnPlacement;
+
+/** Resolved once on entering the phase or sub-phase that authors it (step 22.4). */
+export type PhaseSpawnSpec = Readonly<{
+  archetypeId: string;
+  count: number;
+  despawnOnExit: boolean;
+  startPhaseIndex: number;
+  placement: SpawnPlacement;
+}>;
+
+export type PhaseSpec = Readonly<{
+  id: string;
+  enterAtHpFraction: number;
+  exitAfterSeconds: number | null;
+  telegraphSeconds: number;
+  invulnerableOnEnterSeconds: number;
+  telegraphColor: TelegraphColorName;
+  movement: MovementSpec;
+  progression: Progression | null;
+  attacks: readonly AttackSpec[];
+  subPhases: readonly SubPhaseSpec[] | null;
+  spawns: readonly PhaseSpawnSpec[] | null;
+}>;
+
+export type EnemyArchetype = Readonly<{
+  id: string;
+  spawnTiles: Vector2;
+  verticesTiles: readonly Vector2[];
+  /** Ordered, strictly descending by `enterAtHpFraction`; the first is always 1 (K09). */
+  phases: readonly PhaseSpec[];
+  /** Absent entirely for an enemy with no sourced hit-point total, e.g. the Crystal Worm. */
+  health?: HealthSpec;
+  contactDamageHp: number;
+  contactConditions: readonly ConditionApplication[];
+  contactArmorPiercing: boolean;
+  contactCooldownSeconds: number;
+  blocksPlayer: boolean;
+  /** N17: the starting movement heading in degrees; absent means 0. */
+  initialHeadingDegrees?: number;
+}>;
+
+export type SpawnRule = Readonly<{
+  archetypeId: string;
+  firstSpawnSeconds: number;
+  /** `null` means the opening spawn is never repeated (K10: a single boss). */
+  everySeconds: number | null;
+  maxConcurrent: number;
+  /** Seeds minion fan-out across spawn waves; see `GOLDEN_ANGLE_DEGREES`. */
+  goldenAngleRadians: number;
+  /** Where the encounter's own opening enemy first appears (step 40.1). */
+  placement:
+    | Readonly<{ rule: "farthest-from-player"; ringRadiusTiles: number }>
+    | Readonly<{ rule: "arena-center" }>;
+}>;
+
+export type EncounterConfig = Readonly<{
+  rulesVersion: string;
+  spawns: SpawnRule;
+  maxConcurrentMinions: number;
+  simulation: Readonly<{
+    fixedStepSeconds: number;
+    maxStepsPerUpdate: number;
+  }>;
+  arena: Arena;
+  player: Readonly<{
+    spawnTiles: Vector2;
+    verticesTiles: readonly Vector2[];
+    weapon: AuthoredWeapon;
+  }>;
+  primaryArchetypeId: string;
+  archetypes: Readonly<Record<string, EnemyArchetype>>;
+  projectiles: Readonly<Record<string, ProjectileSpec>>;
+  camera: Readonly<{
+    cssPixelsPerTile: number;
+    defaultZoom: number;
+    minZoom: number;
+    maxZoom: number;
+    zoomStep: number;
+  }>;
+  session: Readonly<{
+    startCountdownSeconds: number;
+    retryCountdownSeconds: number;
+    historyLimit: number;
+  }>;
+  presentation: Readonly<{ lobTelegraphSeconds: number }>;
+}>;
