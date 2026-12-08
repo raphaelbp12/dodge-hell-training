@@ -1,0 +1,221 @@
+import type { AttackCadence, AttackSpec, MarkedAttackSpec } from "../config/encounter/types";
+import type { AttackClockState, EnemyState } from "../models";
+import { nextUnitRandom } from "./state";
+import type { SimulationState } from "./state";
+import { activeAttacks } from "./phases";
+import { archetypeOf, projectileOf } from "../config/encounter/lookup";
+import { createBomb } from "./bombs";
+import { createShard } from "./projectiles";
+import { markedVolleysBetween } from "./marks";
+import {
+  resolveBearings,
+  ringPhaseRadiansAt,
+  scatterDrawCount,
+  shotSpawnTiles,
+} from "./patterns";
+
+/**
+ * Advances every enemy's attack clocks and fires each one's volley when due.
+ * Iterates enemies, then each enemy's attacks in authored order, so shard ids
+ * stay stable and a fixed input sequence stays reproducible (G: step 20.2).
+ */
+export function updateAttacks(state: SimulationState): void {
+  const config = state.config;
+  for (const enemy of state.enemies) {
+    const archetype = archetypeOf(config, enemy.archetypeId);
+    const attacks = activeAttacks(archetype, enemy);
+    for (let index = 0; index < attacks.length; index++) {
+      updateAttackClock(state, enemy, attacks[index], enemy.attackClocks[index]);
+    }
+  }
+}
+
+/**
+ * User decision 2026-11-19 (finding F100-1): a segment's exit runs before
+ * this step's attacks, so every marked volley already due on an outgoing
+ * clock fires first, a mark on the segment's last frame included. A clock
+ * entered at this very time has nothing due yet and is left alone.
+ */
+export function fireDueMarkedVolleys(state: SimulationState, enemy: EnemyState): void {
+  const attacks = activeAttacks(archetypeOf(state.config, enemy.archetypeId), enemy);
+  enemy.attackClocks.forEach((clock, index) => {
+    const attack = attacks[index];
+    if (attack?.marks !== undefined && clock.marks && clock.marks.entrySeconds < state.elapsedSeconds)
+      updateAttackClock(state, enemy, attack, clock);
+  });
+}
+
+/** Advances one attack's rotation and fires its volley when its clock is due. */
+function updateAttackClock(
+  state: SimulationState,
+  enemy: EnemyState,
+  attack: AttackSpec,
+  clock: AttackClockState,
+): void {
+  const { pattern } = attack;
+  // Only a `ring` pattern rotates; every other kind leaves ringPhaseRadians
+  // at its fixed, deterministic starting value (see createEnemy).
+  if (pattern.kind === "ring") {
+    clock.ringPhaseRadians = ringPhaseRadiansAt(
+      pattern,
+      clock.rotationPhaseAtEpoch,
+      state.elapsedSeconds - clock.rotationEpochSeconds,
+    );
+  }
+  if (attack.marks !== undefined) {
+    fireMarkedVolleys(state, enemy, attack, clock);
+    return;
+  }
+  const { cadence } = attack;
+  const { shotsPerBurst, shotIntervalSeconds } = cadence;
+  if (cadence.cooldownChoicesSeconds !== undefined || cadence.cooldownRamp !== undefined) {
+    fireVariableCadence(state, enemy, attack, cadence, clock);
+    return;
+  }
+  const fixedCooldownSeconds = cadence.cooldownAfterLastShotSeconds ?? 0;
+  const burstGroupSeconds =
+    (shotsPerBurst - 1) * shotIntervalSeconds +
+    fixedCooldownSeconds;
+  const volleysSinceEpoch = clock.volleysFired - clock.volleysAtEpoch;
+  const groupIndex = Math.floor(volleysSinceEpoch / shotsPerBurst);
+  const shotIndex = volleysSinceEpoch % shotsPerBurst;
+  const nextShotSeconds =
+    clock.epochSeconds +
+    clock.initialDelaySeconds +
+    groupIndex * burstGroupSeconds +
+    shotIndex * shotIntervalSeconds;
+  const shotToleranceSeconds =
+    Math.max(state.elapsedSeconds, nextShotSeconds) * Number.EPSILON * 16;
+  if (state.elapsedSeconds + shotToleranceSeconds < nextShotSeconds) return;
+  fireVolley(state, enemy, attack, clock, shotIndex, groupIndex);
+}
+
+/**
+ * A cadence with a cooldown list or a ramp keeps its next shot time on the
+ * clock, because each wait depends on the draw and on when it starts. The
+ * wait after a burst is picked (one draw, after the volley's own draws, K11),
+ * then shortened by the ramp measured from the last shot on the attack's own
+ * clock.
+ */
+function fireVariableCadence(
+  state: SimulationState,
+  enemy: EnemyState,
+  attack: AttackSpec,
+  cadence: AttackCadence,
+  clock: AttackClockState,
+): void {
+  clock.nextShotSeconds ??= clock.epochSeconds + clock.initialDelaySeconds;
+  const dueSeconds = clock.nextShotSeconds;
+  const toleranceSeconds = Math.max(state.elapsedSeconds, dueSeconds) * Number.EPSILON * 16;
+  if (state.elapsedSeconds + toleranceSeconds < dueSeconds) return;
+  const { shotsPerBurst, shotIntervalSeconds, cooldownChoicesSeconds, cooldownRamp } = cadence;
+  const volleysSinceEpoch = clock.volleysFired - clock.volleysAtEpoch;
+  const shotIndex = volleysSinceEpoch % shotsPerBurst;
+  fireVolley(state, enemy, attack, clock, shotIndex, Math.floor(volleysSinceEpoch / shotsPerBurst));
+  if (shotIndex < shotsPerBurst - 1) {
+    clock.nextShotSeconds = dueSeconds + shotIntervalSeconds;
+    return;
+  }
+  const cooldownSeconds =
+    cooldownChoicesSeconds === undefined
+      ? (cadence.cooldownAfterLastShotSeconds ?? 0)
+      : cooldownChoicesSeconds[Math.floor(nextUnitRandom(state) * cooldownChoicesSeconds.length)];
+  const shortenSeconds =
+    cooldownRamp === undefined
+      ? 0
+      : Math.min(
+          cooldownRamp.maxShortenSeconds,
+          cooldownRamp.shortenSecondsPerSecond *
+            Math.max(0, dueSeconds - clock.epochSeconds - cooldownRamp.startSeconds),
+        );
+  clock.nextShotSeconds = dueSeconds + cooldownSeconds - shortenSeconds;
+}
+
+/**
+ * Plan V23 Q03, Q08: fires, in order, every marked volley due since the last
+ * step, counted from the segment's entry, each with its own burst and shot.
+ */
+function fireMarkedVolleys(
+  state: SimulationState,
+  enemy: EnemyState,
+  attack: MarkedAttackSpec,
+  clock: AttackClockState,
+): void {
+  const marked = clock.marks!;
+  const offsetSeconds = state.elapsedSeconds - marked.entrySeconds;
+  // Plan V30 D-30-6, D-30-7: the period was resolved at the segment's entry.
+  const volleys = markedVolleysBetween(
+    marked.resolved,
+    marked.throughOffsetSeconds,
+    offsetSeconds,
+  );
+  marked.throughOffsetSeconds = offsetSeconds;
+  for (const volley of volleys)
+    fireVolley(state, enemy, attack, clock, volley.shotIndex, volley.burstIndex);
+}
+
+/** Fires one volley of `attack` from `enemy` at the current simulation time. */
+function fireVolley(
+  state: SimulationState,
+  enemy: EnemyState,
+  attack: AttackSpec,
+  clock: AttackClockState,
+  shotIndex: number,
+  groupIndex: number,
+): void {
+  const projectile = projectileOf(state.config, attack.projectileId);
+  // A `one-of` first draws one number that picks its entry (equal chance),
+  // before the picked entry's own scatter draws below (K11).
+  const { pattern } =
+    attack.pattern.kind === "one-of"
+      ? {
+          pattern:
+            attack.pattern.patterns[
+              Math.floor(nextUnitRandom(state) * attack.pattern.patterns.length)
+            ],
+        }
+      : attack;
+  // A volley draws one unit-random value per final scatter shot (a top-level
+  // scatter or a scatter inside a ring's arms), in depth-first arm order,
+  // advancing the shared generator cursor - the only place this attack's
+  // randomness enters, so draw order across attacks and enemies stays fixed
+  // by the authored/enemy-insertion order the caller already iterates in
+  // (K11). A pattern with no scatter draws nothing. `resolveBearings` itself
+  // never draws; it only consumes these.
+  const drawCount = scatterDrawCount(pattern);
+  const drawnUnitRandoms =
+    drawCount > 0
+      ? Array.from({ length: drawCount }, () => nextUnitRandom(state))
+      : undefined;
+  const bearings = resolveBearings(pattern, {
+    enemyPositionTiles: enemy.positionTiles,
+    playerPositionTiles: state.player.positionTiles,
+    enemyHeadingRadians: enemy.headingRadians,
+    arenaCenterTiles: state.config.arena.shape.centerTiles,
+    ringPhaseRadians: clock.ringPhaseRadians,
+    volleyIndexInBurst: shotIndex,
+    burstsFired: groupIndex,
+    // Arm spread is measured from this clock's epoch, not the simulation's,
+    // so a re-entered phase starts its spread over instead of inheriting it.
+    secondsSinceEpoch: Math.max(0, state.elapsedSeconds - clock.epochSeconds),
+    drawnUnitRandoms,
+  });
+  for (const bearing of bearings) {
+    const spawnTiles = shotSpawnTiles(enemy.positionTiles, bearing);
+    if (projectile.type === "bomb")
+      state.bombs.push(
+        createBomb(
+          projectile,
+          state.nextShardId++,
+          spawnTiles,
+          bearing.bearingRadians,
+          attack.target === "player" ? state.player.positionTiles : undefined,
+        ),
+      );
+    else
+      state.shards.push(
+        createShard(projectile, state.nextShardId++, spawnTiles, bearing.bearingRadians),
+      );
+  }
+  clock.volleysFired++;
+}

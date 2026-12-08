@@ -1,0 +1,308 @@
+import type {
+  Arena,
+  EnemyState,
+  SimulationInput,
+  Vector2,
+} from "../models";
+import type { EnemyArchetype, MovementSpec } from "../config/encounter/types";
+import { fullTurnRadians, nextUnitRandom } from "./state";
+import type { SimulationState } from "./state";
+import { activeMovement } from "./phases";
+import { archetypeOf } from "../config/encounter/lookup";
+import { constrainBodyToArena, pursueBody } from "./geometry";
+import { degreesToRadians } from "../config/encounter/build";
+import { effectiveInput, playerTravelTiles } from "./conditions";
+import { movementSpeedTilesPerSecond } from "../config/encounter/validate";
+
+export function constrainToArena(
+  positionTiles: Vector2,
+  verticesTiles: readonly Vector2[],
+  arena: Arena,
+): Vector2 {
+  return constrainBodyToArena(verticesTiles, positionTiles, arena);
+}
+
+/** Point-based travel toward a target: not body-aware, and a zero remaining
+ * distance travels zero (the retired `chaseArenaCenter` inline block's exact
+ * semantics, preserved for `move-to-point`, `orbit`'s approach and `wander`). */
+function movePointToward(
+  start: Vector2,
+  target: Vector2,
+  maxTravelTiles: number,
+): Vector2 {
+  const deltaX = target.x - start.x;
+  const deltaY = target.y - start.y;
+  const length = Math.hypot(deltaX, deltaY);
+  const fraction = length === 0 ? 0 : Math.min(1, maxTravelTiles / length);
+  return { x: start.x + deltaX * fraction, y: start.y + deltaY * fraction };
+}
+
+const orbitRingToleranceTiles = 1e-9;
+
+/**
+ * Advances one `orbit` enemy: moves toward its nearest ring point at the
+ * approach speed while off the ring, then holds the ring and advances
+ * `movementPhaseRadians` in closed form at the authored rate. `cw` increases
+ * the bearing angle and `ccw` decreases it.
+ */
+function advanceOrbitMovement(
+  enemy: EnemyState,
+  movement: Extract<MovementSpec, { kind: "orbit" }>,
+  arenaCenterTiles: Vector2,
+  stepSeconds: number,
+): Vector2 {
+  const offsetX = enemy.positionTiles.x - arenaCenterTiles.x;
+  const offsetY = enemy.positionTiles.y - arenaCenterTiles.y;
+  const distanceTiles = Math.hypot(offsetX, offsetY);
+  const bearingRadians =
+    distanceTiles === 0
+      ? enemy.movementPhaseRadians
+      : Math.atan2(offsetY, offsetX);
+  if (Math.abs(distanceTiles - movement.radiusTiles) > orbitRingToleranceTiles) {
+    enemy.movementPhaseRadians = bearingRadians;
+    return movePointToward(
+      enemy.positionTiles,
+      {
+        x: arenaCenterTiles.x + Math.cos(bearingRadians) * movement.radiusTiles,
+        y: arenaCenterTiles.y + Math.sin(bearingRadians) * movement.radiusTiles,
+      },
+      movement.approachSpeedTilesPerSecond * stepSeconds,
+    );
+  }
+  const signedDegreesPerSecond =
+    movement.direction === "cw"
+      ? movement.degreesPerSecond
+      : -movement.degreesPerSecond;
+  enemy.movementPhaseRadians =
+    bearingRadians + degreesToRadians(signedDegreesPerSecond) * stepSeconds;
+  return {
+    x:
+      arenaCenterTiles.x +
+      Math.cos(enemy.movementPhaseRadians) * movement.radiusTiles,
+    y:
+      arenaCenterTiles.y +
+      Math.sin(enemy.movementPhaseRadians) * movement.radiusTiles,
+  };
+}
+
+/** Unit tangents of the four sides in perimeter order, clockwise on screen. */
+const SQUARE_SIDE_TANGENTS: readonly Vector2[] = [
+  { x: 1, y: 0 },
+  { x: 0, y: 1 },
+  { x: -1, y: 0 },
+  { x: 0, y: -1 },
+];
+
+/**
+ * Advances one `square-orbit` enemy along the axis-aligned square around the
+ * arena centre whose half-side is its own Chebyshev distance. The way round
+ * comes from the heading, so no direction is stored. The perimeter coordinate
+ * `s` runs clockwise from the north-west corner; a step that crosses a corner
+ * just continues in `s`.
+ */
+function advanceSquareOrbitMovement(
+  enemy: EnemyState,
+  movement: Extract<MovementSpec, { kind: "square-orbit" }>,
+  arenaCenterTiles: Vector2,
+  stepSeconds: number,
+): Vector2 {
+  const dx = enemy.positionTiles.x - arenaCenterTiles.x;
+  const dy = enemy.positionTiles.y - arenaCenterTiles.y;
+  const d = Math.max(Math.abs(dx), Math.abs(dy));
+  if (d === 0) return enemy.positionTiles;
+  const side = d * 2;
+  const perimeter = d * 8;
+  let s: number;
+  if (dy === -d) s = dx + d;
+  else if (dx === d) s = side + (dy + d);
+  else if (dy === d) s = side * 2 + (d - dx);
+  else s = side * 3 + (d - dy);
+  const forward = SQUARE_SIDE_TANGENTS[Math.floor(s / side) % 4];
+  const backward = SQUARE_SIDE_TANGENTS[(((Math.ceil(s / side) - 1) % 4) + 4) % 4];
+  const hx = Math.cos(enemy.headingRadians);
+  const hy = Math.sin(enemy.headingRadians);
+  const alongForward = hx * forward.x + hy * forward.y;
+  const alongBackward = -(hx * backward.x + hy * backward.y);
+  const travel = movement.speedTilesPerSecond * stepSeconds;
+  s = (((s + (alongForward >= alongBackward ? travel : -travel)) % perimeter) + perimeter) % perimeter;
+  const k = Math.min(3, Math.floor(s / side));
+  const t = s - k * side;
+  const [x, y] =
+    k === 0 ? [t - d, -d] : k === 1 ? [d, t - d] : k === 2 ? [d - t, d] : [-d, d - t];
+  return { x: arenaCenterTiles.x + x, y: arenaCenterTiles.y + y };
+}
+
+const wanderArrivalToleranceTiles = 1e-9;
+
+/**
+ * Advances one `wander` enemy toward a target drawn from the injected seeded
+ * generator within `radiusTiles` of the arena centre, redrawing on schedule
+ * or on arrival. The only randomness `wander` draws: one angle, then one
+ * radius fraction, per redraw - see the draw-order comment on `updateMovement`.
+ */
+function advanceWanderMovement(
+  state: SimulationState,
+  enemy: EnemyState,
+  movement: Extract<MovementSpec, { kind: "wander" }>,
+  arenaCenterTiles: Vector2,
+  stepSeconds: number,
+): Vector2 {
+  const arrived =
+    enemy.wanderTargetTiles !== null &&
+    Math.hypot(
+      enemy.positionTiles.x - enemy.wanderTargetTiles.x,
+      enemy.positionTiles.y - enemy.wanderTargetTiles.y,
+    ) <= wanderArrivalToleranceTiles;
+  if (
+    enemy.wanderTargetTiles === null ||
+    arrived ||
+    state.elapsedSeconds >= enemy.wanderRetargetAtSeconds
+  ) {
+    const angleRadians = nextUnitRandom(state) * fullTurnRadians;
+    const radiusTiles = nextUnitRandom(state) * movement.radiusTiles;
+    enemy.wanderTargetTiles = {
+      x: arenaCenterTiles.x + Math.cos(angleRadians) * radiusTiles,
+      y: arenaCenterTiles.y + Math.sin(angleRadians) * radiusTiles,
+    };
+    enemy.wanderRetargetAtSeconds =
+      state.elapsedSeconds + movement.retargetSeconds;
+  }
+  return movePointToward(
+    enemy.positionTiles,
+    enemy.wanderTargetTiles,
+    movement.speedTilesPerSecond * stepSeconds,
+  );
+}
+
+/**
+ * The least displacement that turns an enemy's heading. A numerical tolerance
+ * (matching `orbitRingToleranceTiles`), not a gameplay value.
+ */
+const HEADING_MIN_DISPLACEMENT_TILES = 1e-9;
+
+/** Resolves one enemy's unconstrained next position under its active movement kind. */
+function advanceEnemyMovement(
+  state: SimulationState,
+  enemy: EnemyState,
+  archetype: EnemyArchetype,
+  stepSeconds: number,
+): Vector2 {
+  const config = state.config;
+  const phaseMovement = activeMovement(archetype, enemy);
+  // The `chaseArenaCenter` debug toggle swaps the active movement for
+  // `move-to-point` at the arena centre, at the archetype's own speed,
+  // rather than branching inline on every movement kind.
+  const movement: MovementSpec = state.debugSettings.chaseArenaCenter
+    ? {
+        kind: "move-to-point",
+        target: "arena-center",
+        speedTilesPerSecond: movementSpeedTilesPerSecond(phaseMovement),
+      }
+    : phaseMovement;
+  switch (movement.kind) {
+    case "chase":
+      return pursueBody(
+        archetype.verticesTiles,
+        enemy.positionTiles,
+        config.player.verticesTiles,
+        state.player.positionTiles,
+        movement.speedTilesPerSecond * stepSeconds,
+      );
+    case "stationary":
+      return enemy.positionTiles;
+    case "move-to-point":
+      return movePointToward(
+        enemy.positionTiles,
+        config.arena.shape.centerTiles,
+        movement.speedTilesPerSecond * stepSeconds,
+      );
+    case "orbit":
+      return advanceOrbitMovement(
+        enemy,
+        movement,
+        config.arena.shape.centerTiles,
+        stepSeconds,
+      );
+    case "square-orbit":
+      return advanceSquareOrbitMovement(
+        enemy,
+        movement,
+        config.arena.shape.centerTiles,
+        stepSeconds,
+      );
+    case "wander":
+      return advanceWanderMovement(
+        state,
+        enemy,
+        movement,
+        config.arena.shape.centerTiles,
+        stepSeconds,
+      );
+  }
+}
+
+/**
+ * Advances the player, then every enemy in insertion order. The full per-tick
+ * randomness draw order (K11), fixed by this step: player movement draws
+ * nothing; enemy movement draws here, per enemy in insertion order, only for
+ * a `wander` kind; then shard advance and hit resolution; then timed spawns
+ * (the opening-bearing fallback); then attacks, in enemy order and then
+ * authored attack order (a `one-of` pattern's selection draw first, then the
+ * selected `scatter` pattern's draws). Every generator draw
+ * happens in exactly this order, so a fixed seed and input sequence stay
+ * reproducible regardless of step rate.
+ */
+export function updateMovement(state: SimulationState, input: SimulationInput): void {
+  const config = state.config;
+  const stepSeconds = config.simulation.fixedStepSeconds;
+  const conditionedInput = effectiveInput(state.player, input);
+  const vector = conditionedInput.moveVector;
+  // A non-finite vector component means no analogue direction: stand still.
+  const vectorUsable =
+    vector !== undefined && Number.isFinite(vector.x) && Number.isFinite(vector.y);
+  const directionX = vector
+    ? vectorUsable
+      ? vector.x
+      : 0
+    : Number(conditionedInput.east) - Number(conditionedInput.west);
+  const directionY = vector
+    ? vectorUsable
+      ? vector.y
+      : 0
+    : Number(conditionedInput.south) - Number(conditionedInput.north);
+  // Scale by the largest component first so a finite huge vector cannot
+  // overflow Math.hypot to Infinity.
+  const directionScale =
+    Math.max(Math.abs(directionX), Math.abs(directionY)) || 1;
+  const unitX = directionX / directionScale;
+  const unitY = directionY / directionScale;
+  const directionLength = Math.hypot(unitX, unitY) || 1;
+  const playerTravel = playerTravelTiles(state.player, stepSeconds);
+  state.player.positionTiles = constrainToArena(
+    {
+      x:
+        state.player.positionTiles.x +
+        (unitX / directionLength) * playerTravel,
+      y:
+        state.player.positionTiles.y +
+        (unitY / directionLength) * playerTravel,
+    },
+    config.player.verticesTiles,
+    config.arena,
+  );
+
+  for (const enemy of state.enemies) {
+    const archetype = archetypeOf(config, enemy.archetypeId);
+    const startTiles = enemy.positionTiles;
+    enemy.positionTiles = constrainToArena(
+      advanceEnemyMovement(state, enemy, archetype, stepSeconds),
+      archetype.verticesTiles,
+      config.arena,
+    );
+    // N17: the heading follows movement only, and holds when the enemy stops.
+    const displacementX = enemy.positionTiles.x - startTiles.x;
+    const displacementY = enemy.positionTiles.y - startTiles.y;
+    if (Math.hypot(displacementX, displacementY) > HEADING_MIN_DISPLACEMENT_TILES)
+      enemy.headingRadians = Math.atan2(displacementY, displacementX);
+  }
+}
