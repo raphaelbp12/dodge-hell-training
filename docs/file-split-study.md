@@ -1,6 +1,6 @@
 # Splitting The Giant Source Files: Impact Study
 
-Status: study only. Nothing here is approved or scheduled. A `/brainstorm` session turns it into a plan if the user wants it.
+Status: superseded by [plan V41](plan-v41.md) on 2026-12-08. That plan corrects four facts of this study (the size of `geometry.ts`, the contents of `encounter.ts`, the missing primitives module for `data.ts`, and that the mutation gain needs no split) and replaces its suggested shape, safety rules and order. This file is kept as the record of the observed costs.
 
 Written 2026-12-08, after plan V40, whose mutation diff could not finish on a local machine.
 
