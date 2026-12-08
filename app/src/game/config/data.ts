@@ -24,6 +24,9 @@ import killerBeeNestYellowData from "../data/enemies/killer-bee-nest-yellow.json
 import adolescentRedBeehemothData from "../data/enemies/adolescent-red-beehemoth.json";
 import adolescentBlueBeehemothData from "../data/enemies/adolescent-blue-beehemoth.json";
 import adolescentYellowBeehemothData from "../data/enemies/adolescent-yellow-beehemoth.json";
+import loomCoreData from "../data/enemies/loom-core.json";
+import loomShuttleData from "../data/enemies/loom-shuttle.json";
+import loomPostData from "../data/enemies/loom-post.json";
 // One file per monster, in the order of the original single enemy file. Provenance of the
 // set: "Enemy archetypes. Body dimensions are in tiles and scale a named outline
 // from shapes.json. Weapon values are the approved v3 tuning; provenance
@@ -105,6 +108,7 @@ function validateTerrainRegion(value: unknown, path: string): TerrainRegion {
 
 /** An arena shape's inradius: the distance from centre to its nearest wall. */
 function arenaShapeInradiusTiles(shape: ArenaShape): number {
+  if (shape.kind === "square") return shape.halfWidthTiles;
   return shape.kind === "circle"
     ? shape.radiusTiles
     : Math.min(shape.flatHalfWidthTiles, shape.cornerSumTiles * Math.SQRT1_2);
@@ -179,6 +183,14 @@ function validateArenaEntry(value: unknown, path: string): Arena {
       flatHalfWidthTiles,
       cornerSumTiles,
     });
+  } else if (value.kind === "square") {
+    const halfWidthTiles = finiteNumber(
+      value.halfWidthTiles,
+      `${path}.halfWidthTiles`,
+    );
+    if (halfWidthTiles <= 0)
+      reject(`${path}.halfWidthTiles`, "must be a positive number of tiles");
+    shape = Object.freeze({ kind: "square" as const, centerTiles, halfWidthTiles });
   } else {
     reject(`${path}.kind`, 'must be "circle" or "octagon"');
   }
@@ -339,8 +351,8 @@ export type AuthoredAppearances = Readonly<{
   appearances: Readonly<Record<string, AuthoredAppearance>>;
 }>;
 
-const expectedAppearanceCount = 19;
-const expectedAppearanceTemplateCount = 7;
+const expectedAppearanceCount = 22;
+const expectedAppearanceTemplateCount = 10;
 
 function positiveSafeInteger(value: unknown, path: string): number {
   const number = positiveNumber(value, path);
@@ -705,8 +717,9 @@ export function validateProjectile(
   const projectile = record(value, path);
   const hasBody = "body" in projectile;
   const hasAppearance = "appearance" in projectile;
-  if (hasBody === hasAppearance)
-    reject(path, "must define exactly one of body or appearance");
+  // A body plus an appearance: the body collides, the appearance only draws (plan V40 DC-V40-4).
+  if (!hasBody && !hasAppearance)
+    reject(path, "must define a body, an appearance or both");
   const appearance = hasAppearance
     ? text(projectile.appearance, `${path}.appearance`)
     : undefined;
@@ -846,6 +859,13 @@ export type AuthoredSpreadPattern =
       kind: "spread";
       shots: number;
       arcDegrees: number;
+      aim: "arena-center";
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "spread";
+      shots: number;
+      arcDegrees: number;
       aim: "front";
       offsetDegrees: number;
       emitterRadiusTiles: number;
@@ -871,6 +891,13 @@ export type AuthoredScatterPattern =
       kind: "scatter";
       shots: number;
       coneDegrees: number;
+      aim: "arena-center";
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "scatter";
+      shots: number;
+      coneDegrees: number;
       aim: "front";
       offsetDegrees: number;
       emitterRadiusTiles: number;
@@ -884,15 +911,35 @@ export type AuthoredScatterPattern =
       emitterRadiusTiles: number;
     }>;
 
+export type AuthoredOneOfPattern = Readonly<{
+  kind: "one-of";
+  patterns: readonly (
+    | AuthoredRingPattern
+    | AuthoredSpreadPattern
+    | AuthoredScatterPattern
+  )[];
+}>;
+
 export type AuthoredAttackPattern =
   | AuthoredRingPattern
   | AuthoredSpreadPattern
-  | AuthoredScatterPattern;
+  | AuthoredScatterPattern
+  | AuthoredOneOfPattern;
 
+/** DC-V40-15: a linear shortening of every cooldown on the attack's own clock. */
+export type AuthoredCooldownRamp = Readonly<{
+  startSeconds: number;
+  shortenSecondsPerSecond: number;
+  maxShortenSeconds: number;
+}>;
+
+/** Exactly one of `cooldownAfterLastShotSeconds` and `cooldownChoicesSeconds` (DC-V40-14). */
 export type AuthoredAttackCadence = Readonly<{
   shotsPerBurst: number;
   shotIntervalSeconds: number;
-  cooldownAfterLastShotSeconds: number;
+  cooldownAfterLastShotSeconds?: number;
+  cooldownChoicesSeconds?: readonly number[];
+  cooldownRamp?: AuthoredCooldownRamp;
   initialDelaySeconds: number;
 }>;
 
@@ -943,6 +990,7 @@ function validateAim(
 ):
   | Readonly<{ aim: "player" }>
   | Readonly<{ aim: "fixed"; fixedBearingDegrees: number }>
+  | Readonly<{ aim: "arena-center" }>
   | Readonly<{ aim: "front"; offsetDegrees: number }> {
   if (pattern.aim !== "fixed" && "fixedBearingDegrees" in pattern)
     reject(
@@ -967,7 +1015,8 @@ function validateAim(
     };
   }
   if (pattern.aim === "player") return { aim: "player" };
-  reject(`${path}.aim`, 'must be "player", "fixed" or "front"');
+  if (pattern.aim === "arena-center") return { aim: "arena-center" };
+  reject(`${path}.aim`, 'must be "player", "fixed", "front" or "arena-center"');
 }
 
 /** Validates and copies the optional ring extensions, omitting absent ones. */
@@ -1159,6 +1208,24 @@ function validateAttackPattern(
   path: string,
 ): AuthoredAttackPattern {
   const pattern = record(value, path);
+  if (pattern.kind === "one-of") {
+    rejectAuthoredFields(pattern, path, ["aim", "armPattern"], "belongs on an entry, not on one-of");
+    if (!Array.isArray(pattern.patterns) || pattern.patterns.length < 2)
+      reject(`${path}.patterns`, "must list at least two patterns");
+    return Object.freeze({
+      kind: "one-of",
+      patterns: Object.freeze(
+        pattern.patterns.map((entry, index) => {
+          if (record(entry, `${path}.patterns[${index}]`).kind === "one-of")
+            reject(`${path}.patterns[${index}]`, "must not be a one-of");
+          return validateAttackPattern(entry, `${path}.patterns[${index}]`) as Exclude<
+            AuthoredAttackPattern,
+            AuthoredOneOfPattern
+          >;
+        }),
+      ),
+    });
+  }
   if (pattern.kind === "ring") {
     rejectAuthoredFields(
       pattern,
@@ -1229,7 +1296,54 @@ function validateAttackPattern(
       ...validateAim(pattern, path),
     });
   }
-  reject(`${path}.kind`, 'must be "ring", "spread" or "scatter"');
+  reject(`${path}.kind`, 'must be "ring", "spread", "scatter" or "one-of"');
+}
+
+/** Validates the cooldown form (one fixed value or a list) and the optional ramp. */
+function cooldownFields(
+  cadence: Record<string, unknown>,
+  path: string,
+): Pick<AuthoredAttackCadence, "cooldownAfterLastShotSeconds" | "cooldownChoicesSeconds" | "cooldownRamp"> {
+  const hasFixed = "cooldownAfterLastShotSeconds" in cadence;
+  const hasList = "cooldownChoicesSeconds" in cadence;
+  if (hasFixed === hasList)
+    reject(path, "must author exactly one of cooldownAfterLastShotSeconds and cooldownChoicesSeconds");
+  let choices: readonly number[] | undefined;
+  if (hasList) {
+    const list = cadence.cooldownChoicesSeconds;
+    if (!Array.isArray(list) || list.length < 2)
+      reject(`${path}.cooldownChoicesSeconds`, "must list at least two cooldowns");
+    choices = Object.freeze(
+      list.map((entry, index) =>
+        positiveNumber(entry, `${path}.cooldownChoicesSeconds[${index}]`),
+      ),
+    );
+  }
+  const fixed = hasFixed
+    ? positiveNumber(cadence.cooldownAfterLastShotSeconds, `${path}.cooldownAfterLastShotSeconds`)
+    : undefined;
+  let cooldownRamp: AuthoredCooldownRamp | undefined;
+  if ("cooldownRamp" in cadence) {
+    const ramp = record(cadence.cooldownRamp, `${path}.cooldownRamp`);
+    cooldownRamp = Object.freeze({
+      startSeconds: nonnegativeNumber(ramp.startSeconds, `${path}.cooldownRamp.startSeconds`),
+      shortenSecondsPerSecond: positiveNumber(
+        ramp.shortenSecondsPerSecond,
+        `${path}.cooldownRamp.shortenSecondsPerSecond`,
+      ),
+      maxShortenSeconds: positiveNumber(
+        ramp.maxShortenSeconds,
+        `${path}.cooldownRamp.maxShortenSeconds`,
+      ),
+    });
+    if (cooldownRamp.maxShortenSeconds >= Math.min(...(choices ?? [fixed!])))
+      reject(`${path}.cooldownRamp.maxShortenSeconds`, "must stay below the shortest cooldown");
+  }
+  return Object.freeze({
+    ...(fixed === undefined ? {} : { cooldownAfterLastShotSeconds: fixed }),
+    ...(choices === undefined ? {} : { cooldownChoicesSeconds: choices }),
+    ...(cooldownRamp === undefined ? {} : { cooldownRamp }),
+  });
 }
 
 function validateAttackCadence(
@@ -1243,10 +1357,7 @@ function validateAttackCadence(
       cadence.shotIntervalSeconds,
       `${path}.shotIntervalSeconds`,
     ),
-    cooldownAfterLastShotSeconds: positiveNumber(
-      cadence.cooldownAfterLastShotSeconds,
-      `${path}.cooldownAfterLastShotSeconds`,
-    ),
+    ...cooldownFields(cadence, path),
     initialDelaySeconds: nonnegativeNumber(
       cadence.initialDelaySeconds,
       `${path}.initialDelaySeconds`,
@@ -1363,7 +1474,8 @@ export type AuthoredMovement =
       speedTilesPerSecond: number;
       retargetSeconds: number;
       radiusTiles: number;
-    }>;
+    }>
+  | Readonly<{ kind: "square-orbit"; speedTilesPerSecond: number }>;
 
 const degreesToRadiansLocal = (degrees: number): number =>
   (degrees * Math.PI) / 180;
@@ -1419,6 +1531,15 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
       degreesPerSecond,
       direction: movement.direction,
       approachSpeedTilesPerSecond,
+    });
+  }
+  if (movement.kind === "square-orbit") {
+    return Object.freeze({
+      kind: "square-orbit",
+      speedTilesPerSecond: positiveNumber(
+        movement.speedTilesPerSecond,
+        `${path}.speedTilesPerSecond`,
+      ),
     });
   }
   if (movement.kind === "wander") {
@@ -1574,7 +1695,14 @@ function validateSubPhases(
 
 export type AuthoredSpawnPlacement =
   | Readonly<{ kind: "ring-around-owner"; radiusTiles: number }>
-  | Readonly<{ kind: "arena-ring"; ringRadiusFraction: number }>;
+  | Readonly<{ kind: "arena-ring"; ringRadiusFraction: number }>
+  | Readonly<{
+      kind: "offsets-from-owner";
+      instances: readonly Readonly<{
+        offsetTiles: Vector2;
+        headingDegrees?: number;
+      }>[];
+    }>;
 
 function validateSpawnPlacement(
   value: unknown,
@@ -1599,6 +1727,30 @@ function validateSpawnPlacement(
       reject(`${path}.ringRadiusFraction`, "must be inside the arena, below 1");
     return Object.freeze({ kind: "arena-ring", ringRadiusFraction });
   }
+  if (placement.kind === "offsets-from-owner") {
+    if (!Array.isArray(placement.instances) || placement.instances.length === 0)
+      reject(`${path}.instances`, "must be a non-empty array");
+    return Object.freeze({
+      kind: "offsets-from-owner",
+      instances: Object.freeze(
+        placement.instances.map((entry: unknown, index: number) => {
+          const at = `${path}.instances[${index}]`;
+          const instance = record(entry, at);
+          return Object.freeze({
+            offsetTiles: readPoint(instance.offsetTiles, `${at}.offsetTiles`),
+            ...(instance.headingDegrees === undefined
+              ? {}
+              : {
+                  headingDegrees: finiteNumber(
+                    instance.headingDegrees,
+                    `${at}.headingDegrees`,
+                  ),
+                }),
+          });
+        }),
+      ),
+    });
+  }
   reject(`${path}.kind`, 'must be "ring-around-owner" or "arena-ring"');
 }
 
@@ -1619,6 +1771,12 @@ function validatePhaseSpawn(
   const count = safeCount(spawn.count, `${path}.count`);
   if (count > maxConcurrentMinions)
     reject(`${path}.count`, "must not exceed encounter.maxConcurrentMinions");
+  const placement = validateSpawnPlacement(spawn.placement, `${path}.placement`);
+  if (
+    placement.kind === "offsets-from-owner" &&
+    placement.instances.length !== count
+  )
+    reject(`${path}.count`, "must equal the number of placement instances");
   return Object.freeze({
     archetype: text(spawn.archetype, `${path}.archetype`),
     count,
@@ -1627,7 +1785,7 @@ function validatePhaseSpawn(
       spawn.startPhaseIndex === undefined
         ? 0
         : safeNonnegativeCount(spawn.startPhaseIndex, `${path}.startPhaseIndex`),
-    placement: validateSpawnPlacement(spawn.placement, `${path}.placement`),
+    placement,
   });
 }
 
@@ -1892,6 +2050,8 @@ export type AuthoredEncounterEntry = Readonly<{
   displayName: string;
   primaryArchetype: string;
   arenaId: string;
+  /** This encounter's own minion cap; absent means the shared `maxConcurrentMinions`. */
+  maxConcurrentMinions?: number;
   /** Where this encounter's player starts; absent means the shared `player.spawnTiles`. */
   playerSpawnTiles?: Vector2;
   spawns: AuthoredSpawns;
@@ -2038,6 +2198,14 @@ function validateEncounterEntry(
     displayName: text(data.displayName, `${path}.displayName`),
     primaryArchetype: text(data.primaryArchetype, `${path}.primaryArchetype`),
     arenaId: text(data.arenaId, `${path}.arenaId`),
+    ...(data.maxConcurrentMinions === undefined
+      ? {}
+      : {
+          maxConcurrentMinions: safeCount(
+            data.maxConcurrentMinions,
+            `${path}.maxConcurrentMinions`,
+          ),
+        }),
     ...(data.playerSpawnTiles === undefined
       ? {}
       : { playerSpawnTiles: readPoint(data.playerSpawnTiles, `${path}.playerSpawnTiles`) }),
@@ -2170,12 +2338,21 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "adolescent-red-beehemoth": adolescentRedBeehemothData,
   "adolescent-blue-beehemoth": adolescentBlueBeehemothData,
   "adolescent-yellow-beehemoth": adolescentYellowBeehemothData,
+  "loom-core": loomCoreData,
+  "loom-shuttle": loomShuttleData,
+  "loom-post": loomPostData,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(
   { archetypes: AUTHORED_MONSTER_FILES },
   new Set(Object.keys(AUTHORED_PROJECTILES)),
-  AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions,
+  // Archetypes are shared; each encounter's own cap is re-checked in validateSpawnSpec.
+  Math.max(
+    AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions,
+    ...Object.values(AUTHORED_ENCOUNTER_DATA.encounters).map(
+      (entry) => entry.maxConcurrentMinions ?? 0,
+    ),
+  ),
 );
 
 for (const [id, entry] of Object.entries(AUTHORED_ENCOUNTER_DATA.encounters)) {

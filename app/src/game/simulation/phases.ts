@@ -165,32 +165,46 @@ function resolveSpawn(
     spec.count,
     Math.max(0, state.config.maxConcurrentMinions - currentMinions),
   );
+  const { placement } = spec;
   const center =
-    spec.placement.kind === "ring-around-owner"
-      ? owner.positionTiles
-      : state.config.arena.shape.centerTiles;
+    placement.kind === "arena-ring"
+      ? state.config.arena.shape.centerTiles
+      : owner.positionTiles;
   const radiusTiles =
-    spec.placement.kind === "ring-around-owner"
-      ? spec.placement.radiusTiles
-      : spec.placement.ringRadiusFraction *
-        arenaInradiusTiles(state.config.arena.shape);
+    placement.kind === "ring-around-owner"
+      ? placement.radiusTiles
+      : placement.kind === "arena-ring"
+        ? placement.ringRadiusFraction *
+          arenaInradiusTiles(state.config.arena.shape)
+        : 0;
   const baseBearingRadians =
     state.nextEnemyId * state.config.spawns.goldenAngleRadians;
   for (let index = 0; index < toSpawn; index++) {
     const bearingRadians =
       baseBearingRadians + (index * 2 * Math.PI) / spec.count;
+    const instance =
+      placement.kind === "offsets-from-owner"
+        ? placement.instances[index]
+        : undefined;
     const minion = createEnemy(
       state.config,
       spec.archetypeId,
       state.nextEnemyId++,
       state.elapsedSeconds,
-      pointOnRing(center, radiusTiles, bearingRadians),
+      instance
+        ? {
+            x: center.x + instance.offsetTiles.x,
+            y: center.y + instance.offsetTiles.y,
+          }
+        : pointOnRing(center, radiusTiles, bearingRadians),
       {
         startPhaseIndex: spec.startPhaseIndex,
         spawnedByEnemyId: owner.id,
         despawnOnExit: spec.despawnOnExit,
       },
     );
+    if (instance?.headingDegrees !== undefined)
+      minion.headingRadians = (instance.headingDegrees * Math.PI) / 180;
     state.enemies.push(minion);
     resolveEntrySpawns(
       state,

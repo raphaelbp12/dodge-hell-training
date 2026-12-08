@@ -33,7 +33,7 @@
   "defaultEncounter": "killer-bee-queen",
   "encounters": {
     "crystal-worm": {
-      "rulesVersion": "crystal-worm-child-solo-paladin-v2",
+      "rulesVersion": "crystal-worm-child-solo-paladin-v3",
       "displayName": "Crystal Worm",
       "primaryArchetype": "crystal-worm-child-head",
       "arenaId": "crystal-worm-circle",
@@ -55,8 +55,31 @@
         "historyLimit": 100
       }
     },
+    "loom": {
+      "rulesVersion": "loom-paladin-v1",
+      "displayName": "Loom",
+      "primaryArchetype": "loom-core",
+      "arenaId": "loom-square",
+      "playerSpawnTiles": { "x": 0, "y": 7.5 },
+      "maxConcurrentMinions": 20,
+      "spawns": {
+        "comment": "Plan V40 Loom Value Sheet (DC-V40-4): one core at the arena centre at t=0, never repeated. Nothing in Loom can be damaged (DC-V40-17) and there is no win state (DC-V40-18).",
+        "archetype": "loom-core",
+        "firstSpawnSeconds": 0,
+        "everySeconds": null,
+        "maxConcurrent": 1,
+        "placement": {
+          "rule": "arena-center"
+        }
+      },
+      "session": {
+        "startCountdownSeconds": 3,
+        "retryCountdownSeconds": 0,
+        "historyLimit": 100
+      }
+    },
     "killer-bee-queen": {
-      "rulesVersion": "killer-bee-queen-nest-paladin-v19",
+      "rulesVersion": "killer-bee-queen-nest-paladin-v20",
       "displayName": "Killer Bee Queen",
       "primaryArchetype": "killer-bee-queen",
       "arenaId": "nest-boss-room",

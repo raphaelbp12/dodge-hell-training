@@ -525,6 +525,42 @@
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 8.5 }
+    },
+    "loom-orb": {
+      "source": "trainer-authored, plan V40 DC-V40-4",
+      "damageHp": 70,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.6, "heightTiles": 0.6 },
+      "appearance": "loom-orb",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 14 }
+    },
+    "loom-dart": {
+      "source": "trainer-authored, plan V40 DC-V40-4",
+      "damageHp": 100,
+      "speedTilesPerSecond": 4.5,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.2 },
+      "appearance": "loom-dart",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 20 }
+    },
+    "loom-bolt": {
+      "source": "trainer-authored, plan V40 DC-V40-4",
+      "damageHp": 150,
+      "speedTilesPerSecond": 12,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "rectangle", "widthTiles": 1.0, "heightTiles": 0.35 },
+      "appearance": "loom-bolt",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 23 }
     }
   }
 }

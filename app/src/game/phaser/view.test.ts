@@ -69,3 +69,12 @@ test("the Crystal Worm view has a full boss health fraction (DC-V35-1) and zero 
   expect(view.bossHealthFraction).toBe(1);
   expect(view.phaseProgress).toBe(0);
 });
+
+test("an encounter whose primary has no health has no boss bar, and the Crystal Worm still has one (DC-V40-19)", () => {
+  const loom = phaseViewOf(createSimulation(encounterConfigOf("loom"), 7));
+  expect(loom.bossHealthFraction).toBeNull();
+  expect(loom.phaseCount).toBe(1);
+  expect(loom.phaseEndsAtFraction).toBeNull();
+  const worm = phaseViewOf(createSimulation(encounterConfigOf("crystal-worm"), 7));
+  expect(worm.bossHealthFraction).toBe(1);
+});

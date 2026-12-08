@@ -237,3 +237,36 @@ describe("the preview and the game fire the same volleys (Q01)", () => {
     });
   }
 });
+
+describe("phase 125: arena-center aim and one-of in the preview", () => {
+  const spec = (pattern: unknown) =>
+    attackSpecFromAuthored({ ...attack, pattern } as unknown as CadencedAuthoredAttack);
+  const volleyOf = (burstIndex: number) => ({ timeSeconds: 0, burstIndex, volleyIndex: 0 });
+  const fire = (pattern: unknown, burstIndex = 0) =>
+    projectilesOfVolley({
+      attack: spec(pattern),
+      projectile: queen.projectiles[bullet],
+      volley: volleyOf(burstIndex),
+      ageSeconds: 0.5,
+      epochSeconds: 0,
+      emitterTiles: { x: 5, y: 0 },
+      arenaCenterTiles: { x: 0, y: 0 },
+      playerTiles: { x: 5, y: 5 },
+      headingRadians: 0,
+      tagIndex: 0,
+    }).projectiles;
+  const center = { kind: "spread", shots: 1, arcDegrees: 0, aim: "arena-center", emitterRadiusTiles: 0 };
+  const fixed = { ...center, aim: "fixed", fixedBearingDegrees: 90 };
+
+  test("arena-center aims at the arena centre, not the player", () => {
+    const [shot] = fire(center);
+    expect(shot.positionTiles.x).toBeLessThan(5);
+    expect(Math.abs(shot.positionTiles.y)).toBeLessThan(1e-6);
+  });
+
+  test("a one-of draws one entry, rotating with the burst", () => {
+    const pattern = { kind: "one-of", patterns: [center, fixed] };
+    expect(fire(pattern, 0)[0].positionTiles.x).toBeLessThan(5);
+    expect(fire(pattern, 1)[0].positionTiles.y).toBeGreaterThan(0.1);
+  });
+});

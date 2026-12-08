@@ -122,7 +122,7 @@ describe("Queen and identity (DC-V35-5, DC-V35-9)", () => {
     expect(state.phase).toBe("cleared");
   });
 
-  test("the rules version is crystal-worm-child-solo-paladin-v2", () => {
-    expect(config.rulesVersion).toBe("crystal-worm-child-solo-paladin-v2");
+  test("the rules version is crystal-worm-child-solo-paladin-v3", () => {
+    expect(config.rulesVersion).toBe("crystal-worm-child-solo-paladin-v3");
   });
 });

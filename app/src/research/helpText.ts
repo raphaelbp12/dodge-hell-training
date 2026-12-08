@@ -34,7 +34,7 @@ export const HELP_PATTERN_SHOTS = "How many shots one volley fires.";
 export const HELP_PATTERN_ARC = "The arc in degrees a spread covers, centred on its aim.";
 export const HELP_PATTERN_CONE = "The cone width in degrees a scatter covers, centred on its aim.";
 export const HELP_PATTERN_AIM =
-  "What the volley points at: the player, the monster's front, or a fixed bearing you type.";
+  "What the volley points at: the player, the monster's front, a fixed bearing you type, or the arena centre.";
 export const HELP_PATTERN_OFFSET = "Degrees the volley is turned away from the monster's front.";
 export const HELP_PATTERN_BEARING = "The fixed bearing in degrees the volley points at.";
 export const HELP_EMITTER_RADIUS = "How far from the monster's centre, in tiles, the shots start.";
@@ -43,6 +43,13 @@ export const HELP_TARGET_PLAYER =
 export const HELP_SHOTS_PER_BURST = "How many volleys one burst fires before the cooldown.";
 export const HELP_SHOT_INTERVAL = "Seconds between the volleys inside one burst.";
 export const HELP_COOLDOWN = "Seconds from a burst's last volley to the start of the next burst.";
+export const HELP_COOLDOWN_MODE =
+  "One fixed cooldown, or a list the attack picks from at random after each burst.";
+export const HELP_COOLDOWN_CHOICES = "One cooldown in the list, in seconds. The list needs at least two.";
+export const HELP_COOLDOWN_RAMP =
+  "Shortens every cooldown linearly from a start time, by a rate per second, up to a maximum. It must stay below the shortest cooldown.";
+export const HELP_ONE_OF =
+  "Each volley picks one of the entries at random with equal chance. A one-of needs at least two entries and cannot hold another one-of.";
 export const HELP_INITIAL_DELAY = "Seconds after the segment's telegraph ends before the first burst.";
 export const HELP_READ_ONLY_FIELDS =
   "Pattern fields this editor cannot change. They are kept unchanged in the export.";

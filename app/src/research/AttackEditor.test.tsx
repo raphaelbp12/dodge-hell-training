@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 import { AUTHORED_ARCHETYPES, type CadencedAuthoredAttack } from "../game/config/data";
@@ -133,5 +133,61 @@ describe("deleting", () => {
     expect(onDelete).toHaveBeenCalledTimes(1);
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     expect(onCancelDelete).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("phase 125 fields", () => {
+  const entry = { kind: "spread", shots: 1, arcDegrees: 0, aim: "player", emitterRadiusTiles: 0 };
+  const oneOf = {
+    ...spreadAttack,
+    pattern: { kind: "one-of", patterns: [entry, entry] },
+  } as unknown as CadencedAuthoredAttack;
+
+  test("the aim and pattern kind lists offer arena-center and one-of", () => {
+    renderEditor(spreadAttack);
+    const options = (name: string) =>
+      within(screen.getByRole("combobox", { name })).getAllByRole("option").map((option) => option.textContent);
+    expect(options(`Aim of ${spreadAttack.id}`)).toContain("arena-center");
+    expect(options(`Pattern kind of ${spreadAttack.id}`)).toContain("one-of");
+  });
+
+  test("a one-of lists its entries, with add, remove and an entry's own aim", async () => {
+    const user = userEvent.setup();
+    const apply = renderEditor(oneOf);
+    await user.click(screen.getByRole("button", { name: `Add entry to ${oneOf.id}` }));
+    expect(apply).toHaveBeenLastCalledWith({ field: "oneOfEntry", op: "add" });
+    await user.click(screen.getByRole("button", { name: `Remove entry 2 of ${oneOf.id}` }));
+    expect(apply).toHaveBeenLastCalledWith({ field: "oneOfEntry", op: "remove", index: 1 });
+    await user.selectOptions(screen.getByRole("combobox", { name: `Aim of entry 1 of ${oneOf.id}` }), "arena-center");
+    expect(apply).toHaveBeenLastCalledWith({
+      field: "oneOfEntry",
+      op: "edit",
+      index: 0,
+      change: { field: "aim", value: "arena-center" },
+    });
+  });
+
+  test("the cadence switches to a list and edits a ramp, each with help", async () => {
+    const user = userEvent.setup();
+    const apply = renderEditor(spreadAttack);
+    await user.selectOptions(screen.getByRole("combobox", { name: `Cooldown mode of ${spreadAttack.id}` }), "list");
+    expect(apply).toHaveBeenLastCalledWith({ field: "cooldownMode", value: "list" });
+    await user.click(screen.getByRole("button", { name: `Add ramp to ${spreadAttack.id}` }));
+    expect(apply).toHaveBeenLastCalledWith({
+      field: "cooldownRamp",
+      value: expect.objectContaining({ startSeconds: expect.any(Number) }),
+    });
+    const texts = screen.getAllByRole("img", { name: "Help" }).map((mark) => mark.getAttribute("title"));
+    expect(texts).toContain(help.HELP_COOLDOWN_MODE);
+    expect(texts).toContain(help.HELP_COOLDOWN_RAMP);
+  });
+
+  test("a list shows one field per entry", () => {
+    const list = {
+      ...spreadAttack,
+      cadence: { ...spreadAttack.cadence, cooldownAfterLastShotSeconds: undefined, cooldownChoicesSeconds: [1, 2] },
+    } as unknown as CadencedAuthoredAttack;
+    renderEditor(list);
+    expect(screen.getByRole("spinbutton", { name: `Cooldown 2 (s) of ${list.id}` })).toHaveValue(2);
   });
 });
