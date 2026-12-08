@@ -157,6 +157,8 @@ export type AttackClockState = {
   attackId: string;
   epochSeconds: number;
   volleysAtEpoch: number;
+  /** Only on a cadence with a cooldown list or ramp: when its next shot is due. */
+  nextShotSeconds?: number;
   initialDelaySeconds: number;
   rotationEpochSeconds: number;
   rotationPhaseAtEpoch: number;

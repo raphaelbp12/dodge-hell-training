@@ -686,3 +686,44 @@ test("a front-aimed pattern without a heading in the context uses 0", () => {
     12,
   );
 });
+
+// --- Plan V40 phase 123: aim at the arena centre. ---
+
+const CENTRE_SPREAD: SpreadPattern = {
+  kind: "spread",
+  shots: 1,
+  arcDegrees: 0,
+  aim: "arena-center",
+  emitterRadiusTiles: 0,
+};
+const fromPoint = (x: number, y: number, extra: Partial<PatternContext> = {}): PatternContext => ({
+  ...baseContext,
+  enemyPositionTiles: { x, y },
+  arenaCenterTiles: { x: 0, y: 0 },
+  playerPositionTiles: { x: 7, y: 7 },
+  ...extra,
+});
+
+test("an arena-center spread flies due west from (10, 0) and due south from (0, -5)", () => {
+  expect(resolveBearings(CENTRE_SPREAD, fromPoint(10, 0))[0].bearingRadians).toBeCloseTo(Math.PI, 12);
+  expect(resolveBearings(CENTRE_SPREAD, fromPoint(0, -5))[0].bearingRadians).toBeCloseTo(Math.PI / 2, 12);
+});
+
+test("an arena-center scatter stays inside its cone around the centre bearing", () => {
+  const scatter: ScatterPattern = {
+    kind: "scatter",
+    shots: 2,
+    coneDegrees: 40,
+    aim: "arena-center",
+    emitterRadiusTiles: 0,
+  };
+  const bearings = resolveBearings(scatter, { ...fromPoint(10, 0), drawnUnitRandoms: [0, 1] });
+  expect(bearings[0].bearingRadians).toBeCloseTo(Math.PI - degrees(20), 12);
+  expect(bearings[1].bearingRadians).toBeCloseTo(Math.PI + degrees(20), 12);
+});
+
+test("an arena-center emitter at the centre fires along its heading", () => {
+  expect(
+    resolveBearings(CENTRE_SPREAD, fromPoint(0, 0, { enemyHeadingRadians: 1.25 }))[0].bearingRadians,
+  ).toBeCloseTo(1.25, 12);
+});
