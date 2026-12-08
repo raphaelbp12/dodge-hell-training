@@ -122,7 +122,25 @@ describe("core import boundary (A01)", () => {
     expect(
       lint(
         "src/game/simulation/x.ts",
-        'import { a } from "../config/data";\nimport { b } from "./random";\nexport const c = [a, b];',
+        'import { a } from "../config/validate/arena";\nimport { b } from "./random";\nexport const c = [a, b];',
+      ),
+    ).toEqual([]);
+  });
+
+  it("rejects the re-export module config/data from a simulation module (DC-V41-6)", () => {
+    const messages = lint(
+      "src/game/simulation/x.ts",
+      'import { a } from "../config/data";\nexport const c = a;',
+    );
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toContain("import the module that declares the name");
+  });
+
+  it("allows a simulation test file to import config/data", () => {
+    expect(
+      lint(
+        "src/game/simulation/x.test.ts",
+        'import { a } from "../config/data";\nexport const c = a;',
       ),
     ).toEqual([]);
   });
