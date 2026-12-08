@@ -1,8 +1,5 @@
-import {
-  degreesToRadians,
-  type ArmPattern,
-  type AttackPattern,
-} from "../config/encounter";
+import { degreesToRadians } from "../config/encounter/build";
+import { type ArmPattern, type AttackPattern } from "../config/encounter/types";
 import { sectorWidthDegrees } from "../config/sectors";
 import type { Vector2 } from "../models";
 

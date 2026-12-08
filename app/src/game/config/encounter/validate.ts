@@ -1,0 +1,363 @@
+import type {
+  EncounterConfig,
+  EnemyArchetype,
+  HealthSpec,
+  MovementSpec,
+  PhaseSpawnSpec,
+  PhaseSpec,
+  Progression,
+  SubPhaseSpec,
+} from "./types";
+import { PALADIN_DERIVED_STATS, assertNonnegative } from "../stats";
+import { TELEGRAPH_COLOR_NAMES } from "../data";
+import { arenaInradiusTiles, convexBodyFitsArenaShape, transformBodyVertices } from "../../simulation/geometry";
+import { assertPositive, validateAttackSpec, validatePoint } from "./validate-attack";
+import { degreesToRadians } from "./build";
+
+export function validateEncounterConfig(config: EncounterConfig): void {
+  if (config.rulesVersion.trim().length === 0)
+    throw new RangeError("rulesVersion must not be empty");
+  const positiveValues = {
+    fixedStepSeconds: config.simulation.fixedStepSeconds,
+    maxStepsPerUpdate: config.simulation.maxStepsPerUpdate,
+    arenaInradiusTiles: arenaInradiusTiles(config.arena.shape),
+    cssPixelsPerTile: config.camera.cssPixelsPerTile,
+    minZoom: config.camera.minZoom,
+    maxZoom: config.camera.maxZoom,
+    defaultZoom: config.camera.defaultZoom,
+    zoomStep: config.camera.zoomStep,
+    historyLimit: config.session.historyLimit,
+    lobTelegraphSeconds: config.presentation.lobTelegraphSeconds,
+  };
+  for (const [name, value] of Object.entries(positiveValues))
+    assertPositive(value, name);
+  for (const count of [
+    config.simulation.maxStepsPerUpdate,
+    config.session.historyLimit,
+  ]) {
+    if (!Number.isSafeInteger(count))
+      throw new RangeError("Counts must be safe integers");
+  }
+  assertNonnegative(
+    config.session.startCountdownSeconds,
+    "startCountdownSeconds",
+  );
+  assertNonnegative(
+    config.session.retryCountdownSeconds,
+    "retryCountdownSeconds",
+  );
+  if (
+    config.camera.minZoom > config.camera.maxZoom ||
+    config.camera.defaultZoom < config.camera.minZoom ||
+    config.camera.defaultZoom > config.camera.maxZoom
+  ) {
+    throw new RangeError("Default zoom must be within ordered zoom bounds");
+  }
+  validatePoint(config.arena.shape.centerTiles);
+  validatePoint(config.player.spawnTiles);
+  if (
+    !convexBodyFitsArenaShape(
+      transformBodyVertices(
+        config.player.verticesTiles,
+        config.player.spawnTiles,
+      ),
+      config.arena.shape,
+    )
+  ) {
+    throw new RangeError("Entity collision extent must spawn inside the arena");
+  }
+  const spawns = config.spawns;
+  assertNonnegative(spawns.firstSpawnSeconds, "firstSpawnSeconds");
+  // `null` means the opening spawn is never repeated (K10: a single boss).
+  if (spawns.everySeconds !== null)
+    assertPositive(spawns.everySeconds, "spawnEverySeconds");
+  assertPositive(spawns.maxConcurrent, "maxConcurrentEnemies");
+  if (!Number.isSafeInteger(spawns.maxConcurrent))
+    throw new RangeError("maxConcurrentEnemies must be a safe integer");
+  assertPositive(config.maxConcurrentMinions, "maxConcurrentMinions");
+  if (!Number.isSafeInteger(config.maxConcurrentMinions))
+    throw new RangeError("maxConcurrentMinions must be a safe integer");
+  if (!Number.isFinite(spawns.goldenAngleRadians))
+    throw new RangeError("goldenAngleRadians must be finite");
+  if (!config.archetypes[spawns.archetypeId])
+    throw new RangeError("spawns.archetypeId must name a defined archetype");
+  const spawnBody = config.archetypes[spawns.archetypeId].verticesTiles;
+  if (spawns.placement.rule === "farthest-from-player") {
+    assertPositive(spawns.placement.ringRadiusTiles, "spawnRingRadiusTiles");
+    if (spawns.placement.ringRadiusTiles >= arenaInradiusTiles(config.arena.shape))
+      throw new RangeError("Spawn ring must lie inside the arena");
+    const farthestVertexTiles = Math.max(
+      ...spawnBody.map((vertex) => Math.hypot(vertex.x, vertex.y)),
+    );
+    if (
+      spawns.placement.ringRadiusTiles + farthestVertexTiles >
+      arenaInradiusTiles(config.arena.shape)
+    )
+      throw new RangeError("Spawn ring must keep the body inside the arena");
+  } else if (
+    !convexBodyFitsArenaShape(
+      transformBodyVertices(spawnBody, config.arena.shape.centerTiles),
+      config.arena.shape,
+    )
+  ) {
+    throw new RangeError("Arena-centre spawn must keep the body inside the arena");
+  }
+
+  const ids = Object.keys(config.archetypes);
+  if (ids.length === 0)
+    throw new RangeError("At least one enemy archetype is required");
+  if (!config.archetypes[config.primaryArchetypeId])
+    throw new RangeError("primaryArchetypeId must name a defined archetype");
+  for (const id of ids) validateArchetype(config, config.archetypes[id]);
+}
+
+/**
+ * The speed a movement kind travels at, where it moves at all: the field a
+ * caller overriding the active movement (the `chaseArenaCenter` debug toggle)
+ * needs regardless of which kind the archetype authors.
+ */
+export function movementSpeedTilesPerSecond(movement: MovementSpec): number {
+  switch (movement.kind) {
+    case "chase":
+    case "move-to-point":
+    case "wander":
+    case "square-orbit":
+      return movement.speedTilesPerSecond;
+    case "orbit":
+      return movement.approachSpeedTilesPerSecond;
+    case "stationary":
+      return 0;
+  }
+}
+
+/** Validates one archetype's authored movement kind and its own fields. */
+function validateMovementSpec(movement: MovementSpec): void {
+  if (movement.kind === "chase" || movement.kind === "move-to-point") {
+    // Nonnegative, not strictly positive: the debug panel's chase-speed
+    // slider spans down to 0 (G: F3), and only the shipped encounter's own
+    // rule (validateShippedEncounter) holds a chase speed below the Paladin's.
+    assertNonnegative(movement.speedTilesPerSecond, "speedTilesPerSecond");
+    if (movement.kind === "move-to-point" && movement.target !== "arena-center")
+      throw new RangeError('move-to-point target must be "arena-center"');
+  } else if (movement.kind === "orbit") {
+    assertPositive(movement.radiusTiles, "orbitRadiusTiles");
+    assertPositive(movement.degreesPerSecond, "orbitDegreesPerSecond");
+    assertPositive(
+      movement.approachSpeedTilesPerSecond,
+      "orbitApproachSpeedTilesPerSecond",
+    );
+    if (movement.direction !== "cw" && movement.direction !== "ccw")
+      throw new RangeError('orbit direction must be "cw" or "ccw"');
+    const tangentialSpeedTilesPerSecond =
+      movement.radiusTiles * degreesToRadians(movement.degreesPerSecond);
+    if (
+      tangentialSpeedTilesPerSecond >= PALADIN_DERIVED_STATS.speedTilesPerSecond
+    )
+      throw new RangeError(
+        "An orbit's tangential speed must stay below the Paladin's",
+      );
+  } else if (movement.kind === "wander") {
+    assertPositive(movement.speedTilesPerSecond, "speedTilesPerSecond");
+    assertPositive(movement.retargetSeconds, "retargetSeconds");
+    assertPositive(movement.radiusTiles, "wanderRadiusTiles");
+  } else if (movement.kind === "square-orbit") {
+    assertPositive(movement.speedTilesPerSecond, "speedTilesPerSecond");
+  } else if (movement.kind !== "stationary") {
+    throw new RangeError(
+      `Unknown movement kind: ${(movement as { kind: string }).kind}`,
+    );
+  }
+}
+
+function validateProgressionSpec(progression: Progression): void {
+  if (progression.kind !== "none")
+    throw new RangeError(
+      `Unknown progression kind: ${(progression as { kind: string }).kind}`,
+    );
+}
+
+function validateHealthSpec(health: HealthSpec): void {
+  assertPositive(health.maxHealthHp, "maxHealthHp");
+  validateProgressionSpec(health.progression);
+}
+
+function validateSubPhaseSpec(
+  config: EncounterConfig,
+  subPhase: SubPhaseSpec,
+): void {
+  for (const attack of subPhase.attacks) validateAttackSpec(config, attack);
+  if (subPhase.movement !== null) validateMovementSpec(subPhase.movement);
+  assertPositive(subPhase.durationSeconds, "durationSeconds");
+  assertNonnegative(subPhase.telegraphSeconds, "telegraphSeconds");
+  assertNonnegative(
+    subPhase.invulnerableOnEnterSeconds,
+    "invulnerableOnEnterSeconds",
+  );
+  if (subPhase.spawns !== null) {
+    if (subPhase.spawns.length === 0)
+      throw new RangeError("spawns must not be an empty array");
+    for (const spawn of subPhase.spawns) validateSpawnSpec(config, spawn);
+  }
+}
+
+function validateSpawnSpec(
+  config: EncounterConfig,
+  spawn: PhaseSpawnSpec,
+): void {
+  if (!Number.isSafeInteger(spawn.count) || spawn.count <= 0)
+    throw new RangeError("spawn count must be a positive safe integer");
+  if (spawn.count > config.maxConcurrentMinions)
+    throw new RangeError("spawn count must not exceed maxConcurrentMinions");
+  if (!config.archetypes[spawn.archetypeId])
+    throw new RangeError("spawn archetypeId must name a defined archetype");
+  const spawnedPhases = config.archetypes[spawn.archetypeId].phases;
+  if (
+    !Number.isSafeInteger(spawn.startPhaseIndex) ||
+    spawn.startPhaseIndex < 0 ||
+    spawn.startPhaseIndex >= spawnedPhases.length
+  )
+    throw new RangeError(
+      "spawn startPhaseIndex must index the spawned archetype's phases",
+    );
+  if (spawn.placement.kind === "offsets-from-owner") {
+    if (spawn.placement.instances.length !== spawn.count)
+      throw new RangeError("count must equal the number of placement instances");
+  } else if (spawn.placement.kind === "ring-around-owner")
+    assertPositive(spawn.placement.radiusTiles, "radiusTiles");
+  else {
+    assertPositive(spawn.placement.ringRadiusFraction, "ringRadiusFraction");
+    if (spawn.placement.ringRadiusFraction >= 1)
+      throw new RangeError("ringRadiusFraction must be inside the arena, below 1");
+  }
+}
+
+function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
+  for (const attack of phase.attacks) validateAttackSpec(config, attack);
+  validateMovementSpec(phase.movement);
+  if (phase.progression !== null) validateProgressionSpec(phase.progression);
+  assertNonnegative(phase.telegraphSeconds, "telegraphSeconds");
+  assertNonnegative(
+    phase.invulnerableOnEnterSeconds,
+    "invulnerableOnEnterSeconds",
+  );
+  if (phase.exitAfterSeconds !== null)
+    assertPositive(phase.exitAfterSeconds, "exitAfterSeconds");
+  if (!TELEGRAPH_COLOR_NAMES.includes(phase.telegraphColor))
+    throw new RangeError(`Unknown telegraph colour: ${phase.telegraphColor}`);
+  if (phase.subPhases !== null) {
+    if (phase.subPhases.length === 0)
+      throw new RangeError("subPhases must not be an empty array");
+    for (const subPhase of phase.subPhases)
+      validateSubPhaseSpec(config, subPhase);
+  }
+  if (phase.spawns !== null) {
+    if (phase.spawns.length === 0)
+      throw new RangeError("spawns must not be an empty array");
+    for (const spawn of phase.spawns) validateSpawnSpec(config, spawn);
+  }
+}
+
+/**
+ * Phases are authored in strictly descending `enterAtHpFraction`, with the
+ * first fixed at exactly 1 (K09): rejects an empty array, a first fraction
+ * other than 1, an ascending or duplicated threshold, and a fraction outside
+ * the range (0, 1].
+ */
+function validatePhases(
+  config: EncounterConfig,
+  phases: readonly PhaseSpec[],
+): void {
+  if (phases.length === 0)
+    throw new RangeError("An archetype requires at least one phase");
+  if (phases[0].enterAtHpFraction !== 1)
+    throw new RangeError("The first phase must enter at HP fraction 1");
+  let previousPhase: PhaseSpec | null = null;
+  for (const phase of phases) {
+    if (phase.enterAtHpFraction <= 0 || phase.enterAtHpFraction > 1)
+      throw new RangeError("enterAtHpFraction must be in the range (0, 1]");
+    // A phase costs no health when it exits by duration instead of by
+    // threshold (K08/K09), so the next phase may repeat its entry fraction
+    // only in that case - step 23.2's phase 6 into phase 7.
+    const repeatsAfterScriptedDuration =
+      previousPhase !== null &&
+      phase.enterAtHpFraction === previousPhase.enterAtHpFraction &&
+      previousPhase.exitAfterSeconds !== null;
+    if (
+      previousPhase !== null &&
+      phase.enterAtHpFraction >= previousPhase.enterAtHpFraction &&
+      !repeatsAfterScriptedDuration
+    )
+      throw new RangeError(
+        "Phases must be authored in strictly descending enterAtHpFraction order, unless the previous phase exits by duration",
+      );
+    previousPhase = phase;
+    validatePhaseSpec(config, phase);
+  }
+}
+
+function validateArchetype(
+  config: EncounterConfig,
+  archetype: EnemyArchetype,
+): void {
+  validatePhases(config, archetype.phases);
+  if (
+    archetype.initialHeadingDegrees !== undefined &&
+    !Number.isFinite(archetype.initialHeadingDegrees)
+  )
+    throw new RangeError("initialHeadingDegrees must be finite");
+  // N17: a front-aimed attack reads the enemy's heading, so the archetype must
+  // state where it starts facing rather than silently defaulting to 0.
+  if (
+    archetype.initialHeadingDegrees === undefined &&
+    archetype.phases.some((phase) =>
+      [phase, ...(phase.subPhases ?? [])].some((scope) =>
+        scope.attacks.some(
+          (attack) =>
+            (attack.pattern.kind === "spread" || attack.pattern.kind === "scatter") &&
+            attack.pattern.aim === "front",
+        ),
+      ),
+    )
+  )
+    throw new RangeError(
+      "An archetype with a front-aimed attack must author initialHeadingDegrees",
+    );
+  if (archetype.health !== undefined) validateHealthSpec(archetype.health);
+  // Approved rules, asserted here rather than pinned in the structural type so
+  // the type does not forbid the variation it appears to model (G: F10).
+  // Contact damage is approved (K17); blocking is not (G16: enemies pass
+  // through each other, and pushback is a separate, un-designed mechanic).
+  if (archetype.blocksPlayer !== false)
+    throw new RangeError("Enemy body blocking is not approved");
+
+  validatePoint(archetype.spawnTiles);
+  if (
+    !convexBodyFitsArenaShape(
+      transformBodyVertices(archetype.verticesTiles, archetype.spawnTiles),
+      config.arena.shape,
+    )
+  ) {
+    throw new RangeError("Entity collision extent must spawn inside the arena");
+  }
+}
+
+/**
+ * The approved gameplay rules for the *shipped* encounter, on top of structural
+ * validity. These are deliberately violable from the debug panel - which is why
+ * a debug attempt carries DEBUG_RULES_VERSION and is excluded from saved
+ * history - so they are asserted here rather than in `validateEncounterConfig`.
+ */
+export function validateShippedEncounter(config: EncounterConfig): void {
+  validateEncounterConfig(config);
+  for (const archetype of Object.values(config.archetypes)) {
+    for (const phase of archetype.phases) {
+      if (
+        phase.movement.kind === "chase" &&
+        phase.movement.speedTilesPerSecond >=
+          PALADIN_DERIVED_STATS.speedTilesPerSecond
+      ) {
+        throw new RangeError("Enemy pursuit must be slower than the Paladin");
+      }
+    }
+  }
+}
