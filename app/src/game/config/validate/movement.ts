@@ -1,0 +1,110 @@
+import { PALADIN_DERIVED_STATS } from "../stats";
+import { positiveNumber, record, reject } from "./primitives";
+
+export type AuthoredMovement =
+  | Readonly<{ kind: "chase"; speedTilesPerSecond: number }>
+  | Readonly<{ kind: "stationary" }>
+  | Readonly<{
+      kind: "move-to-point";
+      target: "arena-center";
+      speedTilesPerSecond: number;
+    }>
+  | Readonly<{
+      kind: "orbit";
+      radiusTiles: number;
+      degreesPerSecond: number;
+      direction: "cw" | "ccw";
+      approachSpeedTilesPerSecond: number;
+    }>
+  | Readonly<{
+      kind: "wander";
+      speedTilesPerSecond: number;
+      retargetSeconds: number;
+      radiusTiles: number;
+    }>
+  | Readonly<{ kind: "square-orbit"; speedTilesPerSecond: number }>;
+
+const degreesToRadiansLocal = (degrees: number): number =>
+  (degrees * Math.PI) / 180;
+
+export function validateMovement(value: unknown, path: string): AuthoredMovement {
+  const movement = record(value, path);
+  if (movement.kind === "chase") {
+    return Object.freeze({
+      kind: "chase",
+      speedTilesPerSecond: positiveNumber(
+        movement.speedTilesPerSecond,
+        `${path}.speedTilesPerSecond`,
+      ),
+    });
+  }
+  if (movement.kind === "stationary") return Object.freeze({ kind: "stationary" });
+  if (movement.kind === "move-to-point") {
+    if (movement.target !== "arena-center")
+      reject(`${path}.target`, 'must be "arena-center"');
+    return Object.freeze({
+      kind: "move-to-point",
+      target: "arena-center",
+      speedTilesPerSecond: positiveNumber(
+        movement.speedTilesPerSecond,
+        `${path}.speedTilesPerSecond`,
+      ),
+    });
+  }
+  if (movement.kind === "orbit") {
+    const radiusTiles = positiveNumber(movement.radiusTiles, `${path}.radiusTiles`);
+    const degreesPerSecond = positiveNumber(
+      movement.degreesPerSecond,
+      `${path}.degreesPerSecond`,
+    );
+    const approachSpeedTilesPerSecond = positiveNumber(
+      movement.approachSpeedTilesPerSecond,
+      `${path}.approachSpeedTilesPerSecond`,
+    );
+    if (movement.direction !== "cw" && movement.direction !== "ccw")
+      reject(`${path}.direction`, 'must be "cw" or "ccw"');
+    const tangentialSpeedTilesPerSecond =
+      radiusTiles * degreesToRadiansLocal(degreesPerSecond);
+    if (
+      tangentialSpeedTilesPerSecond >= PALADIN_DERIVED_STATS.speedTilesPerSecond
+    )
+      reject(
+        `${path}`,
+        "orbit tangential speed must stay below the Paladin's",
+      );
+    return Object.freeze({
+      kind: "orbit",
+      radiusTiles,
+      degreesPerSecond,
+      direction: movement.direction,
+      approachSpeedTilesPerSecond,
+    });
+  }
+  if (movement.kind === "square-orbit") {
+    return Object.freeze({
+      kind: "square-orbit",
+      speedTilesPerSecond: positiveNumber(
+        movement.speedTilesPerSecond,
+        `${path}.speedTilesPerSecond`,
+      ),
+    });
+  }
+  if (movement.kind === "wander") {
+    return Object.freeze({
+      kind: "wander",
+      speedTilesPerSecond: positiveNumber(
+        movement.speedTilesPerSecond,
+        `${path}.speedTilesPerSecond`,
+      ),
+      retargetSeconds: positiveNumber(
+        movement.retargetSeconds,
+        `${path}.retargetSeconds`,
+      ),
+      radiusTiles: positiveNumber(movement.radiusTiles, `${path}.radiusTiles`),
+    });
+  }
+  reject(
+    `${path}.kind`,
+    'must be "chase", "stationary", "move-to-point", "orbit" or "wander"',
+  );
+}
