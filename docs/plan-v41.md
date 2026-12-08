@@ -148,7 +148,7 @@ Review gates:
 | ----- | ----- | ------ | ------------ |
 | 126 | Guards And The Split Tool | complete | none |
 | 127 | Split The Data Validators | complete | 126 |
-| 128 | Split The Encounter Configuration | pending | 127 |
+| 128 | Split The Encounter Configuration | complete | 127 |
 | 129 | Split The Simulation Step And The Phase Queries | pending | 128 |
 | 130 | Split The Browser Spec | complete | 126 |
 
@@ -173,8 +173,8 @@ Steps live in [phase 127](plan/phase-127.md).
 
 Steps live in [phase 128](plan/phase-128.md).
 
-- Step 128.1 - Move The Encounter Configuration: pending. Dependencies: phase 127.
-- Step 128.2 - Point The Simulation At The Declaring Modules: pending. Dependencies: 128.1.
+- Step 128.1 - Move The Encounter Configuration: complete. Dependencies: phase 127.
+- Step 128.2 - Point The Simulation At The Declaring Modules: complete. Dependencies: 128.1.
 
 ## Phase 129: Split The Simulation Step And The Phase Queries
 
