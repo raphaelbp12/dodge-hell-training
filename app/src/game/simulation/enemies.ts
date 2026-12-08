@@ -1,0 +1,79 @@
+import type { EncounterConfig } from "../config/encounter/types";
+import type { EnemyState, Vector2 } from "../models";
+import { archetypeOf } from "../config/encounter/lookup";
+import { convexPartsBoundingRadiusTiles } from "./geometry";
+import { createAttackClocks } from "./phase-queries";
+
+/** Broadphase bound: player body plus the largest compound body across the projectile catalog. */
+export function boundingRadiusTiles(config: EncounterConfig): number {
+  const radius = (vertices: readonly Vector2[]): number =>
+    Math.max(...vertices.map((vertex) => Math.hypot(vertex.x, vertex.y)));
+  return (
+    radius(config.player.verticesTiles) +
+    Math.max(
+      ...Object.values(config.projectiles).map((projectile) =>
+        convexPartsBoundingRadiusTiles(projectile.collisionPartsTiles),
+      ),
+    )
+  );
+}
+/**
+ * Builds one enemy instance with one attack clock per authored attack, each
+ * anchored at the enemy's spawn time, so a later arrival serves its own
+ * initial cooldown. Clocks are built in authored order, which is also the
+ * order shards are pushed in, so a fixed input sequence stays reproducible.
+ */
+export type CreateEnemyOptions = Readonly<{
+  /** K18: the phase index a spawned minion begins in, instead of its archetype's phase 0. */
+  startPhaseIndex?: number;
+  spawnedByEnemyId?: number | null;
+  despawnOnExit?: boolean;
+}>;
+
+export function createEnemy(
+  config: EncounterConfig,
+  archetypeId: string,
+  id: number,
+  spawnedAtSeconds: number,
+  positionTiles?: Vector2,
+  options: CreateEnemyOptions = {},
+): EnemyState {
+  const archetype = archetypeOf(config, archetypeId);
+  const phaseIndex = options.startPhaseIndex ?? 0;
+  const phase = archetype.phases[phaseIndex];
+  // A phase with sub-phases is anchored as if the enemy had just entered its
+  // first sub-phase (step 22.4), the same entry effects `enterSubPhase` would
+  // apply; a phase with none behaves exactly as step 22.3 left it.
+  const subPhase = phase.subPhases?.[0] ?? null;
+  const attacks = subPhase ? [...phase.attacks, ...subPhase.attacks] : phase.attacks;
+  const telegraphSeconds = subPhase?.telegraphSeconds ?? phase.telegraphSeconds;
+  const invulnerableOnEnterSeconds =
+    subPhase?.invulnerableOnEnterSeconds ?? phase.invulnerableOnEnterSeconds;
+  return {
+    id,
+    archetypeId,
+    positionTiles: { ...(positionTiles ?? archetype.spawnTiles) },
+    headingRadians: ((archetype.initialHeadingDegrees ?? 0) * Math.PI) / 180,
+    spawnedAtSeconds,
+    attackClocks: createAttackClocks(
+      attacks,
+      spawnedAtSeconds + telegraphSeconds,
+      spawnedAtSeconds,
+    ),
+    nextContactEligibleSeconds: spawnedAtSeconds,
+    movementPhaseRadians: 0,
+    wanderTargetTiles: null,
+    // Due immediately: the first movement tick after spawn draws a wander
+    // enemy's opening target rather than leaving it stuck at null.
+    wanderRetargetAtSeconds: spawnedAtSeconds,
+    healthHp: archetype.health?.maxHealthHp ?? null,
+    maxHealthHp: archetype.health?.maxHealthHp ?? null,
+    invulnerableUntilSeconds: spawnedAtSeconds + invulnerableOnEnterSeconds,
+    phaseIndex,
+    phaseEnteredAtSeconds: spawnedAtSeconds,
+    subPhaseIndex: 0,
+    subPhaseEnteredAtSeconds: spawnedAtSeconds,
+    spawnedByEnemyId: options.spawnedByEnemyId ?? null,
+    despawnOnExit: options.despawnOnExit ?? false,
+  };
+}

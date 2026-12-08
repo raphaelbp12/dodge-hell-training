@@ -32,7 +32,15 @@ test("the shards together cover every mutated glob and simulation file exactly o
 
 test("a shard that lists files mutates exactly those files and keeps every exclusion", () => {
   const { mutate } = shardOptions("simulation-main");
-  expect(mutate.filter((glob) => !glob.startsWith("!"))).toEqual(["src/game/simulation/simulation.ts"]);
+  expect(mutate.filter((glob) => !glob.startsWith("!"))).toEqual([
+    "src/game/simulation/simulation.ts",
+    "src/game/simulation/state.ts",
+    "src/game/simulation/enemies.ts",
+    "src/game/simulation/spawning.ts",
+    "src/game/simulation/movement.ts",
+    "src/game/simulation/combat.ts",
+    "src/game/simulation/attacks.ts",
+  ]);
   expect(mutate.filter((glob) => glob.startsWith("!"))).toEqual(NEGATED);
 });
 

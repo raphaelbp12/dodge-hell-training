@@ -88,10 +88,24 @@ export const MUTATION_SHARDS = {
     ],
     break: 90,
   },
-  "simulation-main": { files: ["src/game/simulation/simulation.ts"], break: 91 },
+  "simulation-main": {
+    files: [
+      "src/game/simulation/simulation.ts",
+      // Phase 129: the six modules split out of simulation.ts, with the same mutants.
+      "src/game/simulation/state.ts",
+      "src/game/simulation/enemies.ts",
+      "src/game/simulation/spawning.ts",
+      "src/game/simulation/movement.ts",
+      "src/game/simulation/combat.ts",
+      "src/game/simulation/attacks.ts",
+    ],
+    break: 91,
+  },
   "simulation-rules": {
     files: [
       "src/game/simulation/phases.ts",
+      // Phase 129: the five phase queries split out of phases.ts.
+      "src/game/simulation/phase-queries.ts",
       "src/game/simulation/projectiles.ts",
       "src/game/simulation/conditions.ts",
       "src/game/simulation/patterns.ts",
