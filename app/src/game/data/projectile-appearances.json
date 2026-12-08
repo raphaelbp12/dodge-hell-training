@@ -2,6 +2,21 @@
   "comment": "Code-generated pixel appearances transcribed from the RealmEye Killer Bee Queen projectile table. Provenance: docs/projectile-appearance-source.md. pixelsPerTile is derived in docs/killer-bee-queen-geometry-source.md: 8 native pixels over a measured 0.889-tile ball. No third-party image file is shipped.",
   "pixelsPerTile": 9.0,
   "templates": {
+    "loom-orb": {
+      "widthPixels": 5,
+      "heightPixels": 5,
+      "rows": [".AAA.", "ABBBA", "ABCBA", "ABBBA", ".AAA."]
+    },
+    "loom-dart": {
+      "widthPixels": 6,
+      "heightPixels": 2,
+      "rows": ["AAAABC", "AAAABC"]
+    },
+    "loom-bolt": {
+      "widthPixels": 9,
+      "heightPixels": 3,
+      "rows": ["AAAAAAAAA", "ABBBBBBBA", "AAAAAAAAA"]
+    },
     "stinger-small": {
       "widthPixels": 7,
       "heightPixels": 1,
@@ -277,6 +292,21 @@
       },
       "bodyColor": "#0000FF",
       "source": "row 30; Blue Bomb; https://www.realmeye.com/wiki/killer-bee-queen"
+    },
+    "loom-orb": {
+      "template": "loom-orb",
+      "palette": { "A": "#5B2A9E", "B": "#9B5CE0", "C": "#E6D0FF" },
+      "source": "trainer-authored, plan V40 DC-V40-20"
+    },
+    "loom-dart": {
+      "template": "loom-dart",
+      "palette": { "A": "#2E9E3F", "B": "#B8FF9A", "C": "#FFFFFF" },
+      "source": "trainer-authored, plan V40 DC-V40-20"
+    },
+    "loom-bolt": {
+      "template": "loom-bolt",
+      "palette": { "A": "#E08A00", "B": "#FFC24D" },
+      "source": "trainer-authored, plan V40 DC-V40-20"
     }
   }
 }

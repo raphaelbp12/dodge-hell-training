@@ -1044,7 +1044,7 @@ function projectileFromAuthored(authored: AuthoredProjectile): ProjectileSpec {
 
   let verticesTiles: readonly Vector2[];
   let collisionPartsTiles: readonly (readonly Vector2[])[];
-  if (appearance) {
+  if (appearance && !authored.body) {
     if (appearance.bomb) {
       const bombBody = scaleBody(
         loadOutline("beveled-octagon"),

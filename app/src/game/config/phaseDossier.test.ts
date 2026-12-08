@@ -43,3 +43,14 @@ describe("phaseDossier", () => {
       });
   });
 });
+
+test("the Loom dossier lists its three bullets and its two kinds of minion", () => {
+  const dossier = phaseDossier(encounterConfigOf("loom"), 0);
+  expect(dossier.projectiles.map((p) => p.id).sort()).toEqual(["loom-bolt", "loom-dart", "loom-orb"]);
+  expect(dossier.minions).toEqual(
+    expect.arrayContaining([
+      { archetypeId: "loom-shuttle", count: 12 },
+      { archetypeId: "loom-post", count: 8 },
+    ]),
+  );
+});

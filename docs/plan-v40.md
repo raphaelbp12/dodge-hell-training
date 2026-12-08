@@ -28,7 +28,7 @@ Stated as a delta against the current game:
 - Today an arena is a circle or an octagon; minions spawn on a ring at a golden-angle bearing; an enemy chases, stands still, moves to the centre, orbits on a circle or wanders; an attack aims at the player, along the enemy's heading or at a fixed bearing; an attack's timing is fixed; a bullet body is an octagon or a hexagon outline; every encounter is won by killing its primary monster.
 - This plan adds a square arena, spawns at exact offsets with a facing per instance, a square-path movement, an aim at the arena centre, a pattern that is picked at random per shot, a cooldown picked at random from a list with a linear ramp, a rectangle body outline and a minion cap an encounter can set for itself.
 - It adds one encounter, Loom: an unkillable core, twelve unkillable shuttles on two square tracks and eight unkillable wall posts. Nothing in it can be damaged, it has no win state, and the time survived is the result.
-- The Killer Bee Queen and the Crystal Worm do not change: their data, their behaviour, their `rulesVersion` values and their fingerprints stay as they are.
+- The Killer Bee Queen and the Crystal Worm do not change: their data and behaviour stay as they are. Their `rulesVersion` values and fingerprints change once, as DC-V40-22 records.
 
 ## Recorded User Decisions - 2026-12-08
 
@@ -53,6 +53,7 @@ Stated as a delta against the current game:
 - **DC-V40-19. The boss health bar is hidden** for an encounter whose primary monster has no health. (Question 42a.)
 - **DC-V40-20. Looks.** Enemies keep today's look, the body outline in the entity colour. The three Loom bullets get new pixel templates of our own design. (Questions 31 as revised by DC-V40-1, 41a.)
 - **DC-V40-21. The tagger edits the new attack fields.** The aim `arena-center`, the pattern wrapper, the cooldown list and the ramp are editable in the tagger. Editing movement, spawns and arenas stays deferred as D39. (Questions 4b, 29a.)
+- **DC-V40-22. The rectangle shape bumps the Queen and Worm versions.** `rules-fingerprint.test.ts` hashes all of `shapes.json` into every encounter, so adding `rectangle` (DC-V40-16) changes the Killer Bee Queen and Crystal Worm hashes. The user approved bumping both `rulesVersion` values (`killer-bee-queen-nest-paladin-v19`, `crystal-worm-child-solo-paladin-v3`) and refreshing their fingerprint entries. Supersedes the "Queen and Worm fingerprints and `rulesVersion` do not change" lines. (Phase 124 blocker, user decision.)
 
 ## Loom Value Sheet (DC-V40-4)
 
@@ -135,14 +136,14 @@ Only new or changed shapes. Names are the intended ones; a step may adjust a nam
 
 ## Approved Scope And Review Gates
 
-In scope: DC-V40-1 to DC-V40-21 only.
+In scope: DC-V40-1 to DC-V40-22 only.
 
 Out of scope: any value, layout, name or art taken from Just Dodge; a survive-for-N-seconds goal, exits and camera zoom (D52); difficulty presets (D53); enemy art (D54); tuning Loom's values (D55); a start delay per placed instance; an attack limited by distance; a body that does not turn with its bullet; nesting pattern wrappers; tagger editing of movement, spawns or arenas (D39); a change to the Killer Bee Queen or the Crystal Worm; a `LICENSE` file.
 
 Review gates:
 
 - A focused failing test first for each new mechanic, then passing.
-- The Killer Bee Queen and Crystal Worm fingerprints and `rulesVersion` values do not change in any phase. If a step cannot keep them, it stops and reports.
+- The Killer Bee Queen and Crystal Worm data and behaviour do not change in any phase. Their `rulesVersion` values and fingerprints change only as DC-V40-22 records (supersedes the earlier rule that they stay). If a step cannot keep the data, it stops and reports.
 - Determinism: the same seed gives the same Loom run; the draw-order comment (K11) lists every new draw.
 - `npm run bench` against `main` passes the benchmark gate at the end of every phase that changes `simulation.ts`, `projectiles.ts`, `bombs.ts` or `geometry.ts`.
 - `npm run test:mutation:diff`, delegated to the `verifier`, covers every changed module in the Stryker mutate globs, in batches of at most four.

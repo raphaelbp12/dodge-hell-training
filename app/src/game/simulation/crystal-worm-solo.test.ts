@@ -106,7 +106,7 @@ describe("Crystal Worm single spawn (DC-V34-5 to DC-V34-7)", () => {
 
 describe("Crystal Worm identity (DC-V34-9, DC-V34-10)", () => {
   test("the rules version is the solo v2 slug", () => {
-    expect(config.rulesVersion).toBe("crystal-worm-child-solo-paladin-v2");
+    expect(config.rulesVersion).toBe("crystal-worm-child-solo-paladin-v3");
   });
 
   test("the encounter list names it Crystal Worm", () => {
