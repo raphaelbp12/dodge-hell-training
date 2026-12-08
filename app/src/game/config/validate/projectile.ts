@@ -1,0 +1,299 @@
+import { validateBody } from "./body";
+import type { AuthoredBody } from "./body";
+import { CONDITION_KEYS } from "../../simulation/conditions";
+import type { ConditionApplication, ConditionKey } from "../../simulation/conditions";
+import {
+  boolean,
+  finiteNumber,
+  nonnegativeNumber,
+  positiveNumber,
+  record,
+  reject,
+  text,
+} from "./primitives";
+
+export type AuthoredProjectileMotion =
+  | Readonly<{
+      kind: "boomerang";
+      reversalAgeSeconds: number;
+      lifetimeSeconds: number;
+    }>
+  | Readonly<{ kind: "linear"; rangeTiles: number }>
+  | Readonly<{
+      kind: "turning";
+      rangeTiles: number;
+      turnRateDegreesPerSecond: number;
+    }>
+  | Readonly<{
+      kind: "wavy";
+      rangeTiles: number;
+      amplitudeTiles: number;
+      frequencyHz: number;
+    }>;
+
+/**
+ * The maximum a curved path (`turning` or `wavy`) may deviate from the
+ * straight chord the collision test sweeps between a step's exact start and
+ * end positions. Validated per projectile at load time rather than assumed,
+ * because the collision test is a swept straight segment per fixed step and
+ * a curved path is not actually straight within a step (G: step 19.4). Both
+ * the source's most extreme authored turn rate (±70 deg/s at 8 tiles/s) and
+ * its wavy amplitude/frequency (0.8 tiles, 1 Hz) deviate by under a fifth of
+ * this bound, so no sub-stepping is needed at the fixed 60 Hz step.
+ */
+export const MAXIMUM_PATH_DEVIATION_TILES = 0.02;
+
+/** Sagitta of the circular arc traced in one fixed step, in tiles. */
+export function turningDeviationTiles(
+  speedTilesPerSecond: number,
+  turnRateDegreesPerSecond: number,
+  stepSeconds: number,
+): number {
+  const chordLengthTiles = speedTilesPerSecond * stepSeconds;
+  const headingChangeRadians =
+    ((turnRateDegreesPerSecond * Math.PI) / 180) * stepSeconds;
+  return Math.abs((chordLengthTiles * headingChangeRadians) / 8);
+}
+
+/** Maximum lateral deviation of the wave from its chord in one fixed step. */
+export function wavyDeviationTiles(
+  amplitudeTiles: number,
+  frequencyHz: number,
+  stepSeconds: number,
+): number {
+  const angularFrequency = 2 * Math.PI * frequencyHz;
+  const lateralAccelerationTilesPerSecondSquared =
+    amplitudeTiles * angularFrequency * angularFrequency;
+  return 0.5 * lateralAccelerationTilesPerSecondSquared * stepSeconds * stepSeconds;
+}
+
+export function validateConditions(
+  value: unknown,
+  path: string,
+): readonly ConditionApplication[] {
+  if (!Array.isArray(value)) reject(path, "must be an array");
+  const seen = new Set<ConditionKey>();
+  return Object.freeze(
+    value.map((entry, index) => {
+      const entryPath = `${path}[${index}]`;
+      const condition = record(entry, entryPath);
+      const keyText = text(condition.key, `${entryPath}.key`);
+      if (!CONDITION_KEYS.includes(keyText as ConditionKey))
+        reject(`${entryPath}.key`, "must be a defined condition");
+      const key = keyText as ConditionKey;
+      if (seen.has(key)) reject(`${entryPath}.key`, "must not be duplicated");
+      seen.add(key);
+      return Object.freeze({
+        key,
+        seconds: positiveNumber(condition.seconds, `${entryPath}.seconds`),
+      });
+    }),
+  );
+}
+
+type AuthoredProjectileCommon = Readonly<{
+  id: string;
+  source: string;
+  damageHp: number;
+  armorPiercing: boolean;
+  conditions: readonly ConditionApplication[];
+  body?: AuthoredBody;
+  appearance?: string;
+  expiration: string;
+  hitPolicy: string;
+}>;
+
+/** An entry without `type` in `projectiles.json`; validation names it `bullet`. */
+export type AuthoredBullet = AuthoredProjectileCommon &
+  Readonly<{
+    type: "bullet";
+    speedTilesPerSecond: number;
+    motion: AuthoredProjectileMotion;
+  }>;
+
+/**
+ * N21: a bomb is defined by where and when it explodes. It has no speed (N25)
+ * and no motion kind; its velocity is derived from range and travel time.
+ */
+export type AuthoredBomb = AuthoredProjectileCommon &
+  Readonly<{
+    type: "bomb";
+    rangeTiles: number;
+    travelSeconds: number;
+    detonationRadiusTiles: number;
+  }>;
+
+export type AuthoredProjectile = AuthoredBullet | AuthoredBomb;
+
+const rangeDerivedKinds = ["linear", "turning", "wavy"] as const;
+
+function rejectIfAuthored(
+  motion: Record<string, unknown>,
+  path: string,
+  field: "reversalAgeSeconds" | "lifetimeSeconds",
+  kindLabel: string,
+): void {
+  if (field in motion)
+    reject(`${path}.${field}`, `must not be authored on a ${kindLabel} projectile`);
+}
+
+function validateProjectileMotion(
+  value: unknown,
+  path: string,
+): AuthoredProjectileMotion {
+  const motion = record(value, path);
+  if (motion.kind === "boomerang") {
+    const reversalAgeSeconds = positiveNumber(
+      motion.reversalAgeSeconds,
+      `${path}.reversalAgeSeconds`,
+    );
+    const lifetimeSeconds = positiveNumber(
+      motion.lifetimeSeconds,
+      `${path}.lifetimeSeconds`,
+    );
+    if (reversalAgeSeconds >= lifetimeSeconds)
+      reject(
+        `${path}.reversalAgeSeconds`,
+        "must be strictly inside the shard lifetime",
+      );
+    return Object.freeze({ kind: "boomerang", reversalAgeSeconds, lifetimeSeconds });
+  }
+  if (rangeDerivedKinds.includes(motion.kind as never)) {
+    const kindLabel = motion.kind as (typeof rangeDerivedKinds)[number];
+    rejectIfAuthored(motion, path, "reversalAgeSeconds", kindLabel);
+    rejectIfAuthored(motion, path, "lifetimeSeconds", kindLabel);
+    const rangeTiles = positiveNumber(motion.rangeTiles, `${path}.rangeTiles`);
+    if (kindLabel === "linear") return Object.freeze({ kind: "linear", rangeTiles });
+    if (kindLabel === "turning") {
+      const turnRateDegreesPerSecond = finiteNumber(
+        motion.turnRateDegreesPerSecond,
+        `${path}.turnRateDegreesPerSecond`,
+      );
+      if (turnRateDegreesPerSecond === 0)
+        reject(`${path}.turnRateDegreesPerSecond`, "must be nonzero");
+      return Object.freeze({ kind: "turning", rangeTiles, turnRateDegreesPerSecond });
+    }
+    const amplitudeTiles = positiveNumber(
+      motion.amplitudeTiles,
+      `${path}.amplitudeTiles`,
+    );
+    const frequencyHz = positiveNumber(motion.frequencyHz, `${path}.frequencyHz`);
+    return Object.freeze({ kind: "wavy", rangeTiles, amplitudeTiles, frequencyHz });
+  }
+  reject(
+    `${path}.kind`,
+    'must be "boomerang", "linear", "turning" or "wavy"',
+  );
+}
+
+/** A single catalog entry, validated in isolation so a test can pass a literal. */
+export function validateProjectile(
+  value: unknown,
+  id: string,
+  stepSeconds: number,
+  appearanceIds: ReadonlySet<string> = new Set(),
+): AuthoredProjectile {
+  const path = `projectiles.projectiles.${id}`;
+  const projectile = record(value, path);
+  const hasBody = "body" in projectile;
+  const hasAppearance = "appearance" in projectile;
+  // A body plus an appearance: the body collides, the appearance only draws (plan V40 DC-V40-4).
+  if (!hasBody && !hasAppearance)
+    reject(path, "must define a body, an appearance or both");
+  const appearance = hasAppearance
+    ? text(projectile.appearance, `${path}.appearance`)
+    : undefined;
+  if (appearance !== undefined && !appearanceIds.has(appearance))
+    reject(`${path}.appearance`, "must name a defined appearance");
+  const common = {
+    id,
+    source: text(projectile.source, `${path}.source`),
+    damageHp: nonnegativeNumber(projectile.damageHp, `${path}.damageHp`),
+    armorPiercing: boolean(
+      projectile.armorPiercing,
+      `${path}.armorPiercing`,
+    ),
+    conditions: validateConditions(projectile.conditions, `${path}.conditions`),
+    ...(hasBody ? { body: validateBody(projectile.body, `${path}.body`) } : {}),
+    ...(appearance !== undefined ? { appearance } : {}),
+    expiration: text(projectile.expiration, `${path}.expiration`),
+    hitPolicy: text(projectile.hitPolicy, `${path}.hitPolicy`),
+  };
+  if (projectile.type === "bomb") {
+    for (const field of ["speedTilesPerSecond", "motion"] as const)
+      if (field in projectile)
+        reject(`${path}.${field}`, "must not be authored on a bomb");
+    return Object.freeze({
+      ...common,
+      type: "bomb",
+      rangeTiles: positiveNumber(projectile.rangeTiles, `${path}.rangeTiles`),
+      travelSeconds: positiveNumber(
+        projectile.travelSeconds,
+        `${path}.travelSeconds`,
+      ),
+      detonationRadiusTiles: positiveNumber(
+        projectile.detonationRadiusTiles,
+        `${path}.detonationRadiusTiles`,
+      ),
+    });
+  }
+  if (projectile.type !== undefined)
+    reject(`${path}.type`, 'must be "bomb" or absent');
+  for (const field of [
+    "rangeTiles",
+    "travelSeconds",
+    "detonationRadiusTiles",
+  ] as const)
+    if (field in projectile)
+      reject(`${path}.${field}`, "must only be authored on a bomb");
+  const motion = validateProjectileMotion(projectile.motion, `${path}.motion`);
+  const speedTilesPerSecond = positiveNumber(
+    projectile.speedTilesPerSecond,
+    `${path}.speedTilesPerSecond`,
+  );
+  if (motion.kind === "turning") {
+    const deviationTiles = turningDeviationTiles(
+      speedTilesPerSecond,
+      motion.turnRateDegreesPerSecond,
+      stepSeconds,
+    );
+    if (deviationTiles > MAXIMUM_PATH_DEVIATION_TILES)
+      reject(
+        `${path}.motion.turnRateDegreesPerSecond`,
+        `would deviate ${deviationTiles} tiles from its chord per step, over the ${MAXIMUM_PATH_DEVIATION_TILES}-tile bound`,
+      );
+  }
+  if (motion.kind === "wavy") {
+    const deviationTiles = wavyDeviationTiles(
+      motion.amplitudeTiles,
+      motion.frequencyHz,
+      stepSeconds,
+    );
+    if (deviationTiles > MAXIMUM_PATH_DEVIATION_TILES)
+      reject(
+        `${path}.motion.amplitudeTiles`,
+        `would deviate ${deviationTiles} tiles from its chord per step, over the ${MAXIMUM_PATH_DEVIATION_TILES}-tile bound`,
+      );
+  }
+  return Object.freeze({ ...common, type: "bullet", speedTilesPerSecond, motion });
+}
+
+export function validateProjectiles(
+  value: unknown,
+  stepSeconds: number,
+  appearanceIds: ReadonlySet<string> = new Set(),
+): Readonly<Record<string, AuthoredProjectile>> {
+  const data = record(value, "projectiles");
+  const projectiles = record(data.projectiles, "projectiles.projectiles");
+  const ids = Object.keys(projectiles);
+  if (ids.length === 0)
+    reject("projectiles.projectiles", "must define at least one projectile");
+  return Object.freeze(
+    Object.fromEntries(
+      ids.map((id) => [
+        id,
+        validateProjectile(projectiles[id], id, stepSeconds, appearanceIds),
+      ]),
+    ),
+  );
+}
