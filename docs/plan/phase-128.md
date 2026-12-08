@@ -6,7 +6,7 @@
 
 ### Step 128.1 - Move The Encounter Configuration
 
-Status: pending. Dependencies: phase 127.
+Status: complete. Dependencies: phase 127.
 
 **Implementation prompt**
 
@@ -34,7 +34,7 @@ The status stays `pending` until the full gate (`npm run verify`) has run.
 
 ### Step 128.2 - Point The Simulation At The Declaring Modules
 
-Status: pending. Dependencies: 128.1.
+Status: complete. Dependencies: 128.1.
 
 **Implementation prompt**
 
@@ -57,4 +57,11 @@ Checks (against the baselines of step 128.1, after both steps):
 3. `npx tsc -b` and `npm run lint` pass.
 4. `import/no-cycle` clean (inside `npm run lint`).
 5. `compare-lines.mjs` on the eight simulation modules: `0 added, 0 removed`.
-Not run in this session: `npm run bench` (three alternating rounds against `main`, then `bench-gate.mjs`), `npm run verify` and the browser suite. The status stays `pending` until they have.
+`npm run verify` passes. The non-soak browser suite passes (55 passed). `npm run bench` against `main`, three alternating rounds, passes `bench-gate.mjs` (threshold 20%; tripwire 5%; the machine was shared, so two rme values are above 5%):
+
+| benchmark | base ms | head ms | change |
+| --- | --- | --- | --- |
+| advance-shard-x1000 | 11.6975 | 11.9842 | 2.5% |
+| minion-encounter | 3.2689 | 3.2183 | -1.5% |
+| queen-densest-phase | 16.0771 | 15.7463 | -2.1% |
+| swept-overlap-x1000 | 44.8950 | 47.0580 | 4.8% (rme 24.5%) |
