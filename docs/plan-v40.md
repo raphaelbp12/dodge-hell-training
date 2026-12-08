@@ -136,7 +136,9 @@ Only new or changed shapes. Names are the intended ones; a step may adjust a nam
 
 ## Approved Scope And Review Gates
 
-In scope: DC-V40-1 to DC-V40-22 only.
+In scope: DC-V40-1 to DC-V40-23 only.
+
+- **DC-V40-23. Review follow-ups (user, 2026-12-08).** Existing tests may change only where approved scope forces it: counts of templates and appearances, rulesVersion literals after DC-V40-22, and type casts for the wider attack-pattern union. The parity "not comparable" check of step 125.2 is dropped, because parity compares marks only and never reads a cooldown. The `studyMigrate.ts` double-cooldown finding is fixed in this plan.
 
 Out of scope: any value, layout, name or art taken from Just Dodge; a survive-for-N-seconds goal, exits and camera zoom (D52); difficulty presets (D53); enemy art (D54); tuning Loom's values (D55); a start delay per placed instance; an attack limited by distance; a body that does not turn with its bullet; nesting pattern wrappers; tagger editing of movement, spawns or arenas (D39); a change to the Killer Bee Queen or the Crystal Worm; a `LICENSE` file.
 
