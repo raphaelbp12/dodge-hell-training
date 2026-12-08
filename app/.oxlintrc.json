@@ -142,11 +142,6 @@
     },
     {
       // DC-V41-3: this file's line count when the cap landed. The value may only go down.
-      "files": ["src/game/config/encounter.ts"],
-      "rules": { "max-lines": ["error", { "max": 1965 }] }
-    },
-    {
-      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
       "files": ["src/research/TaggerRoute.tsx"],
       "rules": { "max-lines": ["error", { "max": 1731 }] }
     },
