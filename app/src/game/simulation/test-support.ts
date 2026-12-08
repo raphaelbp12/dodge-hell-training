@@ -1,14 +1,8 @@
 // Test support (plan V22 A07): the projectile catalog, split by motion
 // kind and by the bomb type, for property-test generators.
-import {
-  ENCOUNTER_CONFIGS,
-  type AttackSpec,
-  type CadencedAttackSpec,
-  type BombSpec,
-  type BulletSpec,
-  type EncounterConfig,
-} from "../config/encounter";
-import type { AttackMarks } from "../config/encounter";
+import { ENCOUNTER_CONFIGS } from "../config/encounter/authored";
+import { type AttackSpec, type CadencedAttackSpec, type BombSpec, type BulletSpec, type EncounterConfig } from "../config/encounter/types";
+import type { AttackMarks } from "../config/encounter/types";
 import { derivedMarkPeriod } from "./marks";
 
 export type CatalogEntry<Spec> = Readonly<{

@@ -1,13 +1,6 @@
-import { archetypeOf } from "../config/encounter";
+import { archetypeOf } from "../config/encounter/lookup";
 import { nextDrillPhaseIndex } from "../config/drill";
-import type {
-  AttackMarks,
-  AttackSpec,
-  EnemyArchetype,
-  MovementSpec,
-  PhaseSpawnSpec,
-  PhaseSpec,
-} from "../config/encounter";
+import type { AttackMarks, AttackSpec, EnemyArchetype, MovementSpec, PhaseSpawnSpec, PhaseSpec } from "../config/encounter/types";
 import type { AttackClockState, EnemyState, SimulationEvent } from "../models";
 import { derivedMarkPeriod } from "./marks";
 import { arenaInradiusTiles, pointOnRing } from "./geometry";

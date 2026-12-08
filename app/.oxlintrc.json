@@ -97,6 +97,33 @@
       }
     },
     {
+      // DC-V41-6: only the simulation is forbidden the config/encounter re-export module (config, session and models import it
+      // legitimately), so it has its own entry. A later entry replaces the options of the core scope above: keep the two in step.
+      "files": ["src/game/simulation/**"],
+      "excludeFiles": ["src/**/*.test.ts", "src/**/*.test.tsx"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              { "name": "react", "message": "A01: the simulation core must stay independent of React (AGENTS.md, Architecture)." },
+              { "name": "react-dom", "message": "A01: the simulation core must stay independent of React (AGENTS.md, Architecture)." },
+              { "name": "phaser", "message": "A01: the simulation core must stay independent of Phaser (AGENTS.md, Architecture)." }
+            ],
+            "patterns": [
+              { "group": ["react-dom/*"], "message": "A01: the simulation core must stay independent of React (AGENTS.md, Architecture)." },
+              { "group": ["*.css"], "message": "A01: the simulation core must not import styles (AGENTS.md, Architecture)." },
+              { "group": ["**/ui", "**/ui/**"], "message": "A01: the simulation core must not import UI modules (AGENTS.md, Architecture)." },
+              { "group": ["**/research", "**/research/**"], "message": "A01: the simulation core must not import research modules (AGENTS.md, Architecture)." },
+              { "group": ["**/phaser/**"], "message": "A01: the simulation core must not import the Phaser layer (AGENTS.md, Architecture)." },
+              { "group": ["**/storage", "**/storage/**"], "message": "A01: the simulation core must not import storage modules (AGENTS.md, Architecture)." },
+              { "group": ["**/config/data", "**/config/encounter"], "message": "DC-V41-6: import the module that declares the name (config/validate/..., config/encounter/...), not the config/data or config/encounter re-export module." }
+            ]
+          }
+        ]
+      }
+    },
+    {
       // React Compiler-style rules: these three components deliberately own an imperative Phaser runtime,
       // a ref-held handle and derived-state effects that tests pin; restructuring them is a behaviour change.
       "files": [
