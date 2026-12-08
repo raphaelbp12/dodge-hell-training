@@ -1,5 +1,11 @@
 import { describe, expect, test } from "vitest";
-import { AUTHORED_MONSTER_FILES, type CadencedAuthoredAttack } from "../game/config/data";
+import {
+  AUTHORED_ENCOUNTER_DATA,
+  AUTHORED_MONSTER_FILES,
+  AUTHORED_PROJECTILES,
+  validateArchetypes,
+  type CadencedAuthoredAttack,
+} from "../game/config/data";
 import { archetypeOf, encounterConfigOf } from "../game/config/encounter";
 import {
   blocksOfMonster,
@@ -208,5 +214,26 @@ describe("phase 125: the phase 123 attack fields", () => {
     const list = must(change(spread(), { field: "cooldownMode", value: "list" })).attack;
     const edited = must(change(list, { field: "cooldownChoices", value: [1, 2, 3] })).attack;
     expect(edited.cadence.cooldownChoicesSeconds).toEqual([1, 2, 3]);
+  });
+
+  const loads = (attack: CadencedAuthoredAttack) => {
+    const file = structuredClone(AUTHORED_MONSTER_FILES["red-killer-bee"]) as { phases: { attacks: unknown[] }[] };
+    file.phases[0].attacks[0] = attack;
+    return validateArchetypes(
+      { archetypes: { "red-killer-bee": file } },
+      new Set(Object.keys(AUTHORED_PROJECTILES)),
+      AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions,
+    );
+  };
+
+  test("an exported monster file with a one-of attack loads in the game's loader", () => {
+    expect(() => loads(asOneOf())).not.toThrow();
+  });
+
+  test("an exported monster file with a cooldown list and a ramp loads in the game's loader", () => {
+    const list = must(change(spread(), { field: "cooldownMode", value: "list" })).attack;
+    const ramp = { startSeconds: 0, shortenSecondsPerSecond: 0.1, maxShortenSeconds: 0.1 };
+    const both = must(change(list, { field: "cooldownRamp", value: ramp })).attack;
+    expect(() => loads(both)).not.toThrow();
   });
 });
