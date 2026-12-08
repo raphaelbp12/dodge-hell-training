@@ -1,0 +1,162 @@
+import type { ArmPattern } from "../data";
+import type {
+  AttackCadence,
+  AttackMarks,
+  AttackPattern,
+  AttackSpec,
+  EncounterConfig,
+  EnemyArchetype,
+  ProjectileSpec,
+} from "./types";
+import { primaryArchetype, projectileOf } from "./lookup";
+
+/**
+ * Worst-case live shards for one enemy of this archetype: every shard emitted
+ * within one shard lifetime. Replaces the retired study's stale literal, and
+ * step 17.4 asserts the browser bound against this rather than a hand-picked
+ * number.
+ */
+/** A projectile's lifetime, however its motion kind derives it. */
+function lifetimeSecondsOf(projectile: ProjectileSpec): number {
+  if (projectile.type === "bomb") return projectile.travelSeconds;
+  const { motion } = projectile;
+  if (motion.kind === "boomerang") return motion.lifetimeSeconds;
+  return motion.rangeTiles / projectile.speedTilesPerSecond;
+}
+
+/**
+ * Worst case across every attack of this archetype, summed: each attack
+ * fires on its own clock, so an enemy's shard bound is the sum of its
+ * attacks' individual bounds, not just the first attack's (G: step 20.1
+ * keeps exactly one attack per archetype; this sum already generalises
+ * correctly once step 20.2 allows more).
+ */
+/** Final shots one arm pattern fires, nested without limit (N10). */
+function armShotCount(armPattern: ArmPattern | undefined): number {
+  if (!armPattern || armPattern.kind === "single") return 1;
+  if (armPattern.kind === "ring")
+    return armPattern.arms * armShotCount(armPattern.armPattern);
+  return armPattern.shots;
+}
+
+/**
+ * The shortest wait a cadence can produce: the smallest authored cooldown less
+ * the most a ramp can take off. Bounds the live-shard count (K11).
+ */
+export function shortestCooldownSeconds(cadence: AttackCadence): number {
+  const cooldowns = cadence.cooldownChoicesSeconds ?? [cadence.cooldownAfterLastShotSeconds ?? 0];
+  return Math.min(...cooldowns) - (cadence.cooldownRamp?.maxShortenSeconds ?? 0);
+}
+
+/** Shots one volley of this pattern fires at once. */
+export function shotsPerVolley(pattern: AttackPattern): number {
+  if (pattern.kind === "one-of")
+    return Math.max(...pattern.patterns.map(shotsPerVolley));
+  return pattern.kind === "ring"
+    ? pattern.arms * armShotCount(pattern.armPattern)
+    : pattern.shots;
+}
+
+/** Worst-case concurrently-live shards one authored attack can sustain. */
+export function attackShardBound(
+  config: EncounterConfig,
+  attack: AttackSpec,
+): number {
+  const { pattern, cadence } = attack;
+  const projectile = projectileOf(config, attack.projectileId);
+  if (cadence === undefined)
+    return shotsPerVolley(pattern) * markedVolleyBound(attack.marks, lifetimeSecondsOf(projectile));
+  const groupSeconds =
+    (cadence.shotsPerBurst - 1) * cadence.shotIntervalSeconds +
+    shortestCooldownSeconds(cadence);
+  return (
+    shotsPerVolley(pattern) *
+    cadence.shotsPerBurst *
+    Math.ceil(lifetimeSecondsOf(projectile) / groupSeconds)
+  );
+}
+
+/**
+ * Worst-case marked volleys alive at once: every volley without a period;
+ * with one, a cycle's volleys times the cycles that can overlap one lifetime.
+ */
+function markedVolleyBound(marks: AttackMarks, lifetimeSeconds: number): number {
+  const perCycle = marks.bursts.reduce((sum, burst) => sum + burst.length, 0);
+  if (marks.periodSeconds === undefined) return perCycle;
+  const flat = marks.bursts.flat();
+  const cycleSeconds = flat[flat.length - 1] - flat[0];
+  return (
+    perCycle *
+    (Math.ceil((lifetimeSeconds + cycleSeconds) / marks.periodSeconds) + 1)
+  );
+}
+
+/** Sum across a concurrently-firing attack set (phase or sub-phase). */
+function attackSetShardBound(
+  config: EncounterConfig,
+  attacks: readonly AttackSpec[],
+): number {
+  return attacks.reduce(
+    (total, attack) => total + attackShardBound(config, attack),
+    0,
+  );
+}
+
+/**
+ * Only one phase is ever active per enemy at a time, so the bound is the
+ * worst case across an enemy's own phase - the max over phases. Within a
+ * phase its own attacks and at most one sub-phase fire concurrently, so a
+ * phase's bound sums its own attacks with the max across its sub-phases.
+ */
+export function liveShardBoundPerEnemy(
+  config: EncounterConfig,
+  archetype: EnemyArchetype,
+): number {
+  return Math.max(
+    ...archetype.phases.map((phase) => {
+      const subPhaseMax = phase.subPhases?.length
+        ? Math.max(
+            ...phase.subPhases.map((subPhase) =>
+              attackSetShardBound(config, subPhase.attacks),
+            ),
+          )
+        : 0;
+      return attackSetShardBound(config, phase.attacks) + subPhaseMax;
+    }),
+  );
+}
+
+/**
+ * Per encounter: the primary archetype's own bound times its max concurrent
+ * enemy count, plus every minion archetype's bound times the shared
+ * `maxConcurrentMinions` cap (step 24.1).
+ */
+export function liveShardBoundForEncounter(config: EncounterConfig): number {
+  const primaryBound =
+    liveShardBoundPerEnemy(config, primaryArchetype(config)) *
+    config.spawns.maxConcurrent;
+  const minionBound = Object.entries(config.archetypes)
+    .filter(([id]) => id !== config.primaryArchetypeId)
+    .reduce(
+      (total, [, archetype]) =>
+        total + liveShardBoundPerEnemy(config, archetype),
+      0,
+    );
+  return primaryBound + minionBound * config.maxConcurrentMinions;
+}
+
+/**
+ * Conservative live collision-part bound: the shard bound times the largest
+ * compound body in the catalog. The hive shot currently supplies the largest
+ * body (58 rectangles), so this is a derived cap rather than a round number.
+ */
+export function liveCollisionPartBoundForEncounter(
+  config: EncounterConfig,
+): number {
+  const largestBody = Math.max(
+    ...Object.values(config.projectiles).map(
+      (projectile) => projectile.collisionPartsTiles.length,
+    ),
+  );
+  return liveShardBoundForEncounter(config) * largestBody;
+}
