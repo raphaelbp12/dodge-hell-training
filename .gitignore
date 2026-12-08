@@ -2,7 +2,7 @@
 /.superpowers/
 
 # Per-container graphify graph, built by the dev container's postCreateCommand.
-/graphify-out/
+graphify-out/
 
 # Local Vitest JSON output from tooling; not a source or build artifact.
 /app/.vitest/

@@ -4,10 +4,58 @@ import {
   primaryArchetype,
   type EncounterConfig,
 } from "../game/config/encounter";
-import { emitterTilesOf, initialHeadingSliderDegrees } from "./previewModel";
+import { resolveBearings } from "../game/simulation/patterns";
+import { nextSeed, unitFromSeed } from "../game/simulation/random";
+import { emitterTilesOf, initialHeadingSliderDegrees, scatterDrawsFor } from "./previewModel";
 
 const ENCOUNTER_CONFIG = ENCOUNTER_CONFIGS["killer-bee-queen"]!;
 const PRIMARY = primaryArchetype(ENCOUNTER_CONFIG);
+
+// Study-parity P08 (2026-12-07) reverses plan V14 M09: the preview draws
+// scatter from the game's generator, not as an even fan.
+describe("scatterDrawsFor", () => {
+  const scatterArm = { kind: "scatter", shots: 3, coneDegrees: 60 } as const;
+  const ring = {
+    kind: "ring",
+    arms: 2,
+    emitterRadiusTiles: 0,
+    initialPhaseRadians: 0,
+    clockwiseDegreesPerSecond: 0,
+    armPattern: scatterArm,
+  } as const;
+
+  test("draws one value per scatter shot, in the game's generator order from the seed", () => {
+    const first = nextSeed(7);
+    const second = nextSeed(first);
+    expect(scatterDrawsFor({ ...ring, arms: 1, armPattern: { ...scatterArm, shots: 2 } }, 7)).toEqual([
+      unitFromSeed(first),
+      unitFromSeed(second),
+    ]);
+    expect(scatterDrawsFor(ring, 7)).toHaveLength(6);
+  });
+
+  test("a pattern with no scatter draws nothing", () => {
+    expect(scatterDrawsFor({ ...ring, armPattern: undefined }, 7)).toEqual([]);
+  });
+
+  test("another seed draws other values", () => {
+    expect(scatterDrawsFor(ring, 8)).not.toEqual(scatterDrawsFor(ring, 7));
+  });
+
+  test("the draws are enough for the game's own bearing resolution, every shot inside its cone", () => {
+    const bearings = resolveBearings(ring, {
+      enemyPositionTiles: { x: 0, y: 0 },
+      playerPositionTiles: { x: 0, y: 0 },
+      ringPhaseRadians: 0,
+      volleyIndexInBurst: 0,
+      burstsFired: 0,
+      secondsSinceEpoch: 0,
+      drawnUnitRandoms: scatterDrawsFor(ring, 7),
+    }).map(({ bearingRadians }) => (bearingRadians * 180) / Math.PI);
+    expect(bearings).toHaveLength(6);
+    bearings.forEach((bearing, shot) => expect(Math.abs(bearing - (shot < 3 ? 0 : 180))).toBeLessThanOrEqual(30));
+  });
+});
 
 describe("emitterTilesOf", () => {
   test("uses the arena centre under the arena-center spawn rule", () => {

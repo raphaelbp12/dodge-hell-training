@@ -1,5 +1,11 @@
 import { expect, test } from "vitest";
-import { resolveBearings, scatterDrawCount, type PatternContext } from "./patterns";
+import {
+  resolveBearings,
+  ringPhaseRadiansAt,
+  scatterDrawCount,
+  shotSpawnTiles,
+  type PatternContext,
+} from "./patterns";
 import type {
   RingPattern,
   ScatterPattern,
@@ -24,6 +30,25 @@ const baseContext: PatternContext = {
   burstsFired: 0,
   secondsSinceEpoch: 0,
 };
+
+// Study-parity P08: the game and the tagger's preview share these two rules.
+test("ringPhaseRadiansAt turns a ring by its rate from its phase at the epoch", () => {
+  expect(ringPhaseRadiansAt(RING, degrees(10), 2)).toBeCloseTo(degrees(100), 12);
+  expect(ringPhaseRadiansAt({ ...RING, clockwiseDegreesPerSecond: -45 }, degrees(10), 2)).toBeCloseTo(degrees(-80), 12);
+  expect(ringPhaseRadiansAt(RING, degrees(10), 0)).toBeCloseTo(degrees(10), 12);
+});
+
+test("ringPhaseRadiansAt wraps a full turn, and counts back before the epoch", () => {
+  expect(ringPhaseRadiansAt(RING, 0, 9)).toBeCloseTo(degrees(45), 12);
+  expect(ringPhaseRadiansAt(RING, degrees(10), -1)).toBeCloseTo(degrees(-35), 12);
+});
+
+test("shotSpawnTiles puts a shot the emitter radius along its bearing from the emitter", () => {
+  const spawn = shotSpawnTiles({ x: 1, y: 2 }, { bearingRadians: degrees(30), emitterRadiusTiles: 2 });
+  expect(spawn.x).toBeCloseTo(1 + Math.sqrt(3), 12);
+  expect(spawn.y).toBeCloseTo(3, 12);
+  expect(shotSpawnTiles({ x: 1, y: 2 }, { bearingRadians: degrees(30), emitterRadiusTiles: 0 })).toEqual({ x: 1, y: 2 });
+});
 
 test("resolveBearings places six ring arms at exactly 60-degree spacing from the ring phase", () => {
   const bearings = resolveBearings(RING, baseContext);

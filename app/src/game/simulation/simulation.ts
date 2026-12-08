@@ -44,7 +44,7 @@ import {
 } from "./projectiles";
 import { advanceBomb, createBomb } from "./bombs";
 import { markedVolleysBetween } from "./marks";
-import { resolveBearings, scatterDrawCount } from "./patterns";
+import { resolveBearings, ringPhaseRadiansAt, scatterDrawCount, shotSpawnTiles } from "./patterns";
 import {
   DEFAULT_DEBUG_SETTINGS,
   DEBUG_RULES_VERSION,
@@ -1042,13 +1042,11 @@ function updateAttackClock(
   // Only a `ring` pattern rotates; every other kind leaves ringPhaseRadians
   // at its fixed, deterministic starting value (see createEnemy).
   if (pattern.kind === "ring") {
-    clock.ringPhaseRadians =
-      (clock.rotationPhaseAtEpoch +
-        ((state.elapsedSeconds - clock.rotationEpochSeconds) *
-          pattern.clockwiseDegreesPerSecond *
-          Math.PI) /
-          180) %
-      fullTurnRadians;
+    clock.ringPhaseRadians = ringPhaseRadiansAt(
+      pattern,
+      clock.rotationPhaseAtEpoch,
+      state.elapsedSeconds - clock.rotationEpochSeconds,
+    );
   }
   if (attack.marks !== undefined) {
     fireMarkedVolleys(state, enemy, attack, clock);
@@ -1189,14 +1187,7 @@ function fireVolley(
     drawnUnitRandoms,
   });
   for (const bearing of bearings) {
-    const spawnTiles = {
-      x:
-        enemy.positionTiles.x +
-        Math.cos(bearing.bearingRadians) * bearing.emitterRadiusTiles,
-      y:
-        enemy.positionTiles.y +
-        Math.sin(bearing.bearingRadians) * bearing.emitterRadiusTiles,
-    };
+    const spawnTiles = shotSpawnTiles(enemy.positionTiles, bearing);
     if (projectile.type === "bomb")
       state.bombs.push(
         createBomb(

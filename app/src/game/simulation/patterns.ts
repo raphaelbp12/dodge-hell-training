@@ -48,6 +48,32 @@ export type ResolvedBearing = Readonly<{
 
 const fullTurnRadians = 2 * Math.PI;
 
+/**
+ * A ring's phase `secondsSinceRotationEpoch` after it stood at
+ * `phaseAtEpochRadians`. The game's attack clock and the tagger's preview both
+ * turn a ring through this one function, so they cannot disagree about where a
+ * rotating ring points (docs/study-parity-plan.md P08).
+ */
+export function ringPhaseRadiansAt(
+  pattern: Extract<AttackPattern, { kind: "ring" }>,
+  phaseAtEpochRadians: number,
+  secondsSinceRotationEpoch: number,
+): number {
+  return (
+    (phaseAtEpochRadians +
+      (secondsSinceRotationEpoch * pattern.clockwiseDegreesPerSecond * Math.PI) / 180) %
+    fullTurnRadians
+  );
+}
+
+/** Where a shot on `bearing` leaves an emitter standing at `emitterTiles`; shared by the game and the preview (P08). */
+export function shotSpawnTiles(emitterTiles: Vector2, bearing: ResolvedBearing): Vector2 {
+  return {
+    x: emitterTiles.x + Math.cos(bearing.bearingRadians) * bearing.emitterRadiusTiles,
+    y: emitterTiles.y + Math.sin(bearing.bearingRadians) * bearing.emitterRadiusTiles,
+  };
+}
+
 /** Scatter draws one arm pattern consumes per volley (N12). */
 function armDrawCount(armPattern: ArmPattern | undefined): number {
   if (!armPattern) return 0;
