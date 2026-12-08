@@ -49,6 +49,7 @@ export default mergeConfig(
               "scripts/mutation-shards.test.mjs",
               "scripts/slow-test-reporter.test.mjs",
               "scripts/free-port.test.mjs",
+              "scripts/split/*.test.mjs",
             ],
             // The simulated soak runs in its own project (`npm run test:soak:sim`).
             exclude: ["src/**/*.soak.test.ts", "node_modules/**"],

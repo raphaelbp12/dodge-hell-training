@@ -77,7 +77,7 @@ describe("the player's bar gap (SAFE-44, plan V37 D-37-1)", () => {
         healthBar.gapCssPixels,
       );
       // The gap is one bar height, give or take one border width: the range
-      // the browser spec measures on screen (tests/app.spec.ts), stated from
+      // the browser spec measures on screen (the specs in tests/), stated from
       // the named style values so a changed constant fails here too.
       expect(
         Math.abs(healthBar.gapCssPixels - healthBar.heightCssPixels),

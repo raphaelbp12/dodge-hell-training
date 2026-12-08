@@ -146,21 +146,21 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 126 | Guards And The Split Tool | pending | none |
+| 126 | Guards And The Split Tool | complete | none |
 | 127 | Split The Data Validators | pending | 126 |
 | 128 | Split The Encounter Configuration | pending | 127 |
 | 129 | Split The Simulation Step And The Phase Queries | pending | 128 |
-| 130 | Split The Browser Spec | pending | 126 |
+| 130 | Split The Browser Spec | complete | 126 |
 
 ## Phase 126: Guards And The Split Tool
 
 Steps live in [phase 126](plan/phase-126.md).
 
-- Step 126.1 - Mutate Only The Changed Lines: pending. Dependencies: none.
-- Step 126.2 - A Line Cap On Every File: pending. Dependencies: none.
-- Step 126.3 - No Import Cycles: pending. Dependencies: none.
-- Step 126.4 - Mutation And Coverage Globs For The New Folders: pending. Dependencies: none.
-- Step 126.5 - The Split Tool And Its Checks: pending. Dependencies: none.
+- Step 126.1 - Mutate Only The Changed Lines: complete. Dependencies: none.
+- Step 126.2 - A Line Cap On Every File: complete. Dependencies: none.
+- Step 126.3 - No Import Cycles: complete. Dependencies: none.
+- Step 126.4 - Mutation And Coverage Globs For The New Folders: complete. Dependencies: none.
+- Step 126.5 - The Split Tool And Its Checks: complete. Dependencies: none.
 
 ## Phase 127: Split The Data Validators
 
@@ -187,5 +187,5 @@ Steps live in [phase 129](plan/phase-129.md).
 
 Steps live in [phase 130](plan/phase-130.md).
 
-- Step 130.1 - Shared Helpers And The Clock Hook: pending. Dependencies: phase 126.
-- Step 130.2 - One Spec Per Area: pending. Dependencies: 130.1.
+- Step 130.1 - Shared Helpers And The Clock Hook: complete. Dependencies: phase 126.
+- Step 130.2 - One Spec Per Area: complete. Dependencies: 130.1.

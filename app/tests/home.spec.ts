@@ -1,0 +1,241 @@
+import { expect, test } from "@playwright/test";
+import { readCanvasPixels } from "./canvas-pixels.ts";
+import {
+  installControlledClock,
+  WORM_RULES_VERSION,
+  REPOSITORY_URL,
+  NORTH_SEED,
+  seededUrl,
+  inspect,
+  finishCountdown,
+  renderedPixels,
+} from "./helpers.ts";
+
+test.beforeEach(async ({ page }) => installControlledClock(page));
+
+test("the Home encounter list defaults to the Killer Bee Queen, is keyboard operable, and ?encounter= selects a known id", async ({
+  page,
+}) => {
+  await page.goto(`./?seed=${NORTH_SEED}`);
+  const queenRadio = page.getByRole("radio", { name: "Killer Bee Queen" });
+  const wormRadio = page.getByRole("radio", { name: "Crystal Worm" });
+  await expect(queenRadio).toBeChecked();
+  await expect(wormRadio).not.toBeChecked();
+  await wormRadio.focus();
+  await page.keyboard.press("Space");
+  await expect(wormRadio).toBeChecked();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await finishCountdown(page);
+  expect((await inspect(page)).rulesVersion).toBe(WORM_RULES_VERSION);
+
+  await page.goto(seededUrl());
+  await expect(wormRadio).toBeChecked();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await finishCountdown(page);
+  expect((await inspect(page)).rulesVersion).toBe(WORM_RULES_VERSION);
+});
+
+for (const viewport of [
+  { width: 1440, height: 1000 },
+  { width: 390, height: 844 },
+]) {
+  test(`renders readable nonblank arena at ${viewport.width}px without layout overlap`, async ({
+    page,
+  }, testInfo) => {
+    await page.setViewportSize(viewport);
+    await page.goto(seededUrl());
+    await expect(
+      page.getByRole("button", { name: "Start", exact: true }),
+    ).toBeFocused();
+    await expect(
+      page.getByRole("heading", { name: "Changelog" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Enemy reference" }),
+    ).toHaveAttribute(
+      "href",
+      "https://www.realmeye.com/wiki/crystal-worm-child",
+    );
+    // Footer identifies the source and the deployed build.
+    await expect(
+      page.getByRole("link", { name: "Source code" }),
+    ).toHaveAttribute("href", REPOSITORY_URL);
+    // The footer is nested inside <main>, so per the HTML/ARIA spec it has no
+    // implicit landmark role here; scope by the element itself instead.
+    const commitLink = page
+      .locator("footer")
+      .getByRole("link", { name: /^[0-9a-f]{7}$/ });
+    await expect(commitLink).toHaveCount(1);
+    const commitHref = await commitLink.getAttribute("href");
+    const commitText = (await commitLink.textContent())!.trim();
+    expect(commitHref).toMatch(
+      new RegExp(`^${REPOSITORY_URL}/commit/[0-9a-f]{7,40}$`),
+    );
+    // The link target starts with the short form that is displayed.
+    expect(commitHref!.split("/commit/")[1]).toContain(commitText);
+    await expect(page.getByText(/Deployed build/)).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth > innerWidth,
+      ),
+    ).toBe(false);
+    expect(
+      await page
+        .locator("h1, h2, button, a")
+        .evaluateAll((elements) =>
+          elements.some((element) => element.scrollWidth > element.clientWidth),
+        ),
+    ).toBe(false);
+    await page.screenshot({
+      path: testInfo.outputPath(`home-${viewport.width}.png`),
+      fullPage: true,
+    });
+    await page.keyboard.press("Enter");
+    await expect
+      .poll(async () => (await inspect(page))?.sessionPhase)
+      .toBe("countdown");
+    const countdownBox = await page
+      .getByRole("region", { name: "Encounter", exact: true })
+      .boundingBox();
+    const camera = await page.evaluate(async () => {
+      const path = new URL("src/game/config/encounter.ts", document.baseURI)
+        .href;
+      return (await import(/* @vite-ignore */ path)).ENCOUNTER_CONFIG.camera;
+    });
+    for (const target of [
+      camera.minZoom,
+      camera.defaultZoom,
+      camera.maxZoom,
+      camera.defaultZoom,
+    ]) {
+      const current = (await inspect(page)).zoom;
+      for (
+        let step = 0;
+        step < Math.round(Math.abs(target - current) / camera.zoomStep);
+        step++
+      ) {
+        await page.keyboard.press(target < current ? "o" : "p");
+      }
+      await expect.poll(async () => (await inspect(page)).zoom).toBe(target);
+      await expect
+        .poll(async () => (await renderedPixels(page)).player)
+        .toBeGreaterThan(10);
+      await expect
+        .poll(async () => (await renderedPixels(page)).healthBar)
+        .toBeGreaterThan(150);
+      await page.screenshot({
+        path: testInfo.outputPath(`geometry-${viewport.width}-${target}.png`),
+        fullPage: true,
+      });
+    }
+    await expect
+      .poll(async () => (await inspect(page)).elapsedSeconds)
+      .toBeGreaterThan(0);
+    expect(
+      await page
+        .getByRole("region", { name: "Encounter", exact: true })
+        .boundingBox(),
+    ).toEqual(countdownBox);
+    await expect(page.getByLabel("Primary stats")).toContainText("42 VIT");
+    await expect(page.getByLabel("Primary stats")).toContainText("41 SPD");
+    await expect(page.getByLabel("Primary stats")).toContainText("32 DEF");
+    await page.keyboard.press("o");
+    await page.keyboard.press("o");
+    await expect
+      .poll(async () => (await inspect(page)).shards.length, { timeout: 6000 })
+      .toBeGreaterThan(0);
+    const state = await inspect(page);
+    const arenaBox = await page
+      .getByRole("region", { name: "Encounter", exact: true })
+      .boundingBox();
+    expect(state.viewport.width).toBe(arenaBox!.width);
+    let pixels = await renderedPixels(page);
+    if (viewport.width > 600)
+      await expect
+        .poll(async () => {
+          pixels = await renderedPixels(page);
+          return pixels.enemy;
+        })
+        .toBeGreaterThan(10);
+    // Shards draw above bodies and can cover the small player for a frame, so
+    // poll for a sample that shows it instead of asserting on a single frame
+    // (SAFE-39: one 390px sample read 0 on CI).
+    await expect
+      .poll(async () => {
+        pixels = await renderedPixels(page);
+        return pixels.player;
+      })
+      .toBeGreaterThan(10);
+    // Pursuit brings the enemy into a viewport only ~11 tiles tall, and
+    // shards cover bodies, so wait for one sample that shows both.
+    await expect
+      .poll(
+        async () => {
+          pixels = await renderedPixels(page);
+          return viewport.width > 600
+            ? Math.min(pixels.shards, pixels.enemy)
+            : pixels.shards;
+        },
+        { timeout: 25000 },
+      )
+      .toBeGreaterThan(10);
+    expect(pixels.ground).toBeGreaterThan(1000);
+    if (viewport.width > 600) expect(pixels.enemy).toBeGreaterThan(10);
+    const boxes = await page.evaluate(() => {
+      const hud = document
+        .querySelector('[aria-label="Session HUD"]')!
+        .getBoundingClientRect();
+      const arena = document
+        .querySelector('[aria-label="Encounter"]')!
+        .getBoundingClientRect();
+      return {
+        overlaps:
+          hud.left < arena.right &&
+          arena.left < hud.right &&
+          hud.top < arena.bottom &&
+          arena.top < hud.bottom,
+        overflow: document.documentElement.scrollWidth > innerWidth,
+      };
+    });
+    expect(boxes.overlaps).toBe(false);
+    expect(boxes.overflow).toBe(false);
+    await page.screenshot({
+      path: testInfo.outputPath(`encounter-${viewport.width}.png`),
+      fullPage: true,
+    });
+    await testInfo.attach("encounter", {
+      path: testInfo.outputPath(`encounter-${viewport.width}.png`),
+      contentType: "image/png",
+    });
+  });
+}
+
+test.describe("live phase preview", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("draws on Home, follows the phase, and is gone after Start", async ({
+    page,
+  }) => {
+    await page.goto(`./?seed=${NORTH_SEED}&encounter=killer-bee-queen`);
+    const preview = page.locator("[data-phase-preview] canvas");
+    await expect(preview).toHaveCount(1);
+    await expect(
+      page.getByRole("button", { name: "Start", exact: true }),
+    ).toBeFocused();
+    await page.getByRole("checkbox", { name: "Phase 3 - Pond Barrage" }).check();
+    await expect
+      .poll(async () => {
+        const { data } = await readCanvasPixels(preview);
+        const colours = new Set<number>();
+        for (let offset = 0; offset < data.length; offset += 40)
+          colours.add(
+            (data[offset]! << 16) | (data[offset + 1]! << 8) | data[offset + 2]!,
+          );
+        return colours.size;
+      })
+      .toBeGreaterThan(3);
+    await page.getByRole("button", { name: "Start", exact: true }).click();
+    await expect(page.locator("canvas")).toHaveCount(1);
+    await expect(page.locator("[data-phase-preview]")).toHaveCount(0);
+  });
+});

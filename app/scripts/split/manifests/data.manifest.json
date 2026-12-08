@@ -1,0 +1,23 @@
+{
+ "ranges": [
+  ["minimumOutlineVertices", "validate/outline.ts"],
+  ["reject", "validate/primitives.ts"],
+  ["validateTerrainRegion", "validate/arena.ts"],
+  ["outlineSpan", "validate/outline.ts"],
+  ["AUTHORED_ARENAS", "."],
+  ["AUTHORED_SHAPES", "validate/outline.ts"],
+  ["AuthoredBody", "validate/body.ts"],
+  ["positiveNumber", "validate/primitives.ts"],
+  ["validateBody", "validate/body.ts"],
+  ["AuthoredAppearanceTemplate", "validate/appearance.ts"],
+  ["AuthoredProjectileMotion", "validate/projectile.ts"],
+  ["ArmPattern", "validate/pattern.ts"],
+  ["AuthoredCooldownRamp", "validate/attack.ts"],
+  ["validateAim", "validate/pattern.ts"],
+  ["cooldownFields", "validate/attack.ts"],
+  ["AuthoredMovement", "validate/movement.ts"],
+  ["AuthoredProgression", "validate/monster.ts"],
+  ["AuthoredSpawns", "validate/encounter-data.ts"],
+  ["AUTHORED_ENCOUNTER_DATA", "."]
+ ]
+}

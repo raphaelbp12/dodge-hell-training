@@ -6,6 +6,8 @@ export const MUTATE_GLOBS = [
   "src/game/simulation/**/*.ts",
   "src/game/config/data.ts",
   "src/game/config/encounter.ts",
+  "src/game/config/validate/**/*.ts",
+  "src/game/config/encounter/**/*.ts",
   "src/game/config/stats.ts",
   "src/game/config/sectors.ts",
   "src/game/config/drill.ts",
