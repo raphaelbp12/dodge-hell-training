@@ -28,6 +28,7 @@ import {
   bombOf,
   bulletOf,
   projectileOf,
+  type AttackCadence,
   type AttackSpec,
   type MarkedAttackSpec,
   type EncounterConfig,
@@ -451,6 +452,7 @@ export function setDebugSettings(
       if (burstChanged && attack.marks === undefined) {
         clock.epochSeconds = state.elapsedSeconds;
         clock.volleysAtEpoch = clock.volleysFired;
+        clock.nextShotSeconds = undefined;
         clock.initialDelaySeconds =
           clock.volleysFired === 0
             ? settings.initialCooldownSeconds
@@ -557,6 +559,53 @@ function advanceOrbitMovement(
   };
 }
 
+/** Unit tangents of the four sides in perimeter order, clockwise on screen. */
+const SQUARE_SIDE_TANGENTS: readonly Vector2[] = [
+  { x: 1, y: 0 },
+  { x: 0, y: 1 },
+  { x: -1, y: 0 },
+  { x: 0, y: -1 },
+];
+
+/**
+ * Advances one `square-orbit` enemy along the axis-aligned square around the
+ * arena centre whose half-side is its own Chebyshev distance. The way round
+ * comes from the heading, so no direction is stored. The perimeter coordinate
+ * `s` runs clockwise from the north-west corner; a step that crosses a corner
+ * just continues in `s`.
+ */
+function advanceSquareOrbitMovement(
+  enemy: EnemyState,
+  movement: Extract<MovementSpec, { kind: "square-orbit" }>,
+  arenaCenterTiles: Vector2,
+  stepSeconds: number,
+): Vector2 {
+  const dx = enemy.positionTiles.x - arenaCenterTiles.x;
+  const dy = enemy.positionTiles.y - arenaCenterTiles.y;
+  const d = Math.max(Math.abs(dx), Math.abs(dy));
+  if (d === 0) return enemy.positionTiles;
+  const side = d * 2;
+  const perimeter = d * 8;
+  let s: number;
+  if (dy === -d) s = dx + d;
+  else if (dx === d) s = side + (dy + d);
+  else if (dy === d) s = side * 2 + (d - dx);
+  else s = side * 3 + (d - dy);
+  const forward = SQUARE_SIDE_TANGENTS[Math.floor(s / side) % 4];
+  const backward = SQUARE_SIDE_TANGENTS[(((Math.ceil(s / side) - 1) % 4) + 4) % 4];
+  const hx = Math.cos(enemy.headingRadians);
+  const hy = Math.sin(enemy.headingRadians);
+  const alongForward = hx * forward.x + hy * forward.y;
+  const alongBackward = -(hx * backward.x + hy * backward.y);
+  const travel = movement.speedTilesPerSecond * stepSeconds;
+  s = (((s + (alongForward >= alongBackward ? travel : -travel)) % perimeter) + perimeter) % perimeter;
+  const k = Math.min(3, Math.floor(s / side));
+  const t = s - k * side;
+  const [x, y] =
+    k === 0 ? [t - d, -d] : k === 1 ? [d, t - d] : k === 2 ? [d - t, d] : [-d, d - t];
+  return { x: arenaCenterTiles.x + x, y: arenaCenterTiles.y + y };
+}
+
 const wanderArrivalToleranceTiles = 1e-9;
 
 /**
@@ -648,6 +697,13 @@ function advanceEnemyMovement(
         config.arena.shape.centerTiles,
         stepSeconds,
       );
+    case "square-orbit":
+      return advanceSquareOrbitMovement(
+        enemy,
+        movement,
+        config.arena.shape.centerTiles,
+        stepSeconds,
+      );
     case "wander":
       return advanceWanderMovement(
         state,
@@ -665,7 +721,8 @@ function advanceEnemyMovement(
  * nothing; enemy movement draws here, per enemy in insertion order, only for
  * a `wander` kind; then shard advance and hit resolution; then timed spawns
  * (the opening-bearing fallback); then attacks, in enemy order and then
- * authored attack order (a `scatter` pattern's draws). Every generator draw
+ * authored attack order (a `one-of` pattern's selection draw first, then the
+ * selected `scatter` pattern's draws). Every generator draw
  * happens in exactly this order, so a fixed seed and input sequence stay
  * reproducible regardless of step rate.
  */
@@ -999,9 +1056,14 @@ function updateAttackClock(
   }
   const { cadence } = attack;
   const { shotsPerBurst, shotIntervalSeconds } = cadence;
+  if (cadence.cooldownChoicesSeconds !== undefined || cadence.cooldownRamp !== undefined) {
+    fireVariableCadence(state, enemy, attack, cadence, clock);
+    return;
+  }
+  const fixedCooldownSeconds = cadence.cooldownAfterLastShotSeconds ?? 0;
   const burstGroupSeconds =
     (shotsPerBurst - 1) * shotIntervalSeconds +
-    cadence.cooldownAfterLastShotSeconds;
+    fixedCooldownSeconds;
   const volleysSinceEpoch = clock.volleysFired - clock.volleysAtEpoch;
   const groupIndex = Math.floor(volleysSinceEpoch / shotsPerBurst);
   const shotIndex = volleysSinceEpoch % shotsPerBurst;
@@ -1014,6 +1076,47 @@ function updateAttackClock(
     Math.max(state.elapsedSeconds, nextShotSeconds) * Number.EPSILON * 16;
   if (state.elapsedSeconds + shotToleranceSeconds < nextShotSeconds) return;
   fireVolley(state, enemy, attack, clock, shotIndex, groupIndex);
+}
+
+/**
+ * A cadence with a cooldown list or a ramp keeps its next shot time on the
+ * clock, because each wait depends on the draw and on when it starts. The
+ * wait after a burst is picked (one draw, after the volley's own draws, K11),
+ * then shortened by the ramp measured from the last shot on the attack's own
+ * clock.
+ */
+function fireVariableCadence(
+  state: SimulationState,
+  enemy: EnemyState,
+  attack: AttackSpec,
+  cadence: AttackCadence,
+  clock: AttackClockState,
+): void {
+  clock.nextShotSeconds ??= clock.epochSeconds + clock.initialDelaySeconds;
+  const dueSeconds = clock.nextShotSeconds;
+  const toleranceSeconds = Math.max(state.elapsedSeconds, dueSeconds) * Number.EPSILON * 16;
+  if (state.elapsedSeconds + toleranceSeconds < dueSeconds) return;
+  const { shotsPerBurst, shotIntervalSeconds, cooldownChoicesSeconds, cooldownRamp } = cadence;
+  const volleysSinceEpoch = clock.volleysFired - clock.volleysAtEpoch;
+  const shotIndex = volleysSinceEpoch % shotsPerBurst;
+  fireVolley(state, enemy, attack, clock, shotIndex, Math.floor(volleysSinceEpoch / shotsPerBurst));
+  if (shotIndex < shotsPerBurst - 1) {
+    clock.nextShotSeconds = dueSeconds + shotIntervalSeconds;
+    return;
+  }
+  const cooldownSeconds =
+    cooldownChoicesSeconds === undefined
+      ? (cadence.cooldownAfterLastShotSeconds ?? 0)
+      : cooldownChoicesSeconds[Math.floor(nextUnitRandom(state) * cooldownChoicesSeconds.length)];
+  const shortenSeconds =
+    cooldownRamp === undefined
+      ? 0
+      : Math.min(
+          cooldownRamp.maxShortenSeconds,
+          cooldownRamp.shortenSecondsPerSecond *
+            Math.max(0, dueSeconds - clock.epochSeconds - cooldownRamp.startSeconds),
+        );
+  clock.nextShotSeconds = dueSeconds + cooldownSeconds - shortenSeconds;
 }
 
 /**
@@ -1049,7 +1152,17 @@ function fireVolley(
   groupIndex: number,
 ): void {
   const projectile = projectileOf(state.config, attack.projectileId);
-  const { pattern } = attack;
+  // A `one-of` first draws one number that picks its entry (equal chance),
+  // before the picked entry's own scatter draws below (K11).
+  const { pattern } =
+    attack.pattern.kind === "one-of"
+      ? {
+          pattern:
+            attack.pattern.patterns[
+              Math.floor(nextUnitRandom(state) * attack.pattern.patterns.length)
+            ],
+        }
+      : attack;
   // A volley draws one unit-random value per final scatter shot (a top-level
   // scatter or a scatter inside a ring's arms), in depth-first arm order,
   // advancing the shared generator cursor - the only place this attack's
@@ -1066,6 +1179,7 @@ function fireVolley(
     enemyPositionTiles: enemy.positionTiles,
     playerPositionTiles: state.player.positionTiles,
     enemyHeadingRadians: enemy.headingRadians,
+    arenaCenterTiles: state.config.arena.shape.centerTiles,
     ringPhaseRadians: clock.ringPhaseRadians,
     volleyIndexInBurst: shotIndex,
     burstsFired: groupIndex,

@@ -855,6 +855,13 @@ export type AuthoredSpreadPattern =
       kind: "spread";
       shots: number;
       arcDegrees: number;
+      aim: "arena-center";
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "spread";
+      shots: number;
+      arcDegrees: number;
       aim: "front";
       offsetDegrees: number;
       emitterRadiusTiles: number;
@@ -880,6 +887,13 @@ export type AuthoredScatterPattern =
       kind: "scatter";
       shots: number;
       coneDegrees: number;
+      aim: "arena-center";
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "scatter";
+      shots: number;
+      coneDegrees: number;
       aim: "front";
       offsetDegrees: number;
       emitterRadiusTiles: number;
@@ -893,15 +907,35 @@ export type AuthoredScatterPattern =
       emitterRadiusTiles: number;
     }>;
 
+export type AuthoredOneOfPattern = Readonly<{
+  kind: "one-of";
+  patterns: readonly (
+    | AuthoredRingPattern
+    | AuthoredSpreadPattern
+    | AuthoredScatterPattern
+  )[];
+}>;
+
 export type AuthoredAttackPattern =
   | AuthoredRingPattern
   | AuthoredSpreadPattern
-  | AuthoredScatterPattern;
+  | AuthoredScatterPattern
+  | AuthoredOneOfPattern;
 
+/** DC-V40-15: a linear shortening of every cooldown on the attack's own clock. */
+export type AuthoredCooldownRamp = Readonly<{
+  startSeconds: number;
+  shortenSecondsPerSecond: number;
+  maxShortenSeconds: number;
+}>;
+
+/** Exactly one of `cooldownAfterLastShotSeconds` and `cooldownChoicesSeconds` (DC-V40-14). */
 export type AuthoredAttackCadence = Readonly<{
   shotsPerBurst: number;
   shotIntervalSeconds: number;
-  cooldownAfterLastShotSeconds: number;
+  cooldownAfterLastShotSeconds?: number;
+  cooldownChoicesSeconds?: readonly number[];
+  cooldownRamp?: AuthoredCooldownRamp;
   initialDelaySeconds: number;
 }>;
 
@@ -952,6 +986,7 @@ function validateAim(
 ):
   | Readonly<{ aim: "player" }>
   | Readonly<{ aim: "fixed"; fixedBearingDegrees: number }>
+  | Readonly<{ aim: "arena-center" }>
   | Readonly<{ aim: "front"; offsetDegrees: number }> {
   if (pattern.aim !== "fixed" && "fixedBearingDegrees" in pattern)
     reject(
@@ -976,7 +1011,8 @@ function validateAim(
     };
   }
   if (pattern.aim === "player") return { aim: "player" };
-  reject(`${path}.aim`, 'must be "player", "fixed" or "front"');
+  if (pattern.aim === "arena-center") return { aim: "arena-center" };
+  reject(`${path}.aim`, 'must be "player", "fixed", "front" or "arena-center"');
 }
 
 /** Validates and copies the optional ring extensions, omitting absent ones. */
@@ -1168,6 +1204,24 @@ function validateAttackPattern(
   path: string,
 ): AuthoredAttackPattern {
   const pattern = record(value, path);
+  if (pattern.kind === "one-of") {
+    rejectAuthoredFields(pattern, path, ["aim", "armPattern"], "belongs on an entry, not on one-of");
+    if (!Array.isArray(pattern.patterns) || pattern.patterns.length < 2)
+      reject(`${path}.patterns`, "must list at least two patterns");
+    return Object.freeze({
+      kind: "one-of",
+      patterns: Object.freeze(
+        pattern.patterns.map((entry, index) => {
+          if (record(entry, `${path}.patterns[${index}]`).kind === "one-of")
+            reject(`${path}.patterns[${index}]`, "must not be a one-of");
+          return validateAttackPattern(entry, `${path}.patterns[${index}]`) as Exclude<
+            AuthoredAttackPattern,
+            AuthoredOneOfPattern
+          >;
+        }),
+      ),
+    });
+  }
   if (pattern.kind === "ring") {
     rejectAuthoredFields(
       pattern,
@@ -1238,7 +1292,54 @@ function validateAttackPattern(
       ...validateAim(pattern, path),
     });
   }
-  reject(`${path}.kind`, 'must be "ring", "spread" or "scatter"');
+  reject(`${path}.kind`, 'must be "ring", "spread", "scatter" or "one-of"');
+}
+
+/** Validates the cooldown form (one fixed value or a list) and the optional ramp. */
+function cooldownFields(
+  cadence: Record<string, unknown>,
+  path: string,
+): Pick<AuthoredAttackCadence, "cooldownAfterLastShotSeconds" | "cooldownChoicesSeconds" | "cooldownRamp"> {
+  const hasFixed = "cooldownAfterLastShotSeconds" in cadence;
+  const hasList = "cooldownChoicesSeconds" in cadence;
+  if (hasFixed === hasList)
+    reject(path, "must author exactly one of cooldownAfterLastShotSeconds and cooldownChoicesSeconds");
+  let choices: readonly number[] | undefined;
+  if (hasList) {
+    const list = cadence.cooldownChoicesSeconds;
+    if (!Array.isArray(list) || list.length < 2)
+      reject(`${path}.cooldownChoicesSeconds`, "must list at least two cooldowns");
+    choices = Object.freeze(
+      list.map((entry, index) =>
+        positiveNumber(entry, `${path}.cooldownChoicesSeconds[${index}]`),
+      ),
+    );
+  }
+  const fixed = hasFixed
+    ? positiveNumber(cadence.cooldownAfterLastShotSeconds, `${path}.cooldownAfterLastShotSeconds`)
+    : undefined;
+  let cooldownRamp: AuthoredCooldownRamp | undefined;
+  if ("cooldownRamp" in cadence) {
+    const ramp = record(cadence.cooldownRamp, `${path}.cooldownRamp`);
+    cooldownRamp = Object.freeze({
+      startSeconds: nonnegativeNumber(ramp.startSeconds, `${path}.cooldownRamp.startSeconds`),
+      shortenSecondsPerSecond: positiveNumber(
+        ramp.shortenSecondsPerSecond,
+        `${path}.cooldownRamp.shortenSecondsPerSecond`,
+      ),
+      maxShortenSeconds: positiveNumber(
+        ramp.maxShortenSeconds,
+        `${path}.cooldownRamp.maxShortenSeconds`,
+      ),
+    });
+    if (cooldownRamp.maxShortenSeconds >= Math.min(...(choices ?? [fixed!])))
+      reject(`${path}.cooldownRamp.maxShortenSeconds`, "must stay below the shortest cooldown");
+  }
+  return Object.freeze({
+    ...(fixed === undefined ? {} : { cooldownAfterLastShotSeconds: fixed }),
+    ...(choices === undefined ? {} : { cooldownChoicesSeconds: choices }),
+    ...(cooldownRamp === undefined ? {} : { cooldownRamp }),
+  });
 }
 
 function validateAttackCadence(
@@ -1252,10 +1353,7 @@ function validateAttackCadence(
       cadence.shotIntervalSeconds,
       `${path}.shotIntervalSeconds`,
     ),
-    cooldownAfterLastShotSeconds: positiveNumber(
-      cadence.cooldownAfterLastShotSeconds,
-      `${path}.cooldownAfterLastShotSeconds`,
-    ),
+    ...cooldownFields(cadence, path),
     initialDelaySeconds: nonnegativeNumber(
       cadence.initialDelaySeconds,
       `${path}.initialDelaySeconds`,
@@ -1372,7 +1470,8 @@ export type AuthoredMovement =
       speedTilesPerSecond: number;
       retargetSeconds: number;
       radiusTiles: number;
-    }>;
+    }>
+  | Readonly<{ kind: "square-orbit"; speedTilesPerSecond: number }>;
 
 const degreesToRadiansLocal = (degrees: number): number =>
   (degrees * Math.PI) / 180;
@@ -1428,6 +1527,15 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
       degreesPerSecond,
       direction: movement.direction,
       approachSpeedTilesPerSecond,
+    });
+  }
+  if (movement.kind === "square-orbit") {
+    return Object.freeze({
+      kind: "square-orbit",
+      speedTilesPerSecond: positiveNumber(
+        movement.speedTilesPerSecond,
+        `${path}.speedTilesPerSecond`,
+      ),
     });
   }
   if (movement.kind === "wander") {

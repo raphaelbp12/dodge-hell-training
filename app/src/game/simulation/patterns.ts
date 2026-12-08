@@ -15,6 +15,8 @@ export type PatternContext = Readonly<{
    * treated as 0.
    */
   enemyHeadingRadians?: number;
+  /** The arena centre, read only by `aim: "arena-center"`. Absent is the origin. */
+  arenaCenterTiles?: Vector2;
   /** The attack clock's current rotating-ring phase, already advanced by elapsed time. */
   ringPhaseRadians: number;
   /** Index of this volley within its burst, zero-based. */
@@ -154,15 +156,20 @@ function insideGapSector(
  * source of randomness (G12 in spirit; K11 stays the only randomness path).
  */
 function resolveAimBearingRadians(
-  pattern: Extract<AttackPattern, { aim: "player" | "fixed" | "front" }>,
+  pattern: Extract<AttackPattern, { aim: "player" | "fixed" | "front" | "arena-center" }>,
   context: PatternContext,
 ): number {
   if (pattern.aim === "fixed") return degreesToRadians(pattern.fixedBearingDegrees);
   if (pattern.aim === "front")
     return (context.enemyHeadingRadians ?? 0) + degreesToRadians(pattern.offsetDegrees);
-  const deltaX = context.playerPositionTiles.x - context.enemyPositionTiles.x;
-  const deltaY = context.playerPositionTiles.y - context.enemyPositionTiles.y;
-  if (deltaX === 0 && deltaY === 0) return context.ringPhaseRadians;
+  const centre = context.arenaCenterTiles ?? { x: 0, y: 0 };
+  const target = pattern.aim === "arena-center" ? centre : context.playerPositionTiles;
+  const deltaX = target.x - context.enemyPositionTiles.x;
+  const deltaY = target.y - context.enemyPositionTiles.y;
+  if (deltaX === 0 && deltaY === 0)
+    return pattern.aim === "arena-center"
+      ? (context.enemyHeadingRadians ?? 0)
+      : context.ringPhaseRadians;
   return Math.atan2(deltaY, deltaX);
 }
 
