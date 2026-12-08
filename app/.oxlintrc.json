@@ -192,11 +192,6 @@
     },
     {
       // DC-V41-3: this file's line count when the cap landed. The value may only go down.
-      "files": ["src/game/config/data.test.ts"],
-      "rules": { "max-lines": ["error", { "max": 1532 }] }
-    },
-    {
-      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
       "files": ["src/game/simulation/geometry.mutation-kill.test.ts"],
       "rules": { "max-lines": ["error", { "max": 1394 }] }
     },
