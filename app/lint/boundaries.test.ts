@@ -145,6 +145,24 @@ describe("core import boundary (A01)", () => {
     ).toEqual([]);
   });
 
+  it("rejects the re-export module config/encounter from a simulation module (DC-V41-6)", () => {
+    const messages = lint(
+      "src/game/simulation/x.ts",
+      'import { a } from "../config/encounter";\nexport const c = a;',
+    );
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toContain("import the module that declares the name");
+  });
+
+  it("allows a simulation test file to import config/encounter", () => {
+    expect(
+      lint(
+        "src/game/simulation/x.test.ts",
+        'import { a } from "../config/encounter";\nexport const c = a;',
+      ),
+    ).toEqual([]);
+  });
+
   it("does not apply to test files", () => {
     expect(
       lint("src/game/simulation/x.test.ts", "export const a = window;"),

@@ -1,6 +1,7 @@
 import { convexBodyOverlapsCircle, transformBodyVertices } from "./geometry";
 import { interpolatePosition } from "./projectiles";
-import { bombOf, type BombSpec, type EncounterConfig } from "../config/encounter";
+import { bombOf } from "../config/encounter/lookup";
+import { type BombSpec, type EncounterConfig } from "../config/encounter/types";
 import type { BombState, Vector2 } from "../models";
 
 /** The one field bomb collision needs from SimulationState. */

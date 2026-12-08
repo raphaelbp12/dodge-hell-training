@@ -1,9 +1,7 @@
 import { test } from "vitest";
-import {
-  encounterConfigOf,
-  primaryArchetype,
-  type EncounterConfig,
-} from "../config/encounter";
+import { encounterConfigOf } from "../config/encounter/authored";
+import { primaryArchetype } from "../config/encounter/lookup";
+import { type EncounterConfig } from "../config/encounter/types";
 import type { ShardState, SimulationInput, Vector2 } from "../models";
 import { sweptConvexPartsOverlap, transformBodyParts, transformBodyVertices } from "./geometry";
 import { advanceShard, createShard } from "./projectiles";

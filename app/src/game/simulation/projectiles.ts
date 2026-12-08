@@ -3,7 +3,8 @@ import {
   transformBodyParts,
   transformBodyVertices,
 } from "./geometry";
-import { bulletOf, projectileOf, type BulletSpec, type EncounterConfig } from "../config/encounter";
+import { bulletOf, projectileOf } from "../config/encounter/lookup";
+import { type BulletSpec, type EncounterConfig } from "../config/encounter/types";
 import type { ShardState, Vector2 } from "../models";
 
 /** The two fields shard motion and collision need from SimulationState. */

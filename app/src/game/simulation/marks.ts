@@ -1,4 +1,4 @@
-import type { AttackMarks } from "../config/encounter";
+import type { AttackMarks } from "../config/encounter/types";
 
 /** One marked volley: its offset from the segment's entry and its place in the burst count. */
 export type MarkedVolley = Readonly<{
