@@ -1,0 +1,15 @@
+{
+ "ranges": [
+  ["resolveArena", "encounter/build.ts"],
+  ["ProjectileMotion", "encounter/types.ts"],
+  ["RULES_VERSION", "encounter/build.ts"],
+  ["patternFromAuthored", "encounter/authored.ts"],
+  ["lifetimeSecondsOf", "encounter/bounds.ts"],
+  ["archetypeOf", "encounter/lookup.ts"],
+  ["assertPositive", "encounter/validate-attack.ts"],
+  ["validateEncounterConfig", "encounter/validate.ts"],
+  ["validateProjectileSpec", "encounter/validate-attack.ts"],
+  ["movementSpeedTilesPerSecond", "encounter/validate.ts"],
+  ["validateShippedEncounter(ENCOUNTER_CONFIG);", "."]
+ ]
+}

@@ -10,7 +10,7 @@
 //
 // The only escape from either rule is an `oxlint-disable-next-line` comment
 // with a written reason. Today it is used on the two @soak waits in
-// tests/app.spec.ts, whose fixed real-time interval is what they measure.
+// tests/soak.spec.ts, whose fixed real-time interval is what they measure.
 
 /** The static name of a property key, or null when it is computed from a variable. */
 function keyName(key, computed) {

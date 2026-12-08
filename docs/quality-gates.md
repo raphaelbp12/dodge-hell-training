@@ -4,7 +4,7 @@ One reference for every gate that raises trust in a change before it is committe
 
 | Gate | Command | Where it runs |
 | --- | --- | --- |
-| Lint boundaries, determinism, categories | `npm run lint` | `verify`, CI `Lint` |
+| Lint boundaries, determinism, categories, file line cap, import cycles | `npm run lint` | `verify`, CI `Lint` |
 | Compiler strictness | `npm run typecheck` | `verify`, CI `Typecheck` |
 | Dependency audit | `npm run audit` | CI `Audit` (needs the network) |
 | Property tests | `npm test` | `verify`, CI `Unit Tests` |
@@ -23,6 +23,18 @@ A pull request that changes only `*.md` or `.claude/**` files runs the Pages che
 **Catches:** the simulation core (`src/game/models.ts`, `config/`, `simulation/`, `session/`) importing React, Phaser, CSS, UI, research, Phaser-layer or storage modules or reading `window`, `document`, `localStorage`, `sessionStorage`, `navigator` or `requestAnimationFrame`; `src/game/phaser/` importing `src/research/` (T13); `src/storage/` importing React or Phaser. Test files are exempt.
 **Run:** `npm run lint`; the rules are tested by `npx vitest run lint/boundaries.test.ts`.
 **Reproduce:** the lint message names the rule and points at the project instructions' Architecture section. Move the import or the global read out of the core.
+
+## File line cap (plan V41, DC-V41-2, DC-V41-3)
+
+**Catches:** a file over 600 lines, or over 1,000 lines when it is `*.test.ts`, `*.test.tsx`, `*.bench.ts` or under `tests/`. Every line counts, as `wc -l` counts it. A file over its cap on the day the rule landed has a per-file override in `app/.oxlintrc.json` at its line count on that day.
+**Run:** `npm run lint` (oxlint `max-lines`); `npx vitest run lint/boundaries.test.ts`.
+**Reproduce:** the message names the file and its cap. Split the file; never raise an override. An override may only be lowered or removed, and a split removes or lowers the overrides of the files it touches.
+
+## Import cycles (plan V41, DC-V41-4)
+
+**Catches:** a module that imports, directly or through others, a module that imports it back (`import/no-cycle`). `src/game/simulation/**` is exempt until phase 129 removes the `phases.ts` and `simulation.ts` cycle and the override.
+**Run:** `npm run lint`; `npx vitest run lint/boundaries.test.ts`.
+**Reproduce:** the message points at an import in the cycle. Move the shared code into a module both sides import.
 
 ## Determinism (A02)
 
@@ -67,8 +79,8 @@ A pull request that changes only `*.md` or `.claude/**` files runs the Pages che
 
 ## Mutation tests (A15-A18)
 
-**Catches:** a test that runs code without asserting on it. Stryker mutates `src/game/simulation/**`, the configuration modules `data`, `encounter`, `stats`, `sectors`, `drill` and `phaseDossier`, `src/game/session/**`, `src/storage/**` and `src/research/*.ts` (not `previewDraw.ts`), and runs the Vitest node project with `FC_SEED` fixed.
-**Run:** `npm run test:mutation` (full), `npm run test:mutation:diff` (modules changed against the base branch, plus the module beside each changed unit or property test, so a weakened test shows as new survivors). The base branch is the pull request's own base (`GITHUB_BASE_REF`), so a pull request stacked on another counts only its own changes; outside a pull request it is `origin/main`. When more than `DIFF_MODULE_LIMIT` (4) modules are selected, the diff run prints them and skips; the scheduled sharded run covers them. To cover them locally, name them in consecutive batches of at most four until every changed module has run: `npm run test:mutation:diff -- src/game/simulation/marks.ts src/research/parity.ts` (the limit applies to each batch). Do not pick a subset. Avoid `npx stryker run --mutate` for this: its reports merge the incremental cache, so they list every module as if all had run.
+**Catches:** a test that runs code without asserting on it. Stryker mutates `src/game/simulation/**`, the configuration modules `data`, `encounter`, `stats`, `sectors`, `drill` and `phaseDossier`, everything under `src/game/config/validate/` and `src/game/config/encounter/`, `src/game/session/**`, `src/storage/**` and `src/research/*.ts` (not `previewDraw.ts`), and runs the Vitest node project with `FC_SEED` fixed.
+**Run:** `npm run test:mutation` (full), `npm run test:mutation:diff` (modules changed against the base branch, plus the module beside each changed unit or property test, so a weakened test shows as new survivors). The base branch is the pull request's own base (`GITHUB_BASE_REF`), so a pull request stacked on another counts only its own changes; outside a pull request it is `origin/main`. The run mutates only the changed line ranges (`file:first-last` in `--mutate`); a module selected by its test, an untracked module and a module named on the command line are mutated whole. When more than `DIFF_LINE_LIMIT` (2,000) lines are selected (changed-range lines plus the lines of each whole module), the diff run prints them and skips; the scheduled sharded run covers them. To cover them locally, name modules on the command line, keeping each batch under the limit, until every changed module has run: `npm run test:mutation:diff -- src/game/simulation/marks.ts src/research/parity.ts` (the limit applies to each batch). Do not pick a subset. A mutant that starts inside a range and ends outside it is not generated, so the summary can list fewer mutants than a whole-file run. Avoid `npx stryker run --mutate` for this: its reports merge the incremental cache, so they list every module as if all had run.
 
 **Pull-request run** (`.github/workflows/mutation-diff.yml`): it runs on every pull request, but its first step skips the mutation work, and the job passes, unless a file under `app/` or the workflow itself changed. A new push cancels the run of the commit it replaces. The diff run has no break value (`MUTATION_DIFF` in `app/stryker.config.mjs`), because the score of a few changed modules is not comparable with a whole-set baseline. Instead `scripts/mutation-summary.mjs` writes the score of each mutated module to the job summary, lists the undetected mutants on the lines the pull request changed, and marks up to ten survivors on those lines as annotations in the diff. A skipped run says so in the summary. The job fails when Stryker itself cannot run, and when a mutant with status `NoCoverage` sits on a line the pull request changed: `mutation-summary.mjs` prints one `::error ... title=Changed line not covered` per such line (up to ten) and exits 1, under a "Blocks the merge" heading in the summary. Survivors stay warnings, because some are equivalent. The scheduled run, without `--changed`, never fails on this.
 
@@ -76,7 +88,7 @@ Approved deviation from plan V22 A17 (user decision, 2026-11-19): a changed line
 
 - The mutation run excludes the Queen full-fight tests and the data, contract and study property suites, so a line covered only by those counts as not covered. The remedy is a focused unit test.
 - The override is Stryker's own comment, `// Stryker disable next-line all: <reason>`, which turns the mutant into an ignored one. It must give a reason. The repository has none today.
-- A pull request that changes more than `DIFF_MODULE_LIMIT` (4) mutated modules is skipped by the diff run and is not gated.
+- A pull request that changes more than `DIFF_LINE_LIMIT` (2,000) lines selected is skipped by the diff run and is not gated.
 - An existing uncovered line that a pull request edits now blocks that pull request. This is intended.
 
 Stryker is interrupted after `DIFF_BUDGET_MINUTES` (24), inside the 30-minute job, and the summary then shows the mutants tested so far, marked as partial.

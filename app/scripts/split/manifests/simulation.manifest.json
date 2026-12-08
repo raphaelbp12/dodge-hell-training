@@ -1,0 +1,15 @@
+{
+ "ranges": [
+  ["SimulationState", "state.ts"],
+  ["timeRoundingToleranceSeconds", "."],
+  ["boundingRadiusTiles", "enemies.ts"],
+  ["CreateSimulationOptions", "."],
+  ["resolveSpawnPosition", "spawning.ts"],
+  ["setDebugSettings", "."],
+  ["constrainToArena", "movement.ts"],
+  ["applyAcceptedHit", "combat.ts"],
+  ["updateAttacks", "attacks.ts"],
+  ["currentPhase", "."]
+ ],
+ "names": {"fullTurnRadians": "state.ts", "nextUnitRandom": "state.ts", "currentPhase": "state.ts"}
+}
