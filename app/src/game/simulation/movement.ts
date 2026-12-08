@@ -7,7 +7,7 @@ import type {
 import type { EnemyArchetype, MovementSpec } from "../config/encounter/types";
 import { fullTurnRadians, nextUnitRandom } from "./state";
 import type { SimulationState } from "./state";
-import { activeMovement } from "./phases";
+import { activeMovement } from "./phase-queries";
 import { archetypeOf } from "../config/encounter/lookup";
 import { constrainBodyToArena, pursueBody } from "./geometry";
 import { degreesToRadians } from "../config/encounter/build";
