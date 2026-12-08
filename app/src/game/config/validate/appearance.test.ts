@@ -1,0 +1,106 @@
+import { expect, test } from "vitest";
+import { validateAppearances } from "../data";
+
+test.each([0, -1, 1.5, "4"])(
+  "validateAppearances rejects a sourceUpscale of %p",
+  (bad) => {
+    const base = {
+      pixelsPerTile: 9.0,
+      templates: {
+        "stinger-small": { widthPixels: 1, heightPixels: 1, rows: ["A"] },
+        "stinger-large": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+        ball: { widthPixels: 1, heightPixels: 1, rows: ["."] },
+        glaive: { widthPixels: 1, heightPixels: 1, rows: ["."] },
+        "hive-shot": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+        "bee-shot": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+        "bomb-explosion": { frameOuterPixels: [3], borderPixels: 1 },
+      },
+      appearances: Object.fromEntries(
+        [
+          "red-stinger-small",
+          "red-stinger-large",
+          "yellow-stinger-small",
+          "yellow-stinger-large",
+          "blue-stinger-small",
+          "blue-stinger-large",
+          "red-ball",
+          "yellow-ball",
+          "blue-ball",
+          "red-glaive",
+          "yellow-glaive",
+          "blue-glaive",
+          "hive-spiral-shot",
+          "hive-range-shot",
+          "hive-shot",
+          "bee-shot",
+          "red-bomb",
+          "white-bomb",
+          "blue-bomb",
+        ].map((id) => [
+          id,
+          {
+            template: id.includes("bomb") ? "bomb-explosion" : "stinger-small",
+            palette: { A: "#000000" },
+            source: "test",
+            ...(id === "red-stinger-small" ? { sourceUpscale: bad } : {}),
+            ...(id.includes("bomb") ? { bodyColor: "#000000" } : {}),
+          },
+        ]),
+      ),
+    };
+    expect(() => validateAppearances(base)).toThrow(RangeError);
+  },
+);
+
+test("validateAppearances rejects a grid that uses an undeclared palette letter", () => {
+  const bad = {
+    pixelsPerTile: 12.8,
+    templates: {
+      "stinger-small": { widthPixels: 1, heightPixels: 1, rows: ["B"] },
+      "stinger-large": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      ball: { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      glaive: { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "hive-shot": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "bee-shot": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "bomb-explosion": { frameOuterPixels: [3], borderPixels: 1 },
+      "loom-orb": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "loom-dart": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "loom-bolt": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+    },
+    appearances: Object.fromEntries(
+      [
+        "loom-orb",
+        "loom-dart",
+        "loom-bolt",
+        "red-stinger-small",
+        "red-stinger-large",
+        "yellow-stinger-small",
+        "yellow-stinger-large",
+        "blue-stinger-small",
+        "blue-stinger-large",
+        "red-ball",
+        "yellow-ball",
+        "blue-ball",
+        "red-glaive",
+        "yellow-glaive",
+        "blue-glaive",
+        "hive-spiral-shot",
+        "hive-range-shot",
+        "hive-shot",
+        "bee-shot",
+        "red-bomb",
+        "white-bomb",
+        "blue-bomb",
+      ].map((id) => [
+        id,
+        {
+          template: id.endsWith("bomb") || id.includes("bomb") ? "bomb-explosion" : "stinger-small",
+          palette: { A: "#000000" },
+          source: "test",
+          ...(id.includes("bomb") ? { bodyColor: "#000000" } : {}),
+        },
+      ]),
+    ),
+  };
+  expect(() => validateAppearances(bad)).toThrow(/missing colour B/);
+});

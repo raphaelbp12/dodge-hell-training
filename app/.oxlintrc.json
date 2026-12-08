@@ -80,7 +80,8 @@
               { "group": ["**/ui", "**/ui/**"], "message": "A01: the simulation core must not import UI modules (AGENTS.md, Architecture)." },
               { "group": ["**/research", "**/research/**"], "message": "A01: the simulation core must not import research modules (AGENTS.md, Architecture)." },
               { "group": ["**/phaser/**"], "message": "A01: the simulation core must not import the Phaser layer (AGENTS.md, Architecture)." },
-              { "group": ["**/storage", "**/storage/**"], "message": "A01: the simulation core must not import storage modules (AGENTS.md, Architecture)." }
+              { "group": ["**/storage", "**/storage/**"], "message": "A01: the simulation core must not import storage modules (AGENTS.md, Architecture)." },
+              { "group": ["**/config/data"], "message": "DC-V41-6: import the module that declares the name (config/validate/...), not the config/data re-export module." }
             ]
           }
         ],
@@ -141,11 +142,6 @@
     },
     {
       // DC-V41-3: this file's line count when the cap landed. The value may only go down.
-      "files": ["src/game/config/data.ts"],
-      "rules": { "max-lines": ["error", { "max": 2369 }] }
-    },
-    {
-      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
       "files": ["src/game/config/encounter.ts"],
       "rules": { "max-lines": ["error", { "max": 1965 }] }
     },
@@ -193,11 +189,6 @@
       // DC-V41-3: this file's line count when the cap landed. The value may only go down.
       "files": ["src/game/simulation/simulation.test.ts"],
       "rules": { "max-lines": ["error", { "max": 2446 }] }
-    },
-    {
-      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
-      "files": ["src/game/config/data.test.ts"],
-      "rules": { "max-lines": ["error", { "max": 1532 }] }
     },
     {
       // DC-V41-3: this file's line count when the cap landed. The value may only go down.

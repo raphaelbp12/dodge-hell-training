@@ -1,0 +1,194 @@
+import { expect, test } from "vitest";
+import { validateAttack } from "../data";
+import { CATALOG_IDS, VALID_ATTACK } from "./test-support";
+
+test("validateAttack accepts the authored spiral-shards attack", () => {
+  expect(() =>
+    validateAttack(VALID_ATTACK, "attacks[0]", CATALOG_IDS, new Set()),
+  ).not.toThrow();
+});
+
+test("validateAttack names the phase as the scope of a repeated attack id", () => {
+  // validatePhase keeps one id set per phase (sub-phases included), so the
+  // message must not claim archetype-wide uniqueness.
+  expect(() =>
+    validateAttack(VALID_ATTACK, "attacks[1]", CATALOG_IDS, new Set([VALID_ATTACK.id])),
+  ).toThrow("Authored data attacks[1].id must be unique within the phase");
+});
+
+test("validateAttack accepts the video-observation tuning source", () => {
+  const attack = validateAttack(
+    { ...VALID_ATTACK, tuningSource: "video-observation" },
+    "attacks[0]",
+    CATALOG_IDS,
+    new Set(),
+  );
+  expect(attack.tuningSource).toBe("video-observation");
+});
+
+test("validateAttack rejects a duplicate id within the same archetype", () => {
+  const seenIds = new Set(["spiral-shards"]);
+  expect(() =>
+    validateAttack(VALID_ATTACK, "attacks[1]", CATALOG_IDS, seenIds),
+  ).toThrow(RangeError);
+});
+
+test.each([
+  ["an unknown projectile", { ...VALID_ATTACK, projectile: "no-such-projectile" }],
+  ["an absent tuningSource", { ...VALID_ATTACK, tuningSource: undefined }],
+  ["an unapproved tuningSource", { ...VALID_ATTACK, tuningSource: "guessed" }],
+  ["an unknown pattern kind", { ...VALID_ATTACK, pattern: { ...VALID_ATTACK.pattern, kind: "scatter" } }],
+  ["a nonpositive arms count", { ...VALID_ATTACK, pattern: { ...VALID_ATTACK.pattern, arms: 0 } }],
+  ["a fractional arms count", { ...VALID_ATTACK, pattern: { ...VALID_ATTACK.pattern, arms: 1.5 } }],
+  ["a negative emitterRadiusTiles", { ...VALID_ATTACK, pattern: { ...VALID_ATTACK.pattern, emitterRadiusTiles: -1 } }],
+  ["a nonfinite initialPhaseDegrees", { ...VALID_ATTACK, pattern: { ...VALID_ATTACK.pattern, initialPhaseDegrees: Number.NaN } }],
+  ["a nonfinite clockwiseDegreesPerSecond", { ...VALID_ATTACK, pattern: { ...VALID_ATTACK.pattern, clockwiseDegreesPerSecond: Number.NaN } }],
+  ["a fractional shotsPerBurst", { ...VALID_ATTACK, cadence: { ...VALID_ATTACK.cadence, shotsPerBurst: 1.5 } }],
+  ["a nonpositive shotIntervalSeconds", { ...VALID_ATTACK, cadence: { ...VALID_ATTACK.cadence, shotIntervalSeconds: 0 } }],
+  ["a nonpositive cooldownAfterLastShotSeconds", { ...VALID_ATTACK, cadence: { ...VALID_ATTACK.cadence, cooldownAfterLastShotSeconds: 0 } }],
+  ["a negative initialDelaySeconds", { ...VALID_ATTACK, cadence: { ...VALID_ATTACK.cadence, initialDelaySeconds: -1 } }],
+] as const)("validateAttack rejects %s", (_name, bad) => {
+  expect(() =>
+    validateAttack(bad, "attacks[0]", CATALOG_IDS, new Set()),
+  ).toThrow(RangeError);
+});
+
+const ringAttack = (overrides: Record<string, unknown>) => ({
+  ...VALID_ATTACK,
+  pattern: { ...VALID_ATTACK.pattern, ...overrides },
+});
+
+test("validateAttack accepts and preserves every optional ring field", () => {
+  const attack = validateAttack(
+    ringAttack({
+      arms: 2,
+      perBurstAdvanceDegrees: 15,
+      gapSectorsDegrees: [
+        [350, 10],
+        [100, 150],
+      ],
+      armSpreadDegreesPerSecond: 10,
+      maxArmSpreadDegrees: 45,
+    }),
+    "attacks[0]",
+    CATALOG_IDS,
+    new Set(),
+  );
+  if (attack.pattern.kind !== "ring")
+    throw new Error("expected a validated ring pattern");
+  expect(attack.pattern.perBurstAdvanceDegrees).toBe(15);
+  expect(attack.pattern.gapSectorsDegrees).toEqual([
+    [350, 10],
+    [100, 150],
+  ]);
+  expect(attack.pattern.armSpreadDegreesPerSecond).toBe(10);
+  expect(attack.pattern.maxArmSpreadDegrees).toBe(45);
+});
+
+test("validateAttack accepts overlapping gaps whose union is below a full circle", () => {
+  expect(() =>
+    validateAttack(
+      ringAttack({
+        gapSectorsDegrees: [
+          [0, 200],
+          [100, 300],
+        ],
+      }),
+      "attacks[0]",
+      CATALOG_IDS,
+      new Set(),
+    ),
+  ).not.toThrow();
+});
+
+test("validateAttack accepts a maximum spread just below the first arm collision", () => {
+  expect(() =>
+    validateAttack(
+      ringAttack({
+        arms: 4,
+        armSpreadDegreesPerSecond: 10,
+        // Four arms first coincide at 360 / (4 * 3) = 30 degrees.
+        maxArmSpreadDegrees: 29.9,
+      }),
+      "attacks[0]",
+      CATALOG_IDS,
+      new Set(),
+    ),
+  ).not.toThrow();
+});
+
+test.each([
+  ["a nonfinite perBurstAdvanceDegrees", ringAttack({ perBurstAdvanceDegrees: Number.NaN })],
+  ["a non-array gapSectorsDegrees", ringAttack({ gapSectorsDegrees: 5 })],
+  ["a sector that is not a pair", ringAttack({ gapSectorsDegrees: [[0]] })],
+  ["a three-element sector", ringAttack({ gapSectorsDegrees: [[0, 10, 20]] })],
+  ["a nonfinite sector bound", ringAttack({ gapSectorsDegrees: [[0, Number.NaN]] })],
+  ["a sector of 360 degrees", ringAttack({ gapSectorsDegrees: [[0, 360]] })],
+  ["total gap coverage of 360 degrees", ringAttack({ gapSectorsDegrees: [[0, 180], [180, 360]] })],
+  ["an arm spread rate without a maximum", ringAttack({ armSpreadDegreesPerSecond: 10 })],
+  ["a nonfinite armSpreadDegreesPerSecond", ringAttack({ armSpreadDegreesPerSecond: Number.POSITIVE_INFINITY, maxArmSpreadDegrees: 45 })],
+  ["a negative maxArmSpreadDegrees", ringAttack({ armSpreadDegreesPerSecond: 10, maxArmSpreadDegrees: -1 })],
+  ["a nonfinite maxArmSpreadDegrees", ringAttack({ armSpreadDegreesPerSecond: 10, maxArmSpreadDegrees: Number.NaN })],
+  ["an arm spread that collides two arms", ringAttack({ arms: 4, armSpreadDegreesPerSecond: 10, maxArmSpreadDegrees: 30 })],
+] as const)("validateAttack rejects %s", (_name, bad) => {
+  expect(() =>
+    validateAttack(bad, "attacks[0]", CATALOG_IDS, new Set()),
+  ).toThrow(RangeError);
+});
+
+const VALID_SPREAD_ATTACK = {
+  id: "red-stinger-spread",
+  projectile: "crystal-worm-child-shard",
+  tuningSource: "trainer-authored",
+  pattern: {
+    kind: "spread",
+    shots: 3,
+    arcDegrees: 24,
+    aim: "player",
+    emitterRadiusTiles: 0.6,
+  },
+  cadence: {
+    shotsPerBurst: 1,
+    shotIntervalSeconds: 0.2,
+    cooldownAfterLastShotSeconds: 1.4,
+    initialDelaySeconds: 0,
+  },
+};
+
+test("validateAttack accepts a valid player-aimed spread attack", () => {
+  expect(() =>
+    validateAttack(VALID_SPREAD_ATTACK, "attacks[0]", CATALOG_IDS, new Set()),
+  ).not.toThrow();
+});
+
+test("validateAttack accepts a valid fixed-aimed spread attack", () => {
+  const fixed = {
+    ...VALID_SPREAD_ATTACK,
+    pattern: {
+      kind: "spread",
+      shots: 3,
+      arcDegrees: 24,
+      aim: "fixed",
+      fixedBearingDegrees: 90,
+      emitterRadiusTiles: 0.6,
+    },
+  };
+  expect(() =>
+    validateAttack(fixed, "attacks[0]", CATALOG_IDS, new Set()),
+  ).not.toThrow();
+});
+
+test.each([
+  ["a zero shots count", { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, shots: 0 } }],
+  ["a fractional shots count", { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, shots: 1.5 } }],
+  ["an arcDegrees of 360", { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, arcDegrees: 360 } }],
+  ["a negative arcDegrees", { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, arcDegrees: -1 } }],
+  ["an unknown aim", { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, aim: "homing" } }],
+  ["fixedBearingDegrees present with aim player", { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, fixedBearingDegrees: 90 } }],
+  ["fixedBearingDegrees absent with aim fixed", { ...VALID_SPREAD_ATTACK, pattern: { kind: "spread", shots: 3, arcDegrees: 24, aim: "fixed", emitterRadiusTiles: 0.6 } }],
+  ["a negative emitterRadiusTiles", { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, emitterRadiusTiles: -1 } }],
+] as const)("validateAttack rejects a spread with %s", (_name, bad) => {
+  expect(() =>
+    validateAttack(bad, "attacks[0]", CATALOG_IDS, new Set()),
+  ).toThrow(RangeError);
+});
