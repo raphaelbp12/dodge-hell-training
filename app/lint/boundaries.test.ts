@@ -13,12 +13,14 @@ const realConfigPath = fileURLToPath(
 );
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
 
+type Diagnostic = { code: string; message: string; help?: string };
+
 /**
- * Lints `source` as the file `relativePath` inside a scratch tree that uses the
- * repository's real `.oxlintrc.json`, so the path-scoped overrides apply.
- * Returns the `no-restricted-*` messages reported for the file.
+ * Lints the scratch tree `files` (relative path to source) with the
+ * repository's real `.oxlintrc.json`, so the path-scoped overrides apply, and
+ * returns the diagnostics reported for the file `target`.
  */
-function lint(relativePath: string, source: string): string[] {
+function lintTree(files: Record<string, string>, target: string): Diagnostic[] {
   const root = mkdtempSync(join(tmpdir(), "boundaries-"));
   const config = JSON.parse(
     readFileSync(realConfigPath, "utf8").replace(/^\s*\/\/.*$/gm, ""),
@@ -27,23 +29,33 @@ function lint(relativePath: string, source: string): string[] {
   };
   config.jsPlugins = config.jsPlugins.map((plugin) => join(appRoot, plugin));
   writeFileSync(join(root, ".oxlintrc.json"), JSON.stringify(config));
-  const file = join(root, relativePath);
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, source);
+  for (const [relativePath, source] of Object.entries(files)) {
+    const file = join(root, relativePath);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, source);
+  }
   let output: string;
   try {
     output = execFileSync(
       process.execPath,
-      [oxlintPath, "-c", join(root, ".oxlintrc.json"), "-f", "json", file],
+      [oxlintPath, "-c", join(root, ".oxlintrc.json"), "-f", "json", root],
       { encoding: "utf8", cwd: root },
     );
   } catch (error) {
     output = (error as { stdout: string }).stdout;
   }
   const { diagnostics } = JSON.parse(output) as {
-    diagnostics: { code: string; message: string; help?: string }[];
+    diagnostics: (Diagnostic & { filename: string })[];
   };
-  return diagnostics
+  return diagnostics.filter((diagnostic) => diagnostic.filename === target);
+}
+
+/**
+ * Lints `source` as the file `relativePath` inside a scratch tree.
+ * Returns the `no-restricted-*` messages reported for the file.
+ */
+function lint(relativePath: string, source: string): string[] {
+  return lintTree({ [relativePath]: source }, relativePath)
     .filter((diagnostic) => diagnostic.code.includes("no-restricted-"))
     .map((diagnostic) => `${diagnostic.message} ${diagnostic.help ?? ""}`);
 }
@@ -156,5 +168,46 @@ describe("storage boundary", () => {
     expect(
       lint("src/storage/x.ts", "export const a = localStorage;"),
     ).toEqual([]);
+  });
+});
+
+/** A file of exactly `count` lines, none of them blank or a comment. */
+const linesOf = (count: number): string =>
+  Array.from({ length: count }, (_, index) => `export const v${index} = ${index};\n`).join("");
+
+describe("file line cap (DC-V41-2)", () => {
+  it.each([
+    ["src/game/config/x.ts", 600],
+    ["src/game/config/x.test.ts", 1000],
+  ])("%s passes at %i lines and is rejected one line above", (file, cap) => {
+    const codes = (count: number) =>
+      lintTree({ [file]: linesOf(count) }, file).map((diagnostic) => diagnostic.code);
+    expect(codes(cap)).not.toContain("eslint(max-lines)");
+    expect(codes(cap + 1)).toContain("eslint(max-lines)");
+  });
+});
+
+describe("import cycles (DC-V41-4)", () => {
+  const a = "src/game/config/a.ts";
+  const b = "src/game/config/b.ts";
+  const cycleCodes = (files: Record<string, string>) =>
+    lintTree(files, a).map((diagnostic) => diagnostic.code);
+
+  it("rejects two modules that import a value from each other", () => {
+    expect(
+      cycleCodes({
+        [a]: 'import { fromB } from "./b";\nexport const fromA = fromB + 1;\n',
+        [b]: 'import { fromA } from "./a";\nexport const fromB = fromA + 1;\n',
+      }),
+    ).toContain("import(no-cycle)");
+  });
+
+  it("accepts the same pair without the back import", () => {
+    expect(
+      cycleCodes({
+        [a]: 'import { fromB } from "./b";\nexport const fromA = fromB + 1;\n',
+        [b]: "export const fromB = 1;\n",
+      }),
+    ).not.toContain("import(no-cycle)");
   });
 });

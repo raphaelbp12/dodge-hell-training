@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
+  "plugins": ["react", "typescript", "oxc", "import"],
   "categories": { "correctness": "error", "suspicious": "error" },
   "jsPlugins": ["./lint/test-drift.js", "./lint/determinism.js", "./lint/test-strictness.js", "./lint/test-pixel-reads.js"],
   "rules": {
@@ -8,10 +8,27 @@
     "react/react-in-jsx-scope": "off",
     // Shadowing a short name inside a nested callback is idiomatic here and never changed behaviour; every hit is a style false positive.
     "no-shadow": "off",
+    // DC-V41-2: every line counts, as `wc -l` counts it. 600 for source; tests get 1,000 in the override below.
+    "max-lines": ["error", { "max": 600 }],
+    // DC-V41-4: no import cycle anywhere in src/. The simulation exception is the override below.
+    "import/no-cycle": "error",
+    // Arrived with the `import` plugin; not adopted by plan V41 (DC-V41-4).
+    "import/no-named-as-default-member": "off",
+    // Arrived with the `import` plugin; not adopted by plan V41 (DC-V41-4).
+    "import/no-unassigned-import": "off",
     "react/rules-of-hooks": "error",
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
   },
   "overrides": [
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "**/*.bench.ts", "tests/**"],
+      "rules": { "max-lines": ["error", { "max": 1000 }] }
+    },
+    {
+      // Phase 129 removes this override together with the phases.ts and simulation.ts cycle.
+      "files": ["src/game/simulation/**"],
+      "rules": { "import/no-cycle": "off" }
+    },
     {
       "files": ["src/**/*.test.ts", "src/**/*.test.tsx"],
       "rules": {
@@ -121,6 +138,86 @@
           }
         ]
       }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/game/config/data.ts"],
+      "rules": { "max-lines": ["error", { "max": 2369 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/game/config/encounter.ts"],
+      "rules": { "max-lines": ["error", { "max": 1965 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/research/TaggerRoute.tsx"],
+      "rules": { "max-lines": ["error", { "max": 1731 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/game/simulation/simulation.ts"],
+      "rules": { "max-lines": ["error", { "max": 1349 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/game/phaser/encounter.ts"],
+      "rules": { "max-lines": ["error", { "max": 957 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/game/simulation/geometry.ts"],
+      "rules": { "max-lines": ["error", { "max": 902 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/research/tagging.ts"],
+      "rules": { "max-lines": ["error", { "max": 724 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/research/taggingOptions.ts"],
+      "rules": { "max-lines": ["error", { "max": 658 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/research/studyMigrate.ts"],
+      "rules": { "max-lines": ["error", { "max": 623 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/game/config/config.test.ts"],
+      "rules": { "max-lines": ["error", { "max": 2503 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/game/simulation/simulation.test.ts"],
+      "rules": { "max-lines": ["error", { "max": 2446 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/game/config/data.test.ts"],
+      "rules": { "max-lines": ["error", { "max": 1532 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/game/simulation/geometry.mutation-kill.test.ts"],
+      "rules": { "max-lines": ["error", { "max": 1394 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/game/simulation/geometry.test.ts"],
+      "rules": { "max-lines": ["error", { "max": 1229 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/game/config/encounter.mutation-kill.test.ts"],
+      "rules": { "max-lines": ["error", { "max": 1053 }] }
+    },
+    {
+      // DC-V41-3: this file's line count when the cap landed. The value may only go down.
+      "files": ["src/App.test.tsx"],
+      "rules": { "max-lines": ["error", { "max": 1069 }] }
     }
   ]
 }

@@ -2,9 +2,11 @@ import { expect, test } from "vitest";
 import {
   baseRef,
   changedLineRanges,
-  DIFF_MODULE_LIMIT,
+  DIFF_LINE_LIMIT,
   diffPlan,
+  mutateList,
   requestedFiles,
+  selectedLines,
   selectMutatedFiles,
 } from "./mutation-diff.mjs";
 
@@ -53,19 +55,39 @@ test("a deleted file changes no line", () => {
 });
 
 test("no selected module skips the run", () => {
-  expect(diffPlan([])).toEqual({ run: false, message: "no mutated modules changed" });
+  expect(diffPlan([], 0)).toEqual({ run: false, message: "no mutated modules changed" });
 });
 
-test("up to the limit, the run mutates every selected module", () => {
-  const files = Array.from({ length: DIFF_MODULE_LIMIT }, (_, index) => `src/storage/m${index}.ts`);
-  expect(diffPlan(files)).toEqual({ run: true, message: expect.stringContaining(`Mutating ${DIFF_MODULE_LIMIT} changed file(s)`) });
+test("a module with two ranges yields two file:first-last entries", () => {
+  expect(mutateList(["src/a.ts"], { "src/a.ts": [[3, 5], [10, 10]] })).toEqual(["src/a.ts:3-5", "src/a.ts:10-10"]);
 });
 
-test("above the limit, the run is skipped and says the scheduled sharded run covers it", () => {
-  const files = Array.from({ length: DIFF_MODULE_LIMIT + 1 }, (_, index) => `src/storage/m${index}.ts`);
-  const plan = diffPlan(files);
+test("a module selected by its test, with no recorded range, is mutated whole", () => {
+  expect(mutateList(["src/a.ts", "src/b.ts"], { "src/b.ts": [[1, 2]] })).toEqual(["src/a.ts", "src/b.ts:1-2"]);
+});
+
+test("an untracked module, whose range ends at MAX_SAFE_INTEGER, is mutated whole", () => {
+  expect(mutateList(["src/a.ts"], { "src/a.ts": [[1, Number.MAX_SAFE_INTEGER]] })).toEqual(["src/a.ts"]);
+});
+
+test("selected lines are the changed-range lines plus the line count of each whole module", () => {
+  const lineCount = (file) => ({ "src/whole.ts": 100, "src/new.ts": 40 })[file];
+  const ranges = { "src/part.ts": [[1, 10], [20, 24]], "src/new.ts": [[1, Number.MAX_SAFE_INTEGER]] };
+  expect(selectedLines(["src/part.ts", "src/whole.ts", "src/new.ts"], ranges, lineCount)).toBe(15 + 100 + 40);
+});
+
+test("the run mutates up to the line limit", () => {
+  expect(diffPlan(["src/a.ts"], DIFF_LINE_LIMIT)).toEqual({
+    run: true,
+    message: expect.stringContaining("Mutating 1 changed file(s)"),
+  });
+  expect(DIFF_LINE_LIMIT).toBe(2000);
+});
+
+test("above the line limit, the run is skipped, names the lines and the limit, and says the scheduled sharded run covers it", () => {
+  const plan = diffPlan(["src/a.ts"], DIFF_LINE_LIMIT + 1);
   expect(plan.run).toBe(false);
-  expect(plan.message).toContain(`${DIFF_MODULE_LIMIT + 1} mutated modules changed, above the diff limit of ${DIFF_MODULE_LIMIT}`);
+  expect(plan.message).toContain("2001 lines selected, above the diff limit of 2000");
   expect(plan.message).toContain("scheduled sharded run");
 });
 
@@ -133,4 +155,14 @@ test("each file is listed once", () => {
   expect(
     selectMutatedFiles(["src/game/simulation/bombs.ts", "src/game/simulation/bombs.ts"]),
   ).toEqual(["src/game/simulation/bombs.ts"]);
+});
+
+test("the new config folders are mutated: validate/ and encounter/ files are selected, debug.ts is not", () => {
+  expect(
+    selectMutatedFiles([
+      "src/game/config/validate/arena.ts",
+      "src/game/config/encounter/bounds.ts",
+      "src/game/config/debug.ts",
+    ]),
+  ).toEqual(["src/game/config/encounter/bounds.ts", "src/game/config/validate/arena.ts"]);
 });
