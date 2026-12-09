@@ -78,6 +78,30 @@
         "historyLimit": 100
       }
     },
+    "miasma": {
+      "rulesVersion": "miasma-paladin-v1",
+      "displayName": "Miasma",
+      "primaryArchetype": "miasma-cube",
+      "arenaId": "miasma-square",
+      "playerSpawnTiles": { "x": -12, "y": 9 },
+      "maxConcurrentMinions": 33,
+      "spawns": {
+        "comment": "Plan V45 Miasma value sheet (docs/miasma-encounter.md v1): one cube at the exact opening offset from the arena centre at t=0, never repeated. Nothing in Miasma can be damaged and there is no win state; the attempt ends on player death and reports elapsed seconds.",
+        "archetype": "miasma-cube",
+        "firstSpawnSeconds": 0,
+        "everySeconds": null,
+        "maxConcurrent": 1,
+        "placement": {
+          "rule": "arena-offset",
+          "offsetTiles": { "x": -1.5, "y": 0.5 }
+        }
+      },
+      "session": {
+        "startCountdownSeconds": 3,
+        "retryCountdownSeconds": 0,
+        "historyLimit": 100
+      }
+    },
     "killer-bee-queen": {
       "rulesVersion": "killer-bee-queen-nest-paladin-v20",
       "displayName": "Killer Bee Queen",

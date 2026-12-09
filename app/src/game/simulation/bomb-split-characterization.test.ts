@@ -62,7 +62,8 @@ function withPreV23Queen(shipped: EncounterConfig): EncounterConfig {
   const authored = validateArchetypes(
     { archetypes: { ...AUTHORED_MONSTER_FILES, "killer-bee-queen": preV23Queen } },
     new Set(Object.keys(shipped.projectiles)),
-    shipped.maxConcurrentMinions,
+    // Archetypes are shared, so validate against the largest encounter cap, as `AUTHORED_ARCHETYPES` does.
+    Math.max(...Object.values(ENCOUNTER_CONFIGS).map((entry) => entry.maxConcurrentMinions)),
   )["killer-bee-queen"];
   return {
     ...shipped,

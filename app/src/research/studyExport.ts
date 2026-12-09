@@ -13,6 +13,7 @@ import {
   validateProjectile,
 } from "../game/config/data";
 import {
+  ENCOUNTER_CONFIGS,
   attackSpecFromAuthored,
   validateAttackSpec,
   type AttackMarks,
@@ -271,7 +272,11 @@ export function monsterFileTextFromStudy(
         ...Object.keys(config.projectiles),
         ...Object.keys(variants),
       ]),
-      config.maxConcurrentMinions,
+      // The catalog is shared, so its cap is the largest any shipped encounter allows.
+      Math.max(
+        config.maxConcurrentMinions,
+        ...Object.values(ENCOUNTER_CONFIGS).map((entry) => entry.maxConcurrentMinions),
+      ),
     );
     for (const phase of archetypes[archetypeId].phases)
       for (const attack of [...phase.attacks, ...(phase.subPhases ?? []).flatMap((sub) => sub.attacks)])

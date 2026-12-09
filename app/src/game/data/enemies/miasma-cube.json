@@ -1,0 +1,304 @@
+{
+  "comment": "Plan V45 Miasma value sheet (docs/miasma-encounter.md v1), sections 5 and 9: the unkillable cube, with no health block. Body is an authored placeholder. On entry it spawns 24 portals (bottom, right, top, left arm, near to far) and 9 guns at exact offsets from the cube. Headings: 0 is east, 90 south, y points south.",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 2,
+    "heightTiles": 2
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "sole",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "grey-ring-a",
+          "projectile": "miasma-grey",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "ring",
+            "arms": 6,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "perBurstAdvanceDegrees": -10
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 2.1666666666666665,
+            "initialDelaySeconds": 0.016666666666666666
+          }
+        },
+        {
+          "id": "grey-ring-b",
+          "projectile": "miasma-grey",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "ring",
+            "arms": 6,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": -30,
+            "clockwiseDegreesPerSecond": 0,
+            "perBurstAdvanceDegrees": -10
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 2.1666666666666665,
+            "initialDelaySeconds": 0.4166666666666667
+          }
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "miasma-portal",
+          "count": 24,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "headingFromOwnerBearingOffsetDegrees": -90,
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 3.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 5.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 7.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 9.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 11.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 13.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 4,
+                  "y": 0.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 6,
+                  "y": 0.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 8,
+                  "y": 0.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 10,
+                  "y": 0.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 12,
+                  "y": 0.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 14,
+                  "y": 0.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": -3.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": -5.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": -7.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": -9.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": -11.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": -13.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -4,
+                  "y": 0.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -6,
+                  "y": 0.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -8,
+                  "y": 0.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -10,
+                  "y": 0.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -12,
+                  "y": 0.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -14,
+                  "y": 0.5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "miasma-gun",
+          "count": 9,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": -14,
+                  "y": -15.515625
+                },
+                "headingDegrees": 90,
+                "initialAttackDelaySeconds": 0.08333333333333333
+              },
+              {
+                "offsetTiles": {
+                  "x": -16,
+                  "y": 13
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": 14
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -14,
+                  "y": 15
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -13,
+                  "y": 16
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": 13,
+                  "y": -16
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 14,
+                  "y": -15
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": -14
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 16,
+                  "y": -13
+                },
+                "headingDegrees": 180
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

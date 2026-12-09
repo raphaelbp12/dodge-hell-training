@@ -561,6 +561,54 @@
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 23 }
+    },
+    "miasma-grey": {
+      "source": "docs/miasma-encounter.md v1",
+      "damageHp": 77.5,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.6, "heightTiles": 0.6 },
+      "appearance": "miasma-grey",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 15 }
+    },
+    "miasma-green": {
+      "source": "docs/miasma-encounter.md v1",
+      "damageHp": 155,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.6, "heightTiles": 0.6 },
+      "appearance": "miasma-green",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 15 }
+    },
+    "miasma-blue": {
+      "source": "docs/miasma-encounter.md v1",
+      "damageHp": 77.5,
+      "speedTilesPerSecond": 2,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.6, "heightTiles": 0.6 },
+      "appearance": "miasma-blue",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "boomerang", "reversalAgeSeconds": 0.75, "lifetimeSeconds": 1.5 }
+    },
+    "miasma-laser": {
+      "source": "docs/miasma-encounter.md v1",
+      "damageHp": 232.5,
+      "speedTilesPerSecond": 15,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "rectangle", "widthTiles": 1.0, "heightTiles": 0.35 },
+      "appearance": "miasma-laser",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 75 }
     }
   }
 }

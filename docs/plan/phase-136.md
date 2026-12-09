@@ -6,7 +6,7 @@ Every value in this phase comes from [the owned Miasma value sheet](../miasma-en
 
 ### Step 136.1 - Author Miasma Data And Its Rules Identity
 
-Status: pending. Dependencies: 135.3.
+Status: complete. Dependencies: 135.3.
 
 **Implementation prompt**
 
@@ -26,9 +26,20 @@ Do not add a start line, exit, timed clear, survival milestone, score, zoom even
 
 **Acceptance:** the complete encounter is expressed only in typed data and shared generic mechanics; all values match the owned sheet; Miasma has a new isolated rules identity; all existing encounter identities remain unchanged; focused tests and `npx tsc -b` pass.
 
+**Execution and verification**
+
+What changed: `miasma-cube.json`, `miasma-portal.json` and `miasma-gun.json` (one archetype per role); the `miasma-square` arena; the `miasma` encounter entry (`miasma-paladin-v1`, capacity 33, `arena-offset` opening); four `miasma-*` projectiles and four appearances (Loom templates, new palettes); the `miasma` rules fingerprint. `config/data.ts` registers the three files. Additive catalog edits: the appearance count constant in `validate/appearance.ts` (22 to 26), and `research/studyExport.ts` now validates the shared catalog under the largest shipped encounter capacity (an unchanged export of a Queen file failed once Miasma's 24-minion spawn exceeded the Queen config's 12). Existing tests changed only for additive counts or that shared cap: `data.test.ts`, `data-contract.test.ts`, `config.test.ts`, `export-contract.test.ts`, `studyExport.test.ts`, `taggingOptions.test.ts`. No existing encounter entry, rules version or fingerprint changed.
+
+Checks: new `config/miasma-data.test.ts` was seen failing first (`Unknown encounter: miasma`), then passed (13 tests). `npx vitest run src/game/config src/research src/game/phaser`: all pass. `npm run typecheck` and `npm run lint`: clean.
+
+- Complete encounter in typed data and shared mechanics: no simulation, Phaser or UI source was edited in this step.
+- Values match the sheet: `miasma-data.test.ts` asserts offsets, headings, delays, cadences, patterns, projectile values and bodies.
+- New rules identity, existing identities unchanged: fingerprint test passes for all four encounters; `miasma-data.test.ts` pins the other three versions.
+- Focused tests and typecheck pass.
+
 ### Step 136.2 - Prove Fight Timing, Determinism And Existing-Encounter Isolation
 
-Status: pending. Dependencies: 136.1.
+Status: complete. Dependencies: 136.1.
 
 **Implementation prompt**
 
@@ -52,6 +63,22 @@ Retain all existing Loom tests unchanged. Do not weaken a failing property or co
 
 **Acceptance:** real Miasma data demonstrates every fight-local behaviour and deterministic bound in the owned sheet; no encounter-specific simulation branch exists; existing encounter suites remain valid; focused tests and typecheck pass.
 
+**Execution and verification**
+
+What changed: new `simulation/miasma-encounter.test.ts` (22 tests) over the real shipped config. No simulation source changed. The data was authored in 136.1 before this suite, so these tests were not seen failing first; they were written against the sheet and the one expectation set that did not match first run was a test fault (arrival-order assumptions and expiry off-by-one), each corrected to the sheet's values, never loosened.
+
+Checks: `npx vitest run src/game/simulation/miasma-encounter.test.ts`: 22 pass. `npm run typecheck`, `npm run lint`: clean.
+
+- Opening counts and no health: first test (1 cube, 24 portals, 9 guns, 33 minions, `healthHp` null).
+- Portal timing, speeds, headings, half first leg, +90 turns, 800-step repeat: portal tests.
+- Cube volleys at steps 1, 25, 131, 155 (and 261, 285) with the -30 and -10 progression: grey test.
+- Green alternatives, discrete offsets over seeds, draw order and count, ramp cap and rearm at fire time: green, draw and cooldown tests.
+- 12 blue portals, three arms at heading + 90, reversal at 0.75 s and expiry at 1.5 s: blue tests.
+- Guns at step 1 (eight) and step 5 (one), pairs every 40 steps: gun test.
+- Expiry of grey, green and laser, and once-only persistent hits for all four: expiry and hit tests.
+- Determinism and seed isolation; existing encounters' generator cursors pinned (characterized from unchanged simulation code, not from a pre-change run): determinism tests.
+- Endless until death, no score/milestone state, no Miasma branch in simulation/Phaser/UI sources: last three tests.
+
 ### Step 136.3 - Browser Acceptance And Documentation Handoff
 
 Status: pending. Dependencies: 136.2.
@@ -72,3 +99,11 @@ Do not modify historical plans or the existing Loom mechanics section. Put all a
 **Focused checks:** run only the new/changed browser spec while iterating. At phase end run `npm run verify`, the required benchmark/mutation gates and delegate the full non-soak browser suite plus final mutation coverage as plan V45 requires.
 
 **Acceptance:** Miasma is playable from Home with the verified fight and simple existing presentation; documentation matches shipped data and discloses placeholders/tagger limits; Loom remains playable and unchanged; all V45 verification gates pass. No commit or push is authorized by this phase.
+
+**Execution and verification**
+
+What changed: new `tests/miasma.spec.ts` (two tests: Miasma chosen from Home with 34 entities and a square 60 x 60 arena; shot and entity counts within `liveShardBoundForEncounter` and the minion cap, elapsed time advancing, no score/goal/exit/milestone text, and a death result reporting elapsed seconds). Bounds and the display name are read from application sources. No fixed sleeps; a 120 s and a 180 s timeout for CPU-starved runners. New "The Miasma Encounter (Plan V45)" section in `docs/mechanics.md`; the Loom section and historical plans are untouched.
+
+Checks run: `npm run test:e2e -- --grep "Miasma"` (3 repeats each): 6 pass. `npm run typecheck` and `npm run lint`: clean.
+
+Not run, so this step stays `pending`: `npm run verify`, the benchmark and mutation gates, `--repeat-each=10`, the CPU-load run, and the full non-soak browser suite.

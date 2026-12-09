@@ -31,7 +31,11 @@ const DATA_FILES = import.meta.glob("../data/**/*.json", {
 const STEP_SECONDS = AUTHORED_ENCOUNTER_DATA.simulation.fixedStepSeconds;
 const APPEARANCE_IDS = new Set(Object.keys(AUTHORED_APPEARANCES.appearances));
 const PROJECTILE_IDS = new Set(Object.keys(AUTHORED_PROJECTILES));
-const MAX_MINIONS = AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
+// Archetypes are shared, so they validate against the largest per-encounter cap, as `AUTHORED_ARCHETYPES` does.
+const MAX_MINIONS = Math.max(
+  AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions,
+  ...Object.values(AUTHORED_ENCOUNTER_DATA.encounters).map((entry) => entry.maxConcurrentMinions ?? 0),
+);
 
 const ENEMY_FILES: Record<string, unknown> = Object.fromEntries(
   Object.entries(DATA_FILES)
