@@ -10,5 +10,9 @@
   "loom": {
     "rulesVersion": "loom-paladin-v1",
     "sha256": "efcd0a21d20ff7fdc79ca368a7a4bfcbe1b54a5392fd0981d1e4a7685d6e157f"
+  },
+  "miasma": {
+    "rulesVersion": "miasma-paladin-v1",
+    "sha256": "08377fb48f720b7c138d661db987f58680c313573baf5edc436f4494b626d5ab"
   }
 }

@@ -1,5 +1,5 @@
 import { PALADIN_DERIVED_STATS } from "../stats";
-import { positiveNumber, record, reject } from "./primitives";
+import { nonnegativeNumber, positiveNumber, record, reject } from "./primitives";
 
 export type AuthoredMovement =
   | Readonly<{ kind: "chase"; speedTilesPerSecond: number }>
@@ -22,7 +22,14 @@ export type AuthoredMovement =
       retargetSeconds: number;
       radiusTiles: number;
     }>
-  | Readonly<{ kind: "square-orbit"; speedTilesPerSecond: number }>;
+  | Readonly<{ kind: "square-orbit"; speedTilesPerSecond: number }>
+  | Readonly<{
+      kind: "square-loop";
+      speedFromInitialOwnerDistancePerSecond: number;
+      startAfterSeconds: number;
+      firstTurnAfterSeconds: number;
+      turnIntervalSeconds: number;
+    }>;
 
 const degreesToRadiansLocal = (degrees: number): number =>
   (degrees * Math.PI) / 180;
@@ -86,6 +93,34 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
       speedTilesPerSecond: positiveNumber(
         movement.speedTilesPerSecond,
         `${path}.speedTilesPerSecond`,
+      ),
+    });
+  }
+  if (movement.kind === "square-loop") {
+    const startAfterSeconds = nonnegativeNumber(
+      movement.startAfterSeconds,
+      `${path}.startAfterSeconds`,
+    );
+    const firstTurnAfterSeconds = positiveNumber(
+      movement.firstTurnAfterSeconds,
+      `${path}.firstTurnAfterSeconds`,
+    );
+    if (firstTurnAfterSeconds <= startAfterSeconds)
+      reject(
+        `${path}.firstTurnAfterSeconds`,
+        "must be after movement starts",
+      );
+    return Object.freeze({
+      kind: "square-loop",
+      speedFromInitialOwnerDistancePerSecond: positiveNumber(
+        movement.speedFromInitialOwnerDistancePerSecond,
+        `${path}.speedFromInitialOwnerDistancePerSecond`,
+      ),
+      startAfterSeconds,
+      firstTurnAfterSeconds,
+      turnIntervalSeconds: positiveNumber(
+        movement.turnIntervalSeconds,
+        `${path}.turnIntervalSeconds`,
       ),
     });
   }

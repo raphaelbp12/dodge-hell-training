@@ -158,18 +158,18 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 134 | Owner-Derived Spawns And Square Loops | pending | none |
-| 135 | Owner Aim, Front Rings And Stepped Cadence | pending | 134 |
-| 136 | Miasma Encounter Data And Acceptance | pending | 134, 135 |
+| 134 | Owner-Derived Spawns And Square Loops | complete | none |
+| 135 | Owner Aim, Front Rings And Stepped Cadence | complete | 134 |
+| 136 | Miasma Encounter Data And Acceptance | complete | 134, 135 |
 
 ## Phase 134: Owner-Derived Spawns And Square Loops
 
-Status: pending. Dependencies: none. [Phase 134 prompt](plan/phase-134.md).
+Status: complete. Dependencies: none. [Phase 134 prompt](plan/phase-134.md).
 
 ## Phase 135: Owner Aim, Front Rings And Stepped Cadence
 
-Status: pending. Dependencies: 134. [Phase 135 prompt](plan/phase-135.md).
+Status: complete. Dependencies: 134. [Phase 135 prompt](plan/phase-135.md).
 
 ## Phase 136: Miasma Encounter Data And Acceptance
 
-Status: pending. Dependencies: 134, 135. [Phase 136 prompt](plan/phase-136.md).
+Status: complete. Dependencies: 134, 135. [Phase 136 prompt](plan/phase-136.md).

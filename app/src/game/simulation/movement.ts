@@ -132,6 +132,63 @@ function advanceSquareOrbitMovement(
   return { x: arenaCenterTiles.x + x, y: arenaCenterTiles.y + y };
 }
 
+/** Absorbs the rounding of tick-multiple times against authored second values; not a gameplay value. */
+const SQUARE_LOOP_TIME_TOLERANCE_SECONDS = 1e-9;
+
+/** Turns that have taken effect at `ageSeconds`: one at the first turn time, then one per interval. */
+function squareLoopTurnsAt(
+  movement: Extract<MovementSpec, { kind: "square-loop" }>,
+  ageSeconds: number,
+): number {
+  const sinceFirst =
+    ageSeconds + SQUARE_LOOP_TIME_TOLERANCE_SECONDS - movement.firstTurnAfterSeconds;
+  return sinceFirst < 0
+    ? 0
+    : Math.floor(sinceFirst / movement.turnIntervalSeconds) + 1;
+}
+
+/**
+ * Advances one `square-loop` enemy over the step starting at the simulation
+ * clock: still until `startAfterSeconds`, then straight at the speed resolved
+ * at spawn, turning +90 degrees at `firstTurnAfterSeconds + n * interval`, all
+ * measured from spawn. A step that crosses a turn spends its remainder on the
+ * new heading. The heading is stored with every turn that has taken effect by
+ * the end of the step, so this step's attacks read the post-turn heading.
+ */
+function advanceSquareLoopMovement(
+  state: SimulationState,
+  enemy: EnemyState,
+  movement: Extract<MovementSpec, { kind: "square-loop" }>,
+  stepSeconds: number,
+): Vector2 {
+  const speed = enemy.squareLoopSpeedTilesPerSecond ?? 0;
+  const startAge = state.elapsedSeconds - enemy.spawnedAtSeconds;
+  const endAge = startAge + stepSeconds;
+  let turns = squareLoopTurnsAt(movement, Math.max(startAge, movement.startAfterSeconds));
+  let age = Math.max(startAge, movement.startAfterSeconds);
+  let x = enemy.positionTiles.x;
+  let y = enemy.positionTiles.y;
+  // The first turn is after the start, so the heading at `age` is the stored one.
+  let heading = enemy.headingRadians;
+  while (age < endAge) {
+    const nextTurnAge = movement.firstTurnAfterSeconds + turns * movement.turnIntervalSeconds;
+    const turnsInside = nextTurnAge < endAge - SQUARE_LOOP_TIME_TOLERANCE_SECONDS;
+    const legEnd = turnsInside ? nextTurnAge : endAge;
+    const travel = speed * (legEnd - age);
+    x += Math.cos(heading) * travel;
+    y += Math.sin(heading) * travel;
+    age = legEnd;
+    if (!turnsInside) break;
+    turns++;
+    heading += Math.PI / 2;
+  }
+  enemy.headingRadians =
+    enemy.headingRadians +
+    (squareLoopTurnsAt(movement, endAge) - squareLoopTurnsAt(movement, startAge)) *
+      (Math.PI / 2);
+  return { x, y };
+}
+
 const wanderArrivalToleranceTiles = 1e-9;
 
 /**
@@ -230,6 +287,8 @@ function advanceEnemyMovement(
         config.arena.shape.centerTiles,
         stepSeconds,
       );
+    case "square-loop":
+      return advanceSquareLoopMovement(state, enemy, movement, stepSeconds);
     case "wander":
       return advanceWanderMovement(
         state,
@@ -299,6 +358,12 @@ export function updateMovement(state: SimulationState, input: SimulationInput): 
       archetype.verticesTiles,
       config.arena,
     );
+    // A square loop owns its heading: turns change it without displacement.
+    if (
+      !state.debugSettings.chaseArenaCenter &&
+      activeMovement(archetype, enemy).kind === "square-loop"
+    )
+      continue;
     // N17: the heading follows movement only, and holds when the enemy stops.
     const displacementX = enemy.positionTiles.x - startTiles.x;
     const displacementY = enemy.positionTiles.y - startTiles.y;

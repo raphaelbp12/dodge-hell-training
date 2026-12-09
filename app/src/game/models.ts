@@ -174,6 +174,8 @@ export type AttackClockState = {
   /** Only on a cadence with a cooldown list or ramp: when its next shot is due. */
   nextShotSeconds?: number;
   initialDelaySeconds: number;
+  /** Resolved once at spawn from the attack's owner-distance gate; a disabled clock never fires. */
+  disabled?: true;
   rotationEpochSeconds: number;
   rotationPhaseAtEpoch: number;
   ringPhaseRadians: number;
@@ -226,6 +228,12 @@ export type EnemyState = {
   spawnedByEnemyId: number | null;
   /** Removed when `spawnedByEnemyId`'s owner leaves the phase or sub-phase that spawned it. */
   despawnOnExit: boolean;
+  /** Resolved once at spawn for a `square-loop` enemy: initial owner distance times the authored factor. */
+  squareLoopSpeedTilesPerSecond?: number;
+  /** The spawn-time distance to the owner, kept so a later phase entry can re-resolve owner-derived values. */
+  ownerDistanceAtSpawnTiles?: number;
+  /** The instance's own initial cadence delay, kept so a later phase entry keeps it. */
+  instanceInitialAttackDelaySeconds?: number;
 };
 
 export type AcceptedHit = Readonly<{

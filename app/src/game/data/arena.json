@@ -13,6 +13,12 @@
       "halfWidthTiles": 12,
       "hazards": []
     },
+    "miasma-square": {
+      "kind": "square",
+      "centerTiles": { "x": 0, "y": 0 },
+      "halfWidthTiles": 30,
+      "hazards": []
+    },
     "nest-boss-room": {
       "kind": "octagon",
       "centerTiles": { "x": 0, "y": 0 },

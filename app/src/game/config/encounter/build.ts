@@ -125,7 +125,9 @@ export function resolveSpawnPlacementRule(
         ringRadiusTiles:
           placement.ringRadiusFraction * arenaInradiusTiles(arenaShape),
       }
-    : { rule: "arena-center" as const };
+    : placement.rule === "arena-offset"
+      ? { rule: "arena-offset" as const, offsetTiles: placement.offsetTiles }
+      : { rule: "arena-center" as const };
 }
 
 export function bodyVertices(body: AuthoredBody): readonly Vector2[] {

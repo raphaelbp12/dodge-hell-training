@@ -70,6 +70,9 @@ export function attackSpecFromAuthored(attack: AuthoredAttack): AttackSpec {
       ? { cadence: attack.cadence }
       : { marks: attack.marks }),
     ...(attack.target === undefined ? {} : { target: attack.target }),
+    ...(attack.minimumOwnerDistanceTiles === undefined
+      ? {}
+      : { minimumOwnerDistanceTiles: attack.minimumOwnerDistanceTiles }),
   });
 }
 
