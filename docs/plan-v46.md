@@ -102,3 +102,7 @@ Status: complete. Dependencies: none. A run is recorded as inputs by fixed step 
 ## Phase 138: Load And Play Back A Run
 
 Status: complete. A replay file loads from the home screen and plays back through the normal game screen without touching history. Dependencies: 137. [Phase 138 prompt](plan/phase-138.md).
+
+## Execution record
+
+The seed ships in the replay file, so no storage schema changed (`AttemptRecord` is untouched). D08 was moved out of the deferred register, as D-46-1 states. Nothing under `app/src/game/simulation/` changed; replay playback advances in exact fixed-step slices in `session.ts`.
