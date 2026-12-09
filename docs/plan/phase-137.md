@@ -4,7 +4,7 @@
 
 ### Step 137.1 - Replay File Type, Validation And Recorder
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -18,9 +18,13 @@ Failing-first tests: the recorder stores one entry per input change and none for
 
 All focused tests pass, `npx tsc -b` is clean, boundaries and determinism lint tests pass.
 
+**Execution and verification**
+
+Added `app/src/game/replay/replay.ts` (`ReplayFile`, `ReplayRecorder`, `validateReplayFile`; reuses `SimulationInput`) and `replay.test.ts`, written first and seen failing (module missing). Checks: `npx vitest run src/game/replay src/lint` passed; `npm run typecheck` and `npm run lint` clean. All three acceptance criteria met by those runs.
+
 ### Step 137.2 - Record The Latest Attempt In The Session
 
-Status: pending. Dependencies: 137.1.
+Status: complete. Dependencies: 137.1.
 
 **Implementation prompt**
 
@@ -34,9 +38,13 @@ A scripted attempt under a pinned seed produces a recording whose entries match 
 
 Existing session tests are unchanged and pass. No file under `app/src/game/simulation` changed.
 
+**Execution and verification**
+
+`SessionController` gained an `InputSource` seam (`inputSource`, live by default), a recorder fed with the value passed to `advanceSimulation` at the step it starts, and `recording`, built when the attempt ends and cleared when a new one starts. A drill or a non-shipped config records nothing (choice: the file has no drill field). Two new session tests were seen failing first. `npx vitest run src/game/session` passed with existing tests unchanged; nothing under `simulation/` changed (simulation.ts is identical to main).
+
 ### Step 137.3 - Download Button On The Result Screen
 
-Status: pending. Dependencies: 137.2.
+Status: complete. Dependencies: 137.2.
 
 **Implementation prompt**
 
@@ -49,3 +57,7 @@ A component test asserts the button appears only when a recording exists and tha
 **Acceptance**
 
 `npm run verify` from `app/` passes. Document the new control in the controls help text where existing controls are listed.
+
+**Execution and verification**
+
+Added `ui/downloadReplay.ts` (serialise, file name, download), a "Download replay (.json)" button in `ResultsPanel` shown only with a recording, `EncounterScreen` keeping the recording delivered by a new second `onResult` argument, and a controls help entry. New component and helper tests were seen failing first. Focused tests, `npm run typecheck` and `npm run lint` pass. `npm run verify` from `app/` passes (lint, typecheck, test with coverage, build), so the acceptance criterion is met.

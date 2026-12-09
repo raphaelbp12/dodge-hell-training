@@ -92,13 +92,17 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 137 | Record And Export A Run | pending | none |
-| 138 | Load And Play Back A Run | pending | 137 |
+| 137 | Record And Export A Run | complete | none |
+| 138 | Load And Play Back A Run | complete | 137 |
 
 ## Phase 137: Record And Export A Run
 
-Status: pending. Dependencies: none. [Phase 137 prompt](plan/phase-137.md).
+Status: complete. Dependencies: none. A run is recorded as inputs by fixed step and exported from the result screen by a download button. [Phase 137 prompt](plan/phase-137.md).
 
 ## Phase 138: Load And Play Back A Run
 
-Status: pending. Dependencies: 137. [Phase 138 prompt](plan/phase-138.md).
+Status: complete. A replay file loads from the home screen and plays back through the normal game screen without touching history. Dependencies: 137. [Phase 138 prompt](plan/phase-138.md).
+
+## Execution record
+
+The seed ships in the replay file, so no storage schema changed (`AttemptRecord` is untouched). D08 was moved out of the deferred register, as D-46-1 states. Nothing under `app/src/game/simulation/` changed; replay playback advances in exact fixed-step slices in `session.ts`.
