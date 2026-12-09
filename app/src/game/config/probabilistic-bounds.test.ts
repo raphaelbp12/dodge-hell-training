@@ -93,9 +93,12 @@ describe("probabilistic attack bound", () => {
 describe("existing encounter bounds", () => {
   const recorded: Record<string, readonly [number, number]> = {
     "crystal-worm": [66, 66],
-    loom: [60030, 3481740],
-    miasma: [156100, 9053800],
-    "killer-bee-queen": [6162, 357396],
+    // Phase 144: the bound conservatively sums the whole shared catalog, so adding a catalog entry
+    // (the Patience turret and Shade) raises it. No existing encounter's data or behaviour changed.
+    loom: [62470, 3623260],
+    miasma: [162444, 9421752],
+    patience: [380520, 22070160],
+    "killer-bee-queen": [7626, 442308],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

@@ -32,6 +32,7 @@ const STEP_SECONDS = AUTHORED_ENCOUNTER_DATA.simulation.fixedStepSeconds;
 const APPEARANCE_IDS = new Set(Object.keys(AUTHORED_APPEARANCES.appearances));
 const PROJECTILE_IDS = new Set(Object.keys(AUTHORED_PROJECTILES));
 const MIASMA_CAP = AUTHORED_ENCOUNTER_DATA.encounters["miasma"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
+const PATIENCE_CAP = AUTHORED_ENCOUNTER_DATA.encounters["patience"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 const MAX_MINIONS = AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 
 const ENEMY_FILES: Record<string, unknown> = Object.fromEntries(
@@ -73,11 +74,14 @@ const CLAIMS: readonly Claim[] = [
     validate: (_value, path) => {
       const id = /\/([a-z0-9-]+)\.json$/.exec(path)?.[1] ?? "";
       // Each encounter's monsters load under that encounter's own minion cap.
-      const isMiasma = id.startsWith("miasma-");
+      const family = id.startsWith("miasma-") ? "miasma-" : id.startsWith("patience-") ? "patience-" : "";
+      const cap = family === "miasma-" ? MIASMA_CAP : family === "patience-" ? PATIENCE_CAP : MAX_MINIONS;
       const group = Object.fromEntries(
-        Object.entries(ENEMY_FILES).filter(([key]) => key.startsWith("miasma-") === isMiasma),
+        Object.entries(ENEMY_FILES).filter(
+          ([key]) => (key.startsWith("miasma-") ? "miasma-" : key.startsWith("patience-") ? "patience-" : "") === family,
+        ),
       );
-      const loaded = validateArchetypes({ archetypes: group }, PROJECTILE_IDS, isMiasma ? MIASMA_CAP : MAX_MINIONS);
+      const loaded = validateArchetypes({ archetypes: group }, PROJECTILE_IDS, cap);
       if (!(id in loaded)) throw new RangeError(`${id} was not loaded`);
     },
   },

@@ -187,4 +187,4 @@ Status: complete. Outcome: generic permanent conditions (Sick, Silenced, Drought
 
 ## Phase 144: Patience Encounter Data And Acceptance
 
-Status: pending. Dependencies: 141, 142, 143. [Phase 144 prompt](plan/phase-144.md).
+Status: pending. Outcome: `Shatters: Patience` ships as typed data on the generic mechanics (116 turrets, 4 Shades, King, permanent conditions, Bleeding), with sheet-exact tests, a soak and browser specs; an arena-containment shift of the perimeter turrets by 0.5 tiles is recorded for a user decision. Dependencies: 141, 142, 143. [Phase 144 prompt](plan/phase-144.md).

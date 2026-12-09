@@ -622,6 +622,54 @@
       "rangeTiles": 0,
       "travelSeconds": 0.5,
       "detonationRadiusTiles": 2
+    },
+    "patience-turret-red": {
+      "source": "docs/patience-encounter.md v1",
+      "damageHp": 17.22222222222222,
+      "speedTilesPerSecond": 2,
+      "armorPiercing": false,
+      "conditions": [{ "key": "bleeding", "seconds": 3, "tickDamageHp": 17.22222222222222 }],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.6, "heightTiles": 0.6 },
+      "appearance": "patience-turret-red",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 77 }
+    },
+    "patience-turret-blue": {
+      "source": "docs/patience-encounter.md v1",
+      "damageHp": 38.75,
+      "speedTilesPerSecond": 2,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.6, "heightTiles": 0.6 },
+      "appearance": "patience-turret-blue",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 77 }
+    },
+    "patience-shade-red": {
+      "source": "docs/patience-encounter.md v1",
+      "damageHp": 43.05555555555556,
+      "speedTilesPerSecond": 4,
+      "armorPiercing": false,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.8, "heightTiles": 0.8 },
+      "appearance": "patience-shade-red",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 17 }
+    },
+    "patience-shade-blue": {
+      "source": "docs/patience-encounter.md v1",
+      "damageHp": 60.27777777777778,
+      "speedTilesPerSecond": 4,
+      "armorPiercing": true,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.8, "heightTiles": 0.8 },
+      "appearance": "patience-shade-blue",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 20 }
     }
   }
 }

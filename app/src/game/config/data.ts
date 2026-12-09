@@ -18,6 +18,9 @@ import loomShuttleData from "../data/enemies/loom-shuttle.json";
 import miasmaCubeData from "../data/enemies/miasma-cube.json";
 import miasmaPortalData from "../data/enemies/miasma-portal.json";
 import miasmaRedPortalData from "../data/enemies/miasma-red-portal.json";
+import patienceKingData from "../data/enemies/patience-king.json";
+import patienceShadeData from "../data/enemies/patience-shade.json";
+import patienceTurretData from "../data/enemies/patience-turret.json";
 import projectilesData from "../data/projectiles.json";
 import redKillerBeeData from "../data/enemies/red-killer-bee.json";
 import { reject } from "./validate/primitives";
@@ -166,6 +169,9 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "miasma-cube": miasmaCubeData,
   "miasma-portal": miasmaPortalData,
   "miasma-red-portal": miasmaRedPortalData,
+  "patience-king": patienceKingData,
+  "patience-turret": patienceTurretData,
+  "patience-shade": patienceShadeData,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(
