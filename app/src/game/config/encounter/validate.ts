@@ -96,7 +96,15 @@ export function validateEncounterConfig(config: EncounterConfig): void {
       throw new RangeError("Spawn ring must keep the body inside the arena");
   } else if (
     !convexBodyFitsArenaShape(
-      transformBodyVertices(spawnBody, config.arena.shape.centerTiles),
+      transformBodyVertices(
+        spawnBody,
+        spawns.placement.rule === "arena-offset"
+          ? {
+              x: config.arena.shape.centerTiles.x + spawns.placement.offsetTiles.x,
+              y: config.arena.shape.centerTiles.y + spawns.placement.offsetTiles.y,
+            }
+          : config.arena.shape.centerTiles,
+      ),
       config.arena.shape,
     )
   ) {
@@ -126,6 +134,8 @@ export function movementSpeedTilesPerSecond(movement: MovementSpec): number {
     case "orbit":
       return movement.approachSpeedTilesPerSecond;
     case "stationary":
+    case "square-loop":
+      // A square-loop speed is resolved per enemy at spawn, never authored.
       return 0;
   }
 }
@@ -162,6 +172,16 @@ function validateMovementSpec(movement: MovementSpec): void {
     assertPositive(movement.radiusTiles, "wanderRadiusTiles");
   } else if (movement.kind === "square-orbit") {
     assertPositive(movement.speedTilesPerSecond, "speedTilesPerSecond");
+  } else if (movement.kind === "square-loop") {
+    assertPositive(
+      movement.speedFromInitialOwnerDistancePerSecond,
+      "speedFromInitialOwnerDistancePerSecond",
+    );
+    assertNonnegative(movement.startAfterSeconds, "startAfterSeconds");
+    assertPositive(movement.firstTurnAfterSeconds, "firstTurnAfterSeconds");
+    assertPositive(movement.turnIntervalSeconds, "turnIntervalSeconds");
+    if (movement.firstTurnAfterSeconds <= movement.startAfterSeconds)
+      throw new RangeError("square-loop first turn must be after movement starts");
   } else if (movement.kind !== "stationary") {
     throw new RangeError(
       `Unknown movement kind: ${(movement as { kind: string }).kind}`,

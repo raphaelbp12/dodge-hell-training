@@ -28,6 +28,10 @@ export type CreateEnemyOptions = Readonly<{
   startPhaseIndex?: number;
   spawnedByEnemyId?: number | null;
   despawnOnExit?: boolean;
+  /** The owner's position at spawn: the one reference for owner-distance gates and square-loop speed. */
+  ownerPositionTiles?: Vector2;
+  /** Replaces the initial delay of every cadence attack clock of this instance. */
+  initialAttackDelaySeconds?: number;
 }>;
 
 export function createEnemy(
@@ -49,17 +53,35 @@ export function createEnemy(
   const telegraphSeconds = subPhase?.telegraphSeconds ?? phase.telegraphSeconds;
   const invulnerableOnEnterSeconds =
     subPhase?.invulnerableOnEnterSeconds ?? phase.invulnerableOnEnterSeconds;
+  const spawnPositionTiles = { ...(positionTiles ?? archetype.spawnTiles) };
+  const attackClocks = createAttackClocks(
+    attacks,
+    spawnedAtSeconds + telegraphSeconds,
+    spawnedAtSeconds,
+  );
+  const owner = options.ownerPositionTiles;
+  const ownerDistanceTiles =
+    owner === undefined
+      ? undefined
+      : Math.hypot(spawnPositionTiles.x - owner.x, spawnPositionTiles.y - owner.y);
+  attacks.forEach((attack, index) => {
+    if (options.initialAttackDelaySeconds !== undefined && attack.cadence !== undefined)
+      attackClocks[index].initialDelaySeconds = options.initialAttackDelaySeconds;
+    if (
+      ownerDistanceTiles !== undefined &&
+      attack.minimumOwnerDistanceTiles !== undefined &&
+      !(ownerDistanceTiles > attack.minimumOwnerDistanceTiles)
+    )
+      attackClocks[index].disabled = true;
+  });
+  const movement = subPhase?.movement ?? phase.movement;
   return {
     id,
     archetypeId,
-    positionTiles: { ...(positionTiles ?? archetype.spawnTiles) },
+    positionTiles: spawnPositionTiles,
     headingRadians: ((archetype.initialHeadingDegrees ?? 0) * Math.PI) / 180,
     spawnedAtSeconds,
-    attackClocks: createAttackClocks(
-      attacks,
-      spawnedAtSeconds + telegraphSeconds,
-      spawnedAtSeconds,
-    ),
+    attackClocks,
     nextContactEligibleSeconds: spawnedAtSeconds,
     movementPhaseRadians: 0,
     wanderTargetTiles: null,
@@ -75,5 +97,11 @@ export function createEnemy(
     subPhaseEnteredAtSeconds: spawnedAtSeconds,
     spawnedByEnemyId: options.spawnedByEnemyId ?? null,
     despawnOnExit: options.despawnOnExit ?? false,
+    ...(movement.kind === "square-loop" && ownerDistanceTiles !== undefined
+      ? {
+          squareLoopSpeedTilesPerSecond:
+            ownerDistanceTiles * movement.speedFromInitialOwnerDistancePerSecond,
+        }
+      : {}),
   };
 }
