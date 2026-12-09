@@ -252,7 +252,7 @@ function spawnClosureOf(
   for (let id = pending.pop(); id !== undefined; id = pending.pop()) {
     if (id in closure || !(id in files)) continue;
     closure[id] = files[id];
-    const phases = (files[id] as { phases?: RawPhase[] }).phases ?? [];
+    const { phases } = files[id] as { phases: RawPhase[] };
     for (const scope of phases.flatMap((phase) => [phase, ...(phase.subPhases ?? [])]))
       for (const spawn of (scope as { spawns?: { archetype?: string }[] | null }).spawns ?? [])
         if (typeof spawn.archetype === "string") pending.push(spawn.archetype);
