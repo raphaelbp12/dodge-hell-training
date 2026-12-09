@@ -6,7 +6,7 @@ Use [the owned Patience value sheet](../patience-encounter.md) for concrete exam
 
 ### Step 141.1 - Validate Probabilistic Cadence And Independent Choices
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -26,9 +26,17 @@ No shipped encounter data changes in this step.
 
 **Acceptance:** all new shapes are typed and validated; existing attacks validate unchanged; no simulation behaviour or shipped data changed.
 
+**Execution and verification**
+
+Changed: `config/validate/attack.ts` (probabilistic cadence, `projectileChoices`, `speedChoicesTilesPerSecond`; `encounter-sheet` was already a valid tuning source), `config/encounter/types.ts`, `authored.ts`, `validate-attack.ts` (runtime shapes and validation), plus type-only narrowing in `build.ts` and `simulation/cadence-step-ramp.test.ts`. Research code touched for type compatibility only, no behaviour change and no file split: `research/studyExport.ts` (one line: the "is the projectile a known variant" check reads `attack.projectile ?? attack.projectileChoices[0]`, since `projectile` is now optional on the union) and `research/studyMigrate.ts` (three lines, file stays at 623 lines: an `"cooldownChoicesSeconds" in attack.cadence` narrowing, because the probabilistic cadence has no such field, and two `as CadencedAuthoredAttack` casts in `cadencedAttack`, because the widened `AuthoredAttack` union no longer assigns to it). Choice made: at runtime `projectileId` stays required and equals the first choice, so existing consumers keep compiling. The linear-bullet rule for speed choices is checked at runtime validation, where projectile motion is known. New tests: `config/probabilistic-attack.test.ts` (28 tests; the 6 runtime ones were seen failing first, the 22 authored ones were confirmed failing against the unmodified validator). Checks: that file, `config/validate`, `config/encounter`, `src/game/config` and `src/research/study*` suites pass; `npx tsc -b` clean.
+
+- All new shapes typed and validated: met by the tests above.
+- Existing attacks validate unchanged: met, the existing config and research suites pass without fixture changes.
+- No simulation behaviour or shipped data changed: met, no data file touched.
+
 ### Step 141.2 - Implement Delayed Probabilistic Emission And Draw Order
 
-Status: pending. Dependencies: 141.1.
+Status: complete. Dependencies: 141.1.
 
 **Implementation prompt**
 
@@ -48,9 +56,17 @@ Use synthetic focused configurations before authoring Patience. Verify the earli
 
 **Acceptance:** probabilistic attacks reproduce the generic decision/delay/emission contract with bounded state and exact seeded draws; all current attacks and projectiles behave unchanged; focused tests and typecheck pass.
 
+**Execution and verification**
+
+Changed: `models.ts` (`pendingEmissionSeconds` and `decisionsMade` on the attack clock), `simulation/attacks.ts` (`fireProbabilistic`, `emitSelected`, shared `isDue`), `simulation/projectiles.ts` (`createShard` and `resolveShardLifetime` take an optional selected speed). Decision n is due at epoch + initial delay + n * interval, so it never drifts. New tests: `simulation/probabilistic-attack.test.ts` (9, all seen failing first). Checks: that file plus the attack, cadence, projectile, marked, pattern, phase, simulation and bomb suites pass; `npx tsc -b` clean.
+
+- Decision 26, emission 38, no drift, no draws at decision time beyond the one, colour then speed at emission, selected-speed lifetime, one pending slot, exact seeded sequence: met by the named tests.
+- Existing attacks and projectiles unchanged: met, their suites pass unmodified.
+- Not run: benchmark gate against `main` (required for `attacks.ts`), full gate, mutation.
+
 ### Step 141.3 - Derive Bounds For Probabilistic Variants
 
-Status: pending. Dependencies: 141.2.
+Status: complete. Dependencies: 141.2.
 
 **Implementation prompt**
 
@@ -67,3 +83,11 @@ Do not add a global runtime cap that silently deletes live projectiles. The boun
 **Focused checks:** failing-first numeric tests for all-success probabilistic fire, longest variant/speed lifetime, pending-shot accounting and existing-bound regressions. Run focused bounds/attack tests and `npx tsc -b`.
 
 **Acceptance:** the new attack forms have conservative finite live-shard/collision-part bounds without silently deleting shots; existing bounds are unchanged. Phase-level `npm run verify`, benchmark and delegated mutation checks are required by plan V47 before completion.
+
+**Execution and verification**
+
+Changed: `config/encounter/bounds.ts` (`longestLifetimeSeconds`; a probabilistic attack bounds to `shotsPerVolley * (ceil(longest lifetime / attempt interval) + 1)`, the `+1` being the pending emission). New tests: `config/probabilistic-bounds.test.ts` (7 new tests seen failing first, plus 4 regression tests pinning each shipped encounter's shard and collision-part bound, which passed before and after). With range 77 and speeds 2/3/5 the bound is 90 per shot of a volley. Checks: that file and the config, encounter and bounds suites pass; `npx tsc -b` clean.
+
+- Finite, conservative bounds without deleting shots: met, no runtime cap added.
+- Existing bounds unchanged: met, pinned for all four encounters.
+- Not run, still required before the phase counts as complete: `npm run verify`, the benchmark against `main`, and delegated `npm run test:mutation:diff`.

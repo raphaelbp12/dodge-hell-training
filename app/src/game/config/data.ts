@@ -83,6 +83,7 @@ export type {
   AuthoredCooldownRamp,
   AuthoredCooldownStepRamp,
   AuthoredAttackCadence,
+  AuthoredProbabilisticCadence,
   AuthoredAttackMarks,
   AuthoredAttack,
   CadencedAuthoredAttack,

@@ -174,6 +174,10 @@ export type AttackClockState = {
   /** Only on a cadence with a cooldown list or ramp: when its next shot is due. */
   nextShotSeconds?: number;
   initialDelaySeconds: number;
+  /** Only on a probabilistic attack: its single pending emission, due exactly then. */
+  pendingEmissionSeconds?: number;
+  /** Probabilistic decisions taken so far; decision n is due at epoch + initial delay + n * interval. */
+  decisionsMade?: number;
   /** Resolved once at spawn from the attack's owner-distance gate; a disabled clock never fires. */
   disabled?: true;
   rotationEpochSeconds: number;

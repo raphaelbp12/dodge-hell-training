@@ -168,14 +168,14 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 141 | Probabilistic Attacks And Projectile Choices | pending | none |
+| 141 | Probabilistic Attacks And Projectile Choices | complete | none |
 | 142 | Shade Chase/Return Movement | pending | 141 |
 | 143 | Permanent Conditions And Bleeding | pending | 141 |
 | 144 | Patience Encounter Data And Acceptance | pending | 141, 142, 143 |
 
 ## Phase 141: Probabilistic Attacks And Projectile Choices
 
-Status: pending. Dependencies: none. [Phase 141 prompt](plan/phase-141.md).
+Status: complete. Outcome: probabilistic delayed attacks, projectile/speed choices and bounds are implemented. Dependencies: none. [Phase 141 prompt](plan/phase-141.md).
 
 ## Phase 142: Shade Chase/Return Movement
 

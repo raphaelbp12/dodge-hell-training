@@ -341,7 +341,7 @@ function authoredAttackFromLegacyTag(
           ? { shotIntervalSeconds: savedAttack.cadence.shotIntervalSeconds }
           : {}),
         // A cooldown list stays; adding the fixed form too would fail validation.
-        ...(attack.cadence?.cooldownChoicesSeconds
+        ...(attack.cadence && "cooldownChoicesSeconds" in attack.cadence && attack.cadence.cooldownChoicesSeconds
           ? {}
           : { cooldownAfterLastShotSeconds: savedAttack.cadence.cooldownAfterLastShotSeconds }),
       }
@@ -378,9 +378,9 @@ function uniqueId(base: string, taken: Set<string>): string {
  * drops it or keeps the file's own attack for an unobserved segment (Q16).
  */
 function cadencedAttack(attack: AuthoredAttack): CadencedAuthoredAttack {
-  if (attack.marks === undefined) return structuredClone(attack);
+  if (attack.marks === undefined) return structuredClone(attack) as CadencedAuthoredAttack;
   const { marks: _marks, ...rest } = structuredClone(attack);
-  return { ...rest, cadence: { ...NEW_ATTACK_DEFAULTS.cadence } };
+  return { ...rest, cadence: { ...NEW_ATTACK_DEFAULTS.cadence } } as CadencedAuthoredAttack;
 }
 
 /**
