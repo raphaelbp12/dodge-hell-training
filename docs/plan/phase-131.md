@@ -58,3 +58,5 @@ Added one Markdown-link line after the first paragraph of `README.md`. `grep -c 
 **Phase verification (`npm run verify` from `app/`)**
 
 The two new App tests moved from `App.test.tsx` (back to its original length) into `app/src/App.discord.test.tsx`, which fixes the `max-lines` lint failure. Result, run twice: lint PASS, typecheck PASS, test FAIL, build not reached. All 177 test files and 2787 tests pass and coverage thresholds hold; the gate fails only on the slow-test reporter: two untouched `config.test.ts` Killer Bee Queen tests used over half their timeout on this 4-core host (15.7 s of 30 s, 77 s of 120 s). Not caused by this phase; no limit was changed.
+
+**Owner decision (SAFE-55 comment):** the owner accepted the slow-test reporter failure on the untouched Killer Bee Queen tests for this change. Later runs failed the same way (up to 95.8 s of 120 s) on a loaded host; `config.test.ts` passes alone in 51 s.
