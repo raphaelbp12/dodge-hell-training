@@ -2,6 +2,9 @@ import { expect, test } from "vitest";
 import { ENCOUNTER_CONFIG } from "../config/encounter";
 import { createSimulation } from "../simulation/simulation";
 import type { DrillSelection, SimulationInput } from "../models";
+import { validateReplayFile, type ReplayFile } from "../replay/replay";
+import { createBomb } from "../simulation/bombs";
+import { bombOf } from "../config/encounter/lookup";
 import { SessionController } from "./session";
 import { DEFAULT_DEBUG_SETTINGS, DEBUG_RULES_VERSION } from "../config/debug";
 
@@ -352,3 +355,349 @@ test("applyDrill is rejected at Home and after an ended attempt", () => {
   expect(ended.phase).toBe("ended");
   expect(ended.result).toBe(result);
 });
+
+test("an ended attempt keeps a recording of its input changes under the pinned seed", () => {
+  const session = running();
+  expect(session.recording).toBeNull();
+  const script = [idle, idle, east, east, east, idle];
+  script.forEach((input) => session.advance(tick, input));
+  kill(session);
+  expect(session.phase).toBe("ended");
+  const recording = session.recording!;
+  expect(recording.seed).toBe(seed);
+  expect(recording.encounterId).toBe("crystal-worm");
+  expect(recording.rulesVersion).toBe(ENCOUNTER_CONFIG.rulesVersion);
+  expect(recording.fixedStepSeconds).toBe(tick);
+  expect(recording.inputs).toEqual([
+    { step: 0, input: idle },
+    { step: 2, input: east },
+    { step: 5, input: idle },
+  ]);
+  expect(recording.durationSteps).toBe(session.simulation.ticksElapsed);
+  expect(recording.hitsTaken).toBe(session.result!.hitsTaken);
+});
+
+test("starting a new attempt replaces the recording", () => {
+  const session = running();
+  session.advance(tick, east);
+  kill(session);
+  const first = session.recording;
+  expect(first).not.toBeNull();
+  expect(first!.inputs[0]).toEqual({ step: 0, input: east });
+  session.retry();
+  expect(session.recording).toBeNull();
+  session.advance(tick, idle);
+  session.advance(tick, idle);
+  kill(session);
+  expect(session.phase).toBe("ended");
+  const second = session.recording;
+  expect(second).not.toBeNull();
+  expect(second).not.toBe(first);
+  expect(second!.inputs).toEqual([{ step: 0, input: idle }]);
+  expect(second!.inputs).not.toEqual(first!.inputs);
+});
+
+test("an attempt that is not a plain shipped-encounter run records nothing", () => {
+  const drilled = running();
+  drilled.applyDrill({ phaseIndices: [0], loop: false });
+  drilled.resume();
+  drilled.advance(tick, idle);
+  kill(drilled);
+  expect(drilled.phase).toBe("ended");
+  expect(drilled.recording).toBeNull();
+
+  const phased = new SessionController(() => seed, { startPhaseIndex: 0 });
+  phased.start();
+  phased.retry();
+  phased.advance(tick, idle);
+  kill(phased);
+  expect(phased.phase).toBe("ended");
+  expect(phased.recording).toBeNull();
+
+  const custom = new SessionController(
+    () => seed,
+    {},
+    {
+      ...ENCOUNTER_CONFIG,
+    },
+  );
+  custom.start();
+  custom.retry();
+  custom.advance(tick, idle);
+  kill(custom);
+  expect(custom.phase).toBe("ended");
+  expect(custom.recording).toBeNull();
+});
+
+const replayOf = (file: ReplayFile) =>
+  new SessionController(() => 0, {}, undefined, file);
+
+test("playing a recording back reproduces the live run and writes no recording", () => {
+  const live = running();
+  const script = [idle, east, east, idle, east, east, east, idle];
+  script.forEach((input) => live.advance(tick, input));
+  kill(live);
+  const recording = live.recording!;
+  expect(recording).not.toBeNull();
+
+  const playback = replayOf(recording);
+  expect(playback.isReplay).toBe(true);
+  playback.start();
+  playback.advance(ENCOUNTER_CONFIG.session.startCountdownSeconds, idle);
+  // The live input is ignored: the file's input drives every step.
+  for (let step = 0; step < script.length; step++) playback.advance(tick, idle);
+  kill(playback);
+
+  expect(playback.simulation).toEqual(live.simulation);
+  expect({ ...playback.result, attemptId: 0 }).toEqual({
+    ...live.result,
+    attemptId: 0,
+  });
+  expect(playback.simulation.hitsTaken).toBe(live.simulation.hitsTaken);
+  expect(playback.recording).toBeNull();
+});
+
+test("a replay takes its encounter and seed from the file, not the supplier", () => {
+  const live = running();
+  live.advance(tick, east);
+  kill(live);
+  const playback = replayOf({ ...live.recording!, seed: 777 });
+  playback.start();
+  expect(playback.simulation).toEqual(createSimulation(ENCOUNTER_CONFIG, 777));
+});
+
+test("a replay cannot be paused or retried, since playback has no such control", () => {
+  const live = running();
+  live.advance(tick, idle);
+  kill(live);
+  const playback = replayOf(live.recording!);
+  playback.start();
+  playback.pause();
+  expect(playback.phase).toBe("countdown");
+  expect(playback.retry()).toBe(false);
+  expect(playback.attemptId).toBe(1);
+});
+
+test("playback applies each recorded input at its exact fixed step whatever the chunking", () => {
+  const live = running();
+  const script = [idle, east, east, idle, east, east, east, idle, idle, east];
+  script.forEach((input) => live.advance(tick, input));
+  kill(live);
+  const recording = live.recording!;
+
+  const play = (stepsPerChunk: number) => {
+    const playback = replayOf(recording);
+    playback.start();
+    playback.advance(ENCOUNTER_CONFIG.session.startCountdownSeconds, idle);
+    for (let done = 0; done < script.length; done += stepsPerChunk)
+      playback.advance(
+        Math.min(stepsPerChunk, script.length - done) * tick,
+        idle,
+      );
+    return playback.simulation;
+  };
+
+  const single = play(1);
+  expect(single.ticksElapsed).toBe(script.length);
+  expect(play(3)).toEqual(single);
+  expect(play(5)).toEqual(single);
+});
+
+test("sub-step input changes record strictly increasing steps that validate", () => {
+  const live = running();
+  live.advance(10 * tick, idle);
+  live.advance(tick / 4, idle);
+  live.advance(tick / 4, east);
+  kill(live);
+  const parsed = JSON.parse(JSON.stringify(live.recording));
+  expect(() => validateReplayFile(parsed)).not.toThrow();
+});
+
+test("a replay matches the live run when live frame times vary", () => {
+  const frames = [0.02, 0.031, 0.007, 0.05];
+  const live = running();
+  const moves = [idle, east, { ...idle, north: true }, { ...idle, west: true }];
+  for (let frame = 0; frame < 600; frame++)
+    live.advance(frames[frame % 4]!, moves[Math.floor(frame / 50) % 4]!);
+  const liveTicks = live.simulation.ticksElapsed;
+  const liveHits = live.simulation.hitsTaken;
+  const livePosition = { ...live.simulation.player.positionTiles };
+  kill(live);
+  const recording = live.recording!;
+
+  const playback = replayOf(recording);
+  playback.start();
+  playback.advance(ENCOUNTER_CONFIG.session.startCountdownSeconds, idle);
+  // The replay is fed the very same irregular frames the live run saw.
+  for (let frame = 0; frame < 600; frame++)
+    playback.advance(frames[frame % 4]!, idle);
+  expect(playback.simulation.ticksElapsed).toBe(liveTicks);
+  expect(playback.simulation.hitsTaken).toBe(liveHits);
+  expect(playback.simulation.player.positionTiles).toEqual(livePosition);
+  expect(playback.simulation.elapsedSeconds).toBe(liveTicks * tick);
+});
+
+test("a replay's countdown rounding tolerance comes from the replay's own config", () => {
+  const live = running();
+  live.advance(tick, idle);
+  kill(live);
+  const other = {
+    ...ENCOUNTER_CONFIG,
+    session: { ...ENCOUNTER_CONFIG.session, startCountdownSeconds: 0 },
+  };
+  const playback = new SessionController(() => 0, {}, other, live.recording!);
+  playback.start();
+  playback.advance(
+    ENCOUNTER_CONFIG.session.startCountdownSeconds - 1e-15,
+    idle,
+  );
+  expect(playback.phase).toBe("playing");
+});
+
+const LOB_ID = "test-lob-bomb";
+
+/** Arms a bomb that detonates on the next fixed step, far from the player. */
+function armBomb(session: SessionController): void {
+  const state = session.simulation;
+  state.config = {
+    ...state.config,
+    projectiles: {
+      ...state.config.projectiles,
+      [LOB_ID]: {
+        type: "bomb",
+        id: LOB_ID,
+        damageHp: 1,
+        armorPiercing: false,
+        conditions: [],
+        verticesTiles: [
+          { x: -0.1, y: -0.1 },
+          { x: 0.1, y: -0.1 },
+          { x: 0, y: 0.1 },
+        ],
+        collisionPartsTiles: [
+          [
+            { x: -0.1, y: -0.1 },
+            { x: 0.1, y: -0.1 },
+            { x: 0, y: 0.1 },
+          ],
+        ],
+        appearance: null,
+        expiration: "lifetime-only",
+        hitPolicy: "once-per-shard",
+        rangeTiles: 10,
+        travelSeconds: 2,
+        detonationRadiusTiles: 0.1,
+      },
+    },
+  };
+  state.enemies = [];
+  state.shards = [];
+  const bomb = createBomb(
+    bombOf(state.config, LOB_ID),
+    state.nextShardId++,
+    { x: 0, y: 0 },
+    0,
+  );
+  bomb.ageSeconds = bomb.lifetimeSeconds - tick / 2;
+  state.bombs = [bomb];
+  state.player.positionTiles = { x: -20, y: 0 };
+}
+
+function replayPlayback(): SessionController {
+  const live = running();
+  live.advance(tick, idle);
+  kill(live);
+  const playback = replayOf(live.recording!);
+  playback.start();
+  playback.advance(ENCOUNTER_CONFIG.session.startCountdownSeconds, idle);
+  return playback;
+}
+
+test("a live run reports a detonation to its callback and tolerates none", () => {
+  const withCallback = running();
+  armBomb(withCallback);
+  const seen: unknown[] = [];
+  withCallback.advance(tick, idle, undefined, (event) => seen.push(event));
+  expect(seen).toHaveLength(1);
+
+  const without = running();
+  armBomb(without);
+  expect(() => without.advance(tick, idle)).not.toThrow();
+  expect(without.simulation.bombs).toHaveLength(0);
+});
+
+test("a replay reports a detonation to its callback and tolerates none", () => {
+  const withCallback = replayPlayback();
+  armBomb(withCallback);
+  const seen: unknown[] = [];
+  withCallback.advance(tick, idle, undefined, (event) => seen.push(event));
+  expect(seen).toHaveLength(1);
+
+  const without = replayPlayback();
+  armBomb(without);
+  expect(() => without.advance(tick, idle)).not.toThrow();
+  expect(without.simulation.bombs).toHaveLength(0);
+});
+
+test.each(["ended", "cleared"] as const)(
+  "a replay stops advancing once the simulation is %s",
+  (phase) => {
+    const playback = replayPlayback();
+    const before = playback.simulation.ticksElapsed;
+    playback.simulation.phase = phase;
+    playback.advance(5 * tick, idle);
+    expect(playback.simulation.ticksElapsed).toBe(before);
+    expect(playback.phase).toBe("ended");
+  },
+);
+
+test("a replay runs one step per fixed step of elapsed time, including a hair short of it", () => {
+  const live = running();
+  for (let step = 0; step < 6; step++) live.advance(tick, idle);
+  kill(live);
+  const start = () => {
+    const playback = replayOf(live.recording!);
+    playback.start();
+    playback.advance(ENCOUNTER_CONFIG.session.startCountdownSeconds, idle);
+    return playback;
+  };
+  const exact = start();
+  exact.advance(tick, idle);
+  expect(exact.simulation.ticksElapsed).toBe(1);
+  const nearlyFull = start();
+  nearlyFull.advance(tick - 1e-9, idle);
+  expect(nearlyFull.simulation.ticksElapsed).toBe(1);
+  const clearlyShort = start();
+  clearlyShort.advance(tick - 1e-6, idle);
+  expect(clearlyShort.simulation.ticksElapsed).toBe(0);
+});
+
+test("a recording's inputs are a snapshot, not the recorder's live list", () => {
+  const live = running();
+  live.advance(tick, east);
+  kill(live);
+  const recorder = (live as unknown as { recorder: { inputs: unknown } })
+    .recorder;
+  expect(live.recording!.inputs).toEqual(recorder.inputs);
+  expect(live.recording!.inputs).not.toBe(recorder.inputs);
+});
+
+test.each(["ended", "cleared"] as const)(
+  "a replay chunk stops stepping the moment the simulation becomes %s",
+  (phase) => {
+    const playback = replayPlayback();
+    let calls = 0;
+    const result = playback.advance(
+      10 * tick,
+      idle,
+      undefined,
+      undefined,
+      () => {
+        calls++;
+        playback.simulation.phase = phase;
+      },
+    );
+    expect(calls).toBe(1);
+    expect(result).not.toBeNull();
+  },
+);

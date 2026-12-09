@@ -1078,3 +1078,9 @@ kbd {
     padding: 0 16px 24px;
   }
 }
+
+.loadReplay {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

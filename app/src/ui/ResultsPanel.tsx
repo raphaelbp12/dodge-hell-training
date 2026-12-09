@@ -3,6 +3,8 @@ import { DEBUG_RULES_VERSION } from "../game/config/debug";
 import type { EncounterConfig } from "../game/config/encounter";
 import type { EncounterView } from "../game/phaser/encounter";
 import type { HistorySnapshot } from "../storage/attempts";
+import type { ReplayFile } from "../game/replay/replay";
+import { downloadReplay } from "./downloadReplay";
 import { History } from "./History";
 import { compareResult, selectedRulesVersion } from "./historyModel";
 import styles from "../App.module.css";
@@ -13,6 +15,8 @@ type Props = {
   displayName: string;
   historySnapshot: HistorySnapshot;
   heading: RefObject<HTMLHeadingElement | null>;
+  /** The finished attempt's in-memory recording, when it has one. */
+  replay?: ReplayFile | null;
   onRetry: () => void;
   onHome: () => void;
 };
@@ -24,6 +28,7 @@ export function ResultsPanel({
   displayName,
   historySnapshot,
   heading,
+  replay,
   onRetry,
   onHome,
 }: Props) {
@@ -94,6 +99,11 @@ export function ResultsPanel({
         <button type="button" onClick={onHome}>
           Home
         </button>
+        {replay && (
+          <button type="button" onClick={() => downloadReplay(replay)}>
+            Download replay (.json)
+          </button>
+        )}
       </div>
       <History snapshot={historySnapshot} rulesVersion={rulesVersion} />
     </section>
