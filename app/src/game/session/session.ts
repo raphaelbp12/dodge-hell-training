@@ -91,7 +91,7 @@ export class SessionController {
       this.isReplay = true;
     }
     this.countdownRoundingToleranceSeconds =
-      config.session.startCountdownSeconds * Number.EPSILON * 32;
+      this.config.session.startCountdownSeconds * Number.EPSILON * 32;
     this.simulation = createSimulation(
       this.config,
       this.nextSeed(),
@@ -223,12 +223,15 @@ export class SessionController {
       }
     } else {
       const stepInput = this.inputSource(this.simulation.ticksElapsed, input);
-      this.recorder.observe(this.simulation.ticksElapsed, stepInput);
+      const startStep = this.simulation.ticksElapsed;
       const advance = advanceSimulation(
         this.simulation,
         elapsedSeconds,
         stepInput,
       );
+      // Only steps that ran carry an input, so steps strictly increase.
+      if (this.simulation.ticksElapsed > startStep)
+        this.recorder.observe(startStep, stepInput);
       for (const hit of advance.acceptedHits) onHit?.(hit);
       for (const event of advance.detonations) onDetonation?.(event);
       onEvents?.(advance.events);
