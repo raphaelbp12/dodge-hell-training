@@ -20,11 +20,7 @@ import { hasCondition } from "../simulation/conditions";
 import { currentPhaseOf, forceNextSubPhase } from "../simulation/phases";
 import type { CreateSimulationOptions } from "../simulation/simulation";
 import { arbitrarySeed } from "../simulation/random";
-import type {
-  AcceptedHit,
-  DrillSelection,
-  SimulationEvent,
-} from "../models";
+import type { AcceptedHit, DrillSelection, SimulationEvent } from "../models";
 import { SessionController, type AttemptResult } from "../session/session";
 import type { DetonationEvent } from "../simulation/simulation";
 import { HitAudio } from "./hit-audio";
@@ -99,11 +95,12 @@ type EncounterOptions = {
   seed?: number;
   /** Drill mode (step 22.5): starts the primary enemy in one phase, optionally looping it. */
   drill?: CreateSimulationOptions;
+  replay?: ConstructorParameters<typeof SessionController>[3];
   initialZoom?: number;
   initialMuted?: boolean;
   initialDebugSettings?: DebugSettings;
   onZoomChange?: (zoom: number) => void;
-  onResult?: (result: AttemptResult) => void;
+  onResult?: (result: AttemptResult, recording?: SessionController["recording"]) => void;
 };
 
 /** Cap group of the player's numbers (D-36-9); enemies use their numeric id. Used only for the cap. */
@@ -181,6 +178,7 @@ class EncounterScene extends Phaser.Scene {
       options.seed === undefined ? arbitrarySeed : () => options.seed!,
       options.drill ?? {},
       options.config ?? ENCOUNTER_CONFIG,
+      options.replay,
     );
     this.host = host;
     this.publish = publish;
@@ -543,7 +541,7 @@ class EncounterScene extends Phaser.Scene {
       this.hudRemainingMilliseconds = presentation.hudIntervalMilliseconds;
       this.publishView();
     }
-    if (result) this.onResult?.(result);
+    if (result) this.onResult?.(result, this.session.recording);
   }
 
   private publishView(): void {

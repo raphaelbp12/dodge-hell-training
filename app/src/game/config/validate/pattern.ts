@@ -34,6 +34,9 @@ export type AuthoredRingPattern = Readonly<{
   gapSectorsDegrees?: readonly (readonly [number, number])[];
   armSpreadDegreesPerSecond?: number;
   maxArmSpreadDegrees?: number;
+  /** DC-V45-14: orients arm 0 from the enemy's heading; both fields or neither. */
+  aim?: "front";
+  offsetDegrees?: number;
   armPattern?: ArmPattern;
 }>;
 
@@ -56,6 +59,13 @@ export type AuthoredSpreadPattern =
       kind: "spread";
       shots: number;
       arcDegrees: number;
+      aim: "owner";
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "spread";
+      shots: number;
+      arcDegrees: number;
       aim: "front";
       offsetDegrees: number;
       emitterRadiusTiles: number;
@@ -69,37 +79,28 @@ export type AuthoredSpreadPattern =
       emitterRadiusTiles: number;
     }>;
 
-export type AuthoredScatterPattern =
-  | Readonly<{
-      kind: "scatter";
-      shots: number;
-      coneDegrees: number;
-      aim: "player";
-      emitterRadiusTiles: number;
-    }>
-  | Readonly<{
-      kind: "scatter";
-      shots: number;
-      coneDegrees: number;
-      aim: "arena-center";
-      emitterRadiusTiles: number;
-    }>
-  | Readonly<{
-      kind: "scatter";
-      shots: number;
-      coneDegrees: number;
-      aim: "front";
-      offsetDegrees: number;
-      emitterRadiusTiles: number;
-    }>
-  | Readonly<{
-      kind: "scatter";
-      shots: number;
-      coneDegrees: number;
-      aim: "fixed";
-      fixedBearingDegrees: number;
-      emitterRadiusTiles: number;
-    }>;
+/**
+ * A scatter spreads either continuously over `coneDegrees` or over a discrete
+ * list of offsets (DC-V45-15), never both. The list is in the application's
+ * angle convention: entries are added to the aim bearing as they stand.
+ */
+type ScatterForm =
+  | Readonly<{ coneDegrees: number; offsetChoicesDegrees?: undefined }>
+  | Readonly<{ offsetChoicesDegrees: readonly number[]; coneDegrees?: undefined }>;
+
+export type AuthoredScatterPattern = Readonly<{
+  kind: "scatter";
+  shots: number;
+  emitterRadiusTiles: number;
+}> &
+  ScatterForm &
+  (
+    | Readonly<{ aim: "player" }>
+    | Readonly<{ aim: "arena-center" }>
+    | Readonly<{ aim: "owner" }>
+    | Readonly<{ aim: "front"; offsetDegrees: number }>
+    | Readonly<{ aim: "fixed"; fixedBearingDegrees: number }>
+  );
 
 export type AuthoredOneOfPattern = Readonly<{
   kind: "one-of";
@@ -127,6 +128,7 @@ function validateAim(
   | Readonly<{ aim: "player" }>
   | Readonly<{ aim: "fixed"; fixedBearingDegrees: number }>
   | Readonly<{ aim: "arena-center" }>
+  | Readonly<{ aim: "owner" }>
   | Readonly<{ aim: "front"; offsetDegrees: number }> {
   if (pattern.aim !== "fixed" && "fixedBearingDegrees" in pattern)
     reject(
@@ -152,7 +154,8 @@ function validateAim(
   }
   if (pattern.aim === "player") return { aim: "player" };
   if (pattern.aim === "arena-center") return { aim: "arena-center" };
-  reject(`${path}.aim`, 'must be "player", "fixed", "front" or "arena-center"');
+  if (pattern.aim === "owner") return { aim: "owner" };
+  reject(`${path}.aim`, 'must be "player", "fixed", "front", "arena-center" or "owner"');
 }
 
 /** Validates and copies the optional ring extensions, omitting absent ones. */
@@ -263,6 +266,30 @@ function validateScatterCone(
   return { shots, coneDegrees };
 }
 
+/**
+ * A top-level scatter authors exactly one spread form: a continuous
+ * `coneDegrees`, or a non-empty list of finite `offsetChoicesDegrees`.
+ */
+function validateScatterForm(
+  pattern: Record<string, unknown>,
+  path: string,
+):
+  | { shots: number; coneDegrees: number }
+  | { shots: number; offsetChoicesDegrees: readonly number[] } {
+  if (!("offsetChoicesDegrees" in pattern)) return validateScatterCone(pattern, path);
+  if ("coneDegrees" in pattern)
+    reject(`${path}.offsetChoicesDegrees`, "must not be authored together with coneDegrees");
+  const list = pattern.offsetChoicesDegrees;
+  if (!Array.isArray(list) || list.length === 0)
+    reject(`${path}.offsetChoicesDegrees`, "must list at least one offset");
+  return {
+    shots: safeCount(pattern.shots, `${path}.shots`),
+    offsetChoicesDegrees: Object.freeze(
+      list.map((entry, index) => finiteNumber(entry, `${path}.offsetChoicesDegrees[${index}]`)),
+    ),
+  };
+}
+
 function rejectAuthoredFields(
   pattern: Record<string, unknown>,
   path: string,
@@ -366,9 +393,21 @@ export function validateAttackPattern(
     rejectAuthoredFields(
       pattern,
       path,
-      ["aim", "offsetDegrees", "fixedBearingDegrees"],
+      ["fixedBearingDegrees"],
       "is not valid on a ring: rings keep an absolute phase (N14)",
     );
+    // DC-V45-14: only `front` may orient a ring, and it needs its offset.
+    if ("aim" in pattern && pattern.aim !== "front")
+      reject(`${path}.aim`, 'must be "front" when authored on a ring');
+    if (pattern.aim !== "front" && "offsetDegrees" in pattern)
+      reject(`${path}.offsetDegrees`, "must only be authored when aim is front");
+    const frontOptions =
+      pattern.aim === "front"
+        ? {
+            aim: "front" as const,
+            offsetDegrees: finiteNumber(pattern.offsetDegrees, `${path}.offsetDegrees`),
+          }
+        : {};
     const arms = safeCount(pattern.arms, `${path}.arms`);
     return Object.freeze({
       kind: "ring",
@@ -386,6 +425,7 @@ export function validateAttackPattern(
         `${path}.clockwiseDegreesPerSecond`,
       ),
       ...validateRingOptions(pattern, arms, path),
+      ...frontOptions,
       ...("armPattern" in pattern
         ? {
             armPattern: validateArmPattern(
@@ -427,10 +467,10 @@ export function validateAttackPattern(
     );
     return Object.freeze({
       kind: "scatter",
-      ...validateScatterCone(pattern, path),
+      ...validateScatterForm(pattern, path),
       emitterRadiusTiles,
       ...validateAim(pattern, path),
-    });
+    }) as AuthoredScatterPattern;
   }
   reject(`${path}.kind`, 'must be "ring", "spread", "scatter" or "one-of"');
 }

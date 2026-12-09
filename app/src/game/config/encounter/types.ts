@@ -3,6 +3,7 @@ import type {
   ArmPattern,
   AuthoredAttackCadence,
   AuthoredAttackMarks,
+  AuthoredScatterPattern,
   AuthoredSpawnPlacement,
   AuthoredWeapon,
   TelegraphColorName,
@@ -110,6 +111,12 @@ export type RingPattern = Readonly<{
   gapSectorsDegrees?: readonly (readonly [number, number])[];
   armSpreadDegreesPerSecond?: number;
   maxArmSpreadDegrees?: number;
+  /**
+   * DC-V45-14: `front` starts arm 0 at the enemy's current heading plus
+   * `offsetDegrees` instead of the ring's absolute phase. Both or neither.
+   */
+  aim?: "front";
+  offsetDegrees?: number;
   /** What each arm fires; absent means a single shot (N03, N05). Inner angles stay in degrees. */
   armPattern?: ArmPattern;
 }>;
@@ -133,6 +140,13 @@ export type SpreadPattern =
       kind: "spread";
       shots: number;
       arcDegrees: number;
+      aim: "owner";
+      emitterRadiusTiles: number;
+    }>
+  | Readonly<{
+      kind: "spread";
+      shots: number;
+      arcDegrees: number;
       aim: "fixed";
       fixedBearingDegrees: number;
       emitterRadiusTiles: number;
@@ -147,37 +161,8 @@ export type SpreadPattern =
       emitterRadiusTiles: number;
     }>;
 
-export type ScatterPattern =
-  | Readonly<{
-      kind: "scatter";
-      shots: number;
-      coneDegrees: number;
-      aim: "player";
-      emitterRadiusTiles: number;
-    }>
-  | Readonly<{
-      kind: "scatter";
-      shots: number;
-      coneDegrees: number;
-      aim: "arena-center";
-      emitterRadiusTiles: number;
-    }>
-  | Readonly<{
-      kind: "scatter";
-      shots: number;
-      coneDegrees: number;
-      aim: "fixed";
-      fixedBearingDegrees: number;
-      emitterRadiusTiles: number;
-    }>
-  | Readonly<{
-      kind: "scatter";
-      shots: number;
-      coneDegrees: number;
-      aim: "front";
-      offsetDegrees: number;
-      emitterRadiusTiles: number;
-    }>;
+/** Identical to the authored shape: a continuous cone or discrete offset choices (DC-V45-15). */
+export type ScatterPattern = AuthoredScatterPattern;
 
 export type { ArmPattern };
 
@@ -222,7 +207,14 @@ export type MovementSpec =
       retargetSeconds: number;
       radiusTiles: number;
     }>
-  | Readonly<{ kind: "square-orbit"; speedTilesPerSecond: number }>;
+  | Readonly<{ kind: "square-orbit"; speedTilesPerSecond: number }>
+  | Readonly<{
+      kind: "square-loop";
+      speedFromInitialOwnerDistancePerSecond: number;
+      startAfterSeconds: number;
+      firstTurnAfterSeconds: number;
+      turnIntervalSeconds: number;
+    }>;
 
 export type Progression = Readonly<{ kind: "none" }>;
 
@@ -247,6 +239,8 @@ type AttackSpecBase = Readonly<{
    * single-shot, player-aimed spread firing a bomb may carry it.
    */
   target?: "player";
+  /** Evaluated once at spawn: enabled only when the initial owner distance is strictly greater. */
+  minimumOwnerDistanceTiles?: number;
 }>;
 
 /** An attack timed by its cadence (Q11). */
@@ -338,7 +332,8 @@ export type SpawnRule = Readonly<{
   /** Where the encounter's own opening enemy first appears (step 40.1). */
   placement:
     | Readonly<{ rule: "farthest-from-player"; ringRadiusTiles: number }>
-    | Readonly<{ rule: "arena-center" }>;
+    | Readonly<{ rule: "arena-center" }>
+    | Readonly<{ rule: "arena-offset"; offsetTiles: Vector2 }>;
 }>;
 
 export type EncounterConfig = Readonly<{

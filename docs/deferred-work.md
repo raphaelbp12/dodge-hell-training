@@ -83,14 +83,6 @@ Rules for this register:
 
 **Blocked on.** D01.
 
-### D08 - Seeded Replay In Attempt History
-
-**What.** Recording the simulation seed in `AttemptRecord` so an attempt can be replayed exactly.
-
-**Why deferred.** Decision G13 in [the v4 archive](implementation-plan-v4.md) deliberately left the seed out of the record: attempts stay non-reproducible across runs and no storage schema change was needed. The `?seed=` URL parameter already covers deliberate reproduction during development.
-
-**Blocked on.** A real demand for replay. Promoting it is a storage schema change and needs a migration decision.
-
 ### D09 - Outstanding Principles Review Findings
 
 **What.** From [the principles review](../principles-review.md), recorded unfixed at the end of phase 18: **F4** the `EncounterScene` responsibility split; **F5** the simulation's remaining global `ENCOUNTER_CONFIG` reads in `advanceSimulation` and `constrainToArena`; **F6** test-only `inspect()` instrumentation and `HitAudio` counters shipping in the production bundle; **F8** the palette duplicated between CSS strings and Phaser numbers plus the unused `index.css` token system; **F9** the duplicated storage load/degrade protocol.
@@ -606,6 +598,26 @@ Rules for this register:
 **Blocked on.** Explicit user approval of a generic destroy-on-hit gameplay rule and its rules-version changes.
 
 **Fidelity gap this leaves.** A shot can damage only once, as required by the trainer, but it remains visible until its authored expiration instead of disappearing on impact.
+
+### D61 - Replay Playback Controls
+
+**What.** Pause, speed change and scrubbing while a replay plays back.
+
+**Why deferred.** Declined in plan V46 (D-46-6): the minimal replay plays at normal speed with a stop control only. Controls would need a way to seek the simulation, which a re-run from the seed cannot do cheaply without checkpoints.
+
+**Blocked on.** A decision on checkpointing simulation state (or fast re-simulation) so a seek does not replay from step zero.
+
+**Fidelity gap this leaves.** Study of a long run means watching it from the start every time.
+
+### D62 - Replay Ghost Overlays
+
+**What.** Drawing a recorded run as a ghost over a live attempt, to compare paths.
+
+**Why deferred.** Deferred by explicit owner decision in plan V46 (D-46-10): it is a separate plan.
+
+**Blocked on.** Plan V46 shipping the replay file and its playback. A ghost needs a second simulation or recorded positions, which is a separate design.
+
+**Fidelity gap this leaves.** A player cannot race or compare against a previous or shared run.
 
 ### D63 - Patience Blocker Terrain And Full Projectile Lifetime
 
