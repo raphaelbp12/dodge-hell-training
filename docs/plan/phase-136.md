@@ -81,7 +81,7 @@ Checks: `npx vitest run src/game/simulation/miasma-encounter.test.ts`: 22 pass. 
 
 ### Step 136.3 - Browser Acceptance And Documentation Handoff
 
-Status: pending. Dependencies: 136.2.
+Status: complete. Dependencies: 136.2.
 
 **Implementation prompt**
 
@@ -106,4 +106,4 @@ What changed: new `tests/miasma.spec.ts` (two tests: Miasma chosen from Home wit
 
 Checks run: `npm run test:e2e -- --grep "Miasma"` (3 repeats each): 6 pass. `npm run typecheck` and `npm run lint`: clean.
 
-Not run, so this step stays `pending`: `npm run verify`, the benchmark and mutation gates, `--repeat-each=10`, the CPU-load run, and the full non-soak browser suite.
+Gates run by the orchestrator afterwards: `npm run verify` (lint, typecheck pass; all 190 test files and 2975 tests pass; the `test` gate still exits non-zero only because the slow-test reporter flags two Killer Bee Queen tests that use more than 50% of their timeout on this host, which fails identically on the unchanged base branch; `npm run build` passes separately); `CI=true npm run test:e2e -- --grep-invert @soak`: 57 passed; the Miasma spec with `--repeat-each=10`: 20 passed; the Miasma spec with every core busy (CPU load), 2 repeats: 4 passed; `npm run bench` alternating base and head, 3 rounds: largest change +9.1% (queen-densest-phase), under the 20% threshold; `npm run test:mutation:diff`: completed, exit 0, 98 survivors across 910 mutants.
