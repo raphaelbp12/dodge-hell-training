@@ -1,16 +1,16 @@
-# Phase 139: Permanent Conditions And Bleeding
+# Phase 143: Permanent Conditions And Bleeding
 
-> Step prompts and execution records for phase 139 of [plan V46](../plan-v46.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 139.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-139.md` and replace the plan's step lines with one-sentence outcomes.
+> Step prompts and execution records for phase 143 of [plan V47](../plan-v46.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 143.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-143.md` and replace the plan's step lines with one-sentence outcomes.
 
 Use [the owned Patience value sheet](../patience-encounter.md) for condition and damage values. Keep every mechanic generic and independent of encounter id.
 
-### Step 139.1 - Add Permanent Conditions And Drought
+### Step 143.1 - Add Permanent Conditions And Drought
 
-Status: pending. Dependencies: 137.3.
+Status: pending. Dependencies: 141.3.
 
 **Implementation prompt**
 
-Implement DC-V46-4 without overloading finite condition durations:
+Implement DC-V47-4 without overloading finite condition durations:
 
 - Add optional encounter-authored `permanentConditions` and validated condition keys.
 - Add explicit permanent-condition state on the player, checked by `hasCondition` independently of timed seconds. Do not use infinity or a huge duration.
@@ -25,13 +25,13 @@ Do not author Patience data until phase 140; use synthetic configurations for te
 
 **Acceptance:** permanent conditions are explicit typed state shared by simulation and HUD; Drought is tracked without speculative potion mechanics; existing condition behaviour is unchanged; focused tests and typecheck pass.
 
-### Step 139.2 - Add Non-Stacking Bleeding Damage Over Time
+### Step 143.2 - Add Non-Stacking Bleeding Damage Over Time
 
-Status: pending. Dependencies: 139.1.
+Status: pending. Dependencies: 143.1.
 
 **Implementation prompt**
 
-Implement DC-V46-14 using the owned three-tick contract:
+Implement DC-V47-14 using the owned three-tick contract:
 
 - Add Bleeding as an active condition with label `Bleeding` and description `Deals its authored damage once per 60 effect updates; does not stack.`
 - Author Bleeding as `{ key: "bleeding", seconds: 3, tickDamageHp }`; Bleeding alone requires `tickDamageHp` and every other condition rejects it.

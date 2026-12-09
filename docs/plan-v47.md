@@ -1,6 +1,6 @@
-# Plan V46: Shatters Patience
+# Plan V47: Shatters Patience
 
-Phases 137-140. [The implementation plan](../implementation-plan.md) is the reusable process and the authority for how to work. This file is the authority for what these phases build and why. It is not authorization to implement them by itself.
+Phases 141-144. [The implementation plan](../implementation-plan.md) is the reusable process and the authority for how to work. This file is the authority for what these phases build and why. It is not authorization to implement them by itself.
 
 Shatters: Patience is an endless, single-player dodge encounter built from typed data and pure simulation mechanics. A central non-attacking King owns 116 exact perimeter turrets and four chasing/returning Shades. The plan adds only generic fight-local primitives that cannot be expressed today. Every existing encounter remains unchanged.
 
@@ -18,7 +18,7 @@ No external source, original object/code name, dump or asset is an implementatio
 
 | Plan | Phases | Contents |
 | ---- | ------ | -------- |
-| [V45](plan-v45.md) | 134-136 | Miasma planning. V46 does not depend on V45 implementation and does not change its documents. |
+| [V45](plan-v45.md) | 134-136 | Miasma planning. V47 does not depend on V45 implementation and does not change its documents. |
 
 The current game already provides square arenas, exact minion offsets/facings, stationary/chase/move-to-point movement, ring/spread/scatter/one-of patterns, fixed/list/ramped cadence, linear projectiles, persistent once-per-shard hits, conditions and seeded randomness.
 
@@ -41,26 +41,26 @@ Stated as a delta against the current game:
 
 ## Recorded User Decisions - 2026-12-09
 
-- **DC-V46-1. V46 is independent of V45.** Include every required primitive in this plan and do not require or modify V45 implementation/documents. (Question 1b and later V45-preservation instruction.)
-- **DC-V46-2. The Accursed King is primary.** Add the central non-attacking unkillable King, whose role and name come from the owner-supplied phase description; do not make a turret primary or add a generic opening-group framework. (Question 11a, superseding question 2a.)
-- **DC-V46-3. Endless room.** Surviving 30 seconds does not clear or transition the encounter. Attacks continue until death and elapsed seconds are the result. (Question 14b.)
-- **DC-V46-4. Permanent phase debuffs.** Sick, Silenced and Drought remain until death; attack-applied Bleeding/Cursed still use three-second applications. No initial Exposed. (Questions 12a and 14b.)
-- **DC-V46-5. Player-only chase.** Omit all 12 practice orbiters and their moving-anchor system. Shades chase only the player. (Question 13a, superseding question 3a.)
-- **DC-V46-6. No blocker-tile system.** Omit player tile blocking/wall sliding and bullet tile despawn. Use square arena containment and ordinary range expiry. (Questions 4b and 10a.)
-- **DC-V46-7. Playable arena is 30 x 30.** Use `halfWidthTiles: 15`, based on the closed inward-facing turret perimeter, not the 77 x 77 containing room. Player spawn is `(0.5,8.25)`. (Spatial review.)
-- **DC-V46-8. Existing Paladin rules.** Normalize direct and bleed damage with `raw * 775 / 900`; do not add a 900-HP encounter profile. (Question 7a.)
-- **DC-V46-9. Persistent shots.** Every projectile uses existing `once-per-shard`; no blue-shot destroy-on-hit or other collision despawn is added. (Question 7a.)
-- **DC-V46-10. Bounded turret range.** Use 77 tiles instead of the raw 100,000-step lifetime to preserve in-room trajectories while deriving finite runtime bounds. (Question 8a.)
-- **DC-V46-11. Exact probabilistic contract.** First decision step 26 and every 26; success chance 1/12; emission 12 steps later; colour then speed drawn only at emission. (Extraction and independent audit.)
-- **DC-V46-12. Reuse fixed rings for alternation.** Blue starts at step 110 and red at 290; each repeats every 360 steps, producing a combined 180-step alternation without a new pattern. (Extracted behaviour.)
-- **DC-V46-13. Movement is independent of attacks.** One compound movement kind holds/chases/returns/stops on the existing clock while top-level Shade ring clocks remain untouched. (Architecture review.)
-- **DC-V46-14. Complete Bleeding.** Three ticks at effect updates 59/119/179 before refresh, normalized damage, no immediate tick and no stacking. Remaining duration governs expiry; refresh resets duration only, while the continuing update phase produces later ticks at 239/299/etc. until expiry. Ticks use shared damage interaction and do not increment projectile-hit count. (Question 6a and targeted extraction.)
-- **DC-V46-15. Seeded determinism.** Use the existing generator with documented draw order; no cosmetic draws or existing-encounter RNG changes. (Standing extraction/implementation principles.)
-- **DC-V46-16. Source-independent handoff.** `docs/patience-encounter.md` is self-contained and the only implementation value source. (Owner instruction.)
-- **DC-V46-17. Explicit placeholders.** Entity/projectile bodies and simple appearances are authored and disclosed; no exact collision-mask claim. (Standing placeholder policy.)
-- **DC-V46-18. Existing encounters are regression-protected.** Their data, behaviour, rules versions and fingerprints remain unchanged. Add only Patience's identity/fingerprint. (Standing principle.)
-- **DC-V46-19. No new tagger or presentation system.** Mechanical type compatibility is allowed; new editors, fog/visibility, music, decorative animation and image assets are not. (Standing principle.)
-- **DC-V46-20. Independent final review.** A fresh read-only agent checks builder readiness, internal consistency and source independence before handoff. (Standing review principle.)
+- **DC-V47-1. V47 is independent of V45.** Include every required primitive in this plan and do not require or modify V45 implementation/documents. (Question 1b and later V45-preservation instruction.)
+- **DC-V47-2. The Accursed King is primary.** Add the central non-attacking unkillable King, whose role and name come from the owner-supplied phase description; do not make a turret primary or add a generic opening-group framework. (Question 11a, superseding question 2a.)
+- **DC-V47-3. Endless room.** Surviving 30 seconds does not clear or transition the encounter. Attacks continue until death and elapsed seconds are the result. (Question 14b.)
+- **DC-V47-4. Permanent phase debuffs.** Sick, Silenced and Drought remain until death; attack-applied Bleeding/Cursed still use three-second applications. No initial Exposed. (Questions 12a and 14b.)
+- **DC-V47-5. Player-only chase.** Omit all 12 practice orbiters and their moving-anchor system. Shades chase only the player. (Question 13a, superseding question 3a.)
+- **DC-V47-6. No blocker-tile system.** Omit player tile blocking/wall sliding and bullet tile despawn. Use square arena containment and ordinary range expiry. (Questions 4b and 10a.)
+- **DC-V47-7. Playable arena is 30 x 30.** Use `halfWidthTiles: 15`, based on the closed inward-facing turret perimeter, not the 77 x 77 containing room. Player spawn is `(0.5,8.25)`. (Spatial review.)
+- **DC-V47-8. Existing Paladin rules.** Normalize direct and bleed damage with `raw * 775 / 900`; do not add a 900-HP encounter profile. (Question 7a.)
+- **DC-V47-9. Persistent shots.** Every projectile uses existing `once-per-shard`; no blue-shot destroy-on-hit or other collision despawn is added. (Question 7a.)
+- **DC-V47-10. Bounded turret range.** Use 77 tiles instead of the raw 100,000-step lifetime to preserve in-room trajectories while deriving finite runtime bounds. (Question 8a.)
+- **DC-V47-11. Exact probabilistic contract.** First decision step 26 and every 26; success chance 1/12; emission 12 steps later; colour then speed drawn only at emission. (Extraction and independent audit.)
+- **DC-V47-12. Reuse fixed rings for alternation.** Blue starts at step 110 and red at 290; each repeats every 360 steps, producing a combined 180-step alternation without a new pattern. (Extracted behaviour.)
+- **DC-V47-13. Movement is independent of attacks.** One compound movement kind holds/chases/returns/stops on the existing clock while top-level Shade ring clocks remain untouched. (Architecture review.)
+- **DC-V47-14. Complete Bleeding.** Three ticks at effect updates 59/119/179 before refresh, normalized damage, no immediate tick and no stacking. Remaining duration governs expiry; refresh resets duration only, while the continuing update phase produces later ticks at 239/299/etc. until expiry. Ticks use shared damage interaction and do not increment projectile-hit count. (Question 6a and targeted extraction.)
+- **DC-V47-15. Seeded determinism.** Use the existing generator with documented draw order; no cosmetic draws or existing-encounter RNG changes. (Standing extraction/implementation principles.)
+- **DC-V47-16. Source-independent handoff.** `docs/patience-encounter.md` is self-contained and the only implementation value source. (Owner instruction.)
+- **DC-V47-17. Explicit placeholders.** Entity/projectile bodies and simple appearances are authored and disclosed; no exact collision-mask claim. (Standing placeholder policy.)
+- **DC-V47-18. Existing encounters are regression-protected.** Their data, behaviour, rules versions and fingerprints remain unchanged. Add only Patience's identity/fingerprint. (Standing principle.)
+- **DC-V47-19. No new tagger or presentation system.** Mechanical type compatibility is allowed; new editors, fog/visibility, music, decorative animation and image assets are not. (Standing principle.)
+- **DC-V47-20. Independent final review.** A fresh read-only agent checks builder readiness, internal consistency and source independence before handoff. (Standing review principle.)
 
 ## Architecture
 
@@ -147,7 +147,7 @@ Validation rejects probabilities outside `(0,1)`, nonpositive intervals/speeds, 
 
 ## Approved Scope And Review Gates
 
-In scope: DC-V46-1 through DC-V46-20 and the fight-local values in `docs/patience-encounter.md`.
+In scope: DC-V47-1 through DC-V47-20 and the fight-local values in `docs/patience-encounter.md`.
 
 Out of scope: any V45 document/code change; existing-encounter gameplay changes; practice orbiters; blocker-tile collision/wall sliding; a 30-second clear or following King phase; encounter-specific player stats; blue-shot destroy-on-hit; exact collision-mask claims; new tagger controls; fog/music/decorative presentation; general extraction automation; backend/storage migration.
 
@@ -160,7 +160,7 @@ Review gates:
 - Run `npm run bench` against `main` and the benchmark gate after changes to simulation hot-path modules listed in AGENTS.md.
 - Delegate changed-module `npm run test:mutation:diff` coverage to the verifier in compliant batches; make no edits while Stryker runs.
 - Run `npm run verify` from `app/` at the end of each phase and record the result.
-- At phase 140, delegate the full non-soak browser suite. New/changed specs follow source-import, no-fixed-sleep, repeat-each-10 and CPU-load rules. Add a Patience runtime-bound soak under the existing soak policy.
+- At phase 144, delegate the full non-soak browser suite. New/changed specs follow source-import, no-fixed-sleep, repeat-each-10 and CPU-load rules. Add a Patience runtime-bound soak under the existing soak policy.
 - A fresh read-only reviewer checks the completed planning set before handoff.
 - No commit, push or later phase without explicit authorization.
 
@@ -168,23 +168,23 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 137 | Probabilistic Attacks And Projectile Choices | pending | none |
-| 138 | Shade Chase/Return Movement | pending | 137 |
-| 139 | Permanent Conditions And Bleeding | pending | 137 |
-| 140 | Patience Encounter Data And Acceptance | pending | 137, 138, 139 |
+| 141 | Probabilistic Attacks And Projectile Choices | pending | none |
+| 142 | Shade Chase/Return Movement | pending | 141 |
+| 143 | Permanent Conditions And Bleeding | pending | 141 |
+| 144 | Patience Encounter Data And Acceptance | pending | 141, 142, 143 |
 
-## Phase 137: Probabilistic Attacks And Projectile Choices
+## Phase 141: Probabilistic Attacks And Projectile Choices
 
-Status: pending. Dependencies: none. [Phase 137 prompt](plan/phase-137.md).
+Status: pending. Dependencies: none. [Phase 141 prompt](plan/phase-141.md).
 
-## Phase 138: Shade Chase/Return Movement
+## Phase 142: Shade Chase/Return Movement
 
-Status: pending. Dependencies: 137. [Phase 138 prompt](plan/phase-138.md).
+Status: pending. Dependencies: 141. [Phase 142 prompt](plan/phase-142.md).
 
-## Phase 139: Permanent Conditions And Bleeding
+## Phase 143: Permanent Conditions And Bleeding
 
-Status: pending. Dependencies: 137. [Phase 139 prompt](plan/phase-139.md).
+Status: pending. Dependencies: 141. [Phase 143 prompt](plan/phase-143.md).
 
-## Phase 140: Patience Encounter Data And Acceptance
+## Phase 144: Patience Encounter Data And Acceptance
 
-Status: pending. Dependencies: 137, 138, 139. [Phase 140 prompt](plan/phase-140.md).
+Status: pending. Dependencies: 141, 142, 143. [Phase 144 prompt](plan/phase-144.md).
