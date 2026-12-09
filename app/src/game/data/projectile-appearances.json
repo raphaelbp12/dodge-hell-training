@@ -333,6 +333,26 @@
       "palette": { "A": "#000000", "B": "#FFD800" },
       "bodyColor": "#FFD800",
       "source": "docs/miasma-encounter.md v2, authored placeholder: the yellow AoE"
+    },
+    "patience-turret-red": {
+      "template": "loom-orb",
+      "palette": { "A": "#8A1010", "B": "#E03A3A", "C": "#FFD0D0" },
+      "source": "docs/patience-encounter.md v1, authored placeholder"
+    },
+    "patience-turret-blue": {
+      "template": "loom-orb",
+      "palette": { "A": "#1F3F9E", "B": "#4F7FE0", "C": "#D0E0FF" },
+      "source": "docs/patience-encounter.md v1, authored placeholder"
+    },
+    "patience-shade-red": {
+      "template": "loom-orb",
+      "palette": { "A": "#B01E1E", "B": "#FF6A5A", "C": "#FFE0DA" },
+      "source": "docs/patience-encounter.md v1, authored placeholder"
+    },
+    "patience-shade-blue": {
+      "template": "loom-orb",
+      "palette": { "A": "#102A7A", "B": "#3A9AFF", "C": "#E0F0FF" },
+      "source": "docs/patience-encounter.md v1, authored placeholder"
     }
   }
 }

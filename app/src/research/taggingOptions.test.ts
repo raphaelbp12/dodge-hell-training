@@ -45,9 +45,9 @@ function tag(overrides: Partial<Tag> = {}): Tag {
 }
 
 describe("appearanceOptions", () => {
-  test("lists exactly the twenty-seven catalog appearances in catalog order", () => {
+  test("lists exactly the thirty-one catalog appearances in catalog order", () => {
     const options = appearanceOptions();
-    expect(options).toHaveLength(27);
+    expect(options).toHaveLength(31);
     expect(options.map((option) => option.id)).toEqual([
       "red-stinger-small",
       "red-stinger-large",
@@ -76,6 +76,10 @@ describe("appearanceOptions", () => {
       "miasma-blue",
       "miasma-orange",
       "miasma-yellow-aoe",
+      "patience-turret-red",
+      "patience-turret-blue",
+      "patience-shade-red",
+      "patience-shade-blue",
     ]);
     for (const option of options) expect(option.spec.id).toBe(option.id);
   });
@@ -88,7 +92,7 @@ describe("appearanceOptions", () => {
       "blue-bomb",
       "miasma-yellow-aoe",
     ]);
-    expect(options.filter((option) => !option.isBomb)).toHaveLength(23);
+    expect(options.filter((option) => !option.isBomb)).toHaveLength(27);
   });
 });
 
