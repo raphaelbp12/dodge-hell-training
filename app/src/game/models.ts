@@ -207,6 +207,8 @@ export type EnemyState = {
    */
   headingRadians: number;
   spawnedAtSeconds: number;
+  /** The exact resolved spawn position (offset minions included): where `chase-return-cycle` returns to. */
+  spawnHomeTiles: Vector2;
   /** One per authored attack of the archetype, in authored order. */
   attackClocks: AttackClockState[];
   /** Per-enemy contact cooldown clock (K17): contact repeats, unlike a shard's once-only hit. */

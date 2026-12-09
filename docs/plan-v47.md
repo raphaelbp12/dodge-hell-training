@@ -169,7 +169,7 @@ Review gates:
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
 | 141 | Probabilistic Attacks And Projectile Choices | complete | none |
-| 142 | Shade Chase/Return Movement | pending | 141 |
+| 142 | Shade Chase/Return Movement | complete | 141 |
 | 143 | Permanent Conditions And Bleeding | pending | 141 |
 | 144 | Patience Encounter Data And Acceptance | pending | 141, 142, 143 |
 
@@ -179,7 +179,7 @@ Status: complete. Outcome: probabilistic delayed attacks, projectile/speed choic
 
 ## Phase 142: Shade Chase/Return Movement
 
-Status: pending. Dependencies: 141. [Phase 142 prompt](plan/phase-142.md).
+Status: complete. Outcome: a generic `chase-return-cycle` movement with spawn-home capture holds, chases the player, returns home on time and stops without touching attack clocks. Dependencies: 141. [Phase 142 prompt](plan/phase-142.md).
 
 ## Phase 143: Permanent Conditions And Bleeding
 

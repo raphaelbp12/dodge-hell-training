@@ -121,6 +121,7 @@ test("held R restarts once, burst retry fully resets, and Escape resumes without
     ],
     nextContactEligibleSeconds: 0,
     movementPhaseRadians: 0,
+    spawnHomeTiles: { x: 0, y: 0 },
     wanderTargetTiles: null,
     wanderRetargetAtSeconds: 0,
     healthHp: 15000,

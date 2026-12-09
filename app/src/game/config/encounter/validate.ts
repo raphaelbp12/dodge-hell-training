@@ -169,6 +169,8 @@ export function movementSpeedTilesPerSecond(movement: MovementSpec): number {
     case "wander":
     case "square-orbit":
       return movement.speedTilesPerSecond;
+    case "chase-return-cycle":
+      return movement.chaseSpeedTilesPerSecond;
     case "orbit":
       return movement.approachSpeedTilesPerSecond;
     case "stationary":
@@ -220,6 +222,13 @@ function validateMovementSpec(movement: MovementSpec): void {
     assertPositive(movement.turnIntervalSeconds, "turnIntervalSeconds");
     if (movement.firstTurnAfterSeconds <= movement.startAfterSeconds)
       throw new RangeError("square-loop first turn must be after movement starts");
+  } else if (movement.kind === "chase-return-cycle") {
+    assertPositive(movement.leadInSeconds, "leadInSeconds");
+    assertPositive(movement.chaseSeconds, "chaseSeconds");
+    assertPositive(movement.returnSeconds, "returnSeconds");
+    assertPositive(movement.stopSeconds, "stopSeconds");
+    assertPositive(movement.chaseSpeedTilesPerSecond, "chaseSpeedTilesPerSecond");
+    assertPositive(movement.chaseWithinTiles, "chaseWithinTiles");
   } else if (movement.kind !== "stationary") {
     throw new RangeError(
       `Unknown movement kind: ${(movement as { kind: string }).kind}`,
