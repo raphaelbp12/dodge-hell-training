@@ -36,6 +36,8 @@ export type {
   AttackCadence,
   AttackMarks,
   CadencedAttackSpec,
+  ProbabilisticAttackSpec,
+  ProbabilisticCadence,
   MarkedAttackSpec,
   AttackSpec,
   TelegraphColorName,
