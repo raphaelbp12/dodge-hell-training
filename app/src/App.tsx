@@ -13,6 +13,8 @@ import styles from "./App.module.css";
 import { ZoomPreference } from "./storage/zoom";
 import { parseDrillFromLocation, phaseLabel } from "./game/config/drill";
 import type { DrillSelection } from "./game/models";
+import { DiscordCard } from "./ui/DiscordCard";
+import { DiscordLink } from "./ui/DiscordLink";
 import { PhaseSelector } from "./ui/PhaseSelector";
 import { DEFAULT_DEBUG_SETTINGS, type DebugSettings } from "./game/config/debug";
 import { DebugPanel } from "./ui/DebugPanel";
@@ -130,6 +132,7 @@ export default function App() {
             <button type="button" onClick={() => setHomeControlsOpen(true)}>
               Controls
             </button>
+            <DiscordLink />
             {sessionTools}
           </div>
         </header>
@@ -213,6 +216,7 @@ export default function App() {
                   >
                     Start
                   </button>
+                  <DiscordCard />
                 </div>
                 <div className={styles.heroStage}>
                   <div className={styles.stagePlate}>
