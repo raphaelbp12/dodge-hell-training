@@ -1,0 +1,25 @@
+/* Blurple #5865F2 is the Discord colour the owner supplied (DC-V42-3). */
+.link {
+  --discord-blurple: #5865f2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 7px 14px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: var(--discord-blurple);
+  border: 1px solid var(--discord-blurple);
+  border-radius: 3px;
+}
+.link:hover {
+  color: #fff;
+  filter: brightness(1.1);
+}
+.symbol {
+  width: 20px;
+  height: auto;
+  flex: none;
+}
