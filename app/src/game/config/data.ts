@@ -78,6 +78,7 @@ export {
 } from "./validate/attack";
 export type {
   AuthoredCooldownRamp,
+  AuthoredCooldownStepRamp,
   AuthoredAttackCadence,
   AuthoredAttackMarks,
   AuthoredAttack,

@@ -117,6 +117,36 @@ export function validateEncounterConfig(config: EncounterConfig): void {
   if (!config.archetypes[config.primaryArchetypeId])
     throw new RangeError("primaryArchetypeId must name a defined archetype");
   for (const id of ids) validateArchetype(config, config.archetypes[id]);
+  validateOwnerAimedAttacksAreAttached(config);
+}
+
+/** Every attack scope of one archetype: each phase, then its sub-phases. */
+function attackScopes(archetype: EnemyArchetype) {
+  return archetype.phases.flatMap((phase) => [phase, ...(phase.subPhases ?? [])]);
+}
+
+/**
+ * An owner-aimed attack needs an owner, so its archetype must be spawned by
+ * some phase or sub-phase spawn; otherwise it would have nothing to aim at.
+ */
+function validateOwnerAimedAttacksAreAttached(config: EncounterConfig): void {
+  const spawned = new Set(
+    Object.values(config.archetypes).flatMap((archetype) =>
+      attackScopes(archetype).flatMap((scope) => (scope.spawns ?? []).map((spawn) => spawn.archetypeId)),
+    ),
+  );
+  for (const [id, archetype] of Object.entries(config.archetypes))
+    if (
+      !spawned.has(id) &&
+      attackScopes(archetype).some((scope) =>
+        scope.attacks.some((attack) =>
+          (attack.pattern.kind === "one-of" ? attack.pattern.patterns : [attack.pattern]).some(
+            (entry) => "aim" in entry && entry.aim === "owner",
+          ),
+        ),
+      )
+    )
+      throw new RangeError(`Archetype ${id} has an owner-aimed attack but is never spawned by an owner`);
 }
 
 /**
@@ -333,8 +363,9 @@ function validateArchetype(
       [phase, ...(phase.subPhases ?? [])].some((scope) =>
         scope.attacks.some(
           (attack) =>
-            (attack.pattern.kind === "spread" || attack.pattern.kind === "scatter") &&
-            attack.pattern.aim === "front",
+            (attack.pattern.kind === "one-of" ? attack.pattern.patterns : [attack.pattern]).some(
+              (entry) => "aim" in entry && entry.aim === "front",
+            ),
         ),
       ),
     )
