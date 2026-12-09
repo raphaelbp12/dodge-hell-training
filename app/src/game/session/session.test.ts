@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { ENCOUNTER_CONFIG } from "../config/encounter";
 import { createSimulation } from "../simulation/simulation";
 import type { DrillSelection, SimulationInput } from "../models";
-import type { ReplayFile } from "../replay/replay";
+import { validateReplayFile, type ReplayFile } from "../replay/replay";
 import { SessionController } from "./session";
 import { DEFAULT_DEBUG_SETTINGS, DEBUG_RULES_VERSION } from "../config/debug";
 
@@ -499,4 +499,55 @@ test("playback applies each recorded input at its exact fixed step whatever the 
   expect(single.ticksElapsed).toBe(script.length);
   expect(play(3)).toEqual(single);
   expect(play(5)).toEqual(single);
+});
+
+test("sub-step input changes record strictly increasing steps that validate", () => {
+  const live = running();
+  live.advance(10 * tick, idle);
+  live.advance(tick / 4, idle);
+  live.advance(tick / 4, east);
+  kill(live);
+  const parsed = JSON.parse(JSON.stringify(live.recording));
+  expect(() => validateReplayFile(parsed)).not.toThrow();
+});
+
+test("a replay matches the live run when live frame times vary", () => {
+  const frames = [0.02, 0.031, 0.007, 0.05];
+  const live = running();
+  const moves = [idle, east, { ...idle, north: true }, { ...idle, west: true }];
+  for (let frame = 0; frame < 600; frame++)
+    live.advance(frames[frame % 4]!, moves[Math.floor(frame / 50) % 4]!);
+  const liveTicks = live.simulation.ticksElapsed;
+  const liveHits = live.simulation.hitsTaken;
+  const livePosition = { ...live.simulation.player.positionTiles };
+  kill(live);
+  const recording = live.recording!;
+
+  const playback = replayOf(recording);
+  playback.start();
+  playback.advance(ENCOUNTER_CONFIG.session.startCountdownSeconds, idle);
+  // The replay is fed the very same irregular frames the live run saw.
+  for (let frame = 0; frame < 600; frame++)
+    playback.advance(frames[frame % 4]!, idle);
+  expect(playback.simulation.ticksElapsed).toBe(liveTicks);
+  expect(playback.simulation.hitsTaken).toBe(liveHits);
+  expect(playback.simulation.player.positionTiles).toEqual(livePosition);
+  expect(playback.simulation.elapsedSeconds).toBe(liveTicks * tick);
+});
+
+test("a replay's countdown rounding tolerance comes from the replay's own config", () => {
+  const live = running();
+  live.advance(tick, idle);
+  kill(live);
+  const other = {
+    ...ENCOUNTER_CONFIG,
+    session: { ...ENCOUNTER_CONFIG.session, startCountdownSeconds: 0 },
+  };
+  const playback = new SessionController(() => 0, {}, other, live.recording!);
+  playback.start();
+  playback.advance(
+    ENCOUNTER_CONFIG.session.startCountdownSeconds - 1e-15,
+    idle,
+  );
+  expect(playback.phase).toBe("playing");
 });
