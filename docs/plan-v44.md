@@ -60,13 +60,13 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 133 | Plain Square Floor For Loom | pending | none |
+| 133 | Plain Square Floor For Loom | complete | none |
 
 ## Phase 133: Plain Square Floor For Loom
 
-Status: pending.
+Status: complete. A square arena is now drawn as a plain square in the encounter scene, the tagger preview and the arena plate.
 
 Steps live in [phase 133](plan/phase-133.md).
 
-- Step 133.1 - Square Floor In The Encounter Scene: pending. Dependencies: none.
-- Step 133.2 - Square In The Tagger Preview And Arena Plate: pending. Dependencies: 133.1.
+- Step 133.1 - Square Floor In The Encounter Scene: complete. Dependencies: none.
+- Step 133.2 - Square In The Tagger Preview And Arena Plate: complete. Dependencies: 133.1.

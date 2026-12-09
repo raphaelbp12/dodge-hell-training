@@ -1,4 +1,4 @@
-import type { ArenaShape } from "../models";
+import { squareCornersTiles, type ArenaShape } from "../models";
 import { octagonStaircaseRows, type OctagonArenaShape } from "./arena-staircase";
 
 /** Half the width of the square that holds the whole arena, in tiles. */
@@ -24,4 +24,17 @@ export function octagonBoundaryPath(shape: OctagonArenaShape): string {
     [-row.halfWidthTiles, row.rowCenterTiles - 0.5],
   ]);
   return `M${[...right, ...left].map(([x, y]) => `${x} ${y}`).join("L")}Z`;
+}
+
+/** A square arena's boundary as an SVG path: the plain square, in tiles from the arena centre (the plate's group is already translated to it). */
+export function squareBoundaryPath(
+  shape: Extract<ArenaShape, { kind: "square" }>,
+): string {
+  const half = shape.halfWidthTiles;
+  const corners = squareCornersTiles({
+    ...shape,
+    centerTiles: { x: 0, y: 0 },
+    halfWidthTiles: half,
+  });
+  return `M${corners.map(({ x, y }) => `${x} ${y}`).join("L")}Z`;
 }
