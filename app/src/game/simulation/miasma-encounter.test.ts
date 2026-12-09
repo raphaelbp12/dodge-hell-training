@@ -4,16 +4,16 @@ import type { EnemyState, ShardState } from "../models";
 import { nextSeed } from "./random";
 import { advanceSimulation, createSimulation } from "./simulation";
 
-// Plan V45 phase 136, step 136.2: the real shipped Miasma data through the
-// fixed-step simulation. Expected values are written from the owned sheet
-// (docs/miasma-encounter.md v1) section by section; "step n" is the n-th
+// The real shipped Miasma data through the fixed-step simulation (v1: plan V45
+// phase 136, step 136.2). Expected values are written from the owned sheet
+// (docs/miasma-encounter.md v2) section by section; "step n" is the n-th
 // fixed update, at elapsed n/60 s. Headings: 0 east, 90 south, y points south.
 
 const idle = { north: false, south: false, east: false, west: false };
 const CONFIG = encounterConfigOf("miasma");
 const STEP = CONFIG.simulation.fixedStepSeconds;
-const CUBE = { x: -1.5, y: 0.5 };
-const PLAYER = { x: -12, y: 9 };
+const CUBE = { x: 0, y: 0 };
+const PLAYER = { x: -10.5, y: 8.5 };
 
 type Sim = ReturnType<typeof createSimulation>;
 
@@ -60,15 +60,15 @@ function newShards(state: Sim, count: number) {
   return found;
 }
 
-test("the opening is one cube, 24 portals and 9 guns: 33 minions, no health, the sheet's rules identity", () => {
-  expect(CONFIG.rulesVersion).toBe("miasma-paladin-v1");
+test("the opening is one cube, 24 green and 28 red portals: 52 minions, no health, the sheet's rules identity", () => {
+  expect(CONFIG.rulesVersion).toBe("miasma-paladin-v2");
   const state = start();
   expect(state.player.positionTiles).toEqual(PLAYER);
   tick(state);
   expect(of(state, "miasma-cube")).toHaveLength(1);
   expect(of(state, "miasma-portal")).toHaveLength(24);
-  expect(of(state, "miasma-gun")).toHaveLength(9);
-  expect(state.enemies.filter((e) => e.spawnedByEnemyId !== null)).toHaveLength(33);
+  expect(of(state, "miasma-red-portal")).toHaveLength(28);
+  expect(state.enemies.filter((e) => e.spawnedByEnemyId !== null)).toHaveLength(52);
   expect(of(state, "miasma-cube")[0].positionTiles).toEqual(CUBE);
   for (const enemy of state.enemies) expect(enemy.healthHp).toBeNull();
 });
@@ -107,7 +107,7 @@ test("a portal is still through step 100, runs a half leg to step 200, turns +90
   const first = () => of(state, "miasma-portal")[0];
   tick(state, 99);
   const home = { ...first().positionTiles };
-  expect(home).toEqual({ x: -1.5, y: 4 });
+  expect(home).toEqual({ x: 0, y: 3.5 });
   tick(state, 1);
   expect(first().positionTiles).toEqual(home);
   tick(state, 1);
@@ -142,6 +142,29 @@ test("a right-arm portal's first leg is its own non-integer initial distance, no
   tick(state, 199);
   const travelled = Math.hypot(far.positionTiles.x - start0.x, far.positionTiles.y - start0.y);
   expect(travelled).toBeCloseTo(Math.hypot(14, 0.5), 9);
+});
+
+test("the arena wall is exactly where the arms end: the far portals reach 14.5 tiles and are never pushed back", () => {
+  const state = start();
+  tick(state, 100);
+  const half = CONFIG.arena.shape.kind === "square" ? CONFIG.arena.shape.halfWidthTiles : Number.NaN;
+  // The far right-arm portal, still at its spawn offset (14, 0.5) at step 100.
+  const far = of(state, "miasma-portal")[11];
+  const home = { ...far.positionTiles };
+  expect(home).toEqual({ x: 14, y: 0.5 });
+  let reach = 0;
+  // One full 800-step loop.
+  for (let i = 0; i < 800; i++) {
+    tick(state);
+    for (const p of of(state, "miasma-portal")) reach = Math.max(reach, Math.abs(p.positionTiles.x), Math.abs(p.positionTiles.y));
+  }
+  // Its tilted square has corners such as (13.5, 14.5): the arms reach 14.5 tiles on each axis.
+  expect(reach).toBeCloseTo(14.5, 9);
+  // The wall is that reach plus the portal's 0.4-tile half-body: touching, never clamping.
+  expect(half).toBeCloseTo(14.5 + 0.4, 9);
+  // A clamped portal would end its loop short of home; this one returns exactly.
+  expect(far.positionTiles.x).toBeCloseTo(home.x, 9);
+  expect(far.positionTiles.y).toBeCloseTo(home.y, 9);
 });
 
 test("the cube's grey volleys are six arms at steps 1, 25, 131, 155 with -30 offset and -10 per cycle", () => {
@@ -195,7 +218,7 @@ test("the green shot has a player-aimed and a discretely jittered owner-aimed al
   expect([...offsets].sort((a, b) => a - b)).toEqual([-3, -2, -1, 0]);
 });
 
-test("random draws happen only for green shots: one-of, one offset draw if owner-aimed, then the cooldown", () => {
+test("random draws happen only for green shots (one-of, one offset draw if owner-aimed, then the cooldown) and red-portal cooldowns", () => {
   const state = start();
   tick(state, 59);
   expect(state.randomSeed).toBe(1);
@@ -207,11 +230,12 @@ test("random draws happen only for green shots: one-of, one offset draw if owner
     const toPlayer = bearing({ x: PLAYER.x - portal.positionTiles.x, y: PLAYER.y - portal.positionTiles.y });
     return Math.abs(mod(velocityBearing(shard) - toPlayer + 180) - 180) > 1e-6;
   }).length;
+  // Each of the 28 red portals also draws one cooldown for its spear and one for its blast at step 60.
   let seed = 1;
-  for (let i = 0; i < 24 * 2 + ownerAimed; i++) seed = nextSeed(seed);
+  for (let i = 0; i < 24 * 2 + ownerAimed + 28 * 2; i++) seed = nextSeed(seed);
   expect(state.randomSeed).toBe(seed);
-  // The blue ring at step 150, turns, cube rings and guns draw nothing: the next green is 120 steps away.
-  tick(state, 100);
+  // Cube rings draw nothing: the next green is 120 steps away and the next red blast 45 steps (0.75 s).
+  tick(state, 44);
   expect(state.randomSeed).toBe(seed);
 });
 
@@ -290,55 +314,55 @@ test("a blue shot reverses once at 0.75 s and expires at 1.5 s", () => {
   expect(find()).toBeUndefined();
 });
 
-test("eight guns start at step 1 and one at step 5; each pair fires every 40 steps on heading - 90 and heading", () => {
+test("at step 60 every red portal on the edge spears inward at the cube and starts a blast on itself", () => {
   const state = start();
   tick(state);
-  const guns = of(state, "miasma-gun").map((g) => ({ ...g, positionTiles: { ...g.positionTiles } }));
-  const headings = [90, 0, 0, 0, 0, 180, 180, 180, 180];
-  guns.forEach((gun, index) => sameBearing((gun.headingRadians * 180) / Math.PI, headings[index]));
-  const state2 = start();
-  const lasers = newShards(state2, 130).filter((e) => e.shard.projectileId === "miasma-laser");
-  const stepsOf = (index: number) => [...new Set(lasers.filter((e) => nearest(e.shard.positionTiles, guns) === guns[index]).map((e) => e.step))];
-  expect(stepsOf(0)).toEqual([5, 45, 85, 125]);
-  for (let index = 1; index < 9; index++) expect(stepsOf(index)).toEqual([1, 41, 81, 121]);
-  expect(lasers.filter((e) => e.step === 1)).toHaveLength(16);
-  expect(lasers.filter((e) => e.step === 5)).toHaveLength(2);
-  guns.forEach((gun, index) => {
-    const mine = lasers.filter((e) => e.step === (index === 0 ? 5 : 1) && nearest(e.shard.positionTiles, guns) === gun);
-    expect(mine).toHaveLength(2);
-    const wanted = [mod(headings[index] - 90), mod(headings[index])].sort((a, b) => a - b);
-    mine.map((e) => velocityBearing(e.shard)).sort((a, b) => a - b).forEach((value, i) => expect(value).toBeCloseTo(wanted[i], 6));
-  });
+  const reds = of(state, "miasma-red-portal").map((r) => ({ ...r, positionTiles: { ...r.positionTiles } }));
+  for (const red of reds) expect(Math.max(Math.abs(red.positionTiles.x), Math.abs(red.positionTiles.y))).toBeCloseTo(14.5, 9);
+  const spears = newShards(state, 59).filter((e) => e.shard.projectileId === "miasma-orange");
+  expect(spears).toHaveLength(28);
+  expect(new Set(spears.map((e) => e.step))).toEqual(new Set([60]));
+  for (const { shard } of spears) {
+    const red = nearest(shard.positionTiles, reds);
+    sameBearing(velocityBearing(shard), bearing({ x: CUBE.x - red.positionTiles.x, y: CUBE.y - red.positionTiles.y }));
+  }
+  const blasts = state.bombs.filter((b) => b.projectileId === "miasma-yellow-aoe");
+  expect(blasts).toHaveLength(28);
+  for (const blast of blasts) {
+    const red = nearest(blast.detonationTargetTiles, reds);
+    expect(blast.detonationTargetTiles.x).toBeCloseTo(red.positionTiles.x, 9);
+    expect(blast.detonationTargetTiles.y).toBeCloseTo(red.positionTiles.y, 9);
+  }
 });
 
-test("grey, green, blue and laser shots expire by their configured range or lifetime", () => {
+test("grey, green and orange shots expire by their configured range", () => {
   const state = start();
   tick(state, 1);
   const grey = shardsOf(state, "miasma-grey")[0];
-  const laser = shardsOf(state, "miasma-laser")[0];
   tick(state, 59);
   const green = shardsOf(state, "miasma-green")[0];
+  const orange = shardsOf(state, "miasma-orange")[0];
   const alive = (id: number) => state.shards.some((s) => s.id === id);
-  // 15 tiles at 3 tiles/s and 75 tiles at 15 tiles/s are both 5 s = 300 steps.
-  // Shots made at step 1 are 299 steps old at step 300 and 300 at step 301.
-  tick(state, 240);
-  expect([grey.id, laser.id, green.id].map(alive)).toEqual([true, true, true]);
-  tick(state, 2);
-  expect(alive(grey.id)).toBe(false);
-  expect(alive(laser.id)).toBe(false);
-  expect(alive(green.id)).toBe(true);
-  // The green shot was made at step 60: 299 steps old at step 359, 300 at step 360.
-  tick(state, 57);
-  expect(alive(green.id)).toBe(true);
-  tick(state, 1);
-  expect(alive(green.id)).toBe(false);
+  const aliveAt = (step: number) => {
+    tick(state, step - state.ticksElapsed);
+    return [grey, green, orange].map((s) => alive(s.id));
+  };
+  // A shot made at step n with a lifetime of L steps is alive at step n + L - 1 and gone at n + L.
+  // Orange: 7 tiles at 2 tiles/s = 210 steps from 60. Grey: 21 at 3 = 420 from 1. Green: 45 at 3 = 900 from 60.
+  expect(aliveAt(269)).toEqual([true, true, true]);
+  expect(aliveAt(270)).toEqual([true, true, false]);
+  expect(aliveAt(420)).toEqual([true, true, false]);
+  expect(aliveAt(421)).toEqual([false, true, false]);
+  expect(aliveAt(959)).toEqual([false, true, false]);
+  expect(aliveAt(960)).toEqual([false, false, false]);
 });
 
-test.each(["miasma-grey", "miasma-green", "miasma-blue", "miasma-laser"])(
+test.each(["miasma-grey", "miasma-green", "miasma-blue", "miasma-orange"])(
   "a %s shot hurts the player once, then persists without hurting again",
   (projectileId) => {
     const state = start(5, false);
-    // Find a moment where one shot of this type is alone, aged 20 steps, and put the player on it.
+    const reds = () => of(state, "miasma-red-portal");
+    // Find a moment where one shot of this type is alone, aged 30 steps, out of every red blast's reach, and put the player on it.
     let target: ShardState | undefined;
     for (let i = 0; i < 400 && !target; i++) {
       tick(state);
@@ -347,6 +371,7 @@ test.each(["miasma-grey", "miasma-green", "miasma-blue", "miasma-laser"])(
         (s) =>
           s.projectileId === projectileId &&
           s.ageSeconds > 30 * STEP &&
+          reds().every((r) => Math.hypot(r.positionTiles.x - s.positionTiles.x, r.positionTiles.y - s.positionTiles.y) > 2.6) &&
           state.shards.every((o) => o === s || Math.hypot(o.positionTiles.x - s.positionTiles.x, o.positionTiles.y - s.positionTiles.y) > 1.2),
       );
     }
@@ -452,7 +477,7 @@ test("a ramp event never moves a pending shot: pending times recorded before eac
   expect(pendingChecked).toBeGreaterThan(1000);
 });
 
-test("the same seed and inputs reproduce the same run; a new seed changes only green-shot choices", () => {
+test("the same seed and inputs reproduce the same run; a new seed changes only green-shot choices and red-portal timing", () => {
   const a = start(3);
   const b = start(3);
   const c = start(4);
@@ -463,9 +488,10 @@ test("the same seed and inputs reproduce the same run; a new seed changes only g
   expect(JSON.stringify(a.shards)).toBe(JSON.stringify(b.shards));
   expect(a.randomSeed).toBe(b.randomSeed);
   expect(a.randomSeed).not.toBe(c.randomSeed);
+  const seeded = new Set(["miasma-green", "miasma-orange"]);
   const shape = (state: Sim) =>
-    JSON.stringify(state.shards.filter((s) => s.projectileId !== "miasma-green").map((s) => ({ ...s, id: 0 })));
-  const withoutGreen = (state: Sim) => state.shards.filter((s) => s.projectileId !== "miasma-green").length;
+    JSON.stringify(state.shards.filter((s) => !seeded.has(s.projectileId)).map((s) => ({ ...s, id: 0 })));
+  const withoutGreen = (state: Sim) => state.shards.filter((s) => !seeded.has(s.projectileId)).length;
   expect(withoutGreen(c)).toBe(withoutGreen(a));
   expect(JSON.stringify(c.enemies.map((e) => [e.archetypeId, e.positionTiles, e.headingRadians]))).toBe(
     JSON.stringify(a.enemies.map((e) => [e.archetypeId, e.positionTiles, e.headingRadians])),
@@ -496,12 +522,12 @@ test("the attempt is endless until the player dies, then reports elapsed seconds
   expect(of(state, "miasma-cube")).toHaveLength(1);
 
   const mortal = start(1, false);
-  // In front of the first row of guns: lasers fly east along y = 13.5, 14.5, 15.5 and 16.5.
-  mortal.player.positionTiles = { x: -12, y: 13.5 };
+  // Beside the bottom-left red portal at (-87/7, 14.5): inside its 2-tile blast, which ignores defence.
+  mortal.player.positionTiles = { x: -12.4, y: 14 };
   let steps = 0;
   while (mortal.phase === "playing" && steps < 1200) {
     tick(mortal);
-    mortal.player.positionTiles = { x: -12, y: 13.5 };
+    mortal.player.positionTiles = { x: -12.4, y: 14 };
     steps++;
   }
   expect(mortal.phase).toBe("ended");
