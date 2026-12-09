@@ -557,6 +557,56 @@ Rules for this register:
 
 **Fidelity gap this leaves.** None; Loom claims no fidelity. Its difficulty is untested until then.
 
+### D56 - General Encounter Extraction Toolchain
+
+**What.** Shared tooling that inventories rooms, traces object lifecycles, converts units and generates neutral encounter value sheets.
+
+**Why deferred.** Plan V45 (DC-V45-5) uses a documented checklist, existing read-only tools and independent checking for the first encounter. A general framework would be speculative until a second extraction shows which repeated steps deserve automation.
+
+**Blocked on.** A second completed encounter extraction and a comparison of its repeated manual work and errors.
+
+**Fidelity gap this leaves.** None to an extracted encounter, but future extraction remains manual and requires disciplined independent checking.
+
+### D57 - Miasma Decorative Presentation
+
+**What.** Decorative planet/parallax behaviour, portal tails, sprite-state animation and encounter music.
+
+**Why deferred.** Plan V45 (DC-V45-2) implements only fight-local gameplay and reuses simple project-owned visuals. These features do not change dodging and would add a separate art/audio project.
+
+**Blocked on.** A user request for Miasma's presentation beyond the current simple renderer.
+
+**Fidelity gap this leaves.** The fight mechanics are present, but the room does not reproduce its decorative look or sound.
+
+### D58 - Alternate Miasma Player Combat Scale
+
+**What.** An encounter-specific 20-HP player profile, 5.25-tile/s base movement and raw projectile damage instead of normalized Paladin damage.
+
+**Why deferred.** Plan V45 (DC-V45-7) keeps the existing Paladin rules and normalizes damage to avoid a second player-combat system.
+
+**Blocked on.** A user decision that encounter-specific player movement and combat rules are required.
+
+**Fidelity gap this leaves.** Projectile geometry and cadence are preserved, but movement and damage pressure follow the Paladin rather than the alternate 20-HP profile.
+
+### D59 - Exact Miasma Collision Geometry
+
+**What.** Numeric entity/projectile origins and collision masks replacing the authored body dimensions in the Miasma value sheet.
+
+**Why deferred.** Plan V45 (DC-V45-11) permits clearly disclosed placeholders where geometry was not extracted. Existing body outlines are sufficient for the fight-only trainer.
+
+**Blocked on.** Numeric collision-geometry extraction and user approval of the resulting gameplay-data change.
+
+**Fidelity gap this leaves.** Attack trajectories are specified, but hitbox dimensions are authored approximations rather than extracted masks.
+
+### D60 - Miasma Destroy-On-Hit Projectiles
+
+**What.** A projectile policy that removes a Miasma shot immediately after its accepted player hit.
+
+**Why deferred.** Plan V45 (DC-V45-16) explicitly retains the existing persistent `once-per-shard` behaviour and adds no collision-despawn path.
+
+**Blocked on.** Explicit user approval of a generic destroy-on-hit gameplay rule and its rules-version changes.
+
+**Fidelity gap this leaves.** A shot can damage only once, as required by the trainer, but it remains visible until its authored expiration instead of disappearing on impact.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.
