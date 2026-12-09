@@ -150,6 +150,7 @@ export function applyWeaponDamage(
   stepSeconds: number,
   events: SimulationEvent[],
 ): void {
+  // Stryker disable next-line all: equivalent, the next line returns for null and undefined too, because Number.isFinite is false for any non-number.
   if (aimRadians === null || aimRadians === undefined) return;
   if (!Number.isFinite(aimRadians)) return;
   const { weapon } = state.config.player;

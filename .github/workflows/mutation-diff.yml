@@ -62,9 +62,25 @@ jobs:
       - name: Install dependencies
         if: ${{ steps.changes.outputs.app == 'true' }}
         run: npm ci
+      - name: Restore incremental file
+        if: ${{ steps.changes.outputs.app == 'true' }}
+        uses: actions/cache/restore@v6
+        with:
+          path: app/reports/mutation/stryker-incremental.json
+          key: mutation-diff-incremental-${{ github.head_ref }}-${{ github.run_id }}
+          restore-keys: |
+            mutation-diff-incremental-${{ github.head_ref }}-
       - name: Run mutation tests on changed files
         if: ${{ steps.changes.outputs.app == 'true' }}
         run: npm run test:mutation:diff
+      # Saved whenever Stryker wrote the file, so a run cut off at its budget
+      # keeps its progress.
+      - name: Save incremental file
+        if: ${{ always() && steps.changes.outputs.app == 'true' && hashFiles('app/reports/mutation/stryker-incremental.json') != '' }}
+        uses: actions/cache/save@v6
+        with:
+          path: app/reports/mutation/stryker-incremental.json
+          key: mutation-diff-incremental-${{ github.head_ref }}-${{ github.run_id }}
       # The incremental file stands in for the report when the run was
       # interrupted at its time budget (DIFF_BUDGET_MINUTES).
       - name: Summarize

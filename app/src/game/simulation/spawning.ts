@@ -25,6 +25,7 @@ export function resolveSpawnPosition(
   const awayBearing =
     distanceTiles === 0
       ? nextUnitRandom(state) * fullTurnRadians
+      // Stryker disable next-line ArithmeticOperator: equivalent, a bearing of -pi and one of +pi differ by a full turn and give the same ring point.
       : Math.atan2(offsetY, offsetX) + Math.PI;
   const bearing =
     awayBearing + state.enemies.length * spawns.goldenAngleRadians;
@@ -78,6 +79,7 @@ export function updateSpawns(state: SimulationState): void {
   // `null` means the opening spawn (schedule index 0) is never repeated (K10).
   if (everySeconds === null) return;
   const toleranceSeconds =
+    // Stryker disable next-line MethodExpression: equivalent: elapsed and due differ by less than 16 ulp when the tolerance decides, so max and min give the same tolerance to within a float step no time can represent; any larger gap decides the comparison alone.
     Math.max(state.elapsedSeconds, state.nextSpawnSeconds) *
     Number.EPSILON *
     16;

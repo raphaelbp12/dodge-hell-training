@@ -16,6 +16,12 @@ In `.github/workflows/mutation-diff.yml` (DC-V43-5), copy the pattern of the cac
 
 **Acceptance:** the workflow is valid; the two steps exist with the keys above; `docs/quality-gates.md` has the sentence; no other line of the workflow changes. On the phase's own pull request, record whether a second run restored the file (log line `Cache restored`) and whether Stryker reported an incremental file found.
 
+**Execution and verification**
+
+- Changed: `.github/workflows/mutation-diff.yml` gained "Restore incremental file" (`actions/cache/restore@v6`) before the run and "Save incremental file" (`actions/cache/save@v6`, `always() && hashFiles(...) != ''`) after it, with the keys and `restore-keys` above and the `steps.changes.outputs.app == 'true'` condition; `docs/quality-gates.md` has the sentence.
+- Checks: the workflow parsed as YAML (python `yaml`; `actionlint` is not installed) and lists both steps in order. The cache-restore log lines are not yet available: they need the phase's own pull-request run.
+- Status stays `pending`: the last acceptance sentence needs that run.
+
 ### Step 132.2 - Cover The Two Blocking Lines In `attacks.ts`
 
 Status: pending. Dependencies: none.
@@ -27,6 +33,12 @@ Lines `attacks.ts:115` (BlockStatement) and `:116` (ArithmeticOperator) are the 
 **Focused checks:** failing-first (before the test, `npm run test:mutation:diff -- src/game/simulation/attacks.ts` lists the two lines as not covered; after it they are covered and the `+` to `-` mutant on line 116 is killed). Use the project's existing helpers for building a state and stepping the simulation; do not add a framework.
 
 **Acceptance:** the two lines are covered and the mutant on line 116 is killed; `npx tsc -b` passes; the focused test file passes.
+
+**Execution and verification**
+
+- Changed: `app/src/game/simulation/attacks.mutation-kill.test.ts` (two tests, a cooldown list and a ramp, each with 2 to 3 shots per burst).
+- Checks: focused file passes; `npx tsc -b` passes. Failing-first was shown by hand, not by Stryker: with the line 116 `+` turned to `-`, with the line 115 block replaced by `false`, the tests fail (3 of 8 each). A local `test:mutation:diff` over the four modules ran 9m50s at 2% (about 4 h projected), so it was cut off; the verifier run is still owed.
+- Status stays `pending` until the mutation-diff run lists the lines as covered.
 
 ### Step 132.3 - Kill The Other `attacks.ts` Survivors
 
@@ -46,6 +58,13 @@ Cover these undetected mutants, one test or one extra assertion each where behav
 
 **Acceptance:** `npm run test:mutation:diff -- src/game/simulation/attacks.ts` lists none of the log's `attacks.ts` lines as undetected; `npx tsc -b` passes.
 
+**Execution and verification**
+
+- Changed: six more tests in `attacks.mutation-kill.test.ts` (:43 marks, :71 fixed versus variable path, :88/:89 and :107 to :114 tolerance and index arithmetic with a non-zero epoch, delay and `volleysAtEpoch`, :129 ramp, :187 scatter draws). Two `Stryker disable next-line MethodExpression` comments in `attacks.ts` (DC-V43-4): `Math.max` to `Math.min` of the tolerance cannot change an outcome, because the two differ only for a gap under about 1e-29 of the time, which no double represents.
+- Checks: 14 hand-applied mutants (operators, conditionals, removed `?.`) each fail the file. Focused simulation folder: 39 files, 752 tests pass; `npx tsc -b` passes.
+- :187 repair after critic FAIL: added the one-draw case (a one-shot scatter draws exactly one number). Hand-applied `<=` and `false` each fail the file (one-draw and three-draw cases); the file passes restored. The `>= 0` and `true` mutants differ only at zero draws (`[]` for `undefined`), which every reader of `drawnUnitRandoms` treats alike, so they are equivalent and a `Stryker disable next-line all` comment (DC-V43-4) carries that reason; it also covers `<=`/`false`, which the tests kill by hand check only.
+- The log's line list could not be fetched (`gh run view --log` failed with a blob-storage connection error), so lines come from this file. Status stays `pending` until the mutation-diff run.
+
 ### Step 132.4 - Kill The `combat.ts` And `movement.ts` Survivors
 
 Status: pending. Dependencies: none.
@@ -60,6 +79,12 @@ Status: pending. Dependencies: none.
 
 **Acceptance:** `npm run test:mutation:diff -- src/game/simulation/combat.ts src/game/simulation/movement.ts` lists none of the log's lines of these two files as undetected; `npx tsc -b` passes.
 
+**Execution and verification**
+
+- Changed: `combat.mutation-kill.test.ts` (shard and bomb kept untouched in a `cleared` or `ended` run; a primary enemy of an archetype with no `health` at zero HP clears the run); two tests appended to `square-orbit.test.ts` (off-origin centre; a heading with equal forward and backward along the side). `combat.ts:153` carries `Stryker disable next-line all` (DC-V43-4): line 154's `Number.isFinite` already returns for null and undefined, and the null and undefined cases were already tested in `weapon-damage.test.ts`.
+- Checks: hand-applied mutants on :98, :113 to :114, :187 and movement :109, :110, :127 each fail their file. `npx tsc -b` passes. The mutation-diff run is owed.
+- Status stays `pending`.
+
 ### Step 132.5 - Kill The `spawning.ts` Survivors
 
 Status: pending. Dependencies: none.
@@ -70,4 +95,12 @@ Status: pending. Dependencies: none.
 
 **Focused checks:** each listed mutant is killed or carries a reasoned disable comment.
 
-**Acceptance:** `npm run test:mutation:diff -- src/game/simulation/spawning.ts` lists none of the log's lines as undetected. At the end of the phase run the `verifier` once for all four modules in batches under the 2,000-line limit, then `npm run verify` from `app/`, and record both in this file. The phase's pull request is expected to pass `Mutation Of Changed Files`, with its two cache steps visible in the log.
+**Acceptance:** `npm run test:mutation:diff -- src/game/simulation/spawning.ts` lists none of the log's lines as undetected.
+
+**Execution and verification**
+
+- Changed: `spawning.mutation-kill.test.ts` (spawns on all four sides of the player, repositioning a primary among a minion, no primary, and the due-now, epsilon and clearly-ahead spawn times, including 0 and 0). `spawning.ts` carries two disable comments (DC-V43-4): `MethodExpression` on the tolerance `Math.max`, as in step 132.3, and `ArithmeticOperator` on `+ Math.PI` (:28), where `-` gives a bearing a full turn away and the same ring point.
+- Checks: hand-applied mutants on :28 (`*`), :61, :63, :81 and :84 each fail the file. `npx tsc -b` passes. The mutation-diff run is owed.
+- Status stays `pending`.
+
+At the end of the phase run the `verifier` once for all four modules in batches under the 2,000-line limit, then `npm run verify` from `app/`, and record both in this file. The phase's pull request is expected to pass `Mutation Of Changed Files`, with its two cache steps visible in the log.
