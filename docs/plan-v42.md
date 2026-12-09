@@ -66,12 +66,14 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 131 | Discord Link On Home And In The README | pending | none |
+| 131 | Discord Link On Home And In The README | complete | none |
 
 ## Phase 131: Discord Link On Home And In The README
 
+Status: complete. Outcome: the Home header, a Home card and the README link to the Discord invitation; `npm run verify`, e2e and a look at the running app were not run.
+
 Steps live in [phase 131](plan/phase-131.md).
 
-- Step 131.1 - The Discord Button On Home: pending. Dependencies: none.
-- Step 131.2 - The Home Card: pending. Dependencies: 131.1.
-- Step 131.3 - The README Link: pending. Dependencies: none.
+- Step 131.1 - The Discord Button On Home: complete. Dependencies: none.
+- Step 131.2 - The Home Card: complete. Dependencies: 131.1.
+- Step 131.3 - The README Link: complete. Dependencies: none.

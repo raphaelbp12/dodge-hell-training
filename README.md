@@ -2,6 +2,8 @@
 
 A pure-frontend bullet-hell practice game targeting repeated survival training against the Crystal Worm Child Head from Realm of the Mad God.
 
+[Join our Discord to report bugs and send suggestions](https://discord.gg/9eyDU3tEYE)
+
 This project is heavily inspired by the idea behind [Just Dodge](https://store.steampowered.com/app/2181800/Just_Dodge_LOL/), a dodge-training game on Steam. We study its code ([extraction guide](docs/just-dodge/extraction.md)) to learn how to organize levels, monsters and attacks better.
 
 ## Current State
