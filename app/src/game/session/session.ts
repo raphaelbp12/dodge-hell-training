@@ -1,4 +1,8 @@
-import { ENCOUNTER_CONFIG, type EncounterConfig } from "../config/encounter";
+import {
+  ENCOUNTER_CONFIG,
+  ENCOUNTER_CONFIGS,
+  type EncounterConfig,
+} from "../config/encounter";
 import { assertNonnegative } from "../config/stats";
 import type {
   AcceptedHit,
@@ -17,6 +21,7 @@ import {
   createSimulation,
   setDebugSettings,
 } from "../simulation/simulation";
+import { ReplayRecorder, type ReplayFile } from "../replay/replay";
 import { arbitrarySeed } from "../simulation/random";
 import {
   DEFAULT_DEBUG_SETTINGS,
@@ -32,12 +37,28 @@ export type AttemptResult = Readonly<{
   outcome: "death" | "cleared";
 }>;
 
+/**
+ * Chooses the input for the fixed step an advance starts at. Live play passes
+ * the player's input through; a replay player will substitute its own.
+ */
+export type InputSource = (
+  step: number,
+  liveInput: SimulationInput,
+) => SimulationInput;
+
+const liveInputSource: InputSource = (_step, liveInput) => liveInput;
+
 export class SessionController {
   phase: SessionPhase = "home";
   simulation: SimulationState;
   countdownRemainingSeconds = 0;
   attemptId = 0;
   result: AttemptResult | null = null;
+  /** The latest ended attempt's recording; kept in memory only (D-46-2). */
+  recording: ReplayFile | null = null;
+  inputSource: InputSource = liveInputSource;
+  private recorder = new ReplayRecorder();
+  private attemptSeed = 0;
   private readonly config: EncounterConfig;
   private readonly countdownRoundingToleranceSeconds: number;
   private phaseBeforePause: "countdown" | "playing" = "playing";
@@ -106,14 +127,17 @@ export class SessionController {
   }
 
   private initialize(countdownSeconds: number): void {
+    this.attemptSeed = this.nextSeed();
     this.simulation = createSimulation(
       this.config,
-      this.nextSeed(),
+      this.attemptSeed,
       this.drillOptions,
     );
     setDebugSettings(this.simulation, this.debugSettings);
     this.attemptId++;
     this.result = null;
+    this.recording = null;
+    this.recorder = new ReplayRecorder();
     this.countdownRemainingSeconds = countdownSeconds;
     this.phase = countdownSeconds > 0 ? "countdown" : "playing";
   }
@@ -161,7 +185,13 @@ export class SessionController {
       if (elapsedSeconds <= this.countdownRoundingToleranceSeconds) return null;
     }
     if (this.phase !== "playing") return null;
-    const advance = advanceSimulation(this.simulation, elapsedSeconds, input);
+    const stepInput = this.inputSource(this.simulation.ticksElapsed, input);
+    this.recorder.observe(this.simulation.ticksElapsed, stepInput);
+    const advance = advanceSimulation(
+      this.simulation,
+      elapsedSeconds,
+      stepInput,
+    );
     for (const hit of advance.acceptedHits) onHit?.(hit);
     for (const event of advance.detonations) onDetonation?.(event);
     onEvents?.(advance.events);
@@ -178,6 +208,30 @@ export class SessionController {
       hitsTaken: this.simulation.hitsTaken,
       outcome: this.simulation.phase === "cleared" ? "cleared" : "death",
     });
+    this.recording = this.buildRecording();
     return this.result;
+  }
+
+  /**
+   * A drill or a config outside the shipped encounters cannot be replayed from
+   * a seed and the file's fields alone, so it records nothing.
+   */
+  private buildRecording(): ReplayFile | null {
+    const encounterId = Object.keys(ENCOUNTER_CONFIGS).find(
+      (id) => ENCOUNTER_CONFIGS[id] === this.config,
+    );
+    const { drill, startPhaseIndex } = this.drillOptions;
+    if (encounterId === undefined || drill || startPhaseIndex !== undefined)
+      return null;
+    return {
+      formatVersion: 1,
+      rulesVersion: this.simulation.rulesVersion,
+      encounterId,
+      seed: this.attemptSeed,
+      fixedStepSeconds: this.config.simulation.fixedStepSeconds,
+      durationSteps: this.simulation.ticksElapsed,
+      hitsTaken: this.simulation.hitsTaken,
+      inputs: this.recorder.inputs.slice(),
+    };
   }
 }

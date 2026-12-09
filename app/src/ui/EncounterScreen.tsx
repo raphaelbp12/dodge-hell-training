@@ -17,6 +17,7 @@ import { DEBUG_RULES_VERSION, type DebugSettings } from "../game/config/debug";
 import { PhaseSelector } from "./PhaseSelector";
 import { ControlsDialog } from "./ControlsDialog";
 import { ResultsPanel } from "./ResultsPanel";
+import type { ReplayFile } from "../game/replay/replay";
 import { SessionRail } from "./SessionRail";
 import type { LadderPhase } from "./PhaseLadder";
 import styles from "../App.module.css";
@@ -96,6 +97,7 @@ export function EncounterScreen({
   const runtime = encounterHandle;
   const [controlsOpen, setControlsOpen] = useState(false);
   const [phaseOpen, setPhaseOpen] = useState(false);
+  const [replay, setReplay] = useState<ReplayFile | null>(null);
   const initialMuted = useRef(muted);
   const initialDebugSettings = useRef(debugSettings);
   // The launch selection is fixed for this runtime; live Apply updates the
@@ -185,7 +187,8 @@ export function EncounterScreen({
           zoomPreference.current = zoom;
           zoomStorage.set(zoom);
         },
-        onResult: (result) => {
+        onResult: (result, recording) => {
+          if (active) setReplay(recording ?? null);
           if (result.rulesVersion === DEBUG_RULES_VERSION) return;
           if (!active || recordedAttempts.has(result.attemptId)) return;
           recordedAttempts.add(result.attemptId);
@@ -304,6 +307,7 @@ export function EncounterScreen({
               displayName={displayName}
               historySnapshot={historySnapshot}
               heading={resultHeading}
+              replay={replay}
               onRetry={() => runtime.current?.retry()}
               onHome={onHome}
             />
