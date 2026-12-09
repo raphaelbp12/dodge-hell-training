@@ -36,6 +36,8 @@ import { emptyStudy } from "./studyMigrate";
  */
 
 const MONSTER_IDS = Object.keys(AUTHORED_MONSTER_FILES);
+/** The catalog is shared, so it loads under the largest cap any shipped encounter allows. */
+const CATALOG_CAP = Math.max(...Object.values(ENCOUNTER_CONFIGS).map((entry) => entry.maxConcurrentMinions));
 const STEP_SECONDS = AUTHORED_ENCOUNTER_DATA.simulation.fixedStepSeconds;
 const APPEARANCE_IDS = new Set(Object.keys(AUTHORED_APPEARANCES.appearances));
 const PROJECTILE_IDS = new Set(Object.keys(AUTHORED_PROJECTILES));
@@ -72,7 +74,7 @@ describe("an unedited export reproduces the shipped monster file", () => {
       validateArchetypes(
         { archetypes: { ...AUTHORED_MONSTER_FILES, [archetypeId]: JSON.parse(result.value) } },
         PROJECTILE_IDS,
-        configFor(archetypeId).maxConcurrentMinions,
+        CATALOG_CAP,
       ),
     ).not.toThrow();
   });
@@ -216,7 +218,7 @@ describe("any export the editor produces is valid game data or is refused", () =
           validateArchetypes(
             { archetypes: { ...AUTHORED_MONSTER_FILES, [archetypeId]: JSON.parse(result.value) } },
             new Set([...PROJECTILE_IDS, ...Object.keys(variants)]),
-            config.maxConcurrentMinions,
+            CATALOG_CAP,
           ),
         ).not.toThrow();
         // Every exported attack still sits in a segment of the file.

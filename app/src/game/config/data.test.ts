@@ -55,7 +55,7 @@ test("the projectile catalog contains the shipped crystal worm shard", () => {
 
 test("the appearance catalog covers 22 families with 10 templates at 9.0 pixels per tile", () => {
   expect(AUTHORED_APPEARANCES.pixelsPerTile).toBe(9.0);
-  expect(Object.keys(AUTHORED_APPEARANCES.appearances)).toHaveLength(22);
+  expect(Object.keys(AUTHORED_APPEARANCES.appearances)).toHaveLength(26);
   expect(Object.keys(AUTHORED_APPEARANCES.templates)).toHaveLength(10);
 });
 
@@ -68,7 +68,7 @@ test("sourceUpscale defaults to 1 when absent and is set on the three hive appea
 
 test("every Killer Bee Queen projectile names an appearance, and the Crystal Worm keeps its body", () => {
   const queenIds = Object.keys(AUTHORED_PROJECTILES).filter(
-    (id) => id !== "crystal-worm-child-shard" && !id.startsWith("loom-"),
+    (id) => id !== "crystal-worm-child-shard" && !id.startsWith("loom-") && !id.startsWith("miasma-"),
   );
   expect(queenIds).toHaveLength(44);
   for (const id of queenIds) {
@@ -230,11 +230,19 @@ function arenasWith(edit: (nest: Json) => void) {
   return () => validateArenaMap(data);
 }
 
+// The archetypes are shared, so they validate against the largest per-encounter cap (Miasma, 33),
+// as `AUTHORED_ARCHETYPES` does.
+const ARCHETYPE_CAP = Math.max(
+  ...Object.values(encounterData.encounters).map(
+    (entry) => (entry as { maxConcurrentMinions?: number }).maxConcurrentMinions ?? 0,
+  ),
+);
+
 function archetypesWith(edit: (files: Json) => void) {
   const files = clone(AUTHORED_MONSTER_FILES) as Json;
   edit(files);
   return () =>
-    validateArchetypes({ archetypes: files }, new Set(Object.keys(AUTHORED_PROJECTILES)), 12);
+    validateArchetypes({ archetypes: files }, new Set(Object.keys(AUTHORED_PROJECTILES)), ARCHETYPE_CAP);
 }
 
 const NEST = "enemies.archetypes.killer-bee-nest-red";
@@ -319,7 +327,7 @@ test.each([
   ],
   [
     "more spawned minions than the encounter allows",
-    archetypesWith((f) => (f["killer-bee-nest-red"].phases[0].spawns[0].count = 13)),
+    archetypesWith((f) => (f["killer-bee-nest-red"].phases[0].spawns[0].count = ARCHETYPE_CAP + 1)),
     rejection(`${NEST}.phases[0].spawns[0].count`, "must not exceed encounter.maxConcurrentMinions"),
   ],
   [
