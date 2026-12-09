@@ -83,14 +83,6 @@ Rules for this register:
 
 **Blocked on.** D01.
 
-### D08 - Seeded Replay In Attempt History
-
-**What.** Recording the simulation seed in `AttemptRecord` so an attempt can be replayed exactly.
-
-**Why deferred.** Decision G13 in [the v4 archive](implementation-plan-v4.md) deliberately left the seed out of the record: attempts stay non-reproducible across runs and no storage schema change was needed. The `?seed=` URL parameter already covers deliberate reproduction during development.
-
-**Blocked on.** A real demand for replay. Promoting it is a storage schema change and needs a migration decision.
-
 ### D09 - Outstanding Principles Review Findings
 
 **What.** From [the principles review](../principles-review.md), recorded unfixed at the end of phase 18: **F4** the `EncounterScene` responsibility split; **F5** the simulation's remaining global `ENCOUNTER_CONFIG` reads in `advanceSimulation` and `constrainToArena`; **F6** test-only `inspect()` instrumentation and `HitAudio` counters shipping in the production bundle; **F8** the palette duplicated between CSS strings and Phaser numbers plus the unused `index.css` token system; **F9** the duplicated storage load/degrade protocol.

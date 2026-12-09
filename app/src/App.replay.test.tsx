@@ -1,0 +1,151 @@
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import App from "./App";
+import type { EncounterView } from "./game/phaser/encounter";
+import { encounterConfigOf } from "./game/config/encounter";
+import type { AttemptResult } from "./game/session/session";
+import { HISTORY_STORAGE_KEY } from "./storage/attempts";
+
+const adapter = vi.hoisted(() => ({
+  active: 0,
+  created: 0,
+  replay: undefined as unknown,
+  onResult: null as null | ((result: AttemptResult) => void),
+}));
+
+vi.mock("./game/phaser/encounter", () => ({
+  createEncounter: (
+    host: HTMLElement,
+    _publish: (view: EncounterView) => void,
+    options: { replay?: unknown; onResult?: (result: AttemptResult) => void },
+  ) => {
+    adapter.created++;
+    adapter.active++;
+    adapter.replay = options.replay;
+    adapter.onResult = options.onResult ?? null;
+    const canvas = document.createElement("canvas");
+    host.append(canvas);
+    const noop = () => {};
+    return {
+      resume: noop,
+      retry: noop,
+      pause: noop,
+      applyDrill: noop,
+      advanceSubPhase: noop,
+      setMuted: noop,
+      setControlsOpen: noop,
+      setDebugSettings: noop,
+      destroy: () => {
+        adapter.active--;
+        canvas.remove();
+      },
+    };
+  },
+}));
+
+beforeEach(() => {
+  localStorage.clear();
+  adapter.active = 0;
+  adapter.created = 0;
+  adapter.replay = undefined;
+});
+
+afterEach(() => {
+  window.history.pushState({}, "", "/");
+});
+
+const replayJson = (overrides: Record<string, unknown> = {}) =>
+  JSON.stringify({
+    formatVersion: 1,
+    rulesVersion: encounterConfigOf("crystal-worm").rulesVersion,
+    encounterId: "crystal-worm",
+    seed: 42,
+    fixedStepSeconds: 1 / 60,
+    durationSteps: 10,
+    hitsTaken: 0,
+    inputs: [],
+    ...overrides,
+  });
+
+const pickReplay = (content: string) =>
+  userEvent
+    .setup()
+    .upload(
+      screen.getByLabelText("Load replay"),
+      new File([content], "run.json", { type: "application/json" }),
+    );
+
+test("a valid replay file starts playback of its encounter with only Stop", async () => {
+  render(<App />);
+  await pickReplay(replayJson());
+  expect(await screen.findByRole("button", { name: "Stop" })).toBeVisible();
+  expect(adapter.active).toBe(1);
+  expect(adapter.replay).toMatchObject({
+    seed: 42,
+    encounterId: "crystal-worm",
+  });
+  expect(
+    screen.getByRole("heading", { name: "Crystal Worm", level: 1 }),
+  ).toBeVisible();
+  for (const name of ["Retry", "Phases", "Resume", "Home"])
+    expect(screen.queryByRole("button", { name })).not.toBeInTheDocument();
+  expect(screen.queryByText(/rules version/i)).not.toBeInTheDocument();
+});
+
+test("an invalid replay file shows the validator's message and stays Home", async () => {
+  render(<App />);
+  await pickReplay(replayJson({ encounterId: "nowhere" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "Invalid replay file: encounterId Unknown encounter: nowhere",
+  );
+  expect(adapter.created).toBe(0);
+  expect(screen.getByRole("button", { name: "Start" })).toBeVisible();
+});
+
+test("a file that is not JSON shows a readable message", async () => {
+  render(<App />);
+  await pickReplay("not json");
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "Invalid replay file: not valid JSON",
+  );
+  expect(adapter.created).toBe(0);
+});
+
+test("a rules version mismatch shows a banner naming both versions and still plays", async () => {
+  render(<App />);
+  await pickReplay(replayJson({ rulesVersion: "old-rules" }));
+  expect(await screen.findByRole("button", { name: "Stop" })).toBeVisible();
+  expect(
+    screen.getByRole("status", { name: "Rules version notice" }),
+  ).toHaveTextContent(`old-rules`);
+  expect(
+    screen.getByRole("status", { name: "Rules version notice" }),
+  ).toHaveTextContent(encounterConfigOf("crystal-worm").rulesVersion);
+  expect(adapter.active).toBe(1);
+});
+
+test("Stop returns to the home screen", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await pickReplay(replayJson());
+  await user.click(await screen.findByRole("button", { name: "Stop" }));
+  expect(adapter.active).toBe(0);
+  expect(screen.getByRole("button", { name: "Start" })).toBeVisible();
+});
+
+test("a finished replay never writes attempt history", async () => {
+  render(<App />);
+  await pickReplay(replayJson());
+  await screen.findByRole("button", { name: "Stop" });
+  act(() =>
+    adapter.onResult!({
+      attemptId: 1,
+      rulesVersion: encounterConfigOf("crystal-worm").rulesVersion,
+      elapsedSeconds: 3,
+      hitsTaken: 1,
+      outcome: "death",
+    }),
+  );
+  expect(localStorage.getItem(HISTORY_STORAGE_KEY)).toBeNull();
+});

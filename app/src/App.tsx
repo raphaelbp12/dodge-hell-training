@@ -26,6 +26,8 @@ import { Changelog } from "./ui/Changelog";
 import { Footer } from "./ui/Footer";
 import { ArenaPlate } from "./ui/ArenaPlate";
 import { PhaseDossier } from "./ui/PhaseDossier";
+import { readReplayFile } from "./ui/readReplayFile";
+import type { ReplayFile } from "./game/replay/replay";
 import { PhasePreview, motionAllowed } from "./ui/PhasePreview";
 
 /** The Paladin's authored equipment, matching `PALADIN_EQUIPMENT_BONUSES`. */
@@ -55,6 +57,9 @@ export default function App() {
     history.snapshot(),
   );
   const [launched, setLaunched] = useState(false);
+  /** The file being played back; null for a live attempt (D-46-6). */
+  const [replayFile, setReplayFile] = useState<ReplayFile | null>(null);
+  const [replayError, setReplayError] = useState<string | null>(null);
   const [selectedEncounterId, setSelectedEncounterId] = useState(
     () => readEncounterIdFromLocation() ?? DEFAULT_ENCOUNTER_ID,
   );
@@ -146,8 +151,10 @@ export default function App() {
               zoomStorage={zoomStorage}
               muted={muted}
               debugSettings={debugSettings}
+              replayFile={replayFile}
               onHome={() => {
                 setLaunched(false);
+                setReplayFile(null);
                 setDrill(null);
               }}
               history={history}
@@ -216,6 +223,33 @@ export default function App() {
                   >
                     Start
                   </button>
+                  <label className={styles.loadReplay}>
+                    Load replay
+                    <input
+                      type="file"
+                      accept=".json,application/json"
+                      onChange={async (event) => {
+                        const input = event.currentTarget;
+                        const file = input.files?.[0];
+                        if (!file) return;
+                        const read = await readReplayFile(file);
+                        // Lets the same file be picked again after a failure.
+                        input.value = "";
+                        if ("error" in read) {
+                          setReplayError(read.error);
+                          return;
+                        }
+                        setReplayError(null);
+                        setSelectedEncounterId(read.replay.encounterId);
+                        setDrill(null);
+                        setPreviewPhase(null);
+                        setReplayFile(read.replay);
+                        setLaunched(true);
+                        setDebugOpen(false);
+                      }}
+                    />
+                  </label>
+                  {replayError && <p role="alert">{replayError}</p>}
                   <DiscordCard />
                 </div>
                 <div className={styles.heroStage}>

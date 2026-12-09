@@ -21,7 +21,11 @@ import {
   createSimulation,
   setDebugSettings,
 } from "../simulation/simulation";
-import { ReplayRecorder, type ReplayFile } from "../replay/replay";
+import {
+  ReplayPlayer,
+  ReplayRecorder,
+  type ReplayFile,
+} from "../replay/replay";
 import { arbitrarySeed } from "../simulation/random";
 import {
   DEFAULT_DEBUG_SETTINGS,
@@ -57,6 +61,8 @@ export class SessionController {
   /** The latest ended attempt's recording; kept in memory only (D-46-2). */
   recording: ReplayFile | null = null;
   inputSource: InputSource = liveInputSource;
+  /** True for a playback attempt, which never writes history or best times (D-46-8). */
+  isReplay = false;
   private recorder = new ReplayRecorder();
   private attemptSeed = 0;
   private readonly config: EncounterConfig;
@@ -72,10 +78,17 @@ export class SessionController {
     nextSeed: () => number = arbitrarySeed,
     drillOptions: CreateSimulationOptions = {},
     config: EncounterConfig = ENCOUNTER_CONFIG,
+    /** Plays this file back: its encounter and seed replace the other arguments (D-46-4). */
+    replay?: ReplayFile,
   ) {
-    this.nextSeed = nextSeed;
+    this.nextSeed = replay ? () => replay.seed : nextSeed;
     this.drillOptions = drillOptions;
-    this.config = config;
+    this.config = replay ? ENCOUNTER_CONFIGS[replay.encounterId] : config;
+    if (replay) {
+      const player = new ReplayPlayer(replay);
+      this.inputSource = (step) => player.inputAt(step);
+      this.isReplay = true;
+    }
     this.countdownRoundingToleranceSeconds =
       config.session.startCountdownSeconds * Number.EPSILON * 32;
     this.simulation = createSimulation(
@@ -92,7 +105,7 @@ export class SessionController {
   }
 
   retry(): boolean {
-    if (this.phase === "home") return false;
+    if (this.phase === "home" || this.isReplay) return false;
     this.initialize(this.config.session.retryCountdownSeconds);
     return true;
   }
@@ -156,6 +169,8 @@ export class SessionController {
   }
 
   pause(): void {
+    // Playback has no pause control, so nothing could resume it (D-46-6).
+    if (this.isReplay) return;
     if (this.phase !== "playing" && this.phase !== "countdown") return;
     this.phaseBeforePause = this.phase;
     this.phase = "paused";
@@ -187,10 +202,11 @@ export class SessionController {
     if (this.phase !== "playing") return null;
     const stepInput = this.inputSource(this.simulation.ticksElapsed, input);
     this.recorder.observe(this.simulation.ticksElapsed, stepInput);
+    // Playback picks the input per fixed step so chunking cannot shift changes.
     const advance = advanceSimulation(
       this.simulation,
       elapsedSeconds,
-      stepInput,
+      this.isReplay ? (tick) => this.inputSource(tick, input) : stepInput,
     );
     for (const hit of advance.acceptedHits) onHit?.(hit);
     for (const event of advance.detonations) onDetonation?.(event);
@@ -208,7 +224,7 @@ export class SessionController {
       hitsTaken: this.simulation.hitsTaken,
       outcome: this.simulation.phase === "cleared" ? "cleared" : "death",
     });
-    this.recording = this.buildRecording();
+    this.recording = this.isReplay ? null : this.buildRecording();
     return this.result;
   }
 

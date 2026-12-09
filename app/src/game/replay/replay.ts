@@ -53,6 +53,31 @@ export class ReplayRecorder {
   }
 }
 
+const NO_INPUT: SimulationInput = {
+  north: false,
+  south: false,
+  east: false,
+  west: false,
+};
+
+/** Returns the recorded input for a fixed step, holding it until the next change (D-46-4). */
+export class ReplayPlayer {
+  private readonly file: ReplayFile;
+
+  constructor(file: ReplayFile) {
+    this.file = file;
+  }
+
+  inputAt(step: number): SimulationInput {
+    let held = NO_INPUT;
+    for (const entry of this.file.inputs) {
+      if (entry.step > step) break;
+      held = entry.input;
+    }
+    return held;
+  }
+}
+
 const reject = (path: string, message: string): never => {
   throw new RangeError(`Invalid replay file: ${path} ${message}`);
 };

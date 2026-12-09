@@ -1,7 +1,12 @@
 import { expect, test } from "vitest";
 import { DEFAULT_ENCOUNTER_ID } from "../config/encounter";
 import type { SimulationInput } from "../models";
-import { ReplayRecorder, validateReplayFile, type ReplayFile } from "./replay";
+import {
+  ReplayPlayer,
+  ReplayRecorder,
+  validateReplayFile,
+  type ReplayFile,
+} from "./replay";
 
 const idle: SimulationInput = {
   north: false,
@@ -76,6 +81,39 @@ test("validator rejects a missing seed, an unknown encounter and malformed input
     /formatVersion/,
   );
   expect(() =>
-    validateReplayFile(validFile({ inputs: [{ step: 0, input: { north: 1 } }] })),
+    validateReplayFile(
+      validFile({ inputs: [{ step: 0, input: { north: 1 } }] }),
+    ),
   ).toThrow(/inputs\[0\]/);
+});
+
+test("player holds each input until the next recorded change", () => {
+  const south: SimulationInput = { ...idle, south: true };
+  const player = new ReplayPlayer(
+    validFile({
+      inputs: [
+        { step: 0, input: north },
+        { step: 3, input: south },
+      ],
+    }),
+  );
+  expect([0, 1, 2].map((step) => player.inputAt(step))).toEqual([
+    north,
+    north,
+    north,
+  ]);
+  expect([3, 4, 99].map((step) => player.inputAt(step))).toEqual([
+    south,
+    south,
+    south,
+  ]);
+});
+
+test("player gives no movement before the first entry or with no entries", () => {
+  expect(new ReplayPlayer(validFile({ inputs: [] })).inputAt(5)).toEqual(idle);
+  expect(
+    new ReplayPlayer(validFile({ inputs: [{ step: 4, input: east }] })).inputAt(
+      3,
+    ),
+  ).toEqual(idle);
 });
