@@ -85,6 +85,7 @@ function updateAttackClock(
     groupIndex * burstGroupSeconds +
     shotIndex * shotIntervalSeconds;
   const shotToleranceSeconds =
+    // Stryker disable next-line MethodExpression: equivalent: elapsed and due differ by less than 16 ulp when the tolerance decides, so max and min give the same tolerance to within a float step no time can represent; any larger gap decides the comparison alone.
     Math.max(state.elapsedSeconds, nextShotSeconds) * Number.EPSILON * 16;
   if (state.elapsedSeconds + shotToleranceSeconds < nextShotSeconds) return;
   fireVolley(state, enemy, attack, clock, shotIndex, groupIndex);
@@ -106,6 +107,7 @@ function fireVariableCadence(
 ): void {
   clock.nextShotSeconds ??= clock.epochSeconds + clock.initialDelaySeconds;
   const dueSeconds = clock.nextShotSeconds;
+  // Stryker disable next-line MethodExpression: equivalent: elapsed and due differ by less than 16 ulp when the tolerance decides, so max and min give the same tolerance to within a float step no time can represent; any larger gap decides the comparison alone.
   const toleranceSeconds = Math.max(state.elapsedSeconds, dueSeconds) * Number.EPSILON * 16;
   if (state.elapsedSeconds + toleranceSeconds < dueSeconds) return;
   const { shotsPerBurst, shotIntervalSeconds, cooldownChoicesSeconds, cooldownRamp } = cadence;
@@ -184,6 +186,7 @@ function fireVolley(
   // never draws; it only consumes these.
   const drawCount = scatterDrawCount(pattern);
   const drawnUnitRandoms =
+    // Stryker disable next-line all: the `>= 0` and `true` mutants differ from `> 0` only at zero draws, giving `[]` for `undefined`; every reader of `drawnUnitRandoms` treats the two alike (`?? []`, or a length check that a zero-draw pattern never reaches). The `false` and `<=` mutants are killed by the one-draw and three-draw tests.
     drawCount > 0
       ? Array.from({ length: drawCount }, () => nextUnitRandom(state))
       : undefined;

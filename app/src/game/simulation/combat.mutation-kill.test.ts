@@ -1,0 +1,53 @@
+import { expect, test } from "vitest";
+import { ENCOUNTER_CONFIG, primaryArchetype, type EncounterConfig } from "../config/encounter";
+import { createBomb } from "./bombs";
+import { applyWeaponDamage, advanceProjectiles } from "./combat";
+import { createShard } from "./projectiles";
+import { createSimulation } from "./simulation";
+import { SHIPPED_BOMBS, shippedBullets } from "./test-support";
+
+/** Plan V43 step 132.4 (DC-V43-2): survivors of combat.ts lines 98, 113, 114 and 187. */
+const STEP = 0.1;
+
+test.each(["cleared", "ended"] as const)("a shard is kept untouched once the run is %s", (phase) => {
+  const entry = shippedBullets("linear")[0];
+  const state = createSimulation(entry.config, 1);
+  state.phase = phase;
+  state.shards = [createShard(entry.projectile, 1000, { x: 0, y: 0 }, 0)];
+  advanceProjectiles(state, STEP, state.player.positionTiles, [], []);
+  expect(state.shards).toHaveLength(1);
+  expect(state.shards[0].ageSeconds).toBe(0);
+  expect(state.shards[0].positionTiles).toEqual({ x: 0, y: 0 });
+});
+
+test.each(["cleared", "ended"] as const)("a bomb is kept untouched once the run is %s", (phase) => {
+  const entry = SHIPPED_BOMBS[0];
+  const state = createSimulation(entry.config, 1);
+  state.phase = phase;
+  state.bombs = [createBomb(entry.projectile, 1001, { x: 0, y: 0 }, 0)];
+  const detonations: unknown[] = [];
+  advanceProjectiles(state, STEP, state.player.positionTiles, [], detonations as never);
+  expect(state.bombs).toHaveLength(1);
+  expect(state.bombs[0].ageSeconds).toBe(0);
+  expect(state.bombs[0].positionTiles).toEqual({ x: 0, y: 0 });
+  expect(detonations).toHaveLength(0);
+});
+
+test("a primary enemy whose archetype has no health object clears the run at zero HP", () => {
+  const primary = primaryArchetype(ENCOUNTER_CONFIG);
+  const config: EncounterConfig = {
+    ...ENCOUNTER_CONFIG,
+    archetypes: { ...ENCOUNTER_CONFIG.archetypes, [primary.id]: { ...primary, health: undefined } },
+  };
+  const state = createSimulation(config, 1);
+  const enemy = state.enemies[0];
+  enemy.healthHp = 1;
+  enemy.invulnerableUntilSeconds = 0;
+  state.player.positionTiles = {
+    x: enemy.positionTiles.x - config.player.weapon.lengthTiles / 2,
+    y: enemy.positionTiles.y,
+  };
+  expect(() => applyWeaponDamage(state, 0, 1, [])).not.toThrow();
+  expect(enemy.healthHp).toBe(0);
+  expect(state.phase).toBe("cleared");
+});
