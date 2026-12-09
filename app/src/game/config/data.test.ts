@@ -55,7 +55,7 @@ test("the projectile catalog contains the shipped crystal worm shard", () => {
 
 test("the appearance catalog covers 22 families with 10 templates at 9.0 pixels per tile", () => {
   expect(AUTHORED_APPEARANCES.pixelsPerTile).toBe(9.0);
-  expect(Object.keys(AUTHORED_APPEARANCES.appearances)).toHaveLength(26);
+  expect(Object.keys(AUTHORED_APPEARANCES.appearances)).toHaveLength(27);
   expect(Object.keys(AUTHORED_APPEARANCES.templates)).toHaveLength(10);
 });
 

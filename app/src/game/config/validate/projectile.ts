@@ -226,7 +226,8 @@ export function validateProjectile(
     return Object.freeze({
       ...common,
       type: "bomb",
-      rangeTiles: positiveNumber(projectile.rangeTiles, `${path}.rangeTiles`),
+      // 0 detonates on the shooter (Miasma red portal blast).
+      rangeTiles: nonnegativeNumber(projectile.rangeTiles, `${path}.rangeTiles`),
       travelSeconds: positiveNumber(
         projectile.travelSeconds,
         `${path}.travelSeconds`,

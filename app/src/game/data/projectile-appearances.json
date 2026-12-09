@@ -309,24 +309,30 @@
       "source": "trainer-authored, plan V40 DC-V40-20"
     },
     "miasma-grey": {
-      "template": "loom-orb",
-      "palette": { "A": "#4A4A4A", "B": "#9A9A9A", "C": "#E0E0E0" },
-      "source": "docs/miasma-encounter.md v1, authored placeholder"
+      "template": "glaive",
+      "palette": { "A": "#1A1A1A", "B": "#4A4A4A", "C": "#2E2E2E", "D": "#9A9A9A" },
+      "source": "docs/miasma-encounter.md v2, authored placeholder: a black spinner"
     },
     "miasma-green": {
-      "template": "loom-orb",
-      "palette": { "A": "#1F6B2A", "B": "#4FD060", "C": "#D8FFD8" },
-      "source": "docs/miasma-encounter.md v1, authored placeholder"
+      "template": "stinger-large",
+      "palette": { "A": "#4FD060", "B": "#D8FFD8", "C": "#1F6B2A", "D": "#2F8F3A", "E": "#3FB04A" },
+      "source": "docs/miasma-encounter.md v2, authored placeholder: a green spear"
     },
     "miasma-blue": {
-      "template": "loom-orb",
-      "palette": { "A": "#1F3F9E", "B": "#4F7FE0", "C": "#D0E0FF" },
-      "source": "docs/miasma-encounter.md v1, authored placeholder"
+      "template": "ball",
+      "palette": { "A": "#1F3F9E", "B": "#2F5FC8", "C": "#4F7FE0", "D": "#D0E0FF" },
+      "source": "docs/miasma-encounter.md v2, authored placeholder: a blue fireball"
     },
-    "miasma-laser": {
-      "template": "loom-bolt",
-      "palette": { "A": "#B01E1E", "B": "#FF6A5A" },
-      "source": "docs/miasma-encounter.md v1, authored placeholder"
+    "miasma-orange": {
+      "template": "stinger-large",
+      "palette": { "A": "#F07A1E", "B": "#FFD08A", "C": "#7A2A0A", "D": "#B0400F", "E": "#D85A14" },
+      "source": "docs/miasma-encounter.md v2, authored placeholder: an orange spear"
+    },
+    "miasma-yellow-aoe": {
+      "template": "bomb-explosion",
+      "palette": { "A": "#000000", "B": "#FFD800" },
+      "bodyColor": "#FFD800",
+      "source": "docs/miasma-encounter.md v2, authored placeholder: the yellow AoE"
     }
   }
 }
