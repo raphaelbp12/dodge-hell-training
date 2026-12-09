@@ -205,6 +205,14 @@ test("a variable cadence fires a shot due within the rounding tolerance and not 
   expect(fireAt(variableContext(), due - due * Number.EPSILON * 64)).toBe(0);
 });
 
+// Step 132.3: attacks.ts:112, elapsed plus tolerance equal to the due time fires (kills `<` to `<=`).
+test("a variable cadence fires a shot whose due time equals elapsed plus its tolerance exactly", () => {
+  const due = 1.5;
+  const elapsed = due - due * Number.EPSILON * 16;
+  expect(elapsed + Math.max(elapsed, due) * Number.EPSILON * 16).toBe(due);
+  expect(fireAt(variableContext(), elapsed)).toBe(1);
+});
+
 // Step 132.3: attacks.ts:43 (fireDueMarkedVolleys).
 test("only a marked attack whose clock entered earlier fires when its segment exits", () => {
   const unmarked = attackWith({ shotsPerBurst: 1, shotIntervalSeconds: 0.25 });

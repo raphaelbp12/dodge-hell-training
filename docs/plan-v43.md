@@ -61,14 +61,14 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 132 | Mutation Cache And Test Coverage For The Simulation Modules | pending | none |
+| 132 | Mutation Cache And Test Coverage For The Simulation Modules | in progress | none |
 
 ## Phase 132: Mutation Cache And Test Coverage For The Simulation Modules
 
 Steps live in [phase 132](plan/phase-132.md).
 
 - Step 132.1 - Cache The Incremental File In The Pull-Request Check: pending. Dependencies: none.
-- Step 132.2 - Cover The Two Blocking Lines In `attacks.ts`: pending. Dependencies: none.
-- Step 132.3 - Kill The Other `attacks.ts` Survivors: pending. Dependencies: 132.2.
-- Step 132.4 - Kill The `combat.ts` And `movement.ts` Survivors: pending. Dependencies: none.
-- Step 132.5 - Kill The `spawning.ts` Survivors: pending. Dependencies: none.
+- Step 132.2 - Cover The Two Blocking Lines In `attacks.ts`: complete. Dependencies: none.
+- Step 132.3 - Kill The Other `attacks.ts` Survivors: complete. Dependencies: 132.2.
+- Step 132.4 - Kill The `combat.ts` And `movement.ts` Survivors: complete. Dependencies: none.
+- Step 132.5 - Kill The `spawning.ts` Survivors: complete. Dependencies: none.

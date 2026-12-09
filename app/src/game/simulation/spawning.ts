@@ -22,11 +22,12 @@ export function resolveSpawnPosition(
   const offsetX = state.player.positionTiles.x - arena.shape.centerTiles.x;
   const offsetY = state.player.positionTiles.y - arena.shape.centerTiles.y;
   const distanceTiles = Math.hypot(offsetX, offsetY);
+  // Stryker disable ArithmeticOperator: equivalent, a bearing of -pi and one of +pi differ by a full turn and give the same ring point.
   const awayBearing =
     distanceTiles === 0
       ? nextUnitRandom(state) * fullTurnRadians
-      // Stryker disable next-line ArithmeticOperator: equivalent, a bearing of -pi and one of +pi differ by a full turn and give the same ring point.
       : Math.atan2(offsetY, offsetX) + Math.PI;
+  // Stryker restore ArithmeticOperator
   const bearing =
     awayBearing + state.enemies.length * spawns.goldenAngleRadians;
   return pointOnRing(

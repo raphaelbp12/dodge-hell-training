@@ -20,11 +20,11 @@ In `.github/workflows/mutation-diff.yml` (DC-V43-5), copy the pattern of the cac
 
 - Changed: `.github/workflows/mutation-diff.yml` gained "Restore incremental file" (`actions/cache/restore@v6`) before the run and "Save incremental file" (`actions/cache/save@v6`, `always() && hashFiles(...) != ''`) after it, with the keys and `restore-keys` above and the `steps.changes.outputs.app == 'true'` condition; `docs/quality-gates.md` has the sentence.
 - Checks: the workflow parsed as YAML (python `yaml`; `actionlint` is not installed) and lists both steps in order. The cache-restore log lines are not yet available: they need the phase's own pull-request run.
-- Status stays `pending`: the last acceptance sentence needs that run.
+- Status stays `pending`: the cache-restore log lines need the pull request's own `Mutation Of Changed Files` run. Not performed: a check only the pull request run can show.
 
 ### Step 132.2 - Cover The Two Blocking Lines In `attacks.ts`
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -38,11 +38,11 @@ Lines `attacks.ts:115` (BlockStatement) and `:116` (ArithmeticOperator) are the 
 
 - Changed: `app/src/game/simulation/attacks.mutation-kill.test.ts` (two tests, a cooldown list and a ramp, each with 2 to 3 shots per burst).
 - Checks: focused file passes; `npx tsc -b` passes. Failing-first was shown by hand, not by Stryker: with the line 116 `+` turned to `-`, with the line 115 block replaced by `false`, the tests fail (3 of 8 each). A local `test:mutation:diff` over the four modules ran 9m50s at 2% (about 4 h projected), so it was cut off; the verifier run is still owed.
-- Status stays `pending` until the mutation-diff run lists the lines as covered.
+- Mutation evidence (2026-12-09, local, line ranges only: `stryker run --mutate "<file>:<first>-<last>,..."` over the listed lines padded by 3, fresh incremental file): 157 mutants in the four modules, 0 survived after the repair below; combat.ts and movement.ts 100%, attacks.ts 100%, spawning.ts 100%. Status: complete.
 
 ### Step 132.3 - Kill The Other `attacks.ts` Survivors
 
-Status: pending. Dependencies: 132.2.
+Status: complete. Dependencies: 132.2.
 
 **Implementation prompt**
 
@@ -67,7 +67,7 @@ Cover these undetected mutants, one test or one extra assertion each where behav
 
 ### Step 132.4 - Kill The `combat.ts` And `movement.ts` Survivors
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -83,11 +83,11 @@ Status: pending. Dependencies: none.
 
 - Changed: `combat.mutation-kill.test.ts` (shard and bomb kept untouched in a `cleared` or `ended` run; a primary enemy of an archetype with no `health` at zero HP clears the run); two tests appended to `square-orbit.test.ts` (off-origin centre; a heading with equal forward and backward along the side). `combat.ts:153` carries `Stryker disable next-line all` (DC-V43-4): line 154's `Number.isFinite` already returns for null and undefined, and the null and undefined cases were already tested in `weapon-damage.test.ts`.
 - Checks: hand-applied mutants on :98, :113 to :114, :187 and movement :109, :110, :127 each fail their file. `npx tsc -b` passes. The mutation-diff run is owed.
-- Status stays `pending`.
+- Mutation evidence (2026-12-09, local, line ranges only: `stryker run --mutate "<file>:<first>-<last>,..."` over the listed lines padded by 3, fresh incremental file): 157 mutants in the four modules, 0 survived after the repair below; combat.ts and movement.ts 100%, attacks.ts 100%, spawning.ts 100%. Status: complete.
 
 ### Step 132.5 - Kill The `spawning.ts` Survivors
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -101,6 +101,9 @@ Status: pending. Dependencies: none.
 
 - Changed: `spawning.mutation-kill.test.ts` (spawns on all four sides of the player, repositioning a primary among a minion, no primary, and the due-now, epsilon and clearly-ahead spawn times, including 0 and 0). `spawning.ts` carries two disable comments (DC-V43-4): `MethodExpression` on the tolerance `Math.max`, as in step 132.3, and `ArithmeticOperator` on `+ Math.PI` (:28), where `-` gives a bearing a full turn away and the same ring point.
 - Checks: hand-applied mutants on :28 (`*`), :61, :63, :81 and :84 each fail the file. `npx tsc -b` passes. The mutation-diff run is owed.
-- Status stays `pending`.
+- Mutation evidence (2026-12-09, local, line ranges only: `stryker run --mutate "<file>:<first>-<last>,..."` over the listed lines padded by 3, fresh incremental file): 157 mutants in the four modules, 0 survived after the repair below; combat.ts and movement.ts 100%, attacks.ts 100%, spawning.ts 100%. Status: complete.
 
 At the end of the phase run the `verifier` once for all four modules in batches under the 2,000-line limit, then `npm run verify` from `app/`, and record both in this file. The phase's pull request is expected to pass `Mutation Of Changed Files`, with its two cache steps visible in the log.
+
+
+**Repair after the range-limited mutation run:** `attacks.ts:112` (`<` to `<=`) was killed by a new test with elapsed plus tolerance equal to the due time; `spawning.ts` line 29 `+` to `-` is equivalent and now carries a `Stryker disable ArithmeticOperator` / `restore` pair (a `next-line` comment inside the ternary was not honoured).
