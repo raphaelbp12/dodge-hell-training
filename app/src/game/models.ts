@@ -87,6 +87,20 @@ export function squareAsOctagon(
   return octagon;
 }
 
+/** The four corners of a square arena in drawing order (top-left, top-right, bottom-right, bottom-left), in tiles. The drawn outline of a plain square, with no stepped rows. */
+export function squareCornersTiles(
+  square: Extract<ArenaShape, { kind: "square" }>,
+): readonly Vector2[] {
+  const { x, y } = square.centerTiles;
+  const half = square.halfWidthTiles;
+  return [
+    { x: x - half, y: y - half },
+    { x: x + half, y: y - half },
+    { x: x + half, y: y + half },
+    { x: x - half, y: y + half },
+  ];
+}
+
 /** Everything an arena does not list is safe floor (W06). */
 export type TerrainRegion =
   | Readonly<{ shape: "diamond"; halfDiagonalTiles: number }>
