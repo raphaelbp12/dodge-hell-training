@@ -1,7 +1,6 @@
 import type { EncounterConfig } from "../game/config/encounter";
-import { squareAsOctagon } from "../game/models";
 import { palette } from "../game/config/palette";
-import { arenaExtentTiles, octagonBoundaryPath } from "../game/phaser/arena-plate";
+import { arenaExtentTiles, octagonBoundaryPath, squareBoundaryPath } from "../game/phaser/arena-plate";
 import { hazardOutlinesOf } from "../game/phaser/terrain-art";
 import styles from "../App.module.css";
 
@@ -28,7 +27,7 @@ export function ArenaPlate({ arena }: { arena: EncounterConfig["arena"] }) {
         {shape.kind === "circle" ? (
           <circle r={shape.radiusTiles} {...floorProps} />
         ) : (
-          <path d={octagonBoundaryPath(shape.kind === "square" ? squareAsOctagon(shape) : shape)} {...floorProps} />
+          <path d={shape.kind === "square" ? squareBoundaryPath(shape) : octagonBoundaryPath(shape)} {...floorProps} />
         )}
         {hazardOutlinesOf(arena.hazards).map((outline, index) =>
           outline.kind === "diamond" ? (

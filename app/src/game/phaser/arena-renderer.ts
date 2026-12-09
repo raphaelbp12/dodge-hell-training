@@ -1,6 +1,5 @@
 import Phaser from "phaser";
 import { uprightOrientation } from "./camera-upright";
-import { squareAsOctagon } from "../models";
 import {
   archetypeOf,
   bombOf,
@@ -235,7 +234,34 @@ export class ArenaRenderer {
   drawGround(): void {
     const { shape } = this.getState().config.arena;
     if (shape.kind === "circle") this.drawCircleGround(shape);
-    else this.drawOctagonGround(shape.kind === "square" ? squareAsOctagon(shape) : shape);
+    else if (shape.kind === "square") this.drawSquareGround(shape);
+    else this.drawOctagonGround(shape);
+  }
+
+  /** Draws a square arena as a plain square: ground, tile grid, hazards and
+   * the thick boundary on the four straight edges. No honeycomb (DC-V44-1 to
+   * DC-V44-3). */
+  private drawSquareGround(
+    shape: Extract<EncounterConfig["arena"]["shape"], { kind: "square" }>,
+  ): void {
+    const { halfWidthTiles } = shape;
+    const centerX = shape.centerTiles.x * pixelsPerTile;
+    const centerY = shape.centerTiles.y * pixelsPerTile;
+    const half = halfWidthTiles * pixelsPerTile;
+    const side = 2 * half;
+    this.ground
+      .fillStyle(presentation.ground)
+      .fillRect(centerX - half, centerY - half, side, side);
+    this.drawHazards(centerX, centerY, this.getState().config.arena.hazards);
+    this.ground.lineStyle(1, presentation.grid);
+    for (let tile = 1 - halfWidthTiles; tile < halfWidthTiles; tile++) {
+      const offset = tile * pixelsPerTile;
+      this.ground.lineBetween(centerX + offset, centerY - half, centerX + offset, centerY + half);
+      this.ground.lineBetween(centerX - half, centerY + offset, centerX + half, centerY + offset);
+    }
+    this.ground
+      .lineStyle(3, presentation.boundary)
+      .strokeRect(centerX - half, centerY - half, side, side);
   }
 
   /**
