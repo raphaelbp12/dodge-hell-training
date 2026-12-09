@@ -1,0 +1,8 @@
+
+> app@0.0.0 verify
+> node scripts/verify.mjs
+
+PASS lint — test-results/verification/lint.log
+PASS typecheck — test-results/verification/typecheck.log
+PASS test — test-results/verification/test.log
+PASS build — test-results/verification/build.log

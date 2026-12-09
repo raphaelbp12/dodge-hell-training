@@ -215,6 +215,15 @@ export type MovementSpec =
       startAfterSeconds: number;
       firstTurnAfterSeconds: number;
       turnIntervalSeconds: number;
+    }>
+  | Readonly<{
+      kind: "chase-return-cycle";
+      leadInSeconds: number;
+      chaseSeconds: number;
+      returnSeconds: number;
+      stopSeconds: number;
+      chaseSpeedTilesPerSecond: number;
+      chaseWithinTiles: number;
     }>;
 
 export type Progression = Readonly<{ kind: "none" }>;
