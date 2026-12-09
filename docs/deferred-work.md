@@ -607,6 +607,66 @@ Rules for this register:
 
 **Fidelity gap this leaves.** A shot can damage only once, as required by the trainer, but it remains visible until its authored expiration instead of disappearing on impact.
 
+### D61 - Patience Blocker Terrain And Full Projectile Lifetime
+
+**What.** Exact blocker-tile player collision/wall sliding, tile-driven projectile despawn, and the raw 100,000-step turret-projectile lifetime.
+
+**Why deferred.** Plan V46 (DC-V46-6 and DC-V46-10) uses a 30 x 30 square trainer boundary, ordinary range expiry and a 77-tile turret range instead of importing a blocker map and collision system.
+
+**Blocked on.** A user decision promoting exact terrain, a compact project-owned blocker representation, and the associated rules-version/performance work.
+
+**Fidelity gap this leaves.** Enemy trajectories are unchanged, but player wall interaction and projectile expiration outside the intended arena differ from the full terrain behaviour.
+
+### D62 - Alternate Patience Player Combat Scale
+
+**What.** An encounter-specific 900-HP player profile with raw direct and bleed damage instead of normalized Paladin values.
+
+**Why deferred.** Plan V46 (DC-V46-8) preserves the current Paladin rules and normalizes raw values by 775/900.
+
+**Blocked on.** A user decision that encounter-specific player health and combat scaling are required.
+
+**Fidelity gap this leaves.** Attack geometry and cadence are preserved, but health/damage pressure follows the Paladin rather than the alternate 900-HP scale.
+
+### D63 - Exact Patience Collision Geometry
+
+**What.** Numeric King/turret/Shade and projectile origins and collision masks replacing the authored Patience body dimensions.
+
+**Why deferred.** Plan V46 (DC-V46-17) uses clearly disclosed existing body outlines and dimensions because exact masks were not extracted.
+
+**Blocked on.** Numeric collision-geometry extraction and user approval of the resulting gameplay-data change.
+
+**Fidelity gap this leaves.** Attack trajectories and conditions are specified, but hitbox dimensions remain authored approximations.
+
+### D64 - Patience Blue Projectile Despawn On Hit
+
+**What.** Removal of blue Patience projectiles immediately after their accepted player hit.
+
+**Why deferred.** Plan V46 (DC-V46-9) retains the existing persistent once-per-shard rule for every projectile and adds no collision-despawn path.
+
+**Blocked on.** Explicit user approval of destroy-on-hit behaviour and its rules-version changes.
+
+**Fidelity gap this leaves.** Blue shots remain visible until range expiry after their one accepted hit instead of disappearing on impact.
+
+### D65 - Patience Fog And Decorative Presentation
+
+**What.** Distance/fog visibility, tile/entity animation, encounter music and other non-gameplay presentation.
+
+**Why deferred.** Plan V46 (DC-V46-19) uses the existing simple renderer and implements only fight-local mechanics.
+
+**Blocked on.** A user request for Patience presentation beyond the current simple visuals.
+
+**Fidelity gap this leaves.** The combat simulation is present, but visibility and decorative presentation differ.
+
+### D66 - Patience Thirty-Second Boundary And Following King Phase
+
+**What.** Ending Patience at 30 seconds, expiring its phase-long debuffs, healing opportunities and the King's subsequent attacks.
+
+**Why deferred.** Plan V46 (DC-V46-3 and DC-V46-4) deliberately makes an endless room with attacks and Sick/Silenced/Drought continuing until death.
+
+**Blocked on.** A user request for the multi-phase fight rather than the endless phase trainer.
+
+**Fidelity gap this leaves.** The isolated phase is practisable indefinitely, but its transition and the following phase are not represented.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.
