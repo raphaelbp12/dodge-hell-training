@@ -216,7 +216,7 @@ test("Home Controls is labeled, lists actual bindings, closes and restores its o
   expect(adapter.created).toBe(0);
 });
 
-test("Controls dialog lists all thirteen conditions and marks the six inert ones", async () => {
+test("Controls dialog lists all fifteen conditions and marks the seven inert ones", async () => {
   const user = userEvent.setup();
   render(<App />);
   await user.click(screen.getByRole("button", { name: "Controls" }));

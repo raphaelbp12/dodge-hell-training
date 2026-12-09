@@ -41,3 +41,29 @@ test("shows a consequence hint only when asked and only for a key that has one",
   rerender(<ConditionList conditions={[paralyzed]} showHints />);
   expect(screen.getByText("Can't move")).toBeInTheDocument();
 });
+
+test("shows Until death instead of seconds for a permanent condition", () => {
+  render(
+    <ConditionList
+      conditions={[
+        { key: "sick", remainingSeconds: 0, inert: false, permanent: true },
+        { key: "drought", remainingSeconds: 0, inert: true, permanent: true },
+      ]}
+      showHints
+    />,
+  );
+  const [sick, drought] = screen.getAllByRole("listitem");
+  expect(sick).toHaveTextContent("SickUntil deathNo regeneration");
+  expect(sick).not.toHaveTextContent("0.0 s");
+  expect(drought).toHaveTextContent("Drought (inert)Until death");
+});
+
+test("hints Bleeding as damage over time", () => {
+  render(
+    <ConditionList
+      conditions={[{ key: "bleeding", remainingSeconds: 2, inert: false }]}
+      showHints
+    />,
+  );
+  expect(screen.getByText("Damage over time")).toBeInTheDocument();
+});

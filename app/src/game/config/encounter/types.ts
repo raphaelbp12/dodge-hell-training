@@ -9,7 +9,7 @@ import type {
   AuthoredWeapon,
   TelegraphColorName,
 } from "../data";
-import type { ConditionApplication } from "../../simulation/conditions";
+import type { ConditionApplication, ConditionKey } from "../../simulation/conditions";
 
 export type ProjectileMotion =
   | Readonly<{
@@ -363,6 +363,8 @@ export type SpawnRule = Readonly<{
 
 export type EncounterConfig = Readonly<{
   rulesVersion: string;
+  /** Conditions every player attempt starts with and keeps until death. */
+  permanentConditions?: readonly ConditionKey[];
   spawns: SpawnRule;
   maxConcurrentMinions: number;
   simulation: Readonly<{

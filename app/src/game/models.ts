@@ -13,7 +13,9 @@ export type ConditionKey =
   | "quiet"
   | "weak"
   | "unstable"
-  | "petStasis";
+  | "petStasis"
+  | "drought"
+  | "bleeding";
 
 export type Vector2 = Readonly<{ x: number; y: number }>;
 
@@ -150,12 +152,27 @@ export type SimulationInput = Readonly<{
   aimRadians?: number | null;
 }>;
 
+/** Per-application Bleeding state; the duration is `conditionSeconds.bleeding` alone. */
+export type BleedingState = {
+  /** Fixed effect updates processed since this application began. */
+  updatesProcessed: number;
+  /** Normalized raw damage of one tick, before defence and rounding. */
+  tickDamageHp: number;
+};
+
 export type PlayerState = {
   positionTiles: Vector2;
   healthHp: number;
   combatRemainingSeconds: number;
   /** Remaining seconds per condition; 0 means not applied. */
   conditionSeconds: Record<ConditionKey, number>;
+  /**
+   * Conditions that last until death, taken from the encounter. Explicit state
+   * beside the timed seconds, never a huge duration: ticking cannot touch it.
+   */
+  permanentConditions: readonly ConditionKey[];
+  /** Bleeding's tick phase and damage; its remaining time stays in `conditionSeconds.bleeding`. */
+  bleeding: BleedingState | null;
   /** Seconds of unbroken honey contact; drives the W09 ramp, reset to 0 on leaving. */
   honeyContactSeconds: number;
   /** Simulation time the next honey tick is due; 0 means "due immediately" (W11). */

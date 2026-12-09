@@ -170,7 +170,7 @@ Review gates:
 | ----- | ----- | ------ | ------------ |
 | 141 | Probabilistic Attacks And Projectile Choices | complete | none |
 | 142 | Shade Chase/Return Movement | complete | 141 |
-| 143 | Permanent Conditions And Bleeding | pending | 141 |
+| 143 | Permanent Conditions And Bleeding | complete | 141 |
 | 144 | Patience Encounter Data And Acceptance | pending | 141, 142, 143 |
 
 ## Phase 141: Probabilistic Attacks And Projectile Choices
@@ -183,7 +183,7 @@ Status: complete. Outcome: a generic `chase-return-cycle` movement with spawn-ho
 
 ## Phase 143: Permanent Conditions And Bleeding
 
-Status: pending. Dependencies: 141. [Phase 143 prompt](plan/phase-143.md).
+Status: complete. Outcome: generic permanent conditions (Sick, Silenced, Drought) and non-stacking Bleeding damage over time run through shared player-damage rules. Dependencies: 141. [Phase 143 prompt](plan/phase-143.md).
 
 ## Phase 144: Patience Encounter Data And Acceptance
 

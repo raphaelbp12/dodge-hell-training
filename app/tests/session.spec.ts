@@ -98,7 +98,11 @@ test("held R restarts once, burst retry fully resets, and Escape resumes without
       slowed: 0,
       unstable: 0,
       weak: 0,
+      drought: 0,
+      bleeding: 0,
     },
+    permanentConditions: [],
+    bleeding: null,
   } satisfies PlayerState);
   expect(reset.enemies).toHaveLength(1);
   expect(reset.enemies[0]).toEqual({
