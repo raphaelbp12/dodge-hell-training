@@ -119,3 +119,44 @@ test("the Chebyshev distance stays constant", () => {
     { numRuns: 25 },
   );
 });
+
+// Plan V43 step 132.4 (movement.ts:109, :110, :127): an arena centre that is
+// not the origin, and a heading exactly across the side.
+function startAround(centreTiles: { x: number; y: number }, dx: number, dy: number, heading: number) {
+  const movement: MovementSpec = { kind: "square-orbit", speedTilesPerSecond: 5 };
+  const config: EncounterConfig = {
+    ...SWARM_CONFIG,
+    arena: {
+      ...SWARM_CONFIG.arena,
+      shape: { ...SWARM_CONFIG.arena.shape, centerTiles: centreTiles },
+    },
+    archetypes: {
+      [PRIMARY.id]: { ...PRIMARY, phases: [{ ...PRIMARY.phases[0], movement }] },
+    },
+  };
+  const state = createSimulation(config, 1);
+  state.enemies[0].positionTiles = { x: centreTiles.x + dx, y: centreTiles.y + dy };
+  state.enemies[0].headingRadians = heading;
+  state.player.positionTiles = { x: centreTiles.x - 13, y: centreTiles.y - 13 };
+  return state;
+}
+
+test("an orbit around an off-origin centre measures the square from that centre", () => {
+  const around = { x: 3, y: -2 };
+  const travel = 5 * step;
+  const north = startAround(around, 1, -5, 0);
+  advanceSimulation(north, step, idle);
+  expect(north.enemies[0].positionTiles.x).toBeCloseTo(around.x + 1 + travel, 9);
+  expect(north.enemies[0].positionTiles.y).toBeCloseTo(around.y - 5, 9);
+  const east = startAround(around, 5, 1, Math.PI / 2);
+  advanceSimulation(east, step, idle);
+  expect(east.enemies[0].positionTiles.x).toBeCloseTo(around.x + 5, 9);
+  expect(east.enemies[0].positionTiles.y).toBeCloseTo(around.y + 1 + travel, 9);
+});
+
+test("a heading across the side, equally forward and backward, goes clockwise", () => {
+  const s = startAround(centre, 5, 1, 0);
+  advanceSimulation(s, step, idle);
+  expect(offset(s).x).toBeCloseTo(5, 9);
+  expect(offset(s).y).toBeCloseTo(1 + 5 * step, 9);
+});

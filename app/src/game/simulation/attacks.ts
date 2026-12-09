@@ -85,6 +85,7 @@ function updateAttackClock(
     groupIndex * burstGroupSeconds +
     shotIndex * shotIntervalSeconds;
   const shotToleranceSeconds =
+    // Stryker disable next-line MethodExpression: equivalent: elapsed and due differ by less than 16 ulp when the tolerance decides, so max and min give the same tolerance to within a float step no time can represent; any larger gap decides the comparison alone.
     Math.max(state.elapsedSeconds, nextShotSeconds) * Number.EPSILON * 16;
   if (state.elapsedSeconds + shotToleranceSeconds < nextShotSeconds) return;
   fireVolley(state, enemy, attack, clock, shotIndex, groupIndex);
@@ -106,6 +107,7 @@ function fireVariableCadence(
 ): void {
   clock.nextShotSeconds ??= clock.epochSeconds + clock.initialDelaySeconds;
   const dueSeconds = clock.nextShotSeconds;
+  // Stryker disable next-line MethodExpression: equivalent: elapsed and due differ by less than 16 ulp when the tolerance decides, so max and min give the same tolerance to within a float step no time can represent; any larger gap decides the comparison alone.
   const toleranceSeconds = Math.max(state.elapsedSeconds, dueSeconds) * Number.EPSILON * 16;
   if (state.elapsedSeconds + toleranceSeconds < dueSeconds) return;
   const { shotsPerBurst, shotIntervalSeconds, cooldownChoicesSeconds, cooldownRamp } = cadence;
