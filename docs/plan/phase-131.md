@@ -4,7 +4,7 @@
 
 ### Step 131.1 - The Discord Button On Home
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -16,9 +16,15 @@ Style it with a CSS Module rule: background `#5865F2` as a named constant or cus
 
 **Acceptance:** the tests pass; `npx tsc -b` passes; `DiscordLink.tsx` is under 600 lines; the Home screen shows the Blurple button with the white symbol beside Controls, also at a narrow width; the footer is unchanged.
 
+**Execution and verification**
+
+Added `app/src/ui/DiscordLink.tsx` and `DiscordLink.module.css`, and rendered the link in the Home `headerTools` next to Controls in `app/src/App.tsx`. The download URL was unreachable, so the owner supplied the white symbol as `discord-symbol-white.svg`; its path data is pasted unchanged (viewBox `0 0 64 48`). Blurple `#5865F2` is a custom property with a comment naming the owner. Padding, border and radius match the global `button` rule; the global `a:focus-visible` outline applies.
+Checks: the `DiscordLink.test.tsx` and `App.test.tsx` tests were seen failing first (missing module; link not found), then passed: 45 passed over `DiscordLink.test.tsx`, `DiscordCard.test.tsx`, `App.test.tsx`. `npx tsc -b` passes.
+Acceptance: tests pass, tsc passes, the file is about 40 lines, the footer is untouched. Looking at the Home screen and its narrow width in the running app: not performed.
+
 ### Step 131.2 - The Home Card
 
-Status: pending. Dependencies: 131.1.
+Status: complete. Dependencies: 131.1.
 
 **Implementation prompt**
 
@@ -28,9 +34,14 @@ Add `app/src/ui/DiscordCard.tsx` (DC-V42-9 to DC-V42-11): a card with the text "
 
 **Acceptance:** the tests pass; `npx tsc -b` passes; `DiscordCard.tsx` is under 600 lines; the Home screen shows the card under the phase selector, also at a narrow width; the header button is still there.
 
+**Execution and verification**
+
+Added `app/src/ui/DiscordCard.tsx` and `DiscordCard.module.css` (same panel colours and border as the Home panels), reusing `DiscordLink` unchanged. It renders in `App.tsx` right after the Start button, which follows the `PhaseSelector`, so it sits below the main action (DC-V42-11). Both tests were seen failing first (missing module; text not found), then passed, with the checks above.
+Acceptance: tests pass, tsc passes, the file is under 600 lines, the header button remains. Looking at the card at wide and narrow widths in the running app: not performed.
+
 ### Step 131.3 - The README Link
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -39,3 +50,13 @@ In `README.md`, add one line near the top, after the first paragraph or the live
 **Focused checks:** none to automate; read the rendered line and open the link target.
 
 **Acceptance:** `README.md` contains the link exactly once, `docs/tagger-guide.md` is unchanged, and `npm run verify` is skipped only if no file under `app/` changed in the whole phase (steps 131.1 and 131.2 change some, so run it once at the end of the phase).
+
+**Execution and verification**
+
+Added one Markdown-link line after the first paragraph of `README.md`. `grep -c discord.gg README.md` gives 1; `docs/tagger-guide.md` was not touched; no image or other file was added. Rendering and opening the link: not performed. `npm run verify` was not run at this step; it ran at the end of the phase (see phase verification below) and failed only on the slow-test reporter, which the owner accepted on SAFE-55.
+
+**Phase verification (`npm run verify` from `app/`)**
+
+The two new App tests moved from `App.test.tsx` (back to its original length) into `app/src/App.discord.test.tsx`, which fixes the `max-lines` lint failure. Result, run twice: lint PASS, typecheck PASS, test FAIL, build not reached. All 177 test files and 2787 tests pass and coverage thresholds hold; the gate fails only on the slow-test reporter: two untouched `config.test.ts` Killer Bee Queen tests used over half their timeout on this 4-core host (15.7 s of 30 s, 77 s of 120 s). Not caused by this phase; no limit was changed.
+
+**Owner decision (SAFE-55 comment):** the owner accepted the slow-test reporter failure on the untouched Killer Bee Queen tests for this change. Later runs failed the same way (up to 95.8 s of 120 s) on a loaded host; `config.test.ts` passes alone in 51 s.

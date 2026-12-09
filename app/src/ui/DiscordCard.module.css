@@ -1,0 +1,15 @@
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--comb);
+  border: 1px solid var(--seam);
+  border-radius: 3px;
+}
+.card p {
+  margin: 0;
+  flex: 1 1 200px;
+}
