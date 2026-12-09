@@ -229,10 +229,11 @@ test("only a marked attack whose clock entered earlier fires when its segment ex
   expect(state.shards).toHaveLength(0);
 
   // A clock with marks whose attack has none, a marked attack whose clock has
-  // none, and a clock with no attack are all skipped, without throwing.
+  // none, and a clock whose index has no attack (a third clock with marks, but
+  // only two attacks) are all skipped, without throwing.
   unmarkedClock.marks = { ...markedClock.marks! };
   const markless = { ...markedClock, marks: undefined };
-  enemy.attackClocks = [unmarkedClock, markless, { ...markless }];
+  enemy.attackClocks = [unmarkedClock, markless, { ...markedClock }];
   state.elapsedSeconds = markedClock.marks!.entrySeconds + 0.1;
   fireDueMarkedVolleys(state, enemy);
   expect(state.shards).toHaveLength(0);
@@ -261,4 +262,12 @@ test("a volley draws one random number per scatter shot and none for a spread", 
   const spreadSeed = spreading.state.randomSeed;
   expect(fireAt(spreading, 0)).toBe(1);
   expect(spreading.state.randomSeed).toBe(spreadSeed);
+});
+
+// Step 132.3: attacks.ts:189, the zero-draw guard is not equivalent for a scatter.
+test("a scatter with zero shots draws nothing and its bearing reader still throws on missing draws", () => {
+  const zero = setup([attackWith({ shotsPerBurst: 1 }, { ...SCATTER, shots: 0 })]);
+  const seed = zero.state.randomSeed;
+  expect(() => fireAt(zero, 0)).toThrow(RangeError);
+  expect(zero.state.randomSeed).toBe(seed);
 });

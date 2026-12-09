@@ -51,3 +51,66 @@ test("a primary enemy whose archetype has no health object clears the run at zer
   expect(enemy.healthHp).toBe(0);
   expect(state.phase).toBe("cleared");
 });
+
+function killingBlowState(respawnOnDeath: boolean | undefined) {
+  const primary = primaryArchetype(ENCOUNTER_CONFIG);
+  const config: EncounterConfig = {
+    ...ENCOUNTER_CONFIG,
+    archetypes: {
+      ...ENCOUNTER_CONFIG.archetypes,
+      [primary.id]: {
+        ...primary,
+        health: {
+          maxHealthHp: 1,
+          progression: { kind: "none" },
+          ...(respawnOnDeath === undefined ? {} : { respawnOnDeath }),
+        },
+      },
+    },
+  };
+  const state = createSimulation(config, 1);
+  const enemy = state.enemies[0];
+  enemy.healthHp = 1;
+  enemy.invulnerableUntilSeconds = 0;
+  state.player.positionTiles = {
+    x: enemy.positionTiles.x - config.player.weapon.lengthTiles / 2,
+    y: enemy.positionTiles.y,
+  };
+  return { state, enemy };
+}
+
+// Step 132.4: combat.ts:187 (`archetype.health?.respawnOnDeath`).
+test("a primary enemy that respawns on death is replaced and the run goes on", () => {
+  const { state, enemy } = killingBlowState(true);
+  applyWeaponDamage(state, 0, 1, []);
+  expect(state.phase).not.toBe("cleared");
+  expect(state.enemies).not.toContain(enemy);
+  expect(state.enemies).toHaveLength(1);
+  expect(state.enemies[0].healthHp).toBeGreaterThan(0);
+});
+
+test.each([false, undefined])(
+  "a primary enemy with health whose respawnOnDeath is %s clears the run at zero HP",
+  (respawnOnDeath) => {
+    const { state, enemy } = killingBlowState(respawnOnDeath);
+    applyWeaponDamage(state, 0, 1, []);
+    expect(enemy.healthHp).toBe(0);
+    expect(state.phase).toBe("cleared");
+    expect(state.enemies).toContain(enemy);
+  },
+);
+
+// Step 132.4: combat.ts:153 (aim null, undefined, a number).
+test.each([null, undefined])("an aim of %s deals no weapon damage", (aim) => {
+  const { state, enemy } = killingBlowState(false);
+  applyWeaponDamage(state, aim, 1, []);
+  expect(enemy.healthHp).toBe(1);
+  expect(state.phase).not.toBe("cleared");
+});
+
+test("a finite numeric aim over the enemy deals weapon damage", () => {
+  const { state, enemy } = killingBlowState(false);
+  const events: never[] = [];
+  applyWeaponDamage(state, 0, 0.001, events);
+  expect(enemy.healthHp).toBeLessThan(1);
+});
