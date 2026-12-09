@@ -237,7 +237,8 @@ export function setDebugSettings(
 export function advanceSimulation(
   state: SimulationState,
   elapsedSeconds: number,
-  input: SimulationInput,
+  /** A function picks the input per fixed step (by the step's tick index), for replay. */
+  inputOrSource: SimulationInput | ((tick: number) => SimulationInput),
 ): AdvanceResult {
   assertNonnegative(elapsedSeconds, "elapsedSeconds");
   const acceptedHits: AcceptedHit[] = [];
@@ -277,6 +278,10 @@ export function advanceSimulation(
   while (stepsExecuted < maximumSteps) {
     // Conditions tick before movement; hits later in the step retain their
     // full authored duration and first decrement on the following step.
+    const input =
+      typeof inputOrSource === "function"
+        ? inputOrSource(state.ticksElapsed)
+        : inputOrSource;
     tickConditions(state.player, fixedStepSeconds);
     const playerStart = state.player.positionTiles;
     const enemyStarts = new Map(

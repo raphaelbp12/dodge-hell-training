@@ -93,7 +93,7 @@ Review gates:
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
 | 137 | Record And Export A Run | complete | none |
-| 138 | Load And Play Back A Run | pending | 137 |
+| 138 | Load And Play Back A Run | complete | 137 |
 
 ## Phase 137: Record And Export A Run
 
@@ -101,4 +101,4 @@ Status: complete. Dependencies: none. A run is recorded as inputs by fixed step 
 
 ## Phase 138: Load And Play Back A Run
 
-Status: pending. Dependencies: 137. [Phase 138 prompt](plan/phase-138.md).
+Status: complete. A replay file loads from the home screen and plays back through the normal game screen without touching history. Dependencies: 137. [Phase 138 prompt](plan/phase-138.md).

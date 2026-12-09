@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { ENCOUNTER_CONFIG } from "../config/encounter";
 import { createSimulation } from "../simulation/simulation";
 import type { DrillSelection, SimulationInput } from "../models";
+import type { ReplayFile } from "../replay/replay";
 import { SessionController } from "./session";
 import { DEFAULT_DEBUG_SETTINGS, DEBUG_RULES_VERSION } from "../config/debug";
 
@@ -424,4 +425,78 @@ test("an attempt that is not a plain shipped-encounter run records nothing", () 
   kill(custom);
   expect(custom.phase).toBe("ended");
   expect(custom.recording).toBeNull();
+});
+
+const replayOf = (file: ReplayFile) =>
+  new SessionController(() => 0, {}, undefined, file);
+
+test("playing a recording back reproduces the live run and writes no recording", () => {
+  const live = running();
+  const script = [idle, east, east, idle, east, east, east, idle];
+  script.forEach((input) => live.advance(tick, input));
+  kill(live);
+  const recording = live.recording!;
+  expect(recording).not.toBeNull();
+
+  const playback = replayOf(recording);
+  expect(playback.isReplay).toBe(true);
+  playback.start();
+  playback.advance(ENCOUNTER_CONFIG.session.startCountdownSeconds, idle);
+  // The live input is ignored: the file's input drives every step.
+  for (let step = 0; step < script.length; step++) playback.advance(tick, idle);
+  kill(playback);
+
+  expect(playback.simulation).toEqual(live.simulation);
+  expect({ ...playback.result, attemptId: 0 }).toEqual({
+    ...live.result,
+    attemptId: 0,
+  });
+  expect(playback.simulation.hitsTaken).toBe(live.simulation.hitsTaken);
+  expect(playback.recording).toBeNull();
+});
+
+test("a replay takes its encounter and seed from the file, not the supplier", () => {
+  const live = running();
+  live.advance(tick, east);
+  kill(live);
+  const playback = replayOf({ ...live.recording!, seed: 777 });
+  playback.start();
+  expect(playback.simulation).toEqual(createSimulation(ENCOUNTER_CONFIG, 777));
+});
+
+test("a replay cannot be paused or retried, since playback has no such control", () => {
+  const live = running();
+  live.advance(tick, idle);
+  kill(live);
+  const playback = replayOf(live.recording!);
+  playback.start();
+  playback.pause();
+  expect(playback.phase).toBe("countdown");
+  expect(playback.retry()).toBe(false);
+  expect(playback.attemptId).toBe(1);
+});
+
+test("playback applies each recorded input at its exact fixed step whatever the chunking", () => {
+  const live = running();
+  const script = [idle, east, east, idle, east, east, east, idle, idle, east];
+  script.forEach((input) => live.advance(tick, input));
+  kill(live);
+  const recording = live.recording!;
+
+  const play = (stepsPerChunk: number) => {
+    const playback = replayOf(recording);
+    playback.start();
+    playback.advance(ENCOUNTER_CONFIG.session.startCountdownSeconds, idle);
+    for (let done = 0; done < script.length; done += stepsPerChunk)
+      playback.advance(
+        Math.min(stepsPerChunk, script.length - done) * tick,
+        idle,
+      );
+    return playback.simulation;
+  };
+
+  const single = play(1);
+  expect(single.ticksElapsed).toBe(script.length);
+  expect(play(3)).toEqual(single);
+  expect(play(5)).toEqual(single);
 });

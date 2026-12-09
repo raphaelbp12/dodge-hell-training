@@ -13,20 +13,16 @@ import {
 import { PALADIN_STATS } from "../config/stats";
 import {
   CONDITION_LABELS,
+  hasCondition,
   visibleConditions,
   type VisibleCondition,
 } from "../simulation/conditions";
-import { hasCondition } from "../simulation/conditions";
 import { currentPhaseOf, forceNextSubPhase } from "../simulation/phases";
 import type { CreateSimulationOptions } from "../simulation/simulation";
-import { arbitrarySeed } from "../simulation/random";
-import type {
-  AcceptedHit,
-  DrillSelection,
-  SimulationEvent,
-} from "../models";
-import { SessionController, type AttemptResult } from "../session/session";
 import type { DetonationEvent } from "../simulation/simulation";
+import { arbitrarySeed } from "../simulation/random";
+import type { AcceptedHit, DrillSelection, SimulationEvent } from "../models";
+import { SessionController, type AttemptResult } from "../session/session";
 import { HitAudio } from "./hit-audio";
 import {
   DamageNumberField,
@@ -99,6 +95,7 @@ type EncounterOptions = {
   seed?: number;
   /** Drill mode (step 22.5): starts the primary enemy in one phase, optionally looping it. */
   drill?: CreateSimulationOptions;
+  replay?: ConstructorParameters<typeof SessionController>[3];
   initialZoom?: number;
   initialMuted?: boolean;
   initialDebugSettings?: DebugSettings;
@@ -181,6 +178,7 @@ class EncounterScene extends Phaser.Scene {
       options.seed === undefined ? arbitrarySeed : () => options.seed!,
       options.drill ?? {},
       options.config ?? ENCOUNTER_CONFIG,
+      options.replay,
     );
     this.host = host;
     this.publish = publish;

@@ -73,6 +73,7 @@ export function EncounterScreen({
   debugOpen,
   onDebugOpenChange,
   sessionTools,
+  replayFile = null,
 }: {
   zoomPreference: RefObject<number>;
   zoomStorage: ZoomPreference;
@@ -90,6 +91,8 @@ export function EncounterScreen({
   debugOpen: boolean;
   onDebugOpenChange: (open: boolean) => void;
   sessionTools: ReactNode;
+  /** A replay to play back with Stop only; its attempt never reaches history (D-46-6, D-46-8). */
+  replayFile?: ReplayFile | null;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
@@ -103,6 +106,7 @@ export function EncounterScreen({
   // The launch selection is fixed for this runtime; live Apply updates the
   // session and the shared selector via the App-owned drill state.
   const initialDrill = useRef(drill);
+  const initialReplay = useRef(replayFile);
   const phases: LadderPhase[] = primaryArchetype(config).phases.map(
     (phase, index) => ({
       index,
@@ -179,15 +183,20 @@ export function EncounterScreen({
         config,
         seed: readSeedFromLocation(),
         drill: { drill: initialDrill.current },
+        replay: initialReplay.current ?? undefined,
         initialZoom: zoomPreference.current,
         initialMuted: initialMuted.current,
-        initialDebugSettings: initialDebugSettings.current,
+        // A recording holds no debug flags, so playback runs with the defaults.
+        initialDebugSettings: initialReplay.current
+          ? undefined
+          : initialDebugSettings.current,
         onZoomChange: (zoom) => {
           if (!active) return;
           zoomPreference.current = zoom;
           zoomStorage.set(zoom);
         },
         onResult: (result, recording) => {
+          if (initialReplay.current) return;
           if (active) setReplay(recording ?? null);
           if (result.rulesVersion === DEBUG_RULES_VERSION) return;
           if (!active || recordedAttempts.has(result.attemptId)) return;
@@ -227,6 +236,8 @@ export function EncounterScreen({
     setPhaseOpen(false);
     runtime.current?.retry();
   };
+  const rulesVersionMismatch =
+    replayFile !== null && replayFile.rulesVersion !== config.rulesVersion;
   const dangerous =
     view.status === "running" &&
     view.healthHp / PALADIN_STATS.healthHp < DANGER_HEALTH_FRACTION;
@@ -248,6 +259,7 @@ export function EncounterScreen({
         }}
         onRetry={retryAttempt}
         onHome={onHome}
+        replay={replayFile !== null}
         onControls={() => {
           setPhaseOpen(false);
           runtime.current?.setControlsOpen(true);
@@ -300,7 +312,23 @@ export function EncounterScreen({
               <small>Press Esc to resume</small>
             </div>
           )}
-          {view.result && (
+          {replayFile && rulesVersionMismatch && (
+            <p role="status" aria-label="Rules version notice">
+              This replay was recorded on rules version {replayFile.rulesVersion};
+              this game is on {config.rulesVersion}. Playback continues.
+            </p>
+          )}
+          {view.result && replayFile && (
+            <section aria-labelledby="replay-ended" className={styles.results}>
+              <h2 id="replay-ended" ref={resultHeading} tabIndex={-1}>
+                Replay ended
+              </h2>
+              <button type="button" onClick={onHome}>
+                Stop
+              </button>
+            </section>
+          )}
+          {view.result && !replayFile && (
             <ResultsPanel
               view={view}
               config={config}
