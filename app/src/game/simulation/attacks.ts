@@ -186,7 +186,6 @@ function fireVolley(
   // never draws; it only consumes these.
   const drawCount = scatterDrawCount(pattern);
   const drawnUnitRandoms =
-    // Stryker disable next-line all: the `>= 0` and `true` mutants differ from `> 0` only at zero draws, giving `[]` for `undefined`; every reader of `drawnUnitRandoms` treats the two alike (`?? []`, or a length check that a zero-draw pattern never reaches). The `false` and `<=` mutants are killed by the one-draw and three-draw tests.
     drawCount > 0
       ? Array.from({ length: drawCount }, () => nextUnitRandom(state))
       : undefined;
