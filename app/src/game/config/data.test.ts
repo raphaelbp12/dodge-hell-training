@@ -230,19 +230,13 @@ function arenasWith(edit: (nest: Json) => void) {
   return () => validateArenaMap(data);
 }
 
-// The archetypes are shared, so they validate against the largest per-encounter cap (Miasma, 33),
-// as `AUTHORED_ARCHETYPES` does.
-const ARCHETYPE_CAP = Math.max(
-  ...Object.values(encounterData.encounters).map(
-    (entry) => (entry as { maxConcurrentMinions?: number }).maxConcurrentMinions ?? 0,
-  ),
-);
-
+// Validated under the Queen's cap of 12; the Miasma files carry their own larger cap and are checked in miasma-data.test.ts.
 function archetypesWith(edit: (files: Json) => void) {
   const files = clone(AUTHORED_MONSTER_FILES) as Json;
+  for (const id of Object.keys(files)) if (id.startsWith("miasma-")) delete files[id];
   edit(files);
   return () =>
-    validateArchetypes({ archetypes: files }, new Set(Object.keys(AUTHORED_PROJECTILES)), ARCHETYPE_CAP);
+    validateArchetypes({ archetypes: files }, new Set(Object.keys(AUTHORED_PROJECTILES)), 12);
 }
 
 const NEST = "enemies.archetypes.killer-bee-nest-red";
@@ -327,7 +321,7 @@ test.each([
   ],
   [
     "more spawned minions than the encounter allows",
-    archetypesWith((f) => (f["killer-bee-nest-red"].phases[0].spawns[0].count = ARCHETYPE_CAP + 1)),
+    archetypesWith((f) => (f["killer-bee-nest-red"].phases[0].spawns[0].count = 13)),
     rejection(`${NEST}.phases[0].spawns[0].count`, "must not exceed encounter.maxConcurrentMinions"),
   ],
   [

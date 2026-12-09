@@ -107,3 +107,12 @@ What changed: new `tests/miasma.spec.ts` (two tests: Miasma chosen from Home wit
 Checks run: `npm run test:e2e -- --grep "Miasma"` (3 repeats each): 6 pass. `npm run typecheck` and `npm run lint`: clean.
 
 Gates run by the orchestrator afterwards: `npm run verify` (lint, typecheck pass; all 190 test files and 2975 tests pass; the `test` gate still exits non-zero only because the slow-test reporter flags two Killer Bee Queen tests that use more than 50% of their timeout on this host, which fails identically on the unchanged base branch; `npm run build` passes separately); `CI=true npm run test:e2e -- --grep-invert @soak`: 57 passed; the Miasma spec with `--repeat-each=10`: 20 passed; the Miasma spec with every core busy (CPU load), 2 repeats: 4 passed; `npm run bench` alternating base and head, 3 rounds: largest change +9.1% (queen-densest-phase), under the 20% threshold; `npm run test:mutation:diff`: completed, exit 0, 98 survivors across 910 mutants.
+
+**Review repairs**
+
+- The green-cooldown test now asserts the value sheet's schedule from independent literals (not the production ramp helper), checks each rearm drew from the choices in force at fire time, and a new test checks that a ramp event never moves a pending shot's time.
+- The pinned seed cursors for Loom, Queen and Crystal Worm were re-recorded on an unchanged `origin/main` worktree (since removed); the values were identical.
+- Config validation now rejects a square-loop movement or an owner-distance gate on an archetype no owner spawns (like the owner-aimed rule), with tests. A derived heading already requires an owner-placement.
+- The "more spawned minions than allowed" tests are back to 13 against the Queen's cap of 12; the Miasma files are validated under their own cap instead of raising everyone's.
+- Study export validates the edited monster under the cap of the encounter that fields it, with only the files it can spawn, instead of the largest cap for all.
+- A phase or sub-phase change now keeps the spawn-time distance gate and instance initial delay, and resolves a square loop's speed on entry (the spawn-time owner distance is kept on the enemy for this).
