@@ -126,8 +126,10 @@ function attackScopes(archetype: EnemyArchetype) {
 }
 
 /**
- * An owner-aimed attack needs an owner, so its archetype must be spawned by
- * some phase or sub-phase spawn; otherwise it would have nothing to aim at.
+ * Anything derived from an owner (an owner-aimed attack, an owner-distance
+ * gate, a square loop's speed) needs an owner, so its archetype must be
+ * spawned by some phase or sub-phase spawn; otherwise the derivation could
+ * never be resolved (plan V45 step 134.1 rejects it).
  */
 function validateOwnerAimedAttacksAreAttached(config: EncounterConfig): void {
   const spawned = new Set(
@@ -135,10 +137,11 @@ function validateOwnerAimedAttacksAreAttached(config: EncounterConfig): void {
       attackScopes(archetype).flatMap((scope) => (scope.spawns ?? []).map((spawn) => spawn.archetypeId)),
     ),
   );
-  for (const [id, archetype] of Object.entries(config.archetypes))
+  for (const [id, archetype] of Object.entries(config.archetypes)) {
+    if (spawned.has(id)) continue;
+    const scopes = attackScopes(archetype);
     if (
-      !spawned.has(id) &&
-      attackScopes(archetype).some((scope) =>
+      scopes.some((scope) =>
         scope.attacks.some((attack) =>
           (attack.pattern.kind === "one-of" ? attack.pattern.patterns : [attack.pattern]).some(
             (entry) => "aim" in entry && entry.aim === "owner",
@@ -147,6 +150,11 @@ function validateOwnerAimedAttacksAreAttached(config: EncounterConfig): void {
       )
     )
       throw new RangeError(`Archetype ${id} has an owner-aimed attack but is never spawned by an owner`);
+    if (scopes.some((scope) => scope.attacks.some((attack) => attack.minimumOwnerDistanceTiles !== undefined)))
+      throw new RangeError(`Archetype ${id} has an owner-distance gate but is never spawned by an owner`);
+    if (scopes.some((scope) => scope.movement?.kind === "square-loop"))
+      throw new RangeError(`Archetype ${id} has a square-loop movement but is never spawned by an owner`);
+  }
 }
 
 /**

@@ -1,4 +1,5 @@
 import type { EncounterConfig } from "../config/encounter/types";
+import type { AttackSpec, MovementSpec } from "../config/encounter/types";
 import type { EnemyState, Vector2 } from "../models";
 import { archetypeOf } from "../config/encounter/lookup";
 import { convexPartsBoundingRadiusTiles } from "./geometry";
@@ -64,18 +65,9 @@ export function createEnemy(
     owner === undefined
       ? undefined
       : Math.hypot(spawnPositionTiles.x - owner.x, spawnPositionTiles.y - owner.y);
-  attacks.forEach((attack, index) => {
-    if (options.initialAttackDelaySeconds !== undefined && attack.cadence !== undefined)
-      attackClocks[index].initialDelaySeconds = options.initialAttackDelaySeconds;
-    if (
-      ownerDistanceTiles !== undefined &&
-      attack.minimumOwnerDistanceTiles !== undefined &&
-      !(ownerDistanceTiles > attack.minimumOwnerDistanceTiles)
-    )
-      attackClocks[index].disabled = true;
-  });
+  const instanceDelay = options.initialAttackDelaySeconds;
   const movement = subPhase?.movement ?? phase.movement;
-  return {
+  const enemy: EnemyState = {
     id,
     archetypeId,
     positionTiles: spawnPositionTiles,
@@ -97,11 +89,36 @@ export function createEnemy(
     subPhaseEnteredAtSeconds: spawnedAtSeconds,
     spawnedByEnemyId: options.spawnedByEnemyId ?? null,
     despawnOnExit: options.despawnOnExit ?? false,
-    ...(movement.kind === "square-loop" && ownerDistanceTiles !== undefined
-      ? {
-          squareLoopSpeedTilesPerSecond:
-            ownerDistanceTiles * movement.speedFromInitialOwnerDistancePerSecond,
-        }
-      : {}),
+    ...(ownerDistanceTiles === undefined ? {} : { ownerDistanceAtSpawnTiles: ownerDistanceTiles }),
+    ...(instanceDelay === undefined ? {} : { instanceInitialAttackDelaySeconds: instanceDelay }),
   };
+  applyOwnerDerivedInstance(enemy, attacks, movement);
+  return enemy;
+}
+
+/**
+ * Applies the spawn-time owner-derived values to an enemy's freshly built
+ * clocks: the instance's own initial delay, the owner-distance gate, and a
+ * square loop's speed. Called at spawn and again on every phase or sub-phase
+ * entry, which rebuilds the clocks and the active movement.
+ */
+export function applyOwnerDerivedInstance(
+  enemy: EnemyState,
+  attacks: readonly AttackSpec[],
+  movement: MovementSpec,
+): void {
+  const distance = enemy.ownerDistanceAtSpawnTiles;
+  attacks.forEach((attack, index) => {
+    const clock = enemy.attackClocks[index];
+    if (enemy.instanceInitialAttackDelaySeconds !== undefined && attack.cadence !== undefined)
+      clock.initialDelaySeconds = enemy.instanceInitialAttackDelaySeconds;
+    if (
+      distance !== undefined &&
+      attack.minimumOwnerDistanceTiles !== undefined &&
+      !(distance > attack.minimumOwnerDistanceTiles)
+    )
+      clock.disabled = true;
+  });
+  if (movement.kind === "square-loop" && distance !== undefined)
+    enemy.squareLoopSpeedTilesPerSecond = distance * movement.speedFromInitialOwnerDistancePerSecond;
 }

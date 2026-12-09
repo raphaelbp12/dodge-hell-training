@@ -1,6 +1,6 @@
 import type { EnemyArchetype, PhaseSpawnSpec, PhaseSpec } from "../config/encounter/types";
 import type { EnemyState, SimulationEvent } from "../models";
-import { createEnemy } from "./enemies";
+import { applyOwnerDerivedInstance, createEnemy } from "./enemies";
 import { fireDueMarkedVolleys } from "./attacks";
 import { pushSimulationEvent } from "./state";
 import type { SimulationState } from "./state";
@@ -236,6 +236,7 @@ export function enterSubPhase(
     }),
     ...createAttackClocks(subPhase.attacks, epochSeconds, elapsedSeconds, derivedPeriodSeconds),
   ];
+  applyOwnerDerivedInstance(enemy, [...phase.attacks, ...subPhase.attacks], subPhase.movement ?? phase.movement);
   resolveSpawns(state, enemy, subPhase.spawns);
 }
 
@@ -276,6 +277,7 @@ export function enterPhase(
       elapsedSeconds + phase.telegraphSeconds,
       elapsedSeconds,
     );
+    applyOwnerDerivedInstance(enemy, phase.attacks, phase.movement);
   }
   resolveSpawns(state, enemy, phase.spawns);
 }

@@ -11,7 +11,10 @@ import {
 import type { EnemyState, SimulationInput } from "../models";
 import { SWARM_CONFIG } from "../../test/swarm-config";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { validateEncounterConfig } from "../config/encounter";
 import { cadenced } from "./test-support";
+import { createEnemy } from "./enemies";
+import { enterPhase } from "./phases";
 
 // Plan V45 phase 134, steps 134.2 and 134.3: owner-derived spawn resolution
 // and the delayed square loop. Example values come from the owned sheet.
@@ -358,4 +361,62 @@ test("the turned heading is what a front-aimed attack would read", () => {
   run(state, 200);
   expect(Math.cos(portal.headingRadians)).toBeCloseTo(0, 9);
   expect(Math.sin(portal.headingRadians)).toBeCloseTo(-1, 9);
+});
+
+/** A two-phase minion: phase 0 stationary, phase 1 the given movement; both carry the gated attack. */
+function twoPhaseMinion(laterMovement: MovementSpec) {
+  const config = configWith(portalSpawn);
+  const base = config.archetypes.minion;
+  const phase = { ...base.phases[0], attacks: [gate(8.75)], spawns: null };
+  const archetype: EnemyArchetype = {
+    ...base,
+    phases: [
+      { ...phase, movement: { kind: "stationary" }, exitAfterSeconds: 1 },
+      { ...phase, id: "later", movement: laterMovement, exitAfterSeconds: null },
+    ],
+  };
+  const twoPhase = { ...config, archetypes: { ...config.archetypes, minion: archetype } };
+  return { config: twoPhase, archetype, state: start(twoPhase) };
+}
+
+test("a phase change keeps the spawn-time distance gate and the instance's initial delay", () => {
+  const { config, archetype, state } = twoPhaseMinion({ kind: "stationary" });
+  const minion = createEnemy(config, "minion", 99, 0, { x: 0, y: 3 }, {
+    ownerPositionTiles: { x: 0, y: 0 },
+    initialAttackDelaySeconds: 7 / 60,
+  });
+  expect(minion.attackClocks[0].disabled).toBe(true);
+  enterPhase(state, minion, archetype, 1);
+  expect(minion.attackClocks[0].disabled).toBe(true);
+  expect(minion.attackClocks[0].initialDelaySeconds).toBe(7 / 60);
+  const far = createEnemy(config, "minion", 100, 0, { x: 0, y: 12 }, { ownerPositionTiles: { x: 0, y: 0 } });
+  enterPhase(state, far, archetype, 1);
+  expect(far.attackClocks[0].disabled).toBeUndefined();
+});
+
+test("a minion entering a square loop in a later phase resolves its speed on entry", () => {
+  const { config, archetype, state } = twoPhaseMinion(LOOP);
+  const minion = createEnemy(config, "minion", 99, 0, { x: 0, y: 3.5 }, { ownerPositionTiles: { x: 0, y: 0 } });
+  expect(minion.squareLoopSpeedTilesPerSecond).toBeUndefined();
+  enterPhase(state, minion, archetype, 1);
+  expect(minion.squareLoopSpeedTilesPerSecond).toBeCloseTo(3.5 * 0.6, 12);
+});
+
+/** The primary alone, with nothing spawning anything, authoring `movement` and `attacks`. */
+function ownerlessConfig(movement: MovementSpec, attacks: readonly CadencedAttackSpec[]): EncounterConfig {
+  const lone: EnemyArchetype = {
+    ...PRIMARY,
+    phases: [{ ...PRIMARY.phases[0], movement, attacks, spawns: null }],
+  };
+  return { ...SWARM_CONFIG, archetypes: { [PRIMARY.id]: lone } };
+}
+
+test("owner-derived values that can never be resolved are rejected", () => {
+  expect(() => validateEncounterConfig(ownerlessConfig({ kind: "stationary" }, [attack("plain", {}, 0)]))).not.toThrow();
+  expect(() => validateEncounterConfig(ownerlessConfig(LOOP, [attack("plain", {}, 0)]))).toThrow(/square-loop.*never spawned by an owner/);
+  expect(() => validateEncounterConfig(ownerlessConfig({ kind: "stationary" }, [gate(3)]))).toThrow(/owner-distance gate.*never spawned by an owner/);
+});
+
+test("an owned minion may author a square loop and an owner-distance gate", () => {
+  expect(() => validateEncounterConfig(configWith(portalSpawn, { movement: LOOP, attacks: [gate(3)] }))).not.toThrow();
 });

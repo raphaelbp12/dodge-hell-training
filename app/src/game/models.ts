@@ -230,6 +230,10 @@ export type EnemyState = {
   despawnOnExit: boolean;
   /** Resolved once at spawn for a `square-loop` enemy: initial owner distance times the authored factor. */
   squareLoopSpeedTilesPerSecond?: number;
+  /** The spawn-time distance to the owner, kept so a later phase entry can re-resolve owner-derived values. */
+  ownerDistanceAtSpawnTiles?: number;
+  /** The instance's own initial cadence delay, kept so a later phase entry keeps it. */
+  instanceInitialAttackDelaySeconds?: number;
 };
 
 export type AcceptedHit = Readonly<{

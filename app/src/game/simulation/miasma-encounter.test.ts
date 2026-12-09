@@ -3,7 +3,6 @@ import { encounterConfigOf } from "../config/encounter";
 import type { EnemyState, ShardState } from "../models";
 import { nextSeed } from "./random";
 import { advanceSimulation, createSimulation } from "./simulation";
-import { steppedShortenSeconds } from "./step-ramp";
 
 // Plan V45 phase 136, step 136.2: the real shipped Miasma data through the
 // fixed-step simulation. Expected values are written from the owned sheet
@@ -372,6 +371,31 @@ test.each(["miasma-grey", "miasma-green", "miasma-blue", "miasma-laser"])(
   },
 );
 
+// Sheet schedule (docs/miasma-encounter.md, green section): the choices start at [120, 160, 200] steps;
+// ramp events at steps 90, 150, 210, ... each take 1 step off all three while the first choice is above 20;
+// the final choices [20, 60, 100] are reached at step 6030 (90 + 99 * 60).
+const SHEET_BASE_CHOICES = [120, 160, 200];
+const SHEET_FIRST_RAMP_STEP = 90;
+const SHEET_RAMP_EVERY_STEPS = 60;
+const SHEET_FINAL_STEP = 6030;
+const SHEET_FINAL_CHOICES = [20, 60, 100];
+/** The sheet's choices in force at `step`, from the literals above and no production code. */
+const sheetChoicesAt = (step: number) => {
+  const events = step < SHEET_FIRST_RAMP_STEP ? 0 : Math.min(100, Math.floor((step - SHEET_FIRST_RAMP_STEP) / SHEET_RAMP_EVERY_STEPS) + 1);
+  return SHEET_BASE_CHOICES.map((choice) => choice - events);
+};
+
+test("the sheet schedule itself: literal choices before the ramp, mid-ramp and at the cap", () => {
+  expect(sheetChoicesAt(60)).toEqual([120, 160, 200]);
+  expect(sheetChoicesAt(89)).toEqual([120, 160, 200]);
+  expect(sheetChoicesAt(90)).toEqual([119, 159, 199]);
+  expect(sheetChoicesAt(149)).toEqual([119, 159, 199]);
+  expect(sheetChoicesAt(150)).toEqual([118, 158, 198]);
+  expect(sheetChoicesAt(6029)).toEqual([21, 61, 101]);
+  expect(sheetChoicesAt(SHEET_FINAL_STEP)).toEqual(SHEET_FINAL_CHOICES);
+  expect(sheetChoicesAt(100000)).toEqual(SHEET_FINAL_CHOICES);
+});
+
 test("the green cooldown choices shorten one step per 60-step event from step 90 and rearm uses the choices at fire time", () => {
   const state = start(11);
   const fires: number[] = [];
@@ -387,21 +411,45 @@ test("the green cooldown choices shorten one step per 60-step event from step 90
       }
   }
   expect(fires[0]).toBe(60);
-  const ramp = { startSeconds: 1.5, everySeconds: 1, shortenSeconds: 1 / 60, maxShortenSeconds: 100 / 60 };
   let capped = 0;
+  let laterChoicesWouldDiffer = 0;
   for (let i = 1; i < fires.length; i++) {
-    const shorten = Math.round(steppedShortenSeconds(ramp, fires[i - 1] / 60) * 60);
     const gap = fires[i] - fires[i - 1];
-    expect([120, 160, 200].map((c) => c - shorten)).toContain(gap);
-    if (fires[i - 1] >= 6030) {
-      expect([20, 60, 100]).toContain(gap);
+    // The rearm drew from the choices in force when the previous shot fired ...
+    expect(sheetChoicesAt(fires[i - 1])).toContain(gap);
+    // ... not the ones in force when the next shot arrived.
+    if (!sheetChoicesAt(fires[i]).includes(gap)) laterChoicesWouldDiffer++;
+    if (fires[i - 1] >= SHEET_FINAL_STEP) {
+      expect(SHEET_FINAL_CHOICES).toContain(gap);
       capped++;
     }
   }
   expect(fires.length).toBeGreaterThan(50);
   expect(capped).toBeGreaterThan(5);
-  // The ramp changes only future rearms: a shot already pending keeps its time.
-  expect(Math.min(...fires.slice(1).map((f, i) => f - fires[i]))).toBeGreaterThanOrEqual(20);
+  expect(laterChoicesWouldDiffer).toBeGreaterThan(5);
+});
+
+test("a ramp event never moves a pending shot: pending times recorded before each step are unchanged after it", () => {
+  const state = start(11);
+  const pendingOf = () =>
+    of(state, "miasma-portal").map((portal) => ({ fired: portal.attackClocks[0].volleysFired, pending: portal.attackClocks[0].nextShotSeconds }));
+  let before = pendingOf();
+  let rampStepsChecked = 0;
+  let pendingChecked = 0;
+  for (let i = 0; i < 1500; i++) {
+    tick(state);
+    const after = pendingOf();
+    const onRampStep = state.ticksElapsed >= SHEET_FIRST_RAMP_STEP && (state.ticksElapsed - SHEET_FIRST_RAMP_STEP) % SHEET_RAMP_EVERY_STEPS === 0;
+    after.forEach((entry, index) => {
+      if (entry.fired !== before[index].fired || before[index].pending === undefined) return;
+      expect(entry.pending).toBe(before[index].pending);
+      pendingChecked++;
+      if (onRampStep) rampStepsChecked++;
+    });
+    before = after;
+  }
+  expect(rampStepsChecked).toBeGreaterThan(40);
+  expect(pendingChecked).toBeGreaterThan(1000);
 });
 
 test("the same seed and inputs reproduce the same run; a new seed changes only green-shot choices", () => {
@@ -427,9 +475,9 @@ test("the same seed and inputs reproduce the same run; a new seed changes only g
   expect(shape(a).length).toBeGreaterThan(100);
 });
 
-// Characterization: these generator cursors were recorded from the simulation as it stood before
-// the Miasma data was added (no simulation source changed in step 136.1), so a new draw in an
-// existing encounter changes them.
+// Characterization: these generator cursors were recorded by running the same 600-step, seed-9
+// god-mode scenario on an unchanged checkout of origin/main (a temporary git worktree, since removed),
+// before any Miasma change existed, so a new draw in an existing encounter changes them.
 test.each([
   ["loom", 3746424103],
   ["killer-bee-queen", 9],

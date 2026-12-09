@@ -214,6 +214,53 @@ export function exportedTracksOf(
 }
 
 /**
+ * The minion cap the edited monster is checked under: the largest cap among the
+ * shipped encounters that field it, meaning it is reachable from their primary
+ * archetype through spawns (the archetype catalog itself is shared by all).
+ * A monster no encounter fields falls back to the cap of the encounter it is
+ * tagged under.
+ */
+function minionCapOf(archetypeId: string, taggedUnder: EncounterConfig): number {
+  const caps = Object.values(ENCOUNTER_CONFIGS)
+    .filter((entry) => {
+      const seen = new Set<string>();
+      const pending = [entry.primaryArchetypeId];
+      for (let id = pending.pop(); id !== undefined; id = pending.pop()) {
+        if (seen.has(id) || !(id in entry.archetypes)) continue;
+        seen.add(id);
+        for (const phase of entry.archetypes[id].phases)
+          for (const scope of [phase, ...(phase.subPhases ?? [])])
+            for (const spawn of scope.spawns ?? []) pending.push(spawn.archetypeId);
+      }
+      return seen.has(archetypeId);
+    })
+    .map((entry) => entry.maxConcurrentMinions);
+  return caps.length === 0 ? taggedUnder.maxConcurrentMinions : Math.max(...caps);
+}
+
+/**
+ * The edited file plus every archetype it can spawn, transitively: the files
+ * its own validation reads. Another encounter's files are left out, since
+ * each is checked under its own encounter's minion cap, not this one's.
+ */
+function spawnClosureOf(
+  archetypeId: string,
+  files: Readonly<Record<string, unknown>>,
+): Record<string, unknown> {
+  const closure: Record<string, unknown> = {};
+  const pending = [archetypeId];
+  for (let id = pending.pop(); id !== undefined; id = pending.pop()) {
+    if (id in closure || !(id in files)) continue;
+    closure[id] = files[id];
+    const phases = (files[id] as { phases?: RawPhase[] }).phases ?? [];
+    for (const scope of phases.flatMap((phase) => [phase, ...(phase.subPhases ?? [])]))
+      for (const spawn of (scope as { spawns?: { archetype?: string }[] | null }).spawns ?? [])
+        if (typeof spawn.archetype === "string") pending.push(spawn.archetype);
+  }
+  return closure;
+}
+
+/**
  * Plan V23: the monster's whole file. A segment the study never shows keeps
  * its attacks and values (Q16); one it shows gets its marked tracks as its
  * attacks (Q02) and its measured values where measured (Q13).
@@ -266,17 +313,14 @@ export function monsterFileTextFromStudy(
     // every authored projectile, not one encounter's: any monster is taggable
     // under any encounter.
     const archetypes = validateArchetypes(
-      { archetypes: { ...AUTHORED_MONSTER_FILES, [archetypeId]: result } },
+      { archetypes: spawnClosureOf(archetypeId, { ...AUTHORED_MONSTER_FILES, [archetypeId]: result }) },
       new Set([
         ...Object.keys(AUTHORED_PROJECTILES),
         ...Object.keys(config.projectiles),
         ...Object.keys(variants),
       ]),
-      // The catalog is shared, so its cap is the largest any shipped encounter allows.
-      Math.max(
-        config.maxConcurrentMinions,
-        ...Object.values(ENCOUNTER_CONFIGS).map((entry) => entry.maxConcurrentMinions),
-      ),
+      // The cap of the encounter that fields the edited monster, not of the encounter it is tagged under.
+      minionCapOf(archetypeId, config),
     );
     for (const phase of archetypes[archetypeId].phases)
       for (const attack of [...phase.attacks, ...(phase.subPhases ?? []).flatMap((sub) => sub.attacks)])
