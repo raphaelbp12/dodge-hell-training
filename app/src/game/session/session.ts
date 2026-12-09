@@ -64,6 +64,7 @@ export class SessionController {
   /** True for a playback attempt, which never writes history or best times (D-46-8). */
   isReplay = false;
   private recorder = new ReplayRecorder();
+  private replayPendingSeconds = 0;
   private attemptSeed = 0;
   private readonly config: EncounterConfig;
   private readonly countdownRoundingToleranceSeconds: number;
@@ -200,17 +201,38 @@ export class SessionController {
       if (elapsedSeconds <= this.countdownRoundingToleranceSeconds) return null;
     }
     if (this.phase !== "playing") return null;
-    const stepInput = this.inputSource(this.simulation.ticksElapsed, input);
-    this.recorder.observe(this.simulation.ticksElapsed, stepInput);
-    // Playback picks the input per fixed step so chunking cannot shift changes.
-    const advance = advanceSimulation(
-      this.simulation,
-      elapsedSeconds,
-      this.isReplay ? (tick) => this.inputSource(tick, input) : stepInput,
-    );
-    for (const hit of advance.acceptedHits) onHit?.(hit);
-    for (const event of advance.detonations) onDetonation?.(event);
-    onEvents?.(advance.events);
+    if (this.isReplay) {
+      // Playback advances in exact fixed steps, each with its own recorded
+      // input, so the result cannot depend on how frames are chunked.
+      const step = this.config.simulation.fixedStepSeconds;
+      this.replayPendingSeconds += elapsedSeconds;
+      while (
+        this.replayPendingSeconds + 1e-9 >= step &&
+        this.simulation.phase !== "ended" &&
+        this.simulation.phase !== "cleared"
+      ) {
+        this.replayPendingSeconds -= step;
+        const advance = advanceSimulation(
+          this.simulation,
+          step,
+          this.inputSource(this.simulation.ticksElapsed, input),
+        );
+        for (const hit of advance.acceptedHits) onHit?.(hit);
+        for (const event of advance.detonations) onDetonation?.(event);
+        onEvents?.(advance.events);
+      }
+    } else {
+      const stepInput = this.inputSource(this.simulation.ticksElapsed, input);
+      this.recorder.observe(this.simulation.ticksElapsed, stepInput);
+      const advance = advanceSimulation(
+        this.simulation,
+        elapsedSeconds,
+        stepInput,
+      );
+      for (const hit of advance.acceptedHits) onHit?.(hit);
+      for (const event of advance.detonations) onDetonation?.(event);
+      onEvents?.(advance.events);
+    }
     if (
       this.simulation.phase !== "ended" &&
       this.simulation.phase !== "cleared"

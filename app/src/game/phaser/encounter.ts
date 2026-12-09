@@ -13,16 +13,16 @@ import {
 import { PALADIN_STATS } from "../config/stats";
 import {
   CONDITION_LABELS,
-  hasCondition,
   visibleConditions,
   type VisibleCondition,
 } from "../simulation/conditions";
+import { hasCondition } from "../simulation/conditions";
 import { currentPhaseOf, forceNextSubPhase } from "../simulation/phases";
 import type { CreateSimulationOptions } from "../simulation/simulation";
-import type { DetonationEvent } from "../simulation/simulation";
 import { arbitrarySeed } from "../simulation/random";
 import type { AcceptedHit, DrillSelection, SimulationEvent } from "../models";
 import { SessionController, type AttemptResult } from "../session/session";
+import type { DetonationEvent } from "../simulation/simulation";
 import { HitAudio } from "./hit-audio";
 import {
   DamageNumberField,

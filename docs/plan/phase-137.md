@@ -40,7 +40,7 @@ Existing session tests are unchanged and pass. No file under `app/src/game/simul
 
 **Execution and verification**
 
-`SessionController` gained an `InputSource` seam (`inputSource`, live by default), a recorder fed with the value passed to `advanceSimulation` at the step it starts, and `recording`, built when the attempt ends and cleared when a new one starts. A drill or a non-shipped config records nothing (choice: the file has no drill field). Two new session tests were seen failing first. `npx vitest run src/game/session` passed with existing tests unchanged; nothing under `simulation/` changed.
+`SessionController` gained an `InputSource` seam (`inputSource`, live by default), a recorder fed with the value passed to `advanceSimulation` at the step it starts, and `recording`, built when the attempt ends and cleared when a new one starts. A drill or a non-shipped config records nothing (choice: the file has no drill field). Two new session tests were seen failing first. `npx vitest run src/game/session` passed with existing tests unchanged; nothing under `simulation/` changed (simulation.ts is identical to main).
 
 ### Step 137.3 - Download Button On The Result Screen
 
