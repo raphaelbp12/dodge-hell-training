@@ -52,6 +52,7 @@ function updateAttackClock(
   attack: AttackSpec,
   clock: AttackClockState,
 ): void {
+  if (clock.disabled) return;
   const { pattern } = attack;
   // Only a `ring` pattern rotates; every other kind leaves ringPhaseRadians
   // at its fixed, deterministic starting value (see createEnemy).

@@ -31,6 +31,7 @@ const validTuningSources = [
   "wiki-prose",
   "trainer-authored",
   "video-observation",
+  "encounter-sheet",
 ] as const;
 
 /**
@@ -50,6 +51,8 @@ type AuthoredAttackBase = Readonly<{
   pattern: AuthoredAttackPattern;
   /** N28/N29: a bomb thrown at the player's fire-time position. */
   target?: "player";
+  /** Spawn-time gate: enabled only when the initial owner distance is strictly greater. */
+  minimumOwnerDistanceTiles?: number;
 }>;
 
 /** Plan V23 Q10: exactly one of `cadence` and `marks`. */
@@ -148,7 +151,7 @@ export function validateAttack(
   if (!validTuningSources.includes(attack.tuningSource as never))
     reject(
       `${path}.tuningSource`,
-      'must be "approved-v3", "wiki-prose", "trainer-authored" or "video-observation"',
+      'must be "approved-v3", "wiki-prose", "trainer-authored", "video-observation" or "encounter-sheet"',
     );
   return Object.freeze({
     id,
@@ -156,6 +159,14 @@ export function validateAttack(
     tuningSource: attack.tuningSource as (typeof validTuningSources)[number],
     pattern: validateAttackPattern(attack.pattern, `${path}.pattern`),
     ...validateAttackTiming(attack, path),
+    ...(attack.minimumOwnerDistanceTiles === undefined
+      ? {}
+      : {
+          minimumOwnerDistanceTiles: nonnegativeNumber(
+            attack.minimumOwnerDistanceTiles,
+            `${path}.minimumOwnerDistanceTiles`,
+          ),
+        }),
     ...(attack.target === undefined
       ? {}
       : { target: validateAttackTarget(attack.target, `${path}.target`) }),

@@ -222,7 +222,14 @@ export type MovementSpec =
       retargetSeconds: number;
       radiusTiles: number;
     }>
-  | Readonly<{ kind: "square-orbit"; speedTilesPerSecond: number }>;
+  | Readonly<{ kind: "square-orbit"; speedTilesPerSecond: number }>
+  | Readonly<{
+      kind: "square-loop";
+      speedFromInitialOwnerDistancePerSecond: number;
+      startAfterSeconds: number;
+      firstTurnAfterSeconds: number;
+      turnIntervalSeconds: number;
+    }>;
 
 export type Progression = Readonly<{ kind: "none" }>;
 
@@ -247,6 +254,8 @@ type AttackSpecBase = Readonly<{
    * single-shot, player-aimed spread firing a bomb may carry it.
    */
   target?: "player";
+  /** Evaluated once at spawn: enabled only when the initial owner distance is strictly greater. */
+  minimumOwnerDistanceTiles?: number;
 }>;
 
 /** An attack timed by its cadence (Q11). */
@@ -338,7 +347,8 @@ export type SpawnRule = Readonly<{
   /** Where the encounter's own opening enemy first appears (step 40.1). */
   placement:
     | Readonly<{ rule: "farthest-from-player"; ringRadiusTiles: number }>
-    | Readonly<{ rule: "arena-center" }>;
+    | Readonly<{ rule: "arena-center" }>
+    | Readonly<{ rule: "arena-offset"; offsetTiles: Vector2 }>;
 }>;
 
 export type EncounterConfig = Readonly<{
