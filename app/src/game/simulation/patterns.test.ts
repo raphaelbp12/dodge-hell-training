@@ -752,3 +752,60 @@ test("an arena-center emitter at the centre fires along its heading", () => {
     resolveBearings(CENTRE_SPREAD, fromPoint(0, 0, { enemyHeadingRadians: 1.25 }))[0].bearingRadians,
   ).toBeCloseTo(1.25, 12);
 });
+
+// Plan V45 phase 135, step 135.1: aim at the owner's current position.
+const OWNER_SPREAD: SpreadPattern = {
+  kind: "spread",
+  shots: 3,
+  arcDegrees: 60,
+  aim: "owner",
+  emitterRadiusTiles: 0,
+};
+
+const ownerContext = (ownerX: number, ownerY: number, extra: Partial<PatternContext> = {}): PatternContext => ({
+  ...baseContext,
+  enemyPositionTiles: { x: 3, y: 4 },
+  playerPositionTiles: { x: -9, y: 8 },
+  arenaCenterTiles: { x: 20, y: -20 },
+  ownerPositionTiles: { x: ownerX, y: ownerY },
+  ...extra,
+});
+
+test("an owner spread centres on the owner, not the player or the arena centre", () => {
+  const bearings = resolveBearings(OWNER_SPREAD, ownerContext(3, 14));
+  [Math.PI / 2 - degrees(30), Math.PI / 2, Math.PI / 2 + degrees(30)].forEach((expected, index) =>
+    expect(bearings[index].bearingRadians).toBeCloseTo(expected, 12),
+  );
+});
+
+test("an owner spread follows the owner when its position changes between volleys", () => {
+  expect(resolveBearings(OWNER_SPREAD, ownerContext(3, 14))[1].bearingRadians).toBeCloseTo(Math.PI / 2, 12);
+  expect(resolveBearings(OWNER_SPREAD, ownerContext(-7, 4))[1].bearingRadians).toBeCloseTo(Math.PI, 12);
+});
+
+test("an owner scatter spreads its cone around the owner bearing", () => {
+  const scatter: ScatterPattern = {
+    kind: "scatter",
+    shots: 2,
+    coneDegrees: 40,
+    aim: "owner",
+    emitterRadiusTiles: 0,
+  };
+  const bearings = resolveBearings(scatter, { ...ownerContext(3, 14), drawnUnitRandoms: [0, 1] });
+  expect(bearings[0].bearingRadians).toBeCloseTo(Math.PI / 2 - degrees(20), 12);
+  expect(bearings[1].bearingRadians).toBeCloseTo(Math.PI / 2 + degrees(20), 12);
+});
+
+test("an owner spread on the owner's own position falls back to the ring phase, deterministically", () => {
+  const context = ownerContext(3, 4, { ringPhaseRadians: 0.75 });
+  expect(resolveBearings({ ...OWNER_SPREAD, shots: 1 }, context)[0].bearingRadians).toBe(0.75);
+  expect(resolveBearings({ ...OWNER_SPREAD, shots: 1 }, context)).toEqual(
+    resolveBearings({ ...OWNER_SPREAD, shots: 1 }, context),
+  );
+});
+
+test("an owner spread without an owner position is rejected rather than aimed elsewhere", () => {
+  expect(() =>
+    resolveBearings(OWNER_SPREAD, { ...ownerContext(0, 0), ownerPositionTiles: undefined }),
+  ).toThrow(RangeError);
+});

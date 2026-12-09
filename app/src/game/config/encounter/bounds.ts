@@ -45,7 +45,10 @@ function armShotCount(armPattern: ArmPattern | undefined): number {
  */
 export function shortestCooldownSeconds(cadence: AttackCadence): number {
   const cooldowns = cadence.cooldownChoicesSeconds ?? [cadence.cooldownAfterLastShotSeconds ?? 0];
-  return Math.min(...cooldowns) - (cadence.cooldownRamp?.maxShortenSeconds ?? 0);
+  return (
+    Math.min(...cooldowns) -
+    (cadence.cooldownRamp?.maxShortenSeconds ?? cadence.cooldownStepRamp?.maxShortenSeconds ?? 0)
+  );
 }
 
 /** Shots one volley of this pattern fires at once. */

@@ -46,7 +46,8 @@ test.each([
   ["a fixedBearingDegrees", { ...SPREAD, aim: "front", offsetDegrees: 0, fixedBearingDegrees: 0 }],
   ["an offsetDegrees with aim player", { ...SPREAD, aim: "player", offsetDegrees: 0 }],
   ["an offsetDegrees with aim fixed", { ...SPREAD, aim: "fixed", fixedBearingDegrees: 0, offsetDegrees: 0 }],
-  ["a front aim on a ring", { kind: "ring", arms: 3, emitterRadiusTiles: 0, initialPhaseDegrees: 0, clockwiseDegreesPerSecond: 0, aim: "front", offsetDegrees: 0 }],
+  // DC-V45-14 reopened D29 for front rings only; player- and owner-aimed rings stay rejected.
+  ["a player aim on a ring", { kind: "ring", arms: 3, emitterRadiusTiles: 0, initialPhaseDegrees: 0, clockwiseDegreesPerSecond: 0, aim: "player" }],
   ["a front aim on an inner spread", { kind: "ring", arms: 3, emitterRadiusTiles: 0, initialPhaseDegrees: 0, clockwiseDegreesPerSecond: 0, armPattern: { kind: "spread", shots: 2, arcDegrees: 10, aim: "front", offsetDegrees: 0 } }],
 ])("validateAttack rejects %s", (_name, pattern) => {
   expect(() => validate(pattern)).toThrow(RangeError);

@@ -111,6 +111,8 @@ export const MUTATION_SHARDS = {
       "src/game/simulation/patterns.ts",
       // Plan V23 step 97.2: the marked-volley schedule, a rules module.
       "src/game/simulation/marks.ts",
+      // Plan V45 phase 135: the stepped cooldown ramp, a rules module.
+      "src/game/simulation/step-ramp.ts",
     ],
     break: 89,
   },

@@ -7,6 +7,7 @@ import { archetypeOf, projectileOf } from "../config/encounter/lookup";
 import { createBomb } from "./bombs";
 import { createShard } from "./projectiles";
 import { markedVolleysBetween } from "./marks";
+import { steppedShortenSeconds } from "./step-ramp";
 import {
   resolveBearings,
   ringPhaseRadiansAt,
@@ -52,6 +53,7 @@ function updateAttackClock(
   attack: AttackSpec,
   clock: AttackClockState,
 ): void {
+  if (clock.disabled) return;
   const { pattern } = attack;
   // Only a `ring` pattern rotates; every other kind leaves ringPhaseRadians
   // at its fixed, deterministic starting value (see createEnemy).
@@ -68,7 +70,11 @@ function updateAttackClock(
   }
   const { cadence } = attack;
   const { shotsPerBurst, shotIntervalSeconds } = cadence;
-  if (cadence.cooldownChoicesSeconds !== undefined || cadence.cooldownRamp !== undefined) {
+  if (
+    cadence.cooldownChoicesSeconds !== undefined ||
+    cadence.cooldownRamp !== undefined ||
+    cadence.cooldownStepRamp !== undefined
+  ) {
     fireVariableCadence(state, enemy, attack, cadence, clock);
     return;
   }
@@ -122,14 +128,17 @@ function fireVariableCadence(
     cooldownChoicesSeconds === undefined
       ? (cadence.cooldownAfterLastShotSeconds ?? 0)
       : cooldownChoicesSeconds[Math.floor(nextUnitRandom(state) * cooldownChoicesSeconds.length)];
+  const { cooldownStepRamp } = cadence;
   const shortenSeconds =
-    cooldownRamp === undefined
-      ? 0
-      : Math.min(
-          cooldownRamp.maxShortenSeconds,
-          cooldownRamp.shortenSecondsPerSecond *
-            Math.max(0, dueSeconds - clock.epochSeconds - cooldownRamp.startSeconds),
-        );
+    cooldownStepRamp !== undefined
+      ? steppedShortenSeconds(cooldownStepRamp, dueSeconds - clock.epochSeconds)
+      : cooldownRamp === undefined
+        ? 0
+        : Math.min(
+            cooldownRamp.maxShortenSeconds,
+            cooldownRamp.shortenSecondsPerSecond *
+              Math.max(0, dueSeconds - clock.epochSeconds - cooldownRamp.startSeconds),
+          );
   clock.nextShotSeconds = dueSeconds + cooldownSeconds - shortenSeconds;
 }
 
@@ -189,7 +198,18 @@ function fireVolley(
     drawCount > 0
       ? Array.from({ length: drawCount }, () => nextUnitRandom(state))
       : undefined;
+  const ownerPositionTiles =
+    enemy.spawnedByEnemyId === null
+      ? undefined
+      : state.enemies.find((candidate) => candidate.id === enemy.spawnedByEnemyId)?.positionTiles;
+  // An owner-aimed volley whose owner is gone has no bearing: it fires nothing
+  // and never aims elsewhere. Its draws above are already consumed.
+  if (ownerPositionTiles === undefined && "aim" in pattern && pattern.aim === "owner") {
+    clock.volleysFired++;
+    return;
+  }
   const bearings = resolveBearings(pattern, {
+    ownerPositionTiles,
     enemyPositionTiles: enemy.positionTiles,
     playerPositionTiles: state.player.positionTiles,
     enemyHeadingRadians: enemy.headingRadians,

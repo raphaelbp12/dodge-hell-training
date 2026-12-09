@@ -307,6 +307,26 @@
       "template": "loom-bolt",
       "palette": { "A": "#E08A00", "B": "#FFC24D" },
       "source": "trainer-authored, plan V40 DC-V40-20"
+    },
+    "miasma-grey": {
+      "template": "loom-orb",
+      "palette": { "A": "#4A4A4A", "B": "#9A9A9A", "C": "#E0E0E0" },
+      "source": "docs/miasma-encounter.md v1, authored placeholder"
+    },
+    "miasma-green": {
+      "template": "loom-orb",
+      "palette": { "A": "#1F6B2A", "B": "#4FD060", "C": "#D8FFD8" },
+      "source": "docs/miasma-encounter.md v1, authored placeholder"
+    },
+    "miasma-blue": {
+      "template": "loom-orb",
+      "palette": { "A": "#1F3F9E", "B": "#4F7FE0", "C": "#D0E0FF" },
+      "source": "docs/miasma-encounter.md v1, authored placeholder"
+    },
+    "miasma-laser": {
+      "template": "loom-bolt",
+      "palette": { "A": "#B01E1E", "B": "#FF6A5A" },
+      "source": "docs/miasma-encounter.md v1, authored placeholder"
     }
   }
 }

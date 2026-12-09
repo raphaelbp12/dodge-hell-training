@@ -6,7 +6,7 @@ The only gameplay values this phase may use as examples come from [the owned Mia
 
 ### Step 134.1 - Validate Exact Opening And Derived Instance Configuration
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -25,9 +25,16 @@ Keep all existing configuration forms valid and byte-for-byte behaviourally equi
 
 **Acceptance:** every new shape is typed, validated and buildable without shipped Miasma data; existing encounter configuration validates unchanged; no simulation behaviour has changed; focused tests and typecheck pass.
 
+**Execution and verification**
+
+- Changed: `arena-offset` opening placement (authored, runtime, build, shape check at the offset); `headingFromOwnerBearingOffsetDegrees` and per-instance `initialAttackDelaySeconds` on `offsets-from-owner` (wrong-kind placement fields and a fixed heading beside a derived one are rejected); `square-loop` movement validation; attack `minimumOwnerDistanceTiles`; `encounter-sheet` tuning source.
+- Checks: `npx vitest run src/game/config/validate/owner-derived.test.ts` (33 tests, seen failing first, now passing); `npx vitest run src/game` (1730 passed); `npm run typecheck` and `npm run lint` clean.
+- Acceptance: every shape is typed, validated and buildable with no shipped Miasma data (new test file); existing configuration validates unchanged (full `src/game` run); no simulation behaviour changed by this step.
+
+
 ### Step 134.2 - Resolve Owner Geometry, Delay Overrides And Attack Eligibility Once
 
-Status: pending. Dependencies: 134.1.
+Status: complete. Dependencies: 134.1.
 
 **Implementation prompt**
 
@@ -46,9 +53,16 @@ Use a small synthetic configuration for focused tests, plus the owned sheet's ex
 
 **Acceptance:** all derivation happens once at spawn from exact owner geometry; one archetype covers varying instances; no per-tick gate or speed recomputation exists; existing behaviour is unchanged; focused tests and typecheck pass.
 
+**Execution and verification**
+
+- Changed: `resolveSpawnPosition` places an `arena-offset` primary; `resolveSpawn` derives an owner-radial heading (bearing to owner plus offset, normalized to [0, 2 pi)); `createEnemy` takes the owner position and an instance delay, overrides cadence clock delays, marks gated clocks `disabled` (strict `>`), and stores `squareLoopSpeedTilesPerSecond`; `updateAttackClock` skips a disabled clock.
+- Checks: `npx vitest run src/game/simulation/owner-derived.test.ts` (seen failing first, 16 passing); `npx vitest run src/game` (1730 passed); typecheck and lint clean.
+- Acceptance: derivation happens once at spawn from exact geometry (bottom 180, top 0, right 97.125 and left 262.875 degrees; speeds 2.1 and 2.418677; 12 of 24 sheet portals enabled; exactly 8.75 excluded); one archetype serves different delays; no per-tick gate or speed recomputation; existing spawn, delay and draw-order tests unchanged and passing.
+
+
 ### Step 134.3 - Implement Delayed Square-Loop Movement
 
-Status: pending. Dependencies: 134.2.
+Status: complete. Dependencies: 134.2.
 
 **Implementation prompt**
 
@@ -66,3 +80,9 @@ Use the owned sheet's steps 100, 200, 400 and 800 as integration examples after 
 **Focused checks:** failing tests first for stationary before step 100, movement at step 100, first turn at step 200, +90 heading changes, full-leg length twice initial distance, the partial first leg, residual travel across a turn, and repeat state after 800 steps. Add a property/contract check that travel never exceeds speed times elapsed active time and that existing `square-orbit` tests still pass unchanged. Run focused movement/spawn tests and `npx tsc -b`.
 
 **Acceptance:** square-loop reproduces the generic delayed, sharp-turned path from typed data; existing movement is untouched; no Miasma branch or second clock exists; focused tests and typecheck pass. Phase-level `npm run verify`, benchmark and delegated changed-module mutation checks are required by plan V45 before marking the phase complete.
+
+**Execution and verification**
+
+- Changed: `advanceSquareLoopMovement` in `simulation/movement.ts`, driven by the simulation clock and `spawnedAtSeconds`; `updateMovement` leaves a square-loop enemy's heading to it, so turns update the heading without displacement.
+- Checks: `npx vitest run src/game/simulation/owner-derived.test.ts` (seen failing first, passing); `square-orbit.test.ts` unchanged and passing; typecheck and lint clean. Not run here: `npm run verify`, benchmark and mutation checks, which plan V45 requires before the phase is marked complete.
+- Acceptance: still before step 100, moving at 100, first turn at 200 with a 100-step first leg, +90 degree turns, 7-tile full leg for a 3.5-tile owner distance, residual travel across a turn, state repeating at 800 steps, and a travel-bound property test; no Miasma branch and no second clock.
