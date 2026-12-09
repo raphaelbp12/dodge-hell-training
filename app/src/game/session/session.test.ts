@@ -352,3 +352,76 @@ test("applyDrill is rejected at Home and after an ended attempt", () => {
   expect(ended.phase).toBe("ended");
   expect(ended.result).toBe(result);
 });
+
+test("an ended attempt keeps a recording of its input changes under the pinned seed", () => {
+  const session = running();
+  expect(session.recording).toBeNull();
+  const script = [idle, idle, east, east, east, idle];
+  script.forEach((input) => session.advance(tick, input));
+  kill(session);
+  expect(session.phase).toBe("ended");
+  const recording = session.recording!;
+  expect(recording.seed).toBe(seed);
+  expect(recording.encounterId).toBe("crystal-worm");
+  expect(recording.rulesVersion).toBe(ENCOUNTER_CONFIG.rulesVersion);
+  expect(recording.fixedStepSeconds).toBe(tick);
+  expect(recording.inputs).toEqual([
+    { step: 0, input: idle },
+    { step: 2, input: east },
+    { step: 5, input: idle },
+  ]);
+  expect(recording.durationSteps).toBe(session.simulation.ticksElapsed);
+  expect(recording.hitsTaken).toBe(session.result!.hitsTaken);
+});
+
+test("starting a new attempt replaces the recording", () => {
+  const session = running();
+  session.advance(tick, east);
+  kill(session);
+  const first = session.recording;
+  expect(first).not.toBeNull();
+  expect(first!.inputs[0]).toEqual({ step: 0, input: east });
+  session.retry();
+  expect(session.recording).toBeNull();
+  session.advance(tick, idle);
+  session.advance(tick, idle);
+  kill(session);
+  expect(session.phase).toBe("ended");
+  const second = session.recording;
+  expect(second).not.toBeNull();
+  expect(second).not.toBe(first);
+  expect(second!.inputs).toEqual([{ step: 0, input: idle }]);
+  expect(second!.inputs).not.toEqual(first!.inputs);
+});
+
+test("an attempt that is not a plain shipped-encounter run records nothing", () => {
+  const drilled = running();
+  drilled.applyDrill({ phaseIndices: [0], loop: false });
+  drilled.resume();
+  drilled.advance(tick, idle);
+  kill(drilled);
+  expect(drilled.phase).toBe("ended");
+  expect(drilled.recording).toBeNull();
+
+  const phased = new SessionController(() => seed, { startPhaseIndex: 0 });
+  phased.start();
+  phased.retry();
+  phased.advance(tick, idle);
+  kill(phased);
+  expect(phased.phase).toBe("ended");
+  expect(phased.recording).toBeNull();
+
+  const custom = new SessionController(
+    () => seed,
+    {},
+    {
+      ...ENCOUNTER_CONFIG,
+    },
+  );
+  custom.start();
+  custom.retry();
+  custom.advance(tick, idle);
+  kill(custom);
+  expect(custom.phase).toBe("ended");
+  expect(custom.recording).toBeNull();
+});

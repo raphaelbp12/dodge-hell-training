@@ -92,12 +92,12 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 137 | Record And Export A Run | pending | none |
+| 137 | Record And Export A Run | complete | none |
 | 138 | Load And Play Back A Run | pending | 137 |
 
 ## Phase 137: Record And Export A Run
 
-Status: pending. Dependencies: none. [Phase 137 prompt](plan/phase-137.md).
+Status: complete. Dependencies: none. A run is recorded as inputs by fixed step and exported from the result screen by a download button. [Phase 137 prompt](plan/phase-137.md).
 
 ## Phase 138: Load And Play Back A Run
 

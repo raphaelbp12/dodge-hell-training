@@ -103,7 +103,7 @@ type EncounterOptions = {
   initialMuted?: boolean;
   initialDebugSettings?: DebugSettings;
   onZoomChange?: (zoom: number) => void;
-  onResult?: (result: AttemptResult) => void;
+  onResult?: (result: AttemptResult, recording?: SessionController["recording"]) => void;
 };
 
 /** Cap group of the player's numbers (D-36-9); enemies use their numeric id. Used only for the cap. */
@@ -543,7 +543,7 @@ class EncounterScene extends Phaser.Scene {
       this.hudRemainingMilliseconds = presentation.hudIntervalMilliseconds;
       this.publishView();
     }
-    if (result) this.onResult?.(result);
+    if (result) this.onResult?.(result, this.session.recording);
   }
 
   private publishView(): void {
