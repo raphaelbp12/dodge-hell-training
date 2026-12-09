@@ -1,16 +1,16 @@
-# Phase 140: Patience Encounter Data And Acceptance
+# Phase 144: Patience Encounter Data And Acceptance
 
-> Step prompts and execution records for phase 140 of [plan V46](../plan-v46.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 140.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-140.md` and replace the plan's step lines with one-sentence outcomes.
+> Step prompts and execution records for phase 144 of [plan V47](../plan-v46.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 144.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-144.md` and replace the plan's step lines with one-sentence outcomes.
 
 Every value comes from [the owned Patience value sheet](../patience-encounter.md). Do not consult another source or add encounter-external behaviour.
 
-### Step 140.1 - Author Patience Data And Rules Identity
+### Step 144.1 - Author Patience Data And Rules Identity
 
-Status: pending. Dependencies: 137.3, 138.2, 139.2.
+Status: pending. Dependencies: 141.3, 142.2, 143.2.
 
 **Implementation prompt**
 
-Add the complete encounter using phases 137-139 and existing generic primitives:
+Add the complete encounter using phases 141-143 and existing generic primitives:
 
 - Add `patience-king`, `patience-turret` and `patience-shade`; one archetype per role and no per-position/per-speed clones.
 - Add the 30 x 30 square arena, player spawn `(0.5,8.25)`, central King and exact 116-turret/4-Shade offsets/headings from the value sheet.
@@ -28,9 +28,9 @@ Do not add orbiters, tile collision, destroy-on-hit, a 30-second clear, followin
 
 **Acceptance:** all fight behaviour is authored in typed data using shared generic mechanics; every value matches the owned sheet; existing encounters and identities are unchanged; focused tests and `npx tsc -b` pass.
 
-### Step 140.2 - Prove Fight Behaviour, Damage And Bounds
+### Step 144.2 - Prove Fight Behaviour, Damage And Bounds
 
-Status: pending. Dependencies: 140.1.
+Status: pending. Dependencies: 144.1.
 
 **Implementation prompt**
 
@@ -52,9 +52,9 @@ Add a Patience-specific runtime-bound soak under the existing `@soak`/CI policy.
 
 **Acceptance:** the real encounter demonstrates every approved fight-local behaviour, deterministic draw order and runtime bound; no encounter-specific simulation branch exists; all existing encounter suites remain valid.
 
-### Step 140.3 - Browser Acceptance And Documentation Handoff
+### Step 144.3 - Browser Acceptance And Documentation Handoff
 
-Status: pending. Dependencies: 140.2.
+Status: pending. Dependencies: 144.2.
 
 **Implementation prompt**
 
@@ -69,4 +69,4 @@ Update `docs/mechanics.md` with a concise Patience section from the owned sheet:
 
 **Focused checks:** run only new/changed browser specs while iterating. At phase end run `npm run verify`, benchmark and delegated mutation gates, the Patience soak under its required policy, and delegate the full non-soak browser suite.
 
-**Acceptance:** Patience is playable from Home with the verified endless fight and condition presentation; documentation matches shipped data and discloses all adaptations/placeholders; existing encounters remain unchanged; all V46 gates pass. No commit or push is authorized by this phase.
+**Acceptance:** Patience is playable from Home with the verified endless fight and condition presentation; documentation matches shipped data and discloses all adaptations/placeholders; existing encounters remain unchanged; all V47 gates pass. No commit or push is authorized by this phase.

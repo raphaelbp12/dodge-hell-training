@@ -1,6 +1,6 @@
 # Shatters: Patience Encounter Value Sheet
 
-Status: approved implementation source, version 1. This is the sole value authority for plan V46. An implementer needs no original room/object data or external source document.
+Status: approved implementation source, version 1. This is the sole value authority for plan V47. An implementer needs no original room/object data or external source document.
 
 ## 1. Scope And Conventions
 

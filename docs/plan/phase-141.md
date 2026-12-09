@@ -1,18 +1,18 @@
-# Phase 137: Probabilistic Attacks And Projectile Choices
+# Phase 141: Probabilistic Attacks And Projectile Choices
 
-> Step prompts and execution records for phase 137 of [plan V46](../plan-v46.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 137.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-137.md` and replace the plan's step lines with one-sentence outcomes.
+> Step prompts and execution records for phase 141 of [plan V47](../plan-v46.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 141.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-141.md` and replace the plan's step lines with one-sentence outcomes.
 
 Use [the owned Patience value sheet](../patience-encounter.md) for concrete examples. Build generic capabilities only; do not author Patience in this phase.
 
-### Step 137.1 - Validate Probabilistic Cadence And Independent Choices
+### Step 141.1 - Validate Probabilistic Cadence And Independent Choices
 
 Status: pending. Dependencies: none.
 
 **Implementation prompt**
 
-Extend authored/runtime attack configuration for DC-V46-11 and DC-V46-16:
+Extend authored/runtime attack configuration for DC-V47-11 and DC-V47-16:
 
-- Add the probabilistic cadence shape from plan V46 with initial delay, attempt interval, success chance and shot delay.
+- Add the probabilistic cadence shape from plan V47 with initial delay, attempt interval, success chance and shot delay.
 - Add optional attack-level `projectileChoices` and `speedChoicesTilesPerSecond`, preserving the existing single-projectile and projectile-owned-speed forms. Author exactly one of singular `projectile` or plural `projectileChoices`, never both or neither.
 - When speed choices are present, the selected speed overrides each chosen projectile's required catalog `speedTilesPerSecond` for that attack; without choices, catalog speed applies. The Patience turret projectiles later author base speed 2 as fallback data, while their attack always selects 2/3/5.
 - Add generic `encounter-sheet` to tuning-source validation.
@@ -26,9 +26,9 @@ No shipped encounter data changes in this step.
 
 **Acceptance:** all new shapes are typed and validated; existing attacks validate unchanged; no simulation behaviour or shipped data changed.
 
-### Step 137.2 - Implement Delayed Probabilistic Emission And Draw Order
+### Step 141.2 - Implement Delayed Probabilistic Emission And Draw Order
 
-Status: pending. Dependencies: 137.1.
+Status: pending. Dependencies: 141.1.
 
 **Implementation prompt**
 
@@ -48,9 +48,9 @@ Use synthetic focused configurations before authoring Patience. Verify the earli
 
 **Acceptance:** probabilistic attacks reproduce the generic decision/delay/emission contract with bounded state and exact seeded draws; all current attacks and projectiles behave unchanged; focused tests and typecheck pass.
 
-### Step 137.3 - Derive Bounds For Probabilistic Variants
+### Step 141.3 - Derive Bounds For Probabilistic Variants
 
-Status: pending. Dependencies: 137.2.
+Status: pending. Dependencies: 141.2.
 
 **Implementation prompt**
 
@@ -66,4 +66,4 @@ Do not add a global runtime cap that silently deletes live projectiles. The boun
 
 **Focused checks:** failing-first numeric tests for all-success probabilistic fire, longest variant/speed lifetime, pending-shot accounting and existing-bound regressions. Run focused bounds/attack tests and `npx tsc -b`.
 
-**Acceptance:** the new attack forms have conservative finite live-shard/collision-part bounds without silently deleting shots; existing bounds are unchanged. Phase-level `npm run verify`, benchmark and delegated mutation checks are required by plan V46 before completion.
+**Acceptance:** the new attack forms have conservative finite live-shard/collision-part bounds without silently deleting shots; existing bounds are unchanged. Phase-level `npm run verify`, benchmark and delegated mutation checks are required by plan V47 before completion.
