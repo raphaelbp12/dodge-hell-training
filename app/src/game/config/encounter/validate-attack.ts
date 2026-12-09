@@ -31,7 +31,7 @@ function validateProjectileSpec(projectile: ProjectileSpec): void {
   transformBodyVertices(projectile.verticesTiles, { x: 0, y: 0 });
   validateConvexParts(projectile.collisionPartsTiles);
   if (projectile.type === "bomb") {
-    assertPositive(projectile.rangeTiles, "rangeTiles");
+    assertNonnegative(projectile.rangeTiles, "rangeTiles");
     assertPositive(projectile.travelSeconds, "travelSeconds");
     assertPositive(projectile.detonationRadiusTiles, "detonationRadiusTiles");
   } else {

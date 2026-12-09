@@ -1,5 +1,5 @@
 {
-  "comment": "Plan V45 Miasma value sheet (docs/miasma-encounter.md v1), sections 5 and 9: the unkillable cube, with no health block. Body is an authored placeholder. On entry it spawns 24 portals (bottom, right, top, left arm, near to far) and 9 guns at exact offsets from the cube. Headings: 0 is east, 90 south, y points south.",
+  "comment": "Miasma value sheet (docs/miasma-encounter.md v2), sections 3, 4, 5 and 9: the unkillable cube, with no health block. Body is an authored placeholder. On entry it spawns 24 green portals (bottom, right, top, left arm, near to far) and 28 red portals evenly spaced along the arena wall, centres 14.5 tiles out, 29/7 tiles apart (bottom, right, top, left side; west to east, north to south). v1's 9 guns are removed. Headings: 0 is east, 90 south, y points south.",
   "spawnTiles": {
     "x": 0,
     "y": 0
@@ -224,8 +224,8 @@
           }
         },
         {
-          "archetype": "miasma-gun",
-          "count": 9,
+          "archetype": "miasma-red-portal",
+          "count": 28,
           "despawnOnExit": false,
           "startPhaseIndex": 0,
           "placement": {
@@ -233,67 +233,171 @@
             "instances": [
               {
                 "offsetTiles": {
-                  "x": -14,
-                  "y": -15.515625
-                },
-                "headingDegrees": 90,
-                "initialAttackDelaySeconds": 0.08333333333333333
+                  "x": -12.428571428571429,
+                  "y": 14.5
+                }
               },
               {
                 "offsetTiles": {
-                  "x": -16,
-                  "y": 13
-                },
-                "headingDegrees": 0
+                  "x": -8.285714285714286,
+                  "y": 14.5
+                }
               },
               {
                 "offsetTiles": {
-                  "x": -15,
-                  "y": 14
-                },
-                "headingDegrees": 0
+                  "x": -4.142857142857143,
+                  "y": 14.5
+                }
               },
               {
                 "offsetTiles": {
-                  "x": -14,
-                  "y": 15
-                },
-                "headingDegrees": 0
+                  "x": 0,
+                  "y": 14.5
+                }
               },
               {
                 "offsetTiles": {
-                  "x": -13,
-                  "y": 16
-                },
-                "headingDegrees": 0
+                  "x": 4.142857142857143,
+                  "y": 14.5
+                }
               },
               {
                 "offsetTiles": {
-                  "x": 13,
-                  "y": -16
-                },
-                "headingDegrees": 180
+                  "x": 8.285714285714286,
+                  "y": 14.5
+                }
               },
               {
                 "offsetTiles": {
-                  "x": 14,
-                  "y": -15
-                },
-                "headingDegrees": 180
+                  "x": 12.428571428571429,
+                  "y": 14.5
+                }
               },
               {
                 "offsetTiles": {
-                  "x": 15,
-                  "y": -14
-                },
-                "headingDegrees": 180
+                  "x": 14.5,
+                  "y": -12.428571428571429
+                }
               },
               {
                 "offsetTiles": {
-                  "x": 16,
-                  "y": -13
-                },
-                "headingDegrees": 180
+                  "x": 14.5,
+                  "y": -8.285714285714286
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": -4.142857142857143
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": 0
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": 4.142857142857143
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": 8.285714285714286
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": 12.428571428571429
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -12.428571428571429,
+                  "y": -14.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -8.285714285714286,
+                  "y": -14.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -4.142857142857143,
+                  "y": -14.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": -14.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 4.142857142857143,
+                  "y": -14.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 8.285714285714286,
+                  "y": -14.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 12.428571428571429,
+                  "y": -14.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -14.5,
+                  "y": -12.428571428571429
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -14.5,
+                  "y": -8.285714285714286
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -14.5,
+                  "y": -4.142857142857143
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -14.5,
+                  "y": 0
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -14.5,
+                  "y": 4.142857142857143
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -14.5,
+                  "y": 8.285714285714286
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -14.5,
+                  "y": 12.428571428571429
+                }
               }
             ]
           }

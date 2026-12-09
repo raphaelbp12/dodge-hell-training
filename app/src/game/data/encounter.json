@@ -79,21 +79,20 @@
       }
     },
     "miasma": {
-      "rulesVersion": "miasma-paladin-v1",
+      "rulesVersion": "miasma-paladin-v2",
       "displayName": "Miasma",
       "primaryArchetype": "miasma-cube",
       "arenaId": "miasma-square",
-      "playerSpawnTiles": { "x": -12, "y": 9 },
-      "maxConcurrentMinions": 33,
+      "playerSpawnTiles": { "x": -10.5, "y": 8.5 },
+      "maxConcurrentMinions": 52,
       "spawns": {
-        "comment": "Plan V45 Miasma value sheet (docs/miasma-encounter.md v1): one cube at the exact opening offset from the arena centre at t=0, never repeated. Nothing in Miasma can be damaged and there is no win state; the attempt ends on player death and reports elapsed seconds.",
+        "comment": "Miasma value sheet (docs/miasma-encounter.md v2): one cube at the arena centre at t=0, never repeated; it spawns 24 green portals and 28 red portals (52 minions). The player keeps v1's opening offset from the cube, (-10.5, 8.5). Nothing in Miasma can be damaged and there is no win state; the attempt ends on player death and reports elapsed seconds.",
         "archetype": "miasma-cube",
         "firstSpawnSeconds": 0,
         "everySeconds": null,
         "maxConcurrent": 1,
         "placement": {
-          "rule": "arena-offset",
-          "offsetTiles": { "x": -1.5, "y": 0.5 }
+          "rule": "arena-center"
         }
       },
       "session": {
