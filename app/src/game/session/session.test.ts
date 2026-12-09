@@ -3,6 +3,8 @@ import { ENCOUNTER_CONFIG } from "../config/encounter";
 import { createSimulation } from "../simulation/simulation";
 import type { DrillSelection, SimulationInput } from "../models";
 import { validateReplayFile, type ReplayFile } from "../replay/replay";
+import { createBomb } from "../simulation/bombs";
+import { bombOf } from "../config/encounter/lookup";
 import { SessionController } from "./session";
 import { DEFAULT_DEBUG_SETTINGS, DEBUG_RULES_VERSION } from "../config/debug";
 
@@ -551,3 +553,151 @@ test("a replay's countdown rounding tolerance comes from the replay's own config
   );
   expect(playback.phase).toBe("playing");
 });
+
+const LOB_ID = "test-lob-bomb";
+
+/** Arms a bomb that detonates on the next fixed step, far from the player. */
+function armBomb(session: SessionController): void {
+  const state = session.simulation;
+  state.config = {
+    ...state.config,
+    projectiles: {
+      ...state.config.projectiles,
+      [LOB_ID]: {
+        type: "bomb",
+        id: LOB_ID,
+        damageHp: 1,
+        armorPiercing: false,
+        conditions: [],
+        verticesTiles: [
+          { x: -0.1, y: -0.1 },
+          { x: 0.1, y: -0.1 },
+          { x: 0, y: 0.1 },
+        ],
+        collisionPartsTiles: [
+          [
+            { x: -0.1, y: -0.1 },
+            { x: 0.1, y: -0.1 },
+            { x: 0, y: 0.1 },
+          ],
+        ],
+        appearance: null,
+        expiration: "lifetime-only",
+        hitPolicy: "once-per-shard",
+        rangeTiles: 10,
+        travelSeconds: 2,
+        detonationRadiusTiles: 0.1,
+      },
+    },
+  };
+  state.enemies = [];
+  state.shards = [];
+  const bomb = createBomb(
+    bombOf(state.config, LOB_ID),
+    state.nextShardId++,
+    { x: 0, y: 0 },
+    0,
+  );
+  bomb.ageSeconds = bomb.lifetimeSeconds - tick / 2;
+  state.bombs = [bomb];
+  state.player.positionTiles = { x: -20, y: 0 };
+}
+
+function replayPlayback(): SessionController {
+  const live = running();
+  live.advance(tick, idle);
+  kill(live);
+  const playback = replayOf(live.recording!);
+  playback.start();
+  playback.advance(ENCOUNTER_CONFIG.session.startCountdownSeconds, idle);
+  return playback;
+}
+
+test("a live run reports a detonation to its callback and tolerates none", () => {
+  const withCallback = running();
+  armBomb(withCallback);
+  const seen: unknown[] = [];
+  withCallback.advance(tick, idle, undefined, (event) => seen.push(event));
+  expect(seen).toHaveLength(1);
+
+  const without = running();
+  armBomb(without);
+  expect(() => without.advance(tick, idle)).not.toThrow();
+  expect(without.simulation.bombs).toHaveLength(0);
+});
+
+test("a replay reports a detonation to its callback and tolerates none", () => {
+  const withCallback = replayPlayback();
+  armBomb(withCallback);
+  const seen: unknown[] = [];
+  withCallback.advance(tick, idle, undefined, (event) => seen.push(event));
+  expect(seen).toHaveLength(1);
+
+  const without = replayPlayback();
+  armBomb(without);
+  expect(() => without.advance(tick, idle)).not.toThrow();
+  expect(without.simulation.bombs).toHaveLength(0);
+});
+
+test.each(["ended", "cleared"] as const)(
+  "a replay stops advancing once the simulation is %s",
+  (phase) => {
+    const playback = replayPlayback();
+    const before = playback.simulation.ticksElapsed;
+    playback.simulation.phase = phase;
+    playback.advance(5 * tick, idle);
+    expect(playback.simulation.ticksElapsed).toBe(before);
+    expect(playback.phase).toBe("ended");
+  },
+);
+
+test("a replay runs one step per fixed step of elapsed time, including a hair short of it", () => {
+  const live = running();
+  for (let step = 0; step < 6; step++) live.advance(tick, idle);
+  kill(live);
+  const start = () => {
+    const playback = replayOf(live.recording!);
+    playback.start();
+    playback.advance(ENCOUNTER_CONFIG.session.startCountdownSeconds, idle);
+    return playback;
+  };
+  const exact = start();
+  exact.advance(tick, idle);
+  expect(exact.simulation.ticksElapsed).toBe(1);
+  const nearlyFull = start();
+  nearlyFull.advance(tick - 1e-9, idle);
+  expect(nearlyFull.simulation.ticksElapsed).toBe(1);
+  const clearlyShort = start();
+  clearlyShort.advance(tick - 1e-6, idle);
+  expect(clearlyShort.simulation.ticksElapsed).toBe(0);
+});
+
+test("a recording's inputs are a snapshot, not the recorder's live list", () => {
+  const live = running();
+  live.advance(tick, east);
+  kill(live);
+  const recorder = (live as unknown as { recorder: { inputs: unknown } })
+    .recorder;
+  expect(live.recording!.inputs).toEqual(recorder.inputs);
+  expect(live.recording!.inputs).not.toBe(recorder.inputs);
+});
+
+test.each(["ended", "cleared"] as const)(
+  "a replay chunk stops stepping the moment the simulation becomes %s",
+  (phase) => {
+    const playback = replayPlayback();
+    let calls = 0;
+    const result = playback.advance(
+      10 * tick,
+      idle,
+      undefined,
+      undefined,
+      () => {
+        calls++;
+        playback.simulation.phase = phase;
+      },
+    );
+    expect(calls).toBe(1);
+    expect(result).not.toBeNull();
+  },
+);
