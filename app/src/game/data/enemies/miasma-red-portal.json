@@ -1,0 +1,78 @@
+{
+  "comment": "Miasma value sheet (docs/miasma-encounter.md v2), sections 4, 7 and 9: an unkillable, harmless, stationary red portal on the arena edge. It fires an orange Armor Breaking spear at the cube (inwards) and detonates a yellow AoE blast on itself. Projectile values are RealmEye rows; both cooldown lists and the 1 s first delay are authored placeholders until fire rates are found (the wiki lists none). Body is an authored placeholder.",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 0.8,
+    "heightTiles": 0.8
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "sole",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "spear",
+          "projectile": "miasma-orange",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "owner",
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownChoicesSeconds": [
+              2,
+              2.5,
+              3
+            ],
+            "initialDelaySeconds": 1
+          }
+        },
+        {
+          "id": "blast",
+          "projectile": "miasma-yellow-aoe",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "front",
+            "offsetDegrees": 0,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownChoicesSeconds": [
+              0.75,
+              1,
+              1.25
+            ],
+            "initialDelaySeconds": 1
+          }
+        }
+      ]
+    }
+  ]
+}
