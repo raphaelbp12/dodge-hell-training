@@ -1,6 +1,7 @@
 import { validateBody } from "./body";
 import type { AuthoredBody } from "./body";
-import type { Vector2 } from "../../models";
+import type { ConditionKey, Vector2 } from "../../models";
+import { validatePermanentConditions } from "./projectile";
 import {
   finiteNumber,
   nonnegativeNumber,
@@ -31,6 +32,8 @@ export type AuthoredEncounterEntry = Readonly<{
   maxConcurrentMinions?: number;
   /** Where this encounter's player starts; absent means the shared `player.spawnTiles`. */
   playerSpawnTiles?: Vector2;
+  /** Conditions the player keeps until death; absent means none. */
+  permanentConditions?: readonly ConditionKey[];
   spawns: AuthoredSpawns;
   session: Readonly<{
     startCountdownSeconds: number;
@@ -208,6 +211,14 @@ function validateEncounterEntry(
     ...(data.playerSpawnTiles === undefined
       ? {}
       : { playerSpawnTiles: readPoint(data.playerSpawnTiles, `${path}.playerSpawnTiles`) }),
+    ...(data.permanentConditions === undefined
+      ? {}
+      : {
+          permanentConditions: validatePermanentConditions(
+            data.permanentConditions,
+            `${path}.permanentConditions`,
+          ),
+        }),
     spawns: validateSpawns(data.spawns, `${path}.spawns`),
     session: Object.freeze({
       startCountdownSeconds: nonnegativeNumber(

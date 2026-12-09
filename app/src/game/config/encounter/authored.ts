@@ -407,6 +407,9 @@ function buildStaticEncounterConfig(
   const arena = resolveArena(entry);
   return {
     rulesVersion: entry.rulesVersion,
+    ...(entry.permanentConditions === undefined
+      ? {}
+      : { permanentConditions: entry.permanentConditions }),
     spawns: {
       archetypeId: entry.spawns.archetype,
       firstSpawnSeconds: entry.spawns.firstSpawnSeconds,
