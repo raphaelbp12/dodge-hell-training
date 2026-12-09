@@ -162,6 +162,12 @@ test("validateProjectile accepts a valid bomb entry", () => {
   });
 });
 
+test("a bomb with rangeTiles 0 validates: it detonates on its shooter", () => {
+  expect(
+    validateProjectile({ ...VALID_BOMB, rangeTiles: 0 }, "bomb", TEST_STEP_SECONDS),
+  ).toMatchObject({ type: "bomb", rangeTiles: 0 });
+});
+
 test("an entry without type validates as a bullet", () => {
   expect(
     validateProjectile(VALID_PROJECTILE, "shard", TEST_STEP_SECONDS),
@@ -172,7 +178,7 @@ test.each([
   ["a speedTilesPerSecond", { ...VALID_BOMB, speedTilesPerSecond: 3 }],
   ["a motion", { ...VALID_BOMB, motion: VALID_PROJECTILE.motion }],
   ["an unknown type", { ...VALID_BOMB, type: "mine" }],
-  ["a nonpositive rangeTiles", { ...VALID_BOMB, rangeTiles: 0 }],
+  ["a negative rangeTiles", { ...VALID_BOMB, rangeTiles: -1 }],
   ["a nonpositive travelSeconds", { ...VALID_BOMB, travelSeconds: 0 }],
   ["a nonpositive detonationRadiusTiles", { ...VALID_BOMB, detonationRadiusTiles: 0 }],
   ["a missing rangeTiles", { ...VALID_BOMB, rangeTiles: undefined }],
