@@ -53,7 +53,7 @@ In `README.md`, add one line near the top, after the first paragraph or the live
 
 **Execution and verification**
 
-Added one Markdown-link line after the first paragraph of `README.md`. `grep -c discord.gg README.md` gives 1; `docs/tagger-guide.md` was not touched; no image or other file was added. Rendering and opening the link: not performed. `npm run verify` was not run (the task excluded the full gate); it is still owed for the phase.
+Added one Markdown-link line after the first paragraph of `README.md`. `grep -c discord.gg README.md` gives 1; `docs/tagger-guide.md` was not touched; no image or other file was added. Rendering and opening the link: not performed. `npm run verify` was not run at this step; it ran at the end of the phase (see phase verification below) and failed only on the slow-test reporter, which the owner accepted on SAFE-55.
 
 **Phase verification (`npm run verify` from `app/`)**
 
