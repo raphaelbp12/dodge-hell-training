@@ -103,13 +103,35 @@ export type AuthoredSpawnPlacementRule =
       ringRadiusFraction: number;
       goldenAngleDegrees: number;
     }>
-  | Readonly<{ rule: "arena-center" }>;
+  | Readonly<{ rule: "arena-center" }>
+  | Readonly<{ rule: "arena-offset"; offsetTiles: Vector2 }>;
 
 function validateSpawnPlacementRule(
   value: unknown,
   path: string,
 ): AuthoredSpawnPlacementRule {
   const placement = record(value, path);
+  if (placement.rule !== "arena-offset" && placement.offsetTiles !== undefined)
+    reject(
+      `${path}.offsetTiles`,
+      'must only be present when rule is "arena-offset"',
+    );
+  if (placement.rule === "arena-offset") {
+    if (placement.ringRadiusFraction !== undefined)
+      reject(
+        `${path}.ringRadiusFraction`,
+        'must not be present when rule is "arena-offset"',
+      );
+    if (placement.goldenAngleDegrees !== undefined)
+      reject(
+        `${path}.goldenAngleDegrees`,
+        'must not be present when rule is "arena-offset"',
+      );
+    return Object.freeze({
+      rule: "arena-offset",
+      offsetTiles: readPoint(placement.offsetTiles, `${path}.offsetTiles`),
+    });
+  }
   if (placement.rule === "arena-center") {
     if (placement.ringRadiusFraction !== undefined)
       reject(
@@ -139,7 +161,7 @@ function validateSpawnPlacementRule(
       ),
     });
   }
-  reject(`${path}.rule`, 'must be "farthest-from-player" or "arena-center"');
+  reject(`${path}.rule`, 'must be "farthest-from-player", "arena-center" or "arena-offset"');
 }
 
 function validateSpawns(value: unknown, path: string): AuthoredSpawns {

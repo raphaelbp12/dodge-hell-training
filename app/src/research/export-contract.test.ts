@@ -36,13 +36,27 @@ import { emptyStudy } from "./studyMigrate";
  */
 
 const MONSTER_IDS = Object.keys(AUTHORED_MONSTER_FILES);
+/** The files another encounter owns load under that encounter's own cap, so they stay out of this one's catalog. */
+const catalogFor = (archetypeId: string) =>
+  Object.fromEntries(
+    Object.entries(AUTHORED_MONSTER_FILES).filter(
+      ([id]) => id.startsWith("miasma-") === archetypeId.startsWith("miasma-"),
+    ),
+  );
 const STEP_SECONDS = AUTHORED_ENCOUNTER_DATA.simulation.fixedStepSeconds;
 const APPEARANCE_IDS = new Set(Object.keys(AUTHORED_APPEARANCES.appearances));
 const PROJECTILE_IDS = new Set(Object.keys(AUTHORED_PROJECTILES));
 
-/** The shipped encounter whose catalog and minion cap the monster is validated under. */
+/** The shipped encounter that fields the monster (spawned from its primary), whose minion cap it is validated under. */
 function configFor(archetypeId: string) {
-  const config = Object.values(ENCOUNTER_CONFIGS).find((candidate) => archetypeId in candidate.archetypes);
+  const config = Object.values(ENCOUNTER_CONFIGS).find((candidate) => {
+    const fielded = new Set([candidate.primaryArchetypeId]);
+    for (const id of fielded)
+      for (const phase of candidate.archetypes[id].phases)
+        for (const scope of [phase, ...(phase.subPhases ?? [])])
+          for (const spawn of scope.spawns ?? []) fielded.add(spawn.archetypeId);
+    return fielded.has(archetypeId);
+  });
   if (!config) throw new Error(`No encounter fields ${archetypeId}`);
   return config;
 }
@@ -70,7 +84,7 @@ describe("an unedited export reproduces the shipped monster file", () => {
     expect(JSON.parse(result.value)).toEqual(AUTHORED_MONSTER_FILES[archetypeId]);
     expect(() =>
       validateArchetypes(
-        { archetypes: { ...AUTHORED_MONSTER_FILES, [archetypeId]: JSON.parse(result.value) } },
+        { archetypes: { ...catalogFor(archetypeId), [archetypeId]: JSON.parse(result.value) } },
         PROJECTILE_IDS,
         configFor(archetypeId).maxConcurrentMinions,
       ),
@@ -214,9 +228,9 @@ describe("any export the editor produces is valid game data or is refused", () =
           expect(() => validateProjectile(entry, id, STEP_SECONDS, APPEARANCE_IDS)).not.toThrow();
         expect(() =>
           validateArchetypes(
-            { archetypes: { ...AUTHORED_MONSTER_FILES, [archetypeId]: JSON.parse(result.value) } },
+            { archetypes: { ...catalogFor(archetypeId), [archetypeId]: JSON.parse(result.value) } },
             new Set([...PROJECTILE_IDS, ...Object.keys(variants)]),
-            config.maxConcurrentMinions,
+            configFor(archetypeId).maxConcurrentMinions,
           ),
         ).not.toThrow();
         // Every exported attack still sits in a segment of the file.

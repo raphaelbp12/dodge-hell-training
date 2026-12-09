@@ -19,6 +19,11 @@ export function resolveSpawnPosition(
   arena: Arena,
 ): Vector2 {
   if (spawns.placement.rule === "arena-center") return arena.shape.centerTiles;
+  if (spawns.placement.rule === "arena-offset")
+    return {
+      x: arena.shape.centerTiles.x + spawns.placement.offsetTiles.x,
+      y: arena.shape.centerTiles.y + spawns.placement.offsetTiles.y,
+    };
   const offsetX = state.player.positionTiles.x - arena.shape.centerTiles.x;
   const offsetY = state.player.positionTiles.y - arena.shape.centerTiles.y;
   const distanceTiles = Math.hypot(offsetX, offsetY);

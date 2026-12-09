@@ -31,7 +31,7 @@ function validateProjectileSpec(projectile: ProjectileSpec): void {
   transformBodyVertices(projectile.verticesTiles, { x: 0, y: 0 });
   validateConvexParts(projectile.collisionPartsTiles);
   if (projectile.type === "bomb") {
-    assertPositive(projectile.rangeTiles, "rangeTiles");
+    assertNonnegative(projectile.rangeTiles, "rangeTiles");
     assertPositive(projectile.travelSeconds, "travelSeconds");
     assertPositive(projectile.detonationRadiusTiles, "detonationRadiusTiles");
   } else {
@@ -198,12 +198,23 @@ function validateCooldowns(cadence: AttackCadence): void {
     if (list.length < 2) throw new RangeError("cooldownChoicesSeconds needs at least two entries");
     for (const entry of list) assertPositive(entry, "cooldownChoicesSeconds");
   }
+  const stepRamp = cadence.cooldownStepRamp;
+  if (ramp !== undefined && stepRamp !== undefined)
+    throw new RangeError("cooldownRamp and cooldownStepRamp are mutually exclusive");
   if (ramp !== undefined) {
     assertNonnegative(ramp.startSeconds, "cooldownRamp.startSeconds");
     assertPositive(ramp.shortenSecondsPerSecond, "cooldownRamp.shortenSecondsPerSecond");
     assertPositive(ramp.maxShortenSeconds, "cooldownRamp.maxShortenSeconds");
     if (shortestCooldownSeconds(cadence) <= 0)
       throw new RangeError("cooldownRamp could bring a cooldown to zero or below");
+  }
+  if (stepRamp !== undefined) {
+    assertNonnegative(stepRamp.startSeconds, "cooldownStepRamp.startSeconds");
+    assertPositive(stepRamp.everySeconds, "cooldownStepRamp.everySeconds");
+    assertPositive(stepRamp.shortenSeconds, "cooldownStepRamp.shortenSeconds");
+    assertPositive(stepRamp.maxShortenSeconds, "cooldownStepRamp.maxShortenSeconds");
+    if (shortestCooldownSeconds(cadence) <= 0)
+      throw new RangeError("cooldownStepRamp could bring a cooldown to zero or below");
   }
 }
 
@@ -228,6 +239,10 @@ function validatePatternShape(pattern: AttackPattern): void {
     if (!Number.isFinite(pattern.initialPhaseRadians))
       throw new RangeError("initialPhaseRadians must be finite");
     validateRingPatternOptions(pattern);
+    if ((pattern.aim === "front") !== (pattern.offsetDegrees !== undefined))
+      throw new RangeError("A ring's aim front and offsetDegrees must be authored together");
+    if (pattern.offsetDegrees !== undefined && !Number.isFinite(pattern.offsetDegrees))
+      throw new RangeError("offsetDegrees must be finite");
   } else if (pattern.kind === "spread") {
     assertNonnegative(pattern.emitterRadiusTiles, "emitterRadiusTiles");
     assertNonnegative(pattern.arcDegrees, "arcDegrees");
@@ -239,9 +254,17 @@ function validatePatternShape(pattern: AttackPattern): void {
       throw new RangeError("offsetDegrees must be finite");
   } else {
     assertNonnegative(pattern.emitterRadiusTiles, "emitterRadiusTiles");
-    assertPositive(pattern.coneDegrees, "coneDegrees");
-    if (pattern.coneDegrees > 360)
-      throw new RangeError("A scatter's coneDegrees must be at most 360 degrees");
+    const choices = pattern.offsetChoicesDegrees;
+    if (choices !== undefined) {
+      if (pattern.coneDegrees !== undefined)
+        throw new RangeError("A scatter must not author both coneDegrees and offsetChoicesDegrees");
+      if (choices.length === 0 || !choices.every(Number.isFinite))
+        throw new RangeError("offsetChoicesDegrees must be a non-empty list of finite angles");
+    } else {
+      assertPositive(pattern.coneDegrees, "coneDegrees");
+      if (pattern.coneDegrees > 360)
+        throw new RangeError("A scatter's coneDegrees must be at most 360 degrees");
+    }
     if (pattern.aim === "fixed" && !Number.isFinite(pattern.fixedBearingDegrees))
       throw new RangeError("fixedBearingDegrees must be finite");
     if (pattern.aim === "front" && !Number.isFinite(pattern.offsetDegrees))

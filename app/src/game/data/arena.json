@@ -1,5 +1,5 @@
 {
-  "comment": "Named arenas (W05, superseding K05). Each encounter references one by arenaId. nest-boss-room's geometry is measured in docs/killer-bee-queen-geometry-source.md: flatHalfWidthTiles 9.5 is the measured walkable half-span (W03), and cornerSumTiles 14.25 is the measured chamfer constant, 1.5 * 9.5 (W03). The honey hazards are the source's zones A/D (W07): a 3.5-tile half-diagonal diamond at the pond and an annulus from 7.5 to 9.5 tiles at the outer ring, both counted by the user rather than directly measured. crystal-worm-circle radiusTiles 4.3225 is 35 percent of the Crystal Worm shard's maximum reach, 0.35 * (0.35 + 8 * 1.5) = 4.3225 tiles, measured from the worm's centre to the shard centre at reversal; it halves the 70 percent radius 8.645 of DC-V34-1 (DC-V34-1, DC-V35-2, plan V35).",
+  "comment": "Named arenas (W05, superseding K05). Each encounter references one by arenaId. nest-boss-room's geometry is measured in docs/killer-bee-queen-geometry-source.md: flatHalfWidthTiles 9.5 is the measured walkable half-span (W03), and cornerSumTiles 14.25 is the measured chamfer constant, 1.5 * 9.5 (W03). The honey hazards are the source's zones A/D (W07): a 3.5-tile half-diagonal diamond at the pond and an annulus from 7.5 to 9.5 tiles at the outer ring, both counted by the user rather than directly measured. crystal-worm-circle radiusTiles 4.3225 is 35 percent of the Crystal Worm shard's maximum reach, 0.35 * (0.35 + 8 * 1.5) = 4.3225 tiles, measured from the worm's centre to the shard centre at reversal; it halves the 70 percent radius 8.645 of DC-V34-1 (DC-V34-1, DC-V35-2, plan V35). miasma-square halfWidthTiles 14.9 puts the wall exactly where the green portal arms end (user decision, docs/miasma-encounter.md v2 section 2): the farthest square-loop corners are 14.5 tiles from the cube on each axis, plus the 0.4-tile portal half-body, so no portal is ever clamped.",
   "arenas": {
     "crystal-worm-circle": {
       "kind": "circle",
@@ -11,6 +11,12 @@
       "kind": "square",
       "centerTiles": { "x": 0, "y": 0 },
       "halfWidthTiles": 12,
+      "hazards": []
+    },
+    "miasma-square": {
+      "kind": "square",
+      "centerTiles": { "x": 0, "y": 0 },
+      "halfWidthTiles": 14.9,
       "hazards": []
     },
     "nest-boss-room": {

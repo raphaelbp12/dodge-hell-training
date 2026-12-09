@@ -79,6 +79,8 @@ export function ControlsDialog({ onClose }: { onClose: () => void }) {
         <dd>Continue a paused attempt</dd>
         <dt>Start / Retry / Home</dt>
         <dd>Screen actions</dd>
+        <dt>Download replay (.json)</dt>
+        <dd>Result screen: save the last attempt's recording</dd>
         <dt>Tab / Shift+Tab</dt>
         <dd>Move focus</dd>
         <dt>Enter / Space</dt>

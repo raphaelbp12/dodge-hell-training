@@ -156,9 +156,13 @@ export type AuthoredSpawnPlacement =
   | Readonly<{ kind: "arena-ring"; ringRadiusFraction: number }>
   | Readonly<{
       kind: "offsets-from-owner";
+      /** Each instance faces its owner's bearing plus this offset; excludes per-instance headings. */
+      headingFromOwnerBearingOffsetDegrees?: number;
       instances: readonly Readonly<{
         offsetTiles: Vector2;
         headingDegrees?: number;
+        /** Replaces the instance's cadence attacks' initial delay. */
+        initialAttackDelaySeconds?: number;
       }>[];
     }>;
 
@@ -167,6 +171,13 @@ function validateSpawnPlacement(
   path: string,
 ): AuthoredSpawnPlacement {
   const placement = record(value, path);
+  if (placement.kind !== "offsets-from-owner")
+    for (const field of [
+      "headingFromOwnerBearingOffsetDegrees",
+      "initialAttackDelaySeconds",
+    ])
+      if (placement[field] !== undefined)
+        reject(`${path}.${field}`, 'must only be present when kind is "offsets-from-owner"');
   if (placement.kind === "ring-around-owner") {
     return Object.freeze({
       kind: "ring-around-owner",
@@ -188,14 +199,36 @@ function validateSpawnPlacement(
   if (placement.kind === "offsets-from-owner") {
     if (!Array.isArray(placement.instances) || placement.instances.length === 0)
       reject(`${path}.instances`, "must be a non-empty array");
+    const derivedHeading = placement.headingFromOwnerBearingOffsetDegrees;
     return Object.freeze({
       kind: "offsets-from-owner",
+      ...(derivedHeading === undefined
+        ? {}
+        : {
+            headingFromOwnerBearingOffsetDegrees: finiteNumber(
+              derivedHeading,
+              `${path}.headingFromOwnerBearingOffsetDegrees`,
+            ),
+          }),
       instances: Object.freeze(
         placement.instances.map((entry: unknown, index: number) => {
           const at = `${path}.instances[${index}]`;
           const instance = record(entry, at);
+          if (derivedHeading !== undefined && instance.headingDegrees !== undefined)
+            reject(
+              `${at}.headingDegrees`,
+              "must not be present when the placement derives headings from the owner bearing",
+            );
           return Object.freeze({
             offsetTiles: readPoint(instance.offsetTiles, `${at}.offsetTiles`),
+            ...(instance.initialAttackDelaySeconds === undefined
+              ? {}
+              : {
+                  initialAttackDelaySeconds: nonnegativeNumber(
+                    instance.initialAttackDelaySeconds,
+                    `${at}.initialAttackDelaySeconds`,
+                  ),
+                }),
             ...(instance.headingDegrees === undefined
               ? {}
               : {
