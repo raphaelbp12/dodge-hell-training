@@ -50,9 +50,17 @@ export class TimeCounterText {
     this.text.setScale(1 / zoom).setRotation(placed.rotation).setPosition(placed.x, placed.y);
   }
 
-  inspect(): { text: string; rotation: number } {
-    return { text: this.text.text, rotation: this.text.rotation };
+  inspect(): TimeCounterInspection {
+    const { x, y, width, height } = this.text.getBounds();
+    return { text: this.text.text, rotation: this.text.rotation, bounds: { x, y, width, height } };
   }
+}
+
+/** The label's text, rotation and world-pixel bounds (left, top, width, height). */
+export interface TimeCounterInspection {
+  text: string;
+  rotation: number;
+  bounds: { x: number; y: number; width: number; height: number };
 }
 
 interface TimeCounterView {
@@ -77,6 +85,6 @@ export function attachTimeCounter(scene: Phaser.Scene, view: () => TimeCounterVi
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.POST_UPDATE, refresh));
 }
 
-export function inspectTimeCounter(scene: Phaser.Scene): { text: string; rotation: number } | null {
+export function inspectTimeCounter(scene: Phaser.Scene): TimeCounterInspection | null {
   return counters.get(scene)?.inspect() ?? null;
 }

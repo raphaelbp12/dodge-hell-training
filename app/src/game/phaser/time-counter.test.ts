@@ -1,3 +1,4 @@
+import { pixelsPerTile, presentation } from "./presentation";
 import { describe, expect, test } from "vitest";
 import {
   formatTimeCounter,
@@ -15,6 +16,9 @@ describe("formatTimeCounter (plan V48 D-48-3, D-48-4, D-48-5)", () => {
     [70.3, "1m 10.3s"],
     [4503.2, "75m 3.2s"],
     [59.9999999, "59.9s"],
+    [59.99999999995, "59.9s"],
+    [5.9, "5.9s"],
+    [0.3, "0.3s"],
     [-1, "0.0s"],
     [Number.NaN, "0.0s"],
     [Number.POSITIVE_INFINITY, "0.0s"],
@@ -25,14 +29,18 @@ describe("formatTimeCounter (plan V48 D-48-3, D-48-4, D-48-5)", () => {
 });
 
 describe("timeCounterOffsetY (plan V48 D-48-6)", () => {
-  const input = { topTiles: -0.5, pixelsPerTile: 32, gapCssPixels: 4 };
+  const input = {
+    topTiles: -0.5,
+    pixelsPerTile,
+    gapCssPixels: presentation.timeCounter.gapCssPixels,
+  };
 
   test("sits above the body's top by the gap", () => {
-    expect(timeCounterOffsetY({ ...input, zoom: 1 })).toBe(-16 - 4);
+    expect(timeCounterOffsetY({ ...input, zoom: 1 })).toBe(-0.5 * pixelsPerTile - presentation.timeCounter.gapCssPixels);
   });
 
   test("the gap scales with zoom as the health bar's does", () => {
-    expect(timeCounterOffsetY({ ...input, zoom: 2 })).toBe(-16 - 2);
+    expect(timeCounterOffsetY({ ...input, zoom: 2 })).toBe(-0.5 * pixelsPerTile - presentation.timeCounter.gapCssPixels / 2);
   });
 });
 

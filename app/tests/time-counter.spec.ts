@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { inspect, launch } from "./helpers.ts";
-import { formatTimeCounter } from "../src/game/phaser/time-counter.ts";
+import { inspect, launch, sourceCall } from "./helpers.ts";
 
 // Plan V48 phase 145: the elapsed-time label over the player.
 
@@ -14,7 +13,12 @@ test("the time counter shows the formatter's label for the session's elapsed tim
   // One inspection carries both the label and the clock it was drawn from.
   const view = await inspect(page);
   const label = view.timeCounter.text;
-  const expected = formatTimeCounter(view.elapsedSeconds);
+  const expected = await sourceCall(
+    page,
+    "src/game/phaser/time-counter.ts",
+    "formatTimeCounter",
+    view.elapsedSeconds,
+  );
   expect(label).toBe(expected);
 });
 
