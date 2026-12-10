@@ -4,6 +4,7 @@ import {
   CONDITION_KEYS,
   CONDITION_LABELS,
   INERT_CONDITIONS,
+  UNTIL_DEATH_LABEL,
 } from "../game/simulation/conditions";
 import styles from "../App.module.css";
 
@@ -94,7 +95,10 @@ export function ControlsDialog({ onClose }: { onClose: () => void }) {
               {CONDITION_LABELS[key]}
               {isInert(key) && " (inert)"}
             </dt>
-            <dd>{CONDITION_DESCRIPTIONS[key]}</dd>
+            <dd>
+              {CONDITION_DESCRIPTIONS[key]}
+              {key !== "bleeding" && ` Duration when permanent: ${UNTIL_DEATH_LABEL}.`}
+            </dd>
           </Fragment>
         ))}
       </dl>

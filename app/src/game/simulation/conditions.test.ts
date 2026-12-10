@@ -37,6 +37,8 @@ test("a fresh player initialises every condition to zero", () => {
     weak: 0,
     unstable: 0,
     petStasis: 0,
+    drought: 0,
+    bleeding: 0,
   });
 });
 
@@ -295,6 +297,8 @@ test("visibleConditions is empty for a fresh player", () => {
     conditionSeconds: createConditionSeconds(),
     honeyContactSeconds: 0,
     nextHoneyDamageAtSeconds: 0,
+    permanentConditions: [],
+    bleeding: null,
   };
   expect(visibleConditions(player)).toEqual([]);
 });
@@ -307,6 +311,8 @@ test("visibleConditions orders active before inert, matching declaration order, 
     conditionSeconds: createConditionSeconds(),
     honeyContactSeconds: 0,
     nextHoneyDamageAtSeconds: 0,
+    permanentConditions: [],
+    bleeding: null,
   };
   player.conditionSeconds.sick = 2.34;
   player.conditionSeconds.paralyzed = 1.0;

@@ -63,7 +63,13 @@ function patternFromAuthored(pattern: AuthoredAttack["pattern"]): AttackPattern 
 export function attackSpecFromAuthored(attack: AuthoredAttack): AttackSpec {
   return Object.freeze({
     id: attack.id,
-    projectileId: attack.projectile,
+    projectileId: attack.projectile ?? attack.projectileChoices[0],
+    ...(attack.projectileChoices === undefined
+      ? {}
+      : { projectileChoiceIds: attack.projectileChoices }),
+    ...(attack.speedChoicesTilesPerSecond === undefined
+      ? {}
+      : { speedChoicesTilesPerSecond: attack.speedChoicesTilesPerSecond }),
     tuningSource: attack.tuningSource,
     pattern: patternFromAuthored(attack.pattern),
     ...(attack.marks === undefined
@@ -401,6 +407,9 @@ function buildStaticEncounterConfig(
   const arena = resolveArena(entry);
   return {
     rulesVersion: entry.rulesVersion,
+    ...(entry.permanentConditions === undefined
+      ? {}
+      : { permanentConditions: entry.permanentConditions }),
     spawns: {
       archetypeId: entry.spawns.archetype,
       firstSpawnSeconds: entry.spawns.firstSpawnSeconds,

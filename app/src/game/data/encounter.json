@@ -21,8 +21,8 @@
   "camera": {
     "cssPixelsPerTile": 32,
     "defaultZoom": 1,
-    "minZoom": 0.25,
-    "maxZoom": 3,
+    "minZoom": 0.05,
+    "maxZoom": 8,
     "zoomStep": 0.125
   },
   "maxConcurrentMinions": 12,
@@ -88,6 +88,30 @@
       "spawns": {
         "comment": "Miasma value sheet (docs/miasma-encounter.md v2): one cube at the arena centre at t=0, never repeated; it spawns 24 green portals and 28 red portals (52 minions). The player keeps v1's opening offset from the cube, (-10.5, 8.5). Nothing in Miasma can be damaged and there is no win state; the attempt ends on player death and reports elapsed seconds.",
         "archetype": "miasma-cube",
+        "firstSpawnSeconds": 0,
+        "everySeconds": null,
+        "maxConcurrent": 1,
+        "placement": {
+          "rule": "arena-center"
+        }
+      },
+      "session": {
+        "startCountdownSeconds": 3,
+        "retryCountdownSeconds": 0,
+        "historyLimit": 100
+      }
+    },
+    "patience": {
+      "rulesVersion": "patience-paladin-v3",
+      "displayName": "Shatters: Patience",
+      "primaryArchetype": "patience-king",
+      "arenaId": "patience-square",
+      "playerSpawnTiles": { "x": 0.5, "y": 8.25 },
+      "maxConcurrentMinions": 120,
+      "permanentConditions": ["sick", "silenced", "drought"],
+      "spawns": {
+        "comment": "Patience value sheet (docs/patience-encounter.md v1): one King at the arena centre at t=0, never repeated; it spawns 116 turrets and 4 Shades (120 minions). Nothing in Patience can be damaged and there is no win state; the attempt is endless, ends on player death and reports elapsed seconds.",
+        "archetype": "patience-king",
         "firstSpawnSeconds": 0,
         "everySeconds": null,
         "maxConcurrent": 1,
