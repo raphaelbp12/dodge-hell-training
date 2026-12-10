@@ -709,6 +709,16 @@ Rules for this register:
 
 **Fidelity gap this leaves.** A shot damages only once but remains visible until range expiry instead of vanishing on impact.
 
+### D72 - Load A Video Extraction Into The Tagger
+
+**What.** Turn the report of plan V52's video tool into a study file, so a person can check and correct its volleys over the footage in the tagger and export them as monster data.
+
+**Why deferred.** The user chose a standalone report (plan V52, DC-V52-4) whose uncertain results are marked rather than corrected (DC-V52-8).
+
+**Blocked on.** A completed plan V52, and a report whose errors are worth correcting by hand.
+
+**Fidelity gap this leaves.** None to gameplay. Extraction errors stay in the report, and moving a measured value into the game remains manual.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.
