@@ -67,6 +67,10 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
       "loom-dart": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "loom-bolt": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "patience-chevron": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "exalted-big-wave": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "exalted-big-bash": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "exalted-big-spear": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "big-blast": { widthPixels: 1, heightPixels: 1, rows: ["."] },
     },
     appearances: Object.fromEntries(
       [

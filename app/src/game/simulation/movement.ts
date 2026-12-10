@@ -54,11 +54,17 @@ function advanceOrbitMovement(
   const offsetX = enemy.positionTiles.x - arenaCenterTiles.x;
   const offsetY = enemy.positionTiles.y - arenaCenterTiles.y;
   const distanceTiles = Math.hypot(offsetX, offsetY);
+  const onRing = Math.abs(distanceTiles - movement.radiusTiles) <= orbitRingToleranceTiles;
+  // An authored phase (instance override or archetype default) is the bearing
+  // while the enemy holds the ring; without one the bearing is read from the
+  // position, which keeps every phase-less orbit exactly as before.
+  const phaseAuthored =
+    enemy.instanceOrbitPhaseDegrees !== undefined || movement.initialPhaseDegrees !== undefined;
   const bearingRadians =
-    distanceTiles === 0
+    distanceTiles === 0 || (onRing && phaseAuthored)
       ? enemy.movementPhaseRadians
       : Math.atan2(offsetY, offsetX);
-  if (Math.abs(distanceTiles - movement.radiusTiles) > orbitRingToleranceTiles) {
+  if (!onRing) {
     enemy.movementPhaseRadians = bearingRadians;
     return movePointToward(
       enemy.positionTiles,
@@ -334,6 +340,14 @@ function advanceEnemyMovement(
         movement.speedTilesPerSecond * stepSeconds,
       );
     case "orbit":
+      // Held in place until whole fixed steps since spawn reach the start
+      // delay (step counting as in `chase-return-cycle`).
+      if (
+        movement.startAfterSeconds !== undefined &&
+        Math.round((state.elapsedSeconds - enemy.spawnedAtSeconds) / stepSeconds) <
+          Math.round(movement.startAfterSeconds / stepSeconds)
+      )
+        return enemy.positionTiles;
       return advanceOrbitMovement(
         enemy,
         movement,

@@ -49,22 +49,56 @@ describe("pattern shape branches", () => {
   });
 });
 
+test("volley origins need finite positions, a nonnegative jitter and whole positive jitter steps", () => {
+  const origins = (extra: object) => ({
+    ...ring({}),
+    volleyOrigins: { positionsTiles: [{ x: 1, y: 2 }], jitterTiles: 0.25, jitterSteps: 4, ...extra },
+  });
+  rejects(origins({ positionsTiles: [] }), "must list at least one position");
+  rejects(origins({ positionsTiles: [{ x: 1, y: Number.NaN }] }), "Tile coordinates must be finite");
+  rejects(origins({ jitterTiles: -1 }), "jitterTiles");
+  rejects(origins({ jitterSteps: 0 }), "jitterSteps");
+  rejects(origins({ jitterSteps: 1.5 }), "jitterSteps must be a safe integer");
+  expect(() => validateAttackSpec(base, origins({ jitterTiles: 0 }))).not.toThrow();
+});
+
+const withMovement = (movement: object): EncounterConfig => {
+  const config = structuredClone(base) as unknown as {
+    archetypes: Record<string, { phases: { movement: unknown }[] }>;
+    primaryArchetypeId: string;
+  };
+  config.archetypes[config.primaryArchetypeId].phases[0].movement = movement;
+  return config as unknown as EncounterConfig;
+};
+
+test("an orbit's start delay is nonnegative and its initial phase is finite", () => {
+  const orbit = (extra: object) =>
+    withMovement({
+      kind: "orbit",
+      radiusTiles: 6,
+      degreesPerSecond: 80,
+      direction: "ccw",
+      approachSpeedTilesPerSecond: 3,
+      ...extra,
+    });
+  expect(() => validateEncounterConfig(orbit({ startAfterSeconds: -1 }))).toThrow("orbitStartAfterSeconds");
+  expect(() => validateEncounterConfig(orbit({ initialPhaseDegrees: Number.NaN }))).toThrow(
+    "orbitInitialPhaseDegrees must be finite",
+  );
+  expect(() => validateEncounterConfig(orbit({}))).not.toThrow();
+  expect(() => validateEncounterConfig(orbit({ startAfterSeconds: 0, initialPhaseDegrees: -90 }))).not.toThrow();
+});
+
 describe("square-loop movement", () => {
   test("its first turn must come after movement starts", () => {
-    const loop = (startAfterSeconds: number, firstTurnAfterSeconds: number): EncounterConfig => {
-      const config = structuredClone(base) as unknown as {
-        archetypes: Record<string, { phases: { movement: unknown }[] }>;
-        primaryArchetypeId: string;
-      };
-      config.archetypes[config.primaryArchetypeId].phases[0].movement = {
+    const loop = (startAfterSeconds: number, firstTurnAfterSeconds: number) =>
+      withMovement({
         kind: "square-loop",
         speedFromInitialOwnerDistancePerSecond: 0.6,
         startAfterSeconds,
         firstTurnAfterSeconds,
         turnIntervalSeconds: 1,
-      };
-      return config as unknown as EncounterConfig;
-    };
+      });
     expect(() => validateEncounterConfig(loop(2, 1))).toThrow("first turn must be after movement starts");
     expect(() => validateEncounterConfig(loop(2, 2))).toThrow("first turn must be after movement starts");
   });
