@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { cadenced } from "./test-support";
 import { primaryArchetype, validateEncounterConfig, type EncounterConfig } from "../config/encounter";
-import { validateAttack } from "../config/data";
+import { validateAttack, type AuthoredAttackCadence } from "../config/data";
 import { CATALOG_IDS, VALID_ATTACK } from "../config/validate/test-support";
 import { SWARM_CONFIG } from "../../test/swarm-config";
 import { nextSeed, unitFromSeed } from "./random";
@@ -141,15 +141,16 @@ test("the draw order is one-of target, then the discrete offset, then the cooldo
 
 const authored = (cadence: object) =>
   validateAttack({ ...VALID_ATTACK, cadence }, "attacks[0]", CATALOG_IDS, new Set());
+const fixedCadence = (attack: ReturnType<typeof authored>) => attack.cadence as AuthoredAttackCadence;
 const cadence = { shotsPerBurst: 1, shotIntervalSeconds: 0.1, initialDelaySeconds: 0 };
 const stepRamp = { startSeconds: 1.5, everySeconds: 1, shortenSeconds: 1 / 60, maxShortenSeconds: 1 };
 
 test("authored data accepts a stepped ramp on a fixed cooldown or a list", () => {
   expect(
-    authored({ ...cadence, cooldownAfterLastShotSeconds: 2, cooldownStepRamp: stepRamp }).cadence!.cooldownStepRamp,
+    fixedCadence(authored({ ...cadence, cooldownAfterLastShotSeconds: 2, cooldownStepRamp: stepRamp })).cooldownStepRamp,
   ).toEqual(stepRamp);
   expect(
-    authored({ ...cadence, cooldownChoicesSeconds: [2, 3], cooldownStepRamp: stepRamp }).cadence!.cooldownStepRamp,
+    fixedCadence(authored({ ...cadence, cooldownChoicesSeconds: [2, 3], cooldownStepRamp: stepRamp })).cooldownStepRamp,
   ).toEqual(stepRamp);
 });
 

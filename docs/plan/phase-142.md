@@ -6,7 +6,7 @@ Use [the owned Patience value sheet](../patience-encounter.md) for concrete timi
 
 ### Step 142.1 - Capture Spawn Home And Validate The Cycle
 
-Status: pending. Dependencies: 141.3.
+Status: complete. Dependencies: 141.3.
 
 **Implementation prompt**
 
@@ -23,9 +23,14 @@ No shipped archetype uses the new kind until phase 144.
 
 **Acceptance:** spawn home and cycle configuration are exact, typed and inspectable; existing spawn/movement behaviour remains unchanged; focused tests and typecheck pass.
 
+**Execution and verification**
+
+Added `EnemyState.spawnHomeTiles` (copy of the exact resolved spawn position, set in `createEnemy`), the `chase-return-cycle` variant in `MovementSpec` and `AuthoredMovement`, authored validation in `validateMovement` (all six fields positive) and `validateMovementSpec`, and its chase speed in `movementSpeedTilesPerSecond`. The schedule is documented on `advanceChaseReturnMovement`. Checks: `npx vitest run src/game/simulation/chase-return.test.ts src/game/config` passed (878 tests, new tests seen failing first); `npx tsc -b` and `npm run lint` clean. Acceptance: home capture at fractional offsets and cycle/invalid-value tests in `chase-return.test.ts`; existing config suites pass unchanged; no shipped archetype uses the kind.
+
+
 ### Step 142.2 - Implement Player Chase, Timed Return And Stop
 
-Status: pending. Dependencies: 142.1.
+Status: complete. Dependencies: 142.1.
 
 **Implementation prompt**
 
@@ -44,3 +49,8 @@ Verify with the owned timings 360/660/854/964, speed 2 tiles/s and threshold 11.
 **Focused checks:** failing-first tests for stationary lead-in, chase inside/outside the strict threshold, player-only targeting, exact return duration, home snap, stop, second chase at 964, fractional-offset home, event-boundary travel and uninterrupted ring clocks. Existing movement suites must pass unchanged.
 
 **Acceptance:** one generic movement kind reproduces the complete repeating Shade cycle while attacks continue independently; no subphases, orbiters, second clock or encounter branch exists; focused tests and typecheck pass. Phase-level `npm run verify`, benchmark and delegated mutation checks are required before completion.
+
+**Execution and verification**
+
+`advanceChaseReturnMovement` in `simulation/movement.ts` derives the segment from whole steps since `spawnedAtSeconds`, reusing `pursueBody` and `movePointToward`; the return covers `distance / remainingReturnSteps` per step (constant speed) and the last return step snaps exactly home. Tests in `chase-return.test.ts` cover lead-in, strict threshold, return duration and snap, stop, second chase at step index 964 and, after review, three strengthened checks: player-only targeting with two nearer decoy enemies (a straight-line path to the player is asserted), event-boundary travel (uneven frames that each cross steps 360, 660, 854 and 964 reproduce the whole-step positions exactly, so the fixed-step accumulator carries the residual and `advanceChaseReturnMovement` needs none of its own, being a pure function of whole steps), and a synthetic fixed 4-arm ring (first volley step 50, then every 100) whose volley ticks 50..1050 and shard count equal a stationary twin's across all segments. Focused tests, `npx tsc -b` and `npm run lint` pass. The phase-level `npm run verify`, benchmark and delegated mutation checks were not run in this session and remain required before the phase is accepted.
+

@@ -189,6 +189,66 @@ function advanceSquareLoopMovement(
   return { x, y };
 }
 
+/**
+ * Advances one `chase-return-cycle` enemy, a pure function of whole fixed
+ * steps since spawn (`spawnedAtSeconds` and the one simulation clock). With
+ * durations converted to steps (Patience: 360 / 300 / 194 / 110), the schedule
+ * from spawn age is: hold through the lead-in (steps 0-359); then repeating
+ * every 604 steps, chase (360-659), return (660-853) and stop (854-963); the
+ * next chase starts at 964. A chase step moves toward only the player, and
+ * only while the centre distance is strictly below `chaseWithinTiles`. A
+ * return step covers `distance / remainingReturnSteps` straight toward home,
+ * which is the constant speed `distanceAtEntry / returnSeconds`, and the last
+ * return step snaps exactly home. Attack clocks are untouched: they never read
+ * this schedule.
+ */
+function advanceChaseReturnMovement(
+  state: SimulationState,
+  enemy: EnemyState,
+  archetype: EnemyArchetype,
+  movement: Extract<MovementSpec, { kind: "chase-return-cycle" }>,
+  stepSeconds: number,
+): Vector2 {
+  const toSteps = (seconds: number) => Math.round(seconds / stepSeconds);
+  const leadInSteps = toSteps(movement.leadInSeconds);
+  const chaseSteps = toSteps(movement.chaseSeconds);
+  const returnSteps = toSteps(movement.returnSeconds);
+  const cycleSteps = chaseSteps + returnSteps + toSteps(movement.stopSeconds);
+  const ageSteps = Math.round(
+    (state.elapsedSeconds - enemy.spawnedAtSeconds) / stepSeconds,
+  );
+  if (ageSteps < leadInSteps) return enemy.positionTiles;
+  const cycleStep = (ageSteps - leadInSteps) % cycleSteps;
+  if (cycleStep < chaseSteps) {
+    const playerTiles = state.player.positionTiles;
+    const distanceTiles = Math.hypot(
+      enemy.positionTiles.x - playerTiles.x,
+      enemy.positionTiles.y - playerTiles.y,
+    );
+    if (!(distanceTiles < movement.chaseWithinTiles)) return enemy.positionTiles;
+    return pursueBody(
+      archetype.verticesTiles,
+      enemy.positionTiles,
+      state.config.player.verticesTiles,
+      playerTiles,
+      movement.chaseSpeedTilesPerSecond * stepSeconds,
+    );
+  }
+  const remainingReturnSteps = chaseSteps + returnSteps - cycleStep;
+  if (remainingReturnSteps <= 0) return enemy.positionTiles;
+  if (remainingReturnSteps === 1) return { ...enemy.spawnHomeTiles };
+  const home = enemy.spawnHomeTiles;
+  const remainingTiles = Math.hypot(
+    home.x - enemy.positionTiles.x,
+    home.y - enemy.positionTiles.y,
+  );
+  return movePointToward(
+    enemy.positionTiles,
+    home,
+    remainingTiles / remainingReturnSteps,
+  );
+}
+
 const wanderArrivalToleranceTiles = 1e-9;
 
 /**
@@ -289,6 +349,14 @@ function advanceEnemyMovement(
       );
     case "square-loop":
       return advanceSquareLoopMovement(state, enemy, movement, stepSeconds);
+    case "chase-return-cycle":
+      return advanceChaseReturnMovement(
+        state,
+        enemy,
+        archetype,
+        movement,
+        stepSeconds,
+      );
     case "wander":
       return advanceWanderMovement(
         state,
