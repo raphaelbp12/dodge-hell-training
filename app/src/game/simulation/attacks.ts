@@ -5,7 +5,7 @@ import type {
   ProbabilisticAttackSpec,
   ProjectileSpec,
 } from "../config/encounter/types";
-import type { AttackClockState, EnemyState } from "../models";
+import type { AttackClockState, EnemyState, Vector2 } from "../models";
 import { nextUnitRandom } from "./state";
 import type { SimulationState } from "./state";
 import { activeAttacks } from "./phase-queries";
@@ -235,6 +235,35 @@ function emitSelected(
   });
 }
 
+/**
+ * DC-V51-3: where this volley fires from. The origin is the entry at
+ * `volleysFired mod positionsTiles.length`, relative to the arena centre, plus
+ * two jitter draws (x then y) of an integer in [-jitterSteps, jitterSteps]
+ * scaled by `jitterTiles / jitterSteps`. Without `volleyOrigins` the enemy's
+ * own position, drawing nothing.
+ */
+function volleyOriginTiles(
+  state: SimulationState,
+  enemy: EnemyState,
+  attack: AttackSpec,
+  clock: AttackClockState,
+): Vector2 {
+  const origins = attack.volleyOrigins;
+  if (origins === undefined) return enemy.positionTiles;
+  const { positionsTiles, jitterTiles, jitterSteps } = origins;
+  const position = positionsTiles[clock.volleysFired % positionsTiles.length];
+  const centre = state.config.arena.shape.centerTiles;
+  const drawStep = () =>
+    Math.floor(nextUnitRandom(state) * (2 * jitterSteps + 1)) - jitterSteps;
+  const jitterX = drawStep();
+  const jitterY = drawStep();
+  const scale = jitterTiles / jitterSteps;
+  return {
+    x: centre.x + position.x + jitterX * scale,
+    y: centre.y + position.y + jitterY * scale,
+  };
+}
+
 /** Fires one volley of `attack` from `enemy` at the current simulation time. */
 function fireVolley(
   state: SimulationState,
@@ -279,9 +308,10 @@ function fireVolley(
     clock.volleysFired++;
     return;
   }
+  const originTiles = volleyOriginTiles(state, enemy, attack, clock);
   const bearings = resolveBearings(pattern, {
     ownerPositionTiles,
-    enemyPositionTiles: enemy.positionTiles,
+    enemyPositionTiles: originTiles,
     playerPositionTiles: state.player.positionTiles,
     enemyHeadingRadians: enemy.headingRadians,
     arenaCenterTiles: state.config.arena.shape.centerTiles,
@@ -294,7 +324,7 @@ function fireVolley(
     drawnUnitRandoms,
   });
   for (const bearing of bearings) {
-    const spawnTiles = shotSpawnTiles(enemy.positionTiles, bearing);
+    const spawnTiles = shotSpawnTiles(originTiles, bearing);
     if (projectile.type === "bomb")
       state.bombs.push(
         createBomb(

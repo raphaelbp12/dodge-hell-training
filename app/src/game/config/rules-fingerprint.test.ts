@@ -23,6 +23,7 @@ const ENEMY_FILES = import.meta.glob("../data/enemies/*.json", {
  * - `comment` and `source`: provenance prose;
  * - `appearance`: the sprite a projectile is drawn with (presentation only);
  * - `telegraphColor`: the colour a phase telegraph is drawn in;
+ * - `drawAs`: whether an enemy is drawn as a body, a ground marking or not at all;
  * - `displayName`: the Home screen label.
  */
 const PRESENTATION_ONLY_KEYS: ReadonlySet<string> = new Set([
@@ -30,6 +31,7 @@ const PRESENTATION_ONLY_KEYS: ReadonlySet<string> = new Set([
   "source",
   "appearance",
   "telegraphColor",
+  "drawAs",
   "displayName",
 ]);
 

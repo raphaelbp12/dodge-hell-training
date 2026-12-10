@@ -36,7 +36,7 @@ import { createConditionSeconds, tickConditions } from "./conditions";
 import { drillRulesVersion, normalizeDrillSelection } from "../config/drill";
 import { regeneratePlayer } from "./health";
 import { restampLiveShards, shardOverlapsPlayer } from "./projectiles";
-import { spawnEnemy, updateSpawns } from "./spawning";
+import { despawnAgedEnemies, spawnEnemy, updateSpawns, updateSpawnWaves } from "./spawning";
 import { updateAttacks } from "./attacks";
 export {
   pushSimulationEvent,
@@ -290,6 +290,7 @@ export function advanceSimulation(
     updateMovement(state, input);
     state.ticksElapsed++;
     state.elapsedSeconds = state.ticksElapsed * fixedStepSeconds;
+    despawnAgedEnemies(state);
     // Honey occupancy is evaluated AFTER movement finalises this step's
     // position, so the speed multiplier a step uses reflects contact
     // accumulated BEFORE that step: entering honey slows the player starting
@@ -334,6 +335,7 @@ export function advanceSimulation(
     );
     if (state.player.healthHp > 0 && currentPhase(state) === "playing") {
       updateSpawns(state);
+      updateSpawnWaves(state);
       const existingCount = state.shards.length;
       updateAttacks(state);
       // Only shards are checked on arrival: a bomb hits only by detonating.
