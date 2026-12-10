@@ -133,6 +133,9 @@ export type Inspection = {
   result: AttemptResult | null;
   paused: boolean;
   zoom: number;
+  overlaysVisible: boolean;
+  /** Draw-command and text counts of the presentation overlays (V50). */
+  drawn: { weaponZoneCommands: number; conditionChips: number; healthBarCommands: number };
   cameraRotationRadians: number;
   cameraRotationTurningSeconds: number;
   camera: Vector2;
@@ -140,6 +143,7 @@ export type Inspection = {
   keydownListeners: number;
   timeCounter: {
     text: string;
+    visible: boolean;
     rotation: number;
     bounds: { x: number; y: number; width: number; height: number };
   };
