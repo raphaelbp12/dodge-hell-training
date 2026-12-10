@@ -14,6 +14,11 @@ describe("formatTimeCounter (plan V48 D-48-3, D-48-4, D-48-5)", () => {
     [60, "1m 0.0s"],
     [70.3, "1m 10.3s"],
     [4503.2, "75m 3.2s"],
+    [59.9999999, "59.9s"],
+    [-1, "0.0s"],
+    [Number.NaN, "0.0s"],
+    [Number.POSITIVE_INFINITY, "0.0s"],
+    [Number.NEGATIVE_INFINITY, "0.0s"],
   ])("formats %d seconds as %s", (seconds, label) => {
     expect(formatTimeCounter(seconds)).toBe(label);
   });
