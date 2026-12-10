@@ -29,6 +29,8 @@ export type AuthoredCooldownStepRamp = Readonly<{
 
 /** Exactly one of `cooldownAfterLastShotSeconds` and `cooldownChoicesSeconds` (DC-V40-14). */
 export type AuthoredAttackCadence = Readonly<{
+  /** Absent on the fixed/list cadence; distinguishes it from the probabilistic one. */
+  kind?: undefined;
   shotsPerBurst: number;
   shotIntervalSeconds: number;
   cooldownAfterLastShotSeconds?: number;
@@ -37,6 +39,20 @@ export type AuthoredAttackCadence = Readonly<{
   /** Mutually exclusive with `cooldownRamp`. */
   cooldownStepRamp?: AuthoredCooldownStepRamp;
   initialDelaySeconds: number;
+}>;
+
+/**
+ * DC-V47-11: a probabilistic cadence. A decision at `initialDelaySeconds` and
+ * every `attemptEverySeconds` after it succeeds with `successChance`; a success
+ * emits `shotDelaySeconds` later, which must stay below the attempt interval so
+ * at most one emission is ever pending.
+ */
+export type AuthoredProbabilisticCadence = Readonly<{
+  kind: "probabilistic";
+  initialDelaySeconds: number;
+  attemptEverySeconds: number;
+  successChance: number;
+  shotDelaySeconds: number;
 }>;
 
 const validTuningSources = [
@@ -59,7 +75,6 @@ export type AuthoredAttackMarks = Readonly<{
 
 type AuthoredAttackBase = Readonly<{
   id: string;
-  projectile: string;
   tuningSource: (typeof validTuningSources)[number];
   pattern: AuthoredAttackPattern;
   /** N28/N29: a bomb thrown at the player's fire-time position. */
@@ -68,16 +83,35 @@ type AuthoredAttackBase = Readonly<{
   minimumOwnerDistanceTiles?: number;
 }>;
 
-/** Plan V23 Q10: exactly one of `cadence` and `marks`. */
+/** DC-V47-16: exactly one of a singular projectile and a list of independent choices. */
+type AuthoredProjectileSelection =
+  | Readonly<{ projectile: string; projectileChoices?: undefined }>
+  | Readonly<{ projectileChoices: readonly string[]; projectile?: undefined }>;
+
+type AuthoredSpeedChoices = Readonly<{
+  /** Overrides each chosen projectile's catalog speed for this attack only. */
+  speedChoicesTilesPerSecond?: readonly number[];
+}>;
+
+/** Plan V23 Q10: exactly one of `cadence` and `marks`; V47 adds the probabilistic cadence. */
 export type AuthoredAttack = AuthoredAttackBase &
+  AuthoredProjectileSelection &
+  AuthoredSpeedChoices &
   (
     | Readonly<{ cadence: AuthoredAttackCadence; marks?: undefined }>
+    | Readonly<{ cadence: AuthoredProbabilisticCadence; marks?: undefined }>
     | Readonly<{ marks: AuthoredAttackMarks; cadence?: undefined }>
   );
 
 /** An attack timed by a cadence, the shape every study track keeps (Q15). */
 export type CadencedAuthoredAttack = AuthoredAttackBase &
-  Readonly<{ cadence: AuthoredAttackCadence; marks?: undefined }>;
+  Readonly<{
+    projectile: string;
+    projectileChoices?: undefined;
+    speedChoicesTilesPerSecond?: undefined;
+    cadence: AuthoredAttackCadence;
+    marks?: undefined;
+  }>;
 
 /** Validates the cooldown form (one fixed value or a list) and the optional ramp. */
 function cooldownFields(
@@ -144,11 +178,38 @@ function cooldownFields(
   });
 }
 
+function validateProbabilisticCadence(
+  cadence: Record<string, unknown>,
+  path: string,
+): AuthoredProbabilisticCadence {
+  const attemptEverySeconds = positiveNumber(
+    cadence.attemptEverySeconds,
+    `${path}.attemptEverySeconds`,
+  );
+  const successChance = positiveNumber(cadence.successChance, `${path}.successChance`);
+  if (successChance >= 1) reject(`${path}.successChance`, "must be below 1");
+  const shotDelaySeconds = positiveNumber(cadence.shotDelaySeconds, `${path}.shotDelaySeconds`);
+  if (shotDelaySeconds >= attemptEverySeconds)
+    reject(`${path}.shotDelaySeconds`, "must be strictly less than attemptEverySeconds");
+  return Object.freeze({
+    kind: "probabilistic",
+    initialDelaySeconds: nonnegativeNumber(
+      cadence.initialDelaySeconds,
+      `${path}.initialDelaySeconds`,
+    ),
+    attemptEverySeconds,
+    successChance,
+    shotDelaySeconds,
+  });
+}
+
 function validateAttackCadence(
   value: unknown,
   path: string,
-): AuthoredAttackCadence {
+): AuthoredAttackCadence | AuthoredProbabilisticCadence {
   const cadence = record(value, path);
+  if (cadence.kind === "probabilistic") return validateProbabilisticCadence(cadence, path);
+  if (cadence.kind !== undefined) reject(`${path}.kind`, 'must be "probabilistic" when present');
   return Object.freeze({
     shotsPerBurst: safeCount(cadence.shotsPerBurst, `${path}.shotsPerBurst`),
     shotIntervalSeconds: positiveNumber(
@@ -173,12 +234,7 @@ export function validateAttack(
   const id = text(attack.id, `${path}.id`);
   if (seenIds.has(id)) reject(`${path}.id`, "must be unique within the phase");
   seenIds.add(id);
-  const projectile = text(attack.projectile, `${path}.projectile`);
-  if (!projectileIds.has(projectile))
-    reject(
-      `${path}.projectile`,
-      "must name a projectile defined in projectiles.json",
-    );
+  const selection = validateProjectileSelection(attack, path, projectileIds);
   if (!validTuningSources.includes(attack.tuningSource as never))
     reject(
       `${path}.tuningSource`,
@@ -186,7 +242,15 @@ export function validateAttack(
     );
   return Object.freeze({
     id,
-    projectile,
+    ...selection,
+    ...(attack.speedChoicesTilesPerSecond === undefined
+      ? {}
+      : {
+          speedChoicesTilesPerSecond: validateSpeedChoices(
+            attack.speedChoicesTilesPerSecond,
+            `${path}.speedChoicesTilesPerSecond`,
+          ),
+        }),
     tuningSource: attack.tuningSource as (typeof validTuningSources)[number],
     pattern: validateAttackPattern(attack.pattern, `${path}.pattern`),
     ...validateAttackTiming(attack, path),
@@ -204,11 +268,48 @@ export function validateAttack(
   });
 }
 
+function validateProjectileSelection(
+  attack: Record<string, unknown>,
+  path: string,
+  projectileIds: ReadonlySet<string>,
+): Readonly<{ projectile: string }> | Readonly<{ projectileChoices: readonly string[] }> {
+  if ((attack.projectile === undefined) === (attack.projectileChoices === undefined))
+    reject(path, "must have exactly one of projectile and projectileChoices");
+  const known = (id: string, idPath: string) => {
+    if (!projectileIds.has(id))
+      reject(idPath, "must name a projectile defined in projectiles.json");
+  };
+  if (attack.projectileChoices === undefined) {
+    const projectile = text(attack.projectile, `${path}.projectile`);
+    known(projectile, `${path}.projectile`);
+    return { projectile };
+  }
+  const list = attack.projectileChoices;
+  if (!Array.isArray(list) || list.length === 0)
+    reject(`${path}.projectileChoices`, "must be a nonempty array of projectile ids");
+  const choices = list.map((entry, index) => {
+    const id = text(entry, `${path}.projectileChoices[${index}]`);
+    known(id, `${path}.projectileChoices[${index}]`);
+    return id;
+  });
+  if (new Set(choices).size !== choices.length)
+    reject(`${path}.projectileChoices`, "must not repeat a projectile id");
+  return { projectileChoices: Object.freeze(choices) };
+}
+
+function validateSpeedChoices(value: unknown, path: string): readonly number[] {
+  if (!Array.isArray(value) || value.length === 0)
+    reject(path, "must be a nonempty array of speeds");
+  const speeds = value.map((entry, index) => positiveNumber(entry, `${path}[${index}]`));
+  if (new Set(speeds).size !== speeds.length) reject(path, "must not repeat a speed");
+  return Object.freeze(speeds);
+}
+
 function validateAttackTiming(
   attack: Record<string, unknown>,
   path: string,
 ):
-  | Readonly<{ cadence: AuthoredAttackCadence }>
+  | Readonly<{ cadence: AuthoredAttackCadence | AuthoredProbabilisticCadence }>
   | Readonly<{ marks: AuthoredAttackMarks }> {
   if ((attack.marks === undefined) === (attack.cadence === undefined))
     reject(path, "must have exactly one of marks and cadence (plan V23 Q10)");

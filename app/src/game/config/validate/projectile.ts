@@ -83,12 +83,42 @@ export function validateConditions(
       const key = keyText as ConditionKey;
       if (seen.has(key)) reject(`${entryPath}.key`, "must not be duplicated");
       seen.add(key);
+      // Bleeding alone is authored with its tick damage; every other key rejects it.
+      if (key !== "bleeding" && condition.tickDamageHp !== undefined)
+        reject(`${entryPath}.tickDamageHp`, "is only allowed on bleeding");
       return Object.freeze({
         key,
         seconds: positiveNumber(condition.seconds, `${entryPath}.seconds`),
+        ...(key === "bleeding"
+          ? {
+              tickDamageHp: positiveNumber(
+                condition.tickDamageHp,
+                `${entryPath}.tickDamageHp`,
+              ),
+            }
+          : {}),
       });
     }),
   );
+}
+
+/**
+ * An encounter's until-death conditions: defined, unduplicated keys. Bleeding
+ * is excluded because it needs authored tick damage, which a bare key lacks.
+ */
+export function validatePermanentConditions(
+  value: unknown,
+  path: string,
+): readonly ConditionKey[] {
+  if (!Array.isArray(value)) reject(path, "must be an array");
+  const seen = new Set<unknown>();
+  for (const [index, key] of value.entries()) {
+    if (!CONDITION_KEYS.includes(key as ConditionKey) || key === "bleeding")
+      reject(`${path}[${index}]`, "must be a defined permanent condition");
+    if (seen.has(key)) reject(`${path}[${index}]`, "must not be duplicated");
+    seen.add(key);
+  }
+  return Object.freeze([...value] as ConditionKey[]);
 }
 
 type AuthoredProjectileCommon = Readonly<{

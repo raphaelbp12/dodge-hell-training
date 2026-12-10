@@ -324,7 +324,7 @@ export function monsterFileTextFromStudy(
     );
     for (const phase of archetypes[archetypeId].phases)
       for (const attack of [...phase.attacks, ...(phase.subPhases ?? []).flatMap((sub) => sub.attacks)])
-        if (!(attack.projectile in variants)) validateAttackSpec(config, attackSpecFromAuthored(attack));
+        if (!((attack.projectile ?? attack.projectileChoices[0]) in variants)) validateAttackSpec(config, attackSpecFromAuthored(attack));
   } catch (cause) {
     return fail(cause instanceof Error ? cause.message : String(cause));
   }

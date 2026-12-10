@@ -53,10 +53,10 @@ test("the projectile catalog contains the shipped crystal worm shard", () => {
   ).toBe("crystal-worm-child-shard");
 });
 
-test("the appearance catalog covers 22 families with 10 templates at 9.0 pixels per tile", () => {
+test("the appearance catalog covers 22 families with 11 templates at 9.0 pixels per tile", () => {
   expect(AUTHORED_APPEARANCES.pixelsPerTile).toBe(9.0);
-  expect(Object.keys(AUTHORED_APPEARANCES.appearances)).toHaveLength(27);
-  expect(Object.keys(AUTHORED_APPEARANCES.templates)).toHaveLength(10);
+  expect(Object.keys(AUTHORED_APPEARANCES.appearances)).toHaveLength(31);
+  expect(Object.keys(AUTHORED_APPEARANCES.templates)).toHaveLength(11);
 });
 
 test("sourceUpscale defaults to 1 when absent and is set on the three hive appearances", () => {
@@ -68,7 +68,7 @@ test("sourceUpscale defaults to 1 when absent and is set on the three hive appea
 
 test("every Killer Bee Queen projectile names an appearance, and the Crystal Worm keeps its body", () => {
   const queenIds = Object.keys(AUTHORED_PROJECTILES).filter(
-    (id) => id !== "crystal-worm-child-shard" && !id.startsWith("loom-") && !id.startsWith("miasma-"),
+    (id) => id !== "crystal-worm-child-shard" && !id.startsWith("loom-") && !id.startsWith("miasma-") && !id.startsWith("patience-"),
   );
   expect(queenIds).toHaveLength(44);
   for (const id of queenIds) {
@@ -230,10 +230,10 @@ function arenasWith(edit: (nest: Json) => void) {
   return () => validateArenaMap(data);
 }
 
-// Validated under the Queen's cap of 12; the Miasma files carry their own larger cap and are checked in miasma-data.test.ts.
+// Validated under the Queen's cap of 12; the Miasma and Patience files carry their own larger cap and are checked in miasma-data.test.ts and patience-data.test.ts.
 function archetypesWith(edit: (files: Json) => void) {
   const files = clone(AUTHORED_MONSTER_FILES) as Json;
-  for (const id of Object.keys(files)) if (id.startsWith("miasma-")) delete files[id];
+  for (const id of Object.keys(files)) if (id.startsWith("miasma-") || id.startsWith("patience-")) delete files[id];
   edit(files);
   return () =>
     validateArchetypes({ archetypes: files }, new Set(Object.keys(AUTHORED_PROJECTILES)), 12);

@@ -37,11 +37,10 @@ import { emptyStudy } from "./studyMigrate";
 
 const MONSTER_IDS = Object.keys(AUTHORED_MONSTER_FILES);
 /** The files another encounter owns load under that encounter's own cap, so they stay out of this one's catalog. */
+const familyOf = (id: string) => (id.startsWith("miasma-") ? "miasma" : id.startsWith("patience-") ? "patience" : "");
 const catalogFor = (archetypeId: string) =>
   Object.fromEntries(
-    Object.entries(AUTHORED_MONSTER_FILES).filter(
-      ([id]) => id.startsWith("miasma-") === archetypeId.startsWith("miasma-"),
-    ),
+    Object.entries(AUTHORED_MONSTER_FILES).filter(([id]) => familyOf(id) === familyOf(archetypeId)),
   );
 const STEP_SECONDS = AUTHORED_ENCOUNTER_DATA.simulation.fixedStepSeconds;
 const APPEARANCE_IDS = new Set(Object.keys(AUTHORED_APPEARANCES.appearances));

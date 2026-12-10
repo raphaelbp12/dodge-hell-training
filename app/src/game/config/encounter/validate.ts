@@ -13,6 +13,7 @@ import { TELEGRAPH_COLOR_NAMES } from "../data";
 import { arenaInradiusTiles, convexBodyFitsArenaShape, transformBodyVertices } from "../../simulation/geometry";
 import { assertPositive, validateAttackSpec, validatePoint } from "./validate-attack";
 import { degreesToRadians } from "./build";
+import { validatePermanentConditions } from "../validate/projectile";
 
 export function validateEncounterConfig(config: EncounterConfig): void {
   if (config.rulesVersion.trim().length === 0)
@@ -53,6 +54,8 @@ export function validateEncounterConfig(config: EncounterConfig): void {
   ) {
     throw new RangeError("Default zoom must be within ordered zoom bounds");
   }
+  if (config.permanentConditions !== undefined)
+    validatePermanentConditions(config.permanentConditions, "permanentConditions");
   validatePoint(config.arena.shape.centerTiles);
   validatePoint(config.player.spawnTiles);
   if (
@@ -169,6 +172,8 @@ export function movementSpeedTilesPerSecond(movement: MovementSpec): number {
     case "wander":
     case "square-orbit":
       return movement.speedTilesPerSecond;
+    case "chase-return-cycle":
+      return movement.chaseSpeedTilesPerSecond;
     case "orbit":
       return movement.approachSpeedTilesPerSecond;
     case "stationary":
@@ -220,6 +225,13 @@ function validateMovementSpec(movement: MovementSpec): void {
     assertPositive(movement.turnIntervalSeconds, "turnIntervalSeconds");
     if (movement.firstTurnAfterSeconds <= movement.startAfterSeconds)
       throw new RangeError("square-loop first turn must be after movement starts");
+  } else if (movement.kind === "chase-return-cycle") {
+    assertPositive(movement.leadInSeconds, "leadInSeconds");
+    assertPositive(movement.chaseSeconds, "chaseSeconds");
+    assertPositive(movement.returnSeconds, "returnSeconds");
+    assertPositive(movement.stopSeconds, "stopSeconds");
+    assertPositive(movement.chaseSpeedTilesPerSecond, "chaseSpeedTilesPerSecond");
+    assertPositive(movement.chaseWithinTiles, "chaseWithinTiles");
   } else if (movement.kind !== "stationary") {
     throw new RangeError(
       `Unknown movement kind: ${(movement as { kind: string }).kind}`,

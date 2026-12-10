@@ -25,6 +25,7 @@ export const ACTIVE_CONDITIONS = [
   "exposed",
   "cursed",
   "sick",
+  "bleeding",
 ] as const satisfies readonly ConditionKey[];
 
 export const INERT_CONDITIONS = [
@@ -34,6 +35,7 @@ export const INERT_CONDITIONS = [
   "weak",
   "unstable",
   "petStasis",
+  "drought",
 ] as const satisfies readonly ConditionKey[];
 
 export const CONDITION_KEYS = [
@@ -44,7 +46,14 @@ export const CONDITION_KEYS = [
 export type ConditionApplication = Readonly<{
   key: ConditionKey;
   seconds: number;
+  /** Bleeding only: raw damage of each tick, before defence and rounding. */
+  tickDamageHp?: number;
 }>;
+
+/** Effect updates between Bleeding ticks; the tick lands on the last update of each. */
+export const BLEEDING_TICK_UPDATES = 60;
+/** Residue, in steps, below which an accumulated Bleeding duration counts as expired. */
+const BLEEDING_EXPIRY_RESIDUE_STEPS = 1e-6;
 
 // The inert six are deliberately tracked: authored data remains faithful, the
 // HUD can report what the live game would inflict, and promoting one later is
@@ -60,6 +69,15 @@ export function applyConditions(
   conditions: readonly ConditionApplication[],
 ): void {
   for (const condition of conditions) {
+    if (
+      condition.key === "bleeding" &&
+      condition.tickDamageHp !== undefined &&
+      !hasTimedCondition(player, "bleeding")
+    )
+      player.bleeding = {
+        updatesProcessed: 0,
+        tickDamageHp: condition.tickDamageHp,
+      };
     player.conditionSeconds[condition.key] = Math.max(
       player.conditionSeconds[condition.key],
       condition.seconds,
@@ -67,36 +85,86 @@ export function applyConditions(
   }
 }
 
-export function tickConditions(player: PlayerState, stepSeconds: number): void {
+function hasTimedCondition(player: PlayerState, key: ConditionKey): boolean {
+  return player.conditionSeconds[key] > 0;
+}
+
+/**
+ * One fixed effect update. Returns the raw damage of a Bleeding tick that
+ * falls due on this update (to be applied through the shared damage rules), or
+ * null. Expiry follows `conditionSeconds.bleeding` alone.
+ */
+export function tickConditions(
+  player: PlayerState,
+  stepSeconds: number,
+): number | null {
+  const bleeding = player.bleeding;
+  let bleedingTickHp: number | null = null;
+  if (bleeding && hasTimedCondition(player, "bleeding")) {
+    bleeding.updatesProcessed++;
+    if (bleeding.updatesProcessed % BLEEDING_TICK_UPDATES === BLEEDING_TICK_UPDATES - 1)
+      bleedingTickHp = bleeding.tickDamageHp;
+  }
   for (const key of CONDITION_KEYS) {
     const remaining = player.conditionSeconds[key];
     const next = remaining - stepSeconds;
     // Treat only machine-precision residue as the exact expiry boundary; a
     // zero-second tick still leaves every positive duration untouched.
-    const tolerance = Math.max(remaining, stepSeconds) * Number.EPSILON * 16;
+    // Bleeding's 3 s is 180 repeated subtractions, which accumulate more
+    // rounding than one step's machine epsilon: its expiry boundary is the
+    // 180th update, so it uses a fraction of a step as the residue bound.
+    const tolerance =
+      key === "bleeding"
+        ? stepSeconds * BLEEDING_EXPIRY_RESIDUE_STEPS
+        : Math.max(remaining, stepSeconds) * Number.EPSILON * 16;
     player.conditionSeconds[key] = next <= tolerance ? 0 : next;
   }
+  if (!hasTimedCondition(player, "bleeding")) player.bleeding = null;
+  return player.bleeding ? bleedingTickHp : null;
 }
 
 export function hasCondition(player: PlayerState, key: ConditionKey): boolean {
-  return player.conditionSeconds[key] > 0;
+  return (
+    player.conditionSeconds[key] > 0 || player.permanentConditions.includes(key)
+  );
 }
 
 export type VisibleCondition = Readonly<{
   key: ConditionKey;
   remainingSeconds: number;
   inert: boolean;
+  /** Present on a condition that lasts until death; its timed seconds are not shown. */
+  permanent?: true;
 }>;
+
+export const UNTIL_DEATH_LABEL = "Until death";
 
 const INERT_CONDITION_SET = new Set<ConditionKey>(INERT_CONDITIONS);
 
 /** Active-then-inert declaration order, so the HUD never jitters as durations change. */
 export function visibleConditions(player: PlayerState): readonly VisibleCondition[] {
-  return CONDITION_KEYS.filter((key) => hasCondition(player, key)).map((key) => ({
-    key,
-    remainingSeconds: player.conditionSeconds[key],
-    inert: INERT_CONDITION_SET.has(key),
-  }));
+  return CONDITION_KEYS.filter((key) => hasCondition(player, key)).map((key) =>
+    player.permanentConditions.includes(key)
+      ? {
+          key,
+          remainingSeconds: 0,
+          inert: INERT_CONDITION_SET.has(key),
+          permanent: true as const,
+        }
+      : {
+          key,
+          remainingSeconds: player.conditionSeconds[key],
+          inert: INERT_CONDITION_SET.has(key),
+        },
+  );
+}
+
+/** The HUD chip text: label, remaining seconds or Until death, and an inert marker. */
+export function conditionChipLabel(condition: VisibleCondition): string {
+  const time = condition.permanent
+    ? UNTIL_DEATH_LABEL
+    : condition.remainingSeconds.toFixed(1);
+  return `${CONDITION_LABELS[condition.key]} ${time}${condition.inert ? " (inert)" : ""}`;
 }
 
 /** Short chip labels, shared by the HUD chip and the Controls dialog. */
@@ -114,6 +182,8 @@ export const CONDITION_LABELS: Record<ConditionKey, string> = {
   weak: "Weak",
   unstable: "Unstable",
   petStasis: "Pet Stasis",
+  drought: "Drought",
+  bleeding: "Bleeding",
 };
 
 /**
@@ -138,6 +208,9 @@ export const CONDITION_DESCRIPTIONS: Record<ConditionKey, string> = {
   weak: "No effect in this trainer, because the player does not attack.",
   unstable: "No effect in this trainer, because the player does not attack.",
   petStasis: "No effect in this trainer, because the player does not attack.",
+  drought: "Prevents potion use; potions are not present in this trainer.",
+  bleeding:
+    "Deals its authored damage once per 60 effect updates; does not stack.",
 };
 
 /** Sourced from the status-effects wiki page (Exposed: "+20 damage taken per hit"). */

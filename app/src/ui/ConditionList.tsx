@@ -1,5 +1,6 @@
 import {
   CONDITION_LABELS,
+  UNTIL_DEATH_LABEL,
   type ConditionKey,
   type VisibleCondition,
 } from "../game/simulation/conditions";
@@ -17,6 +18,7 @@ const CONDITION_HINTS: Partial<Record<ConditionKey, string>> = {
   exposed: "DEF -20",
   cursed: "+25% damage",
   sick: "No regeneration",
+  bleeding: "Damage over time",
 };
 
 export function ConditionList({
@@ -35,7 +37,11 @@ export function ConditionList({
             {CONDITION_LABELS[condition.key]}
             {condition.inert && " (inert)"}
           </span>
-          <span>{condition.remainingSeconds.toFixed(1)} s</span>
+          <span>
+            {condition.permanent
+              ? UNTIL_DEATH_LABEL
+              : `${condition.remainingSeconds.toFixed(1)} s`}
+          </span>
           {showHints && CONDITION_HINTS[condition.key] && (
             <small>{CONDITION_HINTS[condition.key]}</small>
           )}
