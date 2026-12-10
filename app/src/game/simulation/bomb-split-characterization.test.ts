@@ -55,7 +55,7 @@ function withoutTargets(shipped: EncounterConfig): EncounterConfig {
 }
 const withoutMiasma = (files: Readonly<Record<string, unknown>>) =>
   Object.fromEntries(
-    Object.entries(files).filter(([id]) => !id.startsWith("miasma-") && !id.startsWith("patience-")),
+    Object.entries(files).filter(([id]) => !id.startsWith("miasma-") && !id.startsWith("patience-") && !id.startsWith("celestial-")),
   );
 /**
  * Plan V23 step 100.1 replaced the shipped Queen with her study's export, so

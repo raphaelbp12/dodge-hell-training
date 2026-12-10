@@ -1,6 +1,7 @@
 import type {
   AcceptedHit,
   BombState,
+  EnemyState,
   ShardState,
   SimulationEvent,
   Vector2,
@@ -15,6 +16,8 @@ import { advanceShard } from "./projectiles";
 import { applyPlayerHit } from "./health";
 import { archetypeOf, bombOf, projectileOf } from "../config/encounter/lookup";
 import { spawnEnemy } from "./spawning";
+import { currentPhaseOf } from "./phase-queries";
+import type { EnemyArchetype } from "../config/encounter/types";
 import {
   sweptConvexOverlap,
   transformBodyVertices,
@@ -210,6 +213,22 @@ export function applyWeaponDamage(
 }
 
 /**
+ * The contact damage and cooldown in force for an enemy: its current phase's
+ * override when authored, else the archetype's value (plan V51 DC-V51-5).
+ */
+function resolveContact(
+  archetype: EnemyArchetype,
+  enemy: EnemyState,
+): Readonly<{ contactDamageHp: number; contactCooldownSeconds: number }> {
+  const phase = currentPhaseOf(archetype, enemy);
+  return {
+    contactDamageHp: phase.contactDamageHp ?? archetype.contactDamageHp,
+    contactCooldownSeconds:
+      phase.contactCooldownSeconds ?? archetype.contactCooldownSeconds,
+  };
+}
+
+/**
  * Resolves enemy contact damage (K17), once per fixed step, after enemy
  * movement and before shard advance. Unlike a shard's once-per-shard rule,
  * contact repeats on its cooldown for as long as the bodies overlap - that is
@@ -227,7 +246,8 @@ export function resolveEnemyContact(
   for (const enemy of state.enemies) {
     if (state.player.healthHp === 0) break;
     const archetype = archetypeOf(state.config, enemy.archetypeId);
-    if (archetype.contactDamageHp === 0 && archetype.contactConditions.length === 0)
+    const { contactDamageHp, contactCooldownSeconds } = resolveContact(archetype, enemy);
+    if (contactDamageHp === 0 && archetype.contactConditions.length === 0)
       continue;
     if (state.elapsedSeconds < enemy.nextContactEligibleSeconds) continue;
     const enemyStart = enemyStarts.get(enemy.id) ?? enemy.positionTiles;
@@ -244,13 +264,13 @@ export function resolveEnemyContact(
     const accepted = applyAcceptedHit(
       state,
       -enemy.id,
-      archetype.contactDamageHp,
+      contactDamageHp,
       archetype.contactArmorPiercing,
       archetype.contactConditions,
       acceptedHits,
     );
     if (accepted)
       enemy.nextContactEligibleSeconds =
-        state.elapsedSeconds + archetype.contactCooldownSeconds;
+        state.elapsedSeconds + contactCooldownSeconds;
   }
 }

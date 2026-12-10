@@ -79,6 +79,7 @@ export function attackSpecFromAuthored(attack: AuthoredAttack): AttackSpec {
     ...(attack.minimumOwnerDistanceTiles === undefined
       ? {}
       : { minimumOwnerDistanceTiles: attack.minimumOwnerDistanceTiles }),
+    ...(attack.volleyOrigins === undefined ? {} : { volleyOrigins: attack.volleyOrigins }),
   });
 }
 
@@ -123,6 +124,10 @@ function phaseSpecFromAuthored(phase: AuthoredPhase): PhaseSpec {
     spawns: phase.spawns
       ? Object.freeze(phase.spawns.map(phaseSpawnFromAuthored))
       : null,
+    ...(phase.contactDamageHp === undefined ? {} : { contactDamageHp: phase.contactDamageHp }),
+    ...(phase.contactCooldownSeconds === undefined
+      ? {}
+      : { contactCooldownSeconds: phase.contactCooldownSeconds }),
   });
 }
 
@@ -151,6 +156,25 @@ export function archetypeFromAuthored(authored: AuthoredArchetype): EnemyArchety
     ...(authored.initialHeadingDegrees === undefined
       ? {}
       : { initialHeadingDegrees: authored.initialHeadingDegrees }),
+    ...(authored.spawnWaves === undefined
+      ? {}
+      : {
+          spawnWaves: Object.freeze(
+            authored.spawnWaves.map((wave) =>
+              Object.freeze({
+                archetypeId: wave.archetype,
+                firstSpawnSeconds: wave.firstSpawnSeconds,
+                everySeconds: wave.everySeconds,
+                patterns: wave.patterns,
+                maxConcurrent: wave.maxConcurrent,
+              }),
+            ),
+          ),
+        }),
+    ...(authored.despawnAfterSeconds === undefined
+      ? {}
+      : { despawnAfterSeconds: authored.despawnAfterSeconds }),
+    ...(authored.drawAs === undefined ? {} : { drawAs: authored.drawAs }),
     phases: Object.freeze(authored.phases.map(phaseSpecFromAuthored)),
   });
 }
@@ -237,7 +261,6 @@ function appearanceFromAuthored(
   id: string,
   authored: AuthoredAppearance,
   template: AuthoredAppearanceTemplate,
-  pixelsPerTile: number,
 ): ProjectileAppearanceSpec {
   // An appearance's tile size is gridPixels / (pixelsPerTile * sourceUpscale):
   // the hive grids are authored as a 4x render, so a sourceUpscale of 4
@@ -245,7 +268,7 @@ function appearanceFromAuthored(
   // place a resolved grid becomes visualWidthTiles/visualHeightTiles/
   // partsTiles, so collision parts always scale by the same divisor as the
   // visual extent.
-  const effectivePixelsPerTile = pixelsPerTile * authored.sourceUpscale;
+  const effectivePixelsPerTile = authored.pixelsPerTile * authored.sourceUpscale;
   if (template.kind === "bomb") {
     if (!authored.bodyColor)
       throw new RangeError(`Appearance ${id} is missing its bomb body colour`);
@@ -294,15 +317,7 @@ const STATIC_APPEARANCES: Readonly<Record<string, ProjectileAppearanceSpec>> =
         const template = AUTHORED_APPEARANCES.templates[authored.templateId];
         if (!template)
           throw new RangeError(`Appearance ${id} names an unknown template`);
-        return [
-          id,
-          appearanceFromAuthored(
-            id,
-            authored,
-            template,
-            AUTHORED_APPEARANCES.pixelsPerTile,
-          ),
-        ];
+        return [id, appearanceFromAuthored(id, authored, template)];
       }),
     ),
   );
