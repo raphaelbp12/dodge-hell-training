@@ -1,0 +1,103 @@
+{
+  "comment": "Plan V45 Miasma value sheet (docs/miasma-encounter.md v1), sections 3, 6 and 9: an unkillable, harmless portal. Heading and speed are derived once at spawn from its offset to the cube (speed = initial owner distance * 0.6 per second). It sits still for 100 steps, then loops with +90 degree turns every 200 steps. The green shot picks player or owner aim, with a stepped cooldown ramp; the blue ring is enabled only for an initial owner distance above 8.75 tiles (12 portals). Body is an authored placeholder.",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 0.8,
+    "heightTiles": 0.8
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "sole",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "square-loop",
+        "speedFromInitialOwnerDistancePerSecond": 0.6,
+        "startAfterSeconds": 1.6666666666666667,
+        "firstTurnAfterSeconds": 3.3333333333333335,
+        "turnIntervalSeconds": 3.3333333333333335
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "green",
+          "projectile": "miasma-green",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 1,
+                "arcDegrees": 0,
+                "aim": "player",
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "scatter",
+                "shots": 1,
+                "offsetChoicesDegrees": [
+                  0,
+                  -1,
+                  -2,
+                  -3
+                ],
+                "aim": "owner",
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownChoicesSeconds": [
+              2,
+              2.6666666666666665,
+              3.3333333333333335
+            ],
+            "cooldownStepRamp": {
+              "startSeconds": 1.5,
+              "everySeconds": 1,
+              "shortenSeconds": 0.016666666666666666,
+              "maxShortenSeconds": 1.6666666666666667
+            },
+            "initialDelaySeconds": 1
+          }
+        },
+        {
+          "id": "blue",
+          "projectile": "miasma-blue",
+          "tuningSource": "encounter-sheet",
+          "minimumOwnerDistanceTiles": 8.75,
+          "pattern": {
+            "kind": "ring",
+            "arms": 3,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 90
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.8333333333333334,
+            "initialDelaySeconds": 2.5
+          }
+        }
+      ]
+    }
+  ]
+}

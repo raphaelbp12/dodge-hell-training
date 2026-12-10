@@ -12,6 +12,8 @@ export type PatternContext = Readonly<{
    * treated as 0.
    */
   enemyHeadingRadians?: number;
+  /** The owner's current position, read only by `aim: "owner"`; absent for an unattached enemy. */
+  ownerPositionTiles?: Vector2;
   /** The arena centre, read only by `aim: "arena-center"`. Absent is the origin. */
   arenaCenterTiles?: Vector2;
   /** The attack clock's current rotating-ring phase, already advanced by elapsed time. */
@@ -179,14 +181,21 @@ function insideGapSector(
  * source of randomness (G12 in spirit; K11 stays the only randomness path).
  */
 function resolveAimBearingRadians(
-  pattern: Extract<AttackPattern, { aim: "player" | "fixed" | "front" | "arena-center" }>,
+  pattern: Extract<AttackPattern, { aim: "player" | "fixed" | "front" | "arena-center" | "owner" }>,
   context: PatternContext,
 ): number {
   if (pattern.aim === "fixed") return degreesToRadians(pattern.fixedBearingDegrees);
   if (pattern.aim === "front")
     return (context.enemyHeadingRadians ?? 0) + degreesToRadians(pattern.offsetDegrees);
   const centre = context.arenaCenterTiles ?? { x: 0, y: 0 };
-  const target = pattern.aim === "arena-center" ? centre : context.playerPositionTiles;
+  if (pattern.aim === "owner" && context.ownerPositionTiles === undefined)
+    throw new RangeError("an owner-aimed pattern requires ownerPositionTiles");
+  const target =
+    pattern.aim === "owner"
+      ? context.ownerPositionTiles!
+      : pattern.aim === "arena-center"
+        ? centre
+        : context.playerPositionTiles;
   const deltaX = target.x - context.enemyPositionTiles.x;
   const deltaY = target.y - context.enemyPositionTiles.y;
   if (deltaX === 0 && deltaY === 0)
@@ -226,6 +235,12 @@ export function resolveBearings(
             ),
           );
     const spreadRadians = degreesToRadians(spreadDegrees);
+    // A front ring (DC-V45-14) starts from the enemy's current heading plus
+    // its offset; every other ring starts from the attack clock's phase.
+    const ringBaseRadians =
+      pattern.aim === "front"
+        ? (context.enemyHeadingRadians ?? 0) + degreesToRadians(pattern.offsetDegrees ?? 0)
+        : context.ringPhaseRadians;
     const gaps = pattern.gapSectorsDegrees ?? [];
     const drawsPerArm = armDrawCount(pattern.armPattern);
     const draws = context.drawnUnitRandoms ?? [];
@@ -237,7 +252,7 @@ export function resolveBearings(
     const bearings: ResolvedBearing[] = [];
     for (let arm = 0; arm < pattern.arms; arm++) {
       const bearingRadians =
-        context.ringPhaseRadians +
+        ringBaseRadians +
         burstAdvanceRadians +
         (arm * fullTurnRadians) / pattern.arms +
         arm * spreadRadians;
@@ -281,8 +296,12 @@ export function resolveBearings(
       );
     const bearings: ResolvedBearing[] = [];
     for (let shot = 0; shot < pattern.shots; shot++) {
+      const choices = pattern.offsetChoicesDegrees;
       bearings.push({
-        bearingRadians: scatterBearingRadians(centreRadians, pattern.coneDegrees, draws[shot]),
+        bearingRadians:
+          choices === undefined
+            ? scatterBearingRadians(centreRadians, pattern.coneDegrees, draws[shot])
+            : centreRadians + degreesToRadians(choices[Math.floor(draws[shot] * choices.length)]),
         emitterRadiusTiles: pattern.emitterRadiusTiles,
       });
     }

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { readCanvasPixels } from "./canvas-pixels.ts";
 import type { Vector2 } from "../src/game/models.ts";
 import {
@@ -13,7 +13,30 @@ import {
   savedAttempts,
   sourceExport,
   renderedPixels,
+  stepUntil,
 } from "./helpers.ts";
+
+/**
+ * Measures the speed of an already-held movement key on the paused fake
+ * clock. Two snapshots a fixed 200 ms of browser time apart cannot be
+ * stretched by a slow runner into the 4.3225-tile arena wall (x of about
+ * 3.68). The resize test's real-time polls had no such bound and read 6.859
+ * instead of 7.061 t/s on CI.
+ */
+async function heldSpeed(page: Page) {
+  // A few frames let Phaser apply the keydown before the first snapshot.
+  await page.clock.runFor(50);
+  const before = await inspect(page);
+  await page.clock.runFor(200);
+  const moved = await inspect(page);
+  expect(moved.player.positionTiles.x).toBeLessThan(3.5);
+  return {
+    moved,
+    tilesPerSecond:
+      (moved.player.positionTiles.x - before.player.positionTiles.x) /
+      (moved.elapsedSeconds - before.elapsedSeconds),
+  };
+}
 
 test.beforeEach(async ({ page }) => installControlledClock(page));
 
@@ -362,11 +385,20 @@ for (const width of [1440, 390]) {
     await page.getByRole("button", { name: "Resume", exact: true }).click();
     await page.getByRole("region", { name: "Encounter", exact: true }).click();
     const refocused = await inspect(page);
-    await page.clock.runFor(300);
-    expect((await inspect(page)).elapsedSeconds).toBeGreaterThan(
+    // Bounded in simulated frames, not a fixed 300 ms: a CI run advanced only
+    // 15 of 18 fixed steps in 300 ms and landed exactly on the 0.25 s margin.
+    // Locally this takes 3 steps of 100 ms; 20 is the stepUntil minimum.
+    const resumed = await stepUntil(
+      page,
+      () => inspect(page),
+      (state) => state.elapsedSeconds > refocused.elapsedSeconds + 0.25,
+      20,
+      100,
+    );
+    expect(resumed.elapsedSeconds).toBeGreaterThan(
       refocused.elapsedSeconds + 0.25,
     );
-    expect((await inspect(page)).player.positionTiles).toEqual(
+    expect(resumed.player.positionTiles).toEqual(
       refocused.player.positionTiles,
     );
     await page.keyboard.up("w");
@@ -419,33 +451,12 @@ test("WASD uses world speed and camera stays centered at the arena edge through 
   await page.getByRole("checkbox", { name: "God mode", exact: true }).check();
   await page.getByRole("button", { name: "Close debug" }).click();
   await page.getByRole("button", { name: "Start", exact: true }).click();
-  await finishCountdown(page);
-  await expect
-    .poll(async () => (await inspect(page))?.elapsedSeconds ?? 0)
-    .toBeGreaterThan(0);
+  await finishCountdown(page, false);
   await page.keyboard.down("d");
-  // The 4.3225-tile arena wall stops the player at x of about 3.68 within
-  // 0.8 s, so the speed is read from two back-to-back snapshots taken well
-  // short of the wall rather than from a span the poll interval can stretch
-  // into it.
-  let before = await inspect(page);
-  let moved = before;
-  await expect
-    .poll(async () => {
-      before = await inspect(page);
-      moved = await inspect(page);
-      return (
-        before.player.positionTiles.x > 0.3 &&
-        moved.player.positionTiles.x < 3.5 &&
-        moved.elapsedSeconds > before.elapsedSeconds
-      );
-    })
-    .toBe(true);
+  const { moved, tilesPerSecond } = await heldSpeed(page);
   await page.keyboard.up("d");
-  expect(
-    (moved.player.positionTiles.x - before.player.positionTiles.x) /
-      (moved.elapsedSeconds - before.elapsedSeconds),
-  ).toBeCloseTo(7.0613333333, 6);
+  await page.clock.resume();
+  expect(tilesPerSecond).toBeCloseTo(7.0613333333, 6);
   expect(moved.camera.x).toBeCloseTo(moved.player.positionTiles.x, 6);
   expect(moved.camera.y).toBeCloseTo(moved.player.positionTiles.y, 6);
   expect(moved.keydownListeners).toBe(1);
@@ -538,20 +549,12 @@ test("resize preserves zoom, movement speed, camera center and the simulation at
     beforeResize.elapsedSeconds,
   );
   expect(resized.camera.x).toBeCloseTo(resized.player.positionTiles.x, 6);
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
   await page.keyboard.down("d");
-  await expect
-    .poll(async () => (await inspect(page)).player.positionTiles.x)
-    .toBeGreaterThan(0.5);
-  const moving = await inspect(page);
-  await expect
-    .poll(async () => (await inspect(page)).player.positionTiles.x)
-    .toBeGreaterThan(moving.player.positionTiles.x + 1);
-  const after = await inspect(page);
+  const { tilesPerSecond } = await heldSpeed(page);
   await page.keyboard.up("d");
-  expect(
-    (after.player.positionTiles.x - moving.player.positionTiles.x) /
-      (after.elapsedSeconds - moving.elapsedSeconds),
-  ).toBeCloseTo(7.0613333333, 6);
+  await page.clock.resume();
+  expect(tilesPerSecond).toBeCloseTo(7.0613333333, 6);
   await expect
     .poll(async () => (await inspect(page)).volleysFired)
     .toBeGreaterThan(0);

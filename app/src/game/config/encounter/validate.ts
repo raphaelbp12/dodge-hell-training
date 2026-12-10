@@ -96,7 +96,15 @@ export function validateEncounterConfig(config: EncounterConfig): void {
       throw new RangeError("Spawn ring must keep the body inside the arena");
   } else if (
     !convexBodyFitsArenaShape(
-      transformBodyVertices(spawnBody, config.arena.shape.centerTiles),
+      transformBodyVertices(
+        spawnBody,
+        spawns.placement.rule === "arena-offset"
+          ? {
+              x: config.arena.shape.centerTiles.x + spawns.placement.offsetTiles.x,
+              y: config.arena.shape.centerTiles.y + spawns.placement.offsetTiles.y,
+            }
+          : config.arena.shape.centerTiles,
+      ),
       config.arena.shape,
     )
   ) {
@@ -109,6 +117,44 @@ export function validateEncounterConfig(config: EncounterConfig): void {
   if (!config.archetypes[config.primaryArchetypeId])
     throw new RangeError("primaryArchetypeId must name a defined archetype");
   for (const id of ids) validateArchetype(config, config.archetypes[id]);
+  validateOwnerAimedAttacksAreAttached(config);
+}
+
+/** Every attack scope of one archetype: each phase, then its sub-phases. */
+function attackScopes(archetype: EnemyArchetype) {
+  return archetype.phases.flatMap((phase) => [phase, ...(phase.subPhases ?? [])]);
+}
+
+/**
+ * Anything derived from an owner (an owner-aimed attack, an owner-distance
+ * gate, a square loop's speed) needs an owner, so its archetype must be
+ * spawned by some phase or sub-phase spawn; otherwise the derivation could
+ * never be resolved (plan V45 step 134.1 rejects it).
+ */
+function validateOwnerAimedAttacksAreAttached(config: EncounterConfig): void {
+  const spawned = new Set(
+    Object.values(config.archetypes).flatMap((archetype) =>
+      attackScopes(archetype).flatMap((scope) => (scope.spawns ?? []).map((spawn) => spawn.archetypeId)),
+    ),
+  );
+  for (const [id, archetype] of Object.entries(config.archetypes)) {
+    if (spawned.has(id)) continue;
+    const scopes = attackScopes(archetype);
+    if (
+      scopes.some((scope) =>
+        scope.attacks.some((attack) =>
+          (attack.pattern.kind === "one-of" ? attack.pattern.patterns : [attack.pattern]).some(
+            (entry) => "aim" in entry && entry.aim === "owner",
+          ),
+        ),
+      )
+    )
+      throw new RangeError(`Archetype ${id} has an owner-aimed attack but is never spawned by an owner`);
+    if (scopes.some((scope) => scope.attacks.some((attack) => attack.minimumOwnerDistanceTiles !== undefined)))
+      throw new RangeError(`Archetype ${id} has an owner-distance gate but is never spawned by an owner`);
+    if (scopes.some((scope) => scope.movement?.kind === "square-loop"))
+      throw new RangeError(`Archetype ${id} has a square-loop movement but is never spawned by an owner`);
+  }
 }
 
 /**
@@ -126,6 +172,8 @@ export function movementSpeedTilesPerSecond(movement: MovementSpec): number {
     case "orbit":
       return movement.approachSpeedTilesPerSecond;
     case "stationary":
+    case "square-loop":
+      // A square-loop speed is resolved per enemy at spawn, never authored.
       return 0;
   }
 }
@@ -162,6 +210,16 @@ function validateMovementSpec(movement: MovementSpec): void {
     assertPositive(movement.radiusTiles, "wanderRadiusTiles");
   } else if (movement.kind === "square-orbit") {
     assertPositive(movement.speedTilesPerSecond, "speedTilesPerSecond");
+  } else if (movement.kind === "square-loop") {
+    assertPositive(
+      movement.speedFromInitialOwnerDistancePerSecond,
+      "speedFromInitialOwnerDistancePerSecond",
+    );
+    assertNonnegative(movement.startAfterSeconds, "startAfterSeconds");
+    assertPositive(movement.firstTurnAfterSeconds, "firstTurnAfterSeconds");
+    assertPositive(movement.turnIntervalSeconds, "turnIntervalSeconds");
+    if (movement.firstTurnAfterSeconds <= movement.startAfterSeconds)
+      throw new RangeError("square-loop first turn must be after movement starts");
   } else if (movement.kind !== "stationary") {
     throw new RangeError(
       `Unknown movement kind: ${(movement as { kind: string }).kind}`,
@@ -313,8 +371,9 @@ function validateArchetype(
       [phase, ...(phase.subPhases ?? [])].some((scope) =>
         scope.attacks.some(
           (attack) =>
-            (attack.pattern.kind === "spread" || attack.pattern.kind === "scatter") &&
-            attack.pattern.aim === "front",
+            (attack.pattern.kind === "one-of" ? attack.pattern.patterns : [attack.pattern]).some(
+              (entry) => "aim" in entry && entry.aim === "front",
+            ),
         ),
       ),
     )

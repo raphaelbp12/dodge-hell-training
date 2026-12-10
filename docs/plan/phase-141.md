@@ -1,6 +1,6 @@
 # Phase 141: Probabilistic Attacks And Projectile Choices
 
-> Step prompts and execution records for phase 141 of [plan V47](../plan-v46.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 141.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-141.md` and replace the plan's step lines with one-sentence outcomes.
+> Step prompts and execution records for phase 141 of [plan V47](../plan-v47.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 141.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-141.md` and replace the plan's step lines with one-sentence outcomes.
 
 Use [the owned Patience value sheet](../patience-encounter.md) for concrete examples. Build generic capabilities only; do not author Patience in this phase.
 

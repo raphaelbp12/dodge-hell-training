@@ -1,6 +1,6 @@
 # Phase 143: Permanent Conditions And Bleeding
 
-> Step prompts and execution records for phase 143 of [plan V47](../plan-v46.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 143.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-143.md` and replace the plan's step lines with one-sentence outcomes.
+> Step prompts and execution records for phase 143 of [plan V47](../plan-v47.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 143.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-143.md` and replace the plan's step lines with one-sentence outcomes.
 
 Use [the owned Patience value sheet](../patience-encounter.md) for condition and damage values. Keep every mechanic generic and independent of encounter id.
 
@@ -19,7 +19,7 @@ Implement DC-V47-4 without overloading finite condition durations:
 - New simulation/reset paths construct permanent state from the encounter; retries and other encounters must not leak it.
 - No purification, ability, potion, healing item or phase transition is added.
 
-Do not author Patience data until phase 140; use synthetic configurations for tests.
+Do not author Patience data until phase 144; use synthetic configurations for tests.
 
 **Focused checks:** failing-first tests for permanent Sick/Silenced/Drought presence, Sick regeneration suppression, no expiry over long runs, visible `Until death` presentation, Drought's inert behaviour, reset isolation and rejection of unknown/duplicate permanent keys. Existing timed conditions must tick exactly as before.
 

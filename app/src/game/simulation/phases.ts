@@ -1,6 +1,6 @@
 import type { EnemyArchetype, PhaseSpawnSpec, PhaseSpec } from "../config/encounter/types";
 import type { EnemyState, SimulationEvent } from "../models";
-import { createEnemy } from "./enemies";
+import { applyOwnerDerivedInstance, createEnemy } from "./enemies";
 import { fireDueMarkedVolleys } from "./attacks";
 import { pushSimulationEvent } from "./state";
 import type { SimulationState } from "./state";
@@ -71,6 +71,12 @@ function despawnExitedMinions(state: SimulationState, ownerId: number): void {
   );
 }
 
+/** Normalizes an angle into [0, 2 pi), the application's clockwise heading range. */
+function normalizedRadians(radians: number): number {
+  const turn = 2 * Math.PI;
+  return ((radians % turn) + turn) % turn;
+}
+
 /**
  * Resolves one spawn entry, once, spreading its count evenly around the
  * chosen ring and offsetting the whole group by the authored golden angle
@@ -126,10 +132,28 @@ function resolveSpawn(
         startPhaseIndex: spec.startPhaseIndex,
         spawnedByEnemyId: owner.id,
         despawnOnExit: spec.despawnOnExit,
+        ownerPositionTiles: owner.positionTiles,
+        ...(instance?.initialAttackDelaySeconds === undefined
+          ? {}
+          : { initialAttackDelaySeconds: instance.initialAttackDelaySeconds }),
       },
     );
     if (instance?.headingDegrees !== undefined)
       minion.headingRadians = (instance.headingDegrees * Math.PI) / 180;
+    else if (
+      instance !== undefined &&
+      placement.kind === "offsets-from-owner" &&
+      placement.headingFromOwnerBearingOffsetDegrees !== undefined
+    ) {
+      const bearingToOwnerRadians = Math.atan2(
+        owner.positionTiles.y - minion.positionTiles.y,
+        owner.positionTiles.x - minion.positionTiles.x,
+      );
+      minion.headingRadians = normalizedRadians(
+        bearingToOwnerRadians +
+          (placement.headingFromOwnerBearingOffsetDegrees * Math.PI) / 180,
+      );
+    }
     state.enemies.push(minion);
     resolveEntrySpawns(
       state,
@@ -212,6 +236,7 @@ export function enterSubPhase(
     }),
     ...createAttackClocks(subPhase.attacks, epochSeconds, elapsedSeconds, derivedPeriodSeconds),
   ];
+  applyOwnerDerivedInstance(enemy, [...phase.attacks, ...subPhase.attacks], subPhase.movement ?? phase.movement);
   resolveSpawns(state, enemy, subPhase.spawns);
 }
 
@@ -252,6 +277,7 @@ export function enterPhase(
       elapsedSeconds + phase.telegraphSeconds,
       elapsedSeconds,
     );
+    applyOwnerDerivedInstance(enemy, phase.attacks, phase.movement);
   }
   resolveSpawns(state, enemy, phase.spawns);
 }
