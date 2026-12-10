@@ -16,7 +16,6 @@
   "src/game/phaser/phase-preview.ts": "Phaser runtime integration; covered by Playwright",
   "src/game/phaser/presentation.ts": "constants only: presentation values derived from the palette",
   "src/game/phaser/projectile-textures.ts": "Phaser texture generation; covered by Playwright",
-  "src/game/phaser/time-counter-text.ts": "Phaser text object wrapper; label and placement logic is tested in time-counter.test.ts, drawing covered by Playwright",
   "src/game/simulation/attacks.ts": "split out of simulation.ts (phase 129); tested through advanceSimulation by simulation.test.ts, marked-attack.test.ts and cadence-variable.test.ts",
   "src/game/simulation/combat.ts": "split out of simulation.ts (phase 129); tested through advanceSimulation by simulation.test.ts, damage-events.test.ts and weapon-damage.test.ts",
   "src/game/simulation/enemies.ts": "split out of simulation.ts (phase 129); tested through advanceSimulation by simulation.test.ts and marked-attack.test.ts",

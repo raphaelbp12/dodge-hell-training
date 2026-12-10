@@ -227,9 +227,6 @@ for (const width of [1440, 390]) {
     const bodyBounds = async (
       tiles: { x: number; y: number },
       matches: (red: number, green: number, blue: number) => boolean,
-      // The player's white time label (plan V48) sits just above the body, so
-      // its scan starts below the label; the body's half height is about 20.
-      topMarginPixels = bodyMarginPixels,
     ) => {
       const pixelsPerTileOnCanvas = tilePixels * measured.zoom * canvasScale;
       const frame = await readCanvasPixels(canvas, {
@@ -241,11 +238,26 @@ for (const width of [1440, 390]) {
         y: Math.round(
           canvasCentre.y +
             (tiles.y - measured.player.positionTiles.y) * pixelsPerTileOnCanvas -
-            topMarginPixels,
+            bodyMarginPixels,
         ),
         width: bodyMarginPixels * 2,
-        height: topMarginPixels + bodyMarginPixels,
+        height: bodyMarginPixels + bodyMarginPixels,
       });
+      // The player's white time label (plan V48) floats above the body with a gap
+      // that scales with the canvas, so keep only the rows connected to the body's
+      // centre row; the label is separated from the body by empty rows.
+      const centreRow = Math.round(
+        canvasCentre.y + (tiles.y - measured.player.positionTiles.y) * pixelsPerTileOnCanvas,
+      );
+      const rowHasMatch = new Set<number>();
+      for (let offset = 0; offset < frame.data.length; offset += 4) {
+        if (matches(frame.data[offset]!, frame.data[offset + 1]!, frame.data[offset + 2]!))
+          rowHasMatch.add(frame.region.y + Math.floor(offset / 4 / frame.region.width));
+      }
+      let firstRow = centreRow;
+      while (rowHasMatch.has(firstRow - 1)) firstRow -= 1;
+      let lastRow = centreRow;
+      while (rowHasMatch.has(lastRow + 1)) lastRow += 1;
       const box = { left: Infinity, right: -1, top: Infinity, bottom: -1 };
       for (let offset = 0; offset < frame.data.length; offset += 4) {
         if (
@@ -258,6 +270,7 @@ for (const width of [1440, 390]) {
           continue;
         const x = frame.region.x + ((offset / 4) % frame.region.width),
           y = frame.region.y + Math.floor(offset / 4 / frame.region.width);
+        if (y < firstRow || y > lastRow) continue;
         box.left = Math.min(box.left, x);
         box.right = Math.max(box.right, x);
         box.top = Math.min(box.top, y);
@@ -269,7 +282,6 @@ for (const width of [1440, 390]) {
       player: await bodyBounds(
         measured.player.positionTiles,
         (red, green, blue) => red > 225 && green > 235 && blue > 225,
-        22,
       ),
       enemy: await bodyBounds(
         measured.enemies[0].positionTiles,
