@@ -13,7 +13,9 @@ export type ConditionKey =
   | "quiet"
   | "weak"
   | "unstable"
-  | "petStasis";
+  | "petStasis"
+  | "drought"
+  | "bleeding";
 
 export type Vector2 = Readonly<{ x: number; y: number }>;
 
@@ -150,12 +152,27 @@ export type SimulationInput = Readonly<{
   aimRadians?: number | null;
 }>;
 
+/** Per-application Bleeding state; the duration is `conditionSeconds.bleeding` alone. */
+export type BleedingState = {
+  /** Fixed effect updates processed since this application began. */
+  updatesProcessed: number;
+  /** Normalized raw damage of one tick, before defence and rounding. */
+  tickDamageHp: number;
+};
+
 export type PlayerState = {
   positionTiles: Vector2;
   healthHp: number;
   combatRemainingSeconds: number;
   /** Remaining seconds per condition; 0 means not applied. */
   conditionSeconds: Record<ConditionKey, number>;
+  /**
+   * Conditions that last until death, taken from the encounter. Explicit state
+   * beside the timed seconds, never a huge duration: ticking cannot touch it.
+   */
+  permanentConditions: readonly ConditionKey[];
+  /** Bleeding's tick phase and damage; its remaining time stays in `conditionSeconds.bleeding`. */
+  bleeding: BleedingState | null;
   /** Seconds of unbroken honey contact; drives the W09 ramp, reset to 0 on leaving. */
   honeyContactSeconds: number;
   /** Simulation time the next honey tick is due; 0 means "due immediately" (W11). */
@@ -174,6 +191,10 @@ export type AttackClockState = {
   /** Only on a cadence with a cooldown list or ramp: when its next shot is due. */
   nextShotSeconds?: number;
   initialDelaySeconds: number;
+  /** Only on a probabilistic attack: its single pending emission, due exactly then. */
+  pendingEmissionSeconds?: number;
+  /** Probabilistic decisions taken so far; decision n is due at epoch + initial delay + n * interval. */
+  decisionsMade?: number;
   /** Resolved once at spawn from the attack's owner-distance gate; a disabled clock never fires. */
   disabled?: true;
   rotationEpochSeconds: number;
@@ -203,6 +224,8 @@ export type EnemyState = {
    */
   headingRadians: number;
   spawnedAtSeconds: number;
+  /** The exact resolved spawn position (offset minions included): where `chase-return-cycle` returns to. */
+  spawnHomeTiles: Vector2;
   /** One per authored attack of the archetype, in authored order. */
   attackClocks: AttackClockState[];
   /** Per-enemy contact cooldown clock (K17): contact repeats, unlike a shard's once-only hit. */

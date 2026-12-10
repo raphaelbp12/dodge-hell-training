@@ -101,6 +101,30 @@
         "historyLimit": 100
       }
     },
+    "patience": {
+      "rulesVersion": "patience-paladin-v3",
+      "displayName": "Shatters: Patience",
+      "primaryArchetype": "patience-king",
+      "arenaId": "patience-square",
+      "playerSpawnTiles": { "x": 0.5, "y": 8.25 },
+      "maxConcurrentMinions": 120,
+      "permanentConditions": ["sick", "silenced", "drought"],
+      "spawns": {
+        "comment": "Patience value sheet (docs/patience-encounter.md v1): one King at the arena centre at t=0, never repeated; it spawns 116 turrets and 4 Shades (120 minions). Nothing in Patience can be damaged and there is no win state; the attempt is endless, ends on player death and reports elapsed seconds.",
+        "archetype": "patience-king",
+        "firstSpawnSeconds": 0,
+        "everySeconds": null,
+        "maxConcurrent": 1,
+        "placement": {
+          "rule": "arena-center"
+        }
+      },
+      "session": {
+        "startCountdownSeconds": 3,
+        "retryCountdownSeconds": 0,
+        "historyLimit": 100
+      }
+    },
     "killer-bee-queen": {
       "rulesVersion": "killer-bee-queen-nest-paladin-v20",
       "displayName": "Killer Bee Queen",

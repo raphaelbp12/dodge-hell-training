@@ -47,8 +47,10 @@ const authoredPrimaryPhase = authoredPrimary.phases[0];
 // The debug panel tunes exactly one attack; later steps that add a second
 // attack to any archetype must not route sliders through this index.
 const authoredPrimaryAttack = authoredPrimaryPhase.attacks[0];
-if (authoredPrimaryAttack.cadence === undefined)
-  throw new RangeError("The debug-tunable attack must have a cadence");
+if (authoredPrimaryAttack.cadence === undefined || authoredPrimaryAttack.cadence.kind === "probabilistic")
+  throw new RangeError("The debug-tunable attack must have a fixed or list cadence");
+if (authoredPrimaryAttack.projectile === undefined)
+  throw new RangeError("The debug-tunable attack must author a singular projectile");
 // The debug panel only ever tunes a ring-kind attack (the shipped Crystal
 // Worm spiral); a `spread` attack is additive and not yet debug-tunable.
 if (authoredPrimaryAttack.pattern.kind !== "ring")

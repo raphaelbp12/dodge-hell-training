@@ -1,0 +1,61 @@
+{
+  "comment": "Patience value sheet (docs/patience-encounter.md v1), sections 3 and 4: one stationary, unkillable, harmless, non-blocking turret archetype shared by all 116 instances (position and heading come from the King's spawn offsets). One front single-shot pattern. Probabilistic fire: a decision every 26 steps from step 26, success 1/12, emission 12 steps after success; colour (red/blue) then speed (2/3/5 tiles per second) are drawn at emission. Body is an authored tiny 3e-13 rectangle so arena containment keeps the sheet offsets (placeholder).",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "rectangle",
+    "widthTiles": 3e-13,
+    "heightTiles": 3e-13
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "sole",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "turret-fire",
+          "projectileChoices": [
+            "patience-turret-red",
+            "patience-turret-blue"
+          ],
+          "speedChoicesTilesPerSecond": [
+            2,
+            3,
+            5
+          ],
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "emitterRadiusTiles": 0,
+            "aim": "front",
+            "offsetDegrees": 0
+          },
+          "cadence": {
+            "kind": "probabilistic",
+            "initialDelaySeconds": 0.43333333333333335,
+            "attemptEverySeconds": 0.43333333333333335,
+            "successChance": 0.08333333333333333,
+            "shotDelaySeconds": 0.2
+          }
+        }
+      ]
+    }
+  ]
+}

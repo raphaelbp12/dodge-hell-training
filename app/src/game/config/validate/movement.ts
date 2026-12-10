@@ -29,6 +29,15 @@ export type AuthoredMovement =
       startAfterSeconds: number;
       firstTurnAfterSeconds: number;
       turnIntervalSeconds: number;
+    }>
+  | Readonly<{
+      kind: "chase-return-cycle";
+      leadInSeconds: number;
+      chaseSeconds: number;
+      returnSeconds: number;
+      stopSeconds: number;
+      chaseSpeedTilesPerSecond: number;
+      chaseWithinTiles: number;
     }>;
 
 const degreesToRadiansLocal = (degrees: number): number =>
@@ -121,6 +130,23 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
       turnIntervalSeconds: positiveNumber(
         movement.turnIntervalSeconds,
         `${path}.turnIntervalSeconds`,
+      ),
+    });
+  }
+  if (movement.kind === "chase-return-cycle") {
+    return Object.freeze({
+      kind: "chase-return-cycle",
+      leadInSeconds: positiveNumber(movement.leadInSeconds, `${path}.leadInSeconds`),
+      chaseSeconds: positiveNumber(movement.chaseSeconds, `${path}.chaseSeconds`),
+      returnSeconds: positiveNumber(movement.returnSeconds, `${path}.returnSeconds`),
+      stopSeconds: positiveNumber(movement.stopSeconds, `${path}.stopSeconds`),
+      chaseSpeedTilesPerSecond: positiveNumber(
+        movement.chaseSpeedTilesPerSecond,
+        `${path}.chaseSpeedTilesPerSecond`,
+      ),
+      chaseWithinTiles: positiveNumber(
+        movement.chaseWithinTiles,
+        `${path}.chaseWithinTiles`,
       ),
     });
   }

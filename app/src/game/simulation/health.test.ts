@@ -12,6 +12,8 @@ function player(): PlayerState {
     conditionSeconds: createConditionSeconds(),
     honeyContactSeconds: 0,
     nextHoneyDamageAtSeconds: 0,
+    permanentConditions: [],
+    bleeding: null,
   };
 }
 

@@ -1,0 +1,892 @@
+{
+  "comment": "Patience value sheet (docs/patience-encounter.md v1), sections 2, 3 and 5: the central, non-attacking, unkillable King (no health block, no attacks, no contact damage). Its body is an authored 2 x 2 beveled octagon. On entry it spawns, in this order, 116 turrets (bottom, left, right, top, 29 each, exact offsets and inward headings) and four Shades (lower-left, lower-right, upper-left, upper-right). Offsets are centre-relative, so they equal the sheet's coordinates. Headings: 0 is east, 90 south, 180 west, 270 north; y points south.",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 2,
+    "heightTiles": 2
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "sole",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [],
+      "spawns": [
+        {
+          "archetype": "patience-turret",
+          "count": 116,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": -13.5,
+                  "y": 14.5
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -13,
+                  "y": 14.5
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -12,
+                  "y": 14.5
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -11,
+                  "y": 14.5
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -10,
+                  "y": 14.5
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -8.5,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -8,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -7,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -6,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -5,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -4,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -3,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -2,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -1,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 1,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 2,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 3,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 4,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 5,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 6,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 7,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 8,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 8.5,
+                  "y": 15
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 10,
+                  "y": 14.5
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 11,
+                  "y": 14.5
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 12,
+                  "y": 14.5
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 13,
+                  "y": 14.5
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": 13.5,
+                  "y": 14.5
+                },
+                "headingDegrees": 270
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -14
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -13
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -12
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -11
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -10
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -9
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -8
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -7
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -6
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -5
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -4
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -3
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -2
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": -1
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": 0
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": 1
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": 2
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": 3
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": 4
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": 5
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": 6
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": 7
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -15,
+                  "y": 8
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -14.5,
+                  "y": 9
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -14.5,
+                  "y": 10
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -14.5,
+                  "y": 11
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -14.5,
+                  "y": 12
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -14.5,
+                  "y": 13
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -14.5,
+                  "y": 13.5
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": -14
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": -13
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": -12
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": -11
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": -10
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": -9
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": -8
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": -7
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": -6
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": -5
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": -4
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": -3
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": -2
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": -1
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": 0
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": 1
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": 2
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": 3
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": 4
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": 5
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": 6
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": 7
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 15,
+                  "y": 8
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": 9
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": 10
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": 11
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": 12
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": 13
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 14.5,
+                  "y": 13.5
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": -14,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": -13,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": -12,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": -11,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": -10,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": -9,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": -8,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": -7,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": -6,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": -5,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": -4,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": -3,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": -2,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": -1,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 1,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 2,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 3,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 4,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 5,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 6,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 7,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 8,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 9,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 10,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 11,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 12,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 13,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 13.5,
+                  "y": -15
+                },
+                "headingDegrees": 90
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "patience-shade",
+          "count": 4,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": -8.5,
+                  "y": 8
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 8.5,
+                  "y": 8
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -8.5,
+                  "y": -8
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 8.5,
+                  "y": -8
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -53,7 +53,7 @@ This file is the reusable process for every planning effort in this repository: 
 | V44 | 133 | drafted | DC-V44 | [`docs/plan-v44.md`](docs/plan-v44.md) |
 | V45 | 134-136 | drafted | DC-V45 | [`docs/plan-v45.md`](docs/plan-v45.md) |
 | V46 | 137-138 | complete | D-46 | [`docs/plan-v46.md`](docs/plan-v46.md) |
-| V47 | 141-144 | drafted | DC-V47 | [`docs/plan-v47.md`](docs/plan-v47.md) |
+| V47 | 141-144 | in progress | DC-V47 | [`docs/plan-v47.md`](docs/plan-v47.md) |
 | V48 | 145 | drafted | D-48 | [`docs/plan-v48.md`](docs/plan-v48.md) |
 | V49 | 146 | drafted | D-49 | [`docs/plan-v49.md`](docs/plan-v49.md) |
 
