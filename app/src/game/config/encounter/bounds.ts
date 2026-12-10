@@ -60,12 +60,36 @@ export function shotsPerVolley(pattern: AttackPattern): number {
     : pattern.shots;
 }
 
+/**
+ * The longest lifetime any shot of this attack can have: across every
+ * projectile choice and, for a linear bullet with speed choices, its slowest
+ * selected speed (a selected speed replaces the catalog speed).
+ */
+function longestLifetimeSeconds(config: EncounterConfig, attack: AttackSpec): number {
+  const speeds = attack.speedChoicesTilesPerSecond;
+  return Math.max(
+    ...(attack.projectileChoiceIds ?? [attack.projectileId]).map((id) => {
+      const projectile = projectileOf(config, id);
+      if (speeds === undefined || projectile.type === "bomb" || projectile.motion.kind === "boomerang")
+        return lifetimeSecondsOf(projectile);
+      return projectile.motion.rangeTiles / Math.min(...speeds);
+    }),
+  );
+}
+
 /** Worst-case concurrently-live shards one authored attack can sustain. */
 export function attackShardBound(
   config: EncounterConfig,
   attack: AttackSpec,
 ): number {
   const { pattern, cadence } = attack;
+  if (cadence?.kind === "probabilistic") {
+    // DC-V47-11: assume every attempt succeeds; the pending emission adds one volley.
+    return (
+      shotsPerVolley(pattern) *
+      (Math.ceil(longestLifetimeSeconds(config, attack) / cadence.attemptEverySeconds) + 1)
+    );
+  }
   const projectile = projectileOf(config, attack.projectileId);
   if (cadence === undefined)
     return shotsPerVolley(pattern) * markedVolleyBound(attack.marks, lifetimeSecondsOf(projectile));

@@ -23,6 +23,24 @@ import {
 } from "./geometry";
 
 /**
+ * Shared player-damage rules for every source (hits, honey, Bleeding ticks):
+ * current defence, Exposed/Cursed, in-combat timing and death. Returns the HP
+ * lost, or null when god mode or an already-dead player takes none.
+ */
+export function applyPlayerDamage(
+  state: SimulationState,
+  rawDamageHp: number,
+  armorPiercing: boolean,
+): number | null {
+  if (state.debugSettings.godMode) return null;
+  const defense = effectiveDefenseFor(state.player, armorPiercing);
+  const cursed = hasCondition(state.player, "cursed");
+  const damageHp = applyPlayerHit(state.player, rawDamageHp, defense, cursed);
+  if (damageHp !== null && state.player.healthHp === 0) state.phase = "ended";
+  return damageHp;
+}
+
+/**
  * Shared hit path for both a shard and an enemy contact: resolves the
  * condition-aware defense formula, applies damage and conditions, and records
  * the hit. Returns whether the hit was accepted, so a shard caller can mark
@@ -36,10 +54,7 @@ export function applyAcceptedHit(
   conditions: readonly ConditionApplication[],
   acceptedHits: AcceptedHit[],
 ): boolean {
-  if (state.debugSettings.godMode) return false;
-  const defense = effectiveDefenseFor(state.player, armorPiercing);
-  const cursed = hasCondition(state.player, "cursed");
-  const damageHp = applyPlayerHit(state.player, rawDamageHp, defense, cursed);
+  const damageHp = applyPlayerDamage(state, rawDamageHp, armorPiercing);
   if (damageHp === null) return false;
   applyConditions(state.player, conditions);
   state.hitsTaken++;
@@ -48,7 +63,6 @@ export function applyAcceptedHit(
     damageHp,
     positionTiles: { ...state.player.positionTiles },
   });
-  if (state.player.healthHp === 0) state.phase = "ended";
   return true;
 }
 

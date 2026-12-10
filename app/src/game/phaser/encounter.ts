@@ -12,7 +12,7 @@ import {
 } from "../config/debug";
 import { PALADIN_STATS } from "../config/stats";
 import {
-  CONDITION_LABELS,
+  conditionChipLabel,
   visibleConditions,
   type VisibleCondition,
 } from "../simulation/conditions";
@@ -792,9 +792,7 @@ class EncounterScene extends Phaser.Scene {
     this.conditionChips.clear();
     let top = topOfBar + border + policy.gapAboveHealthBarCssPixels / this.zoom;
     for (const condition of visibleConditions(player)) {
-      const label = `${CONDITION_LABELS[condition.key]} ${condition.remainingSeconds.toFixed(1)}${
-        condition.inert ? " (inert)" : ""
-      }`;
+      const label = conditionChipLabel(condition);
       const text = this.add
         .text(0, 0, label, {
           fontFamily: '"Barlow Semi Condensed", sans-serif',

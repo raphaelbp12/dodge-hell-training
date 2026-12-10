@@ -3,12 +3,13 @@ import type {
   ArmPattern,
   AuthoredAttackCadence,
   AuthoredAttackMarks,
+  AuthoredProbabilisticCadence,
   AuthoredScatterPattern,
   AuthoredSpawnPlacement,
   AuthoredWeapon,
   TelegraphColorName,
 } from "../data";
-import type { ConditionApplication } from "../../simulation/conditions";
+import type { ConditionApplication, ConditionKey } from "../../simulation/conditions";
 
 export type ProjectileMotion =
   | Readonly<{
@@ -214,6 +215,15 @@ export type MovementSpec =
       startAfterSeconds: number;
       firstTurnAfterSeconds: number;
       turnIntervalSeconds: number;
+    }>
+  | Readonly<{
+      kind: "chase-return-cycle";
+      leadInSeconds: number;
+      chaseSeconds: number;
+      returnSeconds: number;
+      stopSeconds: number;
+      chaseSpeedTilesPerSecond: number;
+      chaseWithinTiles: number;
     }>;
 
 export type Progression = Readonly<{ kind: "none" }>;
@@ -226,12 +236,23 @@ export type HealthSpec = Readonly<{
 
 export type AttackCadence = AuthoredAttackCadence;
 
+/** DC-V47-11: a decision clock with one delayed, seeded emission. */
+export type ProbabilisticCadence = AuthoredProbabilisticCadence;
+
 /** Plan V23 Q06-Q10: offsets in seconds from the segment's entry. */
 export type AttackMarks = AuthoredAttackMarks;
 
 type AttackSpecBase = Readonly<{
   id: string;
+  /**
+   * The attack's projectile. When `projectileChoiceIds` is authored this is
+   * its first entry, so consumers that predate choices keep working.
+   */
   projectileId: string;
+  /** DC-V47-16: independent choices, drawn at emission; replaces the singular form. */
+  projectileChoiceIds?: readonly string[];
+  /** Overrides each chosen projectile's catalog speed for this attack. */
+  speedChoicesTilesPerSecond?: readonly number[];
   tuningSource: string;
   pattern: AttackPattern;
   /**
@@ -251,7 +272,11 @@ export type CadencedAttackSpec = AttackSpecBase &
 export type MarkedAttackSpec = AttackSpecBase &
   Readonly<{ marks: AttackMarks; cadence?: undefined }>;
 
-export type AttackSpec = CadencedAttackSpec | MarkedAttackSpec;
+/** An attack timed by a probabilistic cadence (DC-V47-11). */
+export type ProbabilisticAttackSpec = AttackSpecBase &
+  Readonly<{ cadence: ProbabilisticCadence; marks?: undefined }>;
+
+export type AttackSpec = CadencedAttackSpec | MarkedAttackSpec | ProbabilisticAttackSpec;
 
 export type { TelegraphColorName };
 
@@ -338,6 +363,8 @@ export type SpawnRule = Readonly<{
 
 export type EncounterConfig = Readonly<{
   rulesVersion: string;
+  /** Conditions every player attempt starts with and keeps until death. */
+  permanentConditions?: readonly ConditionKey[];
   spawns: SpawnRule;
   maxConcurrentMinions: number;
   simulation: Readonly<{

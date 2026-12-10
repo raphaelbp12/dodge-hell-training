@@ -24,6 +24,7 @@ export type ShardCollisionContext = Readonly<{
  */
 export function resolveShardLifetime(
   projectile: BulletSpec,
+  speedTilesPerSecond: number = projectile.speedTilesPerSecond,
 ): { lifetimeSeconds: number; reversalAgeSeconds: number } {
   const { motion } = projectile;
   if (motion.kind === "boomerang") {
@@ -33,7 +34,7 @@ export function resolveShardLifetime(
     };
   }
   return {
-    lifetimeSeconds: motion.rangeTiles / projectile.speedTilesPerSecond,
+    lifetimeSeconds: motion.rangeTiles / speedTilesPerSecond,
     reversalAgeSeconds: Infinity,
   };
 }
@@ -119,18 +120,23 @@ function isCurvedMotion(
   return motion.kind === "turning" || motion.kind === "wavy";
 }
 
-/** Builds one shard fired from `positionTiles` along `orientationRadians`. */
+/**
+ * Builds one shard fired from `positionTiles` along `orientationRadians`.
+ * `speedTilesPerSecond` is an attack's selected speed (DC-V47-16); it replaces
+ * the catalog speed for velocity and the range-derived lifetime.
+ */
 export function createShard(
   projectile: BulletSpec,
   id: number,
   positionTiles: Vector2,
   orientationRadians: number,
+  speedTilesPerSecond: number = projectile.speedTilesPerSecond,
 ): ShardState {
   const { lifetimeSeconds, reversalAgeSeconds } =
-    resolveShardLifetime(projectile);
+    resolveShardLifetime(projectile, speedTilesPerSecond);
   const velocityTilesPerSecond = {
-    x: Math.cos(orientationRadians) * projectile.speedTilesPerSecond,
-    y: Math.sin(orientationRadians) * projectile.speedTilesPerSecond,
+    x: Math.cos(orientationRadians) * speedTilesPerSecond,
+    y: Math.sin(orientationRadians) * speedTilesPerSecond,
   };
   return {
     id,

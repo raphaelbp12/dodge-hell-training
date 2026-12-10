@@ -1,4 +1,10 @@
-import type { AttackCadence, AttackSpec, MarkedAttackSpec } from "../config/encounter/types";
+import type {
+  AttackCadence,
+  AttackSpec,
+  MarkedAttackSpec,
+  ProbabilisticAttackSpec,
+  ProjectileSpec,
+} from "../config/encounter/types";
 import type { AttackClockState, EnemyState } from "../models";
 import { nextUnitRandom } from "./state";
 import type { SimulationState } from "./state";
@@ -69,6 +75,10 @@ function updateAttackClock(
     return;
   }
   const { cadence } = attack;
+  if (cadence.kind === "probabilistic") {
+    fireProbabilistic(state, enemy, attack as ProbabilisticAttackSpec, clock);
+    return;
+  }
   const { shotsPerBurst, shotIntervalSeconds } = cadence;
   if (
     cadence.cooldownChoicesSeconds !== undefined ||
@@ -165,6 +175,66 @@ function fireMarkedVolleys(
     fireVolley(state, enemy, attack, clock, volley.shotIndex, volley.burstIndex);
 }
 
+/** True once `dueSeconds` has been reached, within the float tolerance every cadence uses. */
+function isDue(state: SimulationState, dueSeconds: number): boolean {
+  // Stryker disable next-line MethodExpression: equivalent: elapsed and due differ by less than 16 ulp when the tolerance decides, so max and min give the same tolerance to within a float step no time can represent; any larger gap decides the comparison alone.
+  const toleranceSeconds = Math.max(state.elapsedSeconds, dueSeconds) * Number.EPSILON * 16;
+  return state.elapsedSeconds + toleranceSeconds >= dueSeconds;
+}
+
+/**
+ * DC-V47-11: one seeded decision at the initial delay and every attempt
+ * interval after it, each due time counted from the clock's epoch rather than
+ * from the tick that noticed it. A success stores one pending emission due
+ * exactly the shot delay later; the projectile and speed are drawn only then
+ * (DC-V47-16). The shot delay is below the interval, so the pending slot is
+ * always emptied before the next decision.
+ */
+function fireProbabilistic(
+  state: SimulationState,
+  enemy: EnemyState,
+  attack: ProbabilisticAttackSpec,
+  clock: AttackClockState,
+): void {
+  const { cadence } = attack;
+  for (;;) {
+    if (clock.pendingEmissionSeconds !== undefined) {
+      if (!isDue(state, clock.pendingEmissionSeconds)) return;
+      clock.pendingEmissionSeconds = undefined;
+      emitSelected(state, enemy, attack, clock);
+      continue;
+    }
+    const decisions = clock.decisionsMade ?? 0;
+    const dueSeconds = clock.epochSeconds + clock.initialDelaySeconds + decisions * cadence.attemptEverySeconds;
+    if (!isDue(state, dueSeconds)) return;
+    clock.decisionsMade = decisions + 1;
+    if (nextUnitRandom(state) < cadence.successChance)
+      clock.pendingEmissionSeconds = dueSeconds + cadence.shotDelaySeconds;
+  }
+}
+
+/** Draws projectile choice, then speed choice, and fires the attack's pattern with them. */
+function emitSelected(
+  state: SimulationState,
+  enemy: EnemyState,
+  attack: AttackSpec,
+  clock: AttackClockState,
+): void {
+  const { projectileChoiceIds, speedChoicesTilesPerSecond } = attack;
+  const projectileId =
+    projectileChoiceIds === undefined
+      ? attack.projectileId
+      : projectileChoiceIds[Math.floor(nextUnitRandom(state) * projectileChoiceIds.length)];
+  const speedTilesPerSecond =
+    speedChoicesTilesPerSecond === undefined
+      ? undefined
+      : speedChoicesTilesPerSecond[Math.floor(nextUnitRandom(state) * speedChoicesTilesPerSecond.length)];
+  fireVolley(state, enemy, attack, clock, 0, clock.volleysFired, {
+    projectile: projectileOf(state.config, projectileId),
+    speedTilesPerSecond,
+  });
+}
+
 /** Fires one volley of `attack` from `enemy` at the current simulation time. */
 function fireVolley(
   state: SimulationState,
@@ -173,8 +243,9 @@ function fireVolley(
   clock: AttackClockState,
   shotIndex: number,
   groupIndex: number,
+  selected?: Readonly<{ projectile: ProjectileSpec; speedTilesPerSecond?: number }>,
 ): void {
-  const projectile = projectileOf(state.config, attack.projectileId);
+  const projectile = selected?.projectile ?? projectileOf(state.config, attack.projectileId);
   // A `one-of` first draws one number that picks its entry (equal chance),
   // before the picked entry's own scatter draws below (K11).
   const { pattern } =
@@ -236,7 +307,13 @@ function fireVolley(
       );
     else
       state.shards.push(
-        createShard(projectile, state.nextShardId++, spawnTiles, bearing.bearingRadians),
+        createShard(
+          projectile,
+          state.nextShardId++,
+          spawnTiles,
+          bearing.bearingRadians,
+          selected?.speedTilesPerSecond,
+        ),
       );
   }
   clock.volleysFired++;

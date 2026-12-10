@@ -632,8 +632,8 @@ test("encodes approved tuning and independent reversal/lifetime values with expl
   expect(ENCOUNTER_CONFIG.camera).toEqual({
     cssPixelsPerTile: 32,
     defaultZoom: 1,
-    minZoom: 0.25,
-    maxZoom: 3,
+    minZoom: 0.05,
+    maxZoom: 8,
     zoomStep: 0.125,
   });
   expect(ENCOUNTER_CONFIG.session).toEqual({
@@ -722,7 +722,7 @@ test("rejects invalid geometry, counts, timings, zoom bounds, version, and pursu
     { ...ENCOUNTER_CONFIG, camera: { ...ENCOUNTER_CONFIG.camera, minZoom: 2 } },
     {
       ...ENCOUNTER_CONFIG,
-      camera: { ...ENCOUNTER_CONFIG.camera, defaultZoom: 4 },
+      camera: { ...ENCOUNTER_CONFIG.camera, defaultZoom: ENCOUNTER_CONFIG.camera.maxZoom + 1 },
     },
     {
       ...ENCOUNTER_CONFIG,
@@ -959,7 +959,7 @@ test.each([
 // Step 23.1: encounters are a keyed collection (K14).
 test("every authored encounter has its own runtime config, and the Crystal Worm is byte-identical to before", () => {
   expect(ENCOUNTER_LIST.map((entry) => entry.id).sort()).toEqual(
-    ["crystal-worm", "killer-bee-queen", "loom", "miasma"].sort(),
+    ["crystal-worm", "killer-bee-queen", "loom", "miasma", "patience"].sort(),
   );
   expect(ENCOUNTER_CONFIGS[DEBUG_TUNABLE_ENCOUNTER_ID]).toBe(ENCOUNTER_CONFIG);
   expect(encounterConfigOf(DEBUG_TUNABLE_ENCOUNTER_ID)).toBe(ENCOUNTER_CONFIG);
