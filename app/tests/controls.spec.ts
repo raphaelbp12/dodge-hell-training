@@ -227,6 +227,7 @@ for (const width of [1440, 390]) {
     const bodyBounds = async (
       tiles: { x: number; y: number },
       matches: (red: number, green: number, blue: number) => boolean,
+      ignore?: { left: number; top: number; right: number; bottom: number },
     ) => {
       const pixelsPerTileOnCanvas = tilePixels * measured.zoom * canvasScale;
       const frame = await readCanvasPixels(canvas, {
@@ -241,23 +242,8 @@ for (const width of [1440, 390]) {
             bodyMarginPixels,
         ),
         width: bodyMarginPixels * 2,
-        height: bodyMarginPixels + bodyMarginPixels,
+        height: bodyMarginPixels * 2,
       });
-      // The player's white time label (plan V48) floats above the body with a gap
-      // that scales with the canvas, so keep only the rows connected to the body's
-      // centre row; the label is separated from the body by empty rows.
-      const centreRow = Math.round(
-        canvasCentre.y + (tiles.y - measured.player.positionTiles.y) * pixelsPerTileOnCanvas,
-      );
-      const rowHasMatch = new Set<number>();
-      for (let offset = 0; offset < frame.data.length; offset += 4) {
-        if (matches(frame.data[offset]!, frame.data[offset + 1]!, frame.data[offset + 2]!))
-          rowHasMatch.add(frame.region.y + Math.floor(offset / 4 / frame.region.width));
-      }
-      let firstRow = centreRow;
-      while (rowHasMatch.has(firstRow - 1)) firstRow -= 1;
-      let lastRow = centreRow;
-      while (rowHasMatch.has(lastRow + 1)) lastRow += 1;
       const box = { left: Infinity, right: -1, top: Infinity, bottom: -1 };
       for (let offset = 0; offset < frame.data.length; offset += 4) {
         if (
@@ -270,7 +256,14 @@ for (const width of [1440, 390]) {
           continue;
         const x = frame.region.x + ((offset / 4) % frame.region.width),
           y = frame.region.y + Math.floor(offset / 4 / frame.region.width);
-        if (y < firstRow || y > lastRow) continue;
+        if (
+          ignore &&
+          x >= ignore.left &&
+          x <= ignore.right &&
+          y >= ignore.top &&
+          y <= ignore.bottom
+        )
+          continue;
         box.left = Math.min(box.left, x);
         box.right = Math.max(box.right, x);
         box.top = Math.min(box.top, y);
@@ -278,10 +271,37 @@ for (const width of [1440, 390]) {
       }
       return box;
     };
+    // The time label (plan V48) is drawn above the player; skip only its own rectangle,
+    // mapped from world pixels to canvas pixels, plus a few pixels for a growing string.
+    const label = measured.timeCounter.bounds;
+    const labelMarginPixels = 4;
+    const labelPixels = {
+      left:
+        canvasCentre.x +
+        (label.x - measured.player.positionTiles.x * tilePixels) * measured.zoom * canvasScale -
+        labelMarginPixels,
+      top:
+        canvasCentre.y +
+        (label.y - measured.player.positionTiles.y * tilePixels) * measured.zoom * canvasScale -
+        labelMarginPixels,
+      right:
+        canvasCentre.x +
+        (label.x + label.width - measured.player.positionTiles.x * tilePixels) *
+          measured.zoom *
+          canvasScale +
+        labelMarginPixels,
+      bottom:
+        canvasCentre.y +
+        (label.y + label.height - measured.player.positionTiles.y * tilePixels) *
+          measured.zoom *
+          canvasScale +
+        labelMarginPixels,
+    };
     const bounds = {
       player: await bodyBounds(
         measured.player.positionTiles,
         (red, green, blue) => red > 225 && green > 235 && blue > 225,
+        labelPixels,
       ),
       enemy: await bodyBounds(
         measured.enemies[0].positionTiles,

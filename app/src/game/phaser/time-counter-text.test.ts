@@ -8,6 +8,7 @@ function fakeScene() {
   const text = {
     text: "",
     rotation: 0,
+    getBounds: () => ({ x: 1, y: 2, width: 3, height: 4 }),
     setText: vi.fn((value: string) => {
       text.text = value;
       return text;
@@ -33,5 +34,6 @@ describe("TimeCounterText.update", () => {
     update(0.1);
     expect(text.setText).toHaveBeenCalledTimes(2);
     expect(counter.inspect().text).toBe("0.1s");
+    expect(counter.inspect().bounds).toEqual({ x: 1, y: 2, width: 3, height: 4 });
   });
 });
