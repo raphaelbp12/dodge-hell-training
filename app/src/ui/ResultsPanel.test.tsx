@@ -1,5 +1,5 @@
 import { createRef } from "react";
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import { DEBUG_RULES_VERSION } from "../game/config/debug";
@@ -7,6 +7,21 @@ import { ENCOUNTER_CONFIG } from "../game/config/encounter";
 import type { AttemptRecord } from "../storage/attempts";
 import { encounterView } from "../test/encounter-view";
 import { ResultsPanel } from "./ResultsPanel";
+import { downloadReplay } from "./downloadReplay";
+import type { ReplayFile } from "../game/replay/replay";
+
+vi.mock("./downloadReplay", () => ({ downloadReplay: vi.fn() }));
+
+const replay: ReplayFile = {
+  formatVersion: 1,
+  rulesVersion: "rules-test",
+  encounterId: "crystal-worm",
+  seed: 7,
+  fixedStepSeconds: 1 / 60,
+  durationSteps: 10,
+  hitsTaken: 1,
+  inputs: [],
+};
 
 const config = ENCOUNTER_CONFIG;
 
@@ -19,6 +34,7 @@ function renderPanel(options: {
   records?: AttemptRecord[];
   outcome?: "death" | "cleared";
   rulesVersion?: string;
+  replay?: ReplayFile | null;
   extra?: Parameters<typeof encounterView>[0];
 }) {
   const onRetry = vi.fn();
@@ -43,6 +59,7 @@ function renderPanel(options: {
       displayName="Crystal Worm"
       historySnapshot={{ records: options.records ?? [], warning: null }}
       heading={createRef<HTMLHeadingElement>()}
+      replay={options.replay}
       onRetry={onRetry}
       onHome={onHome}
     />,
@@ -110,4 +127,17 @@ test("Retry and Home call their callbacks once", async () => {
   expect(onHome).not.toHaveBeenCalled();
   await user.click(screen.getByRole("button", { name: "Home" }));
   expect(onHome).toHaveBeenCalledTimes(1);
+});
+
+test("the download button appears only with a recording and hands it to the helper", async () => {
+  renderPanel({});
+  expect(
+    screen.queryByRole("button", { name: "Download replay (.json)" }),
+  ).not.toBeInTheDocument();
+  cleanup();
+  renderPanel({ replay });
+  await userEvent.click(
+    screen.getByRole("button", { name: "Download replay (.json)" }),
+  );
+  expect(downloadReplay).toHaveBeenCalledExactlyOnceWith(replay);
 });

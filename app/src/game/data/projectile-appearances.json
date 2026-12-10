@@ -307,6 +307,32 @@
       "template": "loom-bolt",
       "palette": { "A": "#E08A00", "B": "#FFC24D" },
       "source": "trainer-authored, plan V40 DC-V40-20"
+    },
+    "miasma-grey": {
+      "template": "glaive",
+      "palette": { "A": "#1A1A1A", "B": "#4A4A4A", "C": "#2E2E2E", "D": "#9A9A9A" },
+      "source": "docs/miasma-encounter.md v2, authored placeholder: a black spinner"
+    },
+    "miasma-green": {
+      "template": "stinger-large",
+      "palette": { "A": "#4FD060", "B": "#D8FFD8", "C": "#1F6B2A", "D": "#2F8F3A", "E": "#3FB04A" },
+      "source": "docs/miasma-encounter.md v2, authored placeholder: a green spear"
+    },
+    "miasma-blue": {
+      "template": "ball",
+      "palette": { "A": "#1F3F9E", "B": "#2F5FC8", "C": "#4F7FE0", "D": "#D0E0FF" },
+      "source": "docs/miasma-encounter.md v2, authored placeholder: a blue fireball"
+    },
+    "miasma-orange": {
+      "template": "stinger-large",
+      "palette": { "A": "#F07A1E", "B": "#FFD08A", "C": "#7A2A0A", "D": "#B0400F", "E": "#D85A14" },
+      "source": "docs/miasma-encounter.md v2, authored placeholder: an orange spear"
+    },
+    "miasma-yellow-aoe": {
+      "template": "bomb-explosion",
+      "palette": { "A": "#000000", "B": "#FFD800" },
+      "bodyColor": "#FFD800",
+      "source": "docs/miasma-encounter.md v2, authored placeholder: the yellow AoE"
     }
   }
 }

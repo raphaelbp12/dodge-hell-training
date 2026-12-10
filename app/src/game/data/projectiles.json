@@ -561,6 +561,67 @@
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 23 }
+    },
+    "miasma-grey": {
+      "source": "docs/miasma-encounter.md v2",
+      "damageHp": 120,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": false,
+      "conditions": [{ "key": "silenced", "seconds": 5 }],
+      "body": { "shape": "beveled-octagon", "widthTiles": 1, "heightTiles": 1 },
+      "appearance": "miasma-grey",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 21 }
+    },
+    "miasma-green": {
+      "source": "docs/miasma-encounter.md v2",
+      "damageHp": 180,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": false,
+      "conditions": [{ "key": "sick", "seconds": 4 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.8, "heightTiles": 0.35 },
+      "appearance": "miasma-green",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 45 }
+    },
+    "miasma-blue": {
+      "source": "docs/miasma-encounter.md v2",
+      "damageHp": 150,
+      "speedTilesPerSecond": 2,
+      "armorPiercing": false,
+      "conditions": [{ "key": "petStasis", "seconds": 5 }],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.7, "heightTiles": 0.7 },
+      "appearance": "miasma-blue",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "boomerang", "reversalAgeSeconds": 0.75, "lifetimeSeconds": 1.5 }
+    },
+    "miasma-orange": {
+      "source": "docs/miasma-encounter.md v2",
+      "damageHp": 100,
+      "speedTilesPerSecond": 2,
+      "armorPiercing": false,
+      "conditions": [{ "key": "armorBroken", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.75, "heightTiles": 0.35 },
+      "appearance": "miasma-orange",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 7 }
+    },
+    "miasma-yellow-aoe": {
+      "type": "bomb",
+      "source": "docs/miasma-encounter.md v2",
+      "damageHp": 120,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "miasma-yellow-aoe",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "rangeTiles": 0,
+      "travelSeconds": 0.5,
+      "detonationRadiusTiles": 2
     }
   }
 }

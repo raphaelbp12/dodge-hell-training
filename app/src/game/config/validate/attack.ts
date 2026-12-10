@@ -16,6 +16,17 @@ export type AuthoredCooldownRamp = Readonly<{
   maxShortenSeconds: number;
 }>;
 
+/**
+ * DC-V45-15: every `everySeconds` from `startSeconds` after the attack's timing
+ * origin, shortens future rearms by one `shortenSeconds` quantum, up to the cap.
+ */
+export type AuthoredCooldownStepRamp = Readonly<{
+  startSeconds: number;
+  everySeconds: number;
+  shortenSeconds: number;
+  maxShortenSeconds: number;
+}>;
+
 /** Exactly one of `cooldownAfterLastShotSeconds` and `cooldownChoicesSeconds` (DC-V40-14). */
 export type AuthoredAttackCadence = Readonly<{
   shotsPerBurst: number;
@@ -23,6 +34,8 @@ export type AuthoredAttackCadence = Readonly<{
   cooldownAfterLastShotSeconds?: number;
   cooldownChoicesSeconds?: readonly number[];
   cooldownRamp?: AuthoredCooldownRamp;
+  /** Mutually exclusive with `cooldownRamp`. */
+  cooldownStepRamp?: AuthoredCooldownStepRamp;
   initialDelaySeconds: number;
 }>;
 
@@ -31,6 +44,7 @@ const validTuningSources = [
   "wiki-prose",
   "trainer-authored",
   "video-observation",
+  "encounter-sheet",
 ] as const;
 
 /**
@@ -50,6 +64,8 @@ type AuthoredAttackBase = Readonly<{
   pattern: AuthoredAttackPattern;
   /** N28/N29: a bomb thrown at the player's fire-time position. */
   target?: "player";
+  /** Spawn-time gate: enabled only when the initial owner distance is strictly greater. */
+  minimumOwnerDistanceTiles?: number;
 }>;
 
 /** Plan V23 Q10: exactly one of `cadence` and `marks`. */
@@ -67,7 +83,7 @@ export type CadencedAuthoredAttack = AuthoredAttackBase &
 function cooldownFields(
   cadence: Record<string, unknown>,
   path: string,
-): Pick<AuthoredAttackCadence, "cooldownAfterLastShotSeconds" | "cooldownChoicesSeconds" | "cooldownRamp"> {
+): Pick<AuthoredAttackCadence, "cooldownAfterLastShotSeconds" | "cooldownChoicesSeconds" | "cooldownRamp" | "cooldownStepRamp"> {
   const hasFixed = "cooldownAfterLastShotSeconds" in cadence;
   const hasList = "cooldownChoicesSeconds" in cadence;
   if (hasFixed === hasList)
@@ -103,10 +119,28 @@ function cooldownFields(
     if (cooldownRamp.maxShortenSeconds >= Math.min(...(choices ?? [fixed!])))
       reject(`${path}.cooldownRamp.maxShortenSeconds`, "must stay below the shortest cooldown");
   }
+  let cooldownStepRamp: AuthoredCooldownStepRamp | undefined;
+  if ("cooldownStepRamp" in cadence) {
+    if (cooldownRamp !== undefined)
+      reject(`${path}.cooldownStepRamp`, "must not be authored together with cooldownRamp");
+    const ramp = record(cadence.cooldownStepRamp, `${path}.cooldownStepRamp`);
+    cooldownStepRamp = Object.freeze({
+      startSeconds: nonnegativeNumber(ramp.startSeconds, `${path}.cooldownStepRamp.startSeconds`),
+      everySeconds: positiveNumber(ramp.everySeconds, `${path}.cooldownStepRamp.everySeconds`),
+      shortenSeconds: positiveNumber(ramp.shortenSeconds, `${path}.cooldownStepRamp.shortenSeconds`),
+      maxShortenSeconds: positiveNumber(
+        ramp.maxShortenSeconds,
+        `${path}.cooldownStepRamp.maxShortenSeconds`,
+      ),
+    });
+    if (cooldownStepRamp.maxShortenSeconds >= Math.min(...(choices ?? [fixed!])))
+      reject(`${path}.cooldownStepRamp.maxShortenSeconds`, "must stay below the shortest cooldown");
+  }
   return Object.freeze({
     ...(fixed === undefined ? {} : { cooldownAfterLastShotSeconds: fixed }),
     ...(choices === undefined ? {} : { cooldownChoicesSeconds: choices }),
     ...(cooldownRamp === undefined ? {} : { cooldownRamp }),
+    ...(cooldownStepRamp === undefined ? {} : { cooldownStepRamp }),
   });
 }
 
@@ -148,7 +182,7 @@ export function validateAttack(
   if (!validTuningSources.includes(attack.tuningSource as never))
     reject(
       `${path}.tuningSource`,
-      'must be "approved-v3", "wiki-prose", "trainer-authored" or "video-observation"',
+      'must be "approved-v3", "wiki-prose", "trainer-authored", "video-observation" or "encounter-sheet"',
     );
   return Object.freeze({
     id,
@@ -156,6 +190,14 @@ export function validateAttack(
     tuningSource: attack.tuningSource as (typeof validTuningSources)[number],
     pattern: validateAttackPattern(attack.pattern, `${path}.pattern`),
     ...validateAttackTiming(attack, path),
+    ...(attack.minimumOwnerDistanceTiles === undefined
+      ? {}
+      : {
+          minimumOwnerDistanceTiles: nonnegativeNumber(
+            attack.minimumOwnerDistanceTiles,
+            `${path}.minimumOwnerDistanceTiles`,
+          ),
+        }),
     ...(attack.target === undefined
       ? {}
       : { target: validateAttackTarget(attack.target, `${path}.target`) }),

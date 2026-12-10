@@ -1,6 +1,6 @@
 # Phase 142: Shade Chase/Return Movement
 
-> Step prompts and execution records for phase 142 of [plan V47](../plan-v46.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 142.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-142.md` and replace the plan's step lines with one-sentence outcomes.
+> Step prompts and execution records for phase 142 of [plan V47](../plan-v47.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 142.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-142.md` and replace the plan's step lines with one-sentence outcomes.
 
 Use [the owned Patience value sheet](../patience-encounter.md) for concrete timings. Implement one generic movement kind; no Patience id check or orbiter system.
 
@@ -17,7 +17,7 @@ Add spawn-home state and typed `chase-return-cycle` configuration for DC-V47-13:
 - Expose only necessary state through inspection; do not repurpose wander/orbit fields or add a general movement-track interpreter.
 - Document the schedule from spawn age: lead-in 360 steps, chase 300, return 194, stop 110, repeating every 604 steps after the lead-in.
 
-No shipped archetype uses the new kind until phase 140.
+No shipped archetype uses the new kind until phase 144.
 
 **Focused checks:** failing-first tests for spawn-home capture at nonzero/fractional offsets, valid cycle construction and invalid durations/speed/distances. Existing enemies without the movement kind need no new behavioural branch.
 

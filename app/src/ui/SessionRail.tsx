@@ -16,6 +16,8 @@ type Props = {
   onRetry: () => void;
   onHome: () => void;
   onControls: () => void;
+  /** Playback shows Stop only (D-46-6). */
+  replay?: boolean;
   /** The Debug button and Mute checkbox, owned by `App` so refs and handlers match Home. */
   sessionTools: ReactNode;
 };
@@ -50,6 +52,7 @@ export function SessionRail({
   onRetry,
   onHome,
   onControls,
+  replay = false,
   sessionTools,
 }: Props) {
   const hpPercent = Math.max(
@@ -122,31 +125,39 @@ export function SessionRail({
           inert={!!view.result}
           aria-hidden={!!view.result}
         >
-          <button
-            ref={phaseButton}
-            type="button"
-            aria-expanded={phaseOpen}
-            aria-controls={phaseOpen ? "phase-selector" : undefined}
-            onClick={onPhases}
-          >
-            Phases
-          </button>
-          <button
-            type="button"
-            disabled={view.status !== "paused"}
-            onClick={onResume}
-          >
-            Resume
-          </button>
-          <button type="button" onClick={onRetry}>
-            Retry
-          </button>
-          <button type="button" onClick={onHome}>
-            Home
-          </button>
-          <button type="button" onClick={onControls}>
-            Controls
-          </button>
+          {replay ? (
+            <button type="button" onClick={onHome}>
+              Stop
+            </button>
+          ) : (
+            <>
+              <button
+                ref={phaseButton}
+                type="button"
+                aria-expanded={phaseOpen}
+                aria-controls={phaseOpen ? "phase-selector" : undefined}
+                onClick={onPhases}
+              >
+                Phases
+              </button>
+              <button
+                type="button"
+                disabled={view.status !== "paused"}
+                onClick={onResume}
+              >
+                Resume
+              </button>
+              <button type="button" onClick={onRetry}>
+                Retry
+              </button>
+              <button type="button" onClick={onHome}>
+                Home
+              </button>
+              <button type="button" onClick={onControls}>
+                Controls
+              </button>
+            </>
+          )}
         </div>
         <div className={styles.sessionTools}>{sessionTools}</div>
       </div>

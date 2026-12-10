@@ -673,7 +673,7 @@ describe("projectile validation (through attacks)", () => {
       ];
     };
     accepts(bomb({}));
-    rejects(bomb({ rangeTiles: 0 }));
+    rejects(bomb({ rangeTiles: -0.001 })); // 0 is valid: it detonates on the shooter (docs/miasma-encounter.md v2)
     rejects(bomb({ travelSeconds: 0 }));
     rejects(bomb({ detonationRadiusTiles: 0 }));
     rejects(bomb({ damageHp: -1 }));

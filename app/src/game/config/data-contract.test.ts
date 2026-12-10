@@ -31,6 +31,7 @@ const DATA_FILES = import.meta.glob("../data/**/*.json", {
 const STEP_SECONDS = AUTHORED_ENCOUNTER_DATA.simulation.fixedStepSeconds;
 const APPEARANCE_IDS = new Set(Object.keys(AUTHORED_APPEARANCES.appearances));
 const PROJECTILE_IDS = new Set(Object.keys(AUTHORED_PROJECTILES));
+const MIASMA_CAP = AUTHORED_ENCOUNTER_DATA.encounters["miasma"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 const MAX_MINIONS = AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 
 const ENEMY_FILES: Record<string, unknown> = Object.fromEntries(
@@ -71,7 +72,12 @@ const CLAIMS: readonly Claim[] = [
     // validated together and this file must appear in the result.
     validate: (_value, path) => {
       const id = /\/([a-z0-9-]+)\.json$/.exec(path)?.[1] ?? "";
-      const loaded = validateArchetypes({ archetypes: ENEMY_FILES }, PROJECTILE_IDS, MAX_MINIONS);
+      // Each encounter's monsters load under that encounter's own minion cap.
+      const isMiasma = id.startsWith("miasma-");
+      const group = Object.fromEntries(
+        Object.entries(ENEMY_FILES).filter(([key]) => key.startsWith("miasma-") === isMiasma),
+      );
+      const loaded = validateArchetypes({ archetypes: group }, PROJECTILE_IDS, isMiasma ? MIASMA_CAP : MAX_MINIONS);
       if (!(id in loaded)) throw new RangeError(`${id} was not loaded`);
     },
   },

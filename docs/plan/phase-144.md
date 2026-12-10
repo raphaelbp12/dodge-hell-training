@@ -1,6 +1,6 @@
 # Phase 144: Patience Encounter Data And Acceptance
 
-> Step prompts and execution records for phase 144 of [plan V47](../plan-v46.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 144.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-144.md` and replace the plan's step lines with one-sentence outcomes.
+> Step prompts and execution records for phase 144 of [plan V47](../plan-v47.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 144.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-144.md` and replace the plan's step lines with one-sentence outcomes.
 
 Every value comes from [the owned Patience value sheet](../patience-encounter.md). Do not consult another source or add encounter-external behaviour.
 
