@@ -709,6 +709,29 @@ Rules for this register:
 
 **Fidelity gap this leaves.** A shot damages only once but remains visible until range expiry instead of vanishing on impact.
 
+### D72 - Load A Video Extraction Into The Tagger
+
+**What.** Turn the report of plan V52's video tool into a study file, so a person can check and correct its volleys over the footage in the tagger and export them as monster data.
+
+**Why deferred.** The user chose a standalone report (plan V52, DC-V52-4) whose uncertain results are marked rather than corrected (DC-V52-8).
+
+**Blocked on.** A completed plan V52, and a report whose errors are worth correcting by hand.
+
+**Fidelity gap this leaves.** None to gameplay. Extraction errors stay in the report, and moving a measured value into the game remains manual.
+
+### D73 - Apply Plan V52's Phase-3 Footage Measurements To The Killer Bee Queen
+
+**What.** Change the Queen's game data to match what plan V52's video tool and the user measured in phase 3 of the recorded fight (video `TFclwuPtC94`, 340.833-358.833 s), with a new rules version and a rules-fingerprint update:
+
+- **White bomb timing and reach.** `white-bomb-v1`, used by `white-bomb-compass-ring`, is authored with `travelSeconds: 0.6` and `rangeTiles: 1.8`, both trainer-authored. In the footage the throw at 351.233 s explodes 1.60 s later: the trails are last visible at +1.57 s and every trail bursts in the frame at +1.60 s, about 4-5 tiles from the Queen. In the other five throws of the window, tracking loses the trails 1.1-1.5 s after the throw and 3.5-4.8 tiles out, which fits the same explosion time. Only one throw was checked frame by frame.
+- **Bee shot burst shape.** `bee-shot-burst-occasional` is authored as one shot per arm of a 4-arm ring. In the footage each of the four arms fires three `bee-shot` sprites side by side, which spread apart as they fly (frames 10361-10379, 345.37-345.97 s). In frame 10361 the three shots of one arm are about 7-8 degrees apart as seen from the Queen; this is one rough measurement from screen positions. This overlaps D25, which asks for a re-tag of the same attack.
+
+**Why deferred.** Plan V52 builds a measuring tool and does not change gameplay. The user asked on 2026-12-10 for these findings to be recorded and applied later.
+
+**Blocked on.** A plan that changes the Queen's data, ideally after plan V52's phase 153 measures the other phases, so that one rules version carries all the changes. The white bomb change should be confirmed on more than one throw first.
+
+**Fidelity gap this leaves.** In the trainer, phase 3's white bombs explode after 0.6 s at 1.8 tiles instead of about 1.6 s at about 4-5 tiles, and each bee arm is one shot instead of three. Not part of this item: measured bullet speeds are about 5% below the catalog for every family, with an unknown cause that may be the tool's scale or timing rather than the game; and the study's white-bomb mark at 357.567 s is about 5 frames before the footage shows the bomb. Neither is a confirmed data change.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.
