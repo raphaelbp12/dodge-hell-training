@@ -12,7 +12,7 @@ Sick, Silenced and Drought remain until death. Sick disables regeneration under 
 
 Raw distance values use `64 px = 1 tile`; raw timings use 60 steps per second. Application coordinates have x east, y south, and headings clockwise: 0 east, 90 south, 180 west, 270 north. All final angles below use that convention.
 
-Use `tuningSource: "encounter-sheet"` and projectile source `docs/patience-encounter.md v1`. Authored placeholders are disclosed below and are not extracted collision geometry.
+Use `tuningSource: "encounter-sheet"` and projectile source `docs/patience-encounter.md v1 (owner decisions 2026-12-10)`. Authored placeholders are disclosed below and are not extracted collision geometry.
 
 ## 2. Arena, Player And Primary
 
@@ -26,7 +26,7 @@ The 77 x 77-tile containing room is not the playable arena. The closed, inward-f
 
 The King has no attacks, health, contact damage, contact conditions, player blocking or weapon-damage reaction. Its body is an authored 2 x 2-tile beveled octagon.
 
-Encounter id: `patience`. Display name: `Shatters: Patience`. Rules version: `patience-paladin-v1`. Opening minions: 116 turrets + 4 Shades = 120; `maxConcurrentMinions: 120`.
+Encounter id: `patience`. Display name: `Shatters: Patience`. Rules version: `patience-paladin-v2` (bumped from v1 by the 2026-12-10 owner decisions below). Opening minions: 116 turrets + 4 Shades = 120; `maxConcurrentMinions: 120`.
 
 Spawn the King at time zero. Spawn turrets in bottom, left, right, top order using the exact order within each group below, then Shades in lower-left, lower-right, upper-left, upper-right order. All opening clocks start at time zero.
 
@@ -139,18 +139,20 @@ Return rules:
 
 All projectiles use linear motion, `expiration: "lifetime-only"`, no tile collision and persistent `hitPolicy: "once-per-shard"`. Every shot remains after its accepted hit and cannot damage the player again. No destroy-on-hit or boundary-despawn path is added.
 
-Current Paladin HP/defence/regeneration/condition rules remain unchanged. Normalize the raw 900-HP damage scale with `damageHp = rawDamage * 775 / 900`.
+Current Paladin HP/defence/regeneration/condition rules remain unchanged. Projectile damage values are real and unscaled (owner decision 2026-12-10, replacing the earlier `rawDamage * 775 / 900` normalization): `damageHp` is the raw value. Every Patience projectile is armour-piercing (`armorPiercing: true`) and has range 36 tiles.
 
-| Projectile | Raw damage | Authored normalized `damageHp` before defence/rounding | Speed | Range | Conditions/rules |
+| Projectile | Raw damage | Authored `damageHp` (real value) | Speed | Range | Conditions/rules |
 | --- | ---: | ---: | ---: | --- | --- |
-| `patience-turret-red` | 20 | 17.222222... | catalog base 2; attack selects 2/3/5 tiles/s | 77 tiles | not armour-piercing; apply Bleeding after direct damage |
-| `patience-turret-blue` | 45 | 38.75 | catalog base 2; attack selects 2/3/5 tiles/s | 77 tiles | not armour-piercing; no condition |
-| `patience-shade-red` | 50 | 43.055555... | 4 tiles/s | 17 tiles (4.25 s) | not armour-piercing; apply Cursed for 3 s after direct damage |
-| `patience-shade-blue` | 70 | 60.277777... | 4 tiles/s | 20 tiles (5 s) | **armour-piercing**; no condition |
+| `patience-turret-red` | 20 | 20 | catalog base 2; attack selects 2/3/5 tiles/s | 36 tiles | armour-piercing; apply Bleeding after direct damage |
+| `patience-turret-blue` | 45 | 45 | catalog base 2; attack selects 2/3/5 tiles/s | 36 tiles | armour-piercing; no condition |
+| `patience-shade-red` | 20 | 20 | 4 tiles/s | 36 tiles (9 s) | armour-piercing; apply Cursed for 3 s after direct damage |
+| `patience-shade-blue` | 45 | 45 | 4 tiles/s | 36 tiles (9 s) | armour-piercing; no condition |
 
 A turret attack authors exactly one of singular `projectile` or plural `projectileChoices`. When `speedChoicesTilesPerSecond` is present, its selected value overrides each chosen projectile's catalog speed for that attack. The turret catalog base speed 2 is therefore fallback data only and is never used by the Patience attack. Without speed choices, the selected projectile's catalog speed applies. Applied HP loss is calculated afterward by the current defence/Curse/rounding rules and is not the table's authored `damageHp`.
 
-Turret range 77 tiles is an approved runtime-bound adaptation of the raw 100,000-step lifetime. It covers the containing room and does not intentionally shorten an in-arena trajectory. The longest resulting turret lifetime is `77/2 = 38.5 s`.
+Range 36 tiles (owner decision 2026-12-10, replacing 77) is an approved runtime-bound adaptation of the raw 100,000-step lifetime and also applies to the Shade projectiles. The longest resulting turret lifetime is `36/2 = 18 s`; a Shade shot lives `36/4 = 9 s`, longer than the 6 s ring cooldown, so two rings of a colour can overlap and the derived Shade bound is 64 per Shade.
+
+Owner decisions 2026-12-10 (authoritative over any earlier text here): real damage values (blue 45, red 20, no 775/900 scale); range 36; all turret projectiles ignore defence; the Shades use the same projectile values. Kept smaller choices: Shade speed stays 4; the red Shade keeps Cursed 3 s and does not gain Bleeding; the blue Shade stays unconditioned. Open question for the owner: the red Shade keeps Cursed with damage 20 although the decision table does not mention a Shade condition; confirm or remove.
 
 Use simple project-owned appearances. Turret projectile bodies are authored 0.6 x 0.6-tile beveled octagons. Shade projectile bodies are authored 0.8 x 0.8-tile beveled octagons. No image assets or new art system are added.
 
@@ -169,17 +171,17 @@ Do not add abilities, potions, purification, a phase timer or condition removal.
 
 ## 8. Bleeding Damage Over Time
 
-Add `bleeding` as an active condition with label `Bleeding` and description `Deals its authored damage once per 60 effect updates; does not stack.` Author its projectile application as `{ key: "bleeding", seconds: 3, tickDamageHp: 17.222222... }`. `conditionSeconds.bleeding` is the canonical remaining duration for ticking, visibility and `hasCondition`; separate Bleeding state stores only `updatesProcessed` and the applied `tickDamageHp`, so the two duration representations cannot diverge.
+Add `bleeding` as an active condition with label `Bleeding` and description `Deals its authored damage once per 60 effect updates; does not stack.` Author its projectile application as `{ key: "bleeding", seconds: 3, tickDamageHp: 20 }`. `conditionSeconds.bleeding` is the canonical remaining duration for ticking, visibility and `hasCondition`; separate Bleeding state stores only `updatesProcessed` and the applied `tickDamageHp`, so the two duration representations cannot diverge.
 
 On a red turret's accepted hit:
 
-1. Resolve and apply the direct 17.222222... HP damage under current player rules.
+1. Resolve and apply the direct 20 HP damage (armour-piercing) under current player rules.
 2. Apply/refresh Bleeding.
 3. Keep the projectile alive but permanently ineligible to hit again through `once-per-shard`.
 
 Bleeding rules:
 
-- Raw tick damage 20 is normalized to authored `tickDamageHp = 17.222222...` before defence/rounding.
+- The authored `tickDamageHp` is the real raw tick damage 20 (no scale); the tick still passes through defence and rounding.
 - No immediate tick occurs on application. Initialize `updatesProcessed` to 0 and increment it once per fixed effect update.
 - Tick whenever the incremented count modulo 60 is 59. An unrefreshed application therefore ticks at updates 59, 119 and 179: `59/60`, `119/60`, `179/60` seconds.
 - Remaining duration, not the absolute update count, governs expiry. An unrefreshed application expires on update 180 after exactly three ticks.
@@ -198,8 +200,8 @@ Use one fixed-step condition update path; do not create extra projectiles to imi
 - Practice orbiters and their moving-anchor behaviour are omitted; Shades chase the player.
 - The playable arena is the measured/inferred 30 x 30-tile turret perimeter, not the 77 x 77 containing room.
 - Blocker-tile player collision/wall sliding and tile-driven bullet despawn are omitted. Square arena containment and range expiry are the trainer boundaries.
-- Turret bullets use 77-tile range instead of 100,000-step lifetime.
-- Current Paladin rules and 775/900 normalization replace an encounter-specific 900-HP profile.
+- Turret and Shade bullets use 36-tile range instead of 100,000-step lifetime (owner decision 2026-12-10).
+- Current Paladin rules replace an encounter-specific 900-HP profile; projectile damage values are real and unscaled (owner decision 2026-12-10).
 - All shots use persistent once-per-shard hits, including blue shots.
 - Entity/projectile body dimensions and simple appearances are authored placeholders; exact origins and collision masks were not extracted.
 - Cosmetic animation, fog/visibility, music, start markers, exits, goals, camera events and external progression are omitted.
@@ -222,7 +224,7 @@ The same seed and input sequence reproduce the same run. Preserve turret draw or
 - Exact room audit: 116 turrets in four groups of 29, four Shades, and 12 excluded practice orbiters.
 - Turret decisions: step 26 every 26; 1/12 success; emission 12 steps later; colour then speed at emission.
 - Shade rings: blue first at step 110 and red first at step 290, each colour every 360 steps; combined alternation every 180 steps, with 16 arms. Movement lead-in 360 and 300/194/110 cycle of 604 steps.
-- Raw player scale: 900 HP; final values use the approved 775/900 conversion.
+- Raw player scale: 900 HP; final damage values are the real values, unscaled (owner decision 2026-12-10).
 - Effective playable perimeter: centre-relative +/-15 tiles; the containing room is not used as arena size.
 - Independent checks corrected stale counts and distinguished derived timings from per-instance authored values.
 - Raw layer parsing established that blocker terrain exists; its omission is an explicit approved adaptation, not a claim that no terrain existed.
@@ -236,8 +238,8 @@ A completed encounter must demonstrate:
 - Permanent Sick/Silenced/Drought until death with no regeneration while Sick.
 - Turret decisions/emissions at the exact probabilistic cadence, including colour-then-speed draws at emission.
 - All 116 turrets firing inward on their fixed headings.
-- Alternating 16-arm Shade rings at steps 110 and 290, then every 180 combined steps, with blue armour-piercing and red Cursing.
+- Alternating 16-arm Shade rings at steps 110 and 290, then every 180 combined steps, with every shot armour-piercing and the red ring Cursing.
 - Shade movement at steps 360/660/854/964 and exact home return without ring-clock resets.
-- All four authored normalized `damageHp` profiles before defence/rounding, with applied HP loss tested through current Paladin rules, plus the complete non-stacking Bleeding contract (three ticks before any refresh).
-- Persistent once-per-shard hits, 77-tile turret range and derived runtime bounds.
+- All four authored real `damageHp` profiles (all armour-piercing), with applied HP loss tested through current Paladin rules, plus the complete non-stacking Bleeding contract (three ticks before any refresh).
+- Persistent once-per-shard hits, 36-tile turret and Shade range and derived runtime bounds.
 - Endless elapsed-time results and unchanged existing encounters.

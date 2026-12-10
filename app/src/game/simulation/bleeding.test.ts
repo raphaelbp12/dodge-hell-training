@@ -15,9 +15,9 @@ import { advanceSimulation, createSimulation } from "./simulation";
 
 const idle = { north: false, south: false, east: false, west: false } as const;
 const stepSeconds = ENCOUNTER_CONFIG.simulation.fixedStepSeconds;
-const TICK_RAW = (20 * 775) / 900;
+const TICK_RAW = 20;
 const BLEED: ConditionApplication = { key: "bleeding", seconds: 3, tickDamageHp: TICK_RAW };
-// The Paladin's total defence is 32, so 17.22 falls back to the 10% floor and rounds up to 2.
+// The Paladin's total defence is 32, so 20 falls back to the 10% floor and rounds up to 2.
 const TICK_HP = 2;
 
 // Every enemy is suppressed so only the condition rules are observed.
@@ -174,10 +174,10 @@ test("ticks use the current defence, Exposed and Cursed", () => {
     return run(state, 59)[59];
   };
   expect(damageFor([])).toBe(2);
-  expect(damageFor([{ key: "armorBroken", seconds: 5 }])).toBe(18);
-  expect(damageFor([{ key: "exposed", seconds: 5 }])).toBe(6);
+  expect(damageFor([{ key: "armorBroken", seconds: 5 }])).toBe(20);
+  expect(damageFor([{ key: "exposed", seconds: 5 }])).toBe(8);
   expect(damageFor([{ key: "cursed", seconds: 5 }])).toBe(3);
-  expect(damageFor([{ key: "armorBroken", seconds: 5 }, { key: "cursed", seconds: 5 }])).toBe(22);
+  expect(damageFor([{ key: "armorBroken", seconds: 5 }, { key: "cursed", seconds: 5 }])).toBe(25);
 });
 
 test("a tick large enough to matter starts the in-combat regeneration timer", () => {

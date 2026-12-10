@@ -624,44 +624,44 @@
       "detonationRadiusTiles": 2
     },
     "patience-turret-red": {
-      "source": "docs/patience-encounter.md v1",
-      "damageHp": 17.22222222222222,
+      "source": "docs/patience-encounter.md v1 (owner decisions 2026-12-10)",
+      "damageHp": 20,
       "speedTilesPerSecond": 2,
-      "armorPiercing": false,
-      "conditions": [{ "key": "bleeding", "seconds": 3, "tickDamageHp": 17.22222222222222 }],
+      "armorPiercing": true,
+      "conditions": [{ "key": "bleeding", "seconds": 3, "tickDamageHp": 20 }],
       "body": { "shape": "beveled-octagon", "widthTiles": 0.6, "heightTiles": 0.6 },
       "appearance": "patience-turret-red",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 77 }
+      "motion": { "kind": "linear", "rangeTiles": 36 }
     },
     "patience-turret-blue": {
-      "source": "docs/patience-encounter.md v1",
-      "damageHp": 38.75,
+      "source": "docs/patience-encounter.md v1 (owner decisions 2026-12-10)",
+      "damageHp": 45,
       "speedTilesPerSecond": 2,
-      "armorPiercing": false,
+      "armorPiercing": true,
       "conditions": [],
       "body": { "shape": "beveled-octagon", "widthTiles": 0.6, "heightTiles": 0.6 },
       "appearance": "patience-turret-blue",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 77 }
+      "motion": { "kind": "linear", "rangeTiles": 36 }
     },
     "patience-shade-red": {
-      "source": "docs/patience-encounter.md v1",
-      "damageHp": 43.05555555555556,
+      "source": "docs/patience-encounter.md v1 (owner decisions 2026-12-10)",
+      "damageHp": 20,
       "speedTilesPerSecond": 4,
-      "armorPiercing": false,
+      "armorPiercing": true,
       "conditions": [{ "key": "cursed", "seconds": 3 }],
       "body": { "shape": "beveled-octagon", "widthTiles": 0.8, "heightTiles": 0.8 },
       "appearance": "patience-shade-red",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 17 }
+      "motion": { "kind": "linear", "rangeTiles": 36 }
     },
     "patience-shade-blue": {
-      "source": "docs/patience-encounter.md v1",
-      "damageHp": 60.27777777777778,
+      "source": "docs/patience-encounter.md v1 (owner decisions 2026-12-10)",
+      "damageHp": 45,
       "speedTilesPerSecond": 4,
       "armorPiercing": true,
       "conditions": [],
@@ -669,7 +669,7 @@
       "appearance": "patience-shade-blue",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 20 }
+      "motion": { "kind": "linear", "rangeTiles": 36 }
     }
   }
 }

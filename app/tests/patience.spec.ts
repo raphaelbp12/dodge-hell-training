@@ -132,7 +132,7 @@ test("Patience's shots stay within the runtime contract, and the fight stays ela
       const speed = Math.hypot(shard.velocityTilesPerSecond.x, shard.velocityTilesPerSecond.y);
       if (shard.projectileId.startsWith("patience-turret-")) {
         sawTurretShot = true;
-        // Selected speed and the 77-tile range give the lifetime; the catalog speed 2 is never forced.
+        // Selected speed and the 36-tile range give the lifetime; the catalog speed 2 is never forced.
         expect(speedChoices.some((choice) => Math.abs(choice - speed) < 1e-6)).toBe(true);
         expect(shard.lifetimeSeconds).toBeCloseTo(turretRange / speed, 6);
       } else if (shard.projectileId.startsWith("patience-shade-")) {

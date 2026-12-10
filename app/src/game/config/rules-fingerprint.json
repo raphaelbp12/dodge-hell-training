@@ -16,7 +16,7 @@
     "sha256": "371962145c4e2a63e6d4f9d64db4438b599b3e19c5f540ce000689f900c9f692"
   },
   "patience": {
-    "rulesVersion": "patience-paladin-v1",
-    "sha256": "bf7c9004fdaf08033f7ffeee982f8752b22ab05b908ed18c08074d268e9ea0a7"
+    "rulesVersion": "patience-paladin-v2",
+    "sha256": "8f4f07132a321edaec9f66b2d6af606fd41c55df1906feabb0b9d7ef5fbdbb07"
   }
 }

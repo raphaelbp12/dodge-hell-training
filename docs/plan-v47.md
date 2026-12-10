@@ -35,8 +35,8 @@ Stated as a delta against the current game:
 - Add a self-timed `chase-return-cycle` movement with a distinct lead-in, player-only chase, timed return home, snap and stop. Do not use subphases or reset Shade attack clocks.
 - Reuse two ordinary 16-arm ring attacks for alternating blue/red Shade volleys. Blue Shade shots are armour-piercing; red Shade shots apply Cursed.
 - Practice orbiters and their movement are omitted; Shades chase only the player.
-- Blocker-tile player collision/wall sliding and projectile tile despawn are omitted. The player is contained by the 30 x 30 arena; turret shots use an approved 77-tile range cap.
-- Keep current Paladin rules and normalize the raw 900-HP damage scale with `raw * 775 / 900`. All shots retain persistent once-per-shard hits.
+- Blocker-tile player collision/wall sliding and projectile tile despawn are omitted. The player is contained by the 30 x 30 arena; turret and Shade shots use an approved 36-tile range cap (owner decision 2026-12-10, replacing 77).
+- Keep current Paladin rules. Projectile damage values are real, with no 775/900 scale (owner decision 2026-12-10); all Patience projectiles are armour-piercing. All shots retain persistent once-per-shard hits.
 - Add generic `encounter-sheet` provenance. No external fidelity claim, tagger controls, new art system or generalized extraction framework is included.
 
 ## Recorded User Decisions - 2026-12-09
@@ -48,9 +48,9 @@ Stated as a delta against the current game:
 - **DC-V47-5. Player-only chase.** Omit all 12 practice orbiters and their moving-anchor system. Shades chase only the player. (Question 13a, superseding question 3a.)
 - **DC-V47-6. No blocker-tile system.** Omit player tile blocking/wall sliding and bullet tile despawn. Use square arena containment and ordinary range expiry. (Questions 4b and 10a.)
 - **DC-V47-7. Playable arena is 30 x 30.** Use `halfWidthTiles: 15`, based on the closed inward-facing turret perimeter, not the 77 x 77 containing room. Player spawn is `(0.5,8.25)`. (Spatial review.)
-- **DC-V47-8. Existing Paladin rules.** Normalize direct and bleed damage with `raw * 775 / 900`; do not add a 900-HP encounter profile. (Question 7a.)
+- **DC-V47-8. Existing Paladin rules.** Use real, unscaled direct and bleed damage (blue 45, red 20, Bleeding tick 20; owner decision 2026-12-10, replacing the 775/900 scale); do not add a 900-HP encounter profile. (Question 7a.)
 - **DC-V47-9. Persistent shots.** Every projectile uses existing `once-per-shard`; no blue-shot destroy-on-hit or other collision despawn is added. (Question 7a.)
-- **DC-V47-10. Bounded turret range.** Use 77 tiles instead of the raw 100,000-step lifetime to preserve in-room trajectories while deriving finite runtime bounds. (Question 8a.)
+- **DC-V47-10. Bounded turret range.** Use 36 tiles (owner decision 2026-12-10, replacing 77) instead of the raw 100,000-step lifetime to preserve in-room trajectories while deriving finite runtime bounds. (Question 8a.)
 - **DC-V47-11. Exact probabilistic contract.** First decision step 26 and every 26; success chance 1/12; emission 12 steps later; colour then speed drawn only at emission. (Extraction and independent audit.)
 - **DC-V47-12. Reuse fixed rings for alternation.** Blue starts at step 110 and red at 290; each repeats every 360 steps, producing a combined 180-step alternation without a new pattern. (Extracted behaviour.)
 - **DC-V47-13. Movement is independent of attacks.** One compound movement kind holds/chases/returns/stops on the existing clock while top-level Shade ring clocks remain untouched. (Architecture review.)

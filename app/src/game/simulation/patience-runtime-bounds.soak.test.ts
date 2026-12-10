@@ -26,9 +26,9 @@ const STRAFE: readonly SimulationInput[] = [
   { north: false, south: false, east: false, west: true },
   { north: true, south: false, east: false, west: false },
 ];
-/** Every turret may keep 90 shots alive (38.5 s at 26 steps each, plus the pending one) and every Shade 32. */
-const TURRET_BOUND = 90;
-const SHADE_BOUND = 32;
+/** Every turret may keep 43 shots alive (18 s at 26 steps each, plus the pending one) and every Shade 64 (two overlapping 16-arm rings of each colour). */
+const TURRET_BOUND = 43;
+const SHADE_BOUND = 64;
 const OWN_BOUND = 116 * TURRET_BOUND + 4 * SHADE_BOUND;
 /** The serialized size at the end may exceed the early maximum by this factor (plan V22 A25). */
 const SIZE_GROWTH_FACTOR = 1.1;
@@ -96,8 +96,8 @@ test("the derived per-archetype bounds are the ones the soak asserts", () => {
 
 test("every turret attempt succeeding for 90 simulated seconds stays inside the derived bounds and settles", () => {
   const { sizes, peak, peakTurret } = soak(allSuccess(), 90, "patience all-success");
-  // Worst-case fire really does reach the long-lived regime: the 77-tile shots at speed 2 live 38.5 s.
-  expect(peakTurret).toBeGreaterThan(40);
+  // Worst-case fire really does reach the long-lived regime: the 36-tile shots at speed 2 live 18 s.
+  expect(peakTurret).toBeGreaterThan(20);
   expect(peak).toBeGreaterThan(3000);
   // Once the longest lifetime has passed, state size is steady.
   const early = Math.max(...sizes.filter((s) => s.second >= 50 && s.second <= 60).map((s) => s.size));

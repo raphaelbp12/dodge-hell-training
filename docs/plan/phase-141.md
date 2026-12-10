@@ -76,7 +76,7 @@ Extend `config/encounter/bounds.ts` for the new cadence and variant forms:
 - Use the longest lifetime across every projectile choice and every selectable speed.
 - Include emitted shots within that lifetime and the bounded pending emission; do not derive a bound from mean probability.
 - Preserve existing fixed/list/marked bounds and current conservative primary/minion aggregation.
-- Add focused tests proving the longest lifetime comes from speed 2 when turret range is 77 and that every existing encounter's derived bound is unchanged when the new fields are absent.
+- Add focused tests proving the longest lifetime comes from speed 2 when turret range is 36 (77 before the 2026-12-10 owner decision) and that every existing encounter's derived bound is unchanged when the new fields are absent.
 
 Do not add a global runtime cap that silently deletes live projectiles. The bound is a testable derived contract, not encounter-specific cleanup logic.
 

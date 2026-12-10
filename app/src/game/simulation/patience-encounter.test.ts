@@ -171,7 +171,7 @@ test("turret decisions at step 26 every 26 draw once each; emission 12 steps lat
   for (const turret of pendingAt) expect(turret.attackClocks[0].pendingEmissionSeconds).toBeCloseTo(38 / 60, 12);
 });
 
-test("the shipped fire matches the replayed draw sequence exactly, with inward headings and range 77", () => {
+test("the shipped fire matches the replayed draw sequence exactly, with inward headings and range 36", () => {
   const rounds = 40;
   const state = start(11);
   const initial = state.randomSeed;
@@ -209,8 +209,8 @@ test("the shipped fire matches the replayed draw sequence exactly, with inward h
     sameBearing(bearing(shard.velocityTilesPerSecond), TURRET_HEADINGS[turret]);
     const pos = shard.positionTiles;
     expect(pos.x * shard.velocityTilesPerSecond.x + pos.y * shard.velocityTilesPerSecond.y).toBeLessThan(0);
-    // The selected speed sets the range-derived lifetime: 77 tiles / speed, never the catalog speed 2.
-    expect(shard.lifetimeSeconds).toBeCloseTo(77 / speedOf(shard), 9);
+    // The selected speed sets the range-derived lifetime: 36 tiles / speed, never the catalog speed 2.
+    expect(shard.lifetimeSeconds).toBeCloseTo(36 / speedOf(shard), 9);
     expect(shard.damageHp).toBe(projectileOf(CONFIG, shard.projectileId).damageHp);
   }
 });
@@ -244,7 +244,7 @@ test("Shade rings: 16-arm blue at 110 and red at 290, each every 360, alternatin
   for (const { step, shard } of rings.filter((r) => r.step === 110 || r.step === 290)) {
     const blue = shard.projectileId === "patience-shade-blue";
     expect(speedOf(shard)).toBeCloseTo(4, 9);
-    expect(shard.lifetimeSeconds).toBeCloseTo(blue ? 5 : 4.25, 9);
+    expect(shard.lifetimeSeconds).toBeCloseTo(9, 9);
     expect(shard.damageHp).toBe(projectileOf(CONFIG, shard.projectileId).damageHp);
     expect(step).toBe(blue ? 110 : 290);
   }
@@ -258,9 +258,9 @@ test("Shade rings: 16-arm blue at 110 and red at 290, each every 360, alternatin
     expect(arms).toHaveLength(16);
     arms.forEach((arm, index) => expect(arm).toBeCloseTo(22.5 * index, 6));
   }
-  // The blue ring pierces armour and the red one Curses (sheet section 6).
+  // Both rings pierce armour (owner decision 2026-12-10) and the red one Curses (sheet section 6).
   expect(projectileOf(CONFIG, "patience-shade-blue").armorPiercing).toBe(true);
-  expect(projectileOf(CONFIG, "patience-shade-red").armorPiercing).toBe(false);
+  expect(projectileOf(CONFIG, "patience-shade-red").armorPiercing).toBe(true);
   expect(projectileOf(CONFIG, "patience-shade-red").conditions).toEqual([{ key: "cursed", seconds: 3 }]);
 });
 
@@ -421,10 +421,10 @@ function untilHit(state: Sim, limit = 5) {
 }
 
 test.each([
-  ["patience-turret-red", 17.22222222222222, 2],
-  ["patience-turret-blue", 38.75, 7],
-  ["patience-shade-red", 43.05555555555556, 12],
-  ["patience-shade-blue", 60.27777777777778, 61],
+  ["patience-turret-red", 20, 20],
+  ["patience-turret-blue", 45, 45],
+  ["patience-shade-red", 20, 20],
+  ["patience-shade-blue", 45, 45],
 ] as const)("%s deals its normalized damage through the existing defence formula", (id, damage, loss) => {
   const state = start(1, false, SILENT);
   const spec = projectileOf(CONFIG, id);
@@ -433,7 +433,7 @@ test.each([
   const { hits } = untilHit(state);
   expect(hits).toHaveLength(1);
   expect(hits[0].damageHp).toBe(loss);
-  expect(hits[0].damageHp).toBe(calculateDamageHp(damage, spec.armorPiercing ? 0 : DEFENSE));
+  expect(hits[0].damageHp).toBe(calculateDamageHp(damage, 0));
   expect(state.player.healthHp).toBe(PALADIN_STATS.healthHp - loss);
   expect(state.hitsTaken).toBe(1);
 });
@@ -447,16 +447,16 @@ test("a red Shade hit Curses for 3 s and the Curse raises a later hit by 25% bef
   const before = state.player.healthHp;
   shootPlayer(state, "patience-turret-blue");
   const { hits } = untilHit(state);
-  // (38.75 - 32) * 1.25 = 8.4375, rounded up to 9; uncursed it was 7.
-  expect(hits[0].damageHp).toBe(9);
-  expect(before - state.player.healthHp).toBe(9);
+  // 45 ignores defence: 45 * 1.25 = 56.25, rounded up to 57; uncursed it was 45.
+  expect(hits[0].damageHp).toBe(57);
+  expect(before - state.player.healthHp).toBe(57);
 });
 
-test("a blue Shade shot ignores defence while a blue turret shot of the same raw size would not", () => {
+test("every Patience shot ignores defence: the same 45 would lose 14 HP through the defence formula", () => {
   const pierce = start(1, false);
   shootPlayer(pierce, "patience-shade-blue");
-  expect(untilHit(pierce).hits[0].damageHp).toBe(Math.ceil(60.27777777777778));
-  expect(calculateDamageHp(60.27777777777778, DEFENSE)).toBe(29);
+  expect(untilHit(pierce).hits[0].damageHp).toBe(45);
+  expect(calculateDamageHp(45, DEFENSE)).toBe(13);
 });
 
 test("a shard stays alive after its hit and cannot damage the player again", () => {
@@ -481,9 +481,9 @@ test("a red turret hit applies Bleeding: ticks at +59, +119, +179 for 2 HP, no s
   const { step: hitStep } = untilHit(state);
   expect(hasCondition(state.player, "bleeding")).toBe(true);
   expect(state.player.conditionSeconds.bleeding).toBe(3);
-  expect(state.player.bleeding).toEqual({ updatesProcessed: 0, tickDamageHp: 17.22222222222222 });
+  expect(state.player.bleeding).toEqual({ updatesProcessed: 0, tickDamageHp: 20 });
   const direct = PALADIN_STATS.healthHp - state.player.healthHp;
-  expect(direct).toBe(2);
+  expect(direct).toBe(20);
   const losses: number[] = [];
   const hitsBefore = state.hitsTaken;
   for (let i = 1; i <= 200; i++) {
@@ -519,7 +519,7 @@ test("a second red hit refreshes only the duration: the tick phase continues to 
   run(1);
   expect(state.hitsTaken).toBe(2);
   expect(state.player.conditionSeconds.bleeding).toBe(3);
-  expect(state.player.bleeding?.tickDamageHp).toBe(17.22222222222222);
+  expect(state.player.bleeding?.tickDamageHp).toBe(20);
   run(300);
   // Hit at update 0, refreshed at update 100: ticks 59, 119, 179, 239; expiry 180 updates after the refresh.
   expect(ticks).toEqual([59, 119, 179, 239]);
@@ -558,32 +558,32 @@ test("the attempt is endless: it runs past 30 s with no clear, and a death repor
   expect(ended).not.toBeNull();
   expect(ended?.outcome).toBe("death");
   expect(ended?.elapsedSeconds).toBe(session.simulation.ticksElapsed * STEP);
-  expect(ended?.rulesVersion).toBe("patience-paladin-v1");
+  expect(ended?.rulesVersion).toBe("patience-paladin-v2");
   expect(Object.keys(ended ?? {}).sort()).toEqual(["attemptId", "elapsedSeconds", "hitsTaken", "outcome", "rulesVersion"]);
 });
 
 test("the derived bounds hold the worst case: every attempt succeeding and the longest lifetime", () => {
   const turret = CONFIG.archetypes["patience-turret"];
   const shade = CONFIG.archetypes["patience-shade"];
-  // 77 / 2 = 38.5 s at the slowest selected speed, one emission per 26 steps, plus the pending one.
-  expect(attackShardBound(CONFIG, turret.phases[0].attacks[0])).toBe(Math.ceil(38.5 / (26 / 60)) + 1);
-  expect(liveShardBoundPerEnemy(CONFIG, turret)).toBe(90);
-  // 16 arms per ring; a 360-step cooldown outlives both 5 s and 4.25 s lifetimes, so one volley each.
-  expect(attackShardBound(CONFIG, shade.phases[0].attacks[0])).toBe(16);
-  expect(attackShardBound(CONFIG, shade.phases[0].attacks[1])).toBe(16);
-  expect(liveShardBoundPerEnemy(CONFIG, shade)).toBe(32);
+  // 36 / 2 = 18 s at the slowest selected speed, one emission per 26 steps, plus the pending one.
+  expect(attackShardBound(CONFIG, turret.phases[0].attacks[0])).toBe(Math.ceil(18 / (26 / 60)) + 1);
+  expect(liveShardBoundPerEnemy(CONFIG, turret)).toBe(43);
+  // 16 arms per ring; the 9 s lifetime outlives the 6 s cooldown, so two volleys of each ring can overlap.
+  expect(attackShardBound(CONFIG, shade.phases[0].attacks[0])).toBe(32);
+  expect(attackShardBound(CONFIG, shade.phases[0].attacks[1])).toBe(32);
+  expect(liveShardBoundPerEnemy(CONFIG, shade)).toBe(64);
   expect(liveShardBoundPerEnemy(CONFIG, CONFIG.archetypes["patience-king"])).toBe(0);
-  // Turret range 77 and Shade ranges 17 and 20 at the catalog speeds.
-  expect(bulletOf("patience-turret-red").motion).toEqual({ kind: "linear", rangeTiles: 77 });
-  expect(bulletOf("patience-shade-red").motion).toEqual({ kind: "linear", rangeTiles: 17 });
-  expect(bulletOf("patience-shade-blue").motion).toEqual({ kind: "linear", rangeTiles: 20 });
+  // Range 36 for the turret and Shade projectiles (owner decision 2026-12-10).
+  expect(bulletOf("patience-turret-red").motion).toEqual({ kind: "linear", rangeTiles: 36 });
+  expect(bulletOf("patience-shade-red").motion).toEqual({ kind: "linear", rangeTiles: 36 });
+  expect(bulletOf("patience-shade-blue").motion).toEqual({ kind: "linear", rangeTiles: 36 });
 });
 
-test("a Shade ring shard expires exactly at its lifetime: step 410 for blue (5 s), step 545 for red (4.25 s)", () => {
+test("a Shade ring shard expires exactly at its lifetime: 540 steps (9 s) after its ring, so rings overlap", () => {
   const state = start(8);
   state.player.positionTiles = { x: 0, y: 0 };
   const alive: Record<number, [number, number]> = {};
-  for (let i = 1; i <= 546; i++) {
+  for (let i = 1; i <= 830; i++) {
     tick(state);
     alive[i] = [
       state.shards.filter((s) => s.projectileId === "patience-shade-blue").length,
@@ -594,13 +594,14 @@ test("a Shade ring shard expires exactly at its lifetime: step 410 for blue (5 s
   expect(alive[110]).toEqual([64, 0]);
   expect(alive[289]).toEqual([64, 0]);
   expect(alive[290]).toEqual([64, 64]);
-  expect(alive[409]).toEqual([64, 64]);
-  expect(alive[410]).toEqual([0, 64]);
-  expect(alive[469]).toEqual([0, 64]);
-  // The next blue ring (470) is up before the red one (290 + 255 = 545) expires.
-  expect(alive[470]).toEqual([64, 64]);
-  expect(alive[544]).toEqual([64, 64]);
-  expect(alive[545]).toEqual([64, 0]);
+  // The second blue ring (470) is up while the first (110 + 540 = 650) is still alive.
+  expect(alive[469]).toEqual([64, 64]);
+  expect(alive[470]).toEqual([128, 64]);
+  expect(alive[649]).toEqual([128, 64]);
+  expect(alive[650]).toEqual([64, 128]);
+  expect(alive[829]).toEqual([64, 128]);
+  // Red ring 290 expires at 830; the third blue ring (830) arrives the same step.
+  expect(alive[830]).toEqual([128, 64]);
 });
 
 test("the same seed and inputs reproduce the run, and another seed does not", () => {
