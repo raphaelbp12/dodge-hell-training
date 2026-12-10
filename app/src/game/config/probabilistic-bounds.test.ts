@@ -95,10 +95,12 @@ describe("existing encounter bounds", () => {
     "crystal-worm": [66, 66],
     // Phase 144: the bound conservatively sums the whole shared catalog, so adding a catalog entry
     // (the Patience turret and Shade) changes it; the 2026-12-10 Patience range of 36 tiles lowered it. No existing encounter's data or behaviour changed.
-    loom: [62170, 3605860],
-    miasma: [161664, 9376512],
-    patience: [378720, 21965760],
-    "killer-bee-queen": [7446, 431868],
+    // Phase 150: the four Celestial projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
+    loom: [71010, 4118580],
+    miasma: [184648, 10709584],
+    patience: [431760, 25042080],
+    "killer-bee-queen": [12750, 739500],
+    celestial: [118608, 6879264],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);
