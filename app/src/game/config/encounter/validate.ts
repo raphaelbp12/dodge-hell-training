@@ -12,7 +12,6 @@ import { PALADIN_DERIVED_STATS, assertNonnegative } from "../stats";
 import { TELEGRAPH_COLOR_NAMES } from "../data";
 import { arenaInradiusTiles, convexBodyFitsArenaShape, transformBodyVertices } from "../../simulation/geometry";
 import { assertPositive, validateAttackSpec, validatePoint } from "./validate-attack";
-import { degreesToRadians } from "./build";
 import { validatePermanentConditions } from "../validate/projectile";
 
 export function validateEncounterConfig(config: EncounterConfig): void {
@@ -201,14 +200,13 @@ function validateMovementSpec(movement: MovementSpec): void {
     );
     if (movement.direction !== "cw" && movement.direction !== "ccw")
       throw new RangeError('orbit direction must be "cw" or "ccw"');
-    const tangentialSpeedTilesPerSecond =
-      movement.radiusTiles * degreesToRadians(movement.degreesPerSecond);
+    if (movement.startAfterSeconds !== undefined)
+      assertNonnegative(movement.startAfterSeconds, "orbitStartAfterSeconds");
     if (
-      tangentialSpeedTilesPerSecond >= PALADIN_DERIVED_STATS.speedTilesPerSecond
+      movement.initialPhaseDegrees !== undefined &&
+      !Number.isFinite(movement.initialPhaseDegrees)
     )
-      throw new RangeError(
-        "An orbit's tangential speed must stay below the Paladin's",
-      );
+      throw new RangeError("orbitInitialPhaseDegrees must be finite");
   } else if (movement.kind === "wander") {
     assertPositive(movement.speedTilesPerSecond, "speedTilesPerSecond");
     assertPositive(movement.retargetSeconds, "retargetSeconds");

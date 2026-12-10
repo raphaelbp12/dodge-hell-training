@@ -13,6 +13,7 @@ import type { DetonationEvent, SimulationState } from "../simulation/simulation"
 import type { ShardState, Vector2 } from "../models";
 import { bombExplosionFrameIndex } from "./appearance-pixels";
 import { octagonStaircaseRows } from "./arena-staircase";
+import { drawGroundHazard } from "./ground-hazard";
 import { hazardOutlinesOf } from "./terrain-art";
 import {
   createAppearanceTextures,
@@ -171,10 +172,13 @@ export class ArenaRenderer {
       centerX,
       centerY,
       (tileX, tileY) => {
-        const row = rows.find(
-          (candidate) => candidate.rowCenterTiles === tileY,
+        // A cell centred at tileY + 0.5 straddles rows tileY and tileY + 1.
+        const covering = rows.filter(
+          ({ rowCenterTiles, halfWidthTiles }) =>
+            (rowCenterTiles === tileY || rowCenterTiles === tileY + 1) &&
+            Math.abs(tileX + 0.5) <= halfWidthTiles,
         );
-        return !!row && Math.abs(tileX + 0.5) <= row.halfWidthTiles;
+        return covering.length === 2;
       },
       Math.max(
         ...rows.map((row) =>
@@ -373,8 +377,13 @@ export class ArenaRenderer {
       );
       graphics.fillStyle(color).fillPoints(points, true);
     };
+    // Ground markings first, so every body is drawn over them.
+    for (const enemy of enemies)
+      if (archetypeOf(state.config, enemy.archetypeId).drawAs === "ground-hazard")
+        drawGroundHazard(this.bodies, state, enemy, zoom);
     for (const enemy of enemies) {
       const archetype = archetypeOf(state.config, enemy.archetypeId);
+      if (archetype.drawAs) continue;
       const phase = currentPhaseOf(archetype, enemy);
       const isTelegraphing =
         state.elapsedSeconds <

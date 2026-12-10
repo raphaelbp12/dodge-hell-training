@@ -1,5 +1,4 @@
-import { PALADIN_DERIVED_STATS } from "../stats";
-import { nonnegativeNumber, positiveNumber, record, reject } from "./primitives";
+import { finiteNumber, nonnegativeNumber, positiveNumber, record, reject } from "./primitives";
 
 export type AuthoredMovement =
   | Readonly<{ kind: "chase"; speedTilesPerSecond: number }>
@@ -15,6 +14,10 @@ export type AuthoredMovement =
       degreesPerSecond: number;
       direction: "cw" | "ccw";
       approachSpeedTilesPerSecond: number;
+      /** The orbit holds its spawn position until this age; absent means it moves at once. */
+      startAfterSeconds?: number;
+      /** The bearing the orbit starts from; a per-instance placement phase replaces it. */
+      initialPhaseDegrees?: number;
     }>
   | Readonly<{
       kind: "wander";
@@ -40,11 +43,14 @@ export type AuthoredMovement =
       chaseWithinTiles: number;
     }>;
 
-const degreesToRadiansLocal = (degrees: number): number =>
-  (degrees * Math.PI) / 180;
-
 export function validateMovement(value: unknown, path: string): AuthoredMovement {
   const movement = record(value, path);
+  if (movement.kind !== "orbit") {
+    if (movement.kind !== "square-loop" && movement.startAfterSeconds !== undefined)
+      reject(`${path}.startAfterSeconds`, 'must only be present when kind is "orbit"');
+    if (movement.initialPhaseDegrees !== undefined)
+      reject(`${path}.initialPhaseDegrees`, 'must only be present when kind is "orbit"');
+  }
   if (movement.kind === "chase") {
     return Object.freeze({
       kind: "chase",
@@ -79,21 +85,28 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
     );
     if (movement.direction !== "cw" && movement.direction !== "ccw")
       reject(`${path}.direction`, 'must be "cw" or "ccw"');
-    const tangentialSpeedTilesPerSecond =
-      radiusTiles * degreesToRadiansLocal(degreesPerSecond);
-    if (
-      tangentialSpeedTilesPerSecond >= PALADIN_DERIVED_STATS.speedTilesPerSecond
-    )
-      reject(
-        `${path}`,
-        "orbit tangential speed must stay below the Paladin's",
-      );
     return Object.freeze({
       kind: "orbit",
       radiusTiles,
       degreesPerSecond,
       direction: movement.direction,
       approachSpeedTilesPerSecond,
+      ...(movement.startAfterSeconds === undefined
+        ? {}
+        : {
+            startAfterSeconds: nonnegativeNumber(
+              movement.startAfterSeconds,
+              `${path}.startAfterSeconds`,
+            ),
+          }),
+      ...(movement.initialPhaseDegrees === undefined
+        ? {}
+        : {
+            initialPhaseDegrees: finiteNumber(
+              movement.initialPhaseDegrees,
+              `${path}.initialPhaseDegrees`,
+            ),
+          }),
     });
   }
   if (movement.kind === "square-orbit") {

@@ -241,4 +241,25 @@ test.describe("live phase preview", () => {
     await expect(page.locator("canvas")).toHaveCount(1);
     await expect(page.locator("[data-phase-preview]")).toHaveCount(0);
   });
+
+  test("keeps the whole canvas inside its frame after the encounter changes", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1400, height: 1000 });
+    await page.goto(`./?seed=${NORTH_SEED}`);
+    await expect(page.locator("[data-phase-preview] canvas")).toHaveCount(1);
+    await page.getByRole("radio", { name: "Killer Bee Queen" }).check();
+    // The canvas is floored to whole pixels, so it may be under one pixel short.
+    await expect
+      .poll(() =>
+        page.locator("[data-phase-preview]").evaluate((host) => {
+          const canvas = host.querySelector("canvas");
+          if (!canvas) return Number.NaN;
+          return Math.floor(
+            host.getBoundingClientRect().height - canvas.getBoundingClientRect().height,
+          );
+        }),
+      )
+      .toBe(0);
+  });
 });
