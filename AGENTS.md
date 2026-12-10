@@ -37,7 +37,7 @@ Every turn resends the whole conversation, so context size, not output, drives c
 - Gameplay values use named constants and typed configuration with units and a documented source or user approval. Never invent ROTMG fidelity claims.
 - [The deferred register](docs/deferred-work.md) lists recognised, postponed, **unapproved** work. Do not implement anything listed there without an explicit user decision promoting it.
 - Out of scope: a backend, accounts, player attacks (allowed only for the weapon hit zone of plan V31: damage per second inside a zone, no projectiles, fire rate, abilities or stats), seal activation, touch controls, shrinking arenas and a tuning UI. A tagger control that edits only a study's typed estimates and never game data is not a tuning UI (plan V16 S47). A tagger editor that produces monster JSON for a person to apply, and that the running game never reads, is not a tuning UI (plan V18 L01).
-- `WebFetch` returns an empty document for RealmEye wiki pages. Fetch them with `curl` and a desktop user agent, then strip script/style tags and parse the rendered markup.
+- Read RealmEye wiki pages through Claude in Chrome, in the user's own browser (`claude --chrome`). `WebFetch` returns an empty document, and since 2026-12-10 `curl` receives a Cloudflare bot check. Never work around that check: if one appears in the browser, the user handles it. Without the extension, ask the user for the page's content.
 
 ## Architecture
 

@@ -120,7 +120,7 @@ test("orbit approaches the ring, then holds it and advances in the authored dire
   expect(state.enemies[0].positionTiles).not.toEqual(onRing);
 });
 
-test("rejects an orbit whose tangential speed would reach or exceed the Paladin's", () => {
+test("accepts an orbit whose tangential speed exceeds the Paladin's", () => {
   const radiusTiles = 10;
   const tooFastDegreesPerSecond =
     (PALADIN_DERIVED_STATS.speedTilesPerSecond / radiusTiles) * (180 / Math.PI) +
@@ -132,7 +132,7 @@ test("rejects an orbit whose tangential speed would reach or exceed the Paladin'
     direction: "cw",
     approachSpeedTilesPerSecond: 1,
   });
-  expect(() => validateEncounterConfig(config)).toThrow(RangeError);
+  expect(() => validateEncounterConfig(config)).not.toThrow();
   const slowEnoughDegreesPerSecond =
     ((PALADIN_DERIVED_STATS.speedTilesPerSecond - 0.1) / radiusTiles) *
     (180 / Math.PI);

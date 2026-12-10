@@ -576,8 +576,8 @@ describe("movement validation", () => {
     rejects(move(orbit({ radiusTiles: -1 })));
     rejects(move(orbit({ direction: "sideways" })));
   });
-  test("orbit tangential speed must stay below the Paladin", () => {
-    rejects(move(orbit({ radiusTiles: 100, degreesPerSecond: 360 })));
+  test("orbit tangential speed is not limited: data decides", () => {
+    accepts(move(orbit({ radiusTiles: 100, degreesPerSecond: 360 })));
     accepts(move(orbit({ radiusTiles: 0.5, degreesPerSecond: 1 })));
   });
   test("wander fields", () => {

@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { AUTHORED_ARENAS } from "../config/data";
 import {
   octagonRowHalfWidthTiles,
   octagonStaircaseRows,
@@ -19,16 +20,17 @@ describe("octagonRowHalfWidthTiles", () => {
   });
 
   test("falls by exactly one tile per row once the corner face is the binding constraint", () => {
-    const rows = [6, 7, 8, 9, 10, 11, 12, 13, 14];
+    const rows = [6, 7, 8, 9];
     const halfWidths = rows.map((row) => octagonRowHalfWidthTiles(row, nestOctagon));
     for (let index = 1; index < halfWidths.length; index++) {
       expect(halfWidths[index]).toBe(halfWidths[index - 1] - 1);
     }
-    expect(halfWidths[halfWidths.length - 1]).toBe(1);
+    expect(halfWidths[halfWidths.length - 1]).toBe(6);
   });
 
-  test("is zero once the row lies outside the octagon's corner sum", () => {
-    expect(octagonRowHalfWidthTiles(15, nestOctagon)).toBe(0);
+  test("is zero past the top and bottom flats, so the outline is not a hexagon", () => {
+    expect(octagonRowHalfWidthTiles(10, nestOctagon)).toBe(0);
+    expect(octagonRowHalfWidthTiles(-10, nestOctagon)).toBe(0);
     expect(octagonRowHalfWidthTiles(100, nestOctagon)).toBe(0);
   });
 
@@ -58,8 +60,28 @@ describe("octagonStaircaseRows", () => {
         rows[index - 1].rowCenterTiles,
       );
     }
-    expect(rows[0].rowCenterTiles).toBe(-14);
-    expect(rows[rows.length - 1].rowCenterTiles).toBe(14);
+    expect(rows[0].rowCenterTiles).toBe(-9);
+    expect(rows[rows.length - 1].rowCenterTiles).toBe(9);
+  });
+
+  test("every shipped octagon ends at its flats and never cuts inside the true boundary", () => {
+    const octagons = Object.values(AUTHORED_ARENAS).flatMap(({ shape }) =>
+      shape.kind === "octagon" ? [shape] : [],
+    );
+    expect(octagons.length).toBeGreaterThan(0);
+    for (const octagon of octagons) {
+      const flat = octagon.flatHalfWidthTiles;
+      const rows = octagonStaircaseRows(octagon);
+      expect(rows[0].rowCenterTiles - 0.5).toBe(-flat);
+      expect(rows[rows.length - 1].rowCenterTiles + 0.5).toBe(flat);
+      for (const row of rows) {
+        // Within one row the true octagon is widest at the edge nearest the centre.
+        const innerEdge = Math.max(0, Math.abs(row.rowCenterTiles) - 0.5);
+        expect(row.halfWidthTiles).toBeGreaterThanOrEqual(
+          Math.min(flat, octagon.cornerSumTiles - innerEdge),
+        );
+      }
+    }
   });
 
   test("is symmetric about the centre row in both axes", () => {

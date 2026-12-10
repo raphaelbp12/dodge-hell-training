@@ -211,3 +211,25 @@ test.each([
     validateAttack({ ...VALID_ATTACK, minimumOwnerDistanceTiles }, "a", CATALOG_IDS, new Set()),
   ).toThrow("Authored data a.minimumOwnerDistanceTiles ");
 });
+
+test("offsets-from-owner keeps a per-instance orbit phase", () => {
+  const placement = {
+    kind: "offsets-from-owner",
+    instances: [{ offsetTiles: { x: 16, y: 0 }, orbitPhaseDegrees: 89.4231 }, { offsetTiles: { x: 0, y: 16 } }],
+  };
+  expect(archetypesWithSpawn(placement, 2).placement).toEqual(placement);
+});
+
+test.each([NaN, Infinity, "90"])("a per-instance orbit phase of %s is rejected", (value) => {
+  const placement = { kind: "offsets-from-owner", instances: [{ offsetTiles: { x: 1, y: 0 }, orbitPhaseDegrees: value }] };
+  expect(() => archetypesWithSpawn(placement, 1)).toThrow(`${SPAWN_PATH}.placement.instances[0].orbitPhaseDegrees`);
+});
+
+test.each([
+  ["ring-around-owner", { kind: "ring-around-owner", radiusTiles: 2 }],
+  ["arena-ring", { kind: "arena-ring", ringRadiusFraction: 0.5 }],
+])("an orbit phase on a %s placement is rejected", (_kind, placement) => {
+  expect(() => archetypesWithSpawn({ ...placement, orbitPhaseDegrees: 90 }, 2)).toThrow(
+    `${SPAWN_PATH}.placement.orbitPhaseDegrees`,
+  );
+});

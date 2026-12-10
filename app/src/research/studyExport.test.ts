@@ -80,7 +80,7 @@ test("the committed Killer Bee Queen study exports to the shipped Queen file unc
 describe("monsterFileTextFromStudy: marks (plan V23 step 98.2)", () => {
   test("an untouched study exports every monster's file byte-identical", () => {
     const ids = Object.keys(AUTHORED_MONSTER_FILES);
-    expect(ids).toHaveLength(21);
+    expect(ids).toHaveLength(25);
     for (const id of ids)
       expect(
         must(
