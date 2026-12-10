@@ -102,7 +102,7 @@
       }
     },
     "patience": {
-      "rulesVersion": "patience-paladin-v2",
+      "rulesVersion": "patience-paladin-v3",
       "displayName": "Shatters: Patience",
       "primaryArchetype": "patience-king",
       "arenaId": "patience-square",

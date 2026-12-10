@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import {
+  archetypeOf,
   attackShardBound,
   encounterConfigOf,
   liveShardBoundPerEnemy,
@@ -12,6 +13,7 @@ import { SessionController } from "../session/session";
 import type { ShardState } from "../models";
 import { conditionChipLabel, hasCondition, visibleConditions } from "./conditions";
 import { nextSeed, unitFromSeed } from "./random";
+import { transformBodyVertices } from "./geometry";
 import { createShard } from "./projectiles";
 import { advanceSimulation, createSimulation } from "./simulation";
 
@@ -123,16 +125,23 @@ test("the opening is one King, 116 turrets, four Shades and 120 minions in the 3
   expect(state.enemies).toHaveLength(121);
 });
 
-// FINDING (reported for a user decision, phase 144): arena containment moves every body into the arena,
-// and a 1 x 1 turret centred on the sheet's |coordinate| = 15 perimeter sticks out by half its body.
-// After the first step the 89 perimeter turrets sit 0.5 tiles inward (and the bottom row picks up float
-// noise), so the sheet's exact offsets hold at time zero only. Fix options: arena halfWidthTiles 15.5
-// (contradicts the sheet's 30 x 30) or letting stationary bodies skip containment (new mechanic).
-test.fails("every turret keeps its sheet offset after stepping (FINDING: containment shifts the perimeter row)", () => {
+// Resolved (owner decision 2026-12-10): arena containment clamps a body by its half-size, so the perimeter turrets
+// use a tiny (3e-13 rectangle) body and keep the sheet's exact offsets; only the shot position matters.
+test("every one of the 116 turrets keeps its exact sheet offset after stepping", () => {
   const state = start();
   const authored = of(state, "patience-turret").map((t) => ({ ...t.positionTiles }));
+  expect(authored).toHaveLength(116);
   tick(state);
   expect(of(state, "patience-turret").map((t) => t.positionTiles)).toEqual(authored);
+});
+
+test("the renderer can still transform every turret body at its exact offset and any heading (edges stay above the geometry tolerance)", () => {
+  const state = start();
+  tick(state);
+  const { verticesTiles } = archetypeOf(state.config, "patience-turret");
+  for (const turret of of(state, "patience-turret"))
+    for (const heading of [0, turret.headingRadians, Math.PI / 2])
+      expect(() => transformBodyVertices(verticesTiles, turret.positionTiles, heading)).not.toThrow();
 });
 
 /**
@@ -175,7 +184,7 @@ test("the shipped fire matches the replayed draw sequence exactly, with inward h
   const rounds = 40;
   const state = start(11);
   const initial = state.randomSeed;
-  // Containment settles the perimeter turrets on the first step (see the FINDING above); shots start where they stand.
+  // Containment settles the perimeter turrets on the first step; shots start at the exact sheet offsets.
   tick(state);
   const turrets = of(state, "patience-turret");
   const indexAt = new Map(turrets.map((t, index) => [`${t.positionTiles.x},${t.positionTiles.y}`, index]));
@@ -258,10 +267,10 @@ test("Shade rings: 16-arm blue at 110 and red at 290, each every 360, alternatin
     expect(arms).toHaveLength(16);
     arms.forEach((arm, index) => expect(arm).toBeCloseTo(22.5 * index, 6));
   }
-  // Both rings pierce armour (owner decision 2026-12-10) and the red one Curses (sheet section 6).
+  // Both rings pierce armour and the red one Bleeds like the red turret shot (owner decisions 2026-12-10).
   expect(projectileOf(CONFIG, "patience-shade-blue").armorPiercing).toBe(true);
   expect(projectileOf(CONFIG, "patience-shade-red").armorPiercing).toBe(true);
-  expect(projectileOf(CONFIG, "patience-shade-red").conditions).toEqual([{ key: "cursed", seconds: 3 }]);
+  expect(projectileOf(CONFIG, "patience-shade-red").conditions).toEqual([{ key: "bleeding", seconds: 3, tickDamageHp: 20 }]);
 });
 
 // 11.18 tiles from the lower-right Shade: inside the 11.375 threshold and far enough that its 10-tile chase never touches the player.
@@ -438,18 +447,17 @@ test.each([
   expect(state.hitsTaken).toBe(1);
 });
 
-test("a red Shade hit Curses for 3 s and the Curse raises a later hit by 25% before rounding", () => {
+test("a red Shade hit applies Bleeding for 3 s and never Cursed", () => {
   const state = start(1, false, SILENT);
   shootPlayer(state, "patience-shade-red");
   untilHit(state);
-  expect(hasCondition(state.player, "cursed")).toBe(true);
-  expect(state.player.conditionSeconds.cursed).toBe(3);
-  const before = state.player.healthHp;
+  expect(hasCondition(state.player, "bleeding")).toBe(true);
+  expect(state.player.conditionSeconds.bleeding).toBe(3);
+  expect(state.player.bleeding).toEqual({ updatesProcessed: 0, tickDamageHp: 20 });
+  expect(hasCondition(state.player, "cursed")).toBe(false);
   shootPlayer(state, "patience-turret-blue");
   const { hits } = untilHit(state);
-  // 45 ignores defence: 45 * 1.25 = 56.25, rounded up to 57; uncursed it was 45.
-  expect(hits[0].damageHp).toBe(57);
-  expect(before - state.player.healthHp).toBe(57);
+  expect(hits[0].damageHp).toBe(45);
 });
 
 test("every Patience shot ignores defence: the same 45 would lose 14 HP through the defence formula", () => {
@@ -558,7 +566,7 @@ test("the attempt is endless: it runs past 30 s with no clear, and a death repor
   expect(ended).not.toBeNull();
   expect(ended?.outcome).toBe("death");
   expect(ended?.elapsedSeconds).toBe(session.simulation.ticksElapsed * STEP);
-  expect(ended?.rulesVersion).toBe("patience-paladin-v2");
+  expect(ended?.rulesVersion).toBe("patience-paladin-v3");
   expect(Object.keys(ended ?? {}).sort()).toEqual(["attemptId", "elapsedSeconds", "hitsTaken", "outcome", "rulesVersion"]);
 });
 

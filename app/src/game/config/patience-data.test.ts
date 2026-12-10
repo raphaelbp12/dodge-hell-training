@@ -23,7 +23,7 @@ const attacksOf = (id: string) => AUTHORED_ARCHETYPES[id].phases[0].attacks as r
 
 test("identity, arena, player, capacity and permanent conditions match sheet sections 1, 2 and 7", () => {
   const entry = encounterData.encounters.patience;
-  expect(entry.rulesVersion).toBe("patience-paladin-v2");
+  expect(entry.rulesVersion).toBe("patience-paladin-v3");
   expect(entry.displayName).toBe("Shatters: Patience");
   expect(entry.primaryArchetype).toBe("patience-king");
   expect(entry.playerSpawnTiles).toEqual(tiles(2496, 2992));
@@ -58,7 +58,7 @@ test("identity, arena, player, capacity and permanent conditions match sheet sec
     halfWidthTiles: 15,
     hazards: [],
   });
-  expect(CONFIG.rulesVersion).toBe("patience-paladin-v2");
+  expect(CONFIG.rulesVersion).toBe("patience-paladin-v3");
   expect(CONFIG.maxConcurrentMinions).toBe(120);
   expect(CONFIG.permanentConditions).toEqual(["sick", "silenced", "drought"]);
   expect(CONFIG.player.spawnTiles).toEqual({ x: 0.5, y: 8.25 });
@@ -66,7 +66,7 @@ test("identity, arena, player, capacity and permanent conditions match sheet sec
 
 test("Patience is registered additively, with its own fingerprint entry and no extra encounter", () => {
   expect(ENCOUNTER_LIST.map((e) => e.id)).toContain("patience");
-  expect(fingerprint.patience.rulesVersion).toBe("patience-paladin-v2");
+  expect(fingerprint.patience.rulesVersion).toBe("patience-paladin-v3");
   expect(Object.keys(fingerprint).sort()).toEqual(["crystal-worm", "killer-bee-queen", "loom", "miasma", "patience"]);
   expect(Object.keys(AUTHORED_ARCHETYPES).filter((id) => id.startsWith("patience-")).sort()).toEqual([
     "patience-king",
@@ -175,7 +175,8 @@ test("the four Shades sit at the sheet's lower-left, lower-right, upper-left, up
 
 test("one turret archetype authors one front single-shot probabilistic attack with two colours and speeds 2/3/5", () => {
   const turret = AUTHORED_ARCHETYPES["patience-turret"];
-  expect(turret.body).toEqual({ shape: "beveled-octagon", widthTiles: 1, heightTiles: 1 });
+  // Containment clamps a body by its half-size; 3e-13 is the window between the containment roundoff tolerance (half-body <= 2.1e-13 at |15|) and the renderer's edge validity (edges > 2.1e-13), so every sheet offset survives stepping.
+  expect(turret.body).toEqual({ shape: "rectangle", widthTiles: 3e-13, heightTiles: 3e-13 });
   expect(turret.phases[0].movement).toEqual({ kind: "stationary" });
   const attacks = attacksOf("patience-turret");
   expect(attacks).toHaveLength(1);
@@ -253,7 +254,7 @@ test("each Shade has a self-timed 360/300/194/110-step cycle and two 16-arm ring
 const SHEET = {
   "patience-turret-red": { raw: 20, speed: 2, range: 36, piercing: true, size: 0.6, conditions: [{ key: "bleeding", seconds: 3, tickDamageHp: 20 }] },
   "patience-turret-blue": { raw: 45, speed: 2, range: 36, piercing: true, size: 0.6, conditions: [] },
-  "patience-shade-red": { raw: 20, speed: 4, range: 36, piercing: true, size: 0.8, conditions: [{ key: "cursed", seconds: 3 }] },
+  "patience-shade-red": { raw: 20, speed: 4, range: 36, piercing: true, size: 0.8, conditions: [{ key: "bleeding", seconds: 3, tickDamageHp: 20 }] },
   "patience-shade-blue": { raw: 45, speed: 4, range: 36, piercing: true, size: 0.8, conditions: [] },
 } as const;
 
@@ -274,7 +275,7 @@ test.each(Object.entries(SHEET))("%s matches sheet section 6", (id, row) => {
   expect(AUTHORED_APPEARANCES.appearances[id]).toBeDefined();
 });
 
-test("the damage values are the real sheet values, and only red turret shots apply Bleeding", () => {
+test("the damage values are the real sheet values, and only the red turret and red Shade shots apply Bleeding", () => {
   const damage = (id: string) => AUTHORED_PROJECTILES[id].damageHp;
   expect(damage("patience-turret-red")).toBe(20);
   expect(damage("patience-turret-blue")).toBe(45);
@@ -282,10 +283,27 @@ test("the damage values are the real sheet values, and only red turret shots app
   expect(damage("patience-shade-blue")).toBe(45);
   const bleed = AUTHORED_PROJECTILES["patience-turret-red"].conditions[0];
   expect(bleed.tickDamageHp).toBe(damage("patience-turret-red"));
+  expect(AUTHORED_PROJECTILES["patience-shade-red"].conditions).toEqual(AUTHORED_PROJECTILES["patience-turret-red"].conditions);
   const withBleeding = Object.keys(AUTHORED_PROJECTILES).filter((id) =>
     id.startsWith("patience-") && AUTHORED_PROJECTILES[id].conditions.some((c) => c.key === "bleeding"),
   );
-  expect(withBleeding).toEqual(["patience-turret-red"]);
+  expect(withBleeding).toEqual(["patience-turret-red", "patience-shade-red"]);
+  expect(Object.values(AUTHORED_PROJECTILES).some((p) => p.conditions.some((c) => c.key === "cursed") && p.source.includes("patience"))).toBe(false);
+});
+
+// Owner-supplied RealmEye table image (Desperation Void Tendrils): a right-pointing chevron, black shaft on the left, violet-pink centre.
+const CHEVRON_ROWS = [".ABBA...", "..ABBA..", "...CCCA.", "CCDDEDCA", "...CCCA.", "..ABBA..", ".ABBA..."];
+test.each([
+  ["patience-turret-red", { A: "#991054", B: "#D41B3A", C: "#000000", D: "#3B0D2C", E: "#E56DFF" }],
+  ["patience-shade-red", { A: "#991054", B: "#D41B3A", C: "#000000", D: "#3B0D2C", E: "#E56DFF" }],
+  ["patience-turret-blue", { A: "#4C29EE", B: "#3E5DFF", C: "#000000", D: "#181653", E: "#E56DFF" }],
+  ["patience-shade-blue", { A: "#4C29EE", B: "#3E5DFF", C: "#000000", D: "#181653", E: "#E56DFF" }],
+] as const)("%s is the chevron-and-shaft pixel shape from the owner's table image", (id, palette) => {
+  const appearance = AUTHORED_APPEARANCES.appearances[id];
+  expect(appearance.palette).toEqual(palette);
+  expect(appearance.templateId).toBe("patience-chevron");
+  expect(AUTHORED_APPEARANCES.templates["patience-chevron"]).toMatchObject({ widthPixels: 8, heightPixels: 7, rows: CHEVRON_ROWS });
+  expect(appearance.source).toContain("owner-supplied table image");
 });
 
 test("the turret's catalog base speed is fallback data only and every attack names a catalogued projectile", () => {

@@ -950,7 +950,7 @@ Plan V45 (phases 134-136) added Miasma as a fourth encounter beside the Queen, t
 
 ## The Patience Encounter (Plan V47)
 
-Plan V47 (phases 141-144) added `Shatters: Patience` (id `patience`, rules version `patience-paladin-v2`) as a fifth encounter. The other four stay unchanged. Every value comes from [the Patience value sheet](patience-encounter.md) (version 1). Timings are steps / 60 s, distances are 64 px = 1 tile, and angles use the application convention (0 east, 90 south, y south).
+Plan V47 (phases 141-144) added `Shatters: Patience` (id `patience`, rules version `patience-paladin-v3`) as a fifth encounter. The other four stay unchanged. Every value comes from [the Patience value sheet](patience-encounter.md) (version 1). Timings are steps / 60 s, distances are 64 px = 1 tile, and angles use the application convention (0 east, 90 south, y south).
 
 - **Scope and result.** An endless dodge fight: no 30-second clear, phase, exit, score, camera event or later King attack. It ends on player death and reports elapsed seconds only. Attacks use `tuningSource: "encounter-sheet"` and projectiles the source `docs/patience-encounter.md v1`.
 - **Arena and inventory.** `patience-square` is a 30 x 30 square (`halfWidthTiles` 15, no hazards), not the 77 x 77 containing room. The player starts at (0.5, 8.25). One unkillable `patience-king` at the arena centre has no attack, health or contact damage and spawns, in order, 116 `patience-turret` (bottom, left, right, top, 29 each, headings 270, 0, 180, 90) and 4 `patience-shade` (lower-left, lower-right, upper-left, upper-right at (+/-8.5, +/-8)): 120 minions, the encounter's cap. Turrets and Shades are unkillable, harmless on contact and non-blocking.
