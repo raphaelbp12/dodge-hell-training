@@ -30,6 +30,13 @@ export const presentation = {
     color: hexToNumber(palette.entity.lobTelegraph),
     lineWidthCssPixels: 2,
   },
+  // Timed ground hazards (`drawAs: "ground-hazard"`): translucent so the floor and shots stay readable.
+  groundHazard: {
+    lineWidthCssPixels: 2,
+    warningAlpha: 0.35,
+    strikeAlpha: 0.85,
+    fadingAlpha: 0.5,
+  },
   bombKeyline: {
     widthCssPixels: 1.5,
     color: hexToNumber(palette.arena.bombKeyline),

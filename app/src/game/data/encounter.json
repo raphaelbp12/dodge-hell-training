@@ -125,6 +125,30 @@
         "historyLimit": 100
       }
     },
+    "celestial": {
+      "rulesVersion": "celestial-paladin-v2",
+      "displayName": "O3: Celestial",
+      "primaryArchetype": "celestial-prism",
+      "arenaId": "celestial-octagon",
+      "playerSpawnTiles": { "x": 0, "y": 11.3125 },
+      "maxConcurrentMinions": 36,
+      "spawns": {
+        "comment": "Celestial value sheet (docs/celestial-encounter.md v1): one prism at (0, -6.5625), exactly on its orbit ring, at t=0, never repeated; it spawns four gunners and the portal spawner (5 minions, plus at most 31 portals = 36). Nothing in Celestial can be damaged and there is no win state; the attempt is endless, ends on player death and reports elapsed seconds.",
+        "archetype": "celestial-prism",
+        "firstSpawnSeconds": 0,
+        "everySeconds": null,
+        "maxConcurrent": 1,
+        "placement": {
+          "rule": "arena-offset",
+          "offsetTiles": { "x": 0, "y": -6.5625 }
+        }
+      },
+      "session": {
+        "startCountdownSeconds": 3,
+        "retryCountdownSeconds": 0,
+        "historyLimit": 100
+      }
+    },
     "killer-bee-queen": {
       "rulesVersion": "killer-bee-queen-nest-paladin-v20",
       "displayName": "Killer Bee Queen",

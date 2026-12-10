@@ -192,3 +192,22 @@ test.each([
     validateAttack(bad, "attacks[0]", CATALOG_IDS, new Set()),
   ).toThrow(RangeError);
 });
+
+const ORIGINS = { positionsTiles: [{ x: -3, y: -2 }, { x: 4, y: 1 }], jitterTiles: 0.5, jitterSteps: 4 };
+const authoredWith = (volleyOrigins: unknown) =>
+  validateAttack({ ...VALID_ATTACK, volleyOrigins }, "attacks[0]", CATALOG_IDS, new Set());
+
+test("validateAttack keeps authored volley origins and leaves them off otherwise", () => {
+  expect(authoredWith(ORIGINS).volleyOrigins).toEqual(ORIGINS);
+  expect(validateAttack(VALID_ATTACK, "attacks[0]", CATALOG_IDS, new Set())).not.toHaveProperty("volleyOrigins");
+});
+
+test.each([
+  ["an empty position list", { ...ORIGINS, positionsTiles: [] }, "positionsTiles"],
+  ["a non-point position", { ...ORIGINS, positionsTiles: [{ x: 1 }] }, "positionsTiles[0]"],
+  ["a negative jitter", { ...ORIGINS, jitterTiles: -1 }, "jitterTiles"],
+  ["zero jitter steps", { ...ORIGINS, jitterSteps: 0 }, "jitterSteps"],
+  ["fractional jitter steps", { ...ORIGINS, jitterSteps: 1.5 }, "jitterSteps"],
+])("validateAttack rejects volley origins with %s", (_name, origins, field) => {
+  expect(() => authoredWith(origins)).toThrow(`attacks[0].volleyOrigins.${field}`);
+});

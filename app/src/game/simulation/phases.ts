@@ -136,6 +136,9 @@ function resolveSpawn(
         ...(instance?.initialAttackDelaySeconds === undefined
           ? {}
           : { initialAttackDelaySeconds: instance.initialAttackDelaySeconds }),
+        ...(instance?.orbitPhaseDegrees === undefined
+          ? {}
+          : { orbitPhaseDegrees: instance.orbitPhaseDegrees }),
       },
     );
     if (instance?.headingDegrees !== undefined)

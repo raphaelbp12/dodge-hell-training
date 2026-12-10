@@ -6,7 +6,7 @@ Use [the owned Celestial value sheet](../celestial-encounter.md) for concrete ex
 
 ### Step 148.1 - Remove The Orbit Speed Guard
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -18,9 +18,13 @@ Do not weaken or delete an unrelated assertion. This step changes validation onl
 
 **Acceptance:** data decides orbit speed; the guard and its assertions are gone; all other movement validation is unchanged; focused tests and typecheck pass.
 
+**Execution and verification**
+
+Removed the tangential-speed rejection from `config/validate/movement.ts` and, because DC-V51-11 and the acceptance need data to decide speed, also the same guard in `config/encounter/validate.ts` (the runtime validator), with its stale comment in `config/encounter/types.ts`. Tests rewritten to accept a fast orbit: `validate/movement.test.ts`, `validate/movement.mutation-kill.test.ts`, plus the two further assertions of the guard in `encounter.mutation-kill.test.ts` and `simulation/movement.test.ts`. Rewritten tests were seen failing while the guard existed (validate suites). A radius 16 at 34.6154 deg/s orbit validates with its authored values; zero or non-finite radius, rate, direction and approach speed are still rejected. Focused suites and `npx tsc -b` pass.
+
 ### Step 148.2 - Validate Orbit Start Delay And Initial Phase
 
-Status: pending. Dependencies: 148.1.
+Status: complete. Dependencies: 148.1.
 
 **Implementation prompt**
 
@@ -34,9 +38,13 @@ Validate the fields at the data boundary and reject them on other movement kinds
 
 **Acceptance:** both fields are typed and validated, with a per-instance phase override; existing movement data is unchanged; focused tests and typecheck pass.
 
+**Execution and verification**
+
+Added optional `startAfterSeconds` and `initialPhaseDegrees` to authored and runtime `orbit`, rejected on other kinds (`startAfterSeconds` stays valid on `square-loop`), and `orbitPhaseDegrees` on `offsets-from-owner` instances, rejected on other placement kinds. Runtime validator checks the orbit fields. Tests in `validate/movement.test.ts` and `validate/owner-derived.test.ts` were written after the code, not seen failing first. Existing fixtures validate unchanged; focused suites and `npx tsc -b` pass.
+
 ### Step 148.3 - Apply Orbit Delay And Phase At Spawn
 
-Status: pending. Dependencies: 148.2.
+Status: complete. Dependencies: 148.2.
 
 **Implementation prompt**
 
@@ -49,6 +57,10 @@ Verify with the sheet's prism timings: stationary through step 90, first orbitin
 **Focused checks:** failing-first tests for no movement before the start step, exact position on the start step, per-instance phases producing four distinct positions, and an orbit without either field behaving exactly as today. Run focused movement/spawn suites and `npx tsc -b`.
 
 **Acceptance:** delay and phase are resolved once from data and existing orbits are unchanged; focused tests and typecheck pass.
+
+**Execution and verification**
+
+The per-instance phase is kept on the enemy (`instanceOrbitPhaseDegrees`) and applied with the archetype phase in `applyOwnerDerivedInstance`, which runs at spawn and on every phase and sub-phase entry. The delay holds an orbit while whole steps since `spawnedAtSeconds` are below `round(startAfterSeconds / step)`, counted like `chase-return-cycle`: with 91 steps it is stationary through step 90 (the first 91 ticks) and orbits from step 91. New `simulation/orbit-start.test.ts` covers hold, exact first step, four distinct instance phases, phase kept on re-entry and an unchanged plain orbit; written after the code, not seen failing first except the step-count assertion, which failed once on an off-by-one in the test. Checks: focused suites and `npx tsc -b` pass.
 
 ### Step 148.4 - Add And Apply Volley Origin Sequences
 
@@ -63,3 +75,7 @@ Derive the index from the existing `volleysFired` counter rather than adding new
 **Focused checks:** failing-first tests for the origin sequence and wrap after the last entry, exact jitter values for a fixed seed, the draw order (x then y per volley), all shots of one volley sharing one origin, and an unchanged attack without the field. Add a property check that the origin never leaves `position ± jitterTiles`. Run focused attack/pattern suites and `npx tsc -b`.
 
 **Acceptance:** volley origins are generic data, deterministic and bounded; attacks without the field are byte-for-byte unchanged; focused tests and typecheck pass. Phase-level `npm run verify`, benchmark and delegated mutation checks are required before completion.
+
+**Execution and verification**
+
+Added optional attack `volleyOrigins` (authored, runtime, validated at both boundaries). `simulation/attacks.ts` picks `positionsTiles[volleysFired mod length]` relative to the arena centre, draws jitter x then y after any pattern draws and just before bearings are resolved, and uses the origin for both aiming and spawn of every shot of the volley. New `simulation/volley-origins.test.ts` (cycle and wrap, jitter values from the seed sequence, shared origin, unchanged attack and seed, property bound) and `validate/attack.test.ts` cases; the cycle, jitter and property tests were seen failing first. Not yet run: `npm run verify`, benchmark and delegated mutation checks, so this step stays pending.
