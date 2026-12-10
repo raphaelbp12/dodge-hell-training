@@ -51,6 +51,15 @@ export const presentation = {
     enemyColor: palette.enemyHitNumber.fill,
     strokeCssPixels: 3,
   },
+  /** The elapsed-time label above the player (plan V48): damage-number style, in the enemy-number colours. */
+  timeCounter: {
+    fontSizeCssPixels: 14,
+    /** Gap between the body's top and the label's bottom edge. */
+    gapCssPixels: 6,
+    color: palette.enemyHitNumber.fill,
+    stroke: palette.enemyHitNumber.stroke,
+    strokeCssPixels: 3,
+  },
   healthBar: {
     widthCssPixels: 48,
     heightCssPixels: 6,
