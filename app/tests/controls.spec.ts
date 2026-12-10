@@ -466,10 +466,27 @@ test("WASD uses world speed and camera stays centered at the arena edge through 
   await page.keyboard.down("p");
   await page.keyboard.up("p");
   expect((await inspect(page)).zoom).toBe(1.125);
-  for (let press = 0; press < 24; press++) await page.keyboard.press("p");
-  await expect.poll(async () => (await inspect(page)).zoom).toBe(3);
-  for (let press = 0; press < 32; press++) await page.keyboard.press("o");
-  await expect.poll(async () => (await inspect(page)).zoom).toBe(0.25);
+  const camera = (await sourceExport(
+    page,
+    "src/game/config/encounter.ts",
+    "ENCOUNTER_CONFIG",
+  )) as { camera: { minZoom: number; maxZoom: number; zoomStep: number } };
+  // From 1.125, (max - 1.125) / step presses reach the upper limit; one more
+  // press must clamp rather than overshoot.
+  const upPresses =
+    Math.ceil((camera.camera.maxZoom - 1.125) / camera.camera.zoomStep) + 1;
+  for (let press = 0; press < upPresses; press++)
+    await page.keyboard.press("p");
+  await expect
+    .poll(async () => (await inspect(page)).zoom)
+    .toBe(camera.camera.maxZoom);
+  const downPresses =
+    Math.ceil((camera.camera.maxZoom - camera.camera.minZoom) / camera.camera.zoomStep) + 1;
+  for (let press = 0; press < downPresses; press++)
+    await page.keyboard.press("o");
+  await expect
+    .poll(async () => (await inspect(page)).zoom)
+    .toBe(camera.camera.minZoom);
   await page.keyboard.down("d");
   // The debug preset matches the player to the 1.25-tile head, so the
   // beveled-octagon's right-hand vertex is (0.625, 0.375) and the circular
