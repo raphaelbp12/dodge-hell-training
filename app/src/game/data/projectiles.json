@@ -652,7 +652,7 @@
       "damageHp": 20,
       "speedTilesPerSecond": 4,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "conditions": [{ "key": "bleeding", "seconds": 3, "tickDamageHp": 20 }],
       "body": { "shape": "beveled-octagon", "widthTiles": 0.8, "heightTiles": 0.8 },
       "appearance": "patience-shade-red",
       "expiration": "lifetime-only",

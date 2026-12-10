@@ -6,7 +6,7 @@ Every value comes from [the owned Patience value sheet](../patience-encounter.md
 
 ### Step 144.1 - Author Patience Data And Rules Identity
 
-Status: pending. Blocked on owner decision: containment shifts perimeter turrets (see finding). Dependencies: 141.3, 142.2, 143.2.
+Status: complete. Dependencies: 141.3, 142.2, 143.2.
 
 **Implementation prompt**
 
@@ -17,9 +17,9 @@ Add the complete encounter using phases 141-143 and existing generic primitives:
 - Configure 120 opening minions and permanent Sick/Silenced/Drought. King has no attack or health.
 - Author probabilistic turret fire with two projectile choices and speeds 2/3/5; use one front single-shot pattern per turret.
 - Author two 16-arm Shade rings: blue at step 110 and red at 290, each repeating every 360 steps with `shotsPerBurst: 1` and the immaterial one-volley `shotIntervalSeconds: 0.1`. Add the chase/return/stop movement without attack resets.
-- Add the four projectile entries with real damage values (blue 45, red 20), selected/constant speeds, range 36, red Bleeding/Cursed and every projectile armour-piercing, as amended by the owner decisions of 2026-12-10 (rules version `patience-paladin-v2`). All use persistent once-per-shard hits.
+- Add the four projectile entries with real damage values (blue 45, red 20), selected/constant speeds, range 36, red turret and red Shade Bleeding (the Shade no longer Curses) and every projectile armour-piercing, as amended by the owner decisions of 2026-12-10 (rules version `patience-paladin-v3`). All use persistent once-per-shard hits.
 - Use simple project-owned appearances and the disclosed authored body placeholders.
-- Register id `patience`, display name `Shatters: Patience`, rules version `patience-paladin-v2`, existing session/countdown model and endless elapsed-time results.
+- Register id `patience`, display name `Shatters: Patience`, rules version `patience-paladin-v3`, existing session/countdown model and endless elapsed-time results.
 - Use `tuningSource: "encounter-sheet"` and projectile source `docs/patience-encounter.md v1`. Add only the Patience fingerprint.
 
 Do not add orbiters, tile collision, destroy-on-hit, a 30-second clear, following King attacks, Exposed, difficulty presets, tagger controls or external presentation systems.
@@ -30,15 +30,17 @@ Do not add orbiters, tile collision, destroy-on-hit, a 30-second clear, followin
 
 **Execution and verification**
 
-Added `patience-king`, `patience-turret` and `patience-shade` (`app/src/game/data/enemies/`), four projectiles and four appearances (appearance count 27 to 31), the `patience-square` arena (`halfWidthTiles` 15), the `patience` encounter entry (rules version `patience-paladin-v2`, 120 minions, permanent Sick/Silenced/Drought, player spawn (0.5, 8.25)) and its fingerprint entry. The enemy files are in canonical JSON text, as the data tests require. Raw damage is normalized to `raw * 775 / 900` with the sheet's rounding left to the Paladin formula; the red turret's Bleeding `tickDamageHp` equals its direct damage. New test `config/patience-data.test.ts` derives all 116 turret and 4 Shade offsets from the sheet's RAW pixel coordinates and pins every cadence, ring, movement, projectile, identity and enumeration value. Existing catalog tests changed only additively: the appearance count (27 to 31), the tagger appearance list, the monster-file count (18 to 21), the encounter list, and the archetype-cap helpers in `data-contract`, `data.test`, `export-contract` and `bomb-split-characterization`, which now treat the Patience files as their own family under their own cap, as Miasma already was. Existing encounters' fingerprints and data are untouched. `probabilistic-bounds.test.ts` records new derived shard and collision-part bounds for Loom, Miasma and the Queen (62470/3623260, 162444/9421752, 7626/442308): the bound sums every non-primary archetype of the shared catalog, so adding the turret and Shade raised these conservative caps; Patience records 380520/22070160 and the Worm's 66 is unchanged. No existing runtime behaviour or data changed.
+Added `patience-king`, `patience-turret` and `patience-shade` (`app/src/game/data/enemies/`), four projectiles and four appearances (appearance count 27 to 31), the `patience-square` arena (`halfWidthTiles` 15), the `patience` encounter entry (rules version `patience-paladin-v3`, 120 minions, permanent Sick/Silenced/Drought, player spawn (0.5, 8.25)) and its fingerprint entry. The enemy files are in canonical JSON text, as the data tests require. Raw damage is normalized to `raw * 775 / 900` with the sheet's rounding left to the Paladin formula; the red turret's Bleeding `tickDamageHp` equals its direct damage. New test `config/patience-data.test.ts` derives all 116 turret and 4 Shade offsets from the sheet's RAW pixel coordinates and pins every cadence, ring, movement, projectile, identity and enumeration value. Existing catalog tests changed only additively: the appearance count (27 to 31), the tagger appearance list, the monster-file count (18 to 21), the encounter list, and the archetype-cap helpers in `data-contract`, `data.test`, `export-contract` and `bomb-split-characterization`, which now treat the Patience files as their own family under their own cap, as Miasma already was. Existing encounters' fingerprints and data are untouched. `probabilistic-bounds.test.ts` records new derived shard and collision-part bounds for Loom, Miasma and the Queen (62470/3623260, 162444/9421752, 7626/442308): the bound sums every non-primary archetype of the shared catalog, so adding the turret and Shade raised these conservative caps; Patience records 380520/22070160 and the Worm's 66 is unchanged. No existing runtime behaviour or data changed.
 
 The data test was written after the data (the shapes were fixed by the sheet). Its power was checked by mutating the shipped data and seeing it fail: success chance, shot delay, speed list, chase threshold, red ring delay, blue Shade armour-piercing, blue turret damage, red turret range, Bleeding duration, arena size and a Shade position each failed at least one test, and each mutation was reverted. `npx tsc -b`, `npm run lint` and the full unit suite (206 files, 3241 tests plus the one documented expected failure) pass.
+
+Owner decisions of 2026-12-10 (second round), applied here: `patience-shade-red` applies Bleeding 3 s with `tickDamageHp` 20 instead of Cursed; the turret body is a 3e-13 x 3e-13-tile rectangle (see the finding below); the four appearances use one new `patience-chevron` 8 x 7 template (templates 10 to 11, `expectedAppearanceTemplateCount` raised) with palettes sampled from the owner's table image, no image shipped; rules version bumped to `patience-paladin-v3` and the Patience fingerprint refreshed. Projectile collision bodies are unchanged.
 
 Acceptance: all fight behaviour is typed data on shared generic mechanics (no simulation branch); every value matches the sheet; existing identities are unchanged. The phase-level `npm run verify`, benchmark and delegated mutation checks are pending-orchestrator.
 
 ### Step 144.2 - Prove Fight Behaviour, Damage And Bounds
 
-Status: pending. Blocked on owner decision: containment shifts perimeter turrets (see finding). Dependencies: 144.1.
+Status: complete. Dependencies: 144.1.
 
 **Implementation prompt**
 
@@ -66,11 +68,11 @@ Added `simulation/patience-encounter.test.ts` (real validated shipped config, fi
 
 The damage and Bleeding tests run on the shipped projectiles with every emitter switched off (`SILENT`), because the perimeter fire otherwise hits an idle player at random; the fire, ring and movement tests use the unmodified shipped config.
 
-FINDING for a user decision (not fixed, no design change taken): arena containment pulls every body inside the arena, and a 1 x 1 turret centred on the sheet's 15-tile perimeter sticks out by half its body. After the first step the 89 turrets on a |15| coordinate sit 0.5 tiles inward (the bottom row also gains float noise); the sheet's exact offsets hold at time zero only. Shot trajectories inside the arena are unchanged but start 0.5 tiles further in. It is recorded as `test.fails` ("every turret keeps its sheet offset after stepping") in `patience-encounter.test.ts`. Options: arena `halfWidthTiles` 15.5 (contradicts the sheet's 30 x 30), or exempting stationary bodies from containment (a new mechanic); neither was chosen.
+FINDING (resolved by owner decision 2026-12-10): arena containment pulled every body inside the arena, and a 1 x 1 turret centred on the sheet's 15-tile perimeter stuck out by half its body, so the 89 turrets on a |15| coordinate sat 0.5 tiles inward after the first step. Resolution: the `patience-turret` body is now a 3e-13 x 3e-13-tile rectangle, inside the containment roundoff tolerance (a beveled octagon of 1e-12 still shifted; 3e-13 passed). A beveled octagon cannot be used: the browser renderer's `transformBodyVertices` rejects edges at or below 64 epsilon times the largest world coordinate (about 2.1e-13 at 15), and the octagon's diagonal edges (0.283 of its size) fall below that at any size that also survives containment (found by the Patience browser spec; a new unit test guards it). The rectangle's 3e-13 edges and 1.5e-13 half-body fit both limits. So only the shot position, exactly as the sheet says, matters. The former `test.fails` is now the passing test "every one of the 116 turrets keeps its exact sheet offset after stepping" asserting all 116 offsets are unchanged after a step.
 
 Decisions taken: the recorded derived shard and collision-part bounds of Loom, Miasma and Queen were raised in `probabilistic-bounds.test.ts` (62470/3623260, 162444/9421752, 7626/442308). `liveShardBoundForEncounter` conservatively sums the whole shared catalog, so adding the Patience turret and Shade raises every encounter that has minions; the raised values remain valid upper bounds and no existing encounter data or behaviour changed. Scoping the bound per encounter was tried and rejected because it would also drop the old totals (unrelated bees) and rewrite every recorded value.
 
-Acceptance: met per the tests above, with the finding open; no encounter-specific simulation branch exists. The phase-level `npm run verify`, benchmark, delegated mutation checks and the full non-soak browser suite are pending-orchestrator.
+Acceptance: met per the tests above, the finding resolved; no encounter-specific simulation branch exists. The phase-level `npm run verify`, benchmark, delegated mutation checks and the full non-soak browser suite are pending-orchestrator.
 
 ### Step 144.3 - Browser Acceptance And Documentation Handoff
 

@@ -33,7 +33,7 @@ Stated as a delta against the current game:
 - Add probabilistic delayed attacks: a 1/12 decision every 26 steps, emission 12 steps after success, and independent colour-then-speed draws at emission.
 - Add attack-level projectile choices and speed choices. Reuse one turret archetype for all 116 instances and one fixed single-shot front pattern.
 - Add a self-timed `chase-return-cycle` movement with a distinct lead-in, player-only chase, timed return home, snap and stop. Do not use subphases or reset Shade attack clocks.
-- Reuse two ordinary 16-arm ring attacks for alternating blue/red Shade volleys. Blue Shade shots are armour-piercing; red Shade shots apply Cursed.
+- Reuse two ordinary 16-arm ring attacks for alternating blue/red Shade volleys. Blue Shade shots are armour-piercing; red Shade shots apply Bleeding (3 s, tick 20, owner decision 2026-12-10).
 - Practice orbiters and their movement are omitted; Shades chase only the player.
 - Blocker-tile player collision/wall sliding and projectile tile despawn are omitted. The player is contained by the 30 x 30 arena; turret and Shade shots use an approved 36-tile range cap (owner decision 2026-12-10, replacing 77).
 - Keep current Paladin rules. Projectile damage values are real, with no 775/900 scale (owner decision 2026-12-10); all Patience projectiles are armour-piercing. All shots retain persistent once-per-shard hits.
@@ -171,7 +171,7 @@ Review gates:
 | 141 | Probabilistic Attacks And Projectile Choices | complete | none |
 | 142 | Shade Chase/Return Movement | complete | 141 |
 | 143 | Permanent Conditions And Bleeding | complete | 141 |
-| 144 | Patience Encounter Data And Acceptance | pending | 141, 142, 143 |
+| 144 | Patience Encounter Data And Acceptance | complete | 141, 142, 143 |
 
 ## Phase 141: Probabilistic Attacks And Projectile Choices
 
@@ -187,4 +187,4 @@ Status: complete. Outcome: generic permanent conditions (Sick, Silenced, Drought
 
 ## Phase 144: Patience Encounter Data And Acceptance
 
-Status: pending. Outcome: `Shatters: Patience` ships as typed data on the generic mechanics (116 turrets, 4 Shades, King, permanent conditions, Bleeding), with sheet-exact tests, a soak and browser specs; an arena-containment shift of the perimeter turrets by 0.5 tiles is recorded for a user decision. Dependencies: 141, 142, 143. [Phase 144 prompt](plan/phase-144.md).
+Status: complete. Outcome: `Shatters: Patience` ships as typed data on the generic mechanics (116 turrets, 4 Shades, King, permanent conditions, Bleeding), with sheet-exact tests, a soak and browser specs; the arena-containment shift of the perimeter turrets was resolved by a 3e-13-tile rectangle turret body (owner decision 2026-12-10). Dependencies: 141, 142, 143. [Phase 144 prompt](plan/phase-144.md).

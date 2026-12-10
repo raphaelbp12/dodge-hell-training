@@ -26,13 +26,13 @@ The 77 x 77-tile containing room is not the playable arena. The closed, inward-f
 
 The King has no attacks, health, contact damage, contact conditions, player blocking or weapon-damage reaction. Its body is an authored 2 x 2-tile beveled octagon.
 
-Encounter id: `patience`. Display name: `Shatters: Patience`. Rules version: `patience-paladin-v2` (bumped from v1 by the 2026-12-10 owner decisions below). Opening minions: 116 turrets + 4 Shades = 120; `maxConcurrentMinions: 120`.
+Encounter id: `patience`. Display name: `Shatters: Patience`. Rules version: `patience-paladin-v3` (bumped from v1 by the 2026-12-10 owner decisions below). Opening minions: 116 turrets + 4 Shades = 120; `maxConcurrentMinions: 120`.
 
 Spawn the King at time zero. Spawn turrets in bottom, left, right, top order using the exact order within each group below, then Shades in lower-left, lower-right, upper-left, upper-right order. All opening clocks start at time zero.
 
 ## 3. Turret Layout
 
-Use one `patience-turret` archetype. Every turret is stationary, unkillable, harmless on contact and non-blocking. Its body is an authored 1 x 1-tile beveled octagon. The King owns all offset placements, so the centre-relative coordinates below are also the offsets from the primary.
+Use one `patience-turret` archetype. Every turret is stationary, unkillable, harmless on contact and non-blocking. Its body is an authored 3e-13 x 3e-13-tile rectangle (owner decision 2026-12-10): arena containment clamps a body by its half-size and would pull the 89 turrets centred on a |15| coordinate 0.5 tiles inward, but a body this small stays inside the containment roundoff tolerance (half-body at most about 2.1e-13 at |15|), so every sheet offset survives stepping exactly. The size sits in a narrow window: the renderer's body transform rejects edges shorter than the same tolerance, which rules out the beveled octagon's 0.283-wide diagonal edges at any workable size, hence the rectangle. Only the shot position matters; the turret is invisible and harmless. The King owns all offset placements, so the centre-relative coordinates below are also the offsets from the primary.
 
 ### Bottom: 29 turrets, application heading 270 (north)
 
@@ -145,16 +145,16 @@ Current Paladin HP/defence/regeneration/condition rules remain unchanged. Projec
 | --- | ---: | ---: | ---: | --- | --- |
 | `patience-turret-red` | 20 | 20 | catalog base 2; attack selects 2/3/5 tiles/s | 36 tiles | armour-piercing; apply Bleeding after direct damage |
 | `patience-turret-blue` | 45 | 45 | catalog base 2; attack selects 2/3/5 tiles/s | 36 tiles | armour-piercing; no condition |
-| `patience-shade-red` | 20 | 20 | 4 tiles/s | 36 tiles (9 s) | armour-piercing; apply Cursed for 3 s after direct damage |
+| `patience-shade-red` | 20 | 20 | 4 tiles/s | 36 tiles (9 s) | armour-piercing; apply Bleeding for 3 s (`tickDamageHp` 20, same as the red turret shot) after direct damage |
 | `patience-shade-blue` | 45 | 45 | 4 tiles/s | 36 tiles (9 s) | armour-piercing; no condition |
 
 A turret attack authors exactly one of singular `projectile` or plural `projectileChoices`. When `speedChoicesTilesPerSecond` is present, its selected value overrides each chosen projectile's catalog speed for that attack. The turret catalog base speed 2 is therefore fallback data only and is never used by the Patience attack. Without speed choices, the selected projectile's catalog speed applies. Applied HP loss is calculated afterward by the current defence/Curse/rounding rules and is not the table's authored `damageHp`.
 
 Range 36 tiles (owner decision 2026-12-10, replacing 77) is an approved runtime-bound adaptation of the raw 100,000-step lifetime and also applies to the Shade projectiles. The longest resulting turret lifetime is `36/2 = 18 s`; a Shade shot lives `36/4 = 9 s`, longer than the 6 s ring cooldown, so two rings of a colour can overlap and the derived Shade bound is 64 per Shade.
 
-Owner decisions 2026-12-10 (authoritative over any earlier text here): real damage values (blue 45, red 20, no 775/900 scale); range 36; all turret projectiles ignore defence; the Shades use the same projectile values. Kept smaller choices: Shade speed stays 4; the red Shade keeps Cursed 3 s and does not gain Bleeding; the blue Shade stays unconditioned. Open question for the owner: the red Shade keeps Cursed with damage 20 although the decision table does not mention a Shade condition; confirm or remove.
+Owner decisions 2026-12-10 (authoritative over any earlier text here): real damage values (blue 45, red 20, no 775/900 scale); range 36; all turret projectiles ignore defence; the Shades use the same projectile values. Kept smaller choices: Shade speed stays 4; the red Shade shot applies Bleeding 3 s with `tickDamageHp` 20, the same as the red turret shot, and no longer applies Cursed (owner decision 2026-12-10, resolving the earlier open question about Cursed); the blue Shade stays unconditioned.
 
-Use simple project-owned appearances. Turret projectile bodies are authored 0.6 x 0.6-tile beveled octagons. Shade projectile bodies are authored 0.8 x 0.8-tile beveled octagons. No image assets or new art system are added.
+The four projectile appearances share one `patience-chevron` 8 x 7 pixel template derived from the owner-supplied table image (Desperation Void Tendrils projectiles): a right-pointing chevron with a black shaft on the left and a violet-pink centre dot, in blue and in crimson. The pixel layout was transcribed by hand and no image file is shipped. Turret projectile bodies are authored 0.6 x 0.6-tile beveled octagons. Shade projectile bodies are authored 0.8 x 0.8-tile beveled octagons. No image assets or new art system are added.
 
 ## 7. Permanent Phase Conditions
 
@@ -203,7 +203,7 @@ Use one fixed-step condition update path; do not create extra projectiles to imi
 - Turret and Shade bullets use 36-tile range instead of 100,000-step lifetime (owner decision 2026-12-10).
 - Current Paladin rules replace an encounter-specific 900-HP profile; projectile damage values are real and unscaled (owner decision 2026-12-10).
 - All shots use persistent once-per-shard hits, including blue shots.
-- Entity/projectile body dimensions and simple appearances are authored placeholders; exact origins and collision masks were not extracted.
+- Entity/projectile body dimensions are authored placeholders, and the projectile appearances are hand-transcribed pixel templates from an owner-supplied table image (no image shipped); exact origins and collision masks were not extracted.
 - Cosmetic animation, fog/visibility, music, start markers, exits, goals, camera events and external progression are omitted.
 - Same-frame ordering uses the project's existing deterministic simulation order. Any unresolved external dispatch order is not presented as extracted fact.
 
