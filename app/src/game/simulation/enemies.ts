@@ -1,3 +1,4 @@
+import { degreesToRadians } from "../config/encounter/build";
 import type { EncounterConfig } from "../config/encounter/types";
 import type { AttackSpec, MovementSpec } from "../config/encounter/types";
 import type { EnemyState, Vector2 } from "../models";
@@ -33,6 +34,8 @@ export type CreateEnemyOptions = Readonly<{
   ownerPositionTiles?: Vector2;
   /** Replaces the initial delay of every cadence attack clock of this instance. */
   initialAttackDelaySeconds?: number;
+  /** Replaces the orbit initial phase, in degrees, of this instance. */
+  orbitPhaseDegrees?: number;
 }>;
 
 export function createEnemy(
@@ -66,6 +69,7 @@ export function createEnemy(
       ? undefined
       : Math.hypot(spawnPositionTiles.x - owner.x, spawnPositionTiles.y - owner.y);
   const instanceDelay = options.initialAttackDelaySeconds;
+  const instanceOrbitPhase = options.orbitPhaseDegrees;
   const movement = subPhase?.movement ?? phase.movement;
   const enemy: EnemyState = {
     id,
@@ -92,6 +96,7 @@ export function createEnemy(
     despawnOnExit: options.despawnOnExit ?? false,
     ...(ownerDistanceTiles === undefined ? {} : { ownerDistanceAtSpawnTiles: ownerDistanceTiles }),
     ...(instanceDelay === undefined ? {} : { instanceInitialAttackDelaySeconds: instanceDelay }),
+    ...(instanceOrbitPhase === undefined ? {} : { instanceOrbitPhaseDegrees: instanceOrbitPhase }),
   };
   applyOwnerDerivedInstance(enemy, attacks, movement);
   return enemy;
@@ -120,6 +125,10 @@ export function applyOwnerDerivedInstance(
     )
       clock.disabled = true;
   });
+  if (movement.kind === "orbit") {
+    const phaseDegrees = enemy.instanceOrbitPhaseDegrees ?? movement.initialPhaseDegrees;
+    if (phaseDegrees !== undefined) enemy.movementPhaseRadians = degreesToRadians(phaseDegrees);
+  }
   if (movement.kind === "square-loop" && distance !== undefined)
     enemy.squareLoopSpeedTilesPerSecond = distance * movement.speedFromInitialOwnerDistancePerSecond;
 }

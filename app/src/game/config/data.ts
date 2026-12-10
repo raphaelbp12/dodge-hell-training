@@ -88,6 +88,7 @@ export type {
   AuthoredAttackCadence,
   AuthoredProbabilisticCadence,
   AuthoredAttackMarks,
+  AuthoredVolleyOrigins,
   AuthoredAttack,
   CadencedAuthoredAttack,
 } from "./validate/attack";
