@@ -75,8 +75,8 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 145 | Player Time Counter | pending | none |
+| 145 | Player Time Counter | complete | none |
 
 ## Phase 145: Player Time Counter
 
-Status: pending. Dependencies: none. A text label above the player shows the elapsed time. [Phase 145 prompt](plan/phase-145.md).
+Status: complete. Dependencies: none. A text label above the player shows the elapsed time. [Phase 145 prompt](plan/phase-145.md).

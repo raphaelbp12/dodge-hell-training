@@ -138,6 +138,11 @@ export type Inspection = {
   camera: Vector2;
   viewport: { width: number; height: number };
   keydownListeners: number;
+  timeCounter: {
+    text: string;
+    rotation: number;
+    bounds: { x: number; y: number; width: number; height: number };
+  };
   hitNumbers: {
     shardId: number;
     damageHp: number;
@@ -259,6 +264,22 @@ export async function sourceExport(page: Page, path: string, name: string): Prom
     async ([modulePath, exportName]) =>
       (await import(/* @vite-ignore */ new URL(modulePath, document.baseURI).href))[exportName],
     [path, name] as const,
+  );
+}
+
+/** Calls a function exported by a dev-server source module inside the page (same import as `sourceExport`). */
+export async function sourceCall(
+  page: Page,
+  path: string,
+  name: string,
+  ...args: unknown[]
+): Promise<unknown> {
+  return page.evaluate(
+    async ([modulePath, exportName, callArgs]) =>
+      (await import(/* @vite-ignore */ new URL(modulePath as string, document.baseURI).href))[
+        exportName as string
+      ](...(callArgs as unknown[])),
+    [path, name, args] as const,
   );
 }
 
