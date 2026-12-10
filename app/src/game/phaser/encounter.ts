@@ -45,6 +45,7 @@ import { ArenaRenderer } from "./arena-renderer";
 import { pixelsPerTile, presentation } from "./presentation";
 import { enemyHealthBarLayout, healthBarLayout, type HealthBarLayout } from "./health-bar";
 import { pointerAimRadians } from "./camera-aim";
+import { attachTimeCounter, inspectTimeCounter } from "./time-counter-text";
 import { weaponZonePixels } from "./hit-zone-drawing";
 import { WEAPON_HIT_ZONE_WIDTH_TILES } from "../config/data";
 
@@ -196,6 +197,7 @@ class EncounterScene extends Phaser.Scene {
     this.arenaRenderer = new ArenaRenderer(this, () => this.state);
     this.healthBar = this.add.graphics().setDepth(3);
     this.conditionChips = this.add.graphics().setDepth(3);
+    attachTimeCounter(this, () => ({ state: this.state, zoom: this.zoom, cameraRotation: this.cameraRotation }));
     this.weaponZone = this.add.graphics().setDepth(2);
     this.input.on(Phaser.Input.Events.POINTER_MOVE, this.onPointerMove);
     const keyboard = this.input.keyboard!;
@@ -897,7 +899,7 @@ class EncounterScene extends Phaser.Scene {
 
 export function inspectEncounter(host: HTMLElement) {
   const scene = encounters.get(host);
-  return scene?.sys.isActive() ? scene.inspect() : null;
+  return scene?.sys.isActive() ? { ...scene.inspect(), timeCounter: inspectTimeCounter(scene) } : null;
 }
 
 export function createEncounter(

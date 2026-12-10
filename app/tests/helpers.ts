@@ -138,6 +138,7 @@ export type Inspection = {
   camera: Vector2;
   viewport: { width: number; height: number };
   keydownListeners: number;
+  timeCounter: { text: string; rotation: number };
   hitNumbers: {
     shardId: number;
     damageHp: number;

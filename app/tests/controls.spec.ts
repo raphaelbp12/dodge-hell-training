@@ -227,6 +227,9 @@ for (const width of [1440, 390]) {
     const bodyBounds = async (
       tiles: { x: number; y: number },
       matches: (red: number, green: number, blue: number) => boolean,
+      // The player's white time label (plan V48) sits just above the body, so
+      // its scan starts below the label; the body's half height is about 20.
+      topMarginPixels = bodyMarginPixels,
     ) => {
       const pixelsPerTileOnCanvas = tilePixels * measured.zoom * canvasScale;
       const frame = await readCanvasPixels(canvas, {
@@ -238,10 +241,10 @@ for (const width of [1440, 390]) {
         y: Math.round(
           canvasCentre.y +
             (tiles.y - measured.player.positionTiles.y) * pixelsPerTileOnCanvas -
-            bodyMarginPixels,
+            topMarginPixels,
         ),
         width: bodyMarginPixels * 2,
-        height: bodyMarginPixels * 2,
+        height: topMarginPixels + bodyMarginPixels,
       });
       const box = { left: Infinity, right: -1, top: Infinity, bottom: -1 };
       for (let offset = 0; offset < frame.data.length; offset += 4) {
@@ -266,6 +269,7 @@ for (const width of [1440, 390]) {
       player: await bodyBounds(
         measured.player.positionTiles,
         (red, green, blue) => red > 225 && green > 235 && blue > 225,
+        22,
       ),
       enemy: await bodyBounds(
         measured.enemies[0].positionTiles,
