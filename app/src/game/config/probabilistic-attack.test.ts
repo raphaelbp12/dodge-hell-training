@@ -171,4 +171,23 @@ describe("runtime probabilistic attack", () => {
     ])
       expect(() => validateAttackSpec(base, cadence(bad))).toThrow(RangeError);
   });
+
+  test("names the violated probabilistic rule", () => {
+    const cadence = (override: object) => spec({ cadence: { ...probabilistic, ...override } });
+    expect(() => validateAttackSpec(base, cadence({ successChance: 0 }))).toThrow("strictly between 0 and 1");
+    expect(() => validateAttackSpec(base, cadence({ successChance: 1 }))).toThrow("strictly between 0 and 1");
+    expect(() => validateAttackSpec(base, cadence({ successChance: Number.NaN }))).toThrow("strictly between 0 and 1");
+    expect(() => validateAttackSpec(base, cadence({ shotDelaySeconds: 26 / 60 }))).toThrow("strictly less than");
+    expect(() => validateAttackSpec(base, cadence({ attemptEverySeconds: 0 }))).toThrow("attemptEverySeconds");
+    expect(() => validateAttackSpec(base, cadence({ shotDelaySeconds: 0 }))).toThrow("shotDelaySeconds");
+    expect(() => validateAttackSpec(base, cadence({ initialDelaySeconds: -1 }))).toThrow("initialDelaySeconds");
+  });
+
+  test("rejects a non-finite number anywhere in the probabilistic cadence, naming it", () => {
+    const cadence = (override: object) => spec({ cadence: { ...probabilistic, ...override } });
+    expect(() => validateAttackSpec(base, cadence({ initialDelaySeconds: Number.POSITIVE_INFINITY }))).toThrow(RangeError);
+    expect(() => validateAttackSpec(base, cadence({ extraSeconds: Number.POSITIVE_INFINITY }))).toThrow("extraSeconds must be finite");
+    expect(() => validateAttackSpec(base, cadence({ extraSeconds: 3 }))).not.toThrow();
+    expect(() => validateAttackSpec(base, cadence({ extraLabel: "x" }))).not.toThrow();
+  });
 });
