@@ -10,7 +10,7 @@ The room has four orbit gunners and one orbiting prism that fire on fixed schedu
 
 Raw distances use `64 px = 1 tile`; raw timings use 60 steps per second. Application coordinates are x east, y south, headings clockwise. An application bearing is `(360 - sourceDirection) mod 360`.
 
-Use `tuningSource: "encounter-sheet"` and projectile source `docs/celestial-encounter.md v1`. Authored body sizes are placeholders, not measured collision geometry.
+Use `tuningSource: "encounter-sheet"` and projectile source `docs/celestial-encounter.md v1`. Authored entity body sizes other than the portal hazard's (section 5) are placeholders, not measured collision geometry; projectile bodies are their sprites' pixels (section 6).
 
 ## 2. Arena And Player
 
@@ -30,7 +30,7 @@ Every authored portal position satisfies `|x| + |y| <= 24`, and the 16-tile gunn
 
 The 60 x 60 room is not the arena.
 
-Encounter id: `celestial`. Display name: `O3: Celestial`. Rules version: `celestial-paladin-v1`. `maxConcurrentMinions: 36` (4 gunners, the spawner, and at most 31 live portals). Session values are the standard `startCountdownSeconds: 3`, `retryCountdownSeconds: 0`, `historyLimit: 100`.
+Encounter id: `celestial`. Display name: `O3: Celestial`. Rules version: `celestial-paladin-v2`. `maxConcurrentMinions: 36` (4 gunners, the spawner, and at most 31 live portals). Session values are the standard `startCountdownSeconds: 3`, `retryCountdownSeconds: 0`, `historyLimit: 100`.
 
 ## 3. Prism
 
@@ -100,10 +100,12 @@ Each gunner fires two attacks on the same cadence:
 
 | Attack | Pattern | Projectile |
 | --- | --- | --- |
-| Primary spread | `front`, `offsetDegrees: -90`, `arcDegrees: 48`, `shots: 4` | `celestial-gunner` |
-| Opposite shot | `front`, `offsetDegrees: 90`, `arcDegrees: 0`, `shots: 1` | `celestial-gunner` |
+| Primary spread, outward | `front`, `offsetDegrees: 90`, `arcDegrees: 48`, `shots: 4` | `celestial-gunner` |
+| Opposite shot, inward | `front`, `offsetDegrees: -90`, `arcDegrees: 0`, `shots: 1` | `celestial-gunner` |
 
-This produces bearings `facing - 114`, `-98`, `-82`, `-66` and `facing + 90`. `facing` is the orbit tangent, which the existing `front` aim supplies.
+This produces bearings `facing + 66`, `+82`, `+98`, `+114` and `facing - 90`. `facing` is the orbit tangent, which the existing `front` aim supplies; on a counter-clockwise orbit `facing - 90` points at the arena centre.
+
+The two offsets were first recorded with their signs swapped, which sent the spread inward. Corrected by owner decision (2026-12-10); the RealmEye page agrees: the portals fire streams inward and dense spreads outward, toward the walls.
 
 Cadence for both attacks:
 
@@ -163,7 +165,7 @@ Pattern 3 (27):
 
 ### Hazard lifecycle
 
-One `celestial-portal` archetype, unkillable and non-blocking, with an authored 1 x 1-tile beveled-octagon body. Its three phases use existing duration entry:
+One `celestial-portal` archetype, unkillable and non-blocking, with a 2.03 x 2.03-tile beveled-octagon body: the octagon with the area of the 2.2-tile circle measured from the video named in section 6 (97 to 100 video pixels at 44.6 per tile). It replaced a 1 x 1 placeholder by owner decision (2026-12-10). Its three phases use existing duration entry:
 
 | Phase | Duration | Contact damage |
 | --- | --- | --- |
@@ -173,20 +175,37 @@ One `celestial-portal` archetype, unkillable and non-blocking, with an authored 
 
 `despawnAfterSeconds: 107/60 = 1.783333`. Contact cooldown `0.25` s so a hazard can hit at most once. Total damage 4 raw, normalized to 155 HP.
 
+A hazard is drawn as a floor marking under every body, not as an enemy (`drawAs: "ground-hazard"`, presentation only). While `idle` it is a red ring with a translucent red disc that shrinks to nothing as the strike arrives; while `damaging` the whole circle is filled amber; while `fading` only a fading ring is left. The reference game drops a beam of light at the strike; the filled circle stands for it. The spawner is not drawn (`drawAs: "hidden"`).
+
 ## 6. Projectile Values
 
 All projectiles use linear motion, `expiration: "lifetime-only"`, no tile collision and the existing `hitPolicy: "once-per-shard"`. A shot remains after its accepted hit and cannot damage again.
 
 Normalize the room's 20-HP damage scale with `damageHp = rawDamage * 775 / 20`.
 
-| Projectile | Raw damage | Authored `damageHp` | Speed | Range | Body |
+| Projectile | Raw damage | Authored `damageHp` | Speed | Range | Body (sprite extent, length x width) |
 | --- | ---: | ---: | ---: | --- | --- |
-| `celestial-prism-large` | 6 | 232.5 | 9 tiles/s | 45 tiles (5 s) | 0.8 x 0.8 beveled octagon |
-| `celestial-prism-medium` | 4 | 155 | 7 tiles/s | 35 tiles (5 s) | 0.6 x 0.6 beveled octagon |
-| `celestial-prism-small` | 2 | 77.5 | 5 tiles/s | 25 tiles (5 s) | 0.45 x 0.45 beveled octagon |
-| `celestial-gunner` | 2 | 77.5 | 4 tiles/s | 20 tiles (5 s) | 0.5 x 0.5 beveled octagon |
+| `celestial-prism-large` | 6 | 232.5 | 9 tiles/s | 27 tiles (3 s) | sprite pixels, 1.04 x 1.11 tiles |
+| `celestial-prism-medium` | 4 | 155 | 7 tiles/s | 21 tiles (3 s) | sprite pixels, 1.04 x 0.69 tiles |
+| `celestial-prism-small` | 2 | 77.5 | 5 tiles/s | 15 tiles (3 s) | sprite pixels, 0.90 x 0.42 tiles |
+| `celestial-gunner` | 2 | 77.5 | 4 tiles/s | 20 tiles (5 s) | sprite pixels, 0.97 x 0.97 tiles |
+
+No projectile authors a `body`: each hits with exactly the opaque pixels of its sprite, the rule the Killer Bee Queen's shots already follow (owner decision, 2026-12-10). The scale is 14.4 sprite pixels per tile, authored per appearance (`pixelsPerTile`) instead of the catalogue's 9. It was measured by hand, to about 5 percent, from two fights in the 720p video youtube.com/watch?v=LJyfdTMf7jA (18:37 and 19:14): the one-tile wall blocks are 44.6 video pixels apart, the medium shots' known 7 tiles/s gives 43.8 to 44.6, and the large shot is 47 to 50 video pixels wide. This replaced placeholder octagons of 0.8, 0.6, 0.45 and 0.5 tiles and moved the rules version from `celestial-paladin-v1` to `celestial-paladin-v2`.
 
 Applied HP loss is calculated afterwards by the current defence, Curse and rounding rules; the table is authored `damageHp`, not final HP loss.
+
+### Projectile appearances
+
+The pixel layouts and colours are transcribed from the projectile table of the RealmEye wiki page "Oryx the Mad God 3" (page saved by the owner on 2026-12-10). No image file is shipped. The wiki images are five times native size on a `#545454` background; the templates are the native pixels with the empty border removed, pointing east.
+
+| Projectile | Wiki sprite | Native pixels | Why this row |
+| --- | --- | --- | --- |
+| `celestial-prism-large` | O3 Exalted Big Wave | 15 x 16 | The "Celestial" row at speed 9 |
+| `celestial-prism-medium` | O3 Exalted Big Bash | 15 x 10 | The "Celestial" row at speed 7 |
+| `celestial-prism-small` | O3 Exalted Big Spear | 13 x 6 | The "Celestial" row at speed 5 |
+| `celestial-gunner` | O3 Red Big Blast | 14 x 14 | The "Portals of Oryx (Exalted)" straight row at speed 4, range 20; the Celestial phase starts at 40% HP, after Oryx becomes Exalted at 55% |
+
+The appearances, the bodies derived from them and, by owner decision (2026-12-10), the prism shots' ranges come from the wiki; the ranges were 45, 35 and 25 tiles before. Damage, speed and conditions stay as tabled above.
 
 ## 7. Seeded Draw Order
 
@@ -204,7 +223,7 @@ At each portal wave: one draw selects the pattern. Portal placement and all othe
 - Prism jitter is drawn per ring attack rather than once per volley.
 - The prism's orbit begins at step 91, matching its activation; gunner orbits begin at time zero.
 - The orbit-start-angle and per-volley-origin mechanics are generic additions, not encounter-specific branches.
-- Entity and projectile body sizes, and all appearances, are authored placeholders; exact sprite origins and masks were not measured.
+- The prism, gunner and spawner body sizes and colours are authored placeholders; exact sprite origins and masks were not measured. The portal hazard's size is measured (section 5). Projectile appearances are transcribed from the wiki and their bodies are the sprites' pixels (section 6).
 - There is no win state and no phase boundary; the attempt is endless.
 
 ## 9. Implementation Acceptance Values

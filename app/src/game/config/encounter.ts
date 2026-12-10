@@ -46,6 +46,7 @@ export type {
   PhaseSpawnSpec,
   PhaseSpec,
   EnemyArchetype,
+  SpawnWaveSpec,
   SpawnRule,
   EncounterConfig,
 } from "./encounter/types";

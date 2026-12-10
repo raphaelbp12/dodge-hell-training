@@ -1,0 +1,43 @@
+# Phase 154: Report And Timeline
+
+> Step prompts and execution records for phase 154 of [plan V52](../plan-v52.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 154.` and read that section.
+
+### Step 154.1 - JSON, Summary And Review Image
+
+Status: pending. Dependencies: 153.4.
+
+**Implementation prompt**
+
+Add one `run` command that performs every stage for a configuration and writes the report folder under `tools/video/local/reports/`: `fight.json` in the plan's Target Data Shapes, `summary.md` and `review.png` (DC-V52-7).
+
+The summary is for an agent or a person who has not seen the video. For each phase it gives the time range, the health range, the enemies present and one line per attack: sprite, shooter, arms, interval, rotation, speed, lifetime and confidence. It then lists low-confidence results with their reason and video time (DC-V52-8), the unknown objects, and what one video cannot show. Keep it within 20,000 characters. When it would be longer, shorten the low-confidence list first and state how many entries were left out and that `fight.json` has them all.
+
+The review image is one sheet of at most 1280 x 720 with a labelled crop of each unknown group, then of the least certain results.
+
+Write `tools/video/README.md`: install, get a video, collect enemy images with Claude in Chrome, write a configuration, run and score. State that an agent reads only `summary.md` and `review.png`, and queries `fight.json` for single values.
+
+**Focused checks**
+
+Failing-first cases: the JSON keeps `null` for values not seen; a long fight stays within the character limit and states what was left out; a fight with no unknown objects; text from a file name or page is escaped in the Markdown.
+
+**Acceptance**
+
+The tests pass. A full Queen run writes all three files, and the step records the summary's character count and the run's duration. An agent that has read only the summary and review image answers these from them: which attacks fire in phase 3, how often, and from whom.
+
+### Step 154.2 - HTML Timeline
+
+Status: pending. Dependencies: 154.1.
+
+**Implementation prompt**
+
+Write `timeline.html` into the report folder from the same data (DC-V52-7). It is one self-contained file with inline CSS and SVG that opens from disk, with no server, package or network request. It shows one time axis with the phases, the health curve, one row per attack with a mark per volley, and a row per minion's presence. Selecting a volley shows its details.
+
+Low-confidence results differ by shape as well as colour. Each has its video time, which links to that moment when the configuration has a YouTube `sourceUrl`. The page only displays results; it has no editing controls (DC-V52-8). Escape every value that comes from a file or a page. Marks are reachable by keyboard and have text labels.
+
+**Focused checks**
+
+Failing-first cases: the number of marks equals the number of volleys; a name containing HTML is shown as text; a configuration without a `sourceUrl` has no links; the file references no external resource.
+
+**Acceptance**
+
+The tests pass. The Queen's page opens from disk, and the user confirms that it is readable.

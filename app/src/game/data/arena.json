@@ -34,6 +34,13 @@
         { "kind": "honey", "region": { "shape": "diamond", "halfDiagonalTiles": 3.5 } },
         { "kind": "honey", "region": { "shape": "annulus", "innerRadiusTiles": 7.5, "outerRadiusTiles": 9.5 } }
       ]
+    },
+    "celestial-octagon": {
+      "kind": "octagon",
+      "centerTiles": { "x": 0, "y": 0 },
+      "flatHalfWidthTiles": 18.5,
+      "cornerSumTiles": 25,
+      "hazards": []
     }
   }
 }

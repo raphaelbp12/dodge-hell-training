@@ -1,0 +1,146 @@
+# Video Extraction Tool
+
+A local Python tool that reads a recorded Realm of the Mad God fight and finds the bullets in it: which sprite each one is, where it is, how it moves, and when each volley was fired. It was built by [plan V52](../../docs/plan-v52.md). Phase 152 proved it on phase 3 of the Killer Bee Queen footage; the record, with every measurement, is in [the phase 152 archive](../../docs/plan-archive/phase-152.md).
+
+The tool uses no AI model. It runs plain image processing (OpenCV, NumPy, SciPy) on your computer, so a run costs no tokens. Nothing in `app/` imports from here, and the game never reads its output.
+
+## Setup
+
+1. Install Python 3.13 and the pinned packages:
+
+   ```
+   python -m pip install -r tools/video/requirements.txt
+   ```
+
+2. Put the local files in `tools/video/local/`. The folder is gitignored, so nothing in it is committed, and git does not copy it into a new worktree: copy it by hand when you work in one.
+
+   | Folder | Contents | Where it comes from |
+   | --- | --- | --- |
+   | `local/videos/` | The recorded fight, for example `queen.mp4` | Your own download of the video named by `sourceUrl` in the configuration |
+   | `local/sprites/` | One PNG per bullet or bomb sprite | The 24 wiki images in `docs/reference/projectile-sprites/` (also gitignored) |
+   | `local/cache/` | Saved detections, one JSON file per run | Written by the tool |
+   | `local/reports/` | Review images | Written by the tool |
+
+   A sprite's name comes from its file name: `EH-Queen-Red-Stinger-Small_04dTdIt.png` becomes `red-stinger-small`. A name ending in `-bomb` is found as a trail of its colour instead of by its shape.
+
+3. Check the setup with the tests, which need no video:
+
+   ```
+   python -m unittest discover -s tools/video
+   ```
+
+## Configuration
+
+Each video has one committed JSON file; [`queen.json`](queen.json) is the Killer Bee Queen's. Positions are video pixels, and a rectangle is `[x, y, width, height]`.
+
+| Field | Meaning |
+| --- | --- |
+| `video` | The video's path, relative to the configuration file |
+| `sourceUrl` | Where the video came from, for the record |
+| `startSeconds`, `endSeconds` | The default time range of a run |
+| `playArea` | The part of the frame that shows the arena; the side panel is outside it |
+| `ignoreAreas` | Rectangles inside the play area that never hold bullets: name plates, the boss health bar, chat |
+| `playerAnchor` | The player's position on the screen; the camera keeps it nearly fixed |
+| `healthText` | The rectangle of the boss's health number |
+| `pixelsPerTile` | The video's scale; `null` until measured |
+| `spriteSets` | Optional. Time ranges, each with the sprites a person saw in it |
+
+`spriteSets` exists because small sprites match parts of larger things: in phase 3 the red stingers matched the Queen's body and the player's pet. Listing the six sprites that phase 3 shows removed those false detections and made the run faster. Each entry is `{"startSeconds": ..., "endSeconds": ..., "sprites": [...]}`; frames outside every entry search all sprites. Write an entry only from watching the footage, never from the game data, because the game data is what the tool is meant to check.
+
+### Measuring the scale
+
+There is no command for this yet. In phase 152 the scale was the median of 171 fits of red and blue balls, made with a throwaway script. A quick estimate: a ball is 8 native pixels, which is 0.889 tile, so `pixelsPerTile` is a ball's width in video pixels divided by 0.889. Detection is sensitive to the scale, so measure several balls in different frames.
+
+## Commands
+
+Run every command from the repository root.
+
+### `detect`: what is in the footage
+
+```
+python tools/video/extract.py detect tools/video/queen.json --start 340.833 --end 358.833 --review 345.367
+```
+
+It prints how many frames have a reliable camera and, for each sprite, how many detections and tracks it found and the tracks' median speed in tiles per second. With `--review <seconds>` it also writes an image of that frame with a box and name on every detection, for example `local/reports/queen-10361.png`. Box colours: blue, red and yellow for those families, magenta for `unknown` (something that moves but matches no sprite), white for the rest.
+
+### `score`: how well it matches the study
+
+```
+python tools/video/extract.py score tools/video/queen.json --start 340.833 --end 358.833
+```
+
+It compares the volleys it finds with the hand-tagged study `docs/killer-bee-queen-study-TFclwuPtC94.json`. An event counts as found when the tool reports a volley of the same sprite within 2 frames. The output is a table per sprite, the median time offset, every miss and false volley, and `PASSED` (exit code 0) or `FAILED` (exit code 1). The proof target is at least 90% found and at most 10% false.
+
+### Options
+
+| Option | Meaning |
+| --- | --- |
+| `--start`, `--end` | Video seconds; the configuration's range by default. The tool reads 2 frames past the end. |
+| `--review` | `detect` only: the second of the frame to draw |
+
+## Time and the cache
+
+The first run of a range decodes the video and searches every frame. The 18 seconds of phase 3 take about 2 minutes with the phase's 6 sprites, and frames that search all 22 sprites cost about 3.6 seconds each per worker, so the whole Queen fight would take over an hour. The tool uses up to 6 worker processes; more ran out of memory.
+
+The result is saved in `local/cache/`. The cache key covers the video, the configuration, the sprite images and the source of the modules that hold the settings, so a changed setting or file starts a new run automatically, and a repeated run takes under a second. Old cache files can be deleted at any time.
+
+## How it works
+
+1. **Detection** (`detect.py`, `sprites.py`). Pixels near a sprite's colours mark candidate places. Each candidate is checked against the sprite drawn at the video's scale, every 10 degrees, at two sizes, and blurred like the video. Bombs are found as trails of their pure colour with a measured width and length.
+2. **Camera** (`camera.py`). The camera follows the player and turns. Corner points on the floor give each frame's movement and turn against stored key frames, so every detection gets a position in arena tiles. Pixels that move against the floor but match no sprite become `unknown` objects.
+3. **Tracks** (`tracks.py`). Detections in consecutive frames are linked into tracks of steady movement.
+4. **Volleys** (`volleys.py`). Tracks are extended back to the point and time they came from. Bullets of one volley share an origin, a time and a speed. A bomb throw is timed by the first frame that shows the bomb's colour at the shooter.
+5. **Score** (`score.py`). Volleys are matched one to one with the study's marks.
+
+`pipeline.py` runs the first two stages across worker processes and handles the cache; `config.py` reads and checks the configuration; `extract.py` is the command line.
+
+## Changing settings
+
+Every setting is a named constant at the top of its module, with a comment that says what it means and what it was measured from. Plan V52 allows tuning on phase 3 (340.833-358.833 s) only; the other phases are held out to show how well the tool works on footage it was not tuned on. Never change the proof target, the 2-frame tolerance or the study to make a run pass.
+
+A useful loop for a detection problem: run `detect` with `--review` on a frame where it goes wrong, look at the image, change one setting, and add a test in `test_detect.py` that fails before the change.
+
+## Using it on another encounter or phase
+
+The tool is meant for other encounters and other phases, but every measured setting so far comes from 18 seconds of one video: the Killer Bee Queen's phase 3, recorded at 1280 x 720 and 30 frames per second. Treat a new video or phase as a new proof, not as a finished tool.
+
+### Steps
+
+1. **Collect the sprites** of the new encounter as PNGs in `local/sprites/`, named so that their names match the game's appearance names.
+2. **Write a configuration** for the video: copy `queen.json`, then measure the play area, ignore areas, player anchor and scale on a few frames of the new video.
+3. **List the sprites per phase** in `spriteSets`, from watching the footage.
+4. **Choose a tuning window** of one phase with hand-tagged marks, and keep the other phases held out.
+5. **Review before scoring.** Run `detect --review` on 3-4 frames chosen for difficulty (bursts, overlaps, the boss changing phase) and check every box by eye. In phase 152 the score passed while the review still showed missed bee shots, false bombs and false stingers: a passing score does not mean the detections are right.
+6. **Score** the tuning window, then the held-out phases once, without tuning on them.
+
+### Settings measured only on the Queen's phase 3
+
+Check each of these on a new video before trusting its results:
+
+| Setting | Module | What it was measured from |
+| --- | --- | --- |
+| `pixelsPerTile` | configuration | Ball fits in this video; every video has its own |
+| `VIDEO_BLUR_PX`, `PALETTE_DISTANCE` | `detect.py` | This video's compression and blur |
+| `SIZE_FACTORS` | `detect.py` | Yellow balls drawn at 0.84 of their nominal size |
+| `FINE_SPRITE_SCORES` | `detect.py` | Bee shots only; another fine black and white sprite needs its own measurement |
+| `BOMB_AREA_TILES`, `BOMB_WIDTH_TILES`, `BOMB_LENGTH_TILES`, `BOMB_PURE_SHARE` | `detect.py` | White bomb trails and bee wings; red and blue bombs were never seen |
+| `VOID_CHANNEL` | `camera.py` | The black void beside this arena's walls |
+| The volley rules | `volleys.py` | Phase 3's patterns: rings, spirals, bee bursts, glaive waves and bomb throws |
+
+### Lessons from phase 152
+
+- **One sprite image can be several bullets.** A wiki bee shot is two bees, and the Queen fires three side by side per arm. Count bullets in frames where they have spread apart, not at the boss.
+- **Fine sprites score lower.** Small black and white cells blur in video, so their real matches score lower than solid balls. Measure the noise in frames without that sprite before choosing its limit.
+- **Small sprites match parts of large ones.** Stingers matched the boss's body and the player's pet. A per-phase sprite list is the reliable fix.
+- **Colours are shared.** White belongs to bombs, bee wings and yellow ball centres. A rule that tells two of them apart must not apply to colours that no other sprite shares.
+- **The game draws glitches.** A wall block skipped for one frame showed the void as a moving object.
+- **Bombs fly on an arc.** Their trails cover different distances in the same time, so extending them backwards gives a wrong time; the first frame at the boss is better.
+- **Hand tags can be early.** One study mark is 5 frames before the footage shows its bomb. Check a disagreement in the footage before changing a rule.
+
+## Known limits
+
+- Measured bullet speeds are about 5% below the game's catalog for every sprite. The cause is not known.
+- A ball more than half covered by another scores below the limit in that frame; tracking spans short gaps.
+- A bomb trail mixed with bee wings, or faint at the end of its throw, can be missed in single frames.
+- Without a `spriteSets` entry, small stinger sprites match parts of the boss and of the player's pet.
+- Findings that should change the game's data are recorded in the deferred register as D73, not applied.

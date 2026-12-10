@@ -46,6 +46,76 @@
       "heightPixels": 7,
       "rows": [".ABBA...", "..ABBA..", "...CCCA.", "CCDDEDCA", "...CCCA.", "..ABBA..", ".ABBA..."]
     },
+    "exalted-big-wave": {
+      "widthPixels": 15,
+      "heightPixels": 16,
+      "rows": [
+        "..ABCCCCCC.....",
+        "....ABBCCCCC...",
+        "AB.....BBCCCC..",
+        ".....AB..BBCCC.",
+        "..........BCCC.",
+        "........ABBBCCC",
+        "...........BCCC",
+        "...........BCCC",
+        "...AB......BCCC",
+        "...........BCCC",
+        "..........BBCCC",
+        "...AB..ABBBCCC.",
+        ".....AB..BBCCC.",
+        ".......BBCCCC..",
+        "AB...BBCCCCC...",
+        "..ABCCCCCC....."
+      ]
+    },
+    "exalted-big-bash": {
+      "widthPixels": 15,
+      "heightPixels": 10,
+      "rows": [
+        "..ABCCCCCC.....",
+        "AB.....BBCCCC..",
+        ".....AB..BBCCC.",
+        "........ABBBCCC",
+        "...........BCCC",
+        "...AB......BCCC",
+        "..........BBCCC",
+        ".....AB..BBCCC.",
+        ".......BBCCCC..",
+        "..ABCCCCCC....."
+      ]
+    },
+    "exalted-big-spear": {
+      "widthPixels": 13,
+      "heightPixels": 6,
+      "rows": [
+        "..ABBCCCCC...",
+        "AB......BCCC.",
+        ".........BCCC",
+        ".........BCCC",
+        ".AB..ABBBCCC.",
+        "...BBCCCCC..."
+      ]
+    },
+    "big-blast": {
+      "widthPixels": 14,
+      "heightPixels": 14,
+      "rows": [
+        "....A.........",
+        ".....ABCCC....",
+        ".A....ABCCCC..",
+        "...ABABCCCCCC.",
+        "....ACCCCCCCC.",
+        ".....BCCCCCCCC",
+        "...ACCCCCCCCCC",
+        "A.ABABBCCCCCCC",
+        ".....ACCCCCCCC",
+        "....ACCCCCCCC.",
+        "...ABABCCCCCC.",
+        ".A....ABCCCC..",
+        ".....ABCCC....",
+        "....A........."
+      ]
+    },
     "glaive": {
       "widthPixels": 8,
       "heightPixels": 8,
@@ -358,6 +428,30 @@
       "template": "patience-chevron",
       "palette": { "A": "#4C29EE", "B": "#3E5DFF", "C": "#000000", "D": "#181653", "E": "#E56DFF" },
       "source": "docs/patience-encounter.md v1, owner-supplied table image (Desperation Void Tendrils projectiles), pixel layout transcribed by hand; no image file shipped"
+    },
+    "celestial-prism-large": {
+      "template": "exalted-big-wave",
+      "pixelsPerTile": 14.4,
+      "palette": { "A": "#F3C449", "B": "#FFEE59", "C": "#FFFFFF" },
+      "source": "docs/celestial-encounter.md v1 section 6, RealmEye Oryx the Mad God 3 table (O3 Exalted Big Wave), native pixels transcribed; no image file shipped"
+    },
+    "celestial-prism-medium": {
+      "template": "exalted-big-bash",
+      "pixelsPerTile": 14.4,
+      "palette": { "A": "#F3C449", "B": "#FFEE59", "C": "#FFFFFF" },
+      "source": "docs/celestial-encounter.md v1 section 6, RealmEye Oryx the Mad God 3 table (O3 Exalted Big Bash), native pixels transcribed; no image file shipped"
+    },
+    "celestial-prism-small": {
+      "template": "exalted-big-spear",
+      "pixelsPerTile": 14.4,
+      "palette": { "A": "#F3C449", "B": "#FFEE59", "C": "#FFFFFF" },
+      "source": "docs/celestial-encounter.md v1 section 6, RealmEye Oryx the Mad God 3 table (O3 Exalted Big Spear), native pixels transcribed; no image file shipped"
+    },
+    "celestial-gunner": {
+      "template": "big-blast",
+      "pixelsPerTile": 14.4,
+      "palette": { "A": "#EB0000", "B": "#FF830F", "C": "#FFEA8A" },
+      "source": "docs/celestial-encounter.md v1 section 6, RealmEye Oryx the Mad God 3 table (O3 Red Big Blast), native pixels transcribed; no image file shipped"
     }
   }
 }

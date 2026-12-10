@@ -19,6 +19,8 @@ import {
   text,
 } from "./primitives";
 import { validateConditions } from "./projectile";
+import { validateSpawnWaves } from "./spawn-wave";
+import type { AuthoredSpawnWave } from "./spawn-wave";
 
 export type AuthoredProgression = Readonly<{ kind: "none" }>;
 
@@ -163,6 +165,8 @@ export type AuthoredSpawnPlacement =
         headingDegrees?: number;
         /** Replaces the instance's cadence attacks' initial delay. */
         initialAttackDelaySeconds?: number;
+        /** Replaces the spawned minion's orbit initial phase, in degrees. */
+        orbitPhaseDegrees?: number;
       }>[];
     }>;
 
@@ -175,6 +179,7 @@ function validateSpawnPlacement(
     for (const field of [
       "headingFromOwnerBearingOffsetDegrees",
       "initialAttackDelaySeconds",
+      "orbitPhaseDegrees",
     ])
       if (placement[field] !== undefined)
         reject(`${path}.${field}`, 'must only be present when kind is "offsets-from-owner"');
@@ -227,6 +232,14 @@ function validateSpawnPlacement(
                   initialAttackDelaySeconds: nonnegativeNumber(
                     instance.initialAttackDelaySeconds,
                     `${at}.initialAttackDelaySeconds`,
+                  ),
+                }),
+            ...(instance.orbitPhaseDegrees === undefined
+              ? {}
+              : {
+                  orbitPhaseDegrees: finiteNumber(
+                    instance.orbitPhaseDegrees,
+                    `${at}.orbitPhaseDegrees`,
                   ),
                 }),
             ...(instance.headingDegrees === undefined
@@ -307,6 +320,10 @@ export type AuthoredPhase = Readonly<{
   attacks: readonly AuthoredAttack[];
   subPhases: readonly AuthoredSubPhase[] | null;
   spawns: readonly AuthoredPhaseSpawn[] | null;
+  /** Replaces the archetype's contact damage while this phase is active. */
+  contactDamageHp?: number;
+  /** Replaces the archetype's contact cooldown while this phase is active. */
+  contactCooldownSeconds?: number;
 }>;
 
 function validatePhase(
@@ -372,6 +389,22 @@ function validatePhase(
       `${path}.spawns`,
       maxConcurrentMinions,
     ),
+    ...(phase.contactDamageHp === undefined
+      ? {}
+      : {
+          contactDamageHp: nonnegativeNumber(
+            phase.contactDamageHp,
+            `${path}.contactDamageHp`,
+          ),
+        }),
+    ...(phase.contactCooldownSeconds === undefined
+      ? {}
+      : {
+          contactCooldownSeconds: nonnegativeNumber(
+            phase.contactCooldownSeconds,
+            `${path}.contactCooldownSeconds`,
+          ),
+        }),
   });
 }
 
@@ -436,8 +469,19 @@ export type AuthoredArchetype = Readonly<{
    * attacks, in any phase or sub-phase, aims `front` (phase 52).
    */
   initialHeadingDegrees?: number;
+  spawnWaves?: readonly AuthoredSpawnWave[];
+  /** Removes the enemy once its spawn age reaches this many seconds. */
+  despawnAfterSeconds?: number;
+  /** Presentation only; absent draws the body as an enemy. */
+  drawAs?: "ground-hazard" | "hidden";
   phases: readonly AuthoredPhase[];
 }>;
+
+function validateDrawAs(value: unknown, path: string): "ground-hazard" | "hidden" {
+  if (value !== "ground-hazard" && value !== "hidden")
+    reject(path, 'must be "ground-hazard" or "hidden"');
+  return value;
+}
 
 function validateArchetype(
   value: unknown,
@@ -479,6 +523,26 @@ function validateArchetype(
             `${path}.initialHeadingDegrees`,
           ),
         }),
+    ...(archetype.spawnWaves === undefined
+      ? {}
+      : {
+          spawnWaves: validateSpawnWaves(
+            archetype.spawnWaves,
+            `${path}.spawnWaves`,
+            maxConcurrentMinions,
+          ),
+        }),
+    ...(archetype.despawnAfterSeconds === undefined
+      ? {}
+      : {
+          despawnAfterSeconds: positiveNumber(
+            archetype.despawnAfterSeconds,
+            `${path}.despawnAfterSeconds`,
+          ),
+        }),
+    ...(archetype.drawAs === undefined
+      ? {}
+      : { drawAs: validateDrawAs(archetype.drawAs, `${path}.drawAs`) }),
     phases: validatePhases(
       archetype.phases,
       `${path}.phases`,
@@ -507,6 +571,12 @@ export function validateArchetypes(
     ),
   );
   for (const [id, archetype] of Object.entries(built)) {
+    for (const [waveIndex, wave] of (archetype.spawnWaves ?? []).entries())
+      if (!built[wave.archetype])
+        reject(
+          `enemies.archetypes.${id}.spawnWaves[${waveIndex}].archetype`,
+          "must name an archetype defined in game/data/enemies/",
+        );
     for (const [phaseIndex, phase] of archetype.phases.entries()) {
       for (const spawn of phase.spawns ?? []) {
         const spawned = built[spawn.archetype];

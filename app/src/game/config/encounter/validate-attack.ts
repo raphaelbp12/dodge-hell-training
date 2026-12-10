@@ -190,6 +190,16 @@ export function validateAttackSpec(
     throw new RangeError("An attack must have exactly one of marks and cadence");
   }
   validatePatternShape(pattern);
+  if (attack.volleyOrigins !== undefined) {
+    const { positionsTiles, jitterTiles, jitterSteps } = attack.volleyOrigins;
+    if (positionsTiles.length === 0)
+      throw new RangeError("volleyOrigins must list at least one position");
+    for (const point of positionsTiles) validatePoint(point);
+    assertNonnegative(jitterTiles, "jitterTiles");
+    assertPositive(jitterSteps, "jitterSteps");
+    if (!Number.isSafeInteger(jitterSteps))
+      throw new RangeError("jitterSteps must be a safe integer");
+  }
 }
 
 /** DC-V47-11: a chance strictly inside (0,1) and at most one pending emission. */

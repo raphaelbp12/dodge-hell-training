@@ -231,6 +231,7 @@ function minionCapOf(archetypeId: string, taggedUnder: EncounterConfig): number 
         for (const phase of entry.archetypes[id].phases)
           for (const scope of [phase, ...(phase.subPhases ?? [])])
             for (const spawn of scope.spawns ?? []) pending.push(spawn.archetypeId);
+        for (const wave of entry.archetypes[id].spawnWaves ?? []) pending.push(wave.archetypeId);
       }
       return seen.has(archetypeId);
     })
@@ -256,6 +257,8 @@ function spawnClosureOf(
     for (const scope of phases.flatMap((phase) => [phase, ...(phase.subPhases ?? [])]))
       for (const spawn of (scope as { spawns?: { archetype?: string }[] | null }).spawns ?? [])
         if (typeof spawn.archetype === "string") pending.push(spawn.archetype);
+    const { spawnWaves } = files[id] as { spawnWaves?: { archetype?: string }[] | null };
+    for (const wave of spawnWaves ?? []) if (typeof wave.archetype === "string") pending.push(wave.archetype);
   }
   return closure;
 }
