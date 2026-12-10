@@ -48,7 +48,7 @@ Implement DC-V47-14 using the owned three-tick contract:
 - Factor shared player-damage application so ticks use current defence, Exposed/Cursed, in-combat/regeneration timing and death handling, while only direct hits increment `hitsTaken` or create projectile-hit records.
 - Ensure death stops later ticks and attempt results remain elapsed-time-only.
 
-Use normalized raw-20 tick damage `20 * 775 / 900 = 17.222222...`; do not round it to an integer in data.
+Use the real raw-20 tick damage `tickDamageHp: 20` (owner decision 2026-12-10 replaced the earlier `20 * 775 / 900` scale); do not round it to an integer in data.
 
 **Focused checks:** failing-first tests for direct-hit ordering, no immediate tick, exact 59/119/179 ticks and unrefreshed 180 expiry, three ticks before refresh, duration-only refresh without tick-phase reset, a refresh at update 100 expiring 180 updates later rather than at absolute 180 and continuing through tick 239, no stacking, new application after expiry, current Curse/defence interaction, in-combat timing, no `hitsTaken` increment, regeneration interaction and death before a later tick. Run focused condition/combat tests and `npx tsc -b`.
 

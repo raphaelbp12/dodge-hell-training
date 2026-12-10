@@ -12,7 +12,7 @@ import type { AttackSpec, EncounterConfig } from "./encounter";
 
 const SHARD = ENCOUNTER_CONFIG.projectiles["crystal-worm-child-shard"];
 const INTERVAL = 26 / 60;
-const TURRET_RANGE_TILES = 77;
+const TURRET_RANGE_TILES = 36;
 
 const bullet = (id: string, rangeTiles: number, speedTilesPerSecond = 2) => ({
   ...SHARD,
@@ -47,12 +47,12 @@ const attack = (override: Record<string, unknown> = {}, cadence: Record<string, 
     ...override,
   });
 const choices = { projectileChoiceIds: ["turret-red", "turret-blue"], speedChoicesTilesPerSecond: [2, 3, 5] };
-// Lifetime at the slowest selected speed, 77 / 2 = 38.5 s; emissions per lifetime plus the pending one.
+// Lifetime at the slowest selected speed, 36 / 2 = 18 s; emissions per lifetime plus the pending one.
 const SLOWEST = Math.ceil(TURRET_RANGE_TILES / 2 / INTERVAL) + 1;
 
 describe("probabilistic attack bound", () => {
   test("assumes every attempt succeeds and takes the longest lifetime from speed 2", () => {
-    expect(SLOWEST).toBe(90);
+    expect(SLOWEST).toBe(43);
     expect(attackShardBound(config, attack(choices))).toBe(SLOWEST);
   });
 
@@ -86,7 +86,7 @@ describe("probabilistic attack bound", () => {
 
   test("a shorter attempt interval raises the bound", () => {
     const quick = attack(choices, { attemptEverySeconds: 0.2, shotDelaySeconds: 0.1 });
-    expect(attackShardBound(config, quick)).toBe(Math.ceil(38.5 / 0.2) + 1);
+    expect(attackShardBound(config, quick)).toBe(Math.ceil(18 / 0.2) + 1);
   });
 });
 
@@ -94,11 +94,11 @@ describe("existing encounter bounds", () => {
   const recorded: Record<string, readonly [number, number]> = {
     "crystal-worm": [66, 66],
     // Phase 144: the bound conservatively sums the whole shared catalog, so adding a catalog entry
-    // (the Patience turret and Shade) raises it. No existing encounter's data or behaviour changed.
-    loom: [62470, 3623260],
-    miasma: [162444, 9421752],
-    patience: [380520, 22070160],
-    "killer-bee-queen": [7626, 442308],
+    // (the Patience turret and Shade) changes it; the 2026-12-10 Patience range of 36 tiles lowered it. No existing encounter's data or behaviour changed.
+    loom: [62170, 3605860],
+    miasma: [161664, 9376512],
+    patience: [378720, 21965760],
+    "killer-bee-queen": [7446, 431868],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

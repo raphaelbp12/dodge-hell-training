@@ -23,7 +23,7 @@ const attacksOf = (id: string) => AUTHORED_ARCHETYPES[id].phases[0].attacks as r
 
 test("identity, arena, player, capacity and permanent conditions match sheet sections 1, 2 and 7", () => {
   const entry = encounterData.encounters.patience;
-  expect(entry.rulesVersion).toBe("patience-paladin-v1");
+  expect(entry.rulesVersion).toBe("patience-paladin-v2");
   expect(entry.displayName).toBe("Shatters: Patience");
   expect(entry.primaryArchetype).toBe("patience-king");
   expect(entry.playerSpawnTiles).toEqual(tiles(2496, 2992));
@@ -58,7 +58,7 @@ test("identity, arena, player, capacity and permanent conditions match sheet sec
     halfWidthTiles: 15,
     hazards: [],
   });
-  expect(CONFIG.rulesVersion).toBe("patience-paladin-v1");
+  expect(CONFIG.rulesVersion).toBe("patience-paladin-v2");
   expect(CONFIG.maxConcurrentMinions).toBe(120);
   expect(CONFIG.permanentConditions).toEqual(["sick", "silenced", "drought"]);
   expect(CONFIG.player.spawnTiles).toEqual({ x: 0.5, y: 8.25 });
@@ -66,7 +66,7 @@ test("identity, arena, player, capacity and permanent conditions match sheet sec
 
 test("Patience is registered additively, with its own fingerprint entry and no extra encounter", () => {
   expect(ENCOUNTER_LIST.map((e) => e.id)).toContain("patience");
-  expect(fingerprint.patience.rulesVersion).toBe("patience-paladin-v1");
+  expect(fingerprint.patience.rulesVersion).toBe("patience-paladin-v2");
   expect(Object.keys(fingerprint).sort()).toEqual(["crystal-worm", "killer-bee-queen", "loom", "miasma", "patience"]);
   expect(Object.keys(AUTHORED_ARCHETYPES).filter((id) => id.startsWith("patience-")).sort()).toEqual([
     "patience-king",
@@ -249,19 +249,19 @@ test("each Shade has a self-timed 360/300/194/110-step cycle and two 16-arm ring
   }
 });
 
-// Sheet section 6: raw damage * 775 / 900, speed, range, piercing and conditions.
+// Sheet section 6 with the owner decisions of 2026-12-10: real damage, range 36, every projectile ignores defence.
 const SHEET = {
-  "patience-turret-red": { raw: 20, speed: 2, range: 77, piercing: false, size: 0.6, conditions: [{ key: "bleeding", seconds: 3, tickDamageHp: (20 * 775) / 900 }] },
-  "patience-turret-blue": { raw: 45, speed: 2, range: 77, piercing: false, size: 0.6, conditions: [] },
-  "patience-shade-red": { raw: 50, speed: 4, range: 17, piercing: false, size: 0.8, conditions: [{ key: "cursed", seconds: 3 }] },
-  "patience-shade-blue": { raw: 70, speed: 4, range: 20, piercing: true, size: 0.8, conditions: [] },
+  "patience-turret-red": { raw: 20, speed: 2, range: 36, piercing: true, size: 0.6, conditions: [{ key: "bleeding", seconds: 3, tickDamageHp: 20 }] },
+  "patience-turret-blue": { raw: 45, speed: 2, range: 36, piercing: true, size: 0.6, conditions: [] },
+  "patience-shade-red": { raw: 20, speed: 4, range: 36, piercing: true, size: 0.8, conditions: [{ key: "cursed", seconds: 3 }] },
+  "patience-shade-blue": { raw: 45, speed: 4, range: 36, piercing: true, size: 0.8, conditions: [] },
 } as const;
 
 test.each(Object.entries(SHEET))("%s matches sheet section 6", (id, row) => {
   const projectile = AUTHORED_PROJECTILES[id];
   expect(projectile.type).toBe("bullet");
   if (projectile.type !== "bullet") return;
-  expect(projectile.damageHp).toBeCloseTo((row.raw * 775) / 900, 12);
+  expect(projectile.damageHp).toBe(row.raw);
   expect(projectile.speedTilesPerSecond).toBe(row.speed);
   expect(projectile.armorPiercing).toBe(row.piercing);
   expect(projectile.conditions).toEqual(row.conditions);
@@ -269,17 +269,17 @@ test.each(Object.entries(SHEET))("%s matches sheet section 6", (id, row) => {
   expect(projectile.hitPolicy).toBe("once-per-shard");
   expect(projectile.motion).toEqual({ kind: "linear", rangeTiles: row.range });
   expect(projectile.body).toEqual({ shape: "beveled-octagon", widthTiles: row.size, heightTiles: row.size });
-  expect(projectile.source).toBe("docs/patience-encounter.md v1");
+  expect(projectile.source).toBe("docs/patience-encounter.md v1 (owner decisions 2026-12-10)");
   expect(projectileOf(CONFIG, id).appearance?.id).toBe(id);
   expect(AUTHORED_APPEARANCES.appearances[id]).toBeDefined();
 });
 
-test("the normalized damage values are the sheet's decimals, and only red turret shots apply Bleeding", () => {
+test("the damage values are the real sheet values, and only red turret shots apply Bleeding", () => {
   const damage = (id: string) => AUTHORED_PROJECTILES[id].damageHp;
-  expect(damage("patience-turret-red")).toBeCloseTo(17.222222, 5);
-  expect(damage("patience-turret-blue")).toBe(38.75);
-  expect(damage("patience-shade-red")).toBeCloseTo(43.055555, 5);
-  expect(damage("patience-shade-blue")).toBeCloseTo(60.277777, 5);
+  expect(damage("patience-turret-red")).toBe(20);
+  expect(damage("patience-turret-blue")).toBe(45);
+  expect(damage("patience-shade-red")).toBe(20);
+  expect(damage("patience-shade-blue")).toBe(45);
   const bleed = AUTHORED_PROJECTILES["patience-turret-red"].conditions[0];
   expect(bleed.tickDamageHp).toBe(damage("patience-turret-red"));
   const withBleeding = Object.keys(AUTHORED_PROJECTILES).filter((id) =>
@@ -293,6 +293,6 @@ test("the turret's catalog base speed is fallback data only and every attack nam
     for (const attack of attacksOf(id))
       for (const projectile of attack.projectileChoices ?? [attack.projectile as string])
         expect(AUTHORED_PROJECTILES[projectile]).toBeDefined();
-  // 77 tiles at the slowest selected speed is the sheet's longest turret lifetime, 38.5 s.
-  expect(77 / 2).toBe(38.5);
+  // 36 tiles at the slowest selected speed is the longest turret lifetime, 18 s.
+  expect(36 / 2).toBe(18);
 });
