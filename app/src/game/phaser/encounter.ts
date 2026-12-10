@@ -12,7 +12,6 @@ import {
 } from "../config/debug";
 import { PALADIN_STATS } from "../config/stats";
 import {
-  conditionChipLabel,
   visibleConditions,
   type VisibleCondition,
 } from "../simulation/conditions";
@@ -47,6 +46,13 @@ import { enemyHealthBarLayout, healthBarLayout, type HealthBarLayout } from "./h
 import { pointerAimRadians } from "./camera-aim";
 import { attachTimeCounter, inspectTimeCounter } from "./time-counter-text";
 import { weaponZonePixels } from "./hit-zone-drawing";
+import { drawConditionChipsFor } from "./condition-chips";
+import {
+  acceptsGameplayKeys,
+  nextOverlaysVisible,
+  shownWhenVisible,
+  weaponZoneShown,
+} from "./overlay-visibility";
 import { WEAPON_HIT_ZONE_WIDTH_TILES } from "../config/data";
 
 export type EncounterView = {
@@ -101,6 +107,9 @@ type EncounterOptions = {
   initialMuted?: boolean;
   initialDebugSettings?: DebugSettings;
   onZoomChange?: (zoom: number) => void;
+  /** Presentation-only overlays flag (V50); omitted means visible. */
+  initialOverlaysVisible?: boolean;
+  onOverlaysVisibleChange?: (visible: boolean) => void;
   onResult?: (result: AttemptResult, recording?: SessionController["recording"]) => void;
 };
 
@@ -154,6 +163,8 @@ class EncounterScene extends Phaser.Scene {
     Phaser.Input.Keyboard.Key
   >;
   private zoom: number;
+  /** Hit zone, condition chips and time counter are drawn only while true (D-50-6); never simulated or recorded. */
+  private overlaysVisible: boolean;
   private rotation = initialCameraRotation();
   /** Seconds of frame delta the rotation model was stepped with a net turn input since the last reset. */
   private rotationTurningSeconds = 0;
@@ -168,6 +179,7 @@ class EncounterScene extends Phaser.Scene {
   private publish: (view: EncounterView) => void;
   private onResult: EncounterOptions["onResult"];
   private onZoomChange: EncounterOptions["onZoomChange"];
+  private onOverlaysVisibleChange: EncounterOptions["onOverlaysVisibleChange"];
 
   constructor(
     host: HTMLElement,
@@ -186,6 +198,8 @@ class EncounterScene extends Phaser.Scene {
     this.zoom = options.initialZoom ?? ENCOUNTER_CONFIG.camera.defaultZoom;
     this.onResult = options.onResult;
     this.onZoomChange = options.onZoomChange;
+    this.overlaysVisible = options.initialOverlaysVisible ?? true;
+    this.onOverlaysVisibleChange = options.onOverlaysVisibleChange;
     this.hitAudio.setMuted(options.initialMuted ?? false);
     this.session.setDebugSettings(
       options.initialDebugSettings ?? DEFAULT_DEBUG_SETTINGS,
@@ -197,7 +211,7 @@ class EncounterScene extends Phaser.Scene {
     this.arenaRenderer = new ArenaRenderer(this, () => this.state);
     this.healthBar = this.add.graphics().setDepth(3);
     this.conditionChips = this.add.graphics().setDepth(3);
-    attachTimeCounter(this, () => ({ state: this.state, zoom: this.zoom, cameraRotation: this.cameraRotation }));
+    attachTimeCounter(this, () => ({ state: this.state, zoom: this.zoom, cameraRotation: this.cameraRotation, overlaysVisible: this.overlaysVisible }));
     this.weaponZone = this.add.graphics().setDepth(2);
     this.input.on(Phaser.Input.Events.POINTER_MOVE, this.onPointerMove);
     const keyboard = this.input.keyboard!;
@@ -265,11 +279,7 @@ class EncounterScene extends Phaser.Scene {
       else this.pauseForFocus();
       return;
     }
-    if (
-      document.activeElement !== this.host ||
-      !["countdown", "playing"].includes(this.session.phase)
-    )
-      return;
+    if (!acceptsGameplayKeys(document.activeElement === this.host, this.session.phase)) return;
     if (
       ![
         "KeyW",
@@ -281,6 +291,7 @@ class EncounterScene extends Phaser.Scene {
         "KeyQ",
         "KeyE",
         "KeyZ",
+        "KeyH",
       ].includes(event.code)
     )
       return;
@@ -297,6 +308,12 @@ class EncounterScene extends Phaser.Scene {
       this.zoom = Math.max(minZoom, this.zoom - zoomStep);
     if (event.code === "KeyP")
       this.zoom = Math.min(maxZoom, this.zoom + zoomStep);
+    const overlaysVisible = nextOverlaysVisible(this.overlaysVisible, event);
+    if (overlaysVisible !== this.overlaysVisible) {
+      this.overlaysVisible = overlaysVisible;
+      this.onOverlaysVisibleChange?.(overlaysVisible);
+      this.drawEntities();
+    }
     if (this.zoom !== previousZoom) {
       this.onZoomChange?.(this.zoom);
       this.drawEntities();
@@ -763,7 +780,7 @@ class EncounterScene extends Phaser.Scene {
   private drawWeaponZone(): void {
     this.weaponZone.clear();
     const aim = this.aimRadians();
-    if (aim === null || this.session.phase !== "playing") return;
+    if (!weaponZoneShown(aim, this.session.phase, this.overlaysVisible) || aim === null) return;
     const zone = presentation.weaponZone;
     this.weaponZone
       .fillStyle(zone.color, zone.alpha)
@@ -786,41 +803,18 @@ class EncounterScene extends Phaser.Scene {
     topOfBar: number,
     border: number,
   ): void {
-    const policy = presentation.conditionChip;
     for (const text of this.conditionChipTexts) text.destroy();
-    this.conditionChipTexts = [];
-    this.conditionChips.clear();
-    let top = topOfBar + border + policy.gapAboveHealthBarCssPixels / this.zoom;
-    for (const condition of visibleConditions(player)) {
-      const label = conditionChipLabel(condition);
-      const text = this.add
-        .text(0, 0, label, {
-          fontFamily: '"Barlow Semi Condensed", sans-serif',
-          fontStyle: "600",
-          fontSize: `${policy.fontSizeCssPixels}px`,
-          color: condition.inert ? policy.inertTextColor : policy.activeTextColor,
-        })
-        .setOrigin(0, 0)
-        .setScale(1 / this.zoom)
-        .setDepth(4);
-      const width =
-        text.width / this.zoom + (policy.horizontalPaddingCssPixels * 2) / this.zoom;
-      const height = policy.heightCssPixels / this.zoom;
-      this.conditionChips
-        .fillStyle(condition.inert ? policy.inertFill : policy.activeFill)
-        .fillRect(left, top, width, height);
-      const placed = uprightPlacement(
-        anchor,
-        {
-          x: left + policy.horizontalPaddingCssPixels / this.zoom,
-          y: top + (height - text.height / this.zoom) / 2,
-        },
-        this.cameraRotation,
-      );
-      text.setRotation(placed.rotation).setPosition(placed.x, placed.y);
-      this.conditionChipTexts.push(text);
-      top += height + policy.gapBetweenCssPixels / this.zoom;
-    }
+    this.conditionChipTexts = drawConditionChipsFor(
+      this,
+      this.conditionChips,
+      shownWhenVisible(this.overlaysVisible, visibleConditions(player)),
+      anchor,
+      left,
+      topOfBar,
+      border,
+      this.zoom,
+      this.cameraRotation,
+    );
   }
 
   inspect() {
@@ -850,6 +844,12 @@ class EncounterScene extends Phaser.Scene {
       countdownRemainingSeconds: this.session.countdownRemainingSeconds,
       result: this.session.result ? { ...this.session.result } : null,
       zoom: this.zoom,
+      overlaysVisible: this.overlaysVisible,
+      drawn: {
+        weaponZoneCommands: this.weaponZone.commandBuffer.length,
+        conditionChips: this.conditionChipTexts.length,
+        healthBarCommands: this.healthBar.commandBuffer.length,
+      },
       cameraRotationRadians: this.rotation.angleRadians,
       cameraRotationTurningSeconds: this.rotationTurningSeconds,
       camera: {

@@ -71,6 +71,10 @@ export function ControlsDialog({ onClose }: { onClose: () => void }) {
         </dt>
         <dd>Reset camera angle</dd>
         <dt>
+          <kbd>H</kbd>
+        </dt>
+        <dd>Hide / show hit zone, status chips and time</dd>
+        <dt>
           <kbd>Escape</kbd>
         </dt>
         <dd>Pause / resume, or close Controls</dd>
