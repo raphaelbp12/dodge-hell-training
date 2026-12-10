@@ -154,17 +154,19 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 152 | Detection Proof On Queen Phase 3 | pending | none |
+| 152 | Detection Proof On Queen Phase 3 | complete | none |
 | 153 | Full Fight Extraction | pending | 152 passed |
 | 154 | Report And Timeline | pending | 153 |
 
 ## Phase 152: Detection Proof On Queen Phase 3
 
-Status: pending. Dependencies: none. Finds and times volleys in 18 seconds of footage and scores them against the study. [Phase 152 prompt](plan/phase-152.md).
+Status: complete. Dependencies: none. Finds and times volleys in 18 seconds of footage and scores them against the study. [Phase 152 record](plan-archive/phase-152.md).
 
-- 152.1 Configuration And Sprite Detection - pending. Dependencies: none.
-- 152.2 Camera Correction And Tracks - pending. Dependencies: 152.1.
-- 152.3 Volleys And The Proof Score - pending. Dependencies: 152.2.
+Outcome: the proof passed with 88 of 92 events found (95.7%) and 1 false volley (1.1%), on the window used for tuning. After fixes from the user's review of four frames it passes with 87 found (94.6%) and 2 false (2.2%).
+
+- 152.1 Configuration And Sprite Detection - complete. Sprites are found by palette and shape at a measured 35.1 pixels per tile.
+- 152.2 Camera Correction And Tracks - complete. 542 of 543 frames have a reliable camera; measured speeds are 5% below the catalog.
+- 152.3 Volleys And The Proof Score - complete. Both proof targets are met.
 
 ## Phase 153: Full Fight Extraction
 

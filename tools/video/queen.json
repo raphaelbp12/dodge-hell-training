@@ -1,0 +1,18 @@
+{
+  "video": "local/videos/queen.mp4",
+  "sourceUrl": "https://www.youtube.com/watch?v=TFclwuPtC94",
+  "startSeconds": 301.0,
+  "endSeconds": 565.7,
+  "playArea": [0, 0, 1040, 720],
+  "ignoreAreas": [[0, 0, 278, 124], [826, 0, 214, 84], [0, 684, 160, 36]],
+  "playerAnchor": [520, 445],
+  "healthText": [835, 25, 150, 33],
+  "pixelsPerTile": 35.1,
+  "spriteSets": [
+    {
+      "startSeconds": 340.833,
+      "endSeconds": 358.833,
+      "sprites": ["blue-ball", "red-ball", "yellow-ball", "white-bomb", "bee-shot", "red-glaive"]
+    }
+  ]
+}

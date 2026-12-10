@@ -12,3 +12,7 @@ graphify-out/
 /docs/fixes-*-candidate.png
 /docs/fixes-calibration-reference.png
 /docs/reference/
+
+# Local videos, sprites, caches and reports of the video extraction tool (plan V52).
+/tools/video/local/
+/tools/video/__pycache__/
