@@ -332,6 +332,22 @@ export type PhaseSpec = Readonly<{
   attacks: readonly AttackSpec[];
   subPhases: readonly SubPhaseSpec[] | null;
   spawns: readonly PhaseSpawnSpec[] | null;
+  /** Replaces the archetype's contact damage while this phase is active. */
+  contactDamageHp?: number;
+  /** Replaces the archetype's contact cooldown while this phase is active. */
+  contactCooldownSeconds?: number;
+}>;
+
+/** Plan V51 DC-V51-5: a repeating wave of hazards laid out at arena-relative positions. */
+export type SpawnWaveSpec = Readonly<{
+  archetypeId: string;
+  /** Measured from the spawner's `spawnedAtSeconds`. */
+  firstSpawnSeconds: number;
+  everySeconds: number;
+  /** One pattern is drawn per wave; each lists arena-relative positions in tiles. */
+  patterns: readonly (readonly Vector2[])[];
+  /** Live wave minions of `archetypeId` this spawner may own. */
+  maxConcurrent: number;
 }>;
 
 export type EnemyArchetype = Readonly<{
@@ -349,6 +365,9 @@ export type EnemyArchetype = Readonly<{
   blocksPlayer: boolean;
   /** N17: the starting movement heading in degrees; absent means 0. */
   initialHeadingDegrees?: number;
+  spawnWaves?: readonly SpawnWaveSpec[];
+  /** Removes the enemy once its spawn age reaches this many seconds. */
+  despawnAfterSeconds?: number;
 }>;
 
 export type SpawnRule = Readonly<{

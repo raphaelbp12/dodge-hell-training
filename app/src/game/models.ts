@@ -259,6 +259,8 @@ export type EnemyState = {
   instanceInitialAttackDelaySeconds?: number;
   /** The instance's own orbit initial phase in degrees, kept so a later phase entry keeps it. */
   instanceOrbitPhaseDegrees?: number;
+  /** Waves already fired per `spawnWaves` entry of the archetype; absent until its first wave. */
+  spawnWavesFired?: number[];
 };
 
 export type AcceptedHit = Readonly<{

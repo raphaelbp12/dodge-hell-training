@@ -124,6 +124,10 @@ function phaseSpecFromAuthored(phase: AuthoredPhase): PhaseSpec {
     spawns: phase.spawns
       ? Object.freeze(phase.spawns.map(phaseSpawnFromAuthored))
       : null,
+    ...(phase.contactDamageHp === undefined ? {} : { contactDamageHp: phase.contactDamageHp }),
+    ...(phase.contactCooldownSeconds === undefined
+      ? {}
+      : { contactCooldownSeconds: phase.contactCooldownSeconds }),
   });
 }
 
@@ -152,6 +156,24 @@ export function archetypeFromAuthored(authored: AuthoredArchetype): EnemyArchety
     ...(authored.initialHeadingDegrees === undefined
       ? {}
       : { initialHeadingDegrees: authored.initialHeadingDegrees }),
+    ...(authored.spawnWaves === undefined
+      ? {}
+      : {
+          spawnWaves: Object.freeze(
+            authored.spawnWaves.map((wave) =>
+              Object.freeze({
+                archetypeId: wave.archetype,
+                firstSpawnSeconds: wave.firstSpawnSeconds,
+                everySeconds: wave.everySeconds,
+                patterns: wave.patterns,
+                maxConcurrent: wave.maxConcurrent,
+              }),
+            ),
+          ),
+        }),
+    ...(authored.despawnAfterSeconds === undefined
+      ? {}
+      : { despawnAfterSeconds: authored.despawnAfterSeconds }),
     phases: Object.freeze(authored.phases.map(phaseSpecFromAuthored)),
   });
 }
