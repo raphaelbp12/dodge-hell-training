@@ -54,7 +54,9 @@ function withoutTargets(shipped: EncounterConfig): EncounterConfig {
   return { ...shipped, archetypes };
 }
 const withoutMiasma = (files: Readonly<Record<string, unknown>>) =>
-  Object.fromEntries(Object.entries(files).filter(([id]) => !id.startsWith("miasma-")));
+  Object.fromEntries(
+    Object.entries(files).filter(([id]) => !id.startsWith("miasma-") && !id.startsWith("patience-")),
+  );
 /**
  * Plan V23 step 100.1 replaced the shipped Queen with her study's export, so
  * the recorded values are checked against the Queen file as it stood before
@@ -62,7 +64,7 @@ const withoutMiasma = (files: Readonly<Record<string, unknown>>) =>
  */
 function withPreV23Queen(shipped: EncounterConfig): EncounterConfig {
   const authored = validateArchetypes(
-    // The Miasma files are checked under their own, larger cap elsewhere.
+    // The Miasma and Patience files are checked under their own, larger cap elsewhere.
     { archetypes: { ...withoutMiasma(AUTHORED_MONSTER_FILES), "killer-bee-queen": preV23Queen } },
     new Set(Object.keys(shipped.projectiles)),
     shipped.maxConcurrentMinions,

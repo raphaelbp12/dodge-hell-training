@@ -5,6 +5,7 @@ import type {
   AttackSpec,
   BulletSpec,
   EncounterConfig,
+  ProbabilisticCadence,
   ProjectileSpec,
   RingPattern,
 } from "./types";
@@ -151,6 +152,7 @@ export function validateAttackSpec(
 ): void {
   const attackProjectile = projectileOf(config, attack.projectileId);
   validateProjectileSpec(attackProjectile);
+  validateProjectileVariants(config, attack);
   const { pattern, cadence } = attack;
   if (attack.target !== undefined) {
     if (attack.target !== "player")
@@ -171,7 +173,9 @@ export function validateAttackSpec(
   assertPositive(shotsPerVolley(pattern), "shotsPerVolley");
   if (!Number.isSafeInteger(shotsPerVolley(pattern)))
     throw new RangeError("Counts must be safe integers");
-  if (cadence !== undefined) {
+  if (cadence?.kind === "probabilistic") {
+    validateProbabilisticCadence(cadence);
+  } else if (cadence !== undefined) {
     const positiveValues = {
       shotsPerEmitter: cadence.shotsPerBurst,
       shotIntervalSeconds: cadence.shotIntervalSeconds,
@@ -186,6 +190,48 @@ export function validateAttackSpec(
     throw new RangeError("An attack must have exactly one of marks and cadence");
   }
   validatePatternShape(pattern);
+}
+
+/** DC-V47-11: a chance strictly inside (0,1) and at most one pending emission. */
+function validateProbabilisticCadence(cadence: ProbabilisticCadence): void {
+  assertNonnegative(cadence.initialDelaySeconds, "initialDelaySeconds");
+  assertPositive(cadence.attemptEverySeconds, "attemptEverySeconds");
+  assertPositive(cadence.shotDelaySeconds, "shotDelaySeconds");
+  if (!(cadence.successChance > 0 && cadence.successChance < 1))
+    throw new RangeError("successChance must be strictly between 0 and 1");
+  if (cadence.shotDelaySeconds >= cadence.attemptEverySeconds)
+    throw new RangeError("shotDelaySeconds must be strictly less than attemptEverySeconds");
+  for (const [name, value] of Object.entries(cadence))
+    if (typeof value === "number" && !Number.isFinite(value))
+      throw new RangeError(`${name} must be finite`);
+}
+
+/**
+ * DC-V47-16: projectile choices and speed choices. A choice list starts with
+ * `projectileId`; selected speeds override catalog speed, so they only make
+ * sense for linear bullets, never bombs or boomerangs.
+ */
+function validateProjectileVariants(config: EncounterConfig, attack: AttackSpec): void {
+  const choices = attack.projectileChoiceIds;
+  const speeds = attack.speedChoicesTilesPerSecond;
+  if (choices !== undefined) {
+    if (choices.length === 0) throw new RangeError("projectileChoiceIds must not be empty");
+    if (new Set(choices).size !== choices.length)
+      throw new RangeError("projectileChoiceIds must not repeat a projectile id");
+    if (choices[0] !== attack.projectileId)
+      throw new RangeError("projectileId must be the first projectile choice");
+    for (const id of choices) validateProjectileSpec(projectileOf(config, id));
+  }
+  if (speeds === undefined) return;
+  if (speeds.length === 0) throw new RangeError("speedChoicesTilesPerSecond must not be empty");
+  if (new Set(speeds).size !== speeds.length)
+    throw new RangeError("speedChoicesTilesPerSecond must not repeat a speed");
+  for (const speed of speeds) assertPositive(speed, "speedChoicesTilesPerSecond");
+  for (const id of choices ?? [attack.projectileId]) {
+    const projectile = projectileOf(config, id);
+    if (projectile.type !== "bullet" || projectile.motion.kind !== "linear")
+      throw new RangeError(`speedChoicesTilesPerSecond needs a linear bullet, not ${id}`);
+  }
 }
 
 /** Exactly one cooldown form; a list of at least two; a ramp that cannot reach zero. */

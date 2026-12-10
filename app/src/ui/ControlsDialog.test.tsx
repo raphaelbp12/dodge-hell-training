@@ -1,7 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeAll, expect, test, vi } from "vitest";
-import { CONDITION_KEYS, CONDITION_LABELS, INERT_CONDITIONS } from "../game/simulation/conditions";
+import {
+  CONDITION_DESCRIPTIONS,
+  CONDITION_KEYS,
+  CONDITION_LABELS,
+  INERT_CONDITIONS,
+} from "../game/simulation/conditions";
 import { ControlsDialog } from "./ControlsDialog";
 
 beforeAll(() => {
@@ -40,6 +45,17 @@ test("describes every status effect, marking inert ones", () => {
       screen.getByText(inert ? `${CONDITION_LABELS[key]} (inert)` : CONDITION_LABELS[key]),
     ).toBeInTheDocument();
   }
+});
+
+test("describes permanent-capable conditions as Until death, but not timed-only Bleeding", () => {
+  render(<ControlsDialog onClose={vi.fn()} />);
+  for (const key of ["sick", "silenced", "drought"] as const) {
+    expect(
+      screen.getAllByText(`${CONDITION_DESCRIPTIONS[key]} Duration when permanent: Until death.`)
+        .length,
+    ).toBeGreaterThan(0);
+  }
+  expect(screen.getByText(CONDITION_DESCRIPTIONS.bleeding)).toBeInTheDocument();
 });
 
 test("Close calls onClose", async () => {

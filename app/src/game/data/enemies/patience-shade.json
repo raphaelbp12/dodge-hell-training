@@ -1,0 +1,75 @@
+{
+  "comment": "Patience value sheet (docs/patience-encounter.md v1), section 5: one unkillable, harmless, non-blocking Shade archetype for all four instances. Two independent 16-arm rings: blue at step 110 and red at step 290, each every 360 steps (cooldown 6 s after the single volley), so volleys alternate every 180 steps. The chase-return-cycle movement is self-timed from spawn age (hold 360, chase 300, return 194, stop 110 steps; chase at 2 tiles per second only within 11.375 tiles of the player) and never resets the ring clocks. Body is an authored 1.5 x 1.5 beveled octagon (placeholder).",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 1.5,
+    "heightTiles": 1.5
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "sole",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "chase-return-cycle",
+        "leadInSeconds": 6,
+        "chaseSeconds": 5,
+        "returnSeconds": 3.2333333333333334,
+        "stopSeconds": 1.8333333333333333,
+        "chaseSpeedTilesPerSecond": 2,
+        "chaseWithinTiles": 11.375
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "blue-ring",
+          "projectile": "patience-shade-blue",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "ring",
+            "arms": 16,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 6,
+            "initialDelaySeconds": 1.8333333333333333
+          }
+        },
+        {
+          "id": "red-ring",
+          "projectile": "patience-shade-red",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "ring",
+            "arms": 16,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 6,
+            "initialDelaySeconds": 4.833333333333333
+          }
+        }
+      ]
+    }
+  ]
+}

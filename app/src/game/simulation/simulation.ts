@@ -23,6 +23,7 @@ import { applyPhaseTransitions, enterDrillPhase } from "./phases";
 import {
   advanceProjectiles,
   applyAcceptedHit,
+  applyPlayerDamage,
   applyWeaponDamage,
   registerShardHit,
   resolveEnemyContact,
@@ -124,6 +125,8 @@ export function createSimulation(
       healthHp: PALADIN_STATS.healthHp,
       combatRemainingSeconds: 0,
       conditionSeconds: createConditionSeconds(),
+      permanentConditions: [...(config.permanentConditions ?? [])],
+      bleeding: null,
       honeyContactSeconds: 0,
       nextHoneyDamageAtSeconds: 0,
     },
@@ -277,7 +280,9 @@ export function advanceSimulation(
   while (stepsExecuted < maximumSteps) {
     // Conditions tick before movement; hits later in the step retain their
     // full authored duration and first decrement on the following step.
-    tickConditions(state.player, fixedStepSeconds);
+    const bleedingTickHp = tickConditions(state.player, fixedStepSeconds);
+    // A Bleeding tick is a shared-rules damage event, not a hit: no hit count, no record.
+    if (bleedingTickHp !== null) applyPlayerDamage(state, bleedingTickHp, false);
     const playerStart = state.player.positionTiles;
     const enemyStarts = new Map(
       state.enemies.map((enemy) => [enemy.id, enemy.positionTiles] as const),

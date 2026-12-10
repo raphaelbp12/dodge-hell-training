@@ -41,6 +41,11 @@
         "...AA..."
       ]
     },
+    "patience-chevron": {
+      "widthPixels": 8,
+      "heightPixels": 7,
+      "rows": [".ABBA...", "..ABBA..", "...CCCA.", "CCDDEDCA", "...CCCA.", "..ABBA..", ".ABBA..."]
+    },
     "glaive": {
       "widthPixels": 8,
       "heightPixels": 8,
@@ -333,6 +338,26 @@
       "palette": { "A": "#000000", "B": "#FFD800" },
       "bodyColor": "#FFD800",
       "source": "docs/miasma-encounter.md v2, authored placeholder: the yellow AoE"
+    },
+    "patience-turret-red": {
+      "template": "patience-chevron",
+      "palette": { "A": "#991054", "B": "#D41B3A", "C": "#000000", "D": "#3B0D2C", "E": "#E56DFF" },
+      "source": "docs/patience-encounter.md v1, owner-supplied table image (Desperation Void Tendrils projectiles), pixel layout transcribed by hand; no image file shipped"
+    },
+    "patience-turret-blue": {
+      "template": "patience-chevron",
+      "palette": { "A": "#4C29EE", "B": "#3E5DFF", "C": "#000000", "D": "#181653", "E": "#E56DFF" },
+      "source": "docs/patience-encounter.md v1, owner-supplied table image (Desperation Void Tendrils projectiles), pixel layout transcribed by hand; no image file shipped"
+    },
+    "patience-shade-red": {
+      "template": "patience-chevron",
+      "palette": { "A": "#991054", "B": "#D41B3A", "C": "#000000", "D": "#3B0D2C", "E": "#E56DFF" },
+      "source": "docs/patience-encounter.md v1, owner-supplied table image (Desperation Void Tendrils projectiles), pixel layout transcribed by hand; no image file shipped"
+    },
+    "patience-shade-blue": {
+      "template": "patience-chevron",
+      "palette": { "A": "#4C29EE", "B": "#3E5DFF", "C": "#000000", "D": "#181653", "E": "#E56DFF" },
+      "source": "docs/patience-encounter.md v1, owner-supplied table image (Desperation Void Tendrils projectiles), pixel layout transcribed by hand; no image file shipped"
     }
   }
 }

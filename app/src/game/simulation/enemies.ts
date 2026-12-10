@@ -71,6 +71,7 @@ export function createEnemy(
     id,
     archetypeId,
     positionTiles: spawnPositionTiles,
+    spawnHomeTiles: { ...spawnPositionTiles },
     headingRadians: ((archetype.initialHeadingDegrees ?? 0) * Math.PI) / 180,
     spawnedAtSeconds,
     attackClocks,
