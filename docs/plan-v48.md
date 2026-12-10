@@ -75,7 +75,7 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 145 | Player Time Counter | pending | none |
+| 145 | Player Time Counter | complete | none |
 
 ## Phase 145: Player Time Counter
 
