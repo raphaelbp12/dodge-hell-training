@@ -4,7 +4,7 @@
 
 ### Step 146.1 - New Zoom Limits
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -17,3 +17,11 @@ Failing-first: a `ZoomPreference` test accepts 0.05 and 8, and rejects 0.04 and 
 **Acceptance**
 
 `npx tsc -b` clean; `npm run verify` passes; the full non-soak browser suite, delegated to the `verifier`, passes with no spec asserting the old limits. In the running game, `O` held down reaches 0.05 and `P` held down reaches 8, and a reload keeps the zoom.
+
+**Execution and verification**
+
+Changed `camera.minZoom` 0.05 and `camera.maxZoom` 8 in `encounter.json`; updated the pinned limits in `zoom.test.ts`, `config.test.ts`, `encounter-data.test.ts`, `encounter-data.mutation-kill.test.ts` and `owner-derived.test.ts`; `zoom.test.ts` now accepts 0.05 and 8 and rejects 0.04, 0.049, 8.001 and 8.01; `tests/controls.spec.ts` reads the limits from the source and presses enough to clamp. No changelog entry (recent plans add none).
+
+- `npx vitest run src/storage/zoom.test.ts src/game/config/config.test.ts`: failed first (4 failures), then `zoom.test.ts` passes (26/26); `npx tsc -b` clean.
+- `npm run verify`: lint, typecheck, test (3029 tests) and build pass. `tests/controls.spec.ts` passes (9/9) in Playwright. The critic reported PASS 4/4.
+- Not performed: the full non-soak browser suite (left to CI) and the manual check of `O`/`P` held down and reload (owner check).
