@@ -53,10 +53,10 @@ test("the projectile catalog contains the shipped crystal worm shard", () => {
   ).toBe("crystal-worm-child-shard");
 });
 
-test("the appearance catalog covers 22 families with 11 templates at 9.0 pixels per tile", () => {
+test("the appearance catalog covers 35 families with 15 templates at 9.0 pixels per tile", () => {
   expect(AUTHORED_APPEARANCES.pixelsPerTile).toBe(9.0);
   expect(Object.keys(AUTHORED_APPEARANCES.appearances)).toHaveLength(35);
-  expect(Object.keys(AUTHORED_APPEARANCES.templates)).toHaveLength(11);
+  expect(Object.keys(AUTHORED_APPEARANCES.templates)).toHaveLength(15);
 });
 
 test("sourceUpscale defaults to 1 when absent and is set on the three hive appearances", () => {

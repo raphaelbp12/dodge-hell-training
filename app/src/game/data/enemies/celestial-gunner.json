@@ -1,5 +1,5 @@
 {
-  "comment": "Celestial value sheet (docs/celestial-encounter.md v1), section 4: one unkillable, harmless, non-blocking gunner archetype shared by four instances (spawn position and orbit phase come from the prism's spawn offsets). Orbits ccw at radius 16, 34.6154 deg/s from time zero. Two front attacks on one cadence: a four-shot 48-degree spread at -90 and a single shot at +90, 13 shots 0.2 s apart. Body is an authored placeholder.",
+  "comment": "Celestial value sheet (docs/celestial-encounter.md v1), section 4: one unkillable, harmless, non-blocking gunner archetype shared by four instances (spawn position and orbit phase come from the prism's spawn offsets). Orbits ccw at radius 16, 34.6154 deg/s from time zero. Two front attacks on one cadence: a four-shot 48-degree spread at +90 (outward, toward the wall) and a single shot at -90 (inward, toward the centre), 13 shots 0.2 s apart. Body is an authored placeholder.",
   "spawnTiles": {
     "x": 0,
     "y": 0
@@ -40,7 +40,7 @@
             "shots": 4,
             "arcDegrees": 48,
             "aim": "front",
-            "offsetDegrees": -90,
+            "offsetDegrees": 90,
             "emitterRadiusTiles": 0
           },
           "cadence": {
@@ -59,7 +59,7 @@
             "shots": 1,
             "arcDegrees": 0,
             "aim": "front",
-            "offsetDegrees": 90,
+            "offsetDegrees": -90,
             "emitterRadiusTiles": 0
           },
           "cadence": {

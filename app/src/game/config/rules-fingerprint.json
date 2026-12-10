@@ -1,7 +1,7 @@
 {
   "celestial": {
-    "rulesVersion": "celestial-paladin-v1",
-    "sha256": "e52c316929037cb188d9548ce1b934549c6add13c5023d05558ba5322fe8e92c"
+    "rulesVersion": "celestial-paladin-v2",
+    "sha256": "f097e32342f750a03e1c79d28e89b121f9509d93b6a5d9405e5344c50428e582"
   },
   "crystal-worm": {
     "rulesVersion": "crystal-worm-child-solo-paladin-v3",

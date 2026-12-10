@@ -99,6 +99,16 @@ test("an orbit holds its spawn position through step 90 and moves on step 91", (
   expect(Math.hypot(moved.positionTiles.x - CENTRE.x, moved.positionTiles.y - CENTRE.y)).toBeCloseTo(RADIUS, 9);
 });
 
+test("the start delay counts from the enemy's own spawn time, not from the start of the fight", () => {
+  const state = start(configWith(orbit({ startAfterSeconds: 0.5 }), [undefined]));
+  const spawn = { ...minionsOf(state)[0].positionTiles };
+  minionsOf(state)[0].spawnedAtSeconds = 0.5;
+  run(state, 60);
+  expect(minionsOf(state)[0].positionTiles).toEqual(spawn);
+  run(state, 2);
+  expect(minionsOf(state)[0].positionTiles).not.toEqual(spawn);
+});
+
 test("the authored initial phase decides the first step even when the spawn is elsewhere on the ring", () => {
   const state = start(configWith(orbit({ initialPhaseDegrees: 270 }), [undefined]));
   expect(wrap(bearingDegrees(minionsOf(state)[0]) - 270)).not.toBeCloseTo(0, 0);

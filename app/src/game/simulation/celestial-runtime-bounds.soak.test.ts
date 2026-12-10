@@ -21,8 +21,8 @@ const STRAFE: readonly SimulationInput[] = [
   { north: false, south: false, east: false, west: true },
   { north: true, south: false, east: false, west: false },
 ];
-/** The prism keeps 13 overlapping volleys of 24 alive (5 s at one volley per 24 steps) and each gunner two 65-shot bursts. */
-const PRISM_BOUND = 13 * 24;
+/** The prism keeps 8 overlapping volleys of 24 alive (3 s at one volley per 24 steps) and each gunner two 65-shot bursts. */
+const PRISM_BOUND = 8 * 24;
 const GUNNER_BOUND = 2 * 5 * 13;
 const OWN_BOUND = PRISM_BOUND + 4 * GUNNER_BOUND;
 const MINION_BOUND = 36;
@@ -70,7 +70,7 @@ test("five simulated minutes stay inside the derived bounds with a steady state 
   console.log(`celestial: peak shards ${peakShards}/${OWN_BOUND}, minions ${peakMinions}/${MINION_BOUND}, portals ${peakPortals}/${PORTAL_BOUND}`);
   expect(peakMinions).toBeLessThanOrEqual(MINION_BOUND);
   expect(peakPortals).toBeLessThanOrEqual(PORTAL_BOUND);
-  // The worst cases are driven, not just bounded: the prism reaches its 13 overlapping volleys exactly, the gunners
+  // The worst cases are driven, not just bounded: the prism reaches its 8 overlapping volleys exactly, the gunners
   // their schedule's 115 live shots each, and the 36-minion cap and the 31-portal bound are both touched.
   expect(peakPrism).toBe(PRISM_BOUND);
   expect(peakGunner).toBe(4 * 115);

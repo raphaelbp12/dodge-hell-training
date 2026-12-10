@@ -73,6 +73,21 @@ test.each([
   expect(() => build({ spawnWaves: [{ ...WAVE, ...override }] })).toThrow(RangeError);
 });
 
+test("an interval of exactly one 60 Hz step is accepted", () => {
+  expect(() => build({ spawnWaves: [{ ...WAVE, everySeconds: 1 / 60 }] })).not.toThrow();
+});
+
+test("absent optional fields stay absent and authored volley origins reach the runtime attack", () => {
+  const bare = archetypeFromAuthored(build({}).owner);
+  expect(bare).not.toHaveProperty("despawnAfterSeconds");
+  expect(bare.phases[0]).not.toHaveProperty("contactDamageHp");
+  expect(bare.phases[0]).not.toHaveProperty("contactCooldownSeconds");
+  expect(bare.phases[0].attacks[0]).not.toHaveProperty("volleyOrigins");
+  const volleyOrigins = { positionsTiles: [{ x: 1, y: 2 }], jitterTiles: 0.25, jitterSteps: 4 };
+  const owner = build({ phases: [{ ...PHASE, attacks: [{ ...VALID_ATTACK, volleyOrigins }] }] }).owner;
+  expect(archetypeFromAuthored(owner).phases[0].attacks[0].volleyOrigins).toEqual(volleyOrigins);
+});
+
 test("an empty spawnWaves list is rejected", () => {
   expect(() => build({ spawnWaves: [] })).toThrow(RangeError);
 });
@@ -82,6 +97,13 @@ test("despawnAfterSeconds is carried to the runtime archetype and must be positi
   expect(archetypeFromAuthored(build({}).hazard).despawnAfterSeconds).toBeUndefined();
   expect(() => build({}, { despawnAfterSeconds: 0 })).toThrow(RangeError);
   expect(() => build({}, { despawnAfterSeconds: -1 })).toThrow(RangeError);
+});
+
+test("drawAs is carried to the runtime archetype, stays absent by default and rejects an unknown name", () => {
+  for (const drawAs of ["ground-hazard", "hidden"])
+    expect(archetypeFromAuthored(build({}, { drawAs }).hazard).drawAs).toBe(drawAs);
+  expect(archetypeFromAuthored(build({}).hazard)).not.toHaveProperty("drawAs");
+  expect(() => build({}, { drawAs: "sprite" })).toThrow(/hazard\.drawAs/);
 });
 
 test("per-phase contact overrides are carried to the runtime phase and must be nonnegative", () => {
