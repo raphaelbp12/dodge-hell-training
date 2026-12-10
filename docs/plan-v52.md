@@ -15,7 +15,7 @@ A local Python tool reads a recorded fight and reports what happened in it: ever
 
 Six still frames were inspected during planning (312, 348, 378, 415, 440 and 505 s). They show a health number at a fixed place, a player at a nearly fixed place and a camera that rotates. No detection was run on the footage, so whether detection works is unknown until phase 152.
 
-**RealmEye access.** On 2026-12-10, `curl` with a desktop user agent received a Cloudflare bot check instead of the two wiki pages requested. The user reports that saving the page from the browser does not work either. The tool does not fetch RealmEye and nothing works around the check: an agent reads the page in the user's own Chrome, and the user handles any check that appears (DC-V52-6).
+**RealmEye access.** On 2026-12-10, `curl` received a "This page requires JavaScript" page instead of the wiki page, also with the exact command recorded in [the Queen source extract](killer-bee-queen-source.md), which had worked on 2026-10-27. The user reports that saving the page from the browser does not work either. Image files still download with `curl`: `caT4rO5.png` matched the SHA-256 recorded in phase 41. An agent therefore reads pages in the user's own Chrome and downloads only the images with `curl` (DC-V52-6). The tool itself never fetches RealmEye.
 
 ## Completed Baseline
 
@@ -44,21 +44,21 @@ Stated as a delta against the current repository:
 - **DC-V52-2. Measure timing and geometry.** Timing, angles, speed and lifetime are measured. This promotes the measurements described in D19 and D20 of [the deferred register](deferred-work.md) for this tool only; the tagger extensions they describe stay deferred. (Question 2a.)
 - **DC-V52-3. The whole fight.** Bullets, bombs, boss movement, phase changes, minions, boss health and player movement. Chosen over the smaller bullets-and-boss scope. (Question 3b.)
 - **DC-V52-4. Standalone report.** No study file and no tagger import. (Question 4b.)
-- **DC-V52-5. Enemy images come from RealmEye.** The user names, or links to, any image that cannot be found. (Question 5a.)
+- **DC-V52-5. Enemy images come from RealmEye.** The user names, or links to, any image that cannot be found. (Question 5a.) On 2026-12-10 the user added that minion images are not collected from a list, because the fight has more minions than any list holds: the user names a minion from a close-up when needed.
 - **DC-V52-7. Summary, JSON and HTML.** The HTML page is a visual timeline for the user. Chosen over Markdown and JSON alone. (Question 6b.)
 - **DC-V52-8. Uncertain results are marked, not corrected.** There is no corrections file. (Question 7a.)
 
 These defaults were shown to the user, who did not object:
 
 - **DC-V52-9. Location.** Python in `tools/video/`, outside `app/`.
-- **DC-V52-10. Git.** Code and its tests are committed. Videos, sprites, page screenshots and reports stay local.
+- **DC-V52-10. Git.** Code and its tests are committed. Videos, sprites and reports stay local.
 - **DC-V52-11. Shooter.** Each volley is linked to the enemy it came from, or marked unknown.
 - **DC-V52-12. One player.** Only the person recording is followed.
 - **DC-V52-13. A failed proof stops the plan.** The user decides what happens next.
 
 The user decided these after the first draft, which had proposed saved pages:
 
-- **DC-V52-6. Claude in Chrome.** An agent reads RealmEye pages through the official Claude in Chrome extension, in the user's own browser. It is used only to collect enemy names and images, a few pages per fight.
+- **DC-V52-6. Claude in Chrome.** An agent reads RealmEye pages through the official Claude in Chrome extension, in the user's own browser. It is used only to find enemy names and image addresses, a few pages per fight; the images are then downloaded with `curl`.
 - **DC-V52-14. Own worktree.** Every phase is implemented in a git worktree separate from the main checkout. Git does not copy ignored files into a worktree, so the video and sprites are copied into its `tools/video/local/` by hand.
 
 ## Proof Target
@@ -89,7 +89,7 @@ The study's arm counts and rotation rates are authored, not measured, so they ar
 - **Stages.** Video to per-frame detections, to camera-corrected tracks, to volleys, to a report. Pixel work stays in the detection and camera stages; everything after them is plain data and is tested without a video.
 - **Cache.** Detections are written to disk, so changing a later stage does not decode the video again.
 - **Boundary.** The tool reads the study and the projectile catalog as JSON for scoring only. Nothing in `app/` imports from `tools/`, and the running game never reads a report.
-- **Local data.** `tools/video/local/` is gitignored and holds videos, sprites, page screenshots, caches and reports.
+- **Local data.** `tools/video/local/` is gitignored and holds videos, sprites, caches and reports.
 - **Agent cost.** An agent reads only the summary and the review image. It never opens video frames, the cache or the full JSON file in bulk. The summary is at most 20,000 characters, roughly 5,000 tokens.
 
 ## Target Data Shapes
