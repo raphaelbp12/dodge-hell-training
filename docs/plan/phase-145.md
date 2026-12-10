@@ -4,7 +4,7 @@
 
 ### Step 145.1 - Time Label Formatter And Placement
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -18,9 +18,16 @@ Failing-first formatter cases: 0, 5.94, 18, 59.99, 60, 70.3, 4503.2. A placement
 
 Formatter and placement tests pass; `npx tsc -b` is clean.
 
+**Execution and verification**
+
+Added `app/src/game/phaser/time-counter.ts` (`formatTimeCounter`, `timeCounterOffsetY`, and `nextTimeCounterLabel`, which step 145.2 uses to set the text only on change) and `time-counter.test.ts`. The test was seen failing first (module missing). Tenths are floored with no upward tolerance (`Math.floor(seconds * 10)`; 59.99999999995 gives `59.9s`, and 4503.2, 5.9 and 0.3 still pass their cases), and negative or non-finite input reads as `0.0s` so 4503.2 gives `75m 3.2s`.
+
+- `npx vitest run src/game/phaser src/lint`: 135 passed. `npx tsc -b` and `oxlint --deny-warnings`: clean.
+- Formatter and placement tests pass: met (cases 0, 5.94, 18, 59.99, 60, 70.3, 4503.2; offset scales with zoom). `tsc -b` clean: met.
+
 ### Step 145.2 - Draw The Counter In The Encounter Scene
 
-Status: pending. Dependencies: 145.1.
+Status: complete. Dependencies: 145.1.
 
 **Implementation prompt**
 
@@ -33,3 +40,11 @@ A Vitest check that the label updates only when the string changes. A Playwright
 **Acceptance**
 
 `npm run verify` passes. Delegate the full non-soak browser suite to the `verifier`; the new spec runs with `--repeat-each=10` and under CPU load.
+
+**Execution and verification**
+
+Added `app/src/game/phaser/time-counter-text.ts` (a `TimeCounterText` class holding the Phaser text, positioned with `uprightPlacement`), `presentation.timeCounter` (damage-number font and stroke, the enemy-number white), the scene wiring in `encounter.ts` (957 lines, at its 957 cap, which is why the Phaser code is a separate file), a `timeCounter` entry in `inspect()`, and `app/tests/time-counter.spec.ts`. The update-on-change check is the `nextTimeCounterLabel` test in `time-counter.test.ts`.
+
+- `npx vitest run src/game/phaser src/lint`: 135 passed. `npx tsc -b` and `oxlint --deny-warnings`: clean.
+- `npm run verify` passed. `tests/time-counter.spec.ts` passed with `--repeat-each=10` (20/20). The full non-soak browser suite passed (61/61). The label's white fill was read as player pixels by the `controls.spec.ts` body scan, so the player scan now skips only the label's own rectangle, read from `inspect().timeCounter.bounds` (world pixels mapped to canvas pixels, plus a 4 px margin); the 39-41 assertions are unchanged. The upright check asserts `rotation - cameraRotationRadians` is 0, because the camera turns by the negated state angle. The spec reads the expected label through the new `sourceCall` helper (`tests/helpers.ts`, sharing `sourceExport`'s in-page import) in the same inspection as the elapsed time. The placement test uses the real `presentation.timeCounter.gapCssPixels` and `pixelsPerTile`. `time-counter-text.test.ts` covers set-text-only-on-change with a fake text object.
+- Acceptance met: `npm run verify` passes; the spec is stable over 10 repeats; the full non-soak suite passes. The spec and the controls body-scan spec also passed 40/40 with `--repeat-each=10` under four busy-loop CPU hogs. `npm run test:mutation:diff` ran and reported "no mutated modules changed": the new files are outside the mutate globs.
