@@ -24,4 +24,5 @@ Changed `camera.minZoom` 0.05 and `camera.maxZoom` 8 in `encounter.json`; update
 
 - `npx vitest run src/storage/zoom.test.ts src/game/config/config.test.ts`: failed first (4 failures), then `zoom.test.ts` passes (26/26); `npx tsc -b` clean.
 - `npm run verify`: lint, typecheck, test (3029 tests) and build pass. `tests/controls.spec.ts` passes (9/9) in Playwright. The critic reported PASS 4/4.
-- Not performed: the full non-soak browser suite (left to CI) and the manual check of `O`/`P` held down and reload (owner check).
+- Review repair: `home.spec.ts` now visits zoom 0.5 (on the 0.125 grid) instead of `minZoom`; the `controls.spec.ts` clamp test now asserts the clamp. The full non-soak browser suite passes (59/59).
+- Not performed: the manual check of `O`/`P` held down and reload (owner check).
