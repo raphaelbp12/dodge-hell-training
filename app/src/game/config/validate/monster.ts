@@ -19,6 +19,8 @@ import {
   text,
 } from "./primitives";
 import { validateConditions } from "./projectile";
+import { validateSpawnWaves } from "./spawn-wave";
+import type { AuthoredSpawnWave } from "./spawn-wave";
 
 export type AuthoredProgression = Readonly<{ kind: "none" }>;
 
@@ -318,6 +320,10 @@ export type AuthoredPhase = Readonly<{
   attacks: readonly AuthoredAttack[];
   subPhases: readonly AuthoredSubPhase[] | null;
   spawns: readonly AuthoredPhaseSpawn[] | null;
+  /** Replaces the archetype's contact damage while this phase is active. */
+  contactDamageHp?: number;
+  /** Replaces the archetype's contact cooldown while this phase is active. */
+  contactCooldownSeconds?: number;
 }>;
 
 function validatePhase(
@@ -383,6 +389,22 @@ function validatePhase(
       `${path}.spawns`,
       maxConcurrentMinions,
     ),
+    ...(phase.contactDamageHp === undefined
+      ? {}
+      : {
+          contactDamageHp: nonnegativeNumber(
+            phase.contactDamageHp,
+            `${path}.contactDamageHp`,
+          ),
+        }),
+    ...(phase.contactCooldownSeconds === undefined
+      ? {}
+      : {
+          contactCooldownSeconds: nonnegativeNumber(
+            phase.contactCooldownSeconds,
+            `${path}.contactCooldownSeconds`,
+          ),
+        }),
   });
 }
 
@@ -447,6 +469,9 @@ export type AuthoredArchetype = Readonly<{
    * attacks, in any phase or sub-phase, aims `front` (phase 52).
    */
   initialHeadingDegrees?: number;
+  spawnWaves?: readonly AuthoredSpawnWave[];
+  /** Removes the enemy once its spawn age reaches this many seconds. */
+  despawnAfterSeconds?: number;
   phases: readonly AuthoredPhase[];
 }>;
 
@@ -490,6 +515,23 @@ function validateArchetype(
             `${path}.initialHeadingDegrees`,
           ),
         }),
+    ...(archetype.spawnWaves === undefined
+      ? {}
+      : {
+          spawnWaves: validateSpawnWaves(
+            archetype.spawnWaves,
+            `${path}.spawnWaves`,
+            maxConcurrentMinions,
+          ),
+        }),
+    ...(archetype.despawnAfterSeconds === undefined
+      ? {}
+      : {
+          despawnAfterSeconds: positiveNumber(
+            archetype.despawnAfterSeconds,
+            `${path}.despawnAfterSeconds`,
+          ),
+        }),
     phases: validatePhases(
       archetype.phases,
       `${path}.phases`,
@@ -518,6 +560,12 @@ export function validateArchetypes(
     ),
   );
   for (const [id, archetype] of Object.entries(built)) {
+    for (const [waveIndex, wave] of (archetype.spawnWaves ?? []).entries())
+      if (!built[wave.archetype])
+        reject(
+          `enemies.archetypes.${id}.spawnWaves[${waveIndex}].archetype`,
+          "must name an archetype defined in game/data/enemies/",
+        );
     for (const [phaseIndex, phase] of archetype.phases.entries()) {
       for (const spawn of phase.spawns ?? []) {
         const spawned = built[spawn.archetype];
