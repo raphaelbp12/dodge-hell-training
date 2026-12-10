@@ -10,6 +10,9 @@ export type AuthoredSpawnWave = Readonly<{
   maxConcurrent: number;
 }>;
 
+/** The shortest repeat interval: one step of the 60 Hz simulation, so a wave catch-up always advances. */
+const minimumWaveIntervalSeconds = 1 / 60;
+
 export function validateSpawnWaves(
   value: unknown,
   path: string,
@@ -26,10 +29,13 @@ export function validateSpawnWaves(
       const maxConcurrent = safeCount(wave.maxConcurrent, `${at}.maxConcurrent`);
       if (maxConcurrent > maxConcurrentMinions)
         reject(`${at}.maxConcurrent`, "must not exceed encounter.maxConcurrentMinions");
+      const everySeconds = positiveNumber(wave.everySeconds, `${at}.everySeconds`);
+      if (everySeconds < minimumWaveIntervalSeconds)
+        reject(`${at}.everySeconds`, "must be at least one 60 Hz simulation step (1/60 s)");
       return Object.freeze({
         archetype: text(wave.archetype, `${at}.archetype`),
         firstSpawnSeconds: positiveNumber(wave.firstSpawnSeconds, `${at}.firstSpawnSeconds`),
-        everySeconds: positiveNumber(wave.everySeconds, `${at}.everySeconds`),
+        everySeconds,
         patterns: Object.freeze(
           wave.patterns.map((pattern: unknown, patternIndex: number) => {
             const patternPath = `${at}.patterns[${patternIndex}]`;

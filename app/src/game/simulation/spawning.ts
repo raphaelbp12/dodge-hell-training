@@ -109,11 +109,14 @@ export function updateSpawnWaves(state: SimulationState): void {
     if (!waves) continue;
     const fired = (owner.spawnWavesFired ??= waves.map(() => 0));
     waves.forEach((wave, waveIndex) => {
+      // Defence in depth behind the validator's minimum: an interval below one step
+      // (or one lost to float rounding) must still advance the catch-up.
+      const everySeconds = Math.max(wave.everySeconds, state.config.simulation.fixedStepSeconds);
       for (;;) {
         const dueSeconds =
           owner.spawnedAtSeconds +
           wave.firstSpawnSeconds +
-          fired[waveIndex] * wave.everySeconds;
+          fired[waveIndex] * everySeconds;
         if (state.elapsedSeconds + dueSeconds * Number.EPSILON * 16 < dueSeconds) return;
         fired[waveIndex]++;
         const pattern =

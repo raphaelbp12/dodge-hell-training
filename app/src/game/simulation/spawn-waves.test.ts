@@ -118,6 +118,11 @@ test("the timer follows the authored interval and does not drift over many waves
   expect(Math.abs(waves[last].at - (0.3 + last * every))).toBeLessThan(STEP + 1e-6);
 });
 
+test("a sub-step interval cannot stall the wave catch-up: at most one wave per simulation step", () => {
+  const { waves } = run(configWith({ firstSpawnSeconds: 0.3, everySeconds: 1e-300, patterns: [PATTERNS[2]], maxConcurrent: 100000 }, 5000), 0.5);
+  expect(waves.length).toBeLessThanOrEqual(Math.ceil(0.5 / STEP) + 1);
+});
+
 test("an archetype without spawnWaves spawns exactly as before", () => {
   const { state, waves } = run(configWith(), 2);
   expect(waves).toEqual([]);
