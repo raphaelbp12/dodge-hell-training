@@ -64,8 +64,10 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 147 | Overlay Visibility Hotkey | pending | none |
+| 147 | Overlay Visibility Hotkey | complete | none |
 
 ## Phase 147: Overlay Visibility Hotkey
 
-Status: pending. Dependencies: none. One `H` key hides and shows the hit zone, condition chips and time counter. [Phase 147 prompt](plan/phase-147.md).
+Status: complete. Dependencies: none. One `H` key hides and shows the hit zone, condition chips and time counter. [Phase 147 prompt](plan/phase-147.md).
+
+Outcome: `H` toggles an in-memory overlays flag that hides the hit zone, condition chips and time counter, carried across Retry and Home, with a Controls dialog line.

@@ -67,6 +67,7 @@ function mount(overrides: Partial<Props> = {}) {
   const zoomSet = vi.fn<(zoom: number) => void>();
   const props: Props = {
     zoomPreference: { current: 1 },
+    overlaysPreference: { current: true },
     zoomStorage: { set: zoomSet } as unknown as Props["zoomStorage"],
     muted: false,
     debugSettings: DEFAULT_DEBUG_SETTINGS,
@@ -208,6 +209,16 @@ test("a zoom change from the runtime is stored", () => {
   act(() => options.onZoomChange?.(1.5));
   expect(zoomSet).toHaveBeenCalledWith(1.5);
   expect(props.zoomPreference.current).toBe(1.5);
+});
+
+test("the overlays flag is carried into a new encounter and kept in memory only", () => {
+  const { props, unmount } = mount();
+  expect(options.initialOverlaysVisible).toBe(true);
+  act(() => options.onOverlaysVisibleChange?.(false));
+  expect(props.overlaysPreference.current).toBe(false);
+  unmount();
+  mount({ overlaysPreference: props.overlaysPreference });
+  expect(options.initialOverlaysVisible).toBe(false);
 });
 
 test("unmounting destroys the encounter and clears the shared handle", () => {
