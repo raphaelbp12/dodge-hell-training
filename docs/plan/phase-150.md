@@ -1,45 +1,38 @@
-# Phase 150: Celestial Acceptance And Handoff
+# Phase 150: Celestial Encounter Data
 
-> Step prompts and execution records for phase 150 of [plan V50](../plan-v50.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 150.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-150.md` and replace the plan's step lines with one-sentence outcomes.
+> Step prompts and execution records for phase 150 of [plan V51](../plan-v51.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 150.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-150.md` and replace the plan's step lines with one-sentence outcomes.
 
-### Step 150.1 - Prove The Fight, Determinism And Bounds
+Every value comes from [the owned Celestial value sheet](../celestial-encounter.md). Do not consult another source or add encounter-external behaviour.
+
+### Step 150.1 - Author The Complete Celestial Encounter
 
 Status: pending. Dependencies: 149.2.
 
 **Implementation prompt**
 
-Add `celestial-encounter.test.ts` against the real validated shipped configuration and fixed-step simulation. Cover the value sheet's acceptance list:
+Add the whole encounter in one change, because the configuration loader rejects an encounter whose primary archetype does not exist and the fingerprint gate requires an entry for every encounter. A split would leave the config suite red between steps.
 
-- One prism, four gunners, one spawner and 35-minion capacity in the octagon arena.
-- Prism stationary through step 90 and orbiting from step 91 at the authored rate and phase.
-- Prism volleys at step 193 then every 24 steps, 24 projectiles per volley, the origin sequence and its wrap, jitter bounds, and the eleven-volley rotation cycle.
-- Gunner phases, five correct bearings per volley, 13 volleys at 0.2 s and the 0.6167 s gap.
-- Portal waves at step 26 then every 3.2 s, seeded pattern choice, and each hazard's harmless/damaging/fading lifetimes with its 155 HP contact hit at most once.
-- All four projectile speeds, ranges and authored damage values, persistent once-per-shard hits, and derived runtime bounds with every wave and burst at its worst case.
-- Same seed plus same inputs reproduces the run; existing encounters' RNG streams and behaviour are unchanged.
-- The attempt remains endless until death and reports only elapsed seconds.
+Arena and catalogue:
 
-Add a Celestial runtime-bound soak under the existing `@soak`/CI policy. Do not weaken a failing property or contract test; record and stop for a user decision as required.
+- Arena `celestial-octagon`: `octagon`, `flatHalfWidthTiles: 18.5`, `cornerSumTiles: 25`, `centerTiles: { x: 0, y: 0 }`, no hazards.
+- Projectiles `celestial-prism-large`, `celestial-prism-medium`, `celestial-prism-small`, `celestial-gunner` with the tabled speeds, 5-second ranges, normalized `damageHp` 232.5/155/77.5/77.5, `expiration: "lifetime-only"` and `hitPolicy: "once-per-shard"`.
+- Simple project-owned appearances and the authored body placeholders from the sheet.
 
-**Focused checks:** write assertions from the value sheet before changing data. While iterating run only the new suite and directly affected config/simulation suites, then `npx tsc -b`.
+Archetypes and behaviour:
 
-**Acceptance:** the real encounter demonstrates every approved fight-local behaviour, deterministic draw order and runtime bound; no encounter-specific simulation branch exists; all existing encounter suites remain valid.
+- `celestial-prism`: unkillable primary; orbit radius 6.5625, 81.8182 deg/s `ccw`, initial phase 270 degrees, start delay 91/60, approach speed 3; three eight-arm rings (large, medium, small) with initial phase 337.5 degrees, per-burst advance -130.909088, `shotsPerBurst: 1`, `shotIntervalSeconds: 0.1`, first volley 193/60 and cooldown 0.4; each ring authors the 11-entry origin list with jitter ±0.25 tiles in 0.0625 steps. Its single phase carries the opening spawns.
+- `celestial-gunner`: four instances placed by one `offsets-from-owner` entry at the tabled on-ring offsets with `orbitPhaseDegrees` 89.4231/179.4231/269.4231/359.4231; orbit radius 16, 34.6154 deg/s `ccw`, approach speed 3; two front spreads (four shots, 48-degree arc, -90 offset; one shot, +90 offset) on one cadence of 23/60 first delay, 13 shots at 0.2 s, then 37/60.
+- `celestial-spawner`: one instance at `(0,0)`, stationary and harmless; `spawnWaves` with the four tabled `patterns`, `firstSpawnSeconds: 26/60`, `everySeconds: 3.2`, `maxConcurrent: 31`.
+- `celestial-portal`: phases `idle` 1 s / `damaging` 10/60 with contact 155 HP / `fading` 37/60, contact cooldown 0.25, `despawnAfterSeconds: 107/60`.
+- Opening spawns: the prism's phase spawns the gunner offsets entry and the spawner, following the existing primary-owns-its-minions pattern.
 
-### Step 150.2 - Browser Acceptance And Documentation Handoff
+Encounter entry:
 
-Status: pending. Dependencies: 150.1.
+- Id `celestial`, display name `O3: Celestial`, rules version `celestial-paladin-v1`, `arenaId: celestial-octagon`, `playerSpawnTiles: { x: 0, y: 11.3125 }`, `maxConcurrentMinions: 36`, standard session values.
+- `tuningSource: "encounter-sheet"` and projectile source `docs/celestial-encounter.md v1`; add the `celestial` fingerprint entry in the same edit.
 
-**Implementation prompt**
+Do not add health, contact damage or blocking to the prism, gunners or spawner; do not change any existing arena, projectile, appearance, encounter entry or fingerprint.
 
-Add focused browser coverage following existing helpers and source-import rules:
+**Focused checks:** failing-first data/config tests for the arena shape and centre, spawn point, every projectile value, all four archetypes' fields, exact gunner offsets and phases, the prism origin list and jitter, the 13-shot burst, all four portal patterns and counts, the portal phases and contact override, `despawnAfterSeconds`, capacity 36, the spawn list, and the encounter entry. Existing encounter data and fingerprints must be unchanged.
 
-- Select `O3: Celestial` from Home and verify observable emitter counts and the octagonal arena.
-- Verify hazards appear, deal their one contact hit and disappear, and that projectiles/entities stay within derived runtime contracts.
-- Verify the result UI remains elapsed-time-only with no goal, exit or score display, without adding debug-only production controls.
-- Use observable-state waits, no fixed sleeps outside soak, CPU-starved-runner timeouts for loop-heavy specs, `--repeat-each=10`, and the required CPU-load check before any push.
-
-Update `docs/mechanics.md` with a concise Celestial section from the owned sheet: arena, inventory, orbit phases and start delay, volley origins and jitter, gunner bearings, portal waves and hazard lifetime, projectile profiles, persistent hits and authored placeholders. State that the new fields are data-only with no tagger controls.
-
-**Focused checks:** run only the new/changed browser specs while iterating. At phase end run `npm run verify`, the benchmark and delegated mutation gates, the Celestial soak under its required policy, and delegate the full non-soak browser suite.
-
-**Acceptance:** Celestial is playable from Home with the verified endless fight; documentation matches shipped data and discloses every adaptation; existing encounters remain unchanged; all V50 gates pass. No commit or push is authorized by this phase.
+**Acceptance:** the encounter is fully authored in data on the generic mechanics; every value matches the sheet; loaded configuration builds; existing encounter identities are unchanged; focused tests and `npx tsc -b` pass. Phase-level `npm run verify`, benchmark and delegated mutation checks are required before completion.

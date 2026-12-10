@@ -1,38 +1,37 @@
-# Phase 149: Celestial Encounter Data
+# Phase 149: Spawn Waves And Timed Hazards
 
-> Step prompts and execution records for phase 149 of [plan V50](../plan-v50.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 149.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-149.md` and replace the plan's step lines with one-sentence outcomes.
+> Step prompts and execution records for phase 149 of [plan V51](../plan-v51.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 149.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-149.md` and replace the plan's step lines with one-sentence outcomes.
 
-Every value comes from [the owned Celestial value sheet](../celestial-encounter.md). Do not consult another source or add encounter-external behaviour.
+Use [the owned Celestial value sheet](../celestial-encounter.md) for concrete examples. Every capability here is generic; no encounter id may appear in simulation code.
 
-### Step 149.1 - Author The Complete Celestial Encounter
+### Step 149.1 - Add A Repeating Spawn Wave With Pattern Choice
 
-Status: pending. Dependencies: 148.2.
+Status: pending. Dependencies: 148.4.
 
 **Implementation prompt**
 
-Add the whole encounter in one change, because the configuration loader rejects an encounter whose primary archetype does not exist and the fingerprint gate requires an entry for every encounter. A split would leave the config suite red between steps.
+Implement DC-V51-5's spawning half. Extend the authored archetype with optional `spawnWaves`: an `archetype`, `firstSpawnSeconds`, `everySeconds`, a non-empty list of position `patterns` (each a non-empty arena-relative position list) and `maxConcurrent`, reusing the encounter spawn vocabulary.
 
-Arena and catalogue:
+At each wave time, measured from the spawner's `spawnedAtSeconds`, draw one pattern with the seeded generator and spawn one minion per position. Do not allow more than `maxConcurrent` live wave minions from that spawner; skip excess positions rather than queueing them. Validation rejects an unknown archetype, nonpositive times, empty patterns and a live cap above the encounter's `maxConcurrentMinions`.
 
-- Arena `celestial-octagon`: `octagon`, `flatHalfWidthTiles: 18.5`, `cornerSumTiles: 25`, `centerTiles: { x: 0, y: 0 }`, no hazards.
-- Projectiles `celestial-prism-large`, `celestial-prism-medium`, `celestial-prism-small`, `celestial-gunner` with the tabled speeds, 5-second ranges, normalized `damageHp` 232.5/155/77.5/77.5, `expiration: "lifetime-only"` and `hitPolicy: "once-per-shard"`.
-- Simple project-owned appearances and the authored body placeholders from the sheet.
+The wave timer advances from the authored interval, never from the current tick, so it cannot drift. No new clock, no Phaser timer, no per-encounter branch.
 
-Archetypes and behaviour:
+**Focused checks:** failing-first tests for the first wave time, exact interval, seeded pattern selection, one minion per position, the live cap, no drift over many waves, and validation failures. Verify an archetype without the field spawns exactly as today.
 
-- `celestial-prism`: unkillable primary; orbit radius 6.5625, 81.8182 deg/s `ccw`, initial phase 270 degrees, start delay 91/60, approach speed 3; three eight-arm rings (large, medium, small) with initial phase 337.5 degrees, per-burst advance -130.909088, `shotsPerBurst: 1`, `shotIntervalSeconds: 0.1`, first volley 193/60 and cooldown 0.4; each ring authors the 11-entry origin list with jitter ±0.25 tiles in 0.0625 steps. Its single phase carries the opening spawns.
-- `celestial-gunner`: four instances placed by one `offsets-from-owner` entry at the tabled on-ring offsets with `orbitPhaseDegrees` 89.4231/179.4231/269.4231/359.4231; orbit radius 16, 34.6154 deg/s `ccw`, approach speed 3; two front spreads (four shots, 48-degree arc, -90 offset; one shot, +90 offset) on one cadence of 23/60 first delay, 13 shots at 0.2 s, then 37/60.
-- `celestial-spawner`: one instance at `(0,0)`, stationary and harmless; `spawnWaves` with the four tabled `patterns`, `firstSpawnSeconds: 26/60`, `everySeconds: 3.2`, `maxConcurrent: 31`.
-- `celestial-portal`: phases `idle` 1 s / `damaging` 10/60 with contact 155 HP / `fading` 37/60, contact cooldown 0.25, `despawnAfterSeconds: 107/60`.
-- Opening spawns: the prism's phase spawns the gunner offsets entry and the spawner, following the existing primary-owns-its-minions pattern.
+**Acceptance:** repeating waves are data-driven, seeded and bounded by the shared minion cap; existing spawning is unchanged; focused tests and typecheck pass.
 
-Encounter entry:
+### Step 149.2 - Add Age-Based Despawn And Per-Phase Contact Overrides
 
-- Id `celestial`, display name `O3: Celestial`, rules version `celestial-paladin-v1`, `arenaId: celestial-octagon`, `playerSpawnTiles: { x: 0, y: 11.3125 }`, `maxConcurrentMinions: 36`, standard session values.
-- `tuningSource: "encounter-sheet"` and projectile source `docs/celestial-encounter.md v1`; add the `celestial` fingerprint entry in the same edit.
+Status: pending. Dependencies: 149.1.
 
-Do not add health, contact damage or blocking to the prism, gunners or spawner; do not change any existing arena, projectile, appearance, encounter entry or fingerprint.
+**Implementation prompt**
 
-**Focused checks:** failing-first data/config tests for the arena shape and centre, spawn point, every projectile value, all four archetypes' fields, exact gunner offsets and phases, the prism origin list and jitter, the 13-shot burst, all four portal patterns and counts, the portal phases and contact override, `despawnAfterSeconds`, capacity 36, the spawn list, and the encounter entry. Existing encounter data and fingerprints must be unchanged.
+Add optional archetype `despawnAfterSeconds`, removing an enemy once its spawn age reaches the value, and optional per-phase `contactDamageHp` / `contactCooldownSeconds` that fall back to the archetype values.
 
-**Acceptance:** the encounter is fully authored in data on the generic mechanics; every value matches the sheet; loaded configuration builds; existing encounter identities are unchanged; focused tests and `npx tsc -b` pass. Phase-level `npm run verify`, benchmark and delegated mutation checks are required before completion.
+Read contact values through one resolver used by the contact-damage path. That path currently early-outs when the archetype's `contactDamageHp` is zero; the resolver must run first so a harmless archetype with a damaging phase can still hit. Keep the existing archetype-level behaviour identical when no phase override exists. Validation rejects negative values.
+
+No health, death event or owner-phase change is involved; despawn is age-based only.
+
+**Focused checks:** failing-first tests for despawn on the exact age, no despawn without the field, a harmless phase dealing no damage, a damaging phase dealing its value once per cooldown, fallback to archetype values, and validation failures. Confirm every existing contact-damage test passes unchanged.
+
+**Acceptance:** timed hazards can arm and vanish using existing phase durations plus two small generic fields; existing contact behaviour is unchanged; focused tests and typecheck pass. Phase-level `npm run verify`, benchmark and delegated mutation checks are required before completion.

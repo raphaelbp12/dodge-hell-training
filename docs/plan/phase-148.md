@@ -1,37 +1,65 @@
-# Phase 148: Spawn Waves And Timed Hazards
+# Phase 148: Orbit Start Phase, Delay And Origin Sequences
 
-> Step prompts and execution records for phase 148 of [plan V50](../plan-v50.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 148.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-148.md` and replace the plan's step lines with one-sentence outcomes.
+> Step prompts and execution records for phase 148 of [plan V51](../plan-v51.md), whose general sections stay the authority for how to work; [the implementation plan](../../implementation-plan.md) covers the reusable process. Read only this introduction and the requested step: grep `^### Step 148.` and read that section. When every step here is complete, move this file to `docs/plan-archive/phase-148.md` and replace the plan's step lines with one-sentence outcomes.
 
-Use [the owned Celestial value sheet](../celestial-encounter.md) for concrete examples. Every capability here is generic; no encounter id may appear in simulation code.
+Use [the owned Celestial value sheet](../celestial-encounter.md) for concrete examples. Build generic capabilities only; do not author Celestial in this phase.
 
-### Step 148.1 - Add A Repeating Spawn Wave With Pattern Choice
+### Step 148.1 - Remove The Orbit Speed Guard
 
-Status: pending. Dependencies: 147.4.
+Status: pending. Dependencies: none.
 
 **Implementation prompt**
 
-Implement DC-V50-5's spawning half. Extend the authored archetype with optional `spawnWaves`: an `archetype`, `firstSpawnSeconds`, `everySeconds`, a non-empty list of position `patterns` (each a non-empty arena-relative position list) and `maxConcurrent`, reusing the encounter spawn vocabulary.
+Implement DC-V51-11. Delete the tangential-speed rejection from `config/validate/movement.ts` and its `PALADIN_DERIVED_STATS` import if it becomes unused. Update the two tests that assert it: `validate/movement.test.ts` must accept an orbit above the Paladin's speed, and `validate/movement.mutation-kill.test.ts` must stop expecting a rejection for that case. Keep every other orbit validation (radius, rate, direction, approach speed) unchanged.
 
-At each wave time, measured from the spawner's `spawnedAtSeconds`, draw one pattern with the seeded generator and spawn one minion per position. Do not allow more than `maxConcurrent` live wave minions from that spawner; skip excess positions rather than queueing them. Validation rejects an unknown archetype, nonpositive times, empty patterns and a live cap above the encounter's `maxConcurrentMinions`.
+Do not weaken or delete an unrelated assertion. This step changes validation only; no shipped encounter authors a faster orbit yet.
 
-The wave timer advances from the authored interval, never from the current tick, so it cannot drift. No new clock, no Phaser timer, no per-encounter branch.
+**Focused checks:** rewrite the two affected tests first and watch them fail while the guard still exists. Then a focused test proving an orbit of radius 16 at 34.6154 deg/s validates and produces the authored values, and that a zero or non-finite radius, rate, direction or approach speed is still rejected. Run the focused movement validation suites and `npx tsc -b`.
 
-**Focused checks:** failing-first tests for the first wave time, exact interval, seeded pattern selection, one minion per position, the live cap, no drift over many waves, and validation failures. Verify an archetype without the field spawns exactly as today.
+**Acceptance:** data decides orbit speed; the guard and its assertions are gone; all other movement validation is unchanged; focused tests and typecheck pass.
 
-**Acceptance:** repeating waves are data-driven, seeded and bounded by the shared minion cap; existing spawning is unchanged; focused tests and typecheck pass.
-
-### Step 148.2 - Add Age-Based Despawn And Per-Phase Contact Overrides
+### Step 148.2 - Validate Orbit Start Delay And Initial Phase
 
 Status: pending. Dependencies: 148.1.
 
 **Implementation prompt**
 
-Add optional archetype `despawnAfterSeconds`, removing an enemy once its spawn age reaches the value, and optional per-phase `contactDamageHp` / `contactCooldownSeconds` that fall back to the archetype values.
+Add optional `startAfterSeconds` (nonnegative) and `initialPhaseDegrees` (finite) to authored and runtime `orbit` movement, and an optional per-instance `orbitPhaseDegrees` on `offsets-from-owner` placements for DC-V51-6. The instance value replaces the archetype's initial phase for that minion only.
 
-Read contact values through one resolver used by the contact-damage path. That path currently early-outs when the archetype's `contactDamageHp` is zero; the resolver must run first so a harmless archetype with a damaging phase can still hit. Keep the existing archetype-level behaviour identical when no phase override exists. Validation rejects negative values.
+The phase must be applied both at spawn and on every phase entry, so a phase transition cannot reset it to zero. Keep the existing required `approachSpeedTilesPerSecond`; a dummy positive value is valid because every Celestial spawn sits exactly on its ring.
 
-No health, death event or owner-phase change is involved; despawn is age-based only.
+Validate the fields at the data boundary and reject them on other movement kinds or other placement kinds. Do not author Celestial data yet.
 
-**Focused checks:** failing-first tests for despawn on the exact age, no despawn without the field, a harmless phase dealing no damage, a damaging phase dealing its value once per cooldown, fallback to archetype values, and validation failures. Confirm every existing contact-damage test passes unchanged.
+**Focused checks:** failing-first validator tests for accepted values, a negative start delay, a non-finite phase, and a phase field on a non-offset placement. Confirm every existing movement fixture validates unchanged.
 
-**Acceptance:** timed hazards can arm and vanish using existing phase durations plus two small generic fields; existing contact behaviour is unchanged; focused tests and typecheck pass. Phase-level `npm run verify`, benchmark and delegated mutation checks are required before completion.
+**Acceptance:** both fields are typed and validated, with a per-instance phase override; existing movement data is unchanged; focused tests and typecheck pass.
+
+### Step 148.3 - Apply Orbit Delay And Phase At Spawn
+
+Status: pending. Dependencies: 148.2.
+
+**Implementation prompt**
+
+Resolve the fields once in `simulation/enemies.ts` and on phase entry in `simulation/phases.ts`: set `movementPhaseRadians` from the resolved phase (the per-instance override when present) and hold the enemy's position until `spawnedAtSeconds + startAfterSeconds`, then advance it along the orbit from that phase. The delay never restarts and is read from the existing simulation clock.
+
+Because the spawn sits exactly on the ring, the orbit's approach branch never fires, so the authored phase survives into the first orbiting step. Author spawn positions on the ring; do not rely on the approach branch to place an emitter.
+
+Verify with the sheet's prism timings: stationary through step 90, first orbiting step 91, 270-degree start phase, and the four gunner phases 89.4231/179.4231/269.4231/359.4231 at radius 16.
+
+**Focused checks:** failing-first tests for no movement before the start step, exact position on the start step, per-instance phases producing four distinct positions, and an orbit without either field behaving exactly as today. Run focused movement/spawn suites and `npx tsc -b`.
+
+**Acceptance:** delay and phase are resolved once from data and existing orbits are unchanged; focused tests and typecheck pass.
+
+### Step 148.4 - Add And Apply Volley Origin Sequences
+
+Status: pending. Dependencies: 148.3.
+
+**Implementation prompt**
+
+Implement DC-V51-3. Add optional attack `volleyOrigins` with a non-empty arena-relative position list, `jitterTiles` and an integer `jitterSteps` of at least 1. In `simulation/attacks.ts`, before creating a volley's projectiles, use the origin at `volleysFired mod positionsTiles.length`, draw jitter x then jitter y as integers in `[-jitterSteps, jitterSteps]`, scale each by `jitterTiles / jitterSteps`, and place every shot of that volley there.
+
+Derive the index from the existing `volleysFired` counter rather than adding new clock state; equal-cadence attacks then stay in lockstep automatically. Keep `patterns.ts` pure: origins are supplied by the caller. An attack without the field keeps firing from the enemy's position, and marked attacks keep their current behaviour.
+
+**Focused checks:** failing-first tests for the origin sequence and wrap after the last entry, exact jitter values for a fixed seed, the draw order (x then y per volley), all shots of one volley sharing one origin, and an unchanged attack without the field. Add a property check that the origin never leaves `position ± jitterTiles`. Run focused attack/pattern suites and `npx tsc -b`.
+
+**Acceptance:** volley origins are generic data, deterministic and bounded; attacks without the field are byte-for-byte unchanged; focused tests and typecheck pass. Phase-level `npm run verify`, benchmark and delegated mutation checks are required before completion.
