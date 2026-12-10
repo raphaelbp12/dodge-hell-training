@@ -163,6 +163,8 @@ export type AuthoredSpawnPlacement =
         headingDegrees?: number;
         /** Replaces the instance's cadence attacks' initial delay. */
         initialAttackDelaySeconds?: number;
+        /** Replaces the spawned minion's orbit initial phase, in degrees. */
+        orbitPhaseDegrees?: number;
       }>[];
     }>;
 
@@ -175,6 +177,7 @@ function validateSpawnPlacement(
     for (const field of [
       "headingFromOwnerBearingOffsetDegrees",
       "initialAttackDelaySeconds",
+      "orbitPhaseDegrees",
     ])
       if (placement[field] !== undefined)
         reject(`${path}.${field}`, 'must only be present when kind is "offsets-from-owner"');
@@ -227,6 +230,14 @@ function validateSpawnPlacement(
                   initialAttackDelaySeconds: nonnegativeNumber(
                     instance.initialAttackDelaySeconds,
                     `${at}.initialAttackDelaySeconds`,
+                  ),
+                }),
+            ...(instance.orbitPhaseDegrees === undefined
+              ? {}
+              : {
+                  orbitPhaseDegrees: finiteNumber(
+                    instance.orbitPhaseDegrees,
+                    `${at}.orbitPhaseDegrees`,
                   ),
                 }),
             ...(instance.headingDegrees === undefined

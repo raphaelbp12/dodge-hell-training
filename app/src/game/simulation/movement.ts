@@ -334,6 +334,14 @@ function advanceEnemyMovement(
         movement.speedTilesPerSecond * stepSeconds,
       );
     case "orbit":
+      // Held in place until whole fixed steps since spawn reach the start
+      // delay (step counting as in `chase-return-cycle`).
+      if (
+        movement.startAfterSeconds !== undefined &&
+        Math.round((state.elapsedSeconds - enemy.spawnedAtSeconds) / stepSeconds) <
+          Math.round(movement.startAfterSeconds / stepSeconds)
+      )
+        return enemy.positionTiles;
       return advanceOrbitMovement(
         enemy,
         movement,

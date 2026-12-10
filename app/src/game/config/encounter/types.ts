@@ -4,6 +4,7 @@ import type {
   AuthoredAttackCadence,
   AuthoredAttackMarks,
   AuthoredProbabilisticCadence,
+  AuthoredVolleyOrigins,
   AuthoredScatterPattern,
   AuthoredSpawnPlacement,
   AuthoredWeapon,
@@ -182,10 +183,8 @@ export type AttackPattern =
  * An enemy's movement behaviour, authored per archetype (step 22.1). `chase`
  * is the sole kind the shipped Crystal Worm uses and the only one
  * `validateShippedEncounter` holds below the Paladin's speed; the debug panel
- * only ever edits a `chase` speed. `orbit`'s tangential speed is checked
- * against the Paladin unconditionally, in `validateEncounterConfig` itself,
- * because an orbiting boss must never be able to outrun the player under any
- * configuration, debug included.
+ * only ever edits a `chase` speed. `orbit`'s tangential speed is not
+ * limited: data decides it (DC-V51-11).
  */
 export type MovementSpec =
   | Readonly<{ kind: "chase"; speedTilesPerSecond: number }>
@@ -201,6 +200,10 @@ export type MovementSpec =
       degreesPerSecond: number;
       direction: "cw" | "ccw";
       approachSpeedTilesPerSecond: number;
+      /** The orbit holds its spawn position until this age; absent means it moves at once. */
+      startAfterSeconds?: number;
+      /** The bearing the orbit starts from; a per-instance placement phase replaces it. */
+      initialPhaseDegrees?: number;
     }>
   | Readonly<{
       kind: "wander";
@@ -262,6 +265,8 @@ type AttackSpecBase = Readonly<{
   target?: "player";
   /** Evaluated once at spawn: enabled only when the initial owner distance is strictly greater. */
   minimumOwnerDistanceTiles?: number;
+  /** DC-V51-3: each volley fires from the next arena-relative origin, with seeded discrete jitter. */
+  volleyOrigins?: AuthoredVolleyOrigins;
 }>;
 
 /** An attack timed by its cadence (Q11). */
