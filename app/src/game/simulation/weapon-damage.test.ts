@@ -191,3 +191,12 @@ test("the Paladin sword reaches a body edge 3.7 tiles away but not 3.85", () => 
   expect(hpAt(3.7)).toBeCloseTo(dpsHpPerSecond * STEP, 9);
   expect(hpAt(3.85)).toBe(0);
 });
+
+test("damage never depends on whether the hit zone is drawn: the input carries only aim", () => {
+  const { state, enemy } = setup();
+  const before = enemy.healthHp as number;
+  const input = aimed(aimAt(state, enemy));
+  expect(Object.keys(input).sort()).toEqual(["aimRadians", "east", "north", "south", "west"]);
+  advanceSimulation(state, STEP, input);
+  expect(before - (enemy.healthHp as number)).toBeCloseTo(dpsHpPerSecond * STEP, 9);
+});

@@ -94,6 +94,7 @@ export default function App() {
     () => new ZoomPreference(() => window.localStorage),
   );
   const zoomPreference = useRef<number>(zoomStorage.get());
+  const overlaysPreference = useRef(true);
   useEffect(() => {
     if (!launched) startButton.current?.focus();
   }, [launched]);
@@ -148,6 +149,7 @@ export default function App() {
           {launched ? (
             <EncounterScreen
               zoomPreference={zoomPreference}
+              overlaysPreference={overlaysPreference}
               zoomStorage={zoomStorage}
               muted={muted}
               debugSettings={debugSettings}
