@@ -58,6 +58,7 @@ function createRuntimeId(): string {
 
 export function EncounterScreen({
   zoomPreference,
+  overlaysPreference,
   zoomStorage,
   muted,
   debugSettings,
@@ -76,6 +77,8 @@ export function EncounterScreen({
   replayFile = null,
 }: {
   zoomPreference: RefObject<number>;
+  /** Presentation-only overlays flag, kept in memory across Retry and Home (D-50-4). */
+  overlaysPreference: RefObject<boolean>;
   zoomStorage: ZoomPreference;
   muted: boolean;
   debugSettings: DebugSettings;
@@ -185,6 +188,10 @@ export function EncounterScreen({
         drill: { drill: initialDrill.current },
         replay: initialReplay.current ?? undefined,
         initialZoom: zoomPreference.current,
+        initialOverlaysVisible: overlaysPreference.current,
+        onOverlaysVisibleChange: (visible) => {
+          if (active) overlaysPreference.current = visible;
+        },
         initialMuted: initialMuted.current,
         // A recording holds no debug flags, so playback runs with the defaults.
         initialDebugSettings: initialReplay.current
@@ -214,7 +221,7 @@ export function EncounterScreen({
       runtime.current = null;
       handle.destroy();
     };
-  }, [zoomPreference, zoomStorage, history, onHistoryChange]);
+  }, [zoomPreference, overlaysPreference, zoomStorage, history, onHistoryChange]);
   useEffect(() => {
     runtime.current?.setMuted(muted);
   }, [muted]);
