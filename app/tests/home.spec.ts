@@ -102,8 +102,11 @@ for (const viewport of [
         .href;
       return (await import(/* @vite-ignore */ path)).ENCOUNTER_CONFIG.camera;
     });
+    // minZoom (0.05) is off the zoomStep grid and shrinks the player to ~1px,
+    // so exercise a grid-aligned zoom-out where the player stays visible.
+    expect(camera.minZoom).toBeLessThan(0.5);
     for (const target of [
-      camera.minZoom,
+      0.5,
       camera.defaultZoom,
       camera.maxZoom,
       camera.defaultZoom,

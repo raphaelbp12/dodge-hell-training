@@ -21,8 +21,8 @@ describe("validateEncounterData", () => {
     expect(result.camera).toEqual({
       cssPixelsPerTile: 32,
       defaultZoom: 1,
-      minZoom: 0.25,
-      maxZoom: 3,
+      minZoom: 0.05,
+      maxZoom: 8,
       zoomStep: 0.125,
     });
     expect(result.presentation.lobTelegraphSeconds).toBe(0.3);

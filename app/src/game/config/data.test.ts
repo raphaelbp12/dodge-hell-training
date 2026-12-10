@@ -246,12 +246,12 @@ const QUEEN = "enemies.archetypes.killer-bee-queen";
 test.each([
   [
     "a default zoom above the maximum",
-    encounterWith((d) => (d.camera.defaultZoom = 3.5)),
+    encounterWith((d) => (d.camera.defaultZoom = d.camera.maxZoom + 0.5)),
     rejection("encounter.camera.defaultZoom", "must be within ordered zoom bounds"),
   ],
   [
     "a default zoom below the minimum",
-    encounterWith((d) => (d.camera.defaultZoom = 0.2)),
+    encounterWith((d) => (d.camera.defaultZoom = d.camera.minZoom / 2)),
     rejection("encounter.camera.defaultZoom", "must be within ordered zoom bounds"),
   ],
   [
