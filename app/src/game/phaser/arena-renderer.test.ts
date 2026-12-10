@@ -21,11 +21,11 @@ vi.mock("./projectile-textures", () => ({
 }));
 
 import { encounterConfigOf } from "../config/encounter";
-import { createSimulation } from "../simulation/simulation";
+import { advanceSimulation, createSimulation } from "../simulation/simulation";
 import { ArenaRenderer } from "./arena-renderer";
 import { pixelsPerTile, presentation } from "./presentation";
 
-type Call = { method: string; args: number[] };
+type Call = { method: string; args: number[]; points?: { x: number; y: number }[] };
 
 /** A Graphics stand-in that records every drawing call in order. */
 function recordingScene() {
@@ -48,6 +48,7 @@ function recordingScene() {
       calls.push({
         method,
         args: args.filter((arg): arg is number => typeof arg === "number"),
+        points: args.find((arg) => Array.isArray(arg)),
       });
       return graphics;
     };
@@ -109,7 +110,36 @@ describe("Loom square floor", () => {
   });
 });
 
+test("Celestial's ground hazards are circles under every body, and its hidden spawner is not drawn", () => {
+  const state = createSimulation(encounterConfigOf("celestial"), 1);
+  const idle = { north: false, south: false, east: false, west: false };
+  // The first portal wave arrives at step 26.
+  for (let step = 0; step < 30; step++) advanceSimulation(state, state.config.simulation.fixedStepSeconds, idle);
+  state.shards = [];
+  const { scene, calls } = recordingScene();
+  new ArenaRenderer(scene as never, () => state).drawWorld(1);
+  const indexes = (method: string) => calls.flatMap((call, index) => (call.method === method ? [index] : []));
+  const portals = state.enemies.filter((enemy) => enemy.archetypeId === "celestial-portal");
+  expect(portals.length).toBeGreaterThan(0);
+  expect(indexes("strokeCircle")).toHaveLength(portals.length);
+  // The prism, the four gunners and the player.
+  expect(indexes("fillPoints")).toHaveLength(6);
+  expect(Math.max(...indexes("strokeCircle"))).toBeLessThan(Math.min(...indexes("fillPoints")));
+});
+
 test("an octagon arena still draws the honeycomb", () => {
   const calls = groundCalls("killer-bee-queen");
   expect(calls.some((call) => call.method === "fillPoints")).toBe(true);
+});
+
+test("every honeycomb cell of an octagon lies on its filled floor", () => {
+  // Celestial has no hazards, so every filled polygon is a honeycomb cell.
+  const calls = groundCalls("celestial");
+  const floor = calls.filter((call) => call.method === "fillRect").map((call) => call.args);
+  const points = calls.flatMap((call) => call.points ?? []);
+  expect(points.length).toBeGreaterThan(0);
+  const outside = points.filter(
+    ({ x, y }) => !floor.some(([left, top, width, height]) => x >= left && x <= left + width && y >= top && y <= top + height),
+  );
+  expect(outside).toEqual([]);
 });

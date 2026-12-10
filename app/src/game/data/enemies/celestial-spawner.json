@@ -1,5 +1,6 @@
 {
-  "comment": "Celestial value sheet (docs/celestial-encounter.md v1), section 5: one stationary, unkillable, harmless, non-blocking spawner at the arena centre. Every 192 steps from step 26 it places one whole portal pattern (25, 29, 31 or 27 hazards, one drawn from the seeded generator), keeping at most 31 portals alive. Body is an authored placeholder.",
+  "comment": "Celestial value sheet (docs/celestial-encounter.md v1), section 5: one stationary, unkillable, harmless, non-blocking spawner at the arena centre. Every 192 steps from step 26 it places one whole portal pattern (25, 29, 31 or 27 hazards, one drawn from the seeded generator), keeping at most 31 portals alive. It is not drawn, and its body is an authored placeholder.",
+  "drawAs": "hidden",
   "spawnTiles": {
     "x": 0,
     "y": 0

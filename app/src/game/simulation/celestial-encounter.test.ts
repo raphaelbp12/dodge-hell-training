@@ -266,7 +266,7 @@ test("the gunners fire 13 volleys 0.2 s apart, five bearings each, then pause 37
   for (const [, shards] of volleys.slice(0, 13)) expect(shards).toHaveLength(20);
 });
 
-test("every gunner volley fires facing -114, -98, -82, -66 and +90 degrees of its tangent", () => {
+test("every gunner volley fires one shot inward (facing -90) and four outward (facing +66, +82, +98 and +114)", () => {
   const state = start();
   const fresh = gunnerShards(newShards(state, 23 + 12 * 12 + 1));
   expect(fresh).toHaveLength(13 * 20);
@@ -285,7 +285,11 @@ test("every gunner volley fires facing -114, -98, -82, -66 and +90 degrees of it
       // Facing is the orbit tangent of the last step's chord, which is the tangent at the step's midpoint
       // (the position bearing plus half an orbit step, counter-clockwise), 90 degrees behind that bearing.
       const facing = position + orbitStep / 2 - 90;
-      const expected = [facing - 114, facing - 98, facing - 82, facing - 66, facing + 90];
+      const expected = [facing - 90, facing + 66, facing + 82, facing + 98, facing + 114];
+      const inward = mine.filter(
+        ({ spawnPositionTiles: at, velocityTilesPerSecond: v }) => at.x * v.x + at.y * v.y < 0,
+      );
+      expect(inward, "one shot toward the arena centre, the other four toward the wall").toHaveLength(1);
       const got = mine.map((s) => bearing(s.velocityTilesPerSecond));
       for (const want of expected) {
         const best = Math.min(...got.map((b) => angleGap(b, want)));
@@ -355,19 +359,18 @@ test("a portal is harmless for 1 s, damages for 10 steps with its single 155 HP 
 });
 
 test.each([
-  ["celestial-prism-large", 232.5, 9, 45],
-  ["celestial-prism-medium", 155, 7, 35],
-  ["celestial-prism-small", 77.5, 5, 25],
-  ["celestial-gunner", 77.5, 4, 20],
-] as const)("%s flies at its speed for 5 s and carries its normalized damage", (id, damage, speed, range) => {
+  ["celestial-prism-large", 232.5, 9, 3],
+  ["celestial-prism-medium", 155, 7, 3],
+  ["celestial-prism-small", 77.5, 5, 3],
+  ["celestial-gunner", 77.5, 4, 5],
+] as const)("%s carries its normalized damage (%d HP) at %d tiles/s for %d s", (id, damage, speed, seconds) => {
   const state = start();
   const fresh = newShards(state, 400).filter((f) => f.shard.projectileId === id);
   expect(fresh.length).toBeGreaterThan(0);
   for (const { shard } of fresh) {
     expect(speedOf(shard)).toBeCloseTo(speed, 9);
     expect(shard.damageHp).toBe(damage);
-    expect(shard.lifetimeSeconds).toBeCloseTo(5, 9);
-    expect(speed * shard.lifetimeSeconds).toBeCloseTo(range, 9);
+    expect(shard.lifetimeSeconds).toBeCloseTo(seconds, 9);
   }
 });
 
@@ -393,10 +396,10 @@ test("a shot hits once through the defence formula, then stays alive without hur
 test("the derived runtime bounds hold with every wave and every volley at its worst case", () => {
   const prism = CONFIG.archetypes["celestial-prism"];
   const gunner = CONFIG.archetypes["celestial-gunner"];
-  // Prism: 5 s of shots at one volley per 24 steps is 13 overlapping volleys of 24. Gunner: a 13-shot burst of five shots and a pause.
+  // Prism: 3 s of shots at one volley per 24 steps is 8 overlapping volleys of 24. Gunner: a 13-shot burst of five shots and a pause.
   const prismBound = liveShardBoundPerEnemy(CONFIG, prism);
   const gunnerBound = liveShardBoundPerEnemy(CONFIG, gunner);
-  expect(prismBound).toBe(13 * 24);
+  expect(prismBound).toBe(8 * 24);
   expect(gunnerBound).toBe(2 * 5 * 13);
   const ownBound = prismBound + 4 * gunnerBound;
   // The spawner never fires, and a wave never exceeds 31 live portals even if every pattern is chosen in turn.
@@ -412,7 +415,7 @@ test("the derived runtime bounds hold with every wave and every volley at its wo
   }
   expect(peakPortals).toBe(31);
   expect(CONFIG.maxConcurrentMinions).toBe(4 + 1 + 31);
-  // Shards: the prism's 13 overlapping volleys are reached exactly; the gunners peak at 115 each, inside their 130 bound.
+  // Shards: the prism's 8 overlapping volleys are reached exactly; the gunners peak at 115 each, inside their 130 bound.
   const state = start(11);
   let peakShards = 0;
   let peakPrism = 0;

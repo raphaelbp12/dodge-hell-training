@@ -126,7 +126,7 @@
       }
     },
     "celestial": {
-      "rulesVersion": "celestial-paladin-v1",
+      "rulesVersion": "celestial-paladin-v2",
       "displayName": "O3: Celestial",
       "primaryArchetype": "celestial-prism",
       "arenaId": "celestial-octagon",

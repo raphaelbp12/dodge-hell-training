@@ -105,6 +105,39 @@ test("live wave minions never exceed maxConcurrent and excess positions are skip
   expect(state.enemies.filter((e) => e.archetypeId === "hazard")).toHaveLength(4);
 });
 
+test("a wave's live cap counts only its own archetype from its own spawner, and entry spawns run", () => {
+  const config = configWith({ patterns: [PATTERNS[2]], everySeconds: 100, maxConcurrent: 1 });
+  const { hazard } = config.archetypes;
+  const child = (archetypeId: string, x: number) => ({
+    archetypeId,
+    count: 1,
+    despawnOnExit: false,
+    startPhaseIndex: 0,
+    placement: { kind: "offsets-from-owner" as const, instances: [{ offsetTiles: { x, y: 0 } }] },
+  });
+  const withSpawns = (id: string, spawns: ReturnType<typeof child>[]) => ({
+    ...config.archetypes[id],
+    phases: [{ ...config.archetypes[id].phases[0], spawns }],
+  });
+  const { state } = run(
+    {
+      ...config,
+      archetypes: {
+        // The owner's other minion (nurse) and the nurse's own hazard must not use up the wave's cap of one.
+        [PRIMARY.id]: withSpawns(PRIMARY.id, [child("nurse", 1)]),
+        nurse: { ...hazard, id: "nurse", phases: [{ ...hazard.phases[0], spawns: [child("hazard", 2)] }] },
+        hazard: withSpawns("hazard", [child("leaf", 1)]),
+        leaf: { ...hazard, id: "leaf" },
+      },
+    },
+    0.6,
+  );
+  const owner = state.enemies.find((e) => e.archetypeId === PRIMARY.id)!;
+  const waveHazards = state.enemies.filter((e) => e.archetypeId === "hazard" && e.spawnedByEnemyId === owner.id);
+  expect(waveHazards).toHaveLength(1);
+  expect(state.enemies.filter((e) => e.archetypeId === "leaf" && e.spawnedByEnemyId === waveHazards[0].id)).toHaveLength(1);
+});
+
 test("a wave minion counts against the shared minion cap", () => {
   const { state } = run(configWith({ patterns: [PATTERNS[1]], maxConcurrent: 100 }, 5), 1.6);
   expect(state.enemies.filter((e) => e.spawnedByEnemyId !== null)).toHaveLength(5);

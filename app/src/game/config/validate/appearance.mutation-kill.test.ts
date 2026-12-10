@@ -47,6 +47,20 @@ describe("validateAppearances", () => {
     );
   });
 
+  test("an appearance uses the catalogue's pixelsPerTile unless it authors its own", () => {
+    const keep = clone(appearancesData) as Json;
+    for (const id of [pixelsAppearanceId, bombAppearanceId])
+      expect(validateAppearances(keep).appearances[id].pixelsPerTile).toBe(appearancesData.pixelsPerTile);
+    keep.appearances[pixelsAppearanceId].pixelsPerTile = 14.4;
+    expect(validateAppearances(keep).appearances[pixelsAppearanceId].pixelsPerTile).toBe(14.4);
+    expectRejectedAt(
+      appearances((data) => {
+        data.appearances[pixelsAppearanceId].pixelsPerTile = 0;
+      }),
+      `${APPEARANCE}.${pixelsAppearanceId}.pixelsPerTile`,
+    );
+  });
+
   test.each(["#12345", "x#123456", "#1234567", "123456", "#12345g"])(
     "rejects the colour %p at its palette entry",
     (bad) => {

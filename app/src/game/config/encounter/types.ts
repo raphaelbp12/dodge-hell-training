@@ -368,6 +368,8 @@ export type EnemyArchetype = Readonly<{
   spawnWaves?: readonly SpawnWaveSpec[];
   /** Removes the enemy once its spawn age reaches this many seconds. */
   despawnAfterSeconds?: number;
+  /** Presentation only; absent draws the body as an enemy. */
+  drawAs?: "ground-hazard" | "hidden";
 }>;
 
 export type SpawnRule = Readonly<{

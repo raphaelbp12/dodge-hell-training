@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { AUTHORED_ARCHETYPES, AUTHORED_PROJECTILES, type AuthoredAttack } from "./data";
+import { AUTHORED_APPEARANCES, AUTHORED_ARCHETYPES, AUTHORED_PROJECTILES, type AuthoredAttack } from "./data";
 import { encounterConfigOf } from "./encounter";
 import arenaData from "../data/arena.json";
 import encounterData from "../data/encounter.json";
@@ -16,7 +16,7 @@ const PRISM_ORIGIN_Y = -6.5625;
 
 test("identity, arena, player, capacity and session match sheet section 2", () => {
   const entry = encounterData.encounters.celestial;
-  expect(entry.rulesVersion).toBe("celestial-paladin-v1");
+  expect(entry.rulesVersion).toBe("celestial-paladin-v2");
   expect(entry.displayName).toBe("O3: Celestial");
   expect(entry.primaryArchetype).toBe("celestial-prism");
   expect(entry.arenaId).toBe("celestial-octagon");
@@ -50,17 +50,17 @@ test("identity, arena, player, capacity and session match sheet section 2", () =
     hazards: [],
   });
   const config = encounterConfigOf("celestial");
-  expect(config.rulesVersion).toBe("celestial-paladin-v1");
+  expect(config.rulesVersion).toBe("celestial-paladin-v2");
   expect(config.maxConcurrentMinions).toBe(36);
-  expect(fingerprint.celestial.rulesVersion).toBe("celestial-paladin-v1");
+  expect(fingerprint.celestial.rulesVersion).toBe("celestial-paladin-v2");
 });
 
 test("the four projectiles match sheet section 6", () => {
   const expected = {
-    "celestial-prism-large": { damageHp: 232.5, speed: 9, range: 45, body: 0.8 },
-    "celestial-prism-medium": { damageHp: 155, speed: 7, range: 35, body: 0.6 },
-    "celestial-prism-small": { damageHp: 77.5, speed: 5, range: 25, body: 0.45 },
-    "celestial-gunner": { damageHp: 77.5, speed: 4, range: 20, body: 0.5 },
+    "celestial-prism-large": { damageHp: 232.5, speed: 9, range: 27 },
+    "celestial-prism-medium": { damageHp: 155, speed: 7, range: 21 },
+    "celestial-prism-small": { damageHp: 77.5, speed: 5, range: 15 },
+    "celestial-gunner": { damageHp: 77.5, speed: 4, range: 20 },
   };
   for (const [id, value] of Object.entries(expected)) {
     expect(AUTHORED_PROJECTILES[id], id).toMatchObject({
@@ -71,13 +71,32 @@ test("the four projectiles match sheet section 6", () => {
       hitPolicy: "once-per-shard",
       conditions: [],
       armorPiercing: false,
-      body: { shape: "beveled-octagon", widthTiles: value.body, heightTiles: value.body },
       motion: { kind: "linear", rangeTiles: value.range },
     });
   }
   expect(expected["celestial-prism-large"].damageHp).toBe((6 * 775) / 20);
   expect(expected["celestial-prism-medium"].damageHp).toBe((4 * 775) / 20);
   expect(expected["celestial-gunner"].damageHp).toBe((2 * 775) / 20);
+});
+
+test("each projectile draws its own wiki sprite at the measured 14.4 pixels per tile and hits with exactly its pixels (section 6)", () => {
+  const { projectiles } = encounterConfigOf("celestial");
+  const sprites = {
+    "celestial-prism-large": ["exalted-big-wave", 15, 16],
+    "celestial-prism-medium": ["exalted-big-bash", 15, 10],
+    "celestial-prism-small": ["exalted-big-spear", 13, 6],
+    "celestial-gunner": ["big-blast", 14, 14],
+  } as const;
+  for (const [id, [templateId, widthPixels, heightPixels]] of Object.entries(sprites)) {
+    expect(AUTHORED_PROJECTILES[id].appearance, id).toBe(id);
+    expect(AUTHORED_APPEARANCES.appearances[id], id).toMatchObject({ templateId, sourceUpscale: 1 });
+    expect(AUTHORED_APPEARANCES.templates[templateId], id).toMatchObject({ widthPixels, heightPixels });
+    expect(AUTHORED_PROJECTILES[id].body, id).toBeFalsy();
+    const { appearance, collisionPartsTiles } = projectiles[id];
+    expect(collisionPartsTiles, id).toBe(appearance!.partsTiles);
+    expect(appearance!.visualWidthTiles, id).toBeCloseTo(widthPixels / 14.4, 12);
+    expect(appearance!.visualHeightTiles, id).toBeCloseTo(heightPixels / 14.4, 12);
+  }
 });
 
 test("the prism is an unkillable orbiting primary with the sheet movement (section 3)", () => {
@@ -191,7 +210,7 @@ test("the gunner orbits at 16 tiles and fires the two front attacks on one 13-sh
     shots: 4,
     arcDegrees: 48,
     aim: "front",
-    offsetDegrees: -90,
+    offsetDegrees: 90,
     emitterRadiusTiles: 0,
   });
   expect(opposite.pattern).toEqual({
@@ -199,7 +218,7 @@ test("the gunner orbits at 16 tiles and fires the two front attacks on one 13-sh
     shots: 1,
     arcDegrees: 0,
     aim: "front",
-    offsetDegrees: 90,
+    offsetDegrees: -90,
     emitterRadiusTiles: 0,
   });
   const cadence = {
@@ -252,7 +271,10 @@ test("the portal is idle for 1 s, damaging for 10 steps with 155 HP, then fading
   expect(PORTAL.contactDamageHp).toBe(0);
   expect(PORTAL.contactCooldownSeconds).toBe(0.25);
   expect(PORTAL.despawnAfterSeconds).toBe(sec(107));
-  expect(PORTAL.body).toEqual({ shape: "beveled-octagon", widthTiles: 1, heightTiles: 1 });
+  // The octagon with the area of the measured 2.2-tile circle.
+  expect(PORTAL.body).toEqual({ shape: "beveled-octagon", widthTiles: 2.03, heightTiles: 2.03 });
+  expect(PORTAL.drawAs).toBe("ground-hazard");
+  expect(SPAWNER.drawAs).toBe("hidden");
   expect(PORTAL.phases.map((phase) => [phase.id, phase.exitAfterSeconds, phase.contactDamageHp])).toEqual([
     ["idle", 1, undefined],
     ["damaging", sec(10), 155],

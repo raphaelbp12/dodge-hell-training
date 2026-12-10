@@ -22,7 +22,8 @@ async function startCelestialFromHome(page: import("@playwright/test").Page) {
   await page.goto(seededUrl());
   await page.getByRole("radio", { name: celestial.displayName }).check();
   await page.getByRole("button", { name: "Start", exact: true }).click();
-  await finishCountdown(page);
+  // The clock stays paused: a resumed one runs the fight between page round trips, so a slow runner skips steps.
+  await finishCountdown(page, false);
 }
 
 test("Celestial starts from Home with one prism, four gunners and one spawner in the octagonal arena", async ({
@@ -96,7 +97,10 @@ test("portal hazards appear harmless, fade and disappear, and every shot and ent
     for (const shard of view.shards) {
       const speed = Math.hypot(shard.velocityTilesPerSecond.x, shard.velocityTilesPerSecond.y);
       expect(speed).toBeCloseTo(speeds.get(shard.projectileId)!, 6);
-      expect(shard.lifetimeSeconds).toBeCloseTo(5, 6);
+      expect(speed * shard.lifetimeSeconds).toBeCloseTo(
+        catalog[shard.projectileId as "celestial-gunner"].motion.rangeTiles,
+        6,
+      );
       if (shard.projectileId === "celestial-gunner") sawGunnerShot = true;
       else sawPrismShot = true;
     }
@@ -207,7 +211,7 @@ test("the player is held inside the octagon: flat sides at 18.5 tiles and corner
   await page.getByRole("button", { name: "Close debug" }).click();
   await page.getByRole("radio", { name: celestial.displayName }).check();
   await page.getByRole("button", { name: "Start", exact: true }).click();
-  await finishCountdown(page);
+  await finishCountdown(page, false);
   await focusArena(page);
   const { flatHalfWidthTiles, cornerSumTiles } = arenaData.arenas["celestial-octagon"];
   const held = new Set<string>();

@@ -25,6 +25,8 @@ export type AuthoredAppearance = Readonly<{
   bodyColor?: string;
   source: string;
   sourceUpscale: number;
+  /** Native sprite pixels per tile: the catalogue's value unless the appearance authors its own. */
+  pixelsPerTile: number;
 }>;
 
 export type AuthoredAppearances = Readonly<{
@@ -34,7 +36,7 @@ export type AuthoredAppearances = Readonly<{
 }>;
 
 const expectedAppearanceCount = 35;
-const expectedAppearanceTemplateCount = 11;
+const expectedAppearanceTemplateCount = 15;
 
 function positiveSafeInteger(value: unknown, path: string): number {
   const number = positiveNumber(value, path);
@@ -172,6 +174,10 @@ export function validateAppearances(value: unknown): AuthoredAppearances {
           appearance.sourceUpscale,
           `${path}.sourceUpscale`,
         );
+        const ownPixelsPerTile =
+          appearance.pixelsPerTile === undefined
+            ? pixelsPerTile
+            : positiveNumber(appearance.pixelsPerTile, `${path}.pixelsPerTile`);
         if (template.kind === "pixels") {
           for (const [rowIndex, row] of template.rows.entries()) {
             for (const [columnIndex, character] of [...row].entries()) {
@@ -184,7 +190,7 @@ export function validateAppearances(value: unknown): AuthoredAppearances {
           }
           return [
             id,
-            Object.freeze({ id, templateId, palette, source, sourceUpscale }),
+            Object.freeze({ id, templateId, palette, source, sourceUpscale, pixelsPerTile: ownPixelsPerTile }),
           ];
         }
         if (!("A" in palette) || !("B" in palette))
@@ -200,6 +206,7 @@ export function validateAppearances(value: unknown): AuthoredAppearances {
             palette,
             source,
             sourceUpscale,
+            pixelsPerTile: ownPixelsPerTile,
             bodyColor,
           }),
         ];

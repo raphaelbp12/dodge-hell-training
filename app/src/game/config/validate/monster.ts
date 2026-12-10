@@ -472,8 +472,16 @@ export type AuthoredArchetype = Readonly<{
   spawnWaves?: readonly AuthoredSpawnWave[];
   /** Removes the enemy once its spawn age reaches this many seconds. */
   despawnAfterSeconds?: number;
+  /** Presentation only; absent draws the body as an enemy. */
+  drawAs?: "ground-hazard" | "hidden";
   phases: readonly AuthoredPhase[];
 }>;
+
+function validateDrawAs(value: unknown, path: string): "ground-hazard" | "hidden" {
+  if (value !== "ground-hazard" && value !== "hidden")
+    reject(path, 'must be "ground-hazard" or "hidden"');
+  return value;
+}
 
 function validateArchetype(
   value: unknown,
@@ -532,6 +540,9 @@ function validateArchetype(
             `${path}.despawnAfterSeconds`,
           ),
         }),
+    ...(archetype.drawAs === undefined
+      ? {}
+      : { drawAs: validateDrawAs(archetype.drawAs, `${path}.drawAs`) }),
     phases: validatePhases(
       archetype.phases,
       `${path}.phases`,
