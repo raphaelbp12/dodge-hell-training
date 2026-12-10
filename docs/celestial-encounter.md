@@ -1,6 +1,6 @@
 # O3: Celestial Encounter Value Sheet
 
-Status: approved implementation source, version 1. This is the sole value authority for plan V50. An implementer needs no other source document.
+Status: approved implementation source, version 1. This is the sole value authority for plan V51. An implementer needs no other source document.
 
 ## 1. Scope And Conventions
 

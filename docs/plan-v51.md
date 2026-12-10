@@ -1,6 +1,6 @@
-# Plan V50: The O3: Celestial Encounter
+# Plan V51: The O3: Celestial Encounter
 
-Phases 147-150. [The implementation plan](../implementation-plan.md) is the reusable process and the authority for how to work. This file is the authority for what these phases build and why. It is not authorization to implement them by itself.
+Phases 148-151. [The implementation plan](../implementation-plan.md) is the reusable process and the authority for how to work. This file is the authority for what these phases build and why. It is not authorization to implement them by itself.
 
 Celestial is a fifth endless dodge encounter: four orbit gunners, an orbiting prism that fires large ring volleys, and a passive spawner that lays down patterned portal hazards. It reuses the existing arena, movement, pattern, cadence and projectile systems. The only new engine work is three generic fight-local capabilities.
 
@@ -38,21 +38,21 @@ Stated as a delta against the current game:
 
 ## Recorded User Decisions - 2026-12-10
 
-- **DC-V50-1. Use the measured source arena.** The playable floor is an octagon with `flatHalfWidthTiles: 18.5` and `cornerSumTiles: 25`, matching the measured floor area within 0.5 percent. It is centred on the orbit centre; the measured floor centre differs by about 0.125 tile, within the measurement's cell resolution. The 60 x 60 room and the 0.8 starting zoom are not the arena. (Question 1.)
-- **DC-V50-2. Emitters are inert bodies.** The prism, gunners and spawner have no health, no contact damage and no player blocking, and the attempt is endless with elapsed seconds as its result. (Questions 2a and 10a.)
-- **DC-V50-3. Volley origins are generic data.** An attack may author a cycling list of arena-relative origins with discrete seeded jitter; the prism's 11 positions are authored, not special-cased. (Question 3a.)
-- **DC-V50-4. No new bullet-bearing pattern.** The gunner's five bearings are expressed with two existing front spreads: a four-shot 48-degree arc at −90 degrees and one shot at +90 degrees. (Question 4b.)
-- **DC-V50-5. Portal hazards are implemented.** Add a repeating spawn wave with a seeded pattern choice, an optional despawn age, and a per-phase contact-damage override for the harmless/arming/fading lifetime. (Question 5a.)
-- **DC-V50-6. One gunner archetype, per-instance phase.** Add an optional orbit initial phase with a per-instance override instead of four near-duplicate archetypes. (Question 6a.)
-- **DC-V50-7. Existing Paladin rules.** Normalize raw damage with `raw * 775 / 20`; do not add an encounter-specific player profile. (Question 7a.)
-- **DC-V50-8. No fog or camera work.** The visibility complicator, tile rendering and starting zoom are omitted. (Question 8a.)
-- **DC-V50-9. No new tagger controls.** The new fields are data-only; mechanical type compatibility is allowed. (Question 9a.)
-- **DC-V50-10. Endless model.** Death ends the attempt; there is no health bar, win state or phase boundary. (Question 10a.)
-- **DC-V50-11. Remove the orbit speed guard.** Any authored orbit speed is valid, including one faster than the Paladin. Data decides speed. (Question 11, owner: "we should not have this rule".)
-- **DC-V50-12. Persistent shots.** Every projectile uses the existing once-per-shard policy and remains after its accepted hit; no destroy-on-hit path is added.
-- **DC-V50-13. Seeded determinism.** Prism jitter draws two values per ring attack per volley; one draw selects each portal pattern. Same seed reproduces the run, and existing encounters' draw order is unchanged.
-- **DC-V50-14. Placeholders are disclosed.** Entity and projectile body sizes and appearances are authored, not measured masks.
-- **DC-V50-15. Independent final review.** A fresh read-only agent checks builder readiness, consistency and source independence.
+- **DC-V51-1. Use the measured source arena.** The playable floor is an octagon with `flatHalfWidthTiles: 18.5` and `cornerSumTiles: 25`, matching the measured floor area within 0.5 percent. It is centred on the orbit centre; the measured floor centre differs by about 0.125 tile, within the measurement's cell resolution. The 60 x 60 room and the 0.8 starting zoom are not the arena. (Question 1.)
+- **DC-V51-2. Emitters are inert bodies.** The prism, gunners and spawner have no health, no contact damage and no player blocking, and the attempt is endless with elapsed seconds as its result. (Questions 2a and 10a.)
+- **DC-V51-3. Volley origins are generic data.** An attack may author a cycling list of arena-relative origins with discrete seeded jitter; the prism's 11 positions are authored, not special-cased. (Question 3a.)
+- **DC-V51-4. No new bullet-bearing pattern.** The gunner's five bearings are expressed with two existing front spreads: a four-shot 48-degree arc at −90 degrees and one shot at +90 degrees. (Question 4b.)
+- **DC-V51-5. Portal hazards are implemented.** Add a repeating spawn wave with a seeded pattern choice, an optional despawn age, and a per-phase contact-damage override for the harmless/arming/fading lifetime. (Question 5a.)
+- **DC-V51-6. One gunner archetype, per-instance phase.** Add an optional orbit initial phase with a per-instance override instead of four near-duplicate archetypes. (Question 6a.)
+- **DC-V51-7. Existing Paladin rules.** Normalize raw damage with `raw * 775 / 20`; do not add an encounter-specific player profile. (Question 7a.)
+- **DC-V51-8. No fog or camera work.** The visibility complicator, tile rendering and starting zoom are omitted. (Question 8a.)
+- **DC-V51-9. No new tagger controls.** The new fields are data-only; mechanical type compatibility is allowed. (Question 9a.)
+- **DC-V51-10. Endless model.** Death ends the attempt; there is no health bar, win state or phase boundary. (Question 10a.)
+- **DC-V51-11. Remove the orbit speed guard.** Any authored orbit speed is valid, including one faster than the Paladin. Data decides speed. (Question 11, owner: "we should not have this rule".)
+- **DC-V51-12. Persistent shots.** Every projectile uses the existing once-per-shard policy and remains after its accepted hit; no destroy-on-hit path is added.
+- **DC-V51-13. Seeded determinism.** Prism jitter draws two values per ring attack per volley; one draw selects each portal pattern. Same seed reproduces the run, and existing encounters' draw order is unchanged.
+- **DC-V51-14. Placeholders are disclosed.** Entity and projectile body sizes and appearances are authored, not measured masks.
+- **DC-V51-15. Independent final review.** A fresh read-only agent checks builder readiness, consistency and source independence.
 
 ## Architecture
 
@@ -121,7 +121,7 @@ Validation rejects empty origin or pattern lists, nonpositive intervals, jitter 
 
 ## Approved Scope And Review Gates
 
-In scope: DC-V50-1 through DC-V50-15 and the values in `docs/celestial-encounter.md`.
+In scope: DC-V51-1 through DC-V51-15 and the values in `docs/celestial-encounter.md`.
 
 Out of scope: changing any existing encounter's data, rules version or fingerprint; fog/visibility; tile collision; camera zoom; destroy-on-hit projectiles; encounter-specific player stats; new tagger controls; new art; a backend or storage change; an extraction toolchain.
 
@@ -134,7 +134,7 @@ Review gates:
 - Run `npm run bench` against `main` and the benchmark gate after changes to simulation hot-path modules listed in AGENTS.md.
 - Delegate changed-module `npm run test:mutation:diff` coverage to the verifier; make no edits while Stryker runs.
 - Run `npm run verify` from `app/` at the end of every phase and record the result.
-- At phase 150, delegate the full non-soak browser suite; new/changed specs follow source-import, no-fixed-sleep, repeat-each-10 and CPU-load rules. Add a Celestial runtime-bound soak.
+- At phase 151, delegate the full non-soak browser suite; new/changed specs follow source-import, no-fixed-sleep, repeat-each-10 and CPU-load rules. Add a Celestial runtime-bound soak.
 - A fresh read-only reviewer checks the completed planning set before handoff.
 - No commit, push or later phase without explicit authorization.
 
@@ -142,23 +142,23 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 147 | Orbit Start Phase, Delay And Origin Sequences | pending | none |
-| 148 | Spawn Waves And Timed Hazards | pending | 147 |
-| 149 | Celestial Encounter Data | pending | 147, 148 |
-| 150 | Celestial Acceptance And Handoff | pending | 149 |
+| 148 | Orbit Start Phase, Delay And Origin Sequences | pending | none |
+| 149 | Spawn Waves And Timed Hazards | pending | 148 |
+| 150 | Celestial Encounter Data | pending | 148, 149 |
+| 151 | Celestial Acceptance And Handoff | pending | 150 |
 
-## Phase 147: Orbit Start Phase, Delay And Origin Sequences
+## Phase 148: Orbit Start Phase, Delay And Origin Sequences
 
-Status: pending. Dependencies: none. [Phase 147 prompt](plan/phase-147.md).
+Status: pending. Dependencies: none. [Phase 148 prompt](plan/phase-148.md).
 
-## Phase 148: Spawn Waves And Timed Hazards
+## Phase 149: Spawn Waves And Timed Hazards
 
-Status: pending. Dependencies: 147. [Phase 148 prompt](plan/phase-148.md).
+Status: pending. Dependencies: 148. [Phase 149 prompt](plan/phase-149.md).
 
-## Phase 149: Celestial Encounter Data
+## Phase 150: Celestial Encounter Data
 
-Status: pending. Dependencies: 147, 148. [Phase 149 prompt](plan/phase-149.md).
+Status: pending. Dependencies: 148, 149. [Phase 150 prompt](plan/phase-150.md).
 
-## Phase 150: Celestial Acceptance And Handoff
+## Phase 151: Celestial Acceptance And Handoff
 
-Status: pending. Dependencies: 149. [Phase 150 prompt](plan/phase-150.md).
+Status: pending. Dependencies: 150. [Phase 151 prompt](plan/phase-151.md).

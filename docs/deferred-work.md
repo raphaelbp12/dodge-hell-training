@@ -683,7 +683,7 @@ Rules for this register:
 
 **What.** The reference room's distance-based visibility, its floor tile rendering and its 0.8 starting camera zoom.
 
-**Why deferred.** Plan V50 (DC-V50-8) implements fight mechanics only and reuses the existing simple octagon rendering and default camera.
+**Why deferred.** Plan V51 (DC-V51-8) implements fight mechanics only and reuses the existing simple octagon rendering and default camera.
 
 **Blocked on.** A user request for Celestial presentation or camera behaviour beyond the current renderer.
 
@@ -693,7 +693,7 @@ Rules for this register:
 
 **What.** Measured prism, gunner, spawner, portal and projectile origins and collision masks replacing the authored body sizes.
 
-**Why deferred.** Plan V50 (DC-V50-14) uses disclosed placeholder bodies because exact sprite masks were not measured.
+**Why deferred.** Plan V51 (DC-V51-14) uses disclosed placeholder bodies because exact sprite masks were not measured.
 
 **Blocked on.** Numeric geometry extraction and user approval of the resulting gameplay-data change.
 
@@ -703,7 +703,7 @@ Rules for this register:
 
 **What.** Removing a Celestial projectile immediately after its accepted hit.
 
-**Why deferred.** Plan V50 (DC-V50-12) keeps the project-wide persistent once-per-shard policy and adds no collision-despawn path.
+**Why deferred.** Plan V51 (DC-V51-12) keeps the project-wide persistent once-per-shard policy and adds no collision-despawn path.
 
 **Blocked on.** Explicit user approval of destroy-on-hit behaviour and its rules-version changes.
 
