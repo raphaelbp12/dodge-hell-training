@@ -35,6 +35,8 @@ test("lists the camera rotation keys", () => {
   expect(screen.getByText("Rotate camera clockwise")).toBeInTheDocument();
   expect(screen.getByText("Z")).toBeInTheDocument();
   expect(screen.getByText("Reset camera angle")).toBeInTheDocument();
+  expect(screen.getByText("H")).toBeInTheDocument();
+  expect(screen.getByText("Hide / show hit zone, status chips and time")).toBeInTheDocument();
 });
 
 test("describes every status effect, marking inert ones", () => {

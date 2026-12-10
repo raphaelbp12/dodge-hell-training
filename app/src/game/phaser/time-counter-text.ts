@@ -31,7 +31,9 @@ export class TimeCounterText {
     bodyVerticesTiles: readonly { y: number }[],
     zoom: number,
     cameraRotation: number,
+    visible = true,
   ): void {
+    this.text.setVisible(visible);
     const next = nextTimeCounterLabel(this.label, elapsedSeconds);
     if (next !== null) this.text.setText((this.label = next));
     const placed = uprightPlacement(
@@ -52,13 +54,14 @@ export class TimeCounterText {
 
   inspect(): TimeCounterInspection {
     const { x, y, width, height } = this.text.getBounds();
-    return { text: this.text.text, rotation: this.text.rotation, bounds: { x, y, width, height } };
+    return { text: this.text.text, visible: this.text.visible, rotation: this.text.rotation, bounds: { x, y, width, height } };
   }
 }
 
 /** The label's text, rotation and world-pixel bounds (left, top, width, height). */
 export interface TimeCounterInspection {
   text: string;
+  visible: boolean;
   rotation: number;
   bounds: { x: number; y: number; width: number; height: number };
 }
@@ -67,6 +70,7 @@ interface TimeCounterView {
   state: SimulationState;
   zoom: number;
   cameraRotation: number;
+  overlaysVisible?: boolean;
 }
 
 const counters = new WeakMap<Phaser.Scene, TimeCounterText>();
@@ -76,10 +80,10 @@ export function attachTimeCounter(scene: Phaser.Scene, view: () => TimeCounterVi
   const counter = new TimeCounterText(scene);
   counters.set(scene, counter);
   const refresh = () => {
-    const { state, zoom, cameraRotation } = view();
+    const { state, zoom, cameraRotation, overlaysVisible } = view();
     const { x, y } = state.player.positionTiles;
     const anchor = { x: x * pixelsPerTile, y: y * pixelsPerTile };
-    counter.update(state.elapsedSeconds, anchor, state.config.player.verticesTiles, zoom, cameraRotation);
+    counter.update(state.elapsedSeconds, anchor, state.config.player.verticesTiles, zoom, cameraRotation, overlaysVisible);
   };
   scene.events.on(Phaser.Scenes.Events.POST_UPDATE, refresh);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.POST_UPDATE, refresh));
