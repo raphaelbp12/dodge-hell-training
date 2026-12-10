@@ -679,6 +679,36 @@ Rules for this register:
 
 **Fidelity gap this leaves.** The isolated phase is practisable indefinitely, but its transition and the following phase are not represented.
 
+### D69 - Celestial Fog, Tiles And Starting Zoom
+
+**What.** The reference room's distance-based visibility, its floor tile rendering and its 0.8 starting camera zoom.
+
+**Why deferred.** Plan V50 (DC-V50-8) implements fight mechanics only and reuses the existing simple octagon rendering and default camera.
+
+**Blocked on.** A user request for Celestial presentation or camera behaviour beyond the current renderer.
+
+**Fidelity gap this leaves.** Every attack is present, but what the player can see and the camera framing differ from the reference room.
+
+### D70 - Exact Celestial Collision Geometry
+
+**What.** Measured prism, gunner, spawner, portal and projectile origins and collision masks replacing the authored body sizes.
+
+**Why deferred.** Plan V50 (DC-V50-14) uses disclosed placeholder bodies because exact sprite masks were not measured.
+
+**Blocked on.** Numeric geometry extraction and user approval of the resulting gameplay-data change.
+
+**Fidelity gap this leaves.** Trajectories are specified, but hitbox and visual dimensions are authored approximations.
+
+### D71 - Celestial Destroy-On-Hit Projectiles
+
+**What.** Removing a Celestial projectile immediately after its accepted hit.
+
+**Why deferred.** Plan V50 (DC-V50-12) keeps the project-wide persistent once-per-shard policy and adds no collision-despawn path.
+
+**Blocked on.** Explicit user approval of destroy-on-hit behaviour and its rules-version changes.
+
+**Fidelity gap this leaves.** A shot damages only once but remains visible until range expiry instead of vanishing on impact.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.
