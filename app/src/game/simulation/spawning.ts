@@ -94,3 +94,69 @@ export function updateSpawns(state: SimulationState): void {
     state.nextSpawnSeconds += everySeconds;
   }
 }
+
+/**
+ * Fires every due spawn wave (plan V51 DC-V51-5). Wave k of a spawner is due
+ * at `spawnedAtSeconds + firstSpawnSeconds + k * everySeconds`, computed from
+ * the authored interval so it cannot drift. Each wave draws one pattern and
+ * spawns one minion per position, skipping positions past the wave's live cap
+ * or the shared minion cap rather than queueing them.
+ */
+export function updateSpawnWaves(state: SimulationState): void {
+  const { centerTiles } = state.config.arena.shape;
+  for (const owner of [...state.enemies]) {
+    const waves = archetypeOf(state.config, owner.archetypeId).spawnWaves;
+    if (!waves) continue;
+    const fired = (owner.spawnWavesFired ??= waves.map(() => 0));
+    waves.forEach((wave, waveIndex) => {
+      // Defence in depth behind the validator's minimum: an interval below one step
+      // (or one lost to float rounding) must still advance the catch-up.
+      const everySeconds = Math.max(wave.everySeconds, state.config.simulation.fixedStepSeconds);
+      for (;;) {
+        const dueSeconds =
+          owner.spawnedAtSeconds +
+          wave.firstSpawnSeconds +
+          fired[waveIndex] * everySeconds;
+        if (state.elapsedSeconds + dueSeconds * Number.EPSILON * 16 < dueSeconds) return;
+        fired[waveIndex]++;
+        const pattern =
+          wave.patterns[Math.floor(nextUnitRandom(state) * wave.patterns.length)];
+        for (const offset of pattern) {
+          const liveOwned = state.enemies.filter(
+            (enemy) =>
+              enemy.spawnedByEnemyId === owner.id && enemy.archetypeId === wave.archetypeId,
+          ).length;
+          const liveMinions = state.enemies.filter(
+            (enemy) => enemy.spawnedByEnemyId !== null,
+          ).length;
+          if (liveOwned >= wave.maxConcurrent || liveMinions >= state.config.maxConcurrentMinions)
+            break;
+          const minion = createEnemy(
+            state.config,
+            wave.archetypeId,
+            state.nextEnemyId++,
+            state.elapsedSeconds,
+            { x: centerTiles.x + offset.x, y: centerTiles.y + offset.y },
+            { spawnedByEnemyId: owner.id, ownerPositionTiles: owner.positionTiles },
+          );
+          state.enemies.push(minion);
+          resolveEntrySpawns(state, minion, archetypeOf(state.config, wave.archetypeId));
+        }
+      }
+    });
+  }
+}
+
+/**
+ * Removes every enemy whose spawn age has reached its archetype's
+ * `despawnAfterSeconds` (plan V51 DC-V51-5). Age only: no health, death event
+ * or owner-phase change is involved, and shards already fired stay in flight.
+ */
+export function despawnAgedEnemies(state: SimulationState): void {
+  state.enemies = state.enemies.filter((enemy) => {
+    const limit = archetypeOf(state.config, enemy.archetypeId).despawnAfterSeconds;
+    if (limit === undefined) return true;
+    const dueSeconds = enemy.spawnedAtSeconds + limit;
+    return state.elapsedSeconds + dueSeconds * Number.EPSILON * 16 < dueSeconds;
+  });
+}

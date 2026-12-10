@@ -68,7 +68,7 @@ test("real Phaser ticks pursue, fire, register hits and reduce health", async ({
 test("enemy damage numbers appear white above the enemy", async ({
   page,
 }) => {
-  test.setTimeout(240_000); // 360 real Phaser frames of the worm fight are slow
+  test.setTimeout(120_000); // up to 80 inspected frames on a CPU-starved runner
   await page.goto(seededUrl());
   await page.getByRole("button", { name: "Debug", exact: true }).click();
   await page.getByRole("checkbox", { name: "God mode", exact: true }).check();
@@ -131,9 +131,19 @@ test("enemy damage numbers appear white above the enemy", async ({
   // Enemies can die (or others spawn) while numbers fade; keep each enemy's last seen top edge.
   const enemyTopWorldY = new Map<string | number, number>();
   const mostByGroup = new Map<string | number, number>();
-  // Inspect every sixth frame (100 ms): well under the 0.25 s window, so peaks are seen.
-  for (let step = 0; step < 60; step++) {
-    await page.clock.runFor(controlledFrameMilliseconds * 6);
+  // Inspect once per controlled frame (250 ms, one damage window), so every new
+  // number is seen. Stop a few windows after the cap is first reached: those
+  // windows still add numbers, so they prove the cap holds without running the
+  // fight further (60 inspections of 1.5 s each took 78 s on CI).
+  const windowsPastCap = 8;
+  let capReachedAt: number | undefined;
+  // 80 frames (20 s of fight) is five times the 16 a local run needs to reach the cap.
+  for (
+    let step = 0;
+    step < 80 && (capReachedAt === undefined || step < capReachedAt + windowsPastCap);
+    step++
+  ) {
+    await page.clock.runFor(controlledFrameMilliseconds);
     const view = await inspect(page);
     for (const e of view.enemies)
       enemyTopWorldY.set(
@@ -154,6 +164,7 @@ test("enemy damage numbers appear white above the enemy", async ({
     for (const [group, count] of counts) {
       expect(count).toBeLessThanOrEqual(maxPerEntity);
       mostByGroup.set(group, Math.max(mostByGroup.get(group) ?? 0, count));
+      if (count === maxPerEntity) capReachedAt ??= step;
     }
   }
   expect(sawNumber).toBe(true);

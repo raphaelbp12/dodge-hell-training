@@ -99,6 +99,7 @@ export function createPhasePreview(
   let disposed = false;
   let game: Phaser.Game | undefined;
   let scene: PhasePreviewScene | undefined;
+  let hostObserver: ResizeObserver | undefined;
   // Same microtask guard as createEncounter, for StrictMode's double effect.
   queueMicrotask(() => {
     if (disposed) return;
@@ -119,12 +120,21 @@ export function createPhasePreview(
       scene,
       banner: false,
     });
+    // The dossier below changes height per encounter and shrinks the host, and
+    // Phaser's own parent polling leaves the canvas at its first size.
+    hostObserver = new ResizeObserver(() => {
+      if (!game?.isBooted) return;
+      game.scale.getParentBounds();
+      game.scale.refresh();
+    });
+    hostObserver.observe(host);
   });
   return {
     setPhase: (index) => scene?.setPhase(index),
     destroy: () => {
       if (disposed) return;
       disposed = true;
+      hostObserver?.disconnect();
       game?.destroy(true);
       game?.canvas?.remove();
     },

@@ -1,8 +1,10 @@
 import { validateAttackPattern } from "./pattern";
 import type { AuthoredAttackPattern } from "./pattern";
+import type { Vector2 } from "../../models";
 import {
   nonnegativeNumber,
   positiveNumber,
+  readPoint,
   record,
   reject,
   safeCount,
@@ -73,6 +75,17 @@ export type AuthoredAttackMarks = Readonly<{
   stopAfterSeconds?: number;
 }>;
 
+/**
+ * DC-V51-3: every volley fires from the next entry of a cycling list of
+ * arena-relative positions plus discrete seeded jitter: two integer draws in
+ * [-jitterSteps, jitterSteps], each scaled by `jitterTiles / jitterSteps`.
+ */
+export type AuthoredVolleyOrigins = Readonly<{
+  positionsTiles: readonly Vector2[];
+  jitterTiles: number;
+  jitterSteps: number;
+}>;
+
 type AuthoredAttackBase = Readonly<{
   id: string;
   tuningSource: (typeof validTuningSources)[number];
@@ -81,6 +94,8 @@ type AuthoredAttackBase = Readonly<{
   target?: "player";
   /** Spawn-time gate: enabled only when the initial owner distance is strictly greater. */
   minimumOwnerDistanceTiles?: number;
+  /** Fires every volley from a cycling arena-relative origin instead of the enemy's position. */
+  volleyOrigins?: AuthoredVolleyOrigins;
 }>;
 
 /** DC-V47-16: exactly one of a singular projectile and a list of independent choices. */
@@ -262,9 +277,26 @@ export function validateAttack(
             `${path}.minimumOwnerDistanceTiles`,
           ),
         }),
+    ...(attack.volleyOrigins === undefined
+      ? {}
+      : { volleyOrigins: validateVolleyOrigins(attack.volleyOrigins, `${path}.volleyOrigins`) }),
     ...(attack.target === undefined
       ? {}
       : { target: validateAttackTarget(attack.target, `${path}.target`) }),
+  });
+}
+
+function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrigins {
+  const origins = record(value, path);
+  const list = origins.positionsTiles;
+  if (!Array.isArray(list) || list.length === 0)
+    reject(`${path}.positionsTiles`, "must be a nonempty array of points");
+  return Object.freeze({
+    positionsTiles: Object.freeze(
+      list.map((point, index) => readPoint(point, `${path}.positionsTiles[${index}]`)),
+    ),
+    jitterTiles: nonnegativeNumber(origins.jitterTiles, `${path}.jitterTiles`),
+    jitterSteps: safeCount(origins.jitterSteps, `${path}.jitterSteps`),
   });
 }
 

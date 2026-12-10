@@ -37,7 +37,8 @@ import { emptyStudy } from "./studyMigrate";
 
 const MONSTER_IDS = Object.keys(AUTHORED_MONSTER_FILES);
 /** The files another encounter owns load under that encounter's own cap, so they stay out of this one's catalog. */
-const familyOf = (id: string) => (id.startsWith("miasma-") ? "miasma" : id.startsWith("patience-") ? "patience" : "");
+const familyOf = (id: string) =>
+  ["miasma", "patience", "celestial"].find((family) => id.startsWith(`${family}-`)) ?? "";
 const catalogFor = (archetypeId: string) =>
   Object.fromEntries(
     Object.entries(AUTHORED_MONSTER_FILES).filter(([id]) => familyOf(id) === familyOf(archetypeId)),
@@ -54,6 +55,8 @@ function configFor(archetypeId: string) {
       for (const phase of candidate.archetypes[id].phases)
         for (const scope of [phase, ...(phase.subPhases ?? [])])
           for (const spawn of scope.spawns ?? []) fielded.add(spawn.archetypeId);
+    for (const id of fielded)
+      for (const wave of candidate.archetypes[id].spawnWaves ?? []) fielded.add(wave.archetypeId);
     return fielded.has(archetypeId);
   });
   if (!config) throw new Error(`No encounter fields ${archetypeId}`);

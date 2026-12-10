@@ -1,0 +1,61 @@
+{
+  "comment": "Celestial value sheet (docs/celestial-encounter.md v1), section 5: an unkillable, non-blocking portal hazard. Idle for 1 s, damaging (155 HP contact) for 10 steps, fading for 37 steps, then removed at age 107 steps. The contact cooldown of 0.25 s exceeds the damaging window, so a portal hits at most once. The body is the octagon with the area of the 2.2-tile circle measured from video, and that circle is what is drawn.",
+  "drawAs": "ground-hazard",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 2.03,
+    "heightTiles": 2.03
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0.25,
+  "blocksPlayer": false,
+  "despawnAfterSeconds": 1.7833333333333334,
+  "phases": [
+    {
+      "id": "idle",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": 1,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "red",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": []
+    },
+    {
+      "id": "damaging",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": 0.16666666666666666,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "contactDamageHp": 155,
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": []
+    },
+    {
+      "id": "fading",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": 0.6166666666666667,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": []
+    }
+  ]
+}

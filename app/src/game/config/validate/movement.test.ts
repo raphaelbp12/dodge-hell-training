@@ -5,10 +5,29 @@ import { rejection } from "./test-support";
 test.each([
   [{ kind: "move-to-point", target: "player", speedTilesPerSecond: 1 }, "m.target", 'must be "arena-center"'],
   [{ kind: "orbit", radiusTiles: 8, degreesPerSecond: 20, direction: "up", approachSpeedTilesPerSecond: 3 }, "m.direction", 'must be "cw" or "ccw"'],
-  [{ kind: "orbit", radiusTiles: 8, degreesPerSecond: 200, direction: "cw", approachSpeedTilesPerSecond: 3 }, "m", "orbit tangential speed must stay below the Paladin's"],
   [{ kind: "teleport" }, "m.kind", 'must be "chase", "stationary", "move-to-point", "orbit" or "wander"'],
 ] as const)("validateMovement rejects %o at %s", (movement, path, reason) => {
   expect(() => validateMovement(movement, "m")).toThrow(rejection(path, reason));
+});
+
+test("validateMovement accepts an orbit above the Paladin's speed and keeps its authored values", () => {
+  const orbit = { kind: "orbit", radiusTiles: 16, degreesPerSecond: 34.6154, direction: "cw", approachSpeedTilesPerSecond: 3 };
+  expect(validateMovement(orbit, "m")).toEqual(orbit);
+  expect(() => validateMovement({ ...orbit, radiusTiles: 200, degreesPerSecond: 200 }, "m")).not.toThrow();
+});
+
+test.each([
+  ["radiusTiles", 0],
+  ["radiusTiles", Number.NaN],
+  ["degreesPerSecond", 0],
+  ["degreesPerSecond", Number.POSITIVE_INFINITY],
+  ["direction", "up"],
+  ["direction", undefined],
+  ["approachSpeedTilesPerSecond", 0],
+  ["approachSpeedTilesPerSecond", Number.NaN],
+])("validateMovement still rejects an orbit with %s = %s", (field, value) => {
+  const orbit = { kind: "orbit", radiusTiles: 16, degreesPerSecond: 34.6154, direction: "cw", approachSpeedTilesPerSecond: 3 };
+  expect(() => validateMovement({ ...orbit, [field]: value }, "m")).toThrow(`m.${field}`);
 });
 
 test("validateMovement keeps each kind's authored values", () => {
@@ -22,4 +41,27 @@ test("validateMovement keeps each kind's authored values", () => {
     retargetSeconds: 1.5,
     radiusTiles: 4,
   });
+});
+
+const orbitBase = { kind: "orbit", radiusTiles: 16, degreesPerSecond: 34.6154, direction: "cw", approachSpeedTilesPerSecond: 3 };
+
+test("validateMovement keeps an orbit's start delay and initial phase", () => {
+  const authored = { ...orbitBase, startAfterSeconds: 1.5, initialPhaseDegrees: 270 };
+  expect(validateMovement(authored, "m")).toEqual(authored);
+  expect(validateMovement({ ...orbitBase, startAfterSeconds: 0, initialPhaseDegrees: -90 }, "m")).toMatchObject({
+    startAfterSeconds: 0,
+    initialPhaseDegrees: -90,
+  });
+  expect(validateMovement(orbitBase, "m")).toEqual(orbitBase);
+});
+
+test.each([
+  [{ ...orbitBase, startAfterSeconds: -1 }, "m.startAfterSeconds"],
+  [{ ...orbitBase, initialPhaseDegrees: Number.NaN }, "m.initialPhaseDegrees"],
+  [{ ...orbitBase, initialPhaseDegrees: Number.POSITIVE_INFINITY }, "m.initialPhaseDegrees"],
+  [{ kind: "chase", speedTilesPerSecond: 1, initialPhaseDegrees: 5 }, "m.initialPhaseDegrees"],
+  [{ kind: "chase", speedTilesPerSecond: 1, startAfterSeconds: 5 }, "m.startAfterSeconds"],
+  [{ kind: "stationary", initialPhaseDegrees: 5 }, "m.initialPhaseDegrees"],
+])("validateMovement rejects %o at %s", (movement, path) => {
+  expect(() => validateMovement(movement, "m")).toThrow(path);
 });

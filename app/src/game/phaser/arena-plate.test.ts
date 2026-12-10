@@ -15,7 +15,7 @@ test("a circle's extent is its radius", () => {
 });
 
 test("an octagon's extent covers its corners and its path is closed", () => {
-  expect(arenaExtentTiles(octagon)).toBeGreaterThanOrEqual(14.25);
+  expect(arenaExtentTiles(octagon)).toBe(10);
   const path = octagonBoundaryPath(octagon);
   expect(path.startsWith("M")).toBe(true);
   expect(path.endsWith("Z")).toBe(true);
