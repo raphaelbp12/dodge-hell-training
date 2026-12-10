@@ -33,6 +33,7 @@ const APPEARANCE_IDS = new Set(Object.keys(AUTHORED_APPEARANCES.appearances));
 const PROJECTILE_IDS = new Set(Object.keys(AUTHORED_PROJECTILES));
 const MIASMA_CAP = AUTHORED_ENCOUNTER_DATA.encounters["miasma"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 const PATIENCE_CAP = AUTHORED_ENCOUNTER_DATA.encounters["patience"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
+const CELESTIAL_CAP = AUTHORED_ENCOUNTER_DATA.encounters["celestial"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 const MAX_MINIONS = AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 
 const ENEMY_FILES: Record<string, unknown> = Object.fromEntries(
@@ -40,6 +41,10 @@ const ENEMY_FILES: Record<string, unknown> = Object.fromEntries(
     .map(([path, value]) => [/\/enemies\/([a-z0-9-]+)\.json$/.exec(path)?.[1], value] as const)
     .filter((entry): entry is readonly [string, unknown] => entry[0] !== undefined),
 );
+
+/** The encounter family an archetype id belongs to; each family loads under its own minion cap. */
+const familyOf = (id: string): string =>
+  ["miasma-", "patience-", "celestial-"].find((prefix) => id.startsWith(prefix)) ?? "";
 
 type Claim = Readonly<{
   pattern: RegExp;
@@ -74,11 +79,11 @@ const CLAIMS: readonly Claim[] = [
     validate: (_value, path) => {
       const id = /\/([a-z0-9-]+)\.json$/.exec(path)?.[1] ?? "";
       // Each encounter's monsters load under that encounter's own minion cap.
-      const family = id.startsWith("miasma-") ? "miasma-" : id.startsWith("patience-") ? "patience-" : "";
-      const cap = family === "miasma-" ? MIASMA_CAP : family === "patience-" ? PATIENCE_CAP : MAX_MINIONS;
+      const family = familyOf(id);
+      const cap = family === "miasma-" ? MIASMA_CAP : family === "patience-" ? PATIENCE_CAP : family === "celestial-" ? CELESTIAL_CAP : MAX_MINIONS;
       const group = Object.fromEntries(
         Object.entries(ENEMY_FILES).filter(
-          ([key]) => (key.startsWith("miasma-") ? "miasma-" : key.startsWith("patience-") ? "patience-" : "") === family,
+          ([key]) => familyOf(key) === family,
         ),
       );
       const loaded = validateArchetypes({ archetypes: group }, PROJECTILE_IDS, cap);

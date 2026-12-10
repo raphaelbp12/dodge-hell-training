@@ -1,0 +1,304 @@
+{
+  "comment": "Celestial value sheet (docs/celestial-encounter.md v1), sections 3 and 7: the unkillable, harmless, non-blocking primary prism, spawned at (0, -6.5625) on its own orbit ring. Stationary until step 91, then orbits ccw at 81.8182 deg/s from 270 degrees. Three eight-arm rings (large, medium, small) fire together from step 193, then every 24 steps, each from the next of 11 cycling arena-relative origins with 0.25-tile jitter in 0.0625 steps. On entry it spawns the four gunners (offsets are prism-relative: the sheet's absolute position minus (0, -6.5625)) and the portal spawner at the arena centre. Body is an authored placeholder.",
+  "spawnTiles": {
+    "x": 0,
+    "y": -6.5625
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 2.5,
+    "heightTiles": 2.5
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "sole",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 6.5625,
+        "degreesPerSecond": 81.8182,
+        "direction": "ccw",
+        "approachSpeedTilesPerSecond": 3,
+        "startAfterSeconds": 1.5166666666666666,
+        "initialPhaseDegrees": 270
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "ring-large",
+          "projectile": "celestial-prism-large",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "ring",
+            "arms": 8,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 337.5,
+            "clockwiseDegreesPerSecond": 0,
+            "perBurstAdvanceDegrees": -130.909088
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.4,
+            "initialDelaySeconds": 3.216666666666667
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -4,
+                "y": 5.25
+              },
+              {
+                "x": -0.375,
+                "y": 6.5
+              },
+              {
+                "x": 3.625,
+                "y": 5.5
+              },
+              {
+                "x": 6,
+                "y": 2.5
+              },
+              {
+                "x": 6.5,
+                "y": -1.375
+              },
+              {
+                "x": 4.75,
+                "y": -4.75
+              },
+              {
+                "x": 2.375,
+                "y": -6.1875
+              },
+              {
+                "x": -1.4375,
+                "y": -6.25
+              },
+              {
+                "x": -5,
+                "y": -4.25
+              },
+              {
+                "x": -6.5,
+                "y": -0.875
+              },
+              {
+                "x": -6,
+                "y": 3
+              }
+            ],
+            "jitterTiles": 0.25,
+            "jitterSteps": 4
+          }
+        },
+        {
+          "id": "ring-medium",
+          "projectile": "celestial-prism-medium",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "ring",
+            "arms": 8,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 337.5,
+            "clockwiseDegreesPerSecond": 0,
+            "perBurstAdvanceDegrees": -130.909088
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.4,
+            "initialDelaySeconds": 3.216666666666667
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -4,
+                "y": 5.25
+              },
+              {
+                "x": -0.375,
+                "y": 6.5
+              },
+              {
+                "x": 3.625,
+                "y": 5.5
+              },
+              {
+                "x": 6,
+                "y": 2.5
+              },
+              {
+                "x": 6.5,
+                "y": -1.375
+              },
+              {
+                "x": 4.75,
+                "y": -4.75
+              },
+              {
+                "x": 2.375,
+                "y": -6.1875
+              },
+              {
+                "x": -1.4375,
+                "y": -6.25
+              },
+              {
+                "x": -5,
+                "y": -4.25
+              },
+              {
+                "x": -6.5,
+                "y": -0.875
+              },
+              {
+                "x": -6,
+                "y": 3
+              }
+            ],
+            "jitterTiles": 0.25,
+            "jitterSteps": 4
+          }
+        },
+        {
+          "id": "ring-small",
+          "projectile": "celestial-prism-small",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "ring",
+            "arms": 8,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 337.5,
+            "clockwiseDegreesPerSecond": 0,
+            "perBurstAdvanceDegrees": -130.909088
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.4,
+            "initialDelaySeconds": 3.216666666666667
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -4,
+                "y": 5.25
+              },
+              {
+                "x": -0.375,
+                "y": 6.5
+              },
+              {
+                "x": 3.625,
+                "y": 5.5
+              },
+              {
+                "x": 6,
+                "y": 2.5
+              },
+              {
+                "x": 6.5,
+                "y": -1.375
+              },
+              {
+                "x": 4.75,
+                "y": -4.75
+              },
+              {
+                "x": 2.375,
+                "y": -6.1875
+              },
+              {
+                "x": -1.4375,
+                "y": -6.25
+              },
+              {
+                "x": -5,
+                "y": -4.25
+              },
+              {
+                "x": -6.5,
+                "y": -0.875
+              },
+              {
+                "x": -6,
+                "y": 3
+              }
+            ],
+            "jitterTiles": 0.25,
+            "jitterSteps": 4
+          }
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "celestial-gunner",
+          "count": 4,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0.16109,
+                  "y": 22.56169
+                },
+                "orbitPhaseDegrees": 89.4231
+              },
+              {
+                "offsetTiles": {
+                  "x": -15.99919,
+                  "y": 6.72359
+                },
+                "orbitPhaseDegrees": 179.4231
+              },
+              {
+                "offsetTiles": {
+                  "x": -0.16109,
+                  "y": -9.43669
+                },
+                "orbitPhaseDegrees": 269.4231
+              },
+              {
+                "offsetTiles": {
+                  "x": 15.99919,
+                  "y": 6.40141
+                },
+                "orbitPhaseDegrees": 359.4231
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "celestial-spawner",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 6.5625
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

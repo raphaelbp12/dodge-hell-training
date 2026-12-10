@@ -6,6 +6,10 @@ import adolescentYellowBeehemothData from "../data/enemies/adolescent-yellow-bee
 import appearancesData from "../data/projectile-appearances.json";
 import arenaData from "../data/arena.json";
 import blueKillerBeeData from "../data/enemies/blue-killer-bee.json";
+import celestialGunnerData from "../data/enemies/celestial-gunner.json";
+import celestialPortalData from "../data/enemies/celestial-portal.json";
+import celestialPrismData from "../data/enemies/celestial-prism.json";
+import celestialSpawnerData from "../data/enemies/celestial-spawner.json";
 import crystalWormChildHeadData from "../data/enemies/crystal-worm-child-head.json";
 import encounterData from "../data/encounter.json";
 import killerBeeNestBlueData from "../data/enemies/killer-bee-nest-blue.json";
@@ -173,6 +177,10 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "patience-king": patienceKingData,
   "patience-turret": patienceTurretData,
   "patience-shade": patienceShadeData,
+  "celestial-prism": celestialPrismData,
+  "celestial-gunner": celestialGunnerData,
+  "celestial-spawner": celestialSpawnerData,
+  "celestial-portal": celestialPortalData,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(

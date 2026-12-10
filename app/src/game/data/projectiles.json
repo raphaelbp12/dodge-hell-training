@@ -670,6 +670,54 @@
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 36 }
+    },
+    "celestial-prism-large": {
+      "source": "docs/celestial-encounter.md v1",
+      "damageHp": 232.5,
+      "speedTilesPerSecond": 9,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.8, "heightTiles": 0.8 },
+      "appearance": "celestial-prism-large",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 45 }
+    },
+    "celestial-prism-medium": {
+      "source": "docs/celestial-encounter.md v1",
+      "damageHp": 155,
+      "speedTilesPerSecond": 7,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.6, "heightTiles": 0.6 },
+      "appearance": "celestial-prism-medium",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 35 }
+    },
+    "celestial-prism-small": {
+      "source": "docs/celestial-encounter.md v1",
+      "damageHp": 77.5,
+      "speedTilesPerSecond": 5,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "appearance": "celestial-prism-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 25 }
+    },
+    "celestial-gunner": {
+      "source": "docs/celestial-encounter.md v1",
+      "damageHp": 77.5,
+      "speedTilesPerSecond": 4,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.5, "heightTiles": 0.5 },
+      "appearance": "celestial-gunner",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 20 }
     }
   }
 }

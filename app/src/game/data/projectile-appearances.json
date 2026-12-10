@@ -358,6 +358,26 @@
       "template": "patience-chevron",
       "palette": { "A": "#4C29EE", "B": "#3E5DFF", "C": "#000000", "D": "#181653", "E": "#E56DFF" },
       "source": "docs/patience-encounter.md v1, owner-supplied table image (Desperation Void Tendrils projectiles), pixel layout transcribed by hand; no image file shipped"
+    },
+    "celestial-prism-large": {
+      "template": "ball",
+      "palette": { "A": "#5A1F9E", "B": "#8A3FD8", "C": "#B57AF0", "D": "#F0E0FF" },
+      "source": "docs/celestial-encounter.md v1, authored placeholder: a large violet orb"
+    },
+    "celestial-prism-medium": {
+      "template": "ball",
+      "palette": { "A": "#1F5A9E", "B": "#3F8AD8", "C": "#7AB5F0", "D": "#E0F0FF" },
+      "source": "docs/celestial-encounter.md v1, authored placeholder: a medium blue orb"
+    },
+    "celestial-prism-small": {
+      "template": "ball",
+      "palette": { "A": "#1F9E8A", "B": "#3FD8B5", "C": "#7AF0D5", "D": "#E0FFF5" },
+      "source": "docs/celestial-encounter.md v1, authored placeholder: a small teal orb"
+    },
+    "celestial-gunner": {
+      "template": "ball",
+      "palette": { "A": "#9E7A1F", "B": "#D8B53F", "C": "#F0D57A", "D": "#FFF5E0" },
+      "source": "docs/celestial-encounter.md v1, authored placeholder: a gold orb"
     }
   }
 }
