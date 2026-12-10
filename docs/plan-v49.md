@@ -56,8 +56,8 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 146 | Widen Game Zoom Range | pending | none |
+| 146 | Widen Game Zoom Range | complete | none |
 
 ## Phase 146: Widen Game Zoom Range
 
-Status: pending. Dependencies: none. The game zoom limits become 0.05 and 8. [Phase 146 prompt](plan/phase-146.md).
+Status: complete. Dependencies: none. The game zoom limits become 0.05 and 8. [Phase 146 prompt](plan/phase-146.md).

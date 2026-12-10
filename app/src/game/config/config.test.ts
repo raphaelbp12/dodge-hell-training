@@ -632,8 +632,8 @@ test("encodes approved tuning and independent reversal/lifetime values with expl
   expect(ENCOUNTER_CONFIG.camera).toEqual({
     cssPixelsPerTile: 32,
     defaultZoom: 1,
-    minZoom: 0.25,
-    maxZoom: 3,
+    minZoom: 0.05,
+    maxZoom: 8,
     zoomStep: 0.125,
   });
   expect(ENCOUNTER_CONFIG.session).toEqual({
@@ -722,7 +722,7 @@ test("rejects invalid geometry, counts, timings, zoom bounds, version, and pursu
     { ...ENCOUNTER_CONFIG, camera: { ...ENCOUNTER_CONFIG.camera, minZoom: 2 } },
     {
       ...ENCOUNTER_CONFIG,
-      camera: { ...ENCOUNTER_CONFIG.camera, defaultZoom: 4 },
+      camera: { ...ENCOUNTER_CONFIG.camera, defaultZoom: ENCOUNTER_CONFIG.camera.maxZoom + 1 },
     },
     {
       ...ENCOUNTER_CONFIG,

@@ -466,10 +466,34 @@ test("WASD uses world speed and camera stays centered at the arena edge through 
   await page.keyboard.down("p");
   await page.keyboard.up("p");
   expect((await inspect(page)).zoom).toBe(1.125);
-  for (let press = 0; press < 24; press++) await page.keyboard.press("p");
-  await expect.poll(async () => (await inspect(page)).zoom).toBe(3);
-  for (let press = 0; press < 32; press++) await page.keyboard.press("o");
-  await expect.poll(async () => (await inspect(page)).zoom).toBe(0.25);
+  const camera = (await sourceExport(
+    page,
+    "src/game/config/encounter.ts",
+    "ENCOUNTER_CONFIG",
+  )) as { camera: { minZoom: number; maxZoom: number; zoomStep: number } };
+  // From 1.125, step up to the last grid value below max, then verify the
+  // final press clamps exactly at max and a further press changes nothing.
+  const { maxZoom, minZoom, zoomStep } = camera.camera;
+  const upToLimit = Math.ceil((maxZoom - 1.125) / zoomStep);
+  for (let press = 0; press < upToLimit - 1; press++)
+    await page.keyboard.press("p");
+  await expect
+    .poll(async () => (await inspect(page)).zoom)
+    .toBeLessThan(maxZoom);
+  await page.keyboard.press("p");
+  await expect.poll(async () => (await inspect(page)).zoom).toBe(maxZoom);
+  await page.keyboard.press("p");
+  expect((await inspect(page)).zoom).toBe(maxZoom);
+  const downToLimit = Math.ceil((maxZoom - minZoom) / zoomStep);
+  for (let press = 0; press < downToLimit - 1; press++)
+    await page.keyboard.press("o");
+  await expect
+    .poll(async () => (await inspect(page)).zoom)
+    .toBeGreaterThan(minZoom);
+  await page.keyboard.press("o");
+  await expect.poll(async () => (await inspect(page)).zoom).toBe(minZoom);
+  await page.keyboard.press("o");
+  expect((await inspect(page)).zoom).toBe(minZoom);
   await page.keyboard.down("d");
   // The debug preset matches the player to the 1.25-tile head, so the
   // beveled-octagon's right-hand vertex is (0.625, 0.375) and the circular
