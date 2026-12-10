@@ -64,6 +64,7 @@ test.each([
   ["a zero first spawn time", { firstSpawnSeconds: 0 }],
   ["a negative interval", { everySeconds: -1 }],
   ["a zero interval", { everySeconds: 0 }],
+  ["an interval shorter than one 60 Hz step", { everySeconds: 1e-300 }],
   ["no patterns", { patterns: [] }],
   ["an empty pattern", { patterns: [[]] }],
   ["a live cap above the minion cap", { maxConcurrent: 9 }],

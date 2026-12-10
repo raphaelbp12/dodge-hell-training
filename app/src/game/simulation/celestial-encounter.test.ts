@@ -241,11 +241,10 @@ test("the gunners sit on the 16-tile ring at the four sheet phases and orbit cou
   });
 });
 
-// Sheet section 4: gunner orbits begin at time zero. The authored five-decimal spawn coordinates sit 9.6e-7
-// tiles off the ring, beyond the orbit's 1e-9 tolerance, so the first update only approaches the ring and every
-// gunner is one step (0.577 degrees) behind the sheet's phase afterwards. Recorded as a finding in phase 151;
-// kept as test.fails until the user decides how to fix it (plan V22 A10).
-test.fails("the gunners are at the sheet phase minus one orbit step per update from the first update", () => {
+// Sheet section 4: gunner orbits begin at time zero. The spawn coordinates are authored exactly on the 16-tile ring
+// (the sheet's five-decimal digits sit 9.6e-7 tiles off it, beyond the orbit's 1e-9 tolerance), so the first update
+// already orbits and each gunner is one step per update from the sheet phase.
+test("the gunners are at the sheet phase minus one orbit step per update from the first update", () => {
   const state = start();
   tick(state, 10);
   of(state, "celestial-gunner").forEach((gunner, index) => {
@@ -271,22 +270,26 @@ test("every gunner volley fires facing -114, -98, -82, -66 and +90 degrees of it
   const state = start();
   const fresh = gunnerShards(newShards(state, 23 + 12 * 12 + 1));
   expect(fresh).toHaveLength(13 * 20);
-  for (const [, shards] of byStep(fresh)) {
+  for (const [step, shards] of byStep(fresh)) {
     for (let gunner = 0; gunner < 4; gunner++) {
       // A gunner's shots leave from its position at the fire step, so group by that spawn point.
       const mine = shards.filter(
         (s) => Math.abs(angleGap(bearing(s.spawnPositionTiles), bearing(shards[gunner * 5].spawnPositionTiles))) < 1e-9,
       );
       expect(mine).toHaveLength(5);
-      const position = bearing(mine[0].spawnPositionTiles);
-      const facing = position - 90; // counter-clockwise: the bearing decreases, so the tangent leads 90 degrees behind it
+      // Sheet phase minus one orbit step per update (`step` updates have run when step `step` fires), so the
+      // position comes from the sheet, never from the simulation's own bearing.
+      const orbitStep = GUNNER_RATE / 60;
+      const position = GUNNER_PHASES[gunner] - orbitStep * step;
+      expect(angleGap(bearing(mine[0].spawnPositionTiles), position)).toBeLessThan(1e-4);
+      // Facing is the orbit tangent of the last step's chord, which is the tangent at the step's midpoint
+      // (the position bearing plus half an orbit step, counter-clockwise), 90 degrees behind that bearing.
+      const facing = position + orbitStep / 2 - 90;
       const expected = [facing - 114, facing - 98, facing - 82, facing - 66, facing + 90];
       const got = mine.map((s) => bearing(s.velocityTilesPerSecond));
-      // The simulation's bearings sit exactly half an orbit step (GUNNER_RATE / 60 / 2 = 0.288462 deg) from the
-      // spawn-position tangent; the best match per expected bearing is that offset, not a loose 0.6 deg window.
       for (const want of expected) {
         const best = Math.min(...got.map((b) => angleGap(b, want)));
-        expect(Math.abs(best - GUNNER_RATE / 120), `bearing ${want}`).toBeLessThan(1e-5);
+        expect(best, `step ${step} gunner ${gunner} bearing ${want}`).toBeLessThan(1e-4);
       }
     }
   }

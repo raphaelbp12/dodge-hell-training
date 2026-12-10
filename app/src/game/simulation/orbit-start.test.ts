@@ -38,9 +38,12 @@ const ringOffset = (degrees: number) => ({
   y: CENTRE.y + Math.sin((degrees * Math.PI) / 180) * RADIUS - OWNER.y,
 });
 
+/** Spawns sit on the ring, deliberately away from the phase under test, so only a live phase override can place the first step. */
+const spawnBearingOf = (phase: number | undefined, index: number) => (phase === undefined ? 90 * index : phase + 100);
+
 function configWith(movement: MovementSpec, phases: readonly (number | undefined)[]): EncounterConfig {
   const instances = phases.map((phase, index) => ({
-    offsetTiles: ringOffset(phase ?? 90 * index),
+    offsetTiles: ringOffset(spawnBearingOf(phase, index)),
     ...(phase === undefined ? {} : { orbitPhaseDegrees: phase }),
   }));
   const spawn: PhaseSpawnSpec = {
@@ -83,7 +86,7 @@ const bearingDegrees = (enemy: EnemyState) =>
 const wrap = (degrees: number) => ((degrees % 360) + 540) % 360 - 180;
 
 test("an orbit holds its spawn position through step 90 and moves on step 91", () => {
-  const state = start(configWith(orbit({ startAfterSeconds: 91 / 60, initialPhaseDegrees: 270 }), [270]));
+  const state = start(configWith(orbit({ startAfterSeconds: 91 / 60, initialPhaseDegrees: 270 }), [undefined]));
   const spawn = { ...minionsOf(state)[0].positionTiles };
   // Steps are counted from spawn age 0, so steps 0-90 are the first 91 ticks.
   run(state, 91);
@@ -91,29 +94,28 @@ test("an orbit holds its spawn position through step 90 and moves on step 91", (
   run(state, 1);
   const moved = minionsOf(state)[0];
   expect(moved.positionTiles).not.toEqual(spawn);
-  // Exactly one step of orbit from the authored 270-degree phase.
+  // Exactly one step of orbit from the authored 270-degree phase, not from the spawn bearing.
   expect(wrap(bearingDegrees(moved) - 270)).toBeCloseTo(RATE / 60, 6);
   expect(Math.hypot(moved.positionTiles.x - CENTRE.x, moved.positionTiles.y - CENTRE.y)).toBeCloseTo(RADIUS, 9);
 });
 
-test("the authored initial phase is stored at spawn", () => {
+test("the authored initial phase decides the first step even when the spawn is elsewhere on the ring", () => {
   const state = start(configWith(orbit({ initialPhaseDegrees: 270 }), [undefined]));
-  expect(minionsOf(state)[0].movementPhaseRadians).toBeCloseTo((270 * Math.PI) / 180, 12);
+  expect(wrap(bearingDegrees(minionsOf(state)[0]) - 270)).not.toBeCloseTo(0, 0);
+  run(state, 1);
+  expect(wrap(bearingDegrees(minionsOf(state)[0]) - 270)).toBeCloseTo(RATE / 60, 6);
 });
 
 test("per-instance phases replace the archetype phase and give distinct positions", () => {
   const phases = [89.4231, 179.4231, 269.4231, 359.4231];
   const state = start(configWith(orbit({ initialPhaseDegrees: 0 }), phases));
+  run(state, 1);
   const minions = minionsOf(state);
   minions.forEach((minion, index) =>
-    expect(minion.movementPhaseRadians).toBeCloseTo((phases[index] * Math.PI) / 180, 12),
+    expect(wrap(bearingDegrees(minion) - phases[index])).toBeCloseTo(RATE / 60, 4),
   );
   const keys = new Set(minions.map((m) => `${m.positionTiles.x.toFixed(6)},${m.positionTiles.y.toFixed(6)}`));
   expect(keys.size).toBe(4);
-  run(state, 1);
-  minionsOf(state).forEach((minion, index) =>
-    expect(wrap(bearingDegrees(minion) - phases[index])).toBeCloseTo(RATE / 60, 4),
-  );
 });
 
 test("a phase entry keeps the per-instance phase instead of resetting it to zero", () => {
@@ -121,7 +123,8 @@ test("a phase entry keeps the per-instance phase instead of resetting it to zero
   const minion = minionsOf(state)[0];
   minion.movementPhaseRadians = 0;
   enterPhase(state, minion, archetypeOf(state.config, minion.archetypeId), 0);
-  expect(minion.movementPhaseRadians).toBeCloseTo((123 * Math.PI) / 180, 12);
+  run(state, 1);
+  expect(wrap(bearingDegrees(minionsOf(state)[0]) - 123)).toBeCloseTo(RATE / 60, 6);
 });
 
 test("an orbit without either field moves from its first step as before", () => {

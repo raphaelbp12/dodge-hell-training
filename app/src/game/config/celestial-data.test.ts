@@ -160,8 +160,10 @@ test("the prism's only phase spawns the four gunners and the spawner as its mini
   ];
   expect(gunners.placement.instances).toHaveLength(4);
   gunners.placement.instances.forEach((instance, index) => {
-    expect(instance.offsetTiles.x).toBeCloseTo(sheet[index].x, 12);
-    expect(instance.offsetTiles.y + PRISM_ORIGIN_Y).toBeCloseTo(sheet[index].y, 12);
+    // Authored exactly on the ring (16 cos/sin of the sheet phase): within the sheet's five-decimal rounding, and on the ring to 1e-12.
+    expect(Math.abs(instance.offsetTiles.x - sheet[index].x)).toBeLessThan(1e-5);
+    expect(Math.abs(instance.offsetTiles.y + PRISM_ORIGIN_Y - sheet[index].y)).toBeLessThan(1e-5);
+    expect(Math.hypot(instance.offsetTiles.x, instance.offsetTiles.y + PRISM_ORIGIN_Y)).toBeCloseTo(16, 12);
     expect(instance.orbitPhaseDegrees).toBe(sheet[index].phase);
   });
   if (spawner.placement.kind !== "offsets-from-owner") throw new Error("offsets expected");
