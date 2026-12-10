@@ -14,7 +14,9 @@ Use `tuningSource: "encounter-sheet"` and projectile source `docs/celestial-enco
 
 ## 2. Arena And Player
 
-The playable floor is an octagon measured from the reference room's walkable region: a 37-tile flat span whose top edge is about 9 tiles wide, giving a 45-degree corner cut of about 14 tiles along each axis. Its measured area is 1075.75 tiles squared.
+The playable floor is an octagon. The measured walkable region spans 37 tiles across its flats and covers 1075.75 tiles squared; its top edge is stepped at cell resolution, with the narrowest top row about 9 tiles wide and the shape widening in 45-degree steps.
+
+The closest single octagon by area is a 13-tile top edge with a 12-tile 45-degree cut along each axis.
 
 | Item | Value |
 | --- | --- |
@@ -22,7 +24,9 @@ The playable floor is an octagon measured from the reference room's walkable reg
 | Player spawn | `{ x: 0, y: 11.3125 }` |
 | Coordinate origin | the gunners' and prism's orbit centre; the measured floor centre is about 0.125 tile from it, which this approximation ignores |
 
-`cornerSumTiles: 25` reproduces the measured area within 0.5 percent; the measured top edge and staircase make 23 to 25 equivalent at cell resolution, and 25 is the closest single octagon by area. Every authored portal position satisfies `|x| + |y| <= 24`, and the 16-tile gunner orbit with its body stays inside the diagonal faces.
+`cornerSumTiles: 25` gives an area of 1081 tiles squared, 0.49 percent above the measured value; 24 would be 4.2 percent low.
+
+Every authored portal position satisfies `|x| + |y| <= 24`, and the 16-tile gunner orbit with its body stays inside the diagonal faces.
 
 The 60 x 60 room is not the arena.
 
