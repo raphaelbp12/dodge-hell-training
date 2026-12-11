@@ -1108,92 +1108,7 @@ kbd {
   padding: 16px 0 0;
 }
 
-/* ---------- Home ---------- */
-.home {
-  width: min(1280px, 100%);
-  margin: 0 auto;
-  padding: 0 28px 32px;
-}
-.hero {
-  display: grid;
-  grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
-  gap: 32px;
-  min-height: calc(100svh - 57px);
-  padding: 24px 0;
-}
-.heroControls {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  min-width: 0;
-}
-.heroControls p {
-  margin: 0;
-  max-width: 44ch;
-  color: var(--smoke);
-}
-.encounterChoice {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.encounterChoice label {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 8px 12px;
-  text-align: center;
-  font-weight: 600;
-  background: var(--comb);
-  border: 2px solid var(--seam);
-  border-radius: 3px;
-  cursor: pointer;
-}
-.encounterChoice input {
-  appearance: none;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  cursor: pointer;
-}
-.encounterChoice label:has(input:checked) {
-  border-color: var(--accent);
-  background: var(--comb-raised);
-}
-.encounterChoice label:has(input:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.bossName {
-  margin: 8px 0 0;
-  font: 700 clamp(44px, 6vw, 88px) / 1 var(--display);
-  color: var(--accent);
-  overflow-wrap: anywhere;
-}
-.heroStage {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-  min-height: 0;
-}
-.stagePlate {
-  position: relative;
-  flex: 1;
-  min-height: 280px;
-  background: var(--night);
-  border: 1px solid var(--seam);
-  overflow: hidden;
-}
+/* ---------- Home components (layout lives in ui/home/Home.module.css) ---------- */
 .arenaPlate {
   position: absolute;
   inset: 0;
@@ -1206,11 +1121,6 @@ kbd {
 }
 .previewHost canvas {
   display: block;
-}
-.previewCaption {
-  margin: -4px 0 0;
-  color: var(--smoke);
-  font-size: 13px;
 }
 .dossier {
   padding: 12px 16px;
@@ -1236,34 +1146,9 @@ kbd {
   list-style: none;
   font-size: 15px;
 }
-.record,
-.preset {
-  padding: 20px 0;
-  border-top: 1px solid var(--seam);
-}
-.record h2,
-.preset h2,
 .changelog h2 {
   font-size: 20px;
   margin: 0 0 8px;
-}
-.preset {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  align-items: center;
-}
-.preset h2 {
-  margin: 0;
-}
-.preset ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--smoke);
 }
 .changelog {
   padding: 24px 0;
@@ -1299,33 +1184,4 @@ kbd {
 .footer .build {
   margin-top: 8px;
   font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 900px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-    gap: 20px;
-  }
-  .heroStage {
-    order: -1;
-  }
-  .stagePlate {
-    flex: none;
-    aspect-ratio: 1;
-    max-height: 60svh;
-    min-height: 0;
-    width: 100%;
-  }
-}
-@media (max-width: 600px) {
-  .home {
-    padding: 0 16px 24px;
-  }
-}
-
-.loadReplay {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
 }
