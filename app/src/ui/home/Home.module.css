@@ -317,6 +317,9 @@
   background: color-mix(in srgb, var(--comb) 85%, transparent);
   border: 1px solid var(--seam);
 }
+.medalPanel {
+  grid-column: 1 / -1;
+}
 .panel h2 {
   margin: 2px 0 12px;
   font: 700 32px / 1 var(--display);
