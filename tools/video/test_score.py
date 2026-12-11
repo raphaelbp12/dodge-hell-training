@@ -1,9 +1,9 @@
 import unittest
 from collections import Counter
 
-from score import answer_key, score
+from score import REPOSITORY, answer_key, score
 
-PHASE_3 = (340.833, 358.833)
+PHASE_3 = (REPOSITORY / "docs" / "killer-bee-queen-study-TFclwuPtC94.json", 340.833, 358.833)
 
 
 def events(count, family="ball", gap=1.0):

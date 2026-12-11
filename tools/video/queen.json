@@ -1,6 +1,9 @@
 {
   "video": "local/videos/queen.mp4",
   "sourceUrl": "https://www.youtube.com/watch?v=TFclwuPtC94",
+  "study": "../../docs/killer-bee-queen-study-TFclwuPtC94.json",
+  "encounter": "killer-bee-queen",
+  "sprites": "local/sprites/queen",
   "startSeconds": 301.0,
   "endSeconds": 565.7,
   "playArea": [0, 0, 1040, 720],
@@ -8,6 +11,7 @@
   "playerAnchor": [520, 445],
   "healthText": [835, 25, 150, 33],
   "pixelsPerTile": 35.1,
+  "enemySprites": ["killer-bee-queen", "red-killer-bee", "blue-killer-bee", "yellow-killer-bee", "small-worker-bee"],
   "spriteSets": [
     {
       "startSeconds": 340.833,

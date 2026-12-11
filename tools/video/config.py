@@ -33,8 +33,16 @@ class Config:
     health_text: Rect
     pixels_per_tile: float | None
     info: VideoInfo
+    # The encounter's sprite images: one folder per encounter, so encounters never share sprites.
+    sprites: Path
     # (start, end, sprite names): a person who watched the footage lists the sprites a phase can show.
     sprite_sets: tuple[tuple[float, float, tuple[str, ...]], ...] = ()
+    # Sprites of enemies, not bullets: they are followed apart from the bullets (plan V52 step 153.3).
+    enemy_sprites: tuple[str, ...] = ()
+    # The hand-tagged study of this video, or None: `score` and the study's phase bands need it.
+    study: Path | None = None
+    # The encounter's key in the game's encounter.json, or None for an encounter the game does not have yet.
+    encounter: str | None = None
 
     def sprites_at(self, seconds: float) -> tuple[str, ...] | None:
         """The sprites to search for at this video time, or None for every sprite."""
@@ -107,6 +115,12 @@ def load_config(path: Path, probe=probe_video) -> Config:
         anchor = _numbers(data["playerAnchor"], 2, "playerAnchor")
         if not (0 <= anchor[0] < info.width and 0 <= anchor[1] < info.height):
             raise ConfigError(f"playerAnchor: {anchor} is outside the {info.width} x {info.height} frame")
+        study = path.parent / data["study"] if data.get("study") else None
+        if study and not study.is_file():
+            raise ConfigError(f"study: file not found: {study}")
+        sprites = path.parent / data["sprites"]
+        if not sprites.is_dir():
+            raise ConfigError(f"sprites: folder not found: {sprites}")
         scale = data["pixelsPerTile"]
         if scale is not None and _numbers([scale], 1, "pixelsPerTile")[0] <= 0:
             raise ConfigError(f"pixelsPerTile: {scale} is not positive")
@@ -121,7 +135,11 @@ def load_config(path: Path, probe=probe_video) -> Config:
             health_text=_rect(data["healthText"], "healthText", info),
             pixels_per_tile=scale,
             info=info,
+            sprites=sprites,
             sprite_sets=_sprite_sets(data.get("spriteSets", [])),
+            enemy_sprites=tuple(data.get("enemySprites", [])),
+            study=study,
+            encounter=data.get("encounter"),
         )
     except KeyError as missing:
         raise ConfigError(f"{missing.args[0]}: field is missing") from None
