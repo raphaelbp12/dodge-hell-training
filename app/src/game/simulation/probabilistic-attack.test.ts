@@ -6,9 +6,8 @@ import { nextSeed, unitFromSeed } from "./random";
 import { advanceSimulation, createSimulation } from "./simulation";
 import type { SimulationState } from "./state";
 import { cadenced } from "./test-support";
+import { IDLE_INPUT as idle, STEP_SECONDS as step } from "./test-support";
 
-const idle = { north: false, south: false, east: false, west: false };
-const step = SWARM_CONFIG.simulation.fixedStepSeconds;
 const PRIMARY = primaryArchetype(SWARM_CONFIG);
 const BASE = cadenced(PRIMARY.phases[0].attacks[0]);
 const SHARD = SWARM_CONFIG.projectiles[BASE.projectileId];

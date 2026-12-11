@@ -5,6 +5,8 @@ import {
   inspect,
   installControlledClock,
   launch,
+  ONE_STEP_MILLISECONDS,
+  startFromHome,
   seededUrl,
   stepUntil,
   waitAnimationFrames,
@@ -56,10 +58,7 @@ test("H is ignored while paused", async ({ page }) => {
 });
 
 test("H hides the condition chips as well as the hit zone and counter", async ({ page }) => {
-  await page.goto(seededUrl());
-  await page.getByRole("radio", { name: patience.displayName }).check();
-  await page.getByRole("button", { name: "Start", exact: true }).click();
-  await finishCountdown(page);
+  await startFromHome(page, patience.displayName);
   await expect
     .poll(async () => (await inspect(page)).drawn.conditionChips)
     .toBe(patience.permanentConditions.length);
@@ -74,10 +73,7 @@ test("H hides the condition chips as well as the hit zone and counter", async ({
 test("one H press hides the hit zone, chips and time counter together and a second shows them", async ({
   page,
 }) => {
-  await page.goto(seededUrl());
-  await page.getByRole("radio", { name: patience.displayName }).check();
-  await page.getByRole("button", { name: "Start", exact: true }).click();
-  await finishCountdown(page);
+  await startFromHome(page, patience.displayName);
   const canvas = await page.getByLabel("Encounter").boundingBox();
   await page.mouse.move(canvas!.x + canvas!.width * 0.75, canvas!.y + canvas!.height * 0.5);
   const shown = async () => {
@@ -160,7 +156,7 @@ test("simulation state is identical with the overlays shown and hidden for the s
   const hiddenPage = await hiddenContext.newPage();
   await startAimedRun(shownPage, false);
   await startAimedRun(hiddenPage, true);
-  const frame = 1000 / 60; // one 60 Hz frame per step
+  const frame = ONE_STEP_MILLISECONDS;
   const elapsedOf = async (page: Page) => (await inspect(page)).elapsedSeconds;
   // Frame timing in a real browser makes the two runs land on neighbouring simulation
   // steps, so advance whichever run is behind until both sit on the same elapsed time.

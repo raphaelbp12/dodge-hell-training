@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, matchesGlob } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isMain } from "./is-main.mjs";
 import { MUTATE_GLOBS } from "../stryker.config.mjs";
 
 const SIBLING_TEST = /\.(property\.)?test\.ts$/;
@@ -205,7 +206,7 @@ function changedLinesAgainst(base, files) {
 
 const lineCountOf = (file) => readFileSync(file, "utf8").split("\n").length - 1;
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const base = baseRef();
   const named = requestedFiles(process.argv.slice(2));
   const files = named ?? selectMutatedFiles(changedFilesAgainst(base));

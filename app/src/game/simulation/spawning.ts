@@ -1,10 +1,11 @@
 import type { Arena, EnemyState, Vector2 } from "../models";
-import { fullTurnRadians, nextUnitRandom } from "./state";
+import { fullTurnRadians, nextUnitRandom, pickRandom } from "./state";
 import type { SimulationState } from "./state";
 import type { SpawnRule } from "../config/encounter/types";
 import { archetypeOf } from "../config/encounter/lookup";
 import { constrainBodyToArena, pointOnRing } from "./geometry";
-import { createEnemy } from "./enemies";
+import { createEnemy, liveMinionCount } from "./enemies";
+import { roundingToleranceSeconds } from "./float-tolerance";
 import { resolveEntrySpawns } from "./phases";
 
 /**
@@ -86,9 +87,7 @@ export function updateSpawns(state: SimulationState): void {
   if (everySeconds === null) return;
   const toleranceSeconds =
     // Stryker disable next-line MethodExpression: equivalent: elapsed and due differ by less than 16 ulp when the tolerance decides, so max and min give the same tolerance to within a float step no time can represent; any larger gap decides the comparison alone.
-    Math.max(state.elapsedSeconds, state.nextSpawnSeconds) *
-    Number.EPSILON *
-    16;
+    roundingToleranceSeconds(Math.max(state.elapsedSeconds, state.nextSpawnSeconds));
   while (state.elapsedSeconds + toleranceSeconds >= state.nextSpawnSeconds) {
     spawnEnemy(state);
     state.nextSpawnSeconds += everySeconds;
@@ -117,19 +116,18 @@ export function updateSpawnWaves(state: SimulationState): void {
           owner.spawnedAtSeconds +
           wave.firstSpawnSeconds +
           fired[waveIndex] * everySeconds;
-        if (state.elapsedSeconds + dueSeconds * Number.EPSILON * 16 < dueSeconds) return;
+        if (state.elapsedSeconds + roundingToleranceSeconds(dueSeconds) < dueSeconds) return;
         fired[waveIndex]++;
-        const pattern =
-          wave.patterns[Math.floor(nextUnitRandom(state) * wave.patterns.length)];
+        const pattern = pickRandom(state, wave.patterns);
         for (const offset of pattern) {
           const liveOwned = state.enemies.filter(
             (enemy) =>
               enemy.spawnedByEnemyId === owner.id && enemy.archetypeId === wave.archetypeId,
           ).length;
-          const liveMinions = state.enemies.filter(
-            (enemy) => enemy.spawnedByEnemyId !== null,
-          ).length;
-          if (liveOwned >= wave.maxConcurrent || liveMinions >= state.config.maxConcurrentMinions)
+          if (
+            liveOwned >= wave.maxConcurrent ||
+            liveMinionCount(state) >= state.config.maxConcurrentMinions
+          )
             break;
           const minion = createEnemy(
             state.config,
@@ -157,6 +155,6 @@ export function despawnAgedEnemies(state: SimulationState): void {
     const limit = archetypeOf(state.config, enemy.archetypeId).despawnAfterSeconds;
     if (limit === undefined) return true;
     const dueSeconds = enemy.spawnedAtSeconds + limit;
-    return state.elapsedSeconds + dueSeconds * Number.EPSILON * 16 < dueSeconds;
+    return state.elapsedSeconds + roundingToleranceSeconds(dueSeconds) < dueSeconds;
   });
 }

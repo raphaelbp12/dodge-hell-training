@@ -1,4 +1,4 @@
-import type { SimulationInput } from "../models";
+import type { SimulationInput, Vector2 } from "../models";
 
 /**
  * Pure view-relative movement mapping (plan V28, D-28-1, D-28-2): no Phaser,
@@ -12,7 +12,7 @@ import type { SimulationInput } from "../models";
  * the vector is unchanged; length is preserved.
  */
 export function cameraRelativeMovement(
-  screenVector: { x: number; y: number },
+  screenVector: Vector2,
   angleRadians: number,
 ): { x: number; y: number } {
   if (angleRadians === 0) return { x: screenVector.x, y: screenVector.y };

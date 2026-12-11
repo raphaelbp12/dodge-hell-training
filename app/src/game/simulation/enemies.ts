@@ -3,8 +3,16 @@ import type { EncounterConfig } from "../config/encounter/types";
 import type { AttackSpec, MovementSpec } from "../config/encounter/types";
 import type { EnemyState, Vector2 } from "../models";
 import { archetypeOf } from "../config/encounter/lookup";
-import { convexPartsBoundingRadiusTiles } from "./geometry";
+import { convexPartsBoundingRadiusTiles, distanceBetween } from "./geometry";
 import { createAttackClocks } from "./phase-queries";
+import type { SimulationState } from "./state";
+
+/** Count of live enemies spawned by another enemy (minions). */
+export function liveMinionCount(state: SimulationState): number {
+  let count = 0;
+  for (const enemy of state.enemies) if (enemy.spawnedByEnemyId !== null) count++;
+  return count;
+}
 
 /** Broadphase bound: player body plus the largest compound body across the projectile catalog. */
 export function boundingRadiusTiles(config: EncounterConfig): number {
@@ -67,7 +75,7 @@ export function createEnemy(
   const ownerDistanceTiles =
     owner === undefined
       ? undefined
-      : Math.hypot(spawnPositionTiles.x - owner.x, spawnPositionTiles.y - owner.y);
+      : distanceBetween(spawnPositionTiles, owner);
   const instanceDelay = options.initialAttackDelaySeconds;
   const instanceOrbitPhase = options.orbitPhaseDegrees;
   const movement = subPhase?.movement ?? phase.movement;
@@ -76,7 +84,7 @@ export function createEnemy(
     archetypeId,
     positionTiles: spawnPositionTiles,
     spawnHomeTiles: { ...spawnPositionTiles },
-    headingRadians: ((archetype.initialHeadingDegrees ?? 0) * Math.PI) / 180,
+    headingRadians: degreesToRadians(archetype.initialHeadingDegrees ?? 0),
     spawnedAtSeconds,
     attackClocks,
     nextContactEligibleSeconds: spawnedAtSeconds,

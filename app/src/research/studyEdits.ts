@@ -4,7 +4,9 @@
  * a sentence the route can show.
  */
 import type { CadencedAuthoredAttack } from "../game/config/data";
+import { fail, ok, type Result } from "./result";
 import {
+  byTime,
   nextSegmentId,
   type AttackTrack,
   type Boundary,
@@ -14,22 +16,13 @@ import {
   type StudyV6,
 } from "./study";
 
-export type EditResult<T> =
-  | Readonly<{ ok: true; value: T }>
-  | Readonly<{ ok: false; error: string }>;
-
-const ok = (value: StudyV6): EditResult<StudyV6> => ({ ok: true, value });
-const fail = (error: string): EditResult<StudyV6> => ({ ok: false, error });
+export type EditResult<T> = Result<T>;
 
 function isTime(seconds: number): boolean {
   return Number.isFinite(seconds) && seconds >= 0;
 }
 
 const NOT_A_TIME = "A time must be a finite number of seconds, zero or more.";
-
-function byTime<T extends Readonly<{ timeSeconds: number }>>(list: readonly T[]): T[] {
-  return [...list].sort((first, second) => first.timeSeconds - second.timeSeconds);
-}
 
 /** The index of the latest boundary at or before `timeSeconds`, or -1. */
 function latestBoundaryIndex(boundaries: readonly Boundary[], timeSeconds: number): number {
@@ -49,7 +42,11 @@ function withTrack(
   if (index < 0) return fail(`No attack track is named ${trackId}.`);
   const next = update(study.tracks[index]);
   if (typeof next === "string") return fail(next);
-  return ok({ ...study, tracks: study.tracks.map((track, at) => (at === index ? next : track)) });
+  return ok({ ...study, tracks: replaceAt(study.tracks, index, () => next) });
+}
+
+function replaceAt<T>(list: readonly T[], index: number, update: (item: T) => T): T[] {
+  return list.map((item, at) => (at === index ? update(item) : item));
 }
 
 function hasTrack(study: StudyV6, trackId: string): boolean {
@@ -87,9 +84,7 @@ export function setBoundarySegment(
   if (segmentId.trim().length === 0) return fail("A boundary must name a segment.");
   return ok({
     ...study,
-    boundaries: study.boundaries.map((boundary, at) =>
-      at === index ? { ...boundary, segmentId } : boundary,
-    ),
+    boundaries: replaceAt(study.boundaries, index, (boundary) => ({ ...boundary, segmentId })),
   });
 }
 
@@ -108,9 +103,10 @@ export function setTelegraphEnd(study: StudyV6, timeSeconds: number): EditResult
     return fail("A telegraph must end after its boundary; step forward at least one frame.");
   return ok({
     ...study,
-    boundaries: study.boundaries.map((entry, at) =>
-      at === index ? { ...entry, telegraphEndSeconds: timeSeconds } : entry,
-    ),
+    boundaries: replaceAt(study.boundaries, index, (entry) => ({
+      ...entry,
+      telegraphEndSeconds: timeSeconds,
+    })),
   });
 }
 
@@ -123,9 +119,10 @@ export function toggleInvulnerable(study: StudyV6, timeSeconds: number): EditRes
       return fail("An invulnerable span must end after it starts; step forward at least one frame.");
     return ok({
       ...study,
-      statusSpans: study.statusSpans.map((span, at) =>
-        at === open ? { ...span, outSeconds: timeSeconds } : span,
-      ),
+      statusSpans: replaceAt(study.statusSpans, open, (span) => ({
+        ...span,
+        outSeconds: timeSeconds,
+      })),
     });
   }
   const spans = [

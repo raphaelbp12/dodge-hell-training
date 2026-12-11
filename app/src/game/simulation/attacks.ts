@@ -6,14 +6,15 @@ import type {
   ProjectileSpec,
 } from "../config/encounter/types";
 import type { AttackClockState, EnemyState, Vector2 } from "../models";
-import { nextUnitRandom } from "./state";
+import { nextUnitRandom, pickRandom } from "./state";
 import type { SimulationState } from "./state";
 import { activeAttacks } from "./phase-queries";
 import { archetypeOf, projectileOf } from "../config/encounter/lookup";
 import { createBomb } from "./bombs";
+import { roundingToleranceSeconds } from "./float-tolerance";
 import { createShard } from "./projectiles";
 import { markedVolleysBetween } from "./marks";
-import { steppedShortenSeconds } from "./step-ramp";
+import { cooldownShortenSeconds } from "./step-ramp";
 import {
   resolveBearings,
   ringPhaseRadiansAt,
@@ -102,7 +103,7 @@ function updateAttackClock(
     shotIndex * shotIntervalSeconds;
   const shotToleranceSeconds =
     // Stryker disable next-line MethodExpression: equivalent: elapsed and due differ by less than 16 ulp when the tolerance decides, so max and min give the same tolerance to within a float step no time can represent; any larger gap decides the comparison alone.
-    Math.max(state.elapsedSeconds, nextShotSeconds) * Number.EPSILON * 16;
+    roundingToleranceSeconds(Math.max(state.elapsedSeconds, nextShotSeconds));
   if (state.elapsedSeconds + shotToleranceSeconds < nextShotSeconds) return;
   fireVolley(state, enemy, attack, clock, shotIndex, groupIndex);
 }
@@ -124,9 +125,9 @@ function fireVariableCadence(
   clock.nextShotSeconds ??= clock.epochSeconds + clock.initialDelaySeconds;
   const dueSeconds = clock.nextShotSeconds;
   // Stryker disable next-line MethodExpression: equivalent: elapsed and due differ by less than 16 ulp when the tolerance decides, so max and min give the same tolerance to within a float step no time can represent; any larger gap decides the comparison alone.
-  const toleranceSeconds = Math.max(state.elapsedSeconds, dueSeconds) * Number.EPSILON * 16;
+  const toleranceSeconds = roundingToleranceSeconds(Math.max(state.elapsedSeconds, dueSeconds));
   if (state.elapsedSeconds + toleranceSeconds < dueSeconds) return;
-  const { shotsPerBurst, shotIntervalSeconds, cooldownChoicesSeconds, cooldownRamp } = cadence;
+  const { shotsPerBurst, shotIntervalSeconds, cooldownChoicesSeconds } = cadence;
   const volleysSinceEpoch = clock.volleysFired - clock.volleysAtEpoch;
   const shotIndex = volleysSinceEpoch % shotsPerBurst;
   fireVolley(state, enemy, attack, clock, shotIndex, Math.floor(volleysSinceEpoch / shotsPerBurst));
@@ -137,18 +138,8 @@ function fireVariableCadence(
   const cooldownSeconds =
     cooldownChoicesSeconds === undefined
       ? (cadence.cooldownAfterLastShotSeconds ?? 0)
-      : cooldownChoicesSeconds[Math.floor(nextUnitRandom(state) * cooldownChoicesSeconds.length)];
-  const { cooldownStepRamp } = cadence;
-  const shortenSeconds =
-    cooldownStepRamp !== undefined
-      ? steppedShortenSeconds(cooldownStepRamp, dueSeconds - clock.epochSeconds)
-      : cooldownRamp === undefined
-        ? 0
-        : Math.min(
-            cooldownRamp.maxShortenSeconds,
-            cooldownRamp.shortenSecondsPerSecond *
-              Math.max(0, dueSeconds - clock.epochSeconds - cooldownRamp.startSeconds),
-          );
+      : pickRandom(state, cooldownChoicesSeconds);
+  const shortenSeconds = cooldownShortenSeconds(cadence, dueSeconds - clock.epochSeconds);
   clock.nextShotSeconds = dueSeconds + cooldownSeconds - shortenSeconds;
 }
 
@@ -178,7 +169,7 @@ function fireMarkedVolleys(
 /** True once `dueSeconds` has been reached, within the float tolerance every cadence uses. */
 function isDue(state: SimulationState, dueSeconds: number): boolean {
   // Stryker disable next-line MethodExpression: equivalent: elapsed and due differ by less than 16 ulp when the tolerance decides, so max and min give the same tolerance to within a float step no time can represent; any larger gap decides the comparison alone.
-  const toleranceSeconds = Math.max(state.elapsedSeconds, dueSeconds) * Number.EPSILON * 16;
+  const toleranceSeconds = roundingToleranceSeconds(Math.max(state.elapsedSeconds, dueSeconds));
   return state.elapsedSeconds + toleranceSeconds >= dueSeconds;
 }
 
@@ -224,11 +215,11 @@ function emitSelected(
   const projectileId =
     projectileChoiceIds === undefined
       ? attack.projectileId
-      : projectileChoiceIds[Math.floor(nextUnitRandom(state) * projectileChoiceIds.length)];
+      : pickRandom(state, projectileChoiceIds);
   const speedTilesPerSecond =
     speedChoicesTilesPerSecond === undefined
       ? undefined
-      : speedChoicesTilesPerSecond[Math.floor(nextUnitRandom(state) * speedChoicesTilesPerSecond.length)];
+      : pickRandom(state, speedChoicesTilesPerSecond);
   fireVolley(state, enemy, attack, clock, 0, clock.volleysFired, {
     projectile: projectileOf(state.config, projectileId),
     speedTilesPerSecond,
@@ -280,10 +271,7 @@ function fireVolley(
   const { pattern } =
     attack.pattern.kind === "one-of"
       ? {
-          pattern:
-            attack.pattern.patterns[
-              Math.floor(nextUnitRandom(state) * attack.pattern.patterns.length)
-            ],
+          pattern: pickRandom(state, attack.pattern.patterns),
         }
       : attack;
   // A volley draws one unit-random value per final scatter shot (a top-level

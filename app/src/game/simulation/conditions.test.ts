@@ -17,8 +17,8 @@ import {
   convexBodyFitsCircle,
   transformBodyVertices,
 } from "./geometry";
+import { IDLE_INPUT as idle } from "./test-support";
 
-const idle = { north: false, south: false, east: false, west: false } as const;
 const stepSeconds = 1 / 60;
 
 test("a fresh player initialises every condition to zero", () => {

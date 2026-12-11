@@ -13,7 +13,6 @@ import {
   type OneOfPattern,
   type AttackSpec,
   type EncounterConfig,
-  type PhaseSpec,
   type ProjectileSpec,
   type ScatterPattern,
   type SpreadPattern,
@@ -21,6 +20,9 @@ import {
 import { EXPORT_ATTACK_ID_SUFFIX, EXPORT_TUNING_SOURCE, slugOf } from "./exportAttack";
 import { attackFieldsOf } from "./taggingOptions";
 import {
+  attacksOfPhase,
+  byTime,
+  phaseOfSegmentId,
   segmentsOfMonster,
   type AttackTrack,
   type Boundary,
@@ -225,13 +227,6 @@ type MatchProblem = "no-attack" | "needs-bearing" | "needs-cone" | "legacy-volle
 type Resolved =
   | Readonly<{ ok: true; match: TagMatch; borrowedFromPhaseIndex?: number }>
   | Readonly<{ ok: false; reason: MatchProblem }>;
-
-function attacksOfPhase(phase: PhaseSpec): readonly AttackSpec[] {
-  return [
-    ...phase.attacks,
-    ...(phase.subPhases ?? []).flatMap((subPhase) => subPhase.attacks),
-  ];
-}
 
 /**
  * M03/M04, extended for bombs by S10. A bullet tag matches the first attack of
@@ -515,7 +510,7 @@ export function studyV5FromLegacy(
   );
   const phaseOfBoundary = (boundary: Boundary) =>
     segments.find((segment) => segment.id === boundary.segmentId)?.ref.phaseId ??
-    boundary.segmentId.split("/")[0];
+    phaseOfSegmentId(boundary.segmentId);
   const tagged = [...new Set(legacy.tags.map((tag) => tag.phaseIndex))].sort((a, b) => a - b);
   for (const phaseIndex of tagged) {
     const phase = archetype.phases[phaseIndex];
@@ -542,7 +537,7 @@ export function studyV5FromLegacy(
     noticeOf: (count: number) => string,
     savedAttack?: SavedAttack,
   ): void => {
-    const sorted = [...group].sort((first, second) => first.timeSeconds - second.timeSeconds);
+    const sorted = byTime(group);
     const built = sorted[0] && attackOfTag(sorted[0], config, archetypeId, id, savedAttack);
     if (!built) {
       if (sorted.length > 0) {

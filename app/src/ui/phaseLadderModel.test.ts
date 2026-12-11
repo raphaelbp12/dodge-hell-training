@@ -1,5 +1,11 @@
 import { expect, test } from "vitest";
-import { ladderRowState, splitPhaseLabel, subPhaseWords } from "./phaseLadderModel";
+import { ENCOUNTER_CONFIG } from "../game/config/encounter";
+import {
+  ladderPhasesOf,
+  ladderRowState,
+  splitPhaseLabel,
+  subPhaseWords,
+} from "./phaseLadderModel";
 
 test("ladder rows follow the current phase in a full fight", () => {
   expect(ladderRowState(0, 2, null)).toBe("done");
@@ -28,4 +34,11 @@ test("splits a phase label into number and name", () => {
 test("capitalises sub-phase ids", () => {
   expect(subPhaseWords("circle-room")).toBe("Circle Room");
   expect(subPhaseWords("red")).toBe("Red");
+});
+
+test("ladderPhasesOf lists every phase with label and colour", () => {
+  const phases = ladderPhasesOf(ENCOUNTER_CONFIG);
+  expect(phases.map((phase) => phase.index)).toEqual(phases.map((_, i) => i));
+  expect(phases[0].label).toMatch(/^Phase 1/);
+  expect(phases[0].telegraphColor).toBeDefined();
 });

@@ -14,9 +14,9 @@ import { previewAt, previewVolleysOf, projectilesOfVolley } from "./draftPreview
 import { scatterDrawsFor } from "./previewModel";
 import type { AttackTrack, Mark, SegmentWindow, StudyV6 } from "./study";
 import { trackMarksOf } from "./trackMarks";
+import { IDLE_INPUT as IDLE } from "../game/simulation/test-support";
 
 const queen = encounterConfigOf("killer-bee-queen");
-const IDLE = { north: false, south: false, east: false, west: false };
 const bullet = Object.keys(queen.projectiles).find(
   (id) => queen.projectiles[id].appearance && queen.projectiles[id].type === "bullet",
 )!;

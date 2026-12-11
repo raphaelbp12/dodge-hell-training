@@ -1,9 +1,9 @@
+import type { ReactNode } from "react";
+import { formatSeconds } from "./formatUnits";
 import { HelpMark } from "./HelpMark";
 import * as help from "./helpText";
 import type { ParityReport, ValueChange } from "./parity";
 import styles from "./TaggerRoute.module.css";
-
-const seconds = (value: number) => `${value.toFixed(3)} s`;
 
 const FIELD_NAMES: Readonly<Record<ValueChange["field"], string>> = {
   telegraphSeconds: "telegraph",
@@ -12,7 +12,32 @@ const FIELD_NAMES: Readonly<Record<ValueChange["field"], string>> = {
   exitAfterSeconds: "exit after",
 };
 
-const valueText = (value: number | null) => (value === null ? "none" : seconds(value));
+const valueText = (value: number | null) => (value === null ? "none" : formatSeconds(value));
+
+function ListSection<T>({
+  title,
+  empty,
+  label,
+  items,
+  render,
+}: Readonly<{
+  title: string;
+  empty: string;
+  label: string;
+  items: readonly T[];
+  render: (item: T) => ReactNode;
+}>) {
+  return (
+    <>
+      <h4>{title}</h4>
+      {items.length === 0 ? (
+        <p className={styles.note}>{empty}</p>
+      ) : (
+        <ul aria-label={label}>{items.map(render)}</ul>
+      )}
+    </>
+  );
+}
 
 /**
  * Plan V23 Q19: the read-only parity panel in the Reconcile step. It lists
@@ -26,7 +51,7 @@ export function ParityPanel({
 }: Readonly<{ report: ParityReport | null; onSeek: (seconds: number) => void }>) {
   const seek = (time: number) => (
     <button type="button" onClick={() => onSeek(time)}>
-      {seconds(time)}
+      {formatSeconds(time)}
     </button>
   );
   return (
@@ -38,61 +63,57 @@ export function ParityPanel({
         <p className={styles.note}>The export has an error, so parity cannot be checked.</p>
       ) : (
         <>
-          <h4>The game fires the marks</h4>
-          {report.tracks.length === 0 ? (
-            <p className={styles.note}>No track is exported yet.</p>
-          ) : (
-            <ul aria-label="Track parity">
-              {report.tracks.map((track) => (
-                <li key={track.trackId}>
-                  {track.segmentId} {track.trackId}:{" "}
-                  {track.firstMismatchSeconds === null ? (
-                    "matches"
-                  ) : (
-                    <>differs first at {seek(track.firstMismatchSeconds)}</>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-          <h4>Dropped tracks</h4>
-          {report.dropped.length === 0 ? (
-            <p className={styles.note}>No track is dropped.</p>
-          ) : (
-            <ul aria-label="Dropped tracks">
-              {report.dropped.map((track) => (
-                <li key={track.trackId}>
-                  {track.segmentId} {track.trackId}: no volley mark in its first window
-                </li>
-              ))}
-            </ul>
-          )}
-          <h4>Changed segment values</h4>
-          {report.valueChanges.length === 0 ? (
-            <p className={styles.note}>No segment value changes.</p>
-          ) : (
-            <ul aria-label="Changed segment values">
-              {report.valueChanges.map((change) => (
-                <li key={`${change.segmentId}-${change.field}`}>
-                  {change.segmentId} {FIELD_NAMES[change.field]}: {valueText(change.shipped)} to{" "}
-                  {valueText(change.exported)}
-                </li>
-              ))}
-            </ul>
-          )}
-          <h4>Later windows that differ</h4>
-          {report.laterWindows.length === 0 ? (
-            <p className={styles.note}>Every later window matches its first window.</p>
-          ) : (
-            <ul aria-label="Later windows that differ">
-              {report.laterWindows.map((window) => (
-                <li key={`${window.trackId}-${window.windowStartSeconds}`}>
-                  {window.trackId} in the window from {seconds(window.windowStartSeconds)}: differs
-                  first at {seek(window.firstDifferenceSeconds)}
-                </li>
-              ))}
-            </ul>
-          )}
+          <ListSection
+            title="The game fires the marks"
+            empty="No track is exported yet."
+            label="Track parity"
+            items={report.tracks}
+            render={(track) => (
+              <li key={track.trackId}>
+                {track.segmentId} {track.trackId}:{" "}
+                {track.firstMismatchSeconds === null ? (
+                  "matches"
+                ) : (
+                  <>differs first at {seek(track.firstMismatchSeconds)}</>
+                )}
+              </li>
+            )}
+          />
+          <ListSection
+            title="Dropped tracks"
+            empty="No track is dropped."
+            label="Dropped tracks"
+            items={report.dropped}
+            render={(track) => (
+              <li key={track.trackId}>
+                {track.segmentId} {track.trackId}: no volley mark in its first window
+              </li>
+            )}
+          />
+          <ListSection
+            title="Changed segment values"
+            empty="No segment value changes."
+            label="Changed segment values"
+            items={report.valueChanges}
+            render={(change) => (
+              <li key={`${change.segmentId}-${change.field}`}>
+                {change.segmentId} {FIELD_NAMES[change.field]}: {valueText(change.shipped)} to{" "}
+                {valueText(change.exported)}
+              </li>
+            )}
+          />
+          <ListSection
+            title="Later windows that differ"
+            empty="Every later window matches its first window."
+            label="Later windows that differ"
+            items={report.laterWindows}
+            render={(window) => (
+              <li key={`${window.trackId}-${window.windowStartSeconds}`}>
+                {window.trackId} in the window from {formatSeconds(window.windowStartSeconds)}: differs
+                first at {seek(window.firstDifferenceSeconds)}
+              </li>
+            )}
+          />
         </>
       )}
     </section>

@@ -6,17 +6,16 @@ import {
   type MovementSpec,
   type PhaseSpawnSpec,
 } from "../config/encounter";
-import type { EnemyState, SimulationInput } from "../models";
+import type { EnemyState } from "../models";
 import { SWARM_CONFIG } from "../../test/swarm-config";
-import { advanceSimulation, createSimulation } from "./simulation";
+import { createSimulation } from "./simulation";
 import { enterPhase } from "./phases";
 import { archetypeOf } from "../config/encounter/lookup";
+import { STEP_SECONDS as STEP, advanceIdle } from "./test-support";
 
 // Plan V51 phase 148, steps 148.2 and 148.3: orbit start delay, initial phase
 // and the per-instance phase override. Timings follow the Celestial sheet.
 
-const idle: SimulationInput = { north: false, south: false, east: false, west: false };
-const STEP = SWARM_CONFIG.simulation.fixedStepSeconds;
 const PRIMARY = primaryArchetype(SWARM_CONFIG);
 const CENTRE = SWARM_CONFIG.arena.shape.centerTiles;
 const RADIUS = 6;
@@ -76,9 +75,7 @@ function start(config: EncounterConfig) {
   state.player.positionTiles = { x: -12, y: -12 };
   return state;
 }
-const run = (state: ReturnType<typeof start>, ticks: number) => {
-  for (let i = 0; i < ticks; i++) advanceSimulation(state, STEP, idle);
-};
+const run = (state: ReturnType<typeof start>, ticks: number) => advanceIdle(state, STEP, ticks);
 const minionsOf = (state: ReturnType<typeof start>): EnemyState[] =>
   state.enemies.filter((enemy) => enemy.spawnedByEnemyId !== null);
 const bearingDegrees = (enemy: EnemyState) =>

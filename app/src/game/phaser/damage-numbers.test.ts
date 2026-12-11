@@ -3,6 +3,7 @@ import {
   DamageNumberField,
   damageNumberOffsetXTiles,
   damageNumberOffsetYPixels,
+  hitboxBottomTiles,
   hitboxXRangeTiles,
 } from "./damage-numbers";
 
@@ -39,6 +40,12 @@ describe("damage numbers", () => {
       minTiles: -0.5,
       maxTiles: 0.75,
     });
+  });
+
+  it("measures the hitbox bottom as the largest vertex Y", () => {
+    expect(
+      hitboxBottomTiles([{ y: 0 }, { y: 1 }, { y: -1 }]),
+    ).toBe(1);
   });
 
   it("keeps X inside an asymmetric hitbox for many draws", () => {

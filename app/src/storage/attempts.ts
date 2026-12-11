@@ -1,4 +1,5 @@
 import { ENCOUNTER_CONFIG } from "../game/config/encounter";
+import { isRecord } from "../game/config/validate/primitives";
 
 export const HISTORY_STORAGE_KEY = "dodge-hell-training.attempts";
 export const HISTORY_SCHEMA_VERSION = 1;
@@ -21,13 +22,9 @@ export type HistoryStorage = {
   setItem(key: string, value: string): void;
 };
 
-function isObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
 function isAttemptRecord(value: unknown): value is AttemptRecord {
   return (
-    isObject(value) &&
+    isRecord(value) &&
     typeof value.id === "string" &&
     value.id.trim().length > 0 &&
     typeof value.rulesVersion === "string" &&
@@ -90,7 +87,7 @@ export class AttemptHistory {
       if (text !== null) {
         const parsed: unknown = JSON.parse(text);
         if (
-          !isObject(parsed) ||
+          !isRecord(parsed) ||
           parsed.schemaVersion !== HISTORY_SCHEMA_VERSION ||
           !Array.isArray(parsed.records) ||
           !parsed.records.every(isAttemptRecord)

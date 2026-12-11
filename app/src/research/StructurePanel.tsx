@@ -1,9 +1,10 @@
 import { HelpMark } from "./HelpMark";
 import * as help from "./helpText";
+import { formatSeconds } from "./formatUnits";
+import { SegmentSelect } from "./SegmentSelect";
 import type { Segment, SegmentWindow, StudyV6 } from "./study";
 import styles from "./TaggerRoute.module.css";
 
-const seconds = (value: number) => `${value.toFixed(3)} s`;
 
 /**
  * Plan V20 step 85.3: the Structure step. Boundaries, telegraph ends and
@@ -94,41 +95,32 @@ export function StructurePanel({
                         type="button"
                         onClick={() => onSeek(boundary.timeSeconds)}
                         disabled={!hasVideo}
-                        aria-label={`Go to boundary at ${seconds(boundary.timeSeconds)}`}
+                        aria-label={`Go to boundary at ${formatSeconds(boundary.timeSeconds)}`}
                       >
                         {boundary.timeSeconds.toFixed(3)}
                       </button>
                     </td>
                     <td>
-                      <select
-                        className={styles.cellSelect}
-                        aria-label={`Segment of boundary at ${seconds(boundary.timeSeconds)}`}
+                      <SegmentSelect
+                        label={`Segment of boundary at ${formatSeconds(boundary.timeSeconds)}`}
+                        segments={segments}
                         value={boundary.segmentId}
-                        onChange={(event) => onSetBoundarySegment(index, event.target.value)}
-                      >
-                        {!segments.some((segment) => segment.id === boundary.segmentId) && (
-                          <option value={boundary.segmentId}>{boundary.segmentId} (unknown)</option>
-                        )}
-                        {segments.map((segment) => (
-                          <option key={segment.id} value={segment.id}>
-                            {segment.label}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={(segmentId) => onSetBoundarySegment(index, segmentId)}
+                      />
                     </td>
                     <td>
                       {boundary.telegraphEndSeconds === undefined
                         ? "—"
-                        : `${seconds(boundary.telegraphEndSeconds - boundary.timeSeconds)}${frames(
+                        : `${formatSeconds(boundary.telegraphEndSeconds - boundary.timeSeconds)}${frames(
                             boundary.telegraphEndSeconds - boundary.timeSeconds,
                           )}`}
                     </td>
-                    <td>{end === undefined ? "—" : seconds(end)}</td>
+                    <td>{end === undefined ? "—" : formatSeconds(end)}</td>
                     <td>
                       <button
                         type="button"
                         onClick={() => onRemoveBoundary(index)}
-                        aria-label={`Remove boundary at ${seconds(boundary.timeSeconds)}`}
+                        aria-label={`Remove boundary at ${formatSeconds(boundary.timeSeconds)}`}
                       >
                         Remove
                       </button>
@@ -154,14 +146,14 @@ export function StructurePanel({
         <ul>
           {study.statusSpans.map((span, index) => (
             <li key={`${index}-${span.inSeconds}`}>
-              In {seconds(span.inSeconds)}, out{" "}
+              In {formatSeconds(span.inSeconds)}, out{" "}
               {span.outSeconds === null
-                ? `open (now ${seconds(mediaTime)})`
-                : `${seconds(span.outSeconds)}, ${seconds(span.outSeconds - span.inSeconds)} long`}{" "}
+                ? `open (now ${formatSeconds(mediaTime)})`
+                : `${formatSeconds(span.outSeconds)}, ${formatSeconds(span.outSeconds - span.inSeconds)} long`}{" "}
               <button
                 type="button"
                 onClick={() => onRemoveSpan(index)}
-                aria-label={`Remove invulnerable span at ${seconds(span.inSeconds)}`}
+                aria-label={`Remove invulnerable span at ${formatSeconds(span.inSeconds)}`}
               >
                 Remove
               </button>

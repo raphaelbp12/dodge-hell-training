@@ -1,3 +1,5 @@
+import type { Vector2 } from "../models";
+
 export interface UprightPlacement {
   x: number;
   y: number;
@@ -11,8 +13,8 @@ export interface UprightPlacement {
  * camera rotation and the object is counter-rotated by it.
  */
 export function uprightPlacement(
-  anchor: { x: number; y: number },
-  offset: { x: number; y: number },
+  anchor: Vector2,
+  offset: Vector2,
   cameraRotation: number,
 ): UprightPlacement {
   const cos = Math.cos(cameraRotation);
@@ -20,7 +22,7 @@ export function uprightPlacement(
   return {
     x: anchor.x + offset.x * cos + offset.y * sin,
     y: anchor.y - offset.x * sin + offset.y * cos,
-    rotation: 0 - cameraRotation,
+    rotation: uprightRotation(cameraRotation),
   };
 }
 

@@ -1,3 +1,4 @@
+import type { AttackCadence } from "../config/encounter/types";
 import type { AuthoredCooldownStepRamp } from "../config/validate/attack";
 
 /**
@@ -20,4 +21,19 @@ export function steppedShortenSeconds(
   if (sinceStart < 0) return 0;
   const events = Math.floor(sinceStart / ramp.everySeconds) + 1;
   return Math.min(ramp.maxShortenSeconds, events * ramp.shortenSeconds);
+}
+
+/** The cooldown shortening a cadence's stepped or linear ramp has reached `sinceEpochSeconds` after its epoch (0 without a ramp). */
+export function cooldownShortenSeconds(
+  cadence: Pick<AttackCadence, "cooldownRamp" | "cooldownStepRamp">,
+  sinceEpochSeconds: number,
+): number {
+  const { cooldownRamp, cooldownStepRamp } = cadence;
+  if (cooldownStepRamp !== undefined) return steppedShortenSeconds(cooldownStepRamp, sinceEpochSeconds);
+  if (cooldownRamp === undefined) return 0;
+  return Math.min(
+    cooldownRamp.maxShortenSeconds,
+    cooldownRamp.shortenSecondsPerSecond *
+      Math.max(0, sinceEpochSeconds - cooldownRamp.startSeconds),
+  );
 }

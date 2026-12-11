@@ -3,7 +3,21 @@ import { AUTHORED_ARENAS } from "../config/data";
 import {
   octagonRowHalfWidthTiles,
   octagonStaircaseRows,
+  staircaseRowBoundsPixels,
 } from "./arena-staircase";
+
+describe("staircaseRowBoundsPixels", () => {
+  test("places a row rectangle around the centre", () => {
+    expect(
+      staircaseRowBoundsPixels(
+        { rowCenterTiles: 2, halfWidthTiles: 3 },
+        100,
+        200,
+        10,
+      ),
+    ).toEqual({ left: 70, right: 130, top: 215, bottom: 225 });
+  });
+});
 
 const nestOctagon = {
   kind: "octagon" as const,

@@ -14,15 +14,9 @@ import {
   HONEY_SPEED_MULTIPLIER_FLOOR,
   honeySpeedMultiplier,
 } from "./terrain";
+import { IDLE_INPUT as idle, STEP_SECONDS as stepSeconds } from "./test-support";
 
-const idle: SimulationInput = {
-  north: false,
-  south: false,
-  east: false,
-  west: false,
-};
 const east: SimulationInput = { north: false, south: false, east: true, west: false };
-const stepSeconds = ENCOUNTER_CONFIG.simulation.fixedStepSeconds;
 const TEST_SEED = 20261104;
 
 // The Queen's room, with every enemy suppressed (maxConcurrent: 0) so a
