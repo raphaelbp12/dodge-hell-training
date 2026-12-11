@@ -71,6 +71,29 @@ python tools/video/extract.py score tools/video/queen.json --start 340.833 --end
 
 It compares the volleys it finds with the hand-tagged study `docs/killer-bee-queen-study-TFclwuPtC94.json`. An event counts as found when the tool reports a volley of the same sprite within 2 frames. The output is a table per sprite, the median time offset, every miss and false volley, and `PASSED` (exit code 0) or `FAILED` (exit code 1). The proof target is at least 90% found and at most 10% false.
 
+### `run`: the whole fight, as a report
+
+```
+python tools/video/extract.py run tools/video/queen.json
+```
+
+It composes every stage (detection, camera, tracks, volleys, attacks, enemies, player path, health, phases) over the configuration's range and writes `local/reports/<video name>/`:
+
+| File | Contents |
+| --- | --- |
+| `fight.json` | The full data: phases, health, entities and their paths, volleys, attacks and unknown groups. A value the footage does not show is `null`. |
+| `summary.md` | At most 20,000 characters: each phase with its time range, health range, enemies and one line per attack (sprite, shooter, arms, interval, rotation, speed, lifetime, confidence), then low-confidence results with their video time, the unknown objects and what one video cannot show. A long fight shortens the low-confidence list first and says how many entries were left out. |
+| `review.png` | One sheet of at most 1280 x 720: a labelled crop of each unknown group, then of the least certain volleys. |
+
+**An agent reads only `summary.md` and `review.png`.** It never opens video frames, the cache or the whole `fight.json`; it queries `fight.json` for single values.
+
+### Getting from a video to a report
+
+1. Download the video named by `sourceUrl` into `local/videos/` and the bullet sprites into `local/sprites/` (see Setup).
+2. Collect enemy images: an agent with Claude in Chrome (`claude --chrome`) reads the encounter's RealmEye wiki page in your own browser, then the images are downloaded with `curl` and a desktop user agent into `local/sprites/`. Only the encounter's named enemies are collected; name a minion from an `unknown` close-up when needed.
+3. Write the configuration (see Configuration) and measure `pixelsPerTile`.
+4. Run `score` on a phase with hand-tagged marks, then `run` on the whole fight.
+
 ### Options
 
 | Option | Meaning |

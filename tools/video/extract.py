@@ -7,6 +7,7 @@
     python tools/video/extract.py digits tools/video/queen.json
     python tools/video/extract.py health tools/video/queen.json --start 340.833 --end 358.833
     python tools/video/extract.py fight tools/video/queen.json
+    python tools/video/extract.py run tools/video/queen.json
 """
 
 import argparse
@@ -29,6 +30,7 @@ from enemies import (MIN_ENEMY_SIGHTINGS, OWN_BODY_TILES, UNKNOWN_HIDDEN_FRAMES,
                      player_path)
 from pipeline import ROOT, follow, observe, observe_enemies, read_frames
 from tracks import Sighting
+from report import build_report, contact_sheet, render_summary, render_timeline
 from phases import attack_changes, colour_changes, match_boundaries, propose_phases, stalls
 from score import TOLERANCE_FRAMES, answer_key, describe, score
 from volleys import MIN_SIGHTINGS, find_volleys
@@ -86,15 +88,20 @@ def to_arena(poses, first, detections, family=None):
     ]
 
 
-def write_closeup(config: Config, poses, first, enemy, index: int) -> Path:
-    """The video frame in the middle of an unknown enemy's sightings, cropped around it."""
-    number = enemy.frames[len(enemy.frames) // 2]
+def crop_at(config: Config, poses, first, number: int, point):
+    """The video frame `number`, cropped around the arena point."""
     matrix = poses[number - first].matrix
-    x, y = np.linalg.solve(matrix[:, :2], np.array(enemy.points[len(enemy.frames) // 2]) - matrix[:, 2])
+    x, y = np.linalg.solve(matrix[:, :2], np.array(point) - matrix[:, 2])
     half = round(2 * config.pixels_per_tile)
     _, image = next(read_frames(config.video, number, number))
     x, y = int(x), int(y)
-    crop = image[max(0, y - half) : y + half, max(0, x - half) : x + half]
+    return image[max(0, y - half) : y + half, max(0, x - half) : x + half]
+
+
+def write_closeup(config: Config, poses, first, enemy, index: int) -> Path:
+    """The video frame in the middle of an unknown enemy's sightings, cropped around it."""
+    number = enemy.frames[len(enemy.frames) // 2]
+    crop = crop_at(config, poses, first, number, enemy.points[len(enemy.frames) // 2])
     path = ROOT / "local" / "reports" / f"{config.video.stem}-unknown-{index}-{number}.png"
     cv2.imwrite(str(path), cv2.resize(crop, None, fx=4, fy=4, interpolation=cv2.INTER_NEAREST))
     return path
@@ -114,7 +121,8 @@ def write_paths(config: Config, queens, player) -> Path:
     return path
 
 
-def report_enemies(config_path: Path, config: Config, first, last, detections, poses, tracks, weak) -> int:
+def find_enemies(config_path: Path, config: Config, first, last, detections, poses):
+    """The enemies with an image, and the groups of moving objects that match none (`unknown`)."""
     rate = config.info.frame_rate
     seen = [e for e in follow_enemies(to_arena(poses, first, observe_enemies(config_path, config, first, last)), rate)
             if len(e.frames) >= MIN_ENEMY_SIGHTINGS]
@@ -127,6 +135,12 @@ def report_enemies(config_path: Path, config: Config, first, last, detections, p
     ]
     strangers = [e for e in follow_enemies(to_arena(poses, first, unknown), rate, UNKNOWN_HIDDEN_FRAMES)
                  if len(e.frames) >= MIN_ENEMY_SIGHTINGS]
+    return seen, strangers
+
+
+def report_enemies(config_path: Path, config: Config, first, last, detections, poses, tracks, weak) -> int:
+    rate = config.info.frame_rate
+    seen, strangers = find_enemies(config_path, config, first, last, detections, poses)
     everyone = seen + strangers
     for e in everyone:
         print(f"{e.name:<18} first {e.first_seen / rate:7.2f} s  last {e.last_seen / rate:7.2f} s  sightings {len(e.frames)}  hidden {len(e.hidden)}  mean {np.mean(e.points, axis=0).round(1)}")
@@ -185,6 +199,18 @@ def report_health(config: Config, first: int, last: int) -> int:
     return 0
 
 
+def read_phases(config: Config, first, last, volleys):
+    """Health readings of every frame, the ones kept, and the phases proposed from attacks, health and bar colour."""
+    rows = read_health(config, first, last)
+    kept = health.clean([(t, r) for t, r, _ in rows])
+    evidence = {
+        "attacks": attack_changes(volleys),
+        "health": stalls(kept),
+        "colour": colour_changes([(t, c) for t, _, c in rows]),
+    }
+    return rows, kept, propose_phases(config.start_seconds, config.end_seconds, evidence)
+
+
 def report_fight(config_path: Path, config: Config, first, last, detections, poses, tracks, weak) -> int:
     """Everything over a whole fight: the enemy report of step 153.3, then health, proposed phases and the scores."""
     rate = config.info.frame_rate
@@ -203,15 +229,8 @@ def report_fight(config_path: Path, config: Config, first, last, detections, pos
         found, false, reported = len(result.found), len(result.false), len(result.found) + len(result.false)
         print(f"volleys {name} ({begin:.1f}-{end:.1f} s): events {len(events)} found {found} missed {len(result.missed)} false {false} "
               f"of {reported} reported" + (f"; found {100 * found / len(events):.1f}%, false {100 * false / max(1, reported):.1f}%" if events else "; no marks"))
-    rows = read_health(config, first, last)
-    kept = health.clean([(t, r) for t, r, _ in rows])
+    rows, kept, phases = read_phases(config, first, last, volleys)
     print(f"health: {len(kept)} of {len(rows)} frames kept, first {kept[0][1]}, last {kept[-1][1]}")
-    evidence = {
-        "attacks": attack_changes(volleys),
-        "health": stalls(kept),
-        "colour": colour_changes([(t, c) for t, _, c in rows]),
-    }
-    phases = propose_phases(config.start_seconds, config.end_seconds, evidence)
     for p in phases:
         print(f"phase {p.start:7.2f}-{p.end:7.2f} s {p.confidence:<5} {'; '.join(p.evidence[:3])}")
     print("boundary (study time, segment) -> proposed change, difference in seconds:")
@@ -226,9 +245,43 @@ def report_fight(config_path: Path, config: Config, first, last, detections, pos
     return 0
 
 
+def run_report(config_path: Path, config: Config, first, last, detections, poses, tracks, weak) -> int:
+    """Every stage over the whole fight, written to `reports/<video>/`: fight.json, summary.md, review.png and timeline.html."""
+    rate = config.info.frame_rate
+    out = ROOT / "local" / "reports" / config.video.stem
+    out.mkdir(parents=True, exist_ok=True)
+    seen, strangers = find_enemies(config_path, config, first, last, detections, poses)
+    found = find_volleys(tracks, weak)
+    unreliable = {first + i for i, p in enumerate(poses) if not p.reliable}
+    reports = [describe_volley(v, unreliable) for v in found]
+    shooters = [link_shooter(v, seen + strangers) for v in found]
+    _, kept, phases = read_phases(config, first, last, [(v.family, round(v.frame) / rate) for v in found])
+    # Attacks are grouped within each phase, so an interval or a rotation never mixes two phases.
+    attacks = [a for p in phases for a in group_attacks([r for r in reports if p.start <= r.frame / rate < p.end], rate)]
+    player = player_path([p.matrix for p in poses], [p.reliable for p in poses], config.player_anchor, first)
+    shooters = [(None if i is None or i >= len(seen) else i, doubt) for i, doubt in shooters]
+    source = {"video": config.video.name, "sourceUrl": config.source_url, "frameRate": rate,
+              "pixelsPerTile": config.pixels_per_tile}
+    data = build_report(source, phases, kept, seen, player, reports, shooters, attacks, strangers, rate)
+    crops = [(u["id"], crop_at(config, poses, first, e.frames[len(e.frames) // 2], e.points[len(e.frames) // 2]))
+             for u, e in zip(data["unknowns"], strangers)]
+    # Then the least certain volleys, the lowest-scoring first is not measured; the earliest low-confidence ones stand in.
+    crops += [(v["id"], crop_at(config, poses, first, round(v["timeSeconds"] * rate), v["origin"]))
+              for v in data["volleys"] if v["confidence"] == "low"][:max(0, 112 - len(crops))]
+    sheet, shown = contact_sheet(crops, REVIEW_SIZE)
+    cv2.imwrite(str(out / "review.png"), sheet)
+    (out / "fight.json").write_text(json.dumps(data), encoding="utf-8")
+    text = render_summary(data, review=(shown, len(crops)))
+    (out / "summary.md").write_text(text, encoding="utf-8")
+    (out / "timeline.html").write_text(render_timeline(data), encoding="utf-8")
+    print(f"{len(data['volleys'])} volleys, {len(attacks)} attacks, {len(data['entities'])} entities, "
+          f"{len(data['unknowns'])} unknown; summary {len(text)} characters; written to {out}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["detect", "score", "attacks", "enemies", "digits", "health", "fight"])
+    parser.add_argument("command", choices=["detect", "score", "attacks", "enemies", "digits", "health", "fight", "run"])
     parser.add_argument("config", type=Path)
     parser.add_argument("--start", type=float, help="video seconds; the configuration's start by default")
     parser.add_argument("--end", type=float, help="video seconds; the configuration's end by default")
@@ -267,6 +320,8 @@ def main() -> int:
         if options.review is not None:
             print(f"review image: {write_review(config, detections, options.review)}")
         return 0
+    if options.command == "run":
+        return run_report(options.config, config, first, last, detections, poses, tracks, weak)
     if options.command == "fight":
         return report_fight(options.config, config, first, last, detections, poses, tracks, weak)
     if options.command == "enemies":
