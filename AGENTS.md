@@ -84,3 +84,4 @@ Checks cost time and tokens, so run them at the end of a unit of work, not after
 | `.claude/skills/implement-phase/SKILL.md` | `/implement-phase <id>` workflow, for Claude Code and Copilot |
 | `.claude/skills/brainstorm/SKILL.md`      | `/brainstorm <topic>` workflow: produces a new `docs/plan-v<N>.md` and its `docs/plan/phase-*.md` files |
 | `.claude/skills/verify/SKILL.md`          | `/verify` workflow; mirrors `.github/workflows/pages.yml`     |
+| `.claude/skills/study-phase/SKILL.md`     | `/study-phase <encounter> <phase>` workflow: study one phase of any recorded encounter with the video tool in `tools/video/` |
