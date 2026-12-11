@@ -11,7 +11,7 @@
   "playerAnchor": [520, 445],
   "healthText": [835, 25, 150, 33],
   "pixelsPerTile": 35.1,
-  "enemySprites": ["killer-bee-queen"],
+  "enemySprites": ["killer-bee-queen", "red-killer-bee", "blue-killer-bee", "yellow-killer-bee", "small-worker-bee"],
   "spriteSets": [
     {
       "startSeconds": 340.833,
