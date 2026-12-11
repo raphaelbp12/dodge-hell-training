@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { ArenaShape } from "../../../models";
+import { pixelsPerTile } from "../../presentation";
 import { reservedColourReason } from "../reserved-colours";
 import {
-  allBackdropColours, animationAt, arenaExtentTiles, buildScenery, insideArena,
-  rimPrims, scenerySpreadTiles, seededRandom, themeFor,
+  allBackdropColours, animationAt, bakeScale, buildScenery, edgeFadeTiles, distanceOutsideArena, insideArena, maxAnimatedPrims, maxTextureSidePixels,
+  rimPrims, seededRandom, themeFor,
 } from "./layout";
 
 const c = { x: 10, y: 10 };
@@ -31,8 +32,9 @@ describe("backdrop layout", () => {
     for (const shape of shapes) {
       for (const id of ids) {
         const scenery = buildScenery(shape, id);
-        expect(scenery.baseHalfTiles).toBeGreaterThan(arenaExtentTiles(shape) + scenerySpreadTiles);
-        for (const prim of [...scenery.still.slice(0, scenery.still.length - rimPrims(shape).length), ...scenery.animated]) {
+        expect(scenery.baseHalfTiles * 2 * pixelsPerTile * bakeScale).toBeLessThanOrEqual(maxTextureSidePixels);
+        expect(scenery.animated.length).toBeLessThanOrEqual(maxAnimatedPrims);
+        for (const prim of [...scenery.still.slice(1, scenery.still.length - rimPrims(shape).length - 4 * edgeFadeTiles), ...scenery.animated]) {
           const n = prim.pts.length;
           const mx = prim.shape === "circle" ? prim.pts[0]! : (prim.pts[0]! + prim.pts[n - 2]!) / 2;
           const my = prim.shape === "circle" ? prim.pts[1]! : (prim.pts[1]! + prim.pts[n - 1]!) / 2;
@@ -42,6 +44,12 @@ describe("backdrop layout", () => {
         expect(scenery.animated.length).toBeGreaterThan(0);
       }
     }
+  });
+  it("measures clearance by true distance", () => {
+    expect(distanceOutsideArena(shapes[0]!, 10 + 15, 10)).toBeCloseTo(3);
+    expect(distanceOutsideArena(shapes[1]!, 10 + 15, 10 + 16)).toBeCloseTo(5);
+    expect(distanceOutsideArena(shapes[2]!, 10 + 12, 10 + 12)).toBeCloseTo(6 / Math.SQRT2);
+    expect(distanceOutsideArena(shapes[2]!, 10, 10)).toBe(0);
   });
   it("is identical on every build", () => {
     expect(buildScenery(shapes[0]!, ids[0]!)).toEqual(buildScenery(shapes[0]!, ids[0]!));

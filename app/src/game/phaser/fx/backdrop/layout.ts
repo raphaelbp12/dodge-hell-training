@@ -1,5 +1,6 @@
 import type { ArenaShape } from "../../../models";
 import { octagonStaircaseRows } from "../../arena-staircase";
+import { pixelsPerTile, presentation } from "../../presentation";
 
 /** Seeded generator (mulberry32): the same scenery on every run. */
 export function seededRandom(seed: number): () => number {
@@ -32,8 +33,12 @@ export function themeFor(primaryArchetypeId: string): ThemeId {
 /** How far past the arena the scenery reaches, so no camera zoom shows the void. */
 export const scenerySpreadTiles = 36;
 /** Clear band between the floor edge and any scenery, where the rim sits. */
-/** The flat base reaches the camera's minimum zoom (0.05); only the detail stops at the spread. */
-export const baseFillHalfTiles = 1500;
+/** Baked texture scale against world pixels: dim scenery tolerates the softness. */
+export const bakeScale = 0.25;
+export const maxTextureSidePixels = 2048;
+/** Tiles over which the baked edge fades into the scene background. */
+export const edgeFadeTiles = 10;
+export const maxAnimatedPrims = 40;
 export const rimClearanceTiles = 2.2;
 
 export type Animation = Readonly<{
@@ -75,7 +80,7 @@ export const themePalettes: Readonly<Record<ThemeId, Readonly<Record<string, num
 };
 
 export function allBackdropColours(): readonly number[] {
-  return [...Object.values(themePalettes).flatMap((p) => Object.values(p)), ...Object.values(rimColours)];
+  return [...Object.values(themePalettes).flatMap((p) => Object.values(p)), ...Object.values(rimColours), presentation.background];
 }
 
 /** Tiles from the arena centre outward to the farthest floor edge. */
@@ -85,16 +90,33 @@ export function arenaExtentTiles(shape: ArenaShape): number {
   return shape.flatHalfWidthTiles;
 }
 
-/** True when (x, y) lies inside the floor grown by `marginTiles`. Coordinates are world tiles. */
-export function insideArena(shape: ArenaShape, x: number, y: number, marginTiles: number): boolean {
+function segmentDistance(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
+  const lx = bx - ax;
+  const ly = by - ay;
+  const t = Math.max(0, Math.min(1, ((px - ax) * lx + (py - ay) * ly) / (lx * lx + ly * ly || 1)));
+  return Math.hypot(px - (ax + t * lx), py - (ay + t * ly));
+}
+
+/** Euclidean distance outside the floor (0 inside), so clearance hugs the real shape. */
+export function distanceOutsideArena(shape: ArenaShape, x: number, y: number): number {
   const dx = Math.abs(x - shape.centerTiles.x);
   const dy = Math.abs(y - shape.centerTiles.y);
-  if (shape.kind === "circle") return Math.hypot(dx, dy) <= shape.radiusTiles + marginTiles;
-  if (shape.kind === "square") return Math.max(dx, dy) <= shape.halfWidthTiles + marginTiles;
-  return (
-    Math.max(dx, dy) <= shape.flatHalfWidthTiles + marginTiles &&
-    dx + dy <= shape.cornerSumTiles + marginTiles * Math.SQRT2
+  if (shape.kind === "circle") return Math.max(0, Math.hypot(dx, dy) - shape.radiusTiles);
+  if (shape.kind === "square") return Math.hypot(Math.max(0, dx - shape.halfWidthTiles), Math.max(0, dy - shape.halfWidthTiles));
+  const flat = shape.flatHalfWidthTiles;
+  const cut = shape.cornerSumTiles - flat;
+  if (dx <= flat && dy <= flat && dx + dy <= shape.cornerSumTiles) return 0;
+  // First quadrant outline: up the x = flat flat, along the 45-degree face, along y = flat.
+  return Math.min(
+    segmentDistance(dx, dy, flat, 0, flat, cut),
+    segmentDistance(dx, dy, flat, cut, cut, flat),
+    segmentDistance(dx, dy, cut, flat, 0, flat),
   );
+}
+
+/** True when (x, y) lies inside the floor grown by `marginTiles`. Coordinates are world tiles. */
+export function insideArena(shape: ArenaShape, x: number, y: number, marginTiles: number): boolean {
+  return distanceOutsideArena(shape, x, y) <= marginTiles;
 }
 
 type Rng = () => number;
@@ -261,7 +283,7 @@ const generators: Readonly<Record<ThemeId, Generator>> = {
         });
       }
     }
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 8; i++) {
       const x = cx + range(rng, -half, half);
       const y = cy + range(rng, -half, half);
       if (!outside(x, y, 5)) continue;
@@ -323,7 +345,7 @@ const generators: Readonly<Record<ThemeId, Generator>> = {
       const y = cy + range(rng, -half, half);
       if (!outside(x, y, 0.5)) continue;
       const radius = range(rng, 0.06, 0.2);
-      if (animated.length < 110 && rng() < 0.22) {
+      if (animated.length < 40 && rng() < 0.22) {
         animated.push({
           shape: "circle", pts: [x, y, radius * 1.3], colour: palette.twinkle!, alpha: 0.7,
           anim: { kind: "pulse", phase: rng() * 6.28, periodSeconds: range(rng, 2, 6), amountTiles: 0 },
@@ -337,7 +359,10 @@ const generators: Readonly<Record<ThemeId, Generator>> = {
 
 export function buildScenery(shape: ArenaShape, primaryArchetypeId: string): Scenery {
   const theme = themeFor(primaryArchetypeId);
-  const half = arenaExtentTiles(shape) + scenerySpreadTiles;
+  const half = Math.min(
+    arenaExtentTiles(shape) + scenerySpreadTiles,
+    maxTextureSidePixels / (2 * pixelsPerTile * bakeScale),
+  );
   const palette = themePalettes[theme];
   const seed = [...theme].reduce((sum, ch) => (sum * 31 + ch.charCodeAt(0)) >>> 0, 17);
   const still: Prim[] = [];
@@ -347,7 +372,22 @@ export function buildScenery(shape: ArenaShape, primaryArchetypeId: string): Sce
     rng: seededRandom(seed), shape, cx, cy, half, still, animated, palette,
     outside: (x, y, margin) => !insideArena(shape, x, y, margin + rimClearanceTiles),
   });
-  return { baseColour: palette.base!, baseHalfTiles: baseFillHalfTiles, centre: { x: cx, y: cy }, still: [...still, ...rimPrims(shape)], animated };
+  const { x: cx2, y: cy2 } = shape.centerTiles;
+  const square = (h: number) => [cx2 - h, cy2 - h, cx2 + h, cy2 - h, cx2 + h, cy2 + h, cx2 - h, cy2 + h];
+  const base: Prim = { shape: "poly", pts: square(half), colour: palette.base!, alpha: 1 };
+  const fade: Prim[] = [];
+  const rect = (x1: number, y1: number, x2: number, y2: number, alpha: number) =>
+    fade.push({ shape: "poly", pts: [x1, y1, x2, y1, x2, y2, x1, y2], colour: presentation.background, alpha });
+  for (let i = 0; i < edgeFadeTiles; i++) {
+    // One-tile strips along each edge, ramping from clear (inner) to opaque (outer).
+    const alpha = 1 - i / edgeFadeTiles;
+    const o = half - i;
+    rect(cx2 - half, cy2 - o, cx2 + half, cy2 - o + 1, alpha);
+    rect(cx2 - half, cy2 + o - 1, cx2 + half, cy2 + o, alpha);
+    rect(cx2 - o, cy2 - half, cx2 - o + 1, cy2 + half, alpha);
+    rect(cx2 + o - 1, cy2 - half, cx2 + o, cy2 + half, alpha);
+  }
+  return { baseColour: palette.base!, baseHalfTiles: half, centre: { x: cx, y: cy }, still: [base, ...still, ...rimPrims(shape), ...fade], animated: animated.slice(0, maxAnimatedPrims) };
 }
 
 /** Animated alpha factor and offset at `seconds`; both pure so a test can pin them. */

@@ -1,29 +1,37 @@
 import type Phaser from "phaser";
 import type { SimulationState } from "../../simulation/simulation";
 import { pixelsPerTile } from "../presentation";
-import { animationAt, buildScenery, type Prim, type Scenery } from "./backdrop/layout";
+import { animationAt, bakeScale, buildScenery, type Prim, type Scenery } from "./backdrop/layout";
 
 /** Below the floor (depth 0): static scenery, then the animated touches. */
 const stillDepth = -3;
 const animatedDepth = -2;
+const worldView: View = { originX: 0, originY: 0, scale: 1 };
 
-function drawPrim(g: Phaser.GameObjects.Graphics, prim: Prim, alpha: number, dx: number, dy: number): void {
-  const p = pixelsPerTile;
+/** Maps world tiles to graphics pixels: (tile - origin) * pixelsPerTile * scale. */
+type View = Readonly<{ originX: number; originY: number; scale: number }>;
+
+function drawPrim(g: Phaser.GameObjects.Graphics, prim: Prim, view: View, alpha: number, dx: number, dy: number): void {
+  const k = pixelsPerTile * view.scale;
+  const X = (t: number) => (t + dx - view.originX) * k;
+  const Y = (t: number) => (t + dy - view.originY) * k;
   const { pts } = prim;
   g.fillStyle(prim.colour, alpha);
   if (prim.shape === "circle") {
-    g.fillCircle((pts[0]! + dx) * p, (pts[1]! + dy) * p, pts[2]! * p);
+    g.fillCircle(X(pts[0]!), Y(pts[1]!), pts[2]! * k);
   } else if (prim.shape === "line") {
-    g.lineStyle(Math.max(1, (prim.widthTiles ?? 0.1) * p), prim.colour, alpha);
-    g.lineBetween((pts[0]! + dx) * p, (pts[1]! + dy) * p, (pts[2]! + dx) * p, (pts[3]! + dy) * p);
+    g.lineStyle(Math.max(1, (prim.widthTiles ?? 0.1) * k), prim.colour, alpha);
+    g.lineBetween(X(pts[0]!), Y(pts[1]!), X(pts[2]!), Y(pts[3]!));
   } else {
     g.beginPath();
-    g.moveTo((pts[0]! + dx) * p, (pts[1]! + dy) * p);
-    for (let i = 2; i < pts.length; i += 2) g.lineTo((pts[i]! + dx) * p, (pts[i + 1]! + dy) * p);
+    g.moveTo(X(pts[0]!), Y(pts[1]!));
+    for (let i = 2; i < pts.length; i += 2) g.lineTo(X(pts[i]!), Y(pts[i + 1]!));
     g.closePath();
     g.fillPath();
   }
 }
+
+let nextTextureId = 0;
 
 /**
  * Presentation-only scenery outside and around the arena floor, plus a rim
@@ -35,7 +43,8 @@ function drawPrim(g: Phaser.GameObjects.Graphics, prim: Prim, alpha: number, dx:
 export class Backdrop {
   private readonly scene: Phaser.Scene;
   private readonly getState: () => SimulationState;
-  private still: Phaser.GameObjects.Graphics | null = null;
+  private still: Phaser.GameObjects.Image | null = null;
+  private textureKey: string | null = null;
   private animated: Phaser.GameObjects.Graphics | null = null;
   private scenery: Scenery | null = null;
   private lastSeconds = Number.NaN;
@@ -55,17 +64,23 @@ export class Backdrop {
     const { config } = this.getState();
     const scenery = buildScenery(config.arena.shape, config.primaryArchetypeId);
     this.scenery = scenery;
-    const g = this.scene.add.graphics().setDepth(stillDepth);
-    const p = pixelsPerTile;
+    // Bake once: an immediate-mode Graphics would resubmit every primitive each frame.
     const { x, y } = scenery.centre;
-    const h = scenery.baseHalfTiles;
-    g.fillStyle(scenery.baseColour, 1).fillRect((x - h) * p, (y - h) * p, 2 * h * p, 2 * h * p);
-    for (const prim of scenery.still) drawPrim(g, prim, prim.alpha, 0, 0);
-    this.still = g;
+    const side = Math.round(2 * scenery.baseHalfTiles * pixelsPerTile * bakeScale);
+    const g = this.scene.make.graphics({}, false);
+    const bakeView = { originX: x - scenery.baseHalfTiles, originY: y - scenery.baseHalfTiles, scale: bakeScale };
+    for (const prim of scenery.still) drawPrim(g, prim, bakeView, prim.alpha, 0, 0);
+    const key = `backdrop-${nextTextureId++}`;
+    g.generateTexture(key, side, side);
+    g.destroy();
+    this.textureKey = key;
+    this.still = this.scene.add
+      .image(x * pixelsPerTile, y * pixelsPerTile, key)
+      .setScale(1 / bakeScale)
+      .setDepth(stillDepth);
     this.animated = this.scene.add.graphics().setDepth(animatedDepth);
     this.lastSeconds = Number.NaN;
-    this.draw(1, 0);
-  }
+    this.draw(1, 0);  }
 
   /** Called once per drawn frame. */
   draw(_zoom: number, _cameraRotation: number): void {
@@ -77,12 +92,14 @@ export class Backdrop {
     animated.clear();
     for (const prim of scenery.animated) {
       const { alpha, dx, dy } = animationAt(prim.anim!, seconds);
-      drawPrim(animated, prim, prim.alpha * alpha, dx, dy);
+      drawPrim(animated, prim, worldView, prim.alpha * alpha, dx, dy);
     }
   }
 
   destroy(): void {
     this.still?.destroy();
+    if (this.textureKey && this.scene.textures.exists(this.textureKey)) this.scene.textures.remove(this.textureKey);
+    this.textureKey = null;
     this.animated?.destroy();
     this.still = null;
     this.animated = null;
