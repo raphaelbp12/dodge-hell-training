@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import {
   createEncounter,
   type EncounterHandle,
@@ -17,6 +24,8 @@ import { ControlsDialog } from "./ControlsDialog";
 import { ResultsPanel } from "./ResultsPanel";
 import type { ReplayFile } from "../game/replay/replay";
 import { SessionRail } from "./SessionRail";
+import { BossBar } from "./hud/BossBar";
+import { PlayerVitals } from "./hud/PlayerVitals";
 import type { LadderPhase } from "./PhaseLadder";
 import styles from "../App.module.css";
 
@@ -28,6 +37,8 @@ const PHASE_BANNER_SECONDS = 2;
 
 /** Below this share of full health the playfield edge turns ember. Presentation only. */
 const DANGER_HEALTH_FRACTION = 0.25;
+/** How long "Dodge!" flashes after the countdown, in simulation seconds so pause freezes it. */
+const GO_FLASH_SECONDS = 0.8;
 
 /**
  * Optional `?seed=<integer>` pins spawn placement, so a run can be reproduced
@@ -276,10 +287,20 @@ export function EncounterScreen({
             />
           )}
           {dangerous && <div className={styles.danger} aria-hidden="true" />}
+          <div className={styles.vignette} aria-hidden="true" />
+          {view.status !== "countdown" && !view.result && (
+            <>
+              <BossBar view={view} displayName={displayName} phases={phases} />
+              <PlayerVitals view={view} />
+            </>
+          )}
+          {view.status === "running" && view.elapsedSeconds < GO_FLASH_SECONDS && (
+            <div className={styles.goFlash} aria-hidden="true" data-text="Dodge!" />
+          )}
           {banner && !view.result && (
             <div
               className={styles.phaseBanner}
-              style={{ borderBottomColor: banner.colour }}
+              style={{ "--banner-colour": banner.colour } as CSSProperties}
               aria-hidden="true"
             >
               {banner.label}
@@ -287,7 +308,10 @@ export function EncounterScreen({
           )}
           {view.status === "countdown" && (
             <div className={styles.countdown} aria-hidden="true">
-              <span>{Math.ceil(view.countdownRemainingSeconds)}</span>
+              <b className={styles.introName} data-text={displayName} />
+              <span key={Math.ceil(view.countdownRemainingSeconds)}>
+                {Math.ceil(view.countdownRemainingSeconds)}
+              </span>
               <small>{view.phaseLabel}</small>
               <small>
                 <kbd>WASD</kbd> to move
