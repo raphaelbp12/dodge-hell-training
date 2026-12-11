@@ -75,7 +75,6 @@ export class ArenaRenderer {
   private bombsDetonated = 0;
   private bombExplosionFramesDrawn = 0;
   private fallbackShardDraws = 0;
-  /** Presentation-only scenery and body decoration; neither changes a hitbox. */
   private backdrop: Backdrop;
   private decor: EntityDecor;
 
@@ -592,8 +591,7 @@ export class ArenaRenderer {
 
   destroy(): void {
     this.bombExplosions = [];
-    this.backdrop.destroy();
-    this.decor.destroy();
+    for (const layer of [this.backdrop, this.decor]) layer.destroy();
     for (const pool of this.shardImagePools.values())
       for (const image of pool) image.destroy();
     this.shardImagePools.clear();
