@@ -16,13 +16,16 @@ const LOW_HEALTH_FRACTION = 0.25;
  */
 export function PlayerVitals({ view }: { view: EncounterView }) {
   // React's "adjust state while rendering" pattern: one update per new sample.
-  const [previous, setPrevious] = useState(EMPTY_STREAK);
-  const streak = nextStreak(previous, view.elapsedSeconds, view.hitsTaken);
+  // The sampled time is stored as given: rebuilding it from the streak's own
+  // floats does not always compare equal, and the update would never settle.
+  const [last, setLast] = useState({ streak: EMPTY_STREAK, elapsedSeconds: 0 });
+  let streak = last.streak;
   if (
-    previous.startSeconds + previous.currentSeconds !== view.elapsedSeconds ||
-    previous.hitsTaken !== view.hitsTaken
+    last.elapsedSeconds !== view.elapsedSeconds ||
+    streak.hitsTaken !== view.hitsTaken
   ) {
-    setPrevious(streak);
+    streak = nextStreak(streak, view.elapsedSeconds, view.hitsTaken);
+    setLast({ streak, elapsedSeconds: view.elapsedSeconds });
   }
   const percent = healthPercent(view.healthHp, PALADIN_STATS.healthHp);
   const low = view.healthHp / PALADIN_STATS.healthHp < LOW_HEALTH_FRACTION;
