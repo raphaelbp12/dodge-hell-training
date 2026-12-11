@@ -178,3 +178,17 @@ Rendered markup, roles, labels and text must stay identical.
 - `errorMessage` in `research/result.ts` replaces four copies of `cause instanceof Error ? cause.message : String(cause)`.
 - `research/formatUnits.ts` `formatSeconds` calls `ui/format.ts` `formatSeconds` with 3 digits, so the label format has one implementation.
 - Sibling tests for the five new modules the test-presence rule requires, and `float-tolerance.ts` added to the `simulation-core` mutation shard.
+
+## Outcome of the 7 `DECISION` findings
+
+The owner asked for the changes the audit lead judged worth making. Three were made, in a commit of their own so each can be reverted; four were declined.
+
+| ID | Outcome | Reason |
+| --- | --- | --- |
+| RLG-2 | Done | The schema-5 tag editor in `taggingOptions.ts` had no production caller. The module went from 658 to about 205 lines and its test from 723 to 142. |
+| RLG-3 | Done | `projectileVariantOf`, `FRONT_EXPORT_NOTE`, `ExportedAttack`, `blocksOfMonster`, `blockIdOf`, `BLOCK_SEPARATOR`, `DraftBlock` and `encounterChangeDecision` were called only by their own tests. |
+| RUI-7 | Done | `AttackEditor` lost its three delete props, the button block and the `.editorFoot` style. `TrackPanel` owns the delete button the tagger shows. |
+| SIM-11 | Declined | `geometry.ts` is on the hot path, and a shared helper call there already cost two benchmarks 20 percent in this work. |
+| PHA-11 | Declined | Moving the shard pool bookkeeping removes no duplication and touches per-frame renderer code. |
+| RUI-11 | Declined | Merging the transport jump buttons could change what the tagger shows. |
+| TST-8 | Declined | `app/scripts/split/` is a tested, general module-split tool, and `TaggerRoute.tsx` at about 1,640 lines is a likely next use. |

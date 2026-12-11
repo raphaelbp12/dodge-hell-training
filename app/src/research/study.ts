@@ -74,7 +74,7 @@ export type SegmentWindow = Readonly<{
   endSeconds: number;
 }>;
 
-/** `phaseId`, or `phaseId/subPhaseId`; the same text `blockIdOf` produces. */
+/** `phaseId`, or `phaseId/subPhaseId`. */
 /** The attacks of a phase, then those of its sub-phases. */
 export function attacksOfPhase<A>(
   phase: Readonly<{
