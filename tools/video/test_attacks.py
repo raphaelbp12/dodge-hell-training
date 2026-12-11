@@ -48,6 +48,18 @@ class VolleyGeometryTest(unittest.TestCase):
         self.assertEqual((report.arms, len(report.bullets), report.ring), (6, 5, True))
         self.assertTrue(any("missing" in reason for reason in report.low_confidence))
 
+    def test_arms_of_three_shot_fans_count_as_four_arms(self):
+        # Phase 3 bee shots: 4 arms 90 degrees apart, each a fan of 3 bullets about 8 degrees apart.
+        angles = [c + d for c in (60, 150, 240, 330) for d in (-8, 0, 8)]
+        report = shape("bee", 100, [track("bee", 100, a) for a in angles])
+        self.assertEqual((report.arms, report.per_arm, report.ring, report.low_confidence), (4, 3, True, []))
+
+    def test_a_fan_with_a_hidden_bullet_is_low_confidence(self):
+        angles = [c + d for c in (60, 150, 240, 330) for d in (-8, 0, 8)][1:]
+        report = shape("bee", 100, [track("bee", 100, a) for a in angles])
+        self.assertEqual((report.arms, report.per_arm), (4, 3))
+        self.assertTrue(any("1 bullet(s) missing" in reason for reason in report.low_confidence))
+
     def test_an_unreliable_camera_is_low_confidence(self):
         report = describe_volley(volley("ball", 100, ring("ball", 100, 4)), frozenset({105}))
         self.assertTrue(any("camera" in reason for reason in report.low_confidence))
@@ -80,6 +92,13 @@ class AttackTest(unittest.TestCase):
     def reports(self, volleys):
         return [describe_volley(v) for v in volleys]
 
+    def test_a_spiral_of_fans_rotates_by_its_arm_centres(self):
+        volleys = [volley("bee", round(t * RATE), [track("bee", round(t * RATE), c + 20 * t + d)
+                                                   for c in (0, 90, 180, 270) for d in (-8, 0, 8)]) for t in self.TIMES]
+        (attack,) = group_attacks(self.reports(volleys), RATE)
+        self.assertEqual((attack.arms, attack.per_arm), (4, 3))
+        self.assertAlmostEqual(attack.rotation, 20.0, delta=0.5)
+
     def test_a_spiral_reports_arms_interval_and_rotation(self):
         volleys = [volley("blue", round(t * RATE), ring("blue", round(t * RATE), 3, 37.5 * t)) for t in self.TIMES]
         (attack,) = group_attacks(self.reports(volleys), RATE)
@@ -99,6 +118,21 @@ class AttackTest(unittest.TestCase):
         low, high = sorted(a.rotation for a in attacks)
         self.assertAlmostEqual(low, -37.5, delta=1.5)
         self.assertAlmostEqual(high, 37.5, delta=1.5)
+
+    def test_two_opposite_spirals_that_overlap_at_times_stay_two_spirals(self):
+        # Phase 3 blue balls: a volley every 0.4 s of two 3-arm rings turning 15 degrees per volley each way; every
+        # 4th volley the rings coincide and only 3 bullets are seen.
+        volleys = []
+        for k in range(9):
+            frame = round((3.0 + 0.4 * k) * RATE)
+            both = ring("blue", frame, 3, 15 * k) + ([] if k % 4 == 0 else ring("blue", frame, 3, -15 * k))
+            volleys.append(volley("blue", frame, both))
+        attacks = group_attacks(self.reports(volleys), RATE)
+        self.assertEqual([(a.arms, len(a.volleys)) for a in attacks], [(3, 9), (3, 9)])
+        low, high = sorted(a.rotation for a in attacks)
+        self.assertAlmostEqual(low, -37.5, delta=1.5)
+        self.assertAlmostEqual(high, 37.5, delta=1.5)
+        self.assertAlmostEqual(attacks[0].interval, 0.4, places=2)
 
     def test_an_ambiguous_rotation_is_the_slowest_and_low_confidence(self):
         volleys = [volley("red", round(t * RATE), ring("red", round(t * RATE), 4, 80 * t)) for t in self.TIMES]

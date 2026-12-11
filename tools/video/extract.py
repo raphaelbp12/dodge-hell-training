@@ -30,9 +30,9 @@ from enemies import (MIN_ENEMY_SIGHTINGS, OWN_BODY_TILES, UNKNOWN_HIDDEN_FRAMES,
                      player_path)
 from pipeline import ROOT, follow, observe, observe_enemies, read_frames
 from tracks import Sighting
-from report import build_report, contact_sheet, render_summary, render_timeline, review_split
+from report import build_report, contact_sheet, render_summary, render_timeline, review_split, study_phases
 from phases import attack_changes, colour_changes, match_boundaries, propose_phases, stalls
-from score import TOLERANCE_FRAMES, answer_key, describe, score
+from score import STUDY, TOLERANCE_FRAMES, answer_key, describe, score
 from volleys import MIN_SIGHTINGS, find_volleys
 
 REVIEW_SIZE = (1280, 720)  # The largest review image, in pixels.
@@ -72,7 +72,7 @@ def report_attacks(config: Config, volleys, first: int, poses) -> int:
         interval = "-" if a.interval is None else f"{a.interval:.2f} s"
         rotation = "-" if a.rotation is None else f"{a.rotation:+.1f} deg/s"
         speed = f"{statistics.median(speeds):.1f} tiles/s" if speeds else "-"
-        print(f"{a.family:<14} arms {a.arms:>2}  interval {interval:>7}  rotation {rotation:>12}  speed {speed:>12}  "
+        print(f"{a.family:<14} arms {a.arms:>2}{f'x{a.per_arm}' if a.per_arm > 1 else '':<3}  interval {interval:>7}  rotation {rotation:>12}  speed {speed:>12}  "
               f"volleys {len(a.volleys):>2}  from {a.volleys[0].frame / rate:.2f} s")
         for reason in a.low_confidence:
             print(f"    low confidence: {reason}")
@@ -245,10 +245,10 @@ def report_fight(config_path: Path, config: Config, first, last, detections, pos
     return 0
 
 
-def run_report(config_path: Path, config: Config, first, last, detections, poses, tracks, weak) -> int:
-    """Every stage over the whole fight, written to `reports/<video>/`: fight.json, summary.md, review.png and timeline.html."""
+def run_report(config_path: Path, config: Config, first, last, detections, poses, tracks, weak, name=None) -> int:
+    """Every stage, written to `reports/<name>/` (the video's name by default): fight.json, summary.md, review.png and timeline.html."""
     rate = config.info.frame_rate
-    out = ROOT / "local" / "reports" / config.video.stem
+    out = ROOT / "local" / "reports" / (name or config.video.stem)
     out.mkdir(parents=True, exist_ok=True)
     seen, strangers = find_enemies(config_path, config, first, last, detections, poses)
     found = find_volleys(tracks, weak)
@@ -263,6 +263,8 @@ def run_report(config_path: Path, config: Config, first, last, detections, poses
     source = {"video": config.video.name, "sourceUrl": config.source_url, "frameRate": rate,
               "pixelsPerTile": config.pixels_per_tile}
     data = build_report(source, phases, kept, seen, player, reports, shooters, attacks, strangers, rate, config.enemy_sprites[0] if config.enemy_sprites else None)
+    # Display only: the timeline bands are the approved study's phases; detection never reads them (step 153.4).
+    data["studyPhases"] = study_phases(json.loads(STUDY.read_text(encoding="utf-8"))["boundaries"], last / rate)
     capacity = (REVIEW_SIZE[0] // 80) * (REVIEW_SIZE[1] // 94)  # report.TILE, TILE + LABEL
     # Unknown groups and the earliest low-confidence volleys share the sheet; see review_split.
     unknown = [(u, e) for u, e in zip(data["unknowns"], strangers)]
@@ -324,7 +326,10 @@ def main() -> int:
             print(f"review image: {write_review(config, detections, options.review)}")
         return 0
     if options.command == "run":
-        return run_report(options.config, config, first, last, detections, poses, tracks, weak)
+        # A part of the fight gets its own folder, so it never overwrites the whole-fight report.
+        part = options.start is not None or options.end is not None
+        name = f"{config.video.stem}-{start:g}-{end:g}s" if part else None
+        return run_report(options.config, config, first, last, detections, poses, tracks, weak, name)
     if options.command == "fight":
         return report_fight(options.config, config, first, last, detections, poses, tracks, weak)
     if options.command == "enemies":

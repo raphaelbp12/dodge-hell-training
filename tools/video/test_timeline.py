@@ -15,6 +15,27 @@ def page(url=None, name="ball", enemies=()):
     return render_timeline(report), report
 
 
+class StudyPhasesTest(unittest.TestCase):
+    def test_sub_segments_of_one_phase_merge_into_one_band(self):
+        from report import study_phases
+        boundaries = [{"timeSeconds": 310, "segmentId": "phase-2/b"}, {"timeSeconds": 301, "segmentId": "phase-1/a"},
+                      {"timeSeconds": 305, "segmentId": "phase-1/b"}]
+        self.assertEqual(study_phases(boundaries, 320), [
+            {"name": "phase-1", "startSeconds": 301, "endSeconds": 310},
+            {"name": "phase-2", "startSeconds": 310, "endSeconds": 320}])
+
+    def test_timeline_bands_are_the_study_phases_when_given(self):
+        report = make([volley(300)])
+        report["studyPhases"] = [{"name": "phase-1-honey-pond", "startSeconds": 295, "endSeconds": 320}]
+        html = render_timeline(report)
+        self.assertIn(">phase-1-honey-pond<", html)
+        self.assertIn("detected changes", html)
+
+    def test_no_study_row_without_study_phases(self):
+        html, _ = page()
+        self.assertNotIn("study phases", html)
+
+
 class TimelineTest(unittest.TestCase):
     def test_one_mark_per_volley_and_keyboard_reachable(self):
         html, report = page()
