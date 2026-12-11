@@ -171,8 +171,9 @@ class Detector:
                 )
                 self.bombs[sprite.name] = (colour, BOMB_PURE_SHARE if shared else 0.0)
 
-    def detect(self, frame: np.ndarray, number: int, weak: bool = False) -> list[Detection]:
-        """The frame's sprites. With `weak`, also those scoring below MIN_SCORE, for the search of dense waves."""
+    def detect(self, frame: np.ndarray, number: int, weak: bool = False, minimum: float | None = None) -> list[Detection]:
+        """The frame's sprites. With `weak`, also those scoring below MIN_SCORE, for the search of dense waves.
+        `minimum` replaces both limits for the sprites (an enemy's one pose scores low while it animates)."""
         left, top, width, height = self.play_area or (0, 0, frame.shape[1], frame.shape[0])
         area = frame[top : top + height, left : left + width]
         visible = np.ones((height, width), bool)
@@ -191,7 +192,7 @@ class Detector:
             chosen = (np.append(selects, False)[nearest] & visible).astype(np.float32)
             places = self._candidates(chosen, family, family.colour_areas[selects].sum())
             if len(places):
-                found += self._confirm(padded, places, family, WEAK_SCORE if weak else MIN_SCORE)
+                found += self._confirm(padded, places, family, minimum or (WEAK_SCORE if weak else MIN_SCORE))
         return [
             Detection(number, family.name, float(x + left), float(y + top), float(angle), float(score))
             for score, y, x, angle, family in self._distinct(found)

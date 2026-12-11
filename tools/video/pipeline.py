@@ -15,6 +15,8 @@ import sprites
 from camera import Camera, Pose, moving_blobs
 from config import Config
 from detect import MIN_SCORE, UNKNOWN, Detection, Detector, cache_key
+import enemies
+from enemies import ENEMY_MIN_SCORE
 from tracks import Sighting, Track, link
 
 ROOT = Path(__file__).parent
@@ -137,3 +139,33 @@ def follow(
         )
 
     return link(sightings, config.info.frame_rate, first + len(poses) - 1, inside), weak
+
+
+def _detect_enemy_chunk(config: Config, first: int, last: int) -> list[Detection]:
+    cv2.setNumThreads(1)
+    every = sprites.load_sprites(SPRITES)
+    detector = Detector({n: every[n] for n in config.enemy_sprites}, config.pixels_per_tile, config.play_area, config.ignore_areas)
+    return [
+        d
+        for number, frame in read_frames(config.video, first, last)
+        for d in detector.detect(frame, number, minimum=ENEMY_MIN_SCORE)
+    ]
+
+
+def observe_enemies(config_path: Path, config: Config, first: int, last: int) -> list[Detection]:
+    """Detections of the enemy sprites in video pixels, cached like `observe`."""
+    modules = [Path(module.__file__) for module in (detect, sprites, enemies)]
+    inputs = [Path(config_path), *sorted(SPRITES.glob("*.png")), *modules, Path(__file__)]
+    path = CACHE / f"{config.video.stem}-enemies-{cache_key(config.video, inputs, (first, last))}.json"
+    if path.is_file():
+        return [Detection(*row) for row in json.loads(path.read_text(encoding="utf-8"))]
+    starts = range(first, last + 1, CHUNK_FRAMES)
+    ends = [min(start + CHUNK_FRAMES - 1, last) for start in starts]
+    with ProcessPoolExecutor(min(MAX_WORKERS, os.cpu_count() or 1)) as workers:
+        chunks = list(workers.map(_detect_enemy_chunk, [config] * len(starts), starts, ends))
+    found = [d for chunk in chunks for d in chunk]
+    CACHE.mkdir(parents=True, exist_ok=True)
+    partial = path.with_suffix(".partial")
+    partial.write_text(json.dumps([astuple(d) for d in found]), encoding="utf-8")
+    partial.replace(path)
+    return found
