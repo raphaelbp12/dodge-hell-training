@@ -41,7 +41,7 @@ def build_report(source, phases, health, enemies, player, reports, shooters, att
     volleys = [
         {"id": ids[id(r)], "sprite": r.family, "timeSeconds": r.frame / rate,
          "shooterId": None if s is None else f"e{s}", "origin": list(r.origin),
-         "anglesDegrees": [b.angle for b in r.bullets], "speedTilesPerSecond": _median(b.speed for b in r.bullets),
+         "arms": r.arms, "perArm": r.per_arm, "anglesDegrees": [b.angle for b in r.bullets], "speedTilesPerSecond": _median(b.speed for b in r.bullets),
          "lifetimeSeconds": _median(b.lifetime for b in r.bullets), "confidence": _confidence(r.low_confidence + doubt),
          "reasons": r.low_confidence + doubt}
         for r, (s, doubt) in zip(reports, shooters)
@@ -62,12 +62,17 @@ def build_report(source, phases, health, enemies, player, reports, shooters, att
         "health": [{"timeSeconds": t, "value": r.value, "max": r.maximum} for t, r in health],
         "entities": entities,
         "volleys": volleys,
-        "attacks": [{"id": f"a{i}", "sprite": a.family, "volleyIds": [ids[id(v)] for v in a.volleys], "arms": a.arms,
+        "attacks": [{"id": f"a{i}", "sprite": a.family, "volleyIds": [ids[id(v)] for v in a.volleys], "arms": a.arms, "perArm": a.per_arm,
                      "intervalSeconds": a.interval, "rotationDegreesPerSecond": a.rotation,
                      "confidence": _confidence(a.low_confidence)} for i, a in enumerate(attacks)],
         "unknowns": [{"id": f"u{i}", "firstSeconds": e.first_seen / rate, "count": len(e.frames)}
                      for i, e in enumerate(strangers)],
     }
+
+
+def _arms(item) -> str:
+    """Arm count, with the bullets of each arm's fan when there are several: 4x3."""
+    return f"{item['arms']}x{item['perArm']}" if item["perArm"] > 1 else str(item["arms"])
 
 
 def _num(value, digits=1, sign=False):
@@ -98,7 +103,7 @@ def _phase_section(report, number, phase, codes):
     for a, mine in inside:
         who = Counter(codes.get(names.get(v["shooterId"]), "-") for v in mine).most_common(2)
         lines.append(
-            f"  - {escape(a['sprite'])}|{len(mine)}|{','.join(f'{n}x{c}' for n, c in who)}|{a['arms']}|"
+            f"  - {escape(a['sprite'])}|{len(mine)}|{','.join(f'{n}x{c}' for n, c in who)}|{_arms(a)}|"
             f"{_num(a['intervalSeconds'], 2)}|{_num(a['rotationDegreesPerSecond'], 1, True)}|"
             f"{_num(_median(v['speedTilesPerSecond'] for v in mine), 1)}|"
             f"{_num(_median(v['lifetimeSeconds'] for v in mine), 2)}|{a['confidence'][0].upper()}")
@@ -116,7 +121,7 @@ def render_summary(report, limit=SUMMARY_LIMIT, review=(0, 0)) -> str:
                f"{len(report['volleys'])} volleys, {len(report['attacks'])} attacks, {len(report['entities'])} followed "
                "objects. Every value is in `fight.json`; `review.png` shows the unknown and least certain results.", "",
                "## Phases", "",
-               "Attack line: sprite|volleys|shooter (code x volleys, - none)|arms|interval s|rotation deg/s|"
+               "Attack line: sprite|volleys|shooter (code x volleys, - none)|arms (x bullets per arm)|interval s|rotation deg/s|"
                "speed tiles/s|lifetime s|confidence (H high, L low). Shooters: "
                + (", ".join(f"{c} = {escape(n)}" for n, c in codes.items()) or "none named") + ".", ""]
         for i, p in enumerate(report["phases"], 1):
@@ -168,13 +173,29 @@ def _t(text) -> str:
     return htmllib.escape(str(text), quote=True)
 
 
+def study_phases(boundaries, end: float) -> list[dict]:
+    """The study's phases from its boundaries: sub-segments (`phase/segment`) of one phase merge into one band."""
+    out = []
+    for b in sorted(boundaries, key=lambda b: b["timeSeconds"]):
+        name = b["segmentId"].split("/")[0]
+        if out and out[-1]["name"] == name:
+            continue
+        if out:
+            out[-1]["endSeconds"] = b["timeSeconds"]
+        out.append({"name": name, "startSeconds": b["timeSeconds"], "endSeconds": end})
+    return out
+
+
 def render_timeline(report) -> str:
     """One self-contained HTML page (plan V52 step 154.2): inline CSS, SVG and a few lines of script, no network."""
     left, width, row = 170, 1400, 22
     volleys, entities = report["volleys"], [e for e in report["entities"] if e["kind"] == "minion"]
     end = max([1.0] + [v["timeSeconds"] for v in volleys] + [p["endSeconds"] for p in report["phases"]]
               + [h["timeSeconds"] for h in report["health"]] + [e["lastSeconds"] for e in entities])
-    x = lambda t: left + t / end * width
+    begin = min([end] + [v["timeSeconds"] for v in volleys] + [p["startSeconds"] for p in report["phases"]]
+                + [h["timeSeconds"] for h in report["health"]])
+    begin = min(begin, end - 1)
+    x = lambda t: left + (t - begin) / (end - begin) * width
     url = report["source"].get("sourceUrl")
     url = url if isinstance(url, str) and url.startswith(("http://", "https://")) else None
     out, y = [], 0
@@ -182,7 +203,16 @@ def render_timeline(report) -> str:
     def label(text, y):
         out.append(f'<text x="4" y="{y + 15}" class="label">{_t(text)}</text>')
 
-    label("phases", y)
+    study = report.get("studyPhases") or []
+    if study:
+        label("study phases", y)
+        for i, p in enumerate(study):
+            x0, x1 = x(p["startSeconds"]), x(p["endSeconds"])
+            out.append(f'<rect x="{x0:.1f}" y="{y + 2}" width="{max(1, x1 - x0):.1f}" height="{row - 4}" class="study s{i % 2}">'
+                       f'<title>{_t(p["name"])}: {p["startSeconds"]:.1f}-{p["endSeconds"]:.1f} s</title></rect>'
+                       f'<text x="{x0 + 3:.1f}" y="{y + 15}" class="label">{_t(p["name"])}</text>')
+        y += row
+    label("detected changes" if study else "phases", y)
     for i, p in enumerate(report["phases"], 1):
         out.append(f'<rect x="{x(p["startSeconds"]):.1f}" y="{y + 2}" width="{max(1, x(p["endSeconds"]) - x(p["startSeconds"])):.1f}" '
                    f'height="{row - 4}" class="phase {_t(p["confidence"])}"><title>phase {i}: {p["startSeconds"]:.1f}-'
@@ -202,7 +232,7 @@ def render_timeline(report) -> str:
             cx, cy, low = x(v["timeSeconds"]), y + row / 2, v["confidence"] == "low"
             text = f'{v["sprite"]} volley at {v["timeSeconds"]:.1f} s, {v["confidence"]} confidence'
             detail = {"id": v["id"], "sprite": v["sprite"], "time": f'{v["timeSeconds"]:.1f} s', "shooter": v["shooterId"] or "none",
-                      "arms": len(v["anglesDegrees"]), "speed": v["speedTilesPerSecond"], "lifetime": v["lifetimeSeconds"],
+                      "arms": _arms(v), "bullets": len(v["anglesDegrees"]), "speed": v["speedTilesPerSecond"], "lifetime": v["lifetimeSeconds"],
                       "confidence": v["confidence"], "reasons": "; ".join(v["reasons"]) or "none"}
             attrs = " ".join(f'data-{k}="{_t(d)}"' for k, d in detail.items())
             link = f' data-seconds="{int(v["timeSeconds"])}"' if url else ""
@@ -217,7 +247,10 @@ def render_timeline(report) -> str:
             out.append(f'<rect x="{x(e["firstSeconds"]):.1f}" y="{y + 6}" width="{max(1, x(e["lastSeconds"]) - x(e["firstSeconds"])):.1f}" '
                        f'height="{row - 12}" class="present"><title>{_t(name)} {e["firstSeconds"]:.1f}-{e["lastSeconds"]:.1f} s</title></rect>')
         y += row
-    ticks = "".join(f'<text x="{x(t):.1f}" y="{y + 14}" class="label">{t} s</text>' for t in range(0, int(end) + 1, 60))
+    ticks = "".join(f'<text x="{x(t):.1f}" y="{y + 14}" class="label">{t} s</text>'
+                    for t in range(-(-int(begin) // 30) * 30, int(end) + 1, 30))
+    ticks += "".join(f'<line x1="{x(p["startSeconds"]):.1f}" x2="{x(p["startSeconds"]):.1f}" y1="0" y2="{y}" class="divider"/>'
+                     for p in study)
     link_js = ('var a=document.createElement("a");a.href=U+(U.indexOf("?")<0?"?":"&")+"t="+g.dataset.seconds;'
                'a.textContent="open video at this time";d.appendChild(document.createElement("br"));d.appendChild(a);') if url else ""
     script = ('var d=document.getElementById("detail"),U=' + (json.dumps(url).replace("<", "\\u003c") if url else '""') +
@@ -227,6 +260,7 @@ def render_timeline(report) -> str:
               'g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(g)}})});')
     css = ("body{font:13px sans-serif;margin:8px}.label{font-size:11px;fill:#333}.mark circle{fill:#1a6}.mark rect{fill:#c40}"
            ".mark:focus,.mark:hover{outline:2px solid #05f}.phase{fill:#cde;stroke:#678}.phase.low{stroke-dasharray:4 2;fill:#eee}"
+           ".study.s0{fill:#fde7b0}.study.s1{fill:#cfe3f7}.divider{stroke:#888;stroke-dasharray:3 3}"
            ".health{fill:none;stroke:#a22;stroke-width:1.5}.present{fill:#9bd}#detail{position:sticky;top:0;background:#ffd;padding:6px;min-height:1.5em}")
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Fight timeline: {_t(report["source"]["video"])}</title>'
             f'<style>{css}</style></head><body><h1>Fight timeline: {_t(report["source"]["video"])}</h1>'
