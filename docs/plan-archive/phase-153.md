@@ -93,7 +93,7 @@ The tests pass. The step records which enemies have an image. No image is commit
 
 ### Step 153.3 - Enemy And Player Paths
 
-Status: blocked. Dependencies: 153.1, 153.2. Needs a user decision: false Queen tracks at about 525-563 s leave the arena in the path review image, and removing them needs detection tuning outside phase 3.
+Status: complete. Dependencies: 153.1, 153.2. Was blocked on false Queen tracks at about 525-563 s; the user stated on 2026-12-11 that the Queen dies at 512.333 s, so those tracks are minions matched against her image, and decided that the tool is reviewed one phase at a time (DC-V52-15). The path image of phase 3 (`python tools/video/extract.py enemies tools/video/queen.json --start 340.833 --end 358.833`, 40 pixels per tile) holds both paths within about 6 by 6 tiles: the Queen at her place and the player about 5 tiles from her, as in the video, inside the arena.
 
 **Implementation prompt**
 

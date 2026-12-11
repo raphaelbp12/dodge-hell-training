@@ -71,11 +71,13 @@ python tools/video/extract.py score tools/video/queen.json --start 340.833 --end
 
 It compares the volleys it finds with the hand-tagged study `docs/killer-bee-queen-study-TFclwuPtC94.json`. An event counts as found when the tool reports a volley of the same sprite within 2 frames. The output is a table per sprite, the median time offset, every miss and false volley, and `PASSED` (exit code 0) or `FAILED` (exit code 1). The proof target is at least 90% found and at most 10% false.
 
-### `run`: the whole fight, as a report
+### `run`: one phase, as a report
 
 ```
-python tools/video/extract.py run tools/video/queen.json
+python tools/video/extract.py run tools/video/queen.json --start 340.833 --end 358.833
 ```
+
+Study one phase at a time (DC-V52-15): a phase of about 20 s runs in seconds once detected and gives a summary of about 4,000 characters, while the whole fight took over 3 hours to detect and mixes phases whose settings were never checked. A run with `--start` or `--end` writes to `local/reports/<video name>-<start>-<end>s/`, so it never overwrites another phase's report; without them it covers the configuration's whole range.
 
 It composes every stage (detection, camera, tracks, volleys, attacks, enemies, player path, health, phases) over the configuration's range and writes `local/reports/<video name>/`:
 
@@ -92,7 +94,7 @@ It composes every stage (detection, camera, tracks, volleys, attacks, enemies, p
 1. Download the video named by `sourceUrl` into `local/videos/` and the bullet sprites into `local/sprites/` (see Setup).
 2. Collect enemy images: an agent with Claude in Chrome (`claude --chrome`) reads the encounter's RealmEye wiki page in your own browser, then the images are downloaded with `curl` and a desktop user agent into `local/sprites/`. Only the encounter's named enemies are collected; name a minion from an `unknown` close-up when needed.
 3. Write the configuration (see Configuration) and measure `pixelsPerTile`.
-4. Run `score` on a phase with hand-tagged marks, then `run` on the whole fight.
+4. Run `score` on a phase with hand-tagged marks, then `run` on that phase.
 
 ### Options
 
