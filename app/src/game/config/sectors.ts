@@ -4,6 +4,8 @@
 // sector's width is therefore the clockwise span from `fromDegrees` to
 // `toDegrees`, wrapping across zero when `toDegrees` is numerically smaller.
 
+import { wrapDegrees } from "../math";
+
 const fullCircleDegrees = 360;
 
 /** Clockwise width of one `[fromDegrees, toDegrees]` sector, in [0, 360]. */
@@ -12,7 +14,7 @@ export function sectorWidthDegrees(
   toDegrees: number,
 ): number {
   const span = toDegrees - fromDegrees;
-  const normalized = ((span % fullCircleDegrees) + fullCircleDegrees) % fullCircleDegrees;
+  const normalized = wrapDegrees(span);
   // A nonzero span that is a whole number of turns is a full circle, not an
   // empty sector; a zero span is a no-op.
   return normalized === 0 && span !== 0 ? fullCircleDegrees : normalized;
@@ -30,9 +32,7 @@ export function totalCoverageDegrees(
   for (const [fromDegrees, toDegrees] of sectors) {
     const width = sectorWidthDegrees(fromDegrees, toDegrees);
     if (width === 0) continue;
-    const start =
-      ((fromDegrees % fullCircleDegrees) + fullCircleDegrees) %
-      fullCircleDegrees;
+    const start = wrapDegrees(fromDegrees);
     const end = start + width;
     if (end <= fullCircleDegrees) intervals.push([start, end]);
     else {

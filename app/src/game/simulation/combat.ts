@@ -19,6 +19,7 @@ import { spawnEnemy } from "./spawning";
 import { currentPhaseOf } from "./phase-queries";
 import type { EnemyArchetype } from "../config/encounter/types";
 import {
+  offsetBetween,
   sweptConvexOverlap,
   transformBodyVertices,
   weaponHitZone,
@@ -254,9 +255,9 @@ export function resolveEnemyContact(
     const enemyEnd = enemy.positionTiles;
     const overlaps = sweptConvexOverlap(
       transformBodyVertices(archetype.verticesTiles, enemyStart),
-      { x: enemyEnd.x - enemyStart.x, y: enemyEnd.y - enemyStart.y },
+      offsetBetween(enemyStart, enemyEnd),
       transformBodyVertices(state.config.player.verticesTiles, playerStart),
-      { x: playerEnd.x - playerStart.x, y: playerEnd.y - playerStart.y },
+      offsetBetween(playerStart, playerEnd),
     );
     if (!overlaps) continue;
     // Stable synthetic shard identity derived from the enemy id, not a

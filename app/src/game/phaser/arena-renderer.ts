@@ -12,7 +12,10 @@ import { currentPhaseOf } from "../simulation/phases";
 import type { DetonationEvent, SimulationState } from "../simulation/simulation";
 import type { ShardState, Vector2 } from "../models";
 import { bombExplosionFrameIndex } from "./appearance-pixels";
-import { octagonStaircaseRows } from "./arena-staircase";
+import {
+  octagonStaircaseRows,
+  staircaseRowBoundsPixels,
+} from "./arena-staircase";
 import { drawGroundHazard } from "./ground-hazard";
 import { hazardOutlinesOf } from "./terrain-art";
 import {
@@ -21,9 +24,18 @@ import {
   type AppearanceTextureKeys,
 } from "./projectile-textures";
 import { pixelsPerTile, presentation } from "./presentation";
+import { tilesToPixelPoints } from "./tile-pixels";
 
 function hexColourToNumber(hex: string): number {
   return Phaser.Display.Color.HexStringToColor(hex).color;
+}
+
+function projectileBodyColor(
+  appearance: ProjectileAppearanceSpec | null | undefined,
+  hasHitPlayer: boolean,
+): number {
+  if (appearance?.bomb) return hexColourToNumber(appearance.bomb.bodyColor);
+  return hasHitPlayer ? presentation.spentShard : presentation.shard;
 }
 
 function projectileAppearances(
@@ -190,10 +202,12 @@ export class ArenaRenderer {
     this.drawHazards(centerX, centerY, this.getState().config.arena.hazards);
     this.ground.lineStyle(1, presentation.grid);
     for (const row of rows) {
-      const left = centerX - row.halfWidthTiles * pixelsPerTile;
-      const right = centerX + row.halfWidthTiles * pixelsPerTile;
-      const top = centerY + (row.rowCenterTiles - 0.5) * pixelsPerTile;
-      const bottom = top + pixelsPerTile;
+      const { left, right, top, bottom } = staircaseRowBoundsPixels(
+        row,
+        centerX,
+        centerY,
+        pixelsPerTile,
+      );
       for (
         let tileX = Math.ceil(left / pixelsPerTile) * pixelsPerTile;
         tileX < right;
@@ -204,10 +218,12 @@ export class ArenaRenderer {
     }
     this.ground.lineStyle(3, presentation.boundary);
     for (const row of rows) {
-      const left = centerX - row.halfWidthTiles * pixelsPerTile;
-      const right = centerX + row.halfWidthTiles * pixelsPerTile;
-      const top = centerY + (row.rowCenterTiles - 0.5) * pixelsPerTile;
-      const bottom = top + pixelsPerTile;
+      const { left, right, top, bottom } = staircaseRowBoundsPixels(
+        row,
+        centerX,
+        centerY,
+        pixelsPerTile,
+      );
       const above = rows.find(
         (candidate) => candidate.rowCenterTiles === row.rowCenterTiles - 1,
       );
@@ -368,12 +384,8 @@ export class ArenaRenderer {
       heading?: number,
     ) => {
       const orientation = this.uprightOrientation(heading);
-      const points = transformBodyVertices(vertices, position, orientation).map(
-        (vertex) =>
-          new Phaser.Math.Vector2(
-            vertex.x * pixelsPerTile,
-            vertex.y * pixelsPerTile,
-          ),
+      const points = tilesToPixelPoints(
+        transformBodyVertices(vertices, position, orientation),
       );
       graphics.fillStyle(color).fillPoints(points, true);
     };
@@ -422,11 +434,7 @@ export class ArenaRenderer {
           this.projectiles,
           projectile.verticesTiles,
           shard.positionTiles,
-          appearance?.bomb
-            ? hexColourToNumber(appearance.bomb.bodyColor)
-            : shard.hasHitPlayer
-              ? presentation.spentShard
-              : presentation.shard,
+          projectileBodyColor(appearance, shard.hasHitPlayer),
           shard.orientationRadians,
         );
       }
@@ -441,25 +449,17 @@ export class ArenaRenderer {
         this.projectiles,
         projectile.verticesTiles,
         bomb.positionTiles,
-        appearance?.bomb
-          ? hexColourToNumber(appearance.bomb.bodyColor)
-          : bomb.hasHitPlayer
-            ? presentation.spentShard
-            : presentation.shard,
+        projectileBodyColor(appearance, bomb.hasHitPlayer),
         bomb.orientationRadians,
       );
       // A light keyline keeps dark bomb bodies readable on the dark floor and
       // the honey. It strokes the same polygon the hitbox uses (plan V17 2.2).
-      const keyline = transformBodyVertices(
-        projectile.verticesTiles,
-        bomb.positionTiles,
-        this.uprightOrientation(bomb.orientationRadians),
-      ).map(
-        (vertex) =>
-          new Phaser.Math.Vector2(
-            vertex.x * pixelsPerTile,
-            vertex.y * pixelsPerTile,
-          ),
+      const keyline = tilesToPixelPoints(
+        transformBodyVertices(
+          projectile.verticesTiles,
+          bomb.positionTiles,
+          this.uprightOrientation(bomb.orientationRadians),
+        ),
       );
       this.projectiles
         .lineStyle(

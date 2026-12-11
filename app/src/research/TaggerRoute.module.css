@@ -1311,13 +1311,6 @@
   grid-column: 1 / -1;
 }
 
-.editorFoot {
-  display: flex;
-  grid-column: 1 / -1;
-  align-items: center;
-  gap: 0.35rem;
-}
-
 .exportBox {
   display: flex;
   flex-direction: column;

@@ -3,7 +3,7 @@
  * bomb throws with detonations (E08). Pure: no video, DOM or React. The
  * cadence fit itself was removed by plan V23 Q17.
  */
-import type { Mark } from "./study";
+import { byTime, type Mark } from "./study";
 
 /** E06: the automatic split needs the longest gap to be at least this many times the shortest. */
 export const BURST_GAP_SPLIT_RATIO = 3;
@@ -48,7 +48,7 @@ export type DetonationPair = Readonly<{ throwSeconds: number; detonationSeconds:
 
 /** E08: each throw takes the first detonation after it and before the next throw; unpaired marks are ignored. */
 export function pairDetonations(marks: readonly Mark[]): readonly DetonationPair[] {
-  const sorted = [...marks].sort((first, second) => first.timeSeconds - second.timeSeconds);
+  const sorted = byTime(marks);
   const pairs: DetonationPair[] = [];
   sorted.forEach((mark, index) => {
     if (mark.kind !== "volley") return;

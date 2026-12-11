@@ -12,9 +12,8 @@ import { SWARM_CONFIG } from "../../test/swarm-config";
 import { createEnemy } from "./enemies";
 import { advanceSimulation, createSimulation } from "./simulation";
 import type { AttackSpec } from "../config/encounter";
+import { IDLE_INPUT as idle, STEP_SECONDS as step } from "./test-support";
 
-const idle = { north: false, south: false, east: false, west: false };
-const step = SWARM_CONFIG.simulation.fixedStepSeconds;
 const PRIMARY = primaryArchetype(SWARM_CONFIG);
 const steps = (count: number) => count * step;
 

@@ -7,7 +7,8 @@
  */
 import type { AttackMarks } from "../game/config/encounter";
 import { markedVolleysBetween } from "../game/simulation/marks";
-import { segmentIdOf, windowsForTrack, type SegmentRef, type SegmentWindow, type StudyV6 } from "./study";
+import { ownersOfRawFile } from "./rawMonsterFile";
+import { segmentIdOf, segmentRefOf, windowsForTrack, type SegmentWindow, type StudyV6 } from "./study";
 import { studyWindowsOfFile } from "./studyExport";
 import { firstWindowOf, trackMarksOf, trackWindowsOf, volleyTimesInWindow } from "./trackMarks";
 
@@ -81,19 +82,8 @@ const VALUE_FIELDS: readonly ValueChange["field"][] = [
   "exitAfterSeconds",
 ];
 
-function ownersOf(rawFile: unknown): Map<string, RawSegment> {
-  const owners = new Map<string, RawSegment>();
-  for (const phase of (rawFile as { phases: RawPhase[] }).phases) {
-    owners.set(phase.id, phase);
-    for (const sub of phase.subPhases ?? []) owners.set(`${phase.id}/${sub.id}`, sub);
-  }
-  return owners;
-}
-
-const refOf = (id: string): SegmentRef => {
-  const [phaseId, subPhaseId] = id.split("/");
-  return { phaseId, subPhaseId: subPhaseId ?? null };
-};
+const ownersOf = (rawFile: unknown): Map<string, RawSegment> =>
+  ownersOfRawFile((rawFile as { phases: RawPhase[] }).phases);
 
 const numberOrNull = (value: unknown) => (typeof value === "number" ? value : null);
 
@@ -145,7 +135,7 @@ export function parityReport(
   }
   const valueChanges: ValueChange[] = [];
   for (const [segmentId, exported] of exportedOwners) {
-    if (windowsForTrack(windows, refOf(segmentId)).length === 0) continue;
+    if (windowsForTrack(windows, segmentRefOf(segmentId)).length === 0) continue;
     const shipped = shippedOwners.get(segmentId);
     for (const field of VALUE_FIELDS) {
       const before = numberOrNull(shipped?.[field]);

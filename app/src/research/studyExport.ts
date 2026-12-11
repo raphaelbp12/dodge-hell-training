@@ -21,8 +21,14 @@ import {
 } from "../game/config/encounter";
 import { medianOf, pairDetonations } from "./cadenceFit";
 import type { DraftResult } from "./monsterDraft";
+import { fail, failFrom } from "./result";
+import { ownersOfRawFile } from "./rawMonsterFile";
 import {
+  attacksOfPhase,
+  byTime,
+  phaseOfSegmentId,
   segmentIdOf,
+  segmentRefOf,
   segmentWindows,
   windowsForTrack,
   type AttackTrack,
@@ -42,7 +48,6 @@ export const MEASURED_VARIANT_SUFFIX = "-measured";
 type RawSegment = Record<string, unknown> & { id: string; attacks: unknown };
 type RawPhase = RawSegment & { subPhases?: RawSegment[] | null };
 
-const fail = <T>(error: string): DraftResult<T> => ({ ok: false, error });
 
 const APPEARANCE_IDS: ReadonlySet<string> = new Set(Object.keys(AUTHORED_APPEARANCES.appearances));
 
@@ -113,8 +118,6 @@ export type SegmentMeasure = Readonly<{
   exitAfterSeconds: number | null;
 }>;
 
-const phaseOfId = (id: string) => id.split("/")[0];
-
 /** The earliest measurement, in video order, rounded; null for none. */
 const firstMeasured = (values: readonly number[]): number | null =>
   values.length === 0 ? null : roundToMillisecond(values[0]);
@@ -130,7 +133,7 @@ const firstMeasured = (values: readonly number[]): number | null =>
  * of the segment's boundary (E05).
  */
 export function measuredSegmentValues(study: StudyV6, ownerId: string): SegmentMeasure {
-  const sorted = [...study.boundaries].sort((first, second) => first.timeSeconds - second.timeSeconds);
+  const sorted = byTime(study.boundaries);
   const frameRate = study.provenance.frameRate;
   const frameSeconds = frameRate ? 1 / frameRate : 0;
   const isPhase = !ownerId.includes("/");
@@ -153,14 +156,14 @@ export function measuredSegmentValues(study: StudyV6, ownerId: string): SegmentM
   const exits: number[] = [];
   sorted.forEach((boundary, index) => {
     const next = sorted[index + 1];
-    if (!isPhase && boundary.segmentId === ownerId && next && phaseOfId(next.segmentId) === phaseOfId(ownerId))
+    if (!isPhase && boundary.segmentId === ownerId && next && phaseOfSegmentId(next.segmentId) === phaseOfSegmentId(ownerId))
       durations.push(next.timeSeconds - boundary.timeSeconds);
     const startsRun =
       isPhase &&
-      phaseOfId(boundary.segmentId) === ownerId &&
-      (index === 0 || phaseOfId(sorted[index - 1].segmentId) !== ownerId);
+      phaseOfSegmentId(boundary.segmentId) === ownerId &&
+      (index === 0 || phaseOfSegmentId(sorted[index - 1].segmentId) !== ownerId);
     if (!startsRun) return;
-    const leave = sorted.slice(index + 1).find((later) => phaseOfId(later.segmentId) !== ownerId);
+    const leave = sorted.slice(index + 1).find((later) => phaseOfSegmentId(later.segmentId) !== ownerId);
     if (leave) exits.push(leave.timeSeconds - boundary.timeSeconds);
   });
   return {
@@ -196,11 +199,6 @@ export function studyWindowsOfFile(study: StudyV6, rawFile: unknown): readonly S
     study.provenance.durationSeconds,
   );
 }
-
-const refOfOwnerId = (id: string): SegmentRef => {
-  const [phaseId, subPhaseId] = id.split("/");
-  return { phaseId, subPhaseId: subPhaseId ?? null };
-};
 
 /** Q02, Q16: the tracks export keeps, each with its marks, in study order. */
 export function exportedTracksOf(
@@ -278,11 +276,7 @@ export function monsterFileTextFromStudy(
 ): DraftResult<string> {
   const { archetypeId, study, config } = input;
   const result = structuredClone(input.currentRawFile) as { phases: RawPhase[] };
-  const owners = new Map<string, RawSegment>();
-  for (const phase of result.phases) {
-    owners.set(phase.id, phase);
-    for (const sub of phase.subPhases ?? []) owners.set(`${phase.id}/${sub.id}`, sub);
-  }
+  const owners = ownersOfRawFile(result.phases);
   for (const track of study.tracks) {
     const id = segmentIdOf(track.location);
     if (!owners.has(id)) return fail(`Track ${track.id} is in segment ${id}, which is not in the file.`);
@@ -291,7 +285,7 @@ export function monsterFileTextFromStudy(
   const exported = exportedTracksOf(study, windows);
   const variants: Record<string, Record<string, unknown>> = {};
   for (const [id, owner] of owners) {
-    if (windowsForTrack(windows, refOfOwnerId(id)).length === 0) continue;
+    if (windowsForTrack(windows, segmentRefOf(id)).length === 0) continue;
     owner.attacks = exported
       .filter(({ track }) => segmentIdOf(track.location) === id)
       .map(({ track, marks }) => {
@@ -326,10 +320,10 @@ export function monsterFileTextFromStudy(
       minionCapOf(archetypeId, config),
     );
     for (const phase of archetypes[archetypeId].phases)
-      for (const attack of [...phase.attacks, ...(phase.subPhases ?? []).flatMap((sub) => sub.attacks)])
+      for (const attack of attacksOfPhase(phase))
         if (!((attack.projectile ?? attack.projectileChoices[0]) in variants)) validateAttackSpec(config, attackSpecFromAuthored(attack));
   } catch (cause) {
-    return fail(cause instanceof Error ? cause.message : String(cause));
+    return failFrom(cause);
   }
   return { ok: true, value: `${JSON.stringify(result, null, 2)}\n` };
 }

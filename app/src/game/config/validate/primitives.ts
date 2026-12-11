@@ -61,3 +61,59 @@ export function record(value: unknown, path: string): Record<string, unknown> {
   if (!isRecord(value)) reject(path, "must be an object");
   return value;
 }
+
+/** `{}` when `source[key]` is undefined, else `{ [key]: read(...) }`, so an absent optional key stays absent. */
+export function optionalField<K extends string, T>(
+  source: Record<string, unknown>,
+  key: K,
+  path: string,
+  read: (value: unknown, path: string) => T,
+): { [P in K]?: T } {
+  return (
+    source[key] === undefined
+      ? {}
+      : { [key]: read(source[key], `${path}.${key}`) }
+  ) as { [P in K]?: T };
+}
+
+/** Rejects every listed field that is present (`in`) on `source`. */
+export function rejectAuthoredFields(
+  source: Record<string, unknown>,
+  path: string,
+  fields: readonly string[],
+  reason: string,
+): void {
+  for (const field of fields)
+    if (field in source) reject(`${path}.${field}`, reason);
+}
+
+/** An array read item by item at `path[index]`; the reasons stay per caller. */
+export function frozenList<T>(
+  value: unknown,
+  path: string,
+  notArrayReason: string,
+  emptyReason: string,
+  read: (item: unknown, itemPath: string) => T,
+): readonly T[] {
+  if (!Array.isArray(value)) reject(path, notArrayReason);
+  if (value.length === 0) reject(path, emptyReason);
+  return Object.freeze(
+    value.map((item: unknown, index: number) => read(item, `${path}[${index}]`)),
+  );
+}
+
+export function ringRadiusFraction(value: unknown, path: string): number {
+  const fraction = positiveNumber(value, path);
+  if (fraction >= 1) reject(path, "must be inside the arena, below 1");
+  return fraction;
+}
+
+export function oneOf<T extends string>(
+  value: unknown,
+  path: string,
+  allowed: readonly T[],
+  reason: string,
+): T {
+  if (!allowed.includes(value as T)) reject(path, reason);
+  return value as T;
+}

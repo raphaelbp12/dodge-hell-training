@@ -55,89 +55,59 @@ function PatternControls({
   const kind = pattern.kind as string;
   const suffix = `${scope ? ` of${scope}` : ""} of ${attackId}`;
   const number = (key: string, label: string, helpText: string, optional = false) => (
-    <CommitInput
+    <NumberField
       label={`${label}${suffix}`}
       caption={label}
-      help={<HelpMark text={helpText} />}
+      helpText={helpText}
       value={pattern[key] === undefined ? "" : String(pattern[key])}
-      step="any"
       blankAllowed={optional}
-      onCommit={(text) => {
-        if (text.trim() === "" && !optional) return false;
-        return send({
-          field: "pattern",
-          key,
-          value: text.trim() === "" ? undefined : Number(text),
-        });
-      }}
+      onNumber={(value) => send({ field: "pattern", key, value })}
     />
   );
   const armPattern = pattern.armPattern as Pattern | undefined;
   const armKind = (armPattern?.kind as string | undefined) ?? "single";
   const armKey = (key: string, label: string, helpText: string) => (
-    <CommitInput
+    <NumberField
       label={`${label}${suffix}`}
       caption={label}
-      help={<HelpMark text={helpText} />}
+      helpText={helpText}
       value={armPattern?.[key] === undefined ? "" : String(armPattern[key])}
-      step="any"
-      onCommit={(text) =>
-        text.trim() !== "" &&
-        send({
-          field: "pattern",
-          key: "armPattern",
-          value: { ...armPattern, [key]: Number(text) },
-        })
+      onNumber={(value) =>
+        send({ field: "pattern", key: "armPattern", value: { ...armPattern, [key]: value } })
       }
     />
   );
   const readOnly = READ_ONLY_RING_FIELDS.filter((key) => pattern[key] !== undefined);
   return (
     <>
-      <label>
-        <span>Pattern kind</span>
-        <HelpMark text={help.HELP_ATTACK_KIND} />
-        <select
-          aria-label={`Pattern kind${suffix}`}
-          value={kind}
-          onChange={(event) =>
-            send({ field: "patternKind", value: event.target.value as (typeof KINDS)[number] })
-          }
-        >
-          {kinds.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-      </label>
+      <SelectField
+        caption="Pattern kind"
+        helpText={help.HELP_ATTACK_KIND}
+        ariaLabel={`Pattern kind${suffix}`}
+        value={kind}
+        options={kinds}
+        onChange={(value) => send({ field: "patternKind", value: value as (typeof KINDS)[number] })}
+      />
       {kind === "ring" && (
         <>
           {number("arms", "Arms", help.HELP_RING_ARMS)}
           {number("initialPhaseDegrees", "Initial phase °", help.HELP_RING_INITIAL_PHASE)}
           {number("clockwiseDegreesPerSecond", "Rate °/s", help.HELP_RING_RATE)}
-          <label>
-            <span>Each arm fires</span>
-            <HelpMark text={help.HELP_ARM_PATTERN} />
-            <select
-              aria-label={`Arm pattern${suffix}`}
-              value={armKind}
-              onChange={(event) => {
-                const choice = event.target.value as (typeof ARM_KINDS)[number];
-                send({
-                  field: "pattern",
-                  key: "armPattern",
-                  value: choice === "single" ? undefined : ARM_DEFAULTS[choice],
-                });
-              }}
-            >
-              {ARM_KINDS.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </label>
+          <SelectField
+            caption="Each arm fires"
+            helpText={help.HELP_ARM_PATTERN}
+            ariaLabel={`Arm pattern${suffix}`}
+            value={armKind}
+            options={ARM_KINDS}
+            onChange={(value) => {
+              const choice = value as (typeof ARM_KINDS)[number];
+              send({
+                field: "pattern",
+                key: "armPattern",
+                value: choice === "single" ? undefined : ARM_DEFAULTS[choice],
+              });
+            }}
+          />
           {armKind === "ring" && armKey("arms", "Arm arms", help.HELP_ARM_ARMS)}
           {(armKind === "spread" || armKind === "scatter") && armKey("shots", "Shots per arm", help.HELP_ARM_SHOTS)}
           {armKind === "spread" && armKey("arcDegrees", "Arm arc °", help.HELP_ARM_ARC)}
@@ -148,23 +118,14 @@ function PatternControls({
         <>
           {number("shots", "Shots", help.HELP_PATTERN_SHOTS)}
           {kind === "spread" ? number("arcDegrees", "Arc °", help.HELP_PATTERN_ARC) : number("coneDegrees", "Cone °", help.HELP_PATTERN_CONE)}
-          <label>
-            <span>Aim</span>
-        <HelpMark text={help.HELP_PATTERN_AIM} />
-            <select
-              aria-label={`Aim${suffix}`}
-              value={String(pattern.aim)}
-              onChange={(event) =>
-                send({ field: "aim", value: event.target.value as (typeof AIMS)[number] })
-              }
-            >
-              {AIMS.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </label>
+          <SelectField
+            caption="Aim"
+            helpText={help.HELP_PATTERN_AIM}
+            ariaLabel={`Aim${suffix}`}
+            value={String(pattern.aim)}
+            options={AIMS}
+            onChange={(value) => send({ field: "aim", value: value as (typeof AIMS)[number] })}
+          />
           {pattern.aim === "front" && number("offsetDegrees", "Offset °", help.HELP_PATTERN_OFFSET)}
           {pattern.aim === "fixed" && number("fixedBearingDegrees", "Bearing °", help.HELP_PATTERN_BEARING)}
         </>
@@ -181,25 +142,85 @@ function PatternControls({
   );
 }
 
+/** A labelled commit-on-blur number field; blank is rejected unless `blankAllowed`. */
+function NumberField({
+  label,
+  caption,
+  helpText,
+  value,
+  blankAllowed = false,
+  onNumber,
+}: Readonly<{
+  label: string;
+  caption: string;
+  helpText: string;
+  value: string;
+  blankAllowed?: boolean;
+  onNumber: (value: number | undefined) => boolean;
+}>) {
+  return (
+    <CommitInput
+      label={label}
+      caption={caption}
+      help={<HelpMark text={helpText} />}
+      value={value}
+      step="any"
+      blankAllowed={blankAllowed}
+      onCommit={(text) => {
+        if (text.trim() === "") return blankAllowed ? onNumber(undefined) : false;
+        return onNumber(Number(text));
+      }}
+    />
+  );
+}
+
+/** A labelled select with a help mark; an option is its value or a `{ value, label }`. */
+function SelectField({
+  caption,
+  helpText,
+  ariaLabel,
+  value,
+  options,
+  onChange,
+}: Readonly<{
+  caption: string;
+  helpText: string;
+  ariaLabel: string;
+  value: string;
+  options: readonly (string | Readonly<{ value: string; label: string }>)[];
+  onChange: (value: string) => void;
+}>) {
+  return (
+    <label>
+      <span>{caption}</span>
+      <HelpMark text={helpText} />
+      <select aria-label={ariaLabel} value={value} onChange={(event) => onChange(event.target.value)}>
+        {options.map((option) => {
+          const { value: optionValue, label } =
+            typeof option === "string" ? { value: option, label: option } : option;
+          return (
+            <option key={optionValue} value={optionValue}>
+              {label}
+            </option>
+          );
+        })}
+      </select>
+    </label>
+  );
+}
+
 /**
  * Plan V20 step 86.1: the editor of one `CadencedAuthoredAttack`, moved from
- * `DraftPanel.tsx` unchanged except that the delete button shows only when
- * `onDelete` is given.
+ * `DraftPanel.tsx`. Deleting an attack is `TrackPanel`'s job.
  */
 export function AttackEditor({
   attack,
   config,
   apply,
-  onDelete,
-  confirmingDelete,
-  onCancelDelete,
 }: Readonly<{
   attack: CadencedAuthoredAttack;
   config: EncounterConfig;
   apply: (change: AttackChange) => boolean;
-  onDelete?: () => void;
-  confirmingDelete?: boolean;
-  onCancelDelete?: () => void;
 }>) {
   const pattern = attack.pattern as unknown as Pattern;
   const entries = (pattern.patterns as Pattern[] | undefined) ?? [];
@@ -209,21 +230,14 @@ export function AttackEditor({
   return (
     <fieldset className={styles.attackEditor} aria-label={`Editing ${attack.id}`}>
       <legend>Editing {attack.id}</legend>
-      <label>
-        <span>Projectile</span>
-        <HelpMark text={help.HELP_ATTACK_PROJECTILE} />
-        <select
-          aria-label={`Projectile of ${attack.id}`}
-          value={attack.projectile}
-          onChange={(event) => apply({ field: "projectile", value: event.target.value })}
-        >
-          {Object.keys(config.projectiles).map((id) => (
-            <option key={id} value={id}>
-              {id}
-            </option>
-          ))}
-        </select>
-      </label>
+      <SelectField
+        caption="Projectile"
+        helpText={help.HELP_ATTACK_PROJECTILE}
+        ariaLabel={`Projectile of ${attack.id}`}
+        value={attack.projectile}
+        options={Object.keys(config.projectiles)}
+        onChange={(value) => apply({ field: "projectile", value })}
+      />
       {config.projectiles[attack.projectile] && (
         <ProjectileSprite projectile={config.projectiles[attack.projectile]} sizePixels={32} />
       )}
@@ -284,47 +298,39 @@ export function AttackEditor({
                     ["initialDelaySeconds", "Initial delay (s)"],
         ] as const
       ).map(([key, label]) => (
-        <CommitInput
+        <NumberField
           key={key}
           label={`${label} of ${attack.id}`}
           caption={label}
-          help={<HelpMark text={CADENCE_HELP[key]} />}
+          helpText={CADENCE_HELP[key]}
           value={String(attack.cadence[key])}
-          step="any"
-          onCommit={(text) =>
-            text.trim() !== "" && apply({ field: "cadence", key, value: Number(text) })
-          }
+          onNumber={(value) => apply({ field: "cadence", key, value: value as number })}
         />
       ))}
-      <label>
-        <span>Cooldown mode</span>
-        <HelpMark text={help.HELP_COOLDOWN_MODE} />
-        <select
-          aria-label={`Cooldown mode of ${attack.id}`}
-          value={list ? "list" : "fixed"}
-          onChange={(event) =>
-            apply({ field: "cooldownMode", value: event.target.value as "fixed" | "list" })
-          }
-        >
-          <option value="fixed">one cooldown</option>
-          <option value="list">list</option>
-        </select>
-      </label>
+      <SelectField
+        caption="Cooldown mode"
+        helpText={help.HELP_COOLDOWN_MODE}
+        ariaLabel={`Cooldown mode of ${attack.id}`}
+        value={list ? "list" : "fixed"}
+        options={[
+          { value: "fixed", label: "one cooldown" },
+          { value: "list", label: "list" },
+        ]}
+        onChange={(value) => apply({ field: "cooldownMode", value: value as "fixed" | "list" })}
+      />
       {list ? (
         <>
           {list.map((seconds, index) => (
-            <CommitInput
+            <NumberField
               key={index}
               label={`Cooldown ${index + 1} (s) of ${attack.id}`}
               caption={`Cooldown ${index + 1} (s)`}
-              help={<HelpMark text={help.HELP_COOLDOWN_CHOICES} />}
+              helpText={help.HELP_COOLDOWN_CHOICES}
               value={String(seconds)}
-              step="any"
-              onCommit={(text) =>
-                text.trim() !== "" &&
+              onNumber={(value) =>
                 apply({
                   field: "cooldownChoices",
-                  value: list.map((entry, at) => (at === index ? Number(text) : entry)),
+                  value: list.map((entry, at) => (at === index ? (value as number) : entry)),
                 })
               }
             />
@@ -345,15 +351,13 @@ export function AttackEditor({
           </button>
         </>
       ) : (
-        <CommitInput
+        <NumberField
           label={`Cooldown after last shot (s) of ${attack.id}`}
           caption="Cooldown after last shot (s)"
-          help={<HelpMark text={help.HELP_COOLDOWN} />}
+          helpText={help.HELP_COOLDOWN}
           value={String(cadence.cooldownAfterLastShotSeconds)}
-          step="any"
-          onCommit={(text) =>
-            text.trim() !== "" &&
-            apply({ field: "cadence", key: "cooldownAfterLastShotSeconds", value: Number(text) })
+          onNumber={(value) =>
+            apply({ field: "cadence", key: "cooldownAfterLastShotSeconds", value: value as number })
           }
         />
       )}
@@ -366,17 +370,13 @@ export function AttackEditor({
               ["maxShortenSeconds", "Ramp maximum (s)"],
             ] as const
           ).map(([key, label]) => (
-            <CommitInput
+            <NumberField
               key={key}
               label={`${label} of ${attack.id}`}
               caption={label}
-              help={<HelpMark text={help.HELP_COOLDOWN_RAMP} />}
+              helpText={help.HELP_COOLDOWN_RAMP}
               value={String(ramp[key])}
-              step="any"
-              onCommit={(text) =>
-                text.trim() !== "" &&
-                apply({ field: "cooldownRamp", value: { ...ramp, [key]: Number(text) } })
-              }
+              onNumber={(value) => apply({ field: "cooldownRamp", value: { ...ramp, [key]: value as number } })}
             />
           ))}
           <button
@@ -398,23 +398,6 @@ export function AttackEditor({
           </button>
           <HelpMark text={help.HELP_COOLDOWN_RAMP} />
         </>
-      )}
-      {onDelete && (
-      <div className={styles.editorFoot}>
-        <button
-          type="button"
-          className={confirmingDelete ? styles.danger : undefined}
-          onClick={onDelete}
-        >
-          {confirmingDelete ? "Confirm delete" : "Delete"}
-        </button>
-        <HelpMark text={help.HELP_DELETE_ATTACK} />
-        {confirmingDelete && (
-          <button type="button" onClick={onCancelDelete}>
-            Cancel
-          </button>
-        )}
-      </div>
       )}
     </fieldset>
   );

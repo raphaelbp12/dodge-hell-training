@@ -1,13 +1,11 @@
 import { expect, test } from "vitest";
 import { primaryArchetype, type EncounterConfig, type PhaseSpec } from "../config/encounter";
-import type { SimulationInput } from "../models";
 import { SWARM_CONFIG } from "../../test/swarm-config";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { IDLE_INPUT as idle, STEP_SECONDS as STEP } from "./test-support";
 
 // Plan V51 phase 149, step 149.2: despawn age and per-phase contact (DC-V51-5).
 
-const idle: SimulationInput = { north: false, south: false, east: false, west: false };
-const STEP = SWARM_CONFIG.simulation.fixedStepSeconds;
 const PRIMARY = primaryArchetype(SWARM_CONFIG);
 const HIT_HP = 10;
 

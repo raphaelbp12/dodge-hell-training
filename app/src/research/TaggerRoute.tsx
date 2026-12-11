@@ -21,6 +21,7 @@ import {
   frameStepSeconds,
   isActivationTarget,
   isEditableTarget,
+  isRepeatSuppressedKey,
   estimateFrameRate,
   parseFrameRate,
   type FrameSample,
@@ -99,8 +100,16 @@ import { TimingPanel } from "./TimingPanel";
 import { ParityPanel } from "./ParityPanel";
 import { parityReport } from "./parity";
 import { ScalePanel } from "./ScalePanel";
-import { distanceTiles, tileWidthFractionOf, type VideoPoint } from "./scale";
-import type { DetonationPair } from "./cadenceFit";
+import {
+  distanceTiles,
+  overlayPromptOf,
+  pointerFractions,
+  tileWidthFractionOf,
+  type OverlayArm,
+  type VideoPoint,
+} from "./scale";
+import { formatSeconds } from "./formatUnits";
+import { errorMessage } from "./result";
 import type { StudyState } from "./tagging";
 import { PreviewPanel } from "./PreviewPanel";
 import {
@@ -110,6 +119,8 @@ import {
   type PreviewSize,
 } from "./previewPreference";
 import { TaggerTimeline } from "./TaggerTimeline";
+import { TaggerConfirmBar } from "./TaggerConfirmBar";
+import { TaggerSessionsTable } from "./TaggerSessionsTable";
 import { StepNav, type StepItem, type TaggerStep } from "./TaggerControls";
 import {
   nextVolleyTime,
@@ -131,6 +142,18 @@ const KNOWN_ENCOUNTER_IDS = ENCOUNTER_LIST.map((entry) => entry.id);
 /** Shown once after a study or session from before the timeline converts (E02). */
 const LEGACY_CONVERSION_NOTICE =
   "This study was recorded before the timeline and was converted: its tags are now marks on attack tracks. Check its boundaries in the Structure step.";
+
+/** The monster-file problem of a loaded study, or null when it is taggable here. */
+const monsterProblemOf = (loaded: StudyState | StudyV6): string | null =>
+  studyMonsterProblem(
+    loaded,
+    encounterConfigOf(loaded.encounterId).primaryArchetypeId,
+    taggableMonsters(taggingConfigOf(loaded.encounterId)),
+  );
+
+const NoStudyNote = () => (
+  <p className={styles.note}>Open a video or choose the monster to start a study.</p>
+);
 
 export function TaggerRoute() {
   const initialEncounter = ENCOUNTER_LIST.some(
@@ -256,6 +279,26 @@ export function TaggerRoute() {
     };
   };
 
+  const writeSlot = (saved: StudyV6) => {
+    const result = sessions.write(
+      buildDraft({ study: saved, selectedTrackId, savedAt: new Date().toISOString() }),
+      config.primaryArchetypeId,
+    );
+    setAutosaveError(result.ok ? null : result.error);
+  };
+
+  /** The trimmed file name and duration of the video in use now, or of the loaded study. */
+  const videoSource = () =>
+    videoUrl
+      ? { fileName: fileName.trim(), durationSeconds }
+      : {
+          fileName: studyMeta?.fileName.trim() ?? "",
+          durationSeconds: studyMeta?.durationSeconds ?? 0,
+        };
+
+  const slotKeyFor = (source: string, id: string) =>
+    TaggerSessions.keyFor(source, id === config.primaryArchetypeId ? null : id);
+
   // Z28/Z30, amended by E14: autosave once the session is dirty and the study
   // holds a mark or a boundary. The slot is keyed by the file name in use now,
   // so an accepted mismatched video writes to its own slot and leaves the old
@@ -271,11 +314,7 @@ export function TaggerRoute() {
       return;
     const saved = currentStudy();
     if (!saved) return;
-    const result = sessions.write(
-      buildDraft({ study: saved, selectedTrackId, savedAt: new Date().toISOString() }),
-      config.primaryArchetypeId,
-    );
-    setAutosaveError(result.ok ? null : result.error);
+    writeSlot(saved);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     study,
@@ -406,6 +445,10 @@ export function TaggerRoute() {
 
   const jumpBy = (seconds: number) => seekBy(seconds);
 
+  const seekIfVideo = (time: number) => {
+    if (videoUrl) seekTo(time);
+  };
+
   /**
    * The marks `[` and `]` step between (V16 S17, step 86.2): the selected
    * track's, or every mark of every track and scratch with none selected.
@@ -426,7 +469,7 @@ export function TaggerRoute() {
       direction === 1
         ? nextVolleyTime(volleyTimes, mediaTime, tolerance)
         : previousVolleyTime(volleyTimes, mediaTime, tolerance);
-    if (target !== null && videoUrl) seekTo(target);
+    if (target !== null) seekIfVideo(target);
   };
 
   /**
@@ -493,29 +536,11 @@ export function TaggerRoute() {
    * overlay is mounted only while this is not null, so the video's own
    * controls work otherwise.
    */
-  const [overlayArm, setOverlayArm] = useState<
-    | null
-    | Readonly<{ kind: "scale" }>
-    | Readonly<{ kind: "range-throw"; trackId: string; pairIndex: number; pair: DetonationPair }>
-    | Readonly<{
-        kind: "range-detonation";
-        trackId: string;
-        pairIndex: number;
-        from: VideoPoint;
-      }>
-  >(null);
+  const [overlayArm, setOverlayArm] = useState<OverlayArm | null>(null);
   const dragStartRef = useRef<VideoPoint | null>(null);
 
-  const overlayPoint = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return {
-      point: {
-        xFraction: (event.clientX - rect.left) / rect.width,
-        yFraction: (event.clientY - rect.top) / rect.height,
-      },
-      aspectRatio: rect.height / rect.width,
-    };
-  };
+  const overlayPoint = (event: ReactPointerEvent<HTMLDivElement>) =>
+    pointerFractions(event.currentTarget.getBoundingClientRect(), event.clientX, event.clientY);
 
   const onOverlayPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     dragStartRef.current = overlayPoint(event).point;
@@ -531,7 +556,7 @@ export function TaggerRoute() {
       try {
         return compute();
       } catch (problem) {
-        setError(problem instanceof Error ? problem.message : String(problem));
+        setError(errorMessage(problem));
         return null;
       }
     };
@@ -563,14 +588,7 @@ export function TaggerRoute() {
       applyStudyEdit((current) => setMeasuredRange(current, arm.trackId, arm.pairIndex, tiles));
   };
 
-  const overlayPrompt =
-    overlayArm === null
-      ? null
-      : overlayArm.kind === "scale"
-        ? "Drag across the monster's body."
-        : overlayArm.kind === "range-throw"
-          ? "Click the monster's centre at this throw frame."
-          : "Click the explosion's centre at this detonation frame.";
+  const overlayPrompt = overlayPromptOf(overlayArm);
 
   const selectedBomb = (() => {
     if (!selectedTrack) return undefined;
@@ -618,28 +636,28 @@ export function TaggerRoute() {
     if (!attack.ok) return attack.error;
     return { id, location: segment.ref, attack: attack.value, marks: [] };
   };
-  const addAttackTrack = (id: string, segmentId: string): boolean => {
+  const addNewTrack = (
+    id: string,
+    segmentId: string,
+    build: (current: StudyV6, track: AttackTrack) => EditResult<StudyV6>,
+  ): boolean => {
     const added = applyStudyEdit((current) => {
       const track = newTrack(current, id, segmentId);
-      return typeof track === "string" ? { ok: false, error: track } : addTrack(current, track);
+      return typeof track === "string" ? { ok: false, error: track } : build(current, track);
     });
     if (added) setSelectedTrackId(id);
     return added;
   };
+  const addAttackTrack = (id: string, segmentId: string): boolean =>
+    addNewTrack(id, segmentId, addTrack);
   const createFromScratch = (
     markIndices: readonly number[],
     id: string,
     segmentId: string,
-  ): boolean => {
-    const created = applyStudyEdit((current) => {
-      const track = newTrack(current, id, segmentId);
-      return typeof track === "string"
-        ? { ok: false, error: track }
-        : createTrackFromScratch(current, markIndices, track);
-    });
-    if (created) setSelectedTrackId(id);
-    return created;
-  };
+  ): boolean =>
+    addNewTrack(id, segmentId, (current, track) =>
+      createTrackFromScratch(current, markIndices, track),
+    );
   /** Step 86.1: tracks with marks stay; every other track comes back from the file. */
   const reloadFromGame = () => {
     if (!study) return;
@@ -683,20 +701,7 @@ export function TaggerRoute() {
       const target = event.target as HTMLElement | null;
       if (isEditableTarget(target)) return;
       if (isActivationTarget(target, event.key)) return;
-      if (
-        event.repeat &&
-        (event.key === " " ||
-          event.key === "Enter" ||
-          event.key === "x" ||
-          event.key === "X" ||
-          event.key === "s" ||
-          event.key === "S" ||
-          event.key === "t" ||
-          event.key === "T" ||
-          event.key === "i" ||
-          event.key === "I")
-      )
-        return;
+      if (event.repeat && isRepeatSuppressedKey(event.key)) return;
       let action: ReturnType<typeof actionForKey>;
       try {
         action = actionForKey(event.key, frameRate ?? 0, event.shiftKey);
@@ -903,18 +908,14 @@ export function TaggerRoute() {
         let loaded: ReturnType<typeof v5Of>;
         try {
           const parsed = parseStudyFile(text, KNOWN_ENCOUNTER_IDS);
-          const problem = studyMonsterProblem(
-            parsed,
-            encounterConfigOf(parsed.encounterId).primaryArchetypeId,
-            taggableMonsters(taggingConfigOf(parsed.encounterId)),
-          );
+          const problem = monsterProblemOf(parsed);
           if (problem) {
             setError(problem);
             return;
           }
           loaded = v5Of(parsed);
         } catch (cause) {
-          setError(cause instanceof Error ? cause.message : String(cause));
+          setError(errorMessage(cause));
           return;
         }
         requestApply(
@@ -937,11 +938,7 @@ export function TaggerRoute() {
       setError(`Unknown encounter "${draft.study.encounterId}".`);
       return;
     }
-    const problem = studyMonsterProblem(
-      draft.study,
-      encounterConfigOf(draft.study.encounterId).primaryArchetypeId,
-      taggableMonsters(taggingConfigOf(draft.study.encounterId)),
-    );
+    const problem = monsterProblemOf(draft.study);
     if (problem) {
       setError(problem);
       return;
@@ -950,7 +947,7 @@ export function TaggerRoute() {
     try {
       restored = v5OfDraft(draft);
     } catch (cause) {
-      setError(`The saved session could not be restored: ${cause instanceof Error ? cause.message : String(cause)}`);
+      setError(`The saved session could not be restored: ${errorMessage(cause)}`);
       return;
     }
     requestApply(
@@ -1000,7 +997,7 @@ export function TaggerRoute() {
       // Revoking in the same task can cancel the download in some engines.
       setTimeout(() => URL.revokeObjectURL(url), 0);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : String(cause));
+      setError(errorMessage(cause));
     }
   };
 
@@ -1010,21 +1007,11 @@ export function TaggerRoute() {
     plan: ReturnType<typeof monsterSwitchPlan>,
   ) => {
     const saved = currentStudy();
-    if (plan.writeCurrent && saved) {
-      const result = sessions.write(
-        buildDraft({ study: saved, selectedTrackId, savedAt: new Date().toISOString() }),
-        config.primaryArchetypeId,
-      );
-      setAutosaveError(result.ok ? null : result.error);
-    }
-    const source = videoUrl
-      ? { fileName: fileName.trim(), durationSeconds }
-      : { fileName: studyMeta?.fileName.trim() ?? "", durationSeconds: studyMeta?.durationSeconds ?? 0 };
+    if (plan.writeCurrent && saved) writeSlot(saved);
+    const source = videoSource();
     const slot =
       plan.open === "slot" && source.fileName.length > 0
-        ? sessions.read(
-            TaggerSessions.keyFor(source.fileName, id === config.primaryArchetypeId ? null : id),
-          )
+        ? sessions.read(slotKeyFor(source.fileName, id))
         : null;
     setArchetypeId(id);
     setDirty(false);
@@ -1037,7 +1024,7 @@ export function TaggerRoute() {
         setNotice(restored.notices.length > 0 ? restored.notices.join(" ") : null);
         return;
       } catch (cause) {
-        setError(cause instanceof Error ? cause.message : String(cause));
+        setError(errorMessage(cause));
       }
     }
     // An empty study keeps sourceUrl and frameRate, and never the video.
@@ -1048,12 +1035,8 @@ export function TaggerRoute() {
 
   const chooseMonster = (id: string) => {
     if (id === archetypeId) return;
-    const source = videoUrl ? fileName.trim() : (studyMeta?.fileName.trim() ?? "");
-    const slotExists =
-      source.length > 0 &&
-      sessions.read(
-        TaggerSessions.keyFor(source, id === config.primaryArchetypeId ? null : id),
-      ).ok;
+    const source = videoSource().fileName;
+    const slotExists = source.length > 0 && sessions.read(slotKeyFor(source, id)).ok;
     const plan = monsterSwitchPlan({
       hasVideo: videoUrl !== null,
       unsaved: dirty,
@@ -1188,92 +1171,24 @@ export function TaggerRoute() {
 
       <div className={styles.messages}>
         {confirmation && (
-          <div className={styles.confirm} role="alertdialog" aria-label="Confirm">
-            <span>{confirmation.message}</span>
-            <button
-              type="button"
-              onClick={() => {
-                const { onConfirm } = confirmation;
-                setConfirmation(null);
-                onConfirm();
-              }}
-            >
-              Confirm
-            </button>
-            <button type="button" onClick={() => setConfirmation(null)}>
-              Cancel
-            </button>
-          </div>
+          <TaggerConfirmBar
+            message={confirmation.message}
+            onConfirm={confirmation.onConfirm}
+            onClear={() => setConfirmation(null)}
+          />
         )}
         {messages}
       </div>
 
       <div className={styles.setup} hidden={step !== "setup"}>
       {showSessions && (
-        <section className={styles.card} aria-labelledby="sessions-title">
-          <div className={styles.headingRow}>
-            <h2 id="sessions-title">Continue a saved session</h2>
-            <HelpMark text={help.HELP_SECTION_SESSIONS} />
-          </div>
-          {sessionListError && (
-            <p className={styles.error} role="alert">
-              Saved sessions are unavailable: {sessionListError}
-            </p>
-          )}
-          <div className={styles.tableWrap}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th scope="col">File</th>
-                  <th scope="col">Monster</th>
-                  <th scope="col">Marks</th>
-                  <th scope="col">Last saved</th>
-                  <th scope="col">
-                    <span className={styles.visuallyHidden}>Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {(sessionList ?? []).map((entry) =>
-                  entry.readable ? (
-                    <tr key={entry.key}>
-                      <td>{entry.fileName}</td>
-                      <td>{entry.archetypeId ?? "primary"}</td>
-                      <td>{entry.markCount}</td>
-                      <td>{new Date(entry.savedAt).toLocaleString()}</td>
-                      <td>
-                        <button type="button" onClick={() => restoreSession(entry.key)}>
-                          Restore
-                        </button>{" "}
-                        <button type="button" onClick={() => discardSession(entry.key)}>
-                          Discard
-                        </button>
-                      </td>
-                    </tr>
-                  ) : (
-                    <tr key={entry.key}>
-                      <td colSpan={4}>Unreadable: {entry.key}</td>
-                      <td>
-                        <button type="button" onClick={() => discardSession(entry.key)}>
-                          Discard
-                        </button>
-                      </td>
-                    </tr>
-                  ),
-                )}
-              </tbody>
-            </table>
-          </div>
-          <div className={styles.cardFoot}>
-            <p className={styles.note}>
-              Sessions save automatically per video file name and stay until
-              you discard them.
-            </p>
-            <button type="button" onClick={() => setSessionsDismissed(true)}>
-              Dismiss list
-            </button>
-          </div>
-        </section>
+        <TaggerSessionsTable
+          entries={sessionList ?? []}
+          error={sessionListError}
+          onRestore={restoreSession}
+          onDiscard={discardSession}
+          onDismiss={() => setSessionsDismissed(true)}
+        />
       )}
 
       <section className={styles.card} aria-labelledby="source-title">
@@ -1301,7 +1216,7 @@ export function TaggerRoute() {
                     : studyMeta
                       ? `${studyMeta.fileName} (from the study, no video open)`
                       : "No video chosen"}
-                  {duration > 0 && `, ${duration.toFixed(3)} s long`}
+                  {duration > 0 && `, ${formatSeconds(duration)} long`}
                 </p>
               </div>
               {mismatch && (
@@ -1500,10 +1415,10 @@ export function TaggerRoute() {
         )}
         <div className={styles.transport}>
           <output className={styles.timecode} aria-label="Current frame time">
-            {mediaTime.toFixed(3)} s
+            {formatSeconds(mediaTime)}
           </output>
           <span className={styles.duration}>
-            of {duration > 0 ? `${duration.toFixed(3)} s` : "unknown"}
+            of {duration > 0 ? formatSeconds(duration) : "unknown"}
           </span>
           <div className={styles.transportButtons}>
             <button
@@ -1621,12 +1536,10 @@ export function TaggerRoute() {
             }
             onRemoveBoundary={(index) => applyStudyEdit((current) => removeBoundary(current, index))}
             onRemoveSpan={(index) => applyStudyEdit((current) => removeSpan(current, index))}
-            onSeek={(time) => {
-              if (videoUrl) seekTo(time);
-            }}
+            onSeek={seekIfVideo}
           />
         ) : (
-          <p className={styles.note}>Open a video or choose the monster to start a study.</p>
+          <NoStudyNote />
         )}
         {study && (
           <ScalePanel
@@ -1667,9 +1580,7 @@ export function TaggerRoute() {
                 if (selectedTrackId !== null && segment)
                   applyStudyEdit((current) => setTrackLocation(current, selectedTrackId, segment.ref));
               }}
-              onSeek={(time) => {
-                if (videoUrl) seekTo(time);
-              }}
+              onSeek={seekIfVideo}
               onRemoveMark={(time) =>
                 applyStudyEdit((current) => removeMarkNear(current, selectedTrackId, time, 0))
               }
@@ -1695,7 +1606,7 @@ export function TaggerRoute() {
             )}
           </>
         ) : (
-          <p className={styles.note}>Open a video or choose the monster to start a study.</p>
+          <NoStudyNote />
         )}
       </div>
         </div>
@@ -1709,20 +1620,13 @@ export function TaggerRoute() {
             fileText={fileText}
             fileName={monsterFilePath(archetypeId)}
             variants={variants}
-            onSeek={(time) => {
-              if (videoUrl) seekTo(time);
-            }}
+            onSeek={seekIfVideo}
             onExportStudy={exportStudy}
           >
-            <ParityPanel
-              report={parity}
-              onSeek={(time) => {
-                if (videoUrl) seekTo(time);
-              }}
-            />
+            <ParityPanel report={parity} onSeek={seekIfVideo} />
           </ReconcilePanel>
         ) : (
-          <p className={styles.note}>Open a video or choose the monster to start a study.</p>
+          <NoStudyNote />
         )}
       </div>
       </div>

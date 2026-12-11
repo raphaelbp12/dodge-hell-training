@@ -1,4 +1,11 @@
-import { finiteNumber, nonnegativeNumber, positiveNumber, record, reject } from "./primitives";
+import {
+  finiteNumber,
+  nonnegativeNumber,
+  optionalField,
+  positiveNumber,
+  record,
+  reject,
+} from "./primitives";
 
 export type AuthoredMovement =
   | Readonly<{ kind: "chase"; speedTilesPerSecond: number }>
@@ -91,22 +98,8 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
       degreesPerSecond,
       direction: movement.direction,
       approachSpeedTilesPerSecond,
-      ...(movement.startAfterSeconds === undefined
-        ? {}
-        : {
-            startAfterSeconds: nonnegativeNumber(
-              movement.startAfterSeconds,
-              `${path}.startAfterSeconds`,
-            ),
-          }),
-      ...(movement.initialPhaseDegrees === undefined
-        ? {}
-        : {
-            initialPhaseDegrees: finiteNumber(
-              movement.initialPhaseDegrees,
-              `${path}.initialPhaseDegrees`,
-            ),
-          }),
+      ...optionalField(movement, "startAfterSeconds", path, nonnegativeNumber),
+      ...optionalField(movement, "initialPhaseDegrees", path, finiteNumber),
     });
   }
   if (movement.kind === "square-orbit") {

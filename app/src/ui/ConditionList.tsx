@@ -4,6 +4,7 @@ import {
   type ConditionKey,
   type VisibleCondition,
 } from "../game/simulation/conditions";
+import { formatSeconds } from "./format";
 import styles from "../App.module.css";
 
 /**
@@ -40,7 +41,7 @@ export function ConditionList({
           <span>
             {condition.permanent
               ? UNTIL_DEATH_LABEL
-              : `${condition.remainingSeconds.toFixed(1)} s`}
+              : formatSeconds(condition.remainingSeconds, 1)}
           </span>
           {showHints && CONDITION_HINTS[condition.key] && (
             <small>{CONDITION_HINTS[condition.key]}</small>

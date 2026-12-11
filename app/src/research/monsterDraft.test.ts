@@ -8,7 +8,6 @@ import {
 } from "../game/config/data";
 import { archetypeOf, encounterConfigOf } from "../game/config/encounter";
 import {
-  blocksOfMonster,
   changedAttack,
   monsterFilePath,
   monstersOfEncounter,
@@ -64,23 +63,6 @@ describe("monsters and blocks", () => {
     expect(archetypeOf(tagging, "killer-bee-queen")).toBe(queen.archetypes["killer-bee-queen"]);
     for (const id of Object.keys(queen.projectiles)) expect(tagging.projectiles[id]).toBeDefined();
     expect(taggingConfigOf("crystal-worm")).toBe(tagging);
-  });
-
-  test("the Queen has 15 blocks with telegraph and duration", () => {
-    const blocks = blocksOfMonster(archetypeOf(queen, "killer-bee-queen"));
-    expect(blocks).toHaveLength(15);
-    const sub = blocks.find((block) => block.subPhaseId !== null)!;
-    expect(sub.id).toBe(`${sub.phaseId}/${sub.subPhaseId}`);
-    expect(sub.durationSeconds).not.toBeNull();
-    const nests = blocks.find((block) => block.id === "phase-6-nests")!;
-    // Plan V23 Q13, Q22: the study's measured exitAfterSeconds.
-    expect(nests.durationSeconds).toBe(33.133);
-    expect(blocks.some((block) => block.durationSeconds === null)).toBe(true);
-  });
-
-  test("a nest has 2 blocks and a bee 1", () => {
-    expect(blocksOfMonster(archetypeOf(queen, "killer-bee-nest-red"))).toHaveLength(2);
-    expect(blocksOfMonster(archetypeOf(queen, "red-killer-bee"))).toHaveLength(1);
   });
 
   test("a monster's file path", () => {

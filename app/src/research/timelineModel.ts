@@ -3,12 +3,14 @@
  * No DOM or React: the bar only draws what these functions return.
  */
 import {
+  byTime,
   segmentWindows,
   windowAt,
   windowsForTrack,
   type Segment,
   type StudyV6,
 } from "./study";
+import { clampUnit } from "../game/math";
 import { repeatTimesOf } from "./trackMarks";
 
 /** Plan V20 E20: the height of one timeline row, in canvas pixels. */
@@ -41,9 +43,7 @@ export function markerFractions(
   durationSeconds: number,
 ): readonly number[] {
   if (!(durationSeconds > 0)) return [];
-  return sortedUnique(times).map((time) =>
-    Math.min(1, Math.max(0, time / durationSeconds)),
-  );
+  return sortedUnique(times).map((time) => clampUnit(time / durationSeconds));
 }
 
 /**
@@ -100,7 +100,7 @@ export function timelineRows(
     durationSeconds > 0 ? times.map((time) => ({ fraction: at(time), style })) : [];
   const empty = { ticks: [], bars: [], labels: [] };
   const windows = segmentWindows(study.boundaries, segments, durationSeconds);
-  const boundaries = [...study.boundaries].sort((a, b) => a.timeSeconds - b.timeSeconds);
+  const boundaries = byTime(study.boundaries);
   const structure: TimelineRow = {
     ...empty,
     id: "structure",

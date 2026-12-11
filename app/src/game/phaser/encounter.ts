@@ -19,13 +19,19 @@ import { hasCondition } from "../simulation/conditions";
 import { currentPhaseOf, forceNextSubPhase } from "../simulation/phases";
 import type { CreateSimulationOptions } from "../simulation/simulation";
 import { arbitrarySeed } from "../simulation/random";
-import type { AcceptedHit, DrillSelection, SimulationEvent } from "../models";
+import type {
+  AcceptedHit,
+  DrillSelection,
+  SimulationEvent,
+  Vector2,
+} from "../models";
 import { SessionController, type AttemptResult } from "../session/session";
 import type { DetonationEvent } from "../simulation/simulation";
 import { HitAudio } from "./hit-audio";
 import {
   DamageNumberField,
   damageNumberOffsetYPixels,
+  hitboxBottomTiles,
   hitboxXRangeTiles,
 } from "./damage-numbers";
 import {
@@ -41,7 +47,12 @@ import {
 } from "./camera-rotation";
 import { uprightPlacement } from "./camera-upright";
 import { ArenaRenderer } from "./arena-renderer";
-import { pixelsPerTile, presentation } from "./presentation";
+import {
+  overlayTextStyle,
+  pixelsPerTile,
+  presentation,
+  tilesToPixels,
+} from "./presentation";
 import { enemyHealthBarLayout, healthBarLayout, type HealthBarLayout } from "./health-bar";
 import { pointerAimRadians } from "./camera-aim";
 import { attachTimeCounter, inspectTimeCounter } from "./time-counter-text";
@@ -621,9 +632,7 @@ class EncounterScene extends Phaser.Scene {
     const policy = presentation.hitNumbers;
     return this.add
       .text(0, 0, `-${damageHp}`, {
-        fontFamily: '"Barlow Semi Condensed", sans-serif',
-        fontStyle: "600",
-        fontSize: `${policy.fontSizeCssPixels}px`,
+        ...overlayTextStyle(policy.fontSizeCssPixels),
         color,
         stroke: policy.stroke,
         strokeThickness: policy.strokeCssPixels,
@@ -637,7 +646,7 @@ class EncounterScene extends Phaser.Scene {
     this.damageNumbers.add({
       capGroupId: PLAYER_CAP_GROUP,
       positionTiles: hit.positionTiles,
-      bottomTiles: Math.max(...vertices.map((vertex) => vertex.y)),
+      bottomTiles: hitboxBottomTiles(vertices),
       range: hitboxXRangeTiles(vertices),
       payload: {
         shardId: hit.shardId,
@@ -657,7 +666,7 @@ class EncounterScene extends Phaser.Scene {
       events,
       this.state.elapsedSeconds,
       (archetypeId) => hitboxXRangeTiles(vertices(archetypeId)),
-      (archetypeId) => Math.max(...vertices(archetypeId).map((v) => v.y)),
+      (archetypeId) => hitboxBottomTiles(vertices(archetypeId)),
       (damageHp) => ({
         shardId: null,
         damageHp,
@@ -678,18 +687,13 @@ class EncounterScene extends Phaser.Scene {
     const { player } = this.state;
     this.arenaRenderer.drawWorld(this.zoom, this.cameraRotation);
     const bar = presentation.healthBar;
-    const bottomOf = (vertices: readonly { y: number }[]) =>
-      Math.max(...vertices.map((vertex) => vertex.y));
     const barInput = {
       pixelsPerTile,
       zoom: this.zoom,
       style: bar,
     };
-    const anchor = {
-      x: player.positionTiles.x * pixelsPerTile,
-      y: player.positionTiles.y * pixelsPerTile,
-    };
-    const bottom = bottomOf(this.state.config.player.verticesTiles);
+    const anchor = tilesToPixels(player.positionTiles);
+    const bottom = hitboxBottomTiles(this.state.config.player.verticesTiles);
     // The player's bar is hidden only while the debug immortal setting is on (D-31-16).
     this.drawHealthBar(
       this.healthBar,
@@ -716,13 +720,12 @@ class EncounterScene extends Phaser.Scene {
       }
       this.drawHealthBar(
         graphics,
-        {
-          x: enemy.positionTiles.x * pixelsPerTile,
-          y: enemy.positionTiles.y * pixelsPerTile,
-        },
+        tilesToPixels(enemy.positionTiles),
         enemyHealthBarLayout(enemy, this.state.elapsedSeconds, {
           ...barInput,
-          bottomTiles: bottomOf(archetypeOf(this.state.config, enemy.archetypeId).verticesTiles),
+          bottomTiles: hitboxBottomTiles(
+            archetypeOf(this.state.config, enemy.archetypeId).verticesTiles,
+          ),
         }),
       );
     });
@@ -735,10 +738,7 @@ class EncounterScene extends Phaser.Scene {
     const policy = presentation.hitNumbers;
     for (const number of this.damageNumbers.entries) {
       const placed = uprightPlacement(
-        {
-          x: number.positionTiles.x * pixelsPerTile,
-          y: number.positionTiles.y * pixelsPerTile,
-        },
+        tilesToPixels(number.positionTiles),
         {
           x: number.offsetXTiles * pixelsPerTile,
           y:
@@ -757,7 +757,7 @@ class EncounterScene extends Phaser.Scene {
   /** Shared bar drawing: positioned at `anchor` and counter-rotated so it stays upright (D-24-6, D-31-12). */
   private drawHealthBar(
     graphics: Phaser.GameObjects.Graphics,
-    anchor: { x: number; y: number },
+    anchor: Vector2,
     layout: HealthBarLayout | null,
   ): HealthBarLayout | null {
     graphics.clear();
@@ -798,7 +798,7 @@ class EncounterScene extends Phaser.Scene {
   /** Draws one labelled chip per active-or-visible condition, below the health bar. */
   private drawConditionChips(
     player: typeof this.state.player,
-    anchor: { x: number; y: number },
+    anchor: Vector2,
     left: number,
     topOfBar: number,
     border: number,

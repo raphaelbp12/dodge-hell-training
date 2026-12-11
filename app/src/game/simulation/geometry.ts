@@ -519,10 +519,7 @@ function constrainBodyToOctagon(
   if (polygon.length === 0) {
     throw new RangeError("Octagon contact exceeds representable geometry");
   }
-  const offsetTiles = {
-    x: candidatePositionTiles.x - octagon.centerTiles.x,
-    y: candidatePositionTiles.y - octagon.centerTiles.y,
-  };
+  const offsetTiles = offsetBetween(octagon.centerTiles, candidatePositionTiles);
   const toleranceTiles = Math.max(
     coordinateTolerance([...orientedLocalVerticesTiles, offsetTiles]),
     numericalRoundoffBudget * octagon.cornerSumTiles,
@@ -577,10 +574,7 @@ export function convexBodyFitsCircle(
   );
   return worldVerticesTiles.every(
     (vertex) =>
-      Math.hypot(
-        vertex.x - arena.centerTiles.x,
-        vertex.y - arena.centerTiles.y,
-      ) <=
+      distanceBetween(vertex, arena.centerTiles) <=
       arena.radiusTiles + toleranceTiles,
   );
 }
@@ -709,6 +703,16 @@ export function maximumBodyCenterDistance(
   return Math.max(0, distanceTiles);
 }
 
+/** Straight-line distance between two points. */
+export function distanceBetween(a: Vector2, b: Vector2): number {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+/** The vector from `from` to `to`. */
+export function offsetBetween(from: Vector2, to: Vector2): Vector2 {
+  return { x: to.x - from.x, y: to.y - from.y };
+}
+
 /** A point at `radiusTiles` from `center`, at `bearingRadians` (shared by spawn placement). */
 export function pointOnRing(
   center: Vector2,
@@ -728,10 +732,7 @@ function constrainBodyToCircle(
 ): Vector2 {
   assertCircle(arena);
   assertFiniteVector(candidatePositionTiles);
-  const offsetTiles = {
-    x: candidatePositionTiles.x - arena.centerTiles.x,
-    y: candidatePositionTiles.y - arena.centerTiles.y,
-  };
+  const offsetTiles = offsetBetween(arena.centerTiles, candidatePositionTiles);
   const distanceTiles = Math.hypot(offsetTiles.x, offsetTiles.y);
   const direction =
     distanceTiles === 0 ? { x: 1, y: 0 } : unitDirection(offsetTiles);
@@ -831,10 +832,7 @@ export function pursueBody(
   if (!Number.isFinite(maximumTravelTiles) || maximumTravelTiles < 0) {
     throw new RangeError("Pursuit travel must be nonnegative finite tiles");
   }
-  const offsetTiles = {
-    x: targetPositionTiles.x - startPositionTiles.x,
-    y: targetPositionTiles.y - startPositionTiles.y,
-  };
+  const offsetTiles = offsetBetween(startPositionTiles, targetPositionTiles);
   const distanceTiles = Math.hypot(offsetTiles.x, offsetTiles.y);
   if (distanceTiles === 0) return startPositionTiles;
   const direction = unitDirection(offsetTiles);

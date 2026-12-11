@@ -6,16 +6,14 @@ import {
   type CadencedAttackSpec,
   type EncounterConfig,
 } from "../config/encounter";
-import type { SimulationInput } from "../models";
 import { SWARM_CONFIG } from "../../test/swarm-config";
 import { advanceSimulation, createSimulation } from "./simulation";
 import { nextSeed, unitFromSeed } from "./random";
 import { cadenced } from "./test-support";
+import { IDLE_INPUT as idle, STEP_SECONDS as STEP } from "./test-support";
 
 // Plan V51 phase 148, step 148.4: volley origin sequences (DC-V51-3).
 
-const idle: SimulationInput = { north: false, south: false, east: false, west: false };
-const STEP = SWARM_CONFIG.simulation.fixedStepSeconds;
 const PRIMARY = primaryArchetype(SWARM_CONFIG);
 const BASE = cadenced(PRIMARY.phases[0].attacks[0]);
 const CENTRE = SWARM_CONFIG.arena.shape.centerTiles;

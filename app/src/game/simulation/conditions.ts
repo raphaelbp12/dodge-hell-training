@@ -4,6 +4,7 @@ import type {
   SimulationInput,
 } from "../models";
 import { honeySpeedMultiplier } from "./terrain";
+import { roundingToleranceSeconds } from "./float-tolerance";
 import {
   derivePlayerStats,
   PALADIN_DERIVED_STATS,
@@ -51,7 +52,7 @@ export type ConditionApplication = Readonly<{
 }>;
 
 /** Effect updates between Bleeding ticks; the tick lands on the last update of each. */
-export const BLEEDING_TICK_UPDATES = 60;
+const BLEEDING_TICK_UPDATES = 60;
 /** Residue, in steps, below which an accumulated Bleeding duration counts as expired. */
 const BLEEDING_EXPIRY_RESIDUE_STEPS = 1e-6;
 
@@ -116,7 +117,7 @@ export function tickConditions(
     const tolerance =
       key === "bleeding"
         ? stepSeconds * BLEEDING_EXPIRY_RESIDUE_STEPS
-        : Math.max(remaining, stepSeconds) * Number.EPSILON * 16;
+        : roundingToleranceSeconds(Math.max(remaining, stepSeconds));
     player.conditionSeconds[key] = next <= tolerance ? 0 : next;
   }
   if (!hasTimedCondition(player, "bleeding")) player.bleeding = null;
@@ -214,7 +215,7 @@ export const CONDITION_DESCRIPTIONS: Record<ConditionKey, string> = {
 };
 
 /** Sourced from the status-effects wiki page (Exposed: "+20 damage taken per hit"). */
-export const EXPOSED_DEFENSE_PENALTY = 20;
+const EXPOSED_DEFENSE_PENALTY = 20;
 
 export function effectiveDefenseFor(
   player: PlayerState,
