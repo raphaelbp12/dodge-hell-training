@@ -1,5 +1,5 @@
 import type { Vector2 } from "../../models";
-import { positiveNumber, readPoint, record, reject, safeCount, text } from "./primitives";
+import { frozenList, positiveNumber, readPoint, record, reject, safeCount, text } from "./primitives";
 
 /** Plan V51 DC-V51-5: a repeating wave of hazards at arena-relative positions. */
 export type AuthoredSpawnWave = Readonly<{
@@ -18,11 +18,8 @@ export function validateSpawnWaves(
   path: string,
   maxConcurrentMinions: number,
 ): readonly AuthoredSpawnWave[] {
-  if (!Array.isArray(value) || value.length === 0)
-    reject(path, "must be a non-empty array of spawn waves");
-  return Object.freeze(
-    value.map((entry: unknown, index: number) => {
-      const at = `${path}[${index}]`;
+  const wavesReason = "must be a non-empty array of spawn waves";
+  return frozenList(value, path, wavesReason, wavesReason, (entry, at) => {
       const wave = record(entry, at);
       if (!Array.isArray(wave.patterns) || wave.patterns.length === 0)
         reject(`${at}.patterns`, "must be a non-empty array of patterns");
@@ -38,18 +35,17 @@ export function validateSpawnWaves(
         everySeconds,
         patterns: Object.freeze(
           wave.patterns.map((pattern: unknown, patternIndex: number) => {
-            const patternPath = `${at}.patterns[${patternIndex}]`;
-            if (!Array.isArray(pattern) || pattern.length === 0)
-              reject(patternPath, "must be a non-empty array of positions");
-            return Object.freeze(
-              pattern.map((point: unknown, pointIndex: number) =>
-                readPoint(point, `${patternPath}[${pointIndex}]`),
-              ),
+            const positionsReason = "must be a non-empty array of positions";
+            return frozenList(
+              pattern,
+              `${at}.patterns[${patternIndex}]`,
+              positionsReason,
+              positionsReason,
+              readPoint,
             );
           }),
         ),
         maxConcurrent,
       });
-    }),
-  );
+  });
 }

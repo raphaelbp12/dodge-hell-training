@@ -7,6 +7,7 @@ import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createConnection } from "node:net";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isMain } from "./is-main.mjs";
 import { freePort } from "./free-port.mjs";
 
 const appDir = fileURLToPath(new URL("..", import.meta.url));
@@ -115,4 +116,4 @@ async function main() {
   process.exitCode = await run.done;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
+if (isMain(import.meta.url)) await main();

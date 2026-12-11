@@ -7,10 +7,10 @@ import type { Arena, Vector2 } from "../models";
  */
 
 /** Killer Honey wiki fact: flat speed multiplier while standing in honey. */
-export const HONEY_SPEED_MULTIPLIER = 0.75;
+const HONEY_SPEED_MULTIPLIER = 0.75;
 /** Trainer-authored: the wiki gives no ramp curve, so the drill ramps the
  * penalty linearly per second of unbroken contact. */
-export const HONEY_RAMP_PER_SECOND = 0.05;
+const HONEY_RAMP_PER_SECOND = 0.05;
 /** Trainer-authored: the drill's floor on the ramp, so honey never fully
  * immobilises on its own. */
 export const HONEY_SPEED_MULTIPLIER_FLOOR = 0.5;

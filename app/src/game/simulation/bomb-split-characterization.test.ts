@@ -7,8 +7,8 @@ import {
 } from "../config/encounter";
 import { AUTHORED_MONSTER_FILES, validateArchetypes } from "../config/data";
 import preV23Queen from "./__fixtures__/killer-bee-queen.pre-v23.json";
-import type { SimulationInput } from "../models";
 import { advanceSimulation, createSimulation, type SimulationState } from "./simulation";
+import { IDLE_INPUT as idle } from "./test-support";
 
 /**
  * Plan V15 N23: proves the bomb/shard split changes nothing. The expected
@@ -18,12 +18,6 @@ import { advanceSimulation, createSimulation, type SimulationState } from "./sim
  * FNV-1a digest per simulated second keeps the snapshot small, and the first
  * differing second is the first mismatching entry of the snapshot diff.
  */
-const idle: SimulationInput = {
-  north: false,
-  south: false,
-  east: false,
-  west: false,
-};
 const SEED = 20261105;
 const STEPS_PER_SECOND = 60;
 /**

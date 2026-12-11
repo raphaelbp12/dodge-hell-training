@@ -8,13 +8,11 @@ import {
   type MovementSpec,
   type ProjectileSpec,
 } from "../config/encounter";
-import type { SimulationInput } from "../models";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { IDLE_INPUT as idle, STEP_SECONDS as stepSeconds } from "./test-support";
 
-const idle: SimulationInput = { north: false, south: false, east: false, west: false };
 const PRIMARY = primaryArchetype(ENCOUNTER_CONFIG);
 const PHASE = PRIMARY.phases[0];
-const stepSeconds = ENCOUNTER_CONFIG.simulation.fixedStepSeconds;
 
 const FRONT: AttackPattern = {
   kind: "spread",

@@ -1,5 +1,6 @@
 import { ENCOUNTER_CONFIG } from "../config/encounter";
 import { hexToNumber, palette } from "../config/palette";
+import type { Vector2 } from "../models";
 import { BOMB_EXPLOSION_FRAME_SECONDS } from "./appearance-pixels";
 
 export const presentation = {
@@ -95,3 +96,17 @@ export const presentation = {
 } as const;
 
 export const pixelsPerTile = ENCOUNTER_CONFIG.camera.cssPixelsPerTile;
+
+/** A point in tiles as a point in world pixels. */
+export function tilesToPixels(point: Vector2): Vector2 {
+  return { x: point.x * pixelsPerTile, y: point.y * pixelsPerTile };
+}
+
+/** Font family, weight and size shared by the in-canvas overlay texts; it matches the CSS font. */
+export function overlayTextStyle(fontSizeCssPixels: number) {
+  return {
+    fontFamily: '"Barlow Semi Condensed", sans-serif',
+    fontStyle: "600",
+    fontSize: `${fontSizeCssPixels}px`,
+  };
+}

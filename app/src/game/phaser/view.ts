@@ -1,5 +1,6 @@
 import { primaryArchetype, type EnemyArchetype } from "../config/encounter";
 import { phaseLabel } from "../config/drill";
+import { clampUnit } from "../math";
 import type { DrillSelection } from "../models";
 import { currentPhaseOf } from "../simulation/phases";
 import type { SimulationState } from "../simulation/simulation";
@@ -21,7 +22,6 @@ export type PhaseView = Readonly<{
   subPhaseId: string | null;
 }>;
 
-const clampUnit = (value: number) => Math.min(1, Math.max(0, value));
 
 /** How far through its phase the primary enemy is, from 0 to 1. */
 export function phaseProgressOf(

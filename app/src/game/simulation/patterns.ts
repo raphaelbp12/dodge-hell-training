@@ -1,6 +1,8 @@
 import { degreesToRadians } from "../config/encounter/build";
 import { type ArmPattern, type AttackPattern } from "../config/encounter/types";
 import { sectorWidthDegrees } from "../config/sectors";
+import { wrapDegrees } from "../math";
+import { pointOnRing } from "./geometry";
 import type { Vector2 } from "../models";
 
 /** What a pattern may read when resolving one volley's bearings. */
@@ -40,7 +42,7 @@ export type PatternContext = Readonly<{
   drawnUnitRandoms?: readonly number[];
 }>;
 
-export type ResolvedBearing = Readonly<{
+type ResolvedBearing = Readonly<{
   bearingRadians: number;
   emitterRadiusTiles: number;
 }>;
@@ -60,17 +62,14 @@ export function ringPhaseRadiansAt(
 ): number {
   return (
     (phaseAtEpochRadians +
-      (secondsSinceRotationEpoch * pattern.clockwiseDegreesPerSecond * Math.PI) / 180) %
+      degreesToRadians(secondsSinceRotationEpoch * pattern.clockwiseDegreesPerSecond)) %
     fullTurnRadians
   );
 }
 
 /** Where a shot on `bearing` leaves an emitter standing at `emitterTiles`; shared by the game and the preview (P08). */
 export function shotSpawnTiles(emitterTiles: Vector2, bearing: ResolvedBearing): Vector2 {
-  return {
-    x: emitterTiles.x + Math.cos(bearing.bearingRadians) * bearing.emitterRadiusTiles,
-    y: emitterTiles.y + Math.sin(bearing.bearingRadians) * bearing.emitterRadiusTiles,
-  };
+  return pointOnRing(emitterTiles, bearing.emitterRadiusTiles, bearing.bearingRadians);
 }
 
 /** Scatter draws one arm pattern consumes per volley (N12). */
@@ -162,12 +161,11 @@ function insideGapSector(
   offsetDegrees: number,
   gaps: readonly (readonly [number, number])[],
 ): boolean {
-  const normalizedOffset = ((offsetDegrees % 360) + 360) % 360;
+  const normalizedOffset = wrapDegrees(offsetDegrees);
   return gaps.some(([fromDegrees, toDegrees]) => {
     const width = sectorWidthDegrees(fromDegrees, toDegrees);
     if (width === 0) return false;
-    const fromOffset =
-      ((normalizedOffset - fromDegrees) % 360 + 360) % 360;
+    const fromOffset = wrapDegrees(normalizedOffset - fromDegrees);
     return fromOffset < width;
   });
 }

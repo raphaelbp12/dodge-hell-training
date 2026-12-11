@@ -5,10 +5,12 @@ import { validatePermanentConditions } from "./projectile";
 import {
   finiteNumber,
   nonnegativeNumber,
+  optionalField,
   positiveNumber,
   readPoint,
   record,
   reject,
+  ringRadiusFraction,
   safeCount,
   text,
 } from "./primitives";
@@ -149,15 +151,12 @@ function validateSpawnPlacementRule(
     return Object.freeze({ rule: "arena-center" });
   }
   if (placement.rule === "farthest-from-player") {
-    const ringRadiusFraction = positiveNumber(
-      placement.ringRadiusFraction,
-      `${path}.ringRadiusFraction`,
-    );
-    if (ringRadiusFraction >= 1)
-      reject(`${path}.ringRadiusFraction`, "must be inside the arena, below 1");
     return Object.freeze({
       rule: "farthest-from-player",
-      ringRadiusFraction,
+      ringRadiusFraction: ringRadiusFraction(
+        placement.ringRadiusFraction,
+        `${path}.ringRadiusFraction`,
+      ),
       goldenAngleDegrees: finiteNumber(
         placement.goldenAngleDegrees,
         `${path}.goldenAngleDegrees`,
@@ -200,25 +199,9 @@ function validateEncounterEntry(
     displayName: text(data.displayName, `${path}.displayName`),
     primaryArchetype: text(data.primaryArchetype, `${path}.primaryArchetype`),
     arenaId: text(data.arenaId, `${path}.arenaId`),
-    ...(data.maxConcurrentMinions === undefined
-      ? {}
-      : {
-          maxConcurrentMinions: safeCount(
-            data.maxConcurrentMinions,
-            `${path}.maxConcurrentMinions`,
-          ),
-        }),
-    ...(data.playerSpawnTiles === undefined
-      ? {}
-      : { playerSpawnTiles: readPoint(data.playerSpawnTiles, `${path}.playerSpawnTiles`) }),
-    ...(data.permanentConditions === undefined
-      ? {}
-      : {
-          permanentConditions: validatePermanentConditions(
-            data.permanentConditions,
-            `${path}.permanentConditions`,
-          ),
-        }),
+    ...optionalField(data, "maxConcurrentMinions", path, safeCount),
+    ...optionalField(data, "playerSpawnTiles", path, readPoint),
+    ...optionalField(data, "permanentConditions", path, validatePermanentConditions),
     spawns: validateSpawns(data.spawns, `${path}.spawns`),
     session: Object.freeze({
       startCountdownSeconds: nonnegativeNumber(

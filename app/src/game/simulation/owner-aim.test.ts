@@ -5,15 +5,13 @@ import {
   type EncounterConfig,
   type EnemyArchetype,
 } from "../config/encounter";
-import type { SimulationInput } from "../models";
 import { SWARM_CONFIG } from "../../test/swarm-config";
 import { advanceSimulation, createSimulation } from "./simulation";
 import { cadenced } from "./test-support";
+import { IDLE_INPUT as idle, STEP_SECONDS as STEP } from "./test-support";
 
 // Plan V45 phase 135, step 135.1: an owner-aimed minion attack, end to end.
 
-const idle: SimulationInput = { north: false, south: false, east: false, west: false };
-const STEP = SWARM_CONFIG.simulation.fixedStepSeconds;
 const PRIMARY = primaryArchetype(SWARM_CONFIG);
 const BASE_ATTACK = cadenced(PRIMARY.phases[0].attacks[0]);
 const OWNER_AIMED = {

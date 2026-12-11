@@ -314,6 +314,7 @@ export function advanceShard(
     hitPlayer = hitPlayer || segmentHit;
     segmentPlayerStart = segmentPlayerEnd;
   }
+  // Inline, not roundingToleranceSeconds: the call here made the advance-shard benchmark 20 percent slower.
   const boundaryToleranceSeconds = shard.lifetimeSeconds * Number.EPSILON * 16;
   let targetAgeSeconds = Math.min(
     shard.ageSeconds + elapsedSeconds,

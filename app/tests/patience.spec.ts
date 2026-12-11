@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
 import kingData from "../src/game/data/enemies/patience-king.json" with { type: "json" };
 import arenaData from "../src/game/data/arena.json" with { type: "json" };
@@ -6,10 +6,11 @@ import projectileData from "../src/game/data/projectiles.json" with { type: "jso
 import turretData from "../src/game/data/enemies/patience-turret.json" with { type: "json" };
 import {
   controlledFrameMilliseconds,
-  finishCountdown,
+  enemyCount,
   inspect,
   installControlledClock,
-  seededUrl,
+  openingView,
+  startFromHome,
   stepUntil,
 } from "./helpers.ts";
 
@@ -25,12 +26,7 @@ const TOTAL = 1 + TURRETS + SHADES;
 const speedChoices = turretData.phases[0].attacks[0].speedChoicesTilesPerSecond;
 const turretRange = projectileData.projectiles["patience-turret-red"].motion.rangeTiles;
 
-async function startPatienceFromHome(page: import("@playwright/test").Page) {
-  await page.goto(seededUrl());
-  await page.getByRole("radio", { name: patience.displayName }).check();
-  await page.getByRole("button", { name: "Start", exact: true }).click();
-  await finishCountdown(page);
-}
+const startPatienceFromHome = (page: Page) => startFromHome(page, patience.displayName);
 
 test("Patience starts from Home with one King, its turrets and Shades in a 30 x 30 square arena (docs/patience-encounter.md v1)", async ({
   page,
@@ -40,10 +36,9 @@ test("Patience starts from Home with one King, its turrets and Shades in a 30 x 
   await startPatienceFromHome(page);
   // Opening enemies exist from the first update; wait on the observable count, not time.
   // Local run: about 1 frame; the bound is the 20-frame floor.
-  const opening = await stepUntil(page, () => inspect(page), (view) => view.enemies.length >= TOTAL, 20);
+  const opening = await openingView(page, TOTAL);
   expect(opening.rulesVersion).toBe(patience.rulesVersion);
-  const count = (archetype: string) =>
-    opening.enemies.filter((enemy) => enemy.archetypeId === archetype).length;
+  const count = (archetype: string) => enemyCount(opening, archetype);
   expect(opening.enemies).toHaveLength(TOTAL);
   expect(count(patience.primaryArchetype)).toBe(1);
   expect(count("patience-turret")).toBe(TURRETS);

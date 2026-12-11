@@ -27,6 +27,22 @@ export function octagonRowHalfWidthTiles(
   );
 }
 
+/** A row's rectangle in pixels, around the arena centre (`centerX`, `centerY`). */
+export function staircaseRowBoundsPixels(
+  row: StaircaseRow,
+  centerX: number,
+  centerY: number,
+  pixelsPerTile: number,
+): { left: number; right: number; top: number; bottom: number } {
+  const top = centerY + (row.rowCenterTiles - 0.5) * pixelsPerTile;
+  return {
+    left: centerX - row.halfWidthTiles * pixelsPerTile,
+    right: centerX + row.halfWidthTiles * pixelsPerTile,
+    top,
+    bottom: top + pixelsPerTile,
+  };
+}
+
 /**
  * Every tile row the octagon covers, centred on the arena's own centre row,
  * with its rounded-outward half-width - the pure derivation `drawGround`

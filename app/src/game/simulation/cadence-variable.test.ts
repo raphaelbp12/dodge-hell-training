@@ -5,9 +5,8 @@ import { validateAttack } from "../config/data";
 import { SWARM_CONFIG } from "../../test/swarm-config";
 import { nextSeed, unitFromSeed } from "./random";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { IDLE_INPUT as idle, STEP_SECONDS as step } from "./test-support";
 
-const idle = { north: false, south: false, east: false, west: false };
-const step = SWARM_CONFIG.simulation.fixedStepSeconds;
 const PRIMARY = primaryArchetype(SWARM_CONFIG);
 const BASE = cadenced(PRIMARY.phases[0].attacks[0]);
 const SPREAD = {

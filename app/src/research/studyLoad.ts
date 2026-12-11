@@ -8,6 +8,7 @@ import {
   type StudyState,
   type VideoProvenance,
 } from "./tagging";
+import { errorMessage } from "./result";
 import type { StudyV6 } from "./study";
 
 /**
@@ -30,9 +31,7 @@ export function parseStudyFile(
     study = studyFromExport(validateObservationExport(parsed));
   } catch (cause) {
     throw new Error(
-      `The study file is not a valid study: ${
-        cause instanceof Error ? cause.message : String(cause)
-      }`,
+      `The study file is not a valid study: ${errorMessage(cause)}`,
       { cause },
     );
   }
