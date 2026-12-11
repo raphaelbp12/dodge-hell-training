@@ -422,6 +422,19 @@
       "travelSeconds": 0.6,
       "detonationRadiusTiles": 3
     },
+    "white-bomb-v3": {
+      "type": "bomb",
+      "source": "plan V53 (D-53-2) from deferred-work D73: phase-3 compass-ring throw checked frame by frame in the solo-nest video; 1.6 s and 4.5 tiles, the midpoint of the 4-5 tiles seen; copies white-bomb-v1",
+      "damageHp": 100,
+      "armorPiercing": false,
+      "conditions": [{ "key": "dazed", "seconds": 2 }],
+      "appearance": "white-bomb",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "rangeTiles": 4.5,
+      "travelSeconds": 1.6,
+      "detonationRadiusTiles": 2
+    },
     "red-stinger-large-v3": {
       "source": "killer-bee-queen-source.md row 23",
       "damageHp": 100,

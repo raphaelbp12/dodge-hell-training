@@ -75,12 +75,12 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 155 | Apply Phase-3 Findings To The Queen | pending | none |
+| 155 | Apply Phase-3 Findings To The Queen | complete | none |
 
 ## Phase 155: Apply Phase-3 Findings To The Queen
 
-Status: pending. Dependencies: none. Applies D-53-2 to D-53-10 in [phase 155](plan/phase-155.md).
+Status: complete. Phase 155 applied the four phase-3 findings to the Queen (bomb timing, bee burst, red spiral, yellow ring) under rules version `killer-bee-queen-nest-paladin-v21`. Dependencies: none. Applies D-53-2 to D-53-10 in [phase 155 record](plan-archive/phase-155.md).
 
-- 155.1 Phase-3 Bomb Timing - pending. Dependencies: none.
-- 155.2 Bee Burst, Red Spiral And Yellow Ring - pending. Dependencies: none.
-- 155.3 Rules Version, Fingerprint And Register - pending. Dependencies: 155.1, 155.2.
+- 155.1 Phase-3 Bomb Timing - complete. The phase-3 white bomb ring now uses the new `white-bomb-v3` projectile with the measured timing.
+- 155.2 Bee Burst, Red Spiral And Yellow Ring - complete. The bee burst is 4 arms of 3 shots, the red spiral turns 28 deg/s and the yellow ring has 9 arms.
+- 155.3 Rules Version, Fingerprint And Register - complete. Rules version is `killer-bee-queen-nest-paladin-v21` with the fingerprint, mechanics notes and register updated.

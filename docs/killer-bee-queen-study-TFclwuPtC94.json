@@ -1358,7 +1358,7 @@
           "arms": 2,
           "emitterRadiusTiles": 0,
           "initialPhaseDegrees": 0,
-          "clockwiseDegreesPerSecond": 40
+          "clockwiseDegreesPerSecond": 28
         },
         "cadence": {
           "shotsPerBurst": 1,
@@ -1527,7 +1527,7 @@
         "tuningSource": "video-observation",
         "pattern": {
           "kind": "ring",
-          "arms": 8,
+          "arms": 9,
           "emitterRadiusTiles": 0,
           "initialPhaseDegrees": 0,
           "clockwiseDegreesPerSecond": 0
@@ -1582,7 +1582,12 @@
           "arms": 4,
           "emitterRadiusTiles": 0,
           "initialPhaseDegrees": 0,
-          "clockwiseDegreesPerSecond": 0
+          "clockwiseDegreesPerSecond": 0,
+          "armPattern": {
+            "kind": "spread",
+            "shots": 3,
+            "arcDegrees": 16
+          }
         },
         "cadence": {
           "shotsPerBurst": 1,
@@ -1623,7 +1628,7 @@
       },
       "attack": {
         "id": "white-bomb-compass-ring",
-        "projectile": "white-bomb-v1",
+        "projectile": "white-bomb-v3",
         "tuningSource": "video-observation",
         "pattern": {
           "kind": "ring",

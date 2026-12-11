@@ -4,7 +4,7 @@
 
 ### Step 155.1 - Phase-3 Bomb Timing
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -14,9 +14,16 @@ Add `white-bomb-v3` to `projectiles.json`, copying `white-bomb-v1` (`damageHp` 1
 
 **Acceptance:** the focused tests and the study-game parity tests pass; no phase 1 or 2 bomb value changed.
 
+**Execution and verification**
+
+- Changed: `white-bomb-v3` added to `projectiles.json` (source names plan V53, D73 and the one frame-checked throw); `white-bomb-compass-ring` points at it in the Queen file and the study; `white-bomb-v3` added to the appearance map in `data.test.ts`, its projectile count raised to 45, and the phase-3 test in `config.test.ts` now finds the compass ring by `white-bomb-v3`. New `phase-3-findings.test.ts` was seen failing first.
+- Checks: `npx vitest run src/game/config src/research src/game/simulation` and `npx tsc -b` pass.
+- Acceptance: focused tests and both study-game parity tests pass; `white-bomb-v1` and `white-bomb-v2` are asserted unchanged.
+
+
 ### Step 155.2 - Bee Burst, Red Spiral And Yellow Ring
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -32,9 +39,16 @@ Leave the blue spirals unchanged (D-53-7). Update the study's matching tracks to
 
 **Acceptance:** the focused tests and the study-game and study-game-shot parity tests pass; no other phase's attack changed.
 
+**Execution and verification**
+
+- Changed: bee burst is a ring of 4 arms of a 3-shot, 16 degree spread (`armPattern`), red spiral 28 deg/s, yellow ring 9 arms, in the Queen file and the study; `config.test.ts` and `arm-pattern.test.ts` updated to the new values. The new tests were seen failing first, including the 12 shots, 8 degree gaps inside an arm and 74 degree gaps between arms (arms 90 degrees apart); blue spirals asserted at 37.5 deg/s.
+- Checks: same as step 155.1, passing.
+- Acceptance: focused and parity tests pass; no other attack changed.
+
+
 ### Step 155.3 - Rules Version, Fingerprint And Register
 
-Status: pending. Dependencies: 155.1, 155.2.
+Status: complete. Dependencies: 155.1, 155.2.
 
 **Implementation prompt**
 
@@ -43,3 +57,9 @@ Change the Queen's `rulesVersion` to `killer-bee-queen-nest-paladin-v21` in `enc
 **Focused checks:** the fingerprint test names which of data, hash and version is missing; it must pass.
 
 **Acceptance:** `npm run verify` from `app/` passes; the verifier reports that no mutation-glob module changed; the plan index and register are consistent with the data.
+
+**Execution and verification**
+
+- Changed: `rulesVersion` is `killer-bee-queen-nest-paladin-v21` in `encounter.json` and `rules-fingerprint.json` (hash updated as the test directed); the version and hash pins in `config.test.ts`, `miasma-data.test.ts` and `celestial-encounter.test.ts` follow. `docs/mechanics.md` records v21 and the comparison break beside v20; D73 and D25 carry a status note in `docs/deferred-work.md` and stay; the V53 row in `implementation-plan.md` is `complete`.
+- Checks: the fingerprint test passes; `npm run verify` from `app/` (lint, typecheck, test, build) exits 0. The diff changes no module in the Stryker `MUTATE_GLOBS` (only JSON data, tests and docs), so no mutation diff is expected.
+- Acceptance: met. Version `killer-bee-queen-nest-paladin-v21`, fingerprint, study, plan index and register match the data.
