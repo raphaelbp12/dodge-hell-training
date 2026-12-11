@@ -971,7 +971,7 @@ test("the Killer Bee Queen is the default selection and spawns exactly one enemy
   const queenConfig = encounterConfigOf("killer-bee-queen");
   expect(queenConfig.spawns.maxConcurrent).toBe(1);
   expect(queenConfig.spawns.everySeconds).toBeNull();
-  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v20");
+  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v21");
   const state = createSimulation(queenConfig, 1);
   expect(state.enemies).toHaveLength(1);
   const idle = { north: false, south: false, east: false, west: false };
@@ -987,7 +987,7 @@ test("the Killer Bee Queen is the default selection and spawns exactly one enemy
 // from the new rules version's best.
 test("older Killer Bee Queen attempt records are retained but excluded from the v13 best", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
-  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v20");
+  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v21");
   const records = [
     {
       id: "a",
@@ -1298,14 +1298,14 @@ test("the Killer Bee Queen's phase 3 reproduces the source's six-attack barrage"
   )!;
   if (redRing.pattern.kind !== "ring") throw new Error("expected ring");
   expect(redRing.pattern.arms).toBe(2);
-  expect(redRing.pattern.clockwiseDegreesPerSecond).toBe(40);
+  expect(redRing.pattern.clockwiseDegreesPerSecond).toBe(28);
   expect(volleyCount(redRing)).toBe(36);
 
   const yellowRing = phase3.attacks.find(
     (attack) => attack.projectileId === "yellow-ball-v1",
   )!;
   if (yellowRing.pattern.kind !== "ring") throw new Error("expected ring");
-  expect(yellowRing.pattern.arms).toBe(8);
+  expect(yellowRing.pattern.arms).toBe(9);
   expect(volleyCount(yellowRing)).toBe(6);
 
   const beeRing = phase3.attacks.find(
@@ -1316,7 +1316,7 @@ test("the Killer Bee Queen's phase 3 reproduces the source's six-attack barrage"
   expect(volleyCount(beeRing)).toBe(5);
 
   const bombRing = phase3.attacks.find(
-    (attack) => attack.projectileId === "white-bomb-v1",
+    (attack) => attack.projectileId === "white-bomb-v3",
   )!;
   if (bombRing.pattern.kind !== "ring") throw new Error("expected ring");
   expect(bombRing.pattern.arms).toBe(4);
