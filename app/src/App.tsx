@@ -79,6 +79,7 @@ export default function App() {
   const shownPhaseIndex = previewPhase ?? drill?.phaseIndices[0] ?? 0;
   const [homeControlsOpen, setHomeControlsOpen] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [music, setMusic] = useState(true);
   const [debugOpen, setDebugOpen] = useState(false);
   const [debugSettings, setDebugSettings] = useState<DebugSettings>(
     DEFAULT_DEBUG_SETTINGS,
@@ -107,6 +108,15 @@ export default function App() {
           onChange={(event) => setMuted(event.target.checked)}
         />
         Mute
+      </label>
+      <label className={styles.mute}>
+        <input
+          type="checkbox"
+          aria-label="Play music"
+          checked={music}
+          onChange={(event) => setMusic(event.target.checked)}
+        />
+        Music
       </label>
       {isDebugTunable && (
         <button
@@ -148,6 +158,7 @@ export default function App() {
               overlaysPreference={overlaysPreference}
               zoomStorage={zoomStorage}
               muted={muted}
+              music={music}
               debugSettings={debugSettings}
               replayFile={replayFile}
               onHome={() => {
