@@ -77,6 +77,17 @@ class VolleyTest(unittest.TestCase):
         (unseen,) = find_volleys(ring("white-bomb", 100, 4, speed=3.0))
         self.assertAlmostEqual(unseen.frame, 100, delta=0.1)
 
+    def test_a_bomb_whose_arc_misses_the_origin_by_0_8_tiles_stays_in_its_throw(self):
+        # Phase 3, 342.4 s: one of four bombs, traced back as a line, passes about 0.6 tiles from the throw point.
+        bombs = ring("white-bomb", 100, 4, speed=3.0)[:3]
+        bombs.append(track("white-bomb", 100, 270, speed=3.0, origin=(ORIGIN[0] + 0.8, ORIGIN[1])))
+        (volley,) = find_volleys(bombs)
+        self.assertEqual(len(volley.tracks), 4)
+
+    def test_a_ball_that_misses_the_origin_by_0_8_tiles_is_not_in_the_volley(self):
+        balls = ring("blue", 100, 4)[:3] + [track("blue", 100, 270, origin=(ORIGIN[0] + 0.8, ORIGIN[1]))]
+        self.assertEqual(len(find_volleys(balls)[0].tracks), 3)
+
     def test_two_trails_are_no_bomb_throw(self):
         trails = ring("white-bomb", 112, 2, speed=3.0)
         self.assertEqual([v.family for v in find_volleys(ring("blue", 100, 6) + trails)], ["blue"])

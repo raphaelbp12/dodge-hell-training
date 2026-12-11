@@ -59,6 +59,7 @@ These defaults were shown to the user, who did not object:
 The user decided these after the first draft, which had proposed saved pages:
 
 - **DC-V52-6. Claude in Chrome.** An agent reads RealmEye pages through the official Claude in Chrome extension, in the user's own browser. It is used only to find enemy names and image addresses, a few pages per fight; the images are then downloaded with `curl`.
+- **DC-V52-15. One phase at a time (2026-12-11).** The tool is run and reviewed on one phase at a time, not the whole fight. This narrows DC-V52-3: the whole-fight run of step 153.4 stays as a record, but no later step needs one. The user also stated that the Killer Bee Queen dies at 512.333 s, after which only minions remain, so the `killer-bee-queen` tracks at about 525-563 s are minions matched against the Queen's image.
 - **DC-V52-14. Own worktree.** Every phase is implemented in a git worktree separate from the main checkout. Git does not copy ignored files into a worktree, so the video and sprites are copied into its `tools/video/local/` by hand.
 
 ## Proof Target
@@ -155,8 +156,8 @@ Review gates:
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
 | 152 | Detection Proof On Queen Phase 3 | complete | none |
-| 153 | Full Fight Extraction | pending | 152 passed |
-| 154 | Report And Timeline | pending | 153 |
+| 153 | Full Fight Extraction | complete | 152 passed |
+| 154 | Report And Timeline | complete | 153 |
 
 ## Phase 152: Detection Proof On Queen Phase 3
 
@@ -170,16 +171,18 @@ Outcome: the proof passed with 88 of 92 events found (95.7%) and 1 false volley 
 
 ## Phase 153: Full Fight Extraction
 
-Status: pending. Dependencies: phase 152 passed. Adds geometry, enemies, the player, health and phase changes over the whole fight. [Phase 153 prompt](plan/phase-153.md).
+Status: complete. Dependencies: phase 152 passed. Adds geometry, enemies, the player, health and phase changes over the whole fight. [Phase 153 record](plan-archive/phase-153.md).
 
-- 153.1 Volley Geometry And Attacks - pending. Dependencies: 152.3 passed.
-- 153.2 Enemy Images From RealmEye - pending. Dependencies: 152.3 passed, and Claude in Chrome connected.
-- 153.3 Enemy And Player Paths - pending. Dependencies: 153.1, 153.2.
-- 153.4 Boss Health And Phase Changes - pending. Dependencies: 153.3.
+Outcome: after the user's review of phase 3, every attack there matches the study or the user's own count; the red spiral (about 28 deg/s, not 40) and the yellow ring (9 arms, not 8) correct the study and are recorded in D73. The proof score is 88 found and 1 false. The tool is reviewed one phase at a time (DC-V52-15).
+
+- 153.1 Volley Geometry And Attacks - complete. Attacks are grouped with arms, bullets per arm, interval and rotation; overlapping spirals of one sprite are fitted together.
+- 153.2 Enemy Images From RealmEye - complete. Only the Queen has an image; every minion stays `unknown`.
+- 153.3 Enemy And Player Paths - complete. In phase 3 the Queen's and the player's paths stay inside the arena; the whole fight's false Queen tracks after 525 s are minions, because the Queen dies at 512.333 s.
+- 153.4 Boss Health And Phase Changes - complete. The whole fight ran in 11,332 s; volleys found per untuned study phase range from 10% to 90%, and 12 of 14 boundaries have a proposed change within 5 s.
 
 ## Phase 154: Report And Timeline
 
-Status: pending. Dependencies: phase 153. Writes the files an agent and the user read. [Phase 154 prompt](plan/phase-154.md).
+Status: complete. Dependencies: phase 153. Writes the files an agent and the user read. [Phase 154 record](plan-archive/phase-154.md).
 
-- 154.1 JSON, Summary And Review Image - pending. Dependencies: 153.4.
-- 154.2 HTML Timeline - pending. Dependencies: 154.1.
+- 154.1 JSON, Summary And Review Image - complete. One `run` command writes `fight.json`, a 19,997-character `summary.md` and `review.png` in about 8 minutes from the cache.
+- 154.2 HTML Timeline - complete. The page shows the study's phases and every volley; the user found it readable but not very useful.

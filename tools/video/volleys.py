@@ -17,6 +17,9 @@ MIN_SPEED = 1.0
 PATH_SIGHTINGS = 15
 # Largest distance in tiles between a path and the shared origin at the spawn time: about half a ball.
 ORIGIN_TOLERANCE_TILES = 0.45
+# The same for bombs, whose arc bends the line that the trail's start suggests: in phase 3 one bomb of the 342.4 s throw
+# passes about 0.6 tiles off, and every throw keeps its 4 bombs for any value from 0.7 to 1.2 (user, 2026-12-11).
+BOMB_ORIGIN_TOLERANCE_TILES = 0.9
 # Longest time in frames between a spawn and the first sighting: a ball needs about this long to leave a crowded shooter.
 MAX_HIDDEN_FRAMES = 25
 # A path may be seen this many frames before the fitted spawn, because the fit has an error.
@@ -102,7 +105,8 @@ class _Group:
     def members(self, frame: float, origin: np.ndarray, speed: float) -> tuple[np.ndarray, float]:
         distance = np.linalg.norm(self.starts + self.velocities * frame - origin, axis=1)
         waited = self.first - frame
-        chosen = (distance <= ORIGIN_TOLERANCE_TILES) & (waited >= -EARLY_FRAMES) & (waited <= MAX_HIDDEN_FRAMES)
+        tolerance = BOMB_ORIGIN_TOLERANCE_TILES if self.any_speed else ORIGIN_TOLERANCE_TILES
+        chosen = (distance <= tolerance) & (waited >= -EARLY_FRAMES) & (waited <= MAX_HIDDEN_FRAMES)
         chosen &= self.same_speed(speed)
         return np.flatnonzero(chosen), float(distance[chosen].sum())
 

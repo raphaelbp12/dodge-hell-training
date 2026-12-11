@@ -17,7 +17,7 @@ The tool uses no AI model. It runs plain image processing (OpenCV, NumPy, SciPy)
    | Folder | Contents | Where it comes from |
    | --- | --- | --- |
    | `local/videos/` | The recorded fight, for example `queen.mp4` | Your own download of the video named by `sourceUrl` in the configuration |
-   | `local/sprites/` | One PNG per bullet or bomb sprite | The 24 wiki images in `docs/reference/projectile-sprites/` (also gitignored) |
+   | `local/sprites/<encounter>/` | One PNG per bullet, bomb or enemy sprite of one encounter, in the folder its configuration's `sprites` names; the Queen's is `local/sprites/queen/` | The encounter's wiki images; for the Queen, 19 of the 24 in `docs/reference/projectile-sprites/` (also gitignored) and her own image. The 5 green images there (green ball, glaive, stingers and hive shot) belong to the encounter's hard version, not to this one, and live in `local/sprites/queen-hard/` |
    | `local/cache/` | Saved detections, one JSON file per run | Written by the tool |
    | `local/reports/` | Review images | Written by the tool |
 
@@ -37,6 +37,9 @@ Each video has one committed JSON file; [`queen.json`](queen.json) is the Killer
 | --- | --- |
 | `video` | The video's path, relative to the configuration file |
 | `sourceUrl` | Where the video came from, for the record |
+| `sprites` | The encounter's sprite folder, relative to the configuration file. One folder per encounter, so one encounter's sprites are never searched in another's video |
+| `encounter` | Optional. The encounter's key in the game's `app/src/game/data/encounter.json`; leave it out for an encounter the game does not have yet. The `sprites` command compares the sprite folder with it |
+| `study` | Optional. The video's hand-tagged study (made in the app's tagger), relative to the configuration file. `score` needs it; `run` uses its phases for the timeline |
 | `startSeconds`, `endSeconds` | The default time range of a run |
 | `playArea` | The part of the frame that shows the arena; the side panel is outside it |
 | `ignoreAreas` | Rectangles inside the play area that never hold bullets: name plates, the boss health bar, chat |
@@ -55,6 +58,14 @@ There is no command for this yet. In phase 152 the scale was the median of 171 f
 
 Run every command from the repository root.
 
+### `sprites`: do the images match the game
+
+```
+python tools/video/extract.py sprites tools/video/queen.json
+```
+
+It compares the sprite folder with the game's data for the configuration's `encounter`: the enemies the encounter spawns, its minions included, and every bullet they fire. It lists bullets and enemies the game has with no image, and images the game does not have, and exits with code 1 when there is any. A person resolves each one: rename the image to the game's name, add or remove it, or confirm the difference. The Queen's wiki page also shows the green bullets of the encounter's hard version, which this encounter never fires: they were moved to their own folder. Without `encounter` there is nothing to compare, and it exits with 0. It reads no video and takes under a second.
+
 ### `detect`: what is in the footage
 
 ```
@@ -69,7 +80,32 @@ It prints how many frames have a reliable camera and, for each sprite, how many 
 python tools/video/extract.py score tools/video/queen.json --start 340.833 --end 358.833
 ```
 
-It compares the volleys it finds with the hand-tagged study `docs/killer-bee-queen-study-TFclwuPtC94.json`. An event counts as found when the tool reports a volley of the same sprite within 2 frames. The output is a table per sprite, the median time offset, every miss and false volley, and `PASSED` (exit code 0) or `FAILED` (exit code 1). The proof target is at least 90% found and at most 10% false.
+It compares the volleys it finds with the hand-tagged study named by the configuration's `study` field; for the Queen that is `docs/killer-bee-queen-study-TFclwuPtC94.json`. An event counts as found when the tool reports a volley of the same sprite within 2 frames. The output is a table per sprite, the median time offset, every miss and false volley, and `PASSED` (exit code 0) or `FAILED` (exit code 1). The proof target is at least 90% found and at most 10% false.
+
+### `run`: one phase, as a report
+
+```
+python tools/video/extract.py run tools/video/queen.json --start 340.833 --end 358.833
+```
+
+Study one phase at a time (DC-V52-15): a phase of about 20 s runs in seconds once detected and gives a summary of about 3,000 characters, while the whole fight took over 3 hours to detect and mixes phases whose settings were never checked. A run with `--start` or `--end` reports its range as one phase, with one line per attack; the changes the tool would have proposed inside it stay in `fight.json` as that phase's evidence. It writes to `local/reports/<video name>-<start>-<end>s/`, so it never overwrites another phase's report; without them it covers the configuration's whole range and proposes phases itself.
+
+It composes every stage (detection, camera, tracks, volleys, attacks, enemies, player path, health, phases) over the configuration's range and writes `local/reports/<video name>/`:
+
+| File | Contents |
+| --- | --- |
+| `fight.json` | The full data: phases, health, entities and their paths, volleys, attacks and unknown groups. A value the footage does not show is `null`. |
+| `summary.md` | At most 20,000 characters: each phase with its time range, health range, enemies and one line per attack (sprite, shooter, arms, interval, rotation, speed, lifetime, confidence), then low-confidence results with their video time, the unknown objects and what one video cannot show. A long fight shortens the low-confidence list first and says how many entries were left out. |
+| `review.png` | One sheet of at most 1280 x 720: a labelled crop of each unknown group, then of the least certain volleys. |
+
+**An agent reads only `summary.md` and `review.png`.** It never opens video frames, the cache or the whole `fight.json`; it queries `fight.json` for single values.
+
+### Getting from a video to a report
+
+1. Download the video named by `sourceUrl` into `local/videos/` and the bullet sprites into the encounter's `local/sprites/<encounter>/` (see Setup).
+2. Collect enemy images: an agent with Claude in Chrome (`claude --chrome`) reads the encounter's RealmEye wiki page in your own browser, then the images are downloaded with `curl` and a desktop user agent into the same folder. Run `sprites` and resolve each mismatch it lists. Only the encounter's named enemies are collected; name a minion from an `unknown` close-up when needed.
+3. Write the configuration (see Configuration) and measure `pixelsPerTile`.
+4. Run `score` on a phase with hand-tagged marks, then `run` on that phase.
 
 ### Options
 
@@ -82,7 +118,7 @@ It compares the volleys it finds with the hand-tagged study `docs/killer-bee-que
 
 The first run of a range decodes the video and searches every frame. The 18 seconds of phase 3 take about 2 minutes with the phase's 6 sprites, and frames that search all 22 sprites cost about 3.6 seconds each per worker, so the whole Queen fight would take over an hour. The tool uses up to 6 worker processes; more ran out of memory.
 
-The result is saved in `local/cache/`. The cache key covers the video, the configuration, the sprite images and the source of the modules that hold the settings, so a changed setting or file starts a new run automatically, and a repeated run takes under a second. Old cache files can be deleted at any time.
+The result is saved in `local/cache/` and kept until someone deletes it; it never expires. The cache key covers the exact frame range, the video, the encounter's sprite images, the source of the modules that hold the settings (`pipeline.py`, `camera.py`, `detect.py`, `sprites.py`, `enemies.py`), and only the configuration values detection reads: the play area, ignore areas, player anchor, scale, enemy sprites and the sprite sets that overlap the range. A changed setting or file starts a new run automatically, and a repeated run takes under a second. Editing the study, another phase's sprite list or any other field keeps the cache. A new key leaves the old file unused on disk; old cache files can be deleted at any time.
 
 ## How it works
 
@@ -106,8 +142,8 @@ The tool is meant for other encounters and other phases, but every measured sett
 
 ### Steps
 
-1. **Collect the sprites** of the new encounter as PNGs in `local/sprites/`, named so that their names match the game's appearance names.
-2. **Write a configuration** for the video: copy `queen.json`, then measure the play area, ignore areas, player anchor and scale on a few frames of the new video.
+1. **Collect the sprites** of the new encounter as PNGs in its own `local/sprites/<encounter>/`, named so that their names match the game's appearance names. If the game has the encounter, run `sprites` and resolve each mismatch.
+2. **Write a configuration** for the video: copy `queen.json`, point `sprites` at the encounter's folder, `encounter` at its key in the game (or remove it for an encounter the game does not have) and `study` at its study (or remove it if none exists yet), then measure the play area, ignore areas, player anchor and scale on a few frames of the new video.
 3. **List the sprites per phase** in `spriteSets`, from watching the footage.
 4. **Choose a tuning window** of one phase with hand-tagged marks, and keep the other phases held out.
 5. **Review before scoring.** Run `detect --review` on 3-4 frames chosen for difficulty (bursts, overlaps, the boss changing phase) and check every box by eye. In phase 152 the score passed while the review still showed missed bee shots, false bombs and false stingers: a passing score does not mean the detections are right.
