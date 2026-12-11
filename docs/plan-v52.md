@@ -155,8 +155,8 @@ Review gates:
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
 | 152 | Detection Proof On Queen Phase 3 | complete | none |
-| 153 | Full Fight Extraction | pending | 152 passed |
-| 154 | Report And Timeline | pending | 153 |
+| 153 | Full Fight Extraction | blocked (153.3) | 152 passed |
+| 154 | Report And Timeline | pending (154.2 user check) | 153 |
 
 ## Phase 152: Detection Proof On Queen Phase 3
 
@@ -170,16 +170,16 @@ Outcome: the proof passed with 88 of 92 events found (95.7%) and 1 false volley 
 
 ## Phase 153: Full Fight Extraction
 
-Status: pending. Dependencies: phase 152 passed. Adds geometry, enemies, the player, health and phase changes over the whole fight. [Phase 153 prompt](plan/phase-153.md).
+Status: blocked on step 153.3. Dependencies: phase 152 passed. Adds geometry, enemies, the player, health and phase changes over the whole fight. [Phase 153 prompt](plan/phase-153.md).
 
-- 153.1 Volley Geometry And Attacks - pending. Dependencies: 152.3 passed.
-- 153.2 Enemy Images From RealmEye - pending. Dependencies: 152.3 passed, and Claude in Chrome connected.
-- 153.3 Enemy And Player Paths - pending. Dependencies: 153.1, 153.2.
-- 153.4 Boss Health And Phase Changes - pending. Dependencies: 153.3.
+- 153.1 Volley Geometry And Attacks - complete. Attacks are grouped with arms, interval and rotation; the blue spirals and bee bursts are not resolved on phase 3.
+- 153.2 Enemy Images From RealmEye - complete. Only the Queen has an image; every minion stays `unknown`.
+- 153.3 Enemy And Player Paths - blocked. False Queen tracks at about 525-563 s leave the arena in the path review image; removing them needs tuning outside phase 3, a user decision. The 188 `unknown` enemies are listed only in the local run log.
+- 153.4 Boss Health And Phase Changes - complete. The whole fight ran in 11,332 s; volleys found per untuned study phase range from 10% to 90%, and 12 of 14 boundaries have a proposed change within 5 s.
 
 ## Phase 154: Report And Timeline
 
-Status: pending. Dependencies: phase 153. Writes the files an agent and the user read. [Phase 154 prompt](plan/phase-154.md).
+Status: pending, awaiting the user's check of step 154.2. Dependencies: phase 153. Writes the files an agent and the user read. [Phase 154 prompt](plan/phase-154.md).
 
-- 154.1 JSON, Summary And Review Image - pending. Dependencies: 153.4.
-- 154.2 HTML Timeline - pending. Dependencies: 154.1.
+- 154.1 JSON, Summary And Review Image - complete. One `run` command writes `fight.json`, a 19,997-character `summary.md` and `review.png` in about 8 minutes from the cache.
+- 154.2 HTML Timeline - pending. The page is written and its tests pass; the user has not yet confirmed that it is readable.

@@ -6,7 +6,7 @@ Start this phase only when step 152.3 records a passed proof.
 
 ### Step 153.1 - Volley Geometry And Attacks
 
-Status: pending. Dependencies: 152.3 passed.
+Status: complete. Dependencies: 152.3 passed.
 
 **Implementation prompt**
 
@@ -54,7 +54,7 @@ Findings, not failures: the interval of red, yellow, bomb and glaive matches; th
 
 ### Step 153.2 - Enemy Images From RealmEye
 
-Status: pending. Dependencies: 152.3 passed, and Claude in Chrome connected.
+Status: complete. Dependencies: 152.3 passed, and Claude in Chrome connected.
 
 **Implementation prompt**
 
@@ -85,7 +85,7 @@ The tests pass. The step records which enemies have an image. No image is commit
 
 ### Step 153.3 - Enemy And Player Paths
 
-Status: pending. Dependencies: 153.1, 153.2.
+Status: blocked. Dependencies: 153.1, 153.2. Needs a user decision: false Queen tracks at about 525-563 s leave the arena in the path review image, and removing them needs detection tuning outside phase 3.
 
 **Implementation prompt**
 
@@ -141,7 +141,7 @@ The tests pass. One review image of the Queen's and player's paths over the figh
 
 ### Step 153.4 - Boss Health And Phase Changes
 
-Status: pending. Dependencies: 153.3.
+Status: complete. Dependencies: 153.3.
 
 **Implementation prompt**
 

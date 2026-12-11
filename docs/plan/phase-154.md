@@ -4,7 +4,7 @@
 
 ### Step 154.1 - JSON, Summary And Review Image
 
-Status: pending. Dependencies: 153.4.
+Status: complete. Dependencies: 153.4.
 
 **Implementation prompt**
 
