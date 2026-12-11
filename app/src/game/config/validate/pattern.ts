@@ -4,6 +4,7 @@ import {
   positiveNumber,
   record,
   reject,
+  rejectAuthoredFields,
   safeCount,
 } from "./primitives";
 import { firstArmCollisionDegrees, sectorWidthDegrees, totalCoverageDegrees } from "../sectors";
@@ -117,6 +118,21 @@ export type AuthoredAttackPattern =
   | AuthoredScatterPattern
   | AuthoredOneOfPattern;
 
+/** Rejects a stray `offsetDegrees`; reads the `front` aim and its offset, or `undefined` for any other aim. */
+function readFrontAim(
+  pattern: Record<string, unknown>,
+  path: string,
+): Readonly<{ aim: "front"; offsetDegrees: number }> | undefined {
+  if (pattern.aim !== "front" && "offsetDegrees" in pattern)
+    reject(`${path}.offsetDegrees`, "must only be authored when aim is front");
+  return pattern.aim === "front"
+    ? {
+        aim: "front",
+        offsetDegrees: finiteNumber(pattern.offsetDegrees, `${path}.offsetDegrees`),
+      }
+    : undefined;
+}
+
 /**
  * Validates the shared aim fields for `spread`/`scatter`. `front` (N16) aims
  * relative to the enemy's movement heading: 0 is ahead, 180 behind.
@@ -135,8 +151,8 @@ function validateAim(
       `${path}.fixedBearingDegrees`,
       "must only be authored when aim is fixed",
     );
-  if (pattern.aim !== "front" && "offsetDegrees" in pattern)
-    reject(`${path}.offsetDegrees`, "must only be authored when aim is front");
+  const front = readFrontAim(pattern, path);
+  if (front !== undefined) return front;
   if (pattern.aim === "fixed") {
     return {
       aim: "fixed",
@@ -144,12 +160,6 @@ function validateAim(
         pattern.fixedBearingDegrees,
         `${path}.fixedBearingDegrees`,
       ),
-    };
-  }
-  if (pattern.aim === "front") {
-    return {
-      aim: "front",
-      offsetDegrees: finiteNumber(pattern.offsetDegrees, `${path}.offsetDegrees`),
     };
   }
   if (pattern.aim === "player") return { aim: "player" };
@@ -290,16 +300,6 @@ function validateScatterForm(
   };
 }
 
-function rejectAuthoredFields(
-  pattern: Record<string, unknown>,
-  path: string,
-  fields: readonly string[],
-  reason: string,
-): void {
-  for (const field of fields)
-    if (field in pattern) reject(`${path}.${field}`, reason);
-}
-
 /**
  * Validates what one arm of a ring fires, recursively (N03). Plan V15 N10
  * records that no nesting depth or volley size is enforced here: the existing
@@ -399,15 +399,7 @@ export function validateAttackPattern(
     // DC-V45-14: only `front` may orient a ring, and it needs its offset.
     if ("aim" in pattern && pattern.aim !== "front")
       reject(`${path}.aim`, 'must be "front" when authored on a ring');
-    if (pattern.aim !== "front" && "offsetDegrees" in pattern)
-      reject(`${path}.offsetDegrees`, "must only be authored when aim is front");
-    const frontOptions =
-      pattern.aim === "front"
-        ? {
-            aim: "front" as const,
-            offsetDegrees: finiteNumber(pattern.offsetDegrees, `${path}.offsetDegrees`),
-          }
-        : {};
+    const frontOptions = readFrontAim(pattern, path);
     const arms = safeCount(pattern.arms, `${path}.arms`);
     return Object.freeze({
       kind: "ring",

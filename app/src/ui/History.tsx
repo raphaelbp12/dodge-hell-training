@@ -10,6 +10,7 @@ import {
   sparklineSeconds,
   type KnownEncounter,
 } from "./historyModel";
+import { formatSeconds } from "./format";
 import styles from "../App.module.css";
 
 const KNOWN_ENCOUNTERS: readonly KnownEncounter[] = ENCOUNTER_LIST.map(
@@ -58,7 +59,7 @@ export function History({
       <p>
         Personal best{" "}
         <strong aria-label="Retained personal best">
-          {best === null ? "None" : `${best.toFixed(2)} s`}
+          {best === null ? "None" : formatSeconds(best, 2)}
         </strong>
       </p>
       <small>
@@ -75,7 +76,7 @@ export function History({
                 key={record.id}
                 aria-label={`Completed attempt: ${record.elapsedSeconds.toFixed(2)} seconds, ${record.hitsTaken} hits`}
               >
-                <span>{record.elapsedSeconds.toFixed(2)} s</span>
+                <span>{formatSeconds(record.elapsedSeconds, 2)}</span>
                 <span>{record.hitsTaken} hits</span>
                 <span title={record.rulesVersion}>
                   {describeRulesVersion(

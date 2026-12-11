@@ -31,7 +31,9 @@ import {
 import { arbitrarySeed, assertSeed } from "./random";
 import { archetypeOf, bulletOf } from "../config/encounter/lookup";
 import { boundingRadiusTiles } from "./enemies";
-import { constrainToArena, updateMovement } from "./movement";
+import { constrainBodyToArena } from "./geometry";
+import { roundingToleranceSeconds } from "./float-tolerance";
+import { updateMovement } from "./movement";
 import { createConditionSeconds, tickConditions } from "./conditions";
 import { drillRulesVersion, normalizeDrillSelection } from "../config/drill";
 import { regeneratePlayer } from "./health";
@@ -61,8 +63,9 @@ export {
   fireDueMarkedVolleys,
 } from "./attacks";
 
-const timeRoundingToleranceSeconds =
-  ENCOUNTER_CONFIG.simulation.fixedStepSeconds * Number.EPSILON * 16;
+const timeRoundingToleranceSeconds = roundingToleranceSeconds(
+  ENCOUNTER_CONFIG.simulation.fixedStepSeconds,
+);
 
 /** `startPhaseIndex` and `loopPhase` are compatibility aliases for `drill`. */
 export type CreateSimulationOptions = Readonly<{
@@ -208,9 +211,9 @@ export function setDebugSettings(
             : settings.shotIntervalSeconds;
       }
     }
-    enemy.positionTiles = constrainToArena(
-      enemy.positionTiles,
+    enemy.positionTiles = constrainBodyToArena(
       archetype.verticesTiles,
+      enemy.positionTiles,
       config.arena,
     );
   }
@@ -221,9 +224,9 @@ export function setDebugSettings(
     state.enemies.length = config.spawns.maxConcurrent;
   if (state.nextSpawnSeconds < state.elapsedSeconds)
     state.nextSpawnSeconds = state.elapsedSeconds;
-  state.player.positionTiles = constrainToArena(
-    state.player.positionTiles,
+  state.player.positionTiles = constrainBodyToArena(
     config.player.verticesTiles,
+    state.player.positionTiles,
     config.arena,
   );
   state.collisionBoundingRadiusTiles = boundingRadiusTiles(config);

@@ -7,6 +7,7 @@ import type { ReplayFile } from "../game/replay/replay";
 import { downloadReplay } from "./downloadReplay";
 import { History } from "./History";
 import { compareResult, selectedRulesVersion } from "./historyModel";
+import { bossHealthPercent, formatSeconds } from "./format";
 import styles from "../App.module.css";
 
 type Props = {
@@ -49,7 +50,7 @@ export function ResultsPanel({
         <div>
           <dt>Survival time</dt>
           <dd className={styles.resultTime}>
-            {result.elapsedSeconds.toFixed(2)} s
+            {formatSeconds(result.elapsedSeconds, 2)}
           </dd>
         </div>
         <div>
@@ -64,7 +65,7 @@ export function ResultsPanel({
             </div>
             <div>
               <dt>Boss progress</dt>
-              <dd>{Math.ceil(view.bossHealthFraction * 100)}% left</dd>
+              <dd>{bossHealthPercent(view.bossHealthFraction)}% left</dd>
             </div>
           </>
         )}
@@ -78,7 +79,7 @@ export function ResultsPanel({
           {comparison.kind === "first" && "First attempt on this selection"}
           {comparison.kind === "best" && "New best"}
           {comparison.kind === "short" &&
-            `${comparison.seconds.toFixed(2)} s short of your best`}
+            `${formatSeconds(comparison.seconds, 2)} short of your best`}
         </p>
       )}
       {!!view.finalHitAmounts?.length && (

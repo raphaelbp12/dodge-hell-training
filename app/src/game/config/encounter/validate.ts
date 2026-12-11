@@ -11,8 +11,24 @@ import type {
 import { PALADIN_DERIVED_STATS, assertNonnegative } from "../stats";
 import { TELEGRAPH_COLOR_NAMES } from "../data";
 import { arenaInradiusTiles, convexBodyFitsArenaShape, transformBodyVertices } from "../../simulation/geometry";
-import { assertPositive, validateAttackSpec, validatePoint } from "./validate-attack";
+import {
+  assertPositive,
+  assertPositiveSafeInteger,
+  validateAttackSpec,
+  validatePoint,
+} from "./validate-attack";
+import type { Vector2 } from "../../models";
 import { validatePermanentConditions } from "../validate/projectile";
+
+function assertBodyInsideArena(
+  vertices: Parameters<typeof transformBodyVertices>[0],
+  origin: Vector2,
+  shape: Parameters<typeof convexBodyFitsArenaShape>[1],
+  message: string,
+): void {
+  if (!convexBodyFitsArenaShape(transformBodyVertices(vertices, origin), shape))
+    throw new RangeError(message);
+}
 
 export function validateEncounterConfig(config: EncounterConfig): void {
   if (config.rulesVersion.trim().length === 0)
@@ -57,28 +73,19 @@ export function validateEncounterConfig(config: EncounterConfig): void {
     validatePermanentConditions(config.permanentConditions, "permanentConditions");
   validatePoint(config.arena.shape.centerTiles);
   validatePoint(config.player.spawnTiles);
-  if (
-    !convexBodyFitsArenaShape(
-      transformBodyVertices(
-        config.player.verticesTiles,
-        config.player.spawnTiles,
-      ),
-      config.arena.shape,
-    )
-  ) {
-    throw new RangeError("Entity collision extent must spawn inside the arena");
-  }
+  assertBodyInsideArena(
+    config.player.verticesTiles,
+    config.player.spawnTiles,
+    config.arena.shape,
+    "Entity collision extent must spawn inside the arena",
+  );
   const spawns = config.spawns;
   assertNonnegative(spawns.firstSpawnSeconds, "firstSpawnSeconds");
   // `null` means the opening spawn is never repeated (K10: a single boss).
   if (spawns.everySeconds !== null)
     assertPositive(spawns.everySeconds, "spawnEverySeconds");
-  assertPositive(spawns.maxConcurrent, "maxConcurrentEnemies");
-  if (!Number.isSafeInteger(spawns.maxConcurrent))
-    throw new RangeError("maxConcurrentEnemies must be a safe integer");
-  assertPositive(config.maxConcurrentMinions, "maxConcurrentMinions");
-  if (!Number.isSafeInteger(config.maxConcurrentMinions))
-    throw new RangeError("maxConcurrentMinions must be a safe integer");
+  assertPositiveSafeInteger(spawns.maxConcurrent, "maxConcurrentEnemies");
+  assertPositiveSafeInteger(config.maxConcurrentMinions, "maxConcurrentMinions");
   if (!Number.isFinite(spawns.goldenAngleRadians))
     throw new RangeError("goldenAngleRadians must be finite");
   if (!config.archetypes[spawns.archetypeId])
@@ -96,21 +103,18 @@ export function validateEncounterConfig(config: EncounterConfig): void {
       arenaInradiusTiles(config.arena.shape)
     )
       throw new RangeError("Spawn ring must keep the body inside the arena");
-  } else if (
-    !convexBodyFitsArenaShape(
-      transformBodyVertices(
-        spawnBody,
-        spawns.placement.rule === "arena-offset"
-          ? {
-              x: config.arena.shape.centerTiles.x + spawns.placement.offsetTiles.x,
-              y: config.arena.shape.centerTiles.y + spawns.placement.offsetTiles.y,
-            }
-          : config.arena.shape.centerTiles,
-      ),
+  } else {
+    assertBodyInsideArena(
+      spawnBody,
+      spawns.placement.rule === "arena-offset"
+        ? {
+            x: config.arena.shape.centerTiles.x + spawns.placement.offsetTiles.x,
+            y: config.arena.shape.centerTiles.y + spawns.placement.offsetTiles.y,
+          }
+        : config.arena.shape.centerTiles,
       config.arena.shape,
-    )
-  ) {
-    throw new RangeError("Arena-centre spawn must keep the body inside the arena");
+      "Arena-centre spawn must keep the body inside the arena",
+    );
   }
 
   const ids = Object.keys(config.archetypes);
@@ -256,16 +260,8 @@ function validateSubPhaseSpec(
   for (const attack of subPhase.attacks) validateAttackSpec(config, attack);
   if (subPhase.movement !== null) validateMovementSpec(subPhase.movement);
   assertPositive(subPhase.durationSeconds, "durationSeconds");
-  assertNonnegative(subPhase.telegraphSeconds, "telegraphSeconds");
-  assertNonnegative(
-    subPhase.invulnerableOnEnterSeconds,
-    "invulnerableOnEnterSeconds",
-  );
-  if (subPhase.spawns !== null) {
-    if (subPhase.spawns.length === 0)
-      throw new RangeError("spawns must not be an empty array");
-    for (const spawn of subPhase.spawns) validateSpawnSpec(config, spawn);
-  }
+  validateTelegraphSpec(subPhase);
+  validateSpawnSpecs(config, subPhase.spawns);
 }
 
 function validateSpawnSpec(
@@ -299,15 +295,28 @@ function validateSpawnSpec(
   }
 }
 
+function validateTelegraphSpec(scope: {
+  telegraphSeconds: number;
+  invulnerableOnEnterSeconds: number;
+}): void {
+  assertNonnegative(scope.telegraphSeconds, "telegraphSeconds");
+  assertNonnegative(scope.invulnerableOnEnterSeconds, "invulnerableOnEnterSeconds");
+}
+
+function validateSpawnSpecs(
+  config: EncounterConfig,
+  spawns: readonly PhaseSpawnSpec[] | null,
+): void {
+  if (spawns === null) return;
+  if (spawns.length === 0) throw new RangeError("spawns must not be an empty array");
+  for (const spawn of spawns) validateSpawnSpec(config, spawn);
+}
+
 function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
   for (const attack of phase.attacks) validateAttackSpec(config, attack);
   validateMovementSpec(phase.movement);
   if (phase.progression !== null) validateProgressionSpec(phase.progression);
-  assertNonnegative(phase.telegraphSeconds, "telegraphSeconds");
-  assertNonnegative(
-    phase.invulnerableOnEnterSeconds,
-    "invulnerableOnEnterSeconds",
-  );
+  validateTelegraphSpec(phase);
   if (phase.exitAfterSeconds !== null)
     assertPositive(phase.exitAfterSeconds, "exitAfterSeconds");
   if (!TELEGRAPH_COLOR_NAMES.includes(phase.telegraphColor))
@@ -318,11 +327,7 @@ function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
     for (const subPhase of phase.subPhases)
       validateSubPhaseSpec(config, subPhase);
   }
-  if (phase.spawns !== null) {
-    if (phase.spawns.length === 0)
-      throw new RangeError("spawns must not be an empty array");
-    for (const spawn of phase.spawns) validateSpawnSpec(config, spawn);
-  }
+  validateSpawnSpecs(config, phase.spawns);
 }
 
 /**
@@ -400,14 +405,12 @@ function validateArchetype(
     throw new RangeError("Enemy body blocking is not approved");
 
   validatePoint(archetype.spawnTiles);
-  if (
-    !convexBodyFitsArenaShape(
-      transformBodyVertices(archetype.verticesTiles, archetype.spawnTiles),
-      config.arena.shape,
-    )
-  ) {
-    throw new RangeError("Entity collision extent must spawn inside the arena");
-  }
+  assertBodyInsideArena(
+    archetype.verticesTiles,
+    archetype.spawnTiles,
+    config.arena.shape,
+    "Entity collision extent must spawn inside the arena",
+  );
 }
 
 /**

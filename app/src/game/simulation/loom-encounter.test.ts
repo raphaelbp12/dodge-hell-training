@@ -1,9 +1,9 @@
 import { expect, test } from "vitest";
 import { encounterConfigOf } from "../config/encounter";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { IDLE_INPUT as idle } from "./test-support";
 
 // Plan V40 Loom Value Sheet (DC-V40-4). Headings: 0 east, 90 south, y points south.
-const idle = { north: false, south: false, east: false, west: false };
 const CONFIG = encounterConfigOf("loom");
 const STEP = CONFIG.simulation.fixedStepSeconds;
 const SEED = 4242;

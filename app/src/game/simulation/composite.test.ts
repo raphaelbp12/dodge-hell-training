@@ -7,14 +7,12 @@ import {
   type EncounterConfig,
   type ProjectileSpec,
 } from "../config/encounter";
-import type { SimulationInput } from "../models";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { IDLE_INPUT as idle, STEP_SECONDS as stepSeconds } from "./test-support";
 
-const idle: SimulationInput = { north: false, south: false, east: false, west: false };
 const SEED = 20261105;
 const PRIMARY = primaryArchetype(ENCOUNTER_CONFIG);
 const PRIMARY_PHASE = PRIMARY.phases[0];
-const stepSeconds = ENCOUNTER_CONFIG.simulation.fixedStepSeconds;
 const degrees = (value: number): number => (value * Math.PI) / 180;
 
 /** A stationary primary firing one volley of `pattern` on its first tick. */

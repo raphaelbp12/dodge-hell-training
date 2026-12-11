@@ -1,7 +1,8 @@
 import Phaser from "phaser";
+import type { Vector2 } from "../models";
 import type { SimulationState } from "../simulation/simulation";
 import { uprightPlacement } from "./camera-upright";
-import { pixelsPerTile, presentation } from "./presentation";
+import { overlayTextStyle, pixelsPerTile, presentation } from "./presentation";
 import { nextTimeCounterLabel, timeCounterOffsetY } from "./time-counter";
 
 /** The elapsed-time label above the player (plan V48): one Phaser text, set only when its string changes. */
@@ -13,9 +14,7 @@ export class TimeCounterText {
     const policy = presentation.timeCounter;
     this.text = scene.add
       .text(0, 0, "", {
-        fontFamily: '"Barlow Semi Condensed", sans-serif',
-        fontStyle: "600",
-        fontSize: `${policy.fontSizeCssPixels}px`,
+        ...overlayTextStyle(policy.fontSizeCssPixels),
         color: policy.color,
         stroke: policy.stroke,
         strokeThickness: policy.strokeCssPixels,
@@ -27,7 +26,7 @@ export class TimeCounterText {
   /** Updates the label and keeps it upright and scaled to the zoom (D-48-6). */
   update(
     elapsedSeconds: number,
-    anchor: { x: number; y: number },
+    anchor: Vector2,
     bodyVerticesTiles: readonly { y: number }[],
     zoom: number,
     cameraRotation: number,

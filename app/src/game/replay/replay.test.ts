@@ -7,13 +7,8 @@ import {
   validateReplayFile,
   type ReplayFile,
 } from "./replay";
+import { IDLE_INPUT as idle } from "../simulation/test-support";
 
-const idle: SimulationInput = {
-  north: false,
-  south: false,
-  east: false,
-  west: false,
-};
 const east: SimulationInput = { ...idle, east: true };
 const north: SimulationInput = { ...idle, north: true };
 

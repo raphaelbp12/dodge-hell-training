@@ -20,6 +20,7 @@ import {
   type PhaseSpawnSpec,
 } from "../game/config/encounter";
 import { EXPORT_TUNING_SOURCE } from "./exportAttack";
+import { failFrom, type Result } from "./result";
 
 export type DraftBlock = Readonly<{
   /** `phaseId`, or `phaseId/subPhaseId` for a sub-phase. */
@@ -33,18 +34,12 @@ export type DraftBlock = Readonly<{
   durationSeconds: number | null;
 }>;
 
-export type DraftResult<T> =
-  | Readonly<{ ok: true; value: T }>
-  | Readonly<{ ok: false; error: string }>;
+export type DraftResult<T> = Result<T>;
 
 const BLOCK_SEPARATOR = "/";
 
 export function blockIdOf(phaseId: string, subPhaseId: string | null): string {
   return subPhaseId === null ? phaseId : `${phaseId}${BLOCK_SEPARATOR}${subPhaseId}`;
-}
-
-function fail<T>(error: string): DraftResult<T> {
-  return { ok: false, error };
 }
 
 // ---- Monsters and blocks (74.1) -------------------------------------------
@@ -210,7 +205,7 @@ function validated(
     validateAttackSpec(config, attackSpecFromAuthored(checked));
     return { ok: true, value: attack };
   } catch (cause) {
-    return fail(cause instanceof Error ? cause.message : String(cause));
+    return failFrom(cause);
   }
 }
 

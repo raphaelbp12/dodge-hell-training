@@ -5,6 +5,7 @@
  */
 import type { CadencedAuthoredAttack } from "../game/config/data";
 import type { EnemyArchetype } from "../game/config/encounter";
+import { createGuards } from "./guards";
 
 export type SegmentRef = Readonly<{ phaseId: string; subPhaseId: string | null }>;
 
@@ -74,6 +75,24 @@ export type SegmentWindow = Readonly<{
 }>;
 
 /** `phaseId`, or `phaseId/subPhaseId`; the same text `blockIdOf` produces. */
+/** The attacks of a phase, then those of its sub-phases. */
+export function attacksOfPhase<A>(
+  phase: Readonly<{
+    attacks: readonly A[];
+    subPhases?: readonly Readonly<{ attacks: readonly A[] }>[] | null;
+  }>,
+): readonly A[] {
+  return [
+    ...phase.attacks,
+    ...(phase.subPhases ?? []).flatMap((subPhase) => subPhase.attacks),
+  ];
+}
+
+/** A copy of `list` in time order; equal times keep their order. */
+export function byTime<T extends Readonly<{ timeSeconds: number }>>(list: readonly T[]): T[] {
+  return [...list].sort((first, second) => first.timeSeconds - second.timeSeconds);
+}
+
 export function segmentIdOf(ref: SegmentRef): string {
   return ref.subPhaseId === null ? ref.phaseId : `${ref.phaseId}/${ref.subPhaseId}`;
 }
@@ -148,7 +167,7 @@ export function segmentWindows(
   segments: readonly Segment[],
   videoEndSeconds: number,
 ): readonly SegmentWindow[] {
-  const sorted = [...boundaries].sort((first, second) => first.timeSeconds - second.timeSeconds);
+  const sorted = byTime(boundaries);
   return sorted.map((boundary, index) => {
     const telegraph =
       segments.find((segment) => segment.id === boundary.segmentId)?.telegraphSeconds ?? 0;
@@ -162,9 +181,15 @@ export function segmentWindows(
   });
 }
 
-function phaseOfSegmentId(segmentId: string): string {
+export function phaseOfSegmentId(segmentId: string): string {
   const separator = segmentId.indexOf("/");
   return separator < 0 ? segmentId : segmentId.slice(0, separator);
+}
+
+/** The reference a segment id (`phase` or `phase/sub`) names. */
+export function segmentRefOf(id: string): SegmentRef {
+  const [phaseId, subPhaseId] = id.split("/");
+  return { phaseId, subPhaseId: subPhaseId ?? null };
 }
 
 /** The windows a track fires in: every window of its phase for a phase-level track, only its sub-phase's windows otherwise (E03). */
@@ -195,31 +220,11 @@ export function windowAt(
 
 // ---- Validation (T31) -----------------------------------------------------
 
+const guards = createGuards("Study");
+const { record, array, nonEmptyString, positiveFinite, nonNegativeFinite } = guards;
+// A declared function, so the compiler narrows after a call (a destructured `never` function does not).
 function reject(path: string, reason: string): never {
-  throw new RangeError(`Study ${path} ${reason}`);
-}
-
-function record(value: unknown, path: string): Record<string, unknown> {
-  if (typeof value !== "object" || value === null || Array.isArray(value))
-    reject(path, "must be an object");
-  return value as Record<string, unknown>;
-}
-
-function array(value: unknown, path: string): readonly unknown[] {
-  if (!Array.isArray(value)) reject(path, "must be an array");
-  return value;
-}
-
-function nonEmptyString(value: unknown, path: string): string {
-  if (typeof value !== "string" || value.trim().length === 0)
-    reject(path, "must be a nonempty string");
-  return value;
-}
-
-function nonNegativeFinite(value: unknown, path: string): number {
-  if (typeof value !== "number" || !Number.isFinite(value) || value < 0)
-    reject(path, "must be a nonnegative finite number");
-  return value;
+  return guards.reject(path, reason);
 }
 
 function validateMark(value: unknown, path: string): void {
@@ -241,13 +246,7 @@ function validateTrack(value: unknown, path: string): string {
     validateMark(mark, `${path}.marks[${index}]`),
   );
   if (track.endSeconds !== undefined) nonNegativeFinite(track.endSeconds, `${path}.endSeconds`);
-  if (
-    track.periodSeconds !== undefined &&
-    (typeof track.periodSeconds !== "number" ||
-      !Number.isFinite(track.periodSeconds) ||
-      track.periodSeconds <= 0)
-  )
-    reject(`${path}.periodSeconds`, "must be a positive finite number");
+  if (track.periodSeconds !== undefined) positiveFinite(track.periodSeconds, `${path}.periodSeconds`);
   return id;
 }
 
@@ -319,12 +318,7 @@ export function validateStudyV6(value: unknown): StudyV6 {
   );
   if (study.scale !== undefined) {
     const scale = record(study.scale, "scale");
-    if (
-      typeof scale.tileWidthFraction !== "number" ||
-      !Number.isFinite(scale.tileWidthFraction) ||
-      scale.tileWidthFraction <= 0
-    )
-      reject("scale.tileWidthFraction", "must be a positive finite number");
+    positiveFinite(scale.tileWidthFraction, "scale.tileWidthFraction");
   }
   return value as StudyV6;
 }

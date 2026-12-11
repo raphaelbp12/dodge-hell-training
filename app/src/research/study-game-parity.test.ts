@@ -18,6 +18,7 @@ import { segmentIdOf, segmentsOfMonster, type AttackTrack, type StudyV6 } from "
 import { exportedTracksOf, measuredSegmentValues, studyWindowsOfFile } from "./studyExport";
 import { validateObservationExport } from "./tagging";
 import { firstWindowOf, volleyTimesInWindow } from "./trackMarks";
+import { IDLE_INPUT as IDLE } from "../game/simulation/test-support";
 
 const study = validateObservationExport(
   JSON.parse(
@@ -30,7 +31,6 @@ const segments = segmentsOfMonster(archetype);
 const shipped = AUTHORED_MONSTER_FILES["killer-bee-queen"];
 const windows = studyWindowsOfFile(study, shipped);
 const { fixedStepSeconds } = config.simulation;
-const IDLE = { north: false, south: false, east: false, west: false };
 
 /** One video frame plus one simulation step: the finest either side can resolve. */
 const TOLERANCE_SECONDS = 1 / (study.provenance.frameRate ?? 30) + fixedStepSeconds;

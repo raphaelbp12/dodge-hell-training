@@ -1,9 +1,12 @@
 // Test support (plan V22 A07): the projectile catalog, split by motion
 // kind and by the bomb type, for property-test generators.
 import { ENCOUNTER_CONFIGS } from "../config/encounter/authored";
+import { ENCOUNTER_CONFIG } from "../config/encounter/build";
 import { type AttackSpec, type CadencedAttackSpec, type BombSpec, type BulletSpec, type EncounterConfig } from "../config/encounter/types";
 import type { AttackMarks } from "../config/encounter/types";
+import type { SimulationInput } from "../models";
 import { derivedMarkPeriod } from "./marks";
+import { advanceSimulation, createSimulation } from "./simulation";
 
 export type CatalogEntry<Spec> = Readonly<{
   encounterId: string;
@@ -97,4 +100,22 @@ export function effectiveMarkPeriods(
   return attacks.map(({ marks }) =>
     marks === undefined ? undefined : (marks.periodSeconds ?? derived),
   );
+}
+
+/** A player input with no key held. */
+export const IDLE_INPUT: SimulationInput = { north: false, south: false, east: false, west: false };
+
+/** The fixed step shared by the shipped config and every config derived from it. */
+export const STEP_SECONDS = ENCOUNTER_CONFIG.simulation.fixedStepSeconds;
+
+/** A run with `godMode` set, so the player cannot be hurt. */
+export function startGodMode(config: EncounterConfig, seed = 1, godMode = true) {
+  const state = createSimulation(config, seed);
+  state.debugSettings = { ...state.debugSettings, godMode };
+  return state;
+}
+
+/** Advances a run `count` steps of `stepSeconds` with no input. */
+export function advanceIdle(state: Parameters<typeof advanceSimulation>[0], stepSeconds: number, count = 1): void {
+  for (let i = 0; i < count; i++) advanceSimulation(state, stepSeconds, IDLE_INPUT);
 }

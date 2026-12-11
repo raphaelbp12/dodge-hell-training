@@ -9,7 +9,7 @@
 // Usage: node scripts/bench-gate.mjs --base dirA dirB --head dirC dirD [--calibrate]
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { isMain } from "./is-main.mjs";
 
 /**
  * Largest tolerated slowdown, as a fraction of the base median (0.20 is 20 percent).
@@ -181,7 +181,7 @@ function readRuns(directories) {
   return { runs, rmes: worstRmes(rmeRuns) };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const { "--base": basePaths, "--head": headPaths } = parseArguments(process.argv.slice(2));
   const baseRuns = readRuns(basePaths);
   const headRuns = readRuns(headPaths);

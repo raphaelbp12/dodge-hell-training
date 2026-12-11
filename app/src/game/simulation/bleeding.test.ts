@@ -12,9 +12,8 @@ import {
   type ConditionApplication,
 } from "./conditions";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { IDLE_INPUT as idle, STEP_SECONDS as stepSeconds } from "./test-support";
 
-const idle = { north: false, south: false, east: false, west: false } as const;
-const stepSeconds = ENCOUNTER_CONFIG.simulation.fixedStepSeconds;
 const TICK_RAW = 20;
 const BLEED: ConditionApplication = { key: "bleeding", seconds: 3, tickDamageHp: TICK_RAW };
 // The Paladin's total defence is 32, so 20 falls back to the 10% floor and rounds up to 2.
