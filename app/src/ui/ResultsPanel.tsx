@@ -40,7 +40,16 @@ export function ResultsPanel({
     ? null
     : compareResult(result.elapsedSeconds, historySnapshot.records, rulesVersion);
   return (
-    <section className={styles.results} aria-labelledby="result-title">
+    <section
+      className={styles.results}
+      data-outcome={result.outcome}
+      aria-labelledby="result-title"
+    >
+      <b
+        className={styles.resultsTitle}
+        aria-hidden="true"
+        data-text={result.outcome === "cleared" ? "Victory" : "Slain"}
+      />
       <span className={styles.resultsName}>{displayName}</span>
       <h2 id="result-title" ref={heading} tabIndex={-1}>
         {result.outcome === "cleared" ? "Boss defeated" : "Attempt complete"}
@@ -95,7 +104,7 @@ export function ResultsPanel({
       )}
       <div className={styles.actions}>
         <button className={styles.primary} type="button" onClick={onRetry}>
-          Retry
+          Retry <kbd aria-hidden="true">R</kbd>
         </button>
         <button type="button" onClick={onHome}>
           Home

@@ -121,6 +121,9 @@ export function SessionRail({
         Zoom {formatZoom(view.zoom)}x <kbd>O</kbd> <kbd>P</kbd>
       </p>
       <div className={styles.railFooter}>
+        {!view.result && (
+          <span className={styles.railLabel} aria-hidden="true" data-text="Menu" />
+        )}
         <div
           className={`${styles.actions} ${view.result ? styles.hiddenActions : ""}`}
           inert={!!view.result}

@@ -1,0 +1,120 @@
+/* Bottom edge of the playfield, narrow and translucent: bullets stay visible. */
+.vitals {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(300px, calc(100% - 48px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 1;
+}
+.chip::before,
+.hp::before,
+.streak::before {
+  content: attr(data-text);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.chip {
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--night);
+  background: var(--telegraph-violet);
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+}
+.chip[data-inert] {
+  background: var(--seam);
+  color: var(--smoke);
+}
+.bar {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  background: color-mix(in srgb, var(--night) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wax) 35%, var(--night));
+  box-shadow: 0 0 0 1px var(--night);
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+}
+.fill,
+.trail,
+.flash {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+.trail {
+  background: var(--ember);
+  opacity: 0.7;
+  transition: width 600ms ease-in 250ms;
+}
+.fill {
+  background: linear-gradient(180deg, var(--hp-fill), color-mix(in srgb, var(--hp-fill) 55%, var(--night)));
+  transition: width 100ms linear;
+}
+.flash {
+  right: 0;
+  background: var(--wax);
+  opacity: 0;
+  animation: hit 260ms ease-out;
+}
+@keyframes hit {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.bar[data-low] {
+  border-color: var(--ember);
+  animation: low 900ms ease-in-out infinite alternate;
+}
+@keyframes low {
+  to {
+    box-shadow: 0 0 0 1px var(--night), 0 0 14px var(--ember);
+  }
+}
+.hp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--wax);
+  text-shadow: 0 1px 2px var(--night);
+}
+.streak {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--honey);
+  text-shadow: 0 1px 2px var(--night);
+}
+.streak::after {
+  content: attr(data-best);
+  color: var(--smoke);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flash,
+  .bar[data-low] {
+    animation: none;
+  }
+}
