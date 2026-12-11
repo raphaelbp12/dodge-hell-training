@@ -156,7 +156,7 @@ Review gates:
 | ----- | ----- | ------ | ------------ |
 | 152 | Detection Proof On Queen Phase 3 | complete | none |
 | 153 | Full Fight Extraction | blocked (153.3) | 152 passed |
-| 154 | Report And Timeline | pending (154.2 user check) | 153 |
+| 154 | Report And Timeline | complete | 153 |
 
 ## Phase 152: Detection Proof On Queen Phase 3
 
@@ -179,7 +179,7 @@ Status: blocked on step 153.3. Dependencies: phase 152 passed. Adds geometry, en
 
 ## Phase 154: Report And Timeline
 
-Status: pending, awaiting the user's check of step 154.2. Dependencies: phase 153. Writes the files an agent and the user read. [Phase 154 prompt](plan/phase-154.md).
+Status: complete. Dependencies: phase 153. Writes the files an agent and the user read. [Phase 154 record](plan-archive/phase-154.md).
 
 - 154.1 JSON, Summary And Review Image - complete. One `run` command writes `fight.json`, a 19,997-character `summary.md` and `review.png` in about 8 minutes from the cache.
-- 154.2 HTML Timeline - pending. The page is written and its tests pass; the user has not yet confirmed that it is readable.
+- 154.2 HTML Timeline - complete. The page shows the study's phases and every volley; the user found it readable but not very useful.

@@ -33,7 +33,7 @@ The tests pass. A full Queen run writes all three files, and the step records th
 
 ### Step 154.2 - HTML Timeline
 
-Status: pending. Dependencies: 154.1.
+Status: complete. Dependencies: 154.1.
 
 **Implementation prompt**
 
@@ -54,5 +54,5 @@ The tests pass. The Queen's page opens from disk, and the user confirms that it 
 - Command: `python tools/video/extract.py run tools/video/queen.json` (detection from the cache; it also rewrites `fight.json`, `summary.md`, `review.png`). Page: `tools/video/local/reports/queen/timeline.html`, 311,993 bytes, 585 marks against 585 volleys, no `src=`, the only `http` is the configuration's `sourceUrl`.
 - Choices: one row per attack sprite (not one per attack: 303 rows), one mark per volley; low confidence is a square, high a circle; minion presence rows exist but the Queen run has no named minion; the video link is added only when `sourceUrl` starts with http(s).
 - Tests: `tools/video/test_timeline.py`, seen failing first (import error), then passing; whole suite 118 tests OK.
-- Pending: the user's confirmation that the page is readable.
+- 2026-12-11: the user confirmed that the page is readable, and added that it is not very useful to them.
 - 2026-12-11, after the user found the 28 detected phases unreadable and asked for the study's phases: the timeline's top row is now the approved study's 8 phases (`study_phases`, sub-segments merged), with a dashed divider at each through every row, and the tool's own proposals are a second row labelled "detected changes". This is display only: phase detection still reads no study (step 153.4), and `fight.json` gains a `studyPhases` list. The time axis now starts at the fight's first event instead of 0 s, with a label every 30 s. Three tests added in `test_timeline.py`, seen failing first (an `ImportError` for `study_phases` and a missing study band); whole suite OK. The Queen's page was regenerated from the existing `fight.json` without rerunning the stages.
