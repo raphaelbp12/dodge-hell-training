@@ -21,9 +21,9 @@ const spreadAttack = allAttacks.find(
   (attack) => kindOf(attack) === "spread" && config.projectiles[attack.projectile],
 )!;
 
-function renderEditor(attack: CadencedAuthoredAttack, extra: Partial<Parameters<typeof AttackEditor>[0]> = {}) {
+function renderEditor(attack: CadencedAuthoredAttack) {
   const apply = vi.fn<(change: AttackChange) => boolean>(() => true);
-  render(<AttackEditor attack={attack} config={config} apply={apply} {...extra} />);
+  render(<AttackEditor attack={attack} config={config} apply={apply} />);
   return apply;
 }
 
@@ -115,24 +115,6 @@ describe("the editor of a ring attack", () => {
     });
     await user.selectOptions(select, "single");
     expect(apply).toHaveBeenLastCalledWith({ field: "pattern", key: "armPattern", value: undefined });
-  });
-});
-
-describe("deleting", () => {
-  test("there is no Delete button without an onDelete handler", () => {
-    renderEditor(spreadAttack);
-    expect(screen.queryByRole("button", { name: "Delete" })).not.toBeInTheDocument();
-  });
-
-  test("Delete calls the handler, and confirming shows Confirm delete and Cancel", async () => {
-    const user = userEvent.setup();
-    const onDelete = vi.fn();
-    const onCancelDelete = vi.fn();
-    renderEditor(spreadAttack, { onDelete, onCancelDelete, confirmingDelete: true });
-    await user.click(screen.getByRole("button", { name: "Confirm delete" }));
-    expect(onDelete).toHaveBeenCalledTimes(1);
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
-    expect(onCancelDelete).toHaveBeenCalledTimes(1);
   });
 });
 

@@ -211,23 +211,16 @@ function SelectField({
 
 /**
  * Plan V20 step 86.1: the editor of one `CadencedAuthoredAttack`, moved from
- * `DraftPanel.tsx` unchanged except that the delete button shows only when
- * `onDelete` is given.
+ * `DraftPanel.tsx`. Deleting an attack is `TrackPanel`'s job.
  */
 export function AttackEditor({
   attack,
   config,
   apply,
-  onDelete,
-  confirmingDelete,
-  onCancelDelete,
 }: Readonly<{
   attack: CadencedAuthoredAttack;
   config: EncounterConfig;
   apply: (change: AttackChange) => boolean;
-  onDelete?: () => void;
-  confirmingDelete?: boolean;
-  onCancelDelete?: () => void;
 }>) {
   const pattern = attack.pattern as unknown as Pattern;
   const entries = (pattern.patterns as Pattern[] | undefined) ?? [];
@@ -405,23 +398,6 @@ export function AttackEditor({
           </button>
           <HelpMark text={help.HELP_COOLDOWN_RAMP} />
         </>
-      )}
-      {onDelete && (
-      <div className={styles.editorFoot}>
-        <button
-          type="button"
-          className={confirmingDelete ? styles.danger : undefined}
-          onClick={onDelete}
-        >
-          {confirmingDelete ? "Confirm delete" : "Delete"}
-        </button>
-        <HelpMark text={help.HELP_DELETE_ATTACK} />
-        {confirmingDelete && (
-          <button type="button" onClick={onCancelDelete}>
-            Cancel
-          </button>
-        )}
-      </div>
       )}
     </fieldset>
   );

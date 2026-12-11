@@ -6,7 +6,6 @@ import {
   type AttackSpec,
   type PhaseSpec,
 } from "../game/config/encounter";
-import { blocksOfMonster } from "./monsterDraft";
 import {
   attackIdsInPhaseOf,
   attacksOfPhase,
@@ -64,7 +63,11 @@ describe("segments", () => {
 
   test("segmentsOfMonster on the Queen yields the block ids", () => {
     expect(segments.map((entry) => entry.id)).toEqual(
-      blocksOfMonster(queen).map((block) => block.id),
+      queen.phases.flatMap((phase) =>
+        phase.subPhases && phase.subPhases.length > 0
+          ? phase.subPhases.map((sub) => `${phase.id}/${sub.id}`)
+          : [phase.id],
+      ),
     );
     const phase = segments.find((entry) => entry.ref.subPhaseId === null);
     expect(phase?.durationSeconds).toBeNull();

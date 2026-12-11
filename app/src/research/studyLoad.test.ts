@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import {
   currentDuration,
-  encounterChangeDecision,
   fileNameMismatch,
   loadDecision,
   parseStudyFile,
@@ -164,14 +163,6 @@ test("currentDuration prefers the open video", () => {
   expect(currentDuration(0, null)).toBe(0);
 });
 
-describe("encounterChangeDecision", () => {
-  test("changes at once only with no tags and no saved attacks", () => {
-    expect(encounterChangeDecision({ tagCount: 0, savedAttackCount: 0 })).toBe("change");
-    expect(encounterChangeDecision({ tagCount: 2, savedAttackCount: 0 })).toBe("confirm");
-    expect(encounterChangeDecision({ tagCount: 0, savedAttackCount: 1 })).toBe("confirm");
-  });
-});
-
 describe("studyMonsterProblem", () => {
   const study = {
     encounterId: "e",
@@ -194,7 +185,6 @@ describe("V18 decisions", () => {
   test("a draft counts as content to confirm", () => {
     expect(loadDecision(0, true)).toBe("confirm");
     expect(videoChoiceDecision({ tagCount: 0, keepTagsOnNextVideo: false, hasDraft: true })).toBe("confirm-reset");
-    expect(encounterChangeDecision({ tagCount: 0, savedAttackCount: 0, hasDraft: true })).toBe("confirm");
   });
 
   test("monsterSwitchPlan", () => {
