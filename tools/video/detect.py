@@ -310,7 +310,7 @@ class Detector:
         return kept
 
 
-def cache_key(video: Path, inputs: list[Path], frames: tuple[int, int]) -> str:
+def cache_key(video: Path, inputs: list[Path], frames: tuple) -> str:
     """Every byte that can change a detection. The settings are constants, so the modules' sources are inputs."""
     digest = hashlib.sha256(repr(frames).encode())
     for path in [video, *inputs]:

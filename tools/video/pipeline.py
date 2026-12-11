@@ -20,7 +20,6 @@ from enemies import ENEMY_MIN_SCORE
 from tracks import Sighting, Track, link
 
 ROOT = Path(__file__).parent
-SPRITES = ROOT / "local" / "sprites"
 CACHE = ROOT / "local" / "cache"
 # Frames handed to one worker at a time: long enough to hide the cost of seeking in the video.
 CHUNK_FRAMES = 30
@@ -44,9 +43,21 @@ def read_frames(video: Path, first: int, last: int):
         capture.release()
 
 
+def detection_settings(config: Config, first: int, last: int) -> tuple:
+    """The configuration values detection reads for these frames. Only the sprite sets that overlap them count,
+    so editing another phase's sprite list or the study keeps this range's cache."""
+    rate = config.info.frame_rate
+    sets = tuple(s for s in config.sprite_sets if s[0] <= last / rate and s[1] >= first / rate)
+    return (config.play_area, config.ignore_areas, config.player_anchor, config.pixels_per_tile, sets, config.enemy_sprites)
+
+
+def _inputs(config: Config, modules) -> list[Path]:
+    return [*sorted(config.sprites.glob("*.png")), *(Path(m.__file__) for m in modules), Path(__file__)]
+
+
 def _detect_chunk(config: Config, first: int, last: int) -> list[Detection]:
     cv2.setNumThreads(1)
-    every = sprites.load_sprites(SPRITES)
+    every = sprites.load_sprites(config.sprites)
     detectors = {}
 
     def detector(names):
@@ -94,11 +105,10 @@ def _follow_camera(config: Config, first: int, last: int, detections) -> tuple[l
     return poses, unknowns
 
 
-def observe(config_path: Path, config: Config, first: int, last: int) -> tuple[list[Detection], list[Pose], bool]:
+def observe(config: Config, first: int, last: int) -> tuple[list[Detection], list[Pose], bool]:
     """Detections and camera poses of the frames, and whether they came from the cache."""
-    modules = [Path(module.__file__) for module in (camera, detect, sprites)]
-    inputs = [Path(config_path), *sorted(SPRITES.glob("*.png")), *modules, Path(__file__)]
-    path = CACHE / f"{config.video.stem}-{cache_key(config.video, inputs, (first, last))}.json"
+    key = cache_key(config.video, _inputs(config, (camera, detect, sprites)), (first, last, detection_settings(config, first, last)))
+    path = CACHE / f"{config.video.stem}-{key}.json"
     if path.is_file():
         data = json.loads(path.read_text(encoding="utf-8"))
         poses = [Pose(np.array(matrix), reliable) for matrix, reliable in data["poses"]]
@@ -143,7 +153,7 @@ def follow(
 
 def _detect_enemy_chunk(config: Config, first: int, last: int) -> list[Detection]:
     cv2.setNumThreads(1)
-    every = sprites.load_sprites(SPRITES)
+    every = sprites.load_sprites(config.sprites)
     detector = Detector({n: every[n] for n in config.enemy_sprites}, config.pixels_per_tile, config.play_area, config.ignore_areas)
     return [
         d
@@ -152,11 +162,10 @@ def _detect_enemy_chunk(config: Config, first: int, last: int) -> list[Detection
     ]
 
 
-def observe_enemies(config_path: Path, config: Config, first: int, last: int) -> list[Detection]:
+def observe_enemies(config: Config, first: int, last: int) -> list[Detection]:
     """Detections of the enemy sprites in video pixels, cached like `observe`."""
-    modules = [Path(module.__file__) for module in (detect, sprites, enemies)]
-    inputs = [Path(config_path), *sorted(SPRITES.glob("*.png")), *modules, Path(__file__)]
-    path = CACHE / f"{config.video.stem}-enemies-{cache_key(config.video, inputs, (first, last))}.json"
+    key = cache_key(config.video, _inputs(config, (detect, sprites, enemies)), (first, last, detection_settings(config, first, last)))
+    path = CACHE / f"{config.video.stem}-enemies-{key}.json"
     if path.is_file():
         return [Detection(*row) for row in json.loads(path.read_text(encoding="utf-8"))]
     starts = range(first, last + 1, CHUNK_FRAMES)

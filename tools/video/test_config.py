@@ -15,6 +15,7 @@ VALID = {
     "playerAnchor": [50, 40],
     "healthText": [80, 0, 20, 10],
     "pixelsPerTile": 35.0,
+    "sprites": "sprites",
 }
 
 
@@ -24,6 +25,7 @@ class ConfigTest(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
         (self.folder / "clip.mp4").write_bytes(b"video")
+        (self.folder / "sprites").mkdir()
 
     def load(self, **changes):
         path = self.folder / "clip.json"
@@ -35,6 +37,22 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(config.video, self.folder / "clip.mp4")
         self.assertEqual(config.play_area, (0, 0, 100, 80))
         self.assertEqual(config.info.frame_rate, 30.0)
+
+    def test_resolves_the_study_beside_the_configuration(self):
+        (self.folder / "study.json").write_text("{}", encoding="utf-8")
+        self.assertEqual(self.load(study="study.json").study, self.folder / "study.json")
+        self.assertIsNone(self.load().study)
+        with self.assertRaisesRegex(ConfigError, "study: file not found"):
+            self.load(study="missing.json")
+
+    def test_resolves_the_encounters_sprite_folder_beside_the_configuration(self):
+        self.assertEqual(self.load().sprites, self.folder / "sprites")
+        with self.assertRaisesRegex(ConfigError, "sprites: folder not found"):
+            self.load(sprites="elsewhere")
+
+    def test_a_new_encounter_names_no_game_encounter(self):
+        self.assertIsNone(self.load().encounter)
+        self.assertEqual(self.load(encounter="killer-bee-queen").encounter, "killer-bee-queen")
 
     def test_allows_an_unmeasured_scale(self):
         self.assertIsNone(self.load(pixelsPerTile=None).pixels_per_tile)
