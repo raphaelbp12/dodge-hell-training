@@ -1,5 +1,6 @@
 """Command line of the video extraction tool (plan V52).
 
+    python tools/video/extract.py sprites tools/video/queen.json
     python tools/video/extract.py detect tools/video/queen.json --start 340.833 --end 358.833 --review 352.167
     python tools/video/extract.py score tools/video/queen.json --start 340.833 --end 358.833
     python tools/video/extract.py attacks tools/video/queen.json --start 340.833 --end 358.833
@@ -32,7 +33,9 @@ from pipeline import ROOT, follow, observe, observe_enemies, read_frames
 from tracks import Sighting
 from report import build_report, contact_sheet, render_summary, render_timeline, review_split, study_phases
 from phases import attack_changes, colour_changes, match_boundaries, one_phase, propose_phases, stalls
-from score import STUDY, TOLERANCE_FRAMES, answer_key, describe, score
+from game_data import encounter_names, sprite_mismatches
+from score import TOLERANCE_FRAMES, answer_key, describe, score
+from sprites import sprite_name
 from volleys import MIN_SIGHTINGS, find_volleys
 
 REVIEW_SIZE = (1280, 720)  # The largest review image, in pixels.
@@ -121,10 +124,10 @@ def write_paths(config: Config, queens, player) -> Path:
     return path
 
 
-def find_enemies(config_path: Path, config: Config, first, last, detections, poses):
+def find_enemies(config: Config, first, last, detections, poses):
     """The enemies with an image, and the groups of moving objects that match none (`unknown`)."""
     rate = config.info.frame_rate
-    seen = [e for e in follow_enemies(to_arena(poses, first, observe_enemies(config_path, config, first, last)), rate)
+    seen = [e for e in follow_enemies(to_arena(poses, first, observe_enemies(config, first, last)), rate)
             if len(e.frames) >= MIN_ENEMY_SIGHTINGS]
     unknown = [
         d for d in detections
@@ -138,9 +141,16 @@ def find_enemies(config_path: Path, config: Config, first, last, detections, pos
     return seen, strangers
 
 
-def report_enemies(config_path: Path, config: Config, first, last, detections, poses, tracks, weak) -> int:
+def study_boundaries(config: Config) -> list[tuple[float, str]]:
+    """The study's (time, segment id) boundaries in order; none without a study."""
+    if not config.study:
+        return []
+    return sorted((b["timeSeconds"], b["segmentId"]) for b in json.loads(config.study.read_text(encoding="utf-8"))["boundaries"])
+
+
+def report_enemies(config: Config, first, last, detections, poses, tracks, weak) -> int:
     rate = config.info.frame_rate
-    seen, strangers = find_enemies(config_path, config, first, last, detections, poses)
+    seen, strangers = find_enemies(config, first, last, detections, poses)
     everyone = seen + strangers
     for e in everyone:
         print(f"{e.name:<18} first {e.first_seen / rate:7.2f} s  last {e.last_seen / rate:7.2f} s  sightings {len(e.frames)}  hidden {len(e.hidden)}  mean {np.mean(e.points, axis=0).round(1)}")
@@ -149,8 +159,7 @@ def report_enemies(config_path: Path, config: Config, first, last, detections, p
     matrices = [p.matrix for p in poses]
     player = player_path(matrices, [p.reliable for p in poses], config.player_anchor, first)
     print(f"player path: {len(player)} points; review image: {write_paths(config, seen, player)}")
-    study = json.loads((ROOT.parents[1] / "docs" / "killer-bee-queen-study-TFclwuPtC94.json").read_text(encoding="utf-8"))
-    bounds = sorted((b["timeSeconds"], b["segmentId"]) for b in study["boundaries"])
+    bounds = study_boundaries(config)
     shooters, gaps = Counter(), []
     for v in find_volleys(tracks, weak):
         near = [np.hypot(*(np.array(p) - v.origin)) for e in seen if (p := e.at(v.frame))]
@@ -211,20 +220,19 @@ def read_phases(config: Config, first, last, volleys):
     return rows, kept, propose_phases(config.start_seconds, config.end_seconds, evidence)
 
 
-def report_fight(config_path: Path, config: Config, first, last, detections, poses, tracks, weak) -> int:
+def report_fight(config: Config, first, last, detections, poses, tracks, weak) -> int:
     """Everything over a whole fight: the enemy report of step 153.3, then health, proposed phases and the scores."""
     rate = config.info.frame_rate
-    report_enemies(config_path, config, first, last, detections, poses, tracks, weak)
+    report_enemies(config, first, last, detections, poses, tracks, weak)
     volleys = [(v.family, round(v.frame) / rate) for v in find_volleys(tracks, weak)]
-    study = json.loads((ROOT.parents[1] / "docs" / "killer-bee-queen-study-TFclwuPtC94.json").read_text(encoding="utf-8"))
-    boundaries = sorted((b["timeSeconds"], b["segmentId"]) for b in study["boundaries"])
+    boundaries = study_boundaries(config)
     starts = {}
     for t, name in boundaries:
         starts.setdefault(name.split("/")[0], t)
     ordered = sorted(starts.items(), key=lambda item: item[1])
     for (name, begin), following in zip(ordered, [*ordered[1:], (None, config.end_seconds)]):
         end = following[1]
-        events = answer_key(begin, end, rate)
+        events = answer_key(config.study, begin, end, rate)
         result = score(events, [v for v in volleys if begin <= v[1] <= end + TOLERANCE_FRAMES / rate], rate)
         found, false, reported = len(result.found), len(result.false), len(result.found) + len(result.false)
         print(f"volleys {name} ({begin:.1f}-{end:.1f} s): events {len(events)} found {found} missed {len(result.missed)} false {false} "
@@ -245,13 +253,13 @@ def report_fight(config_path: Path, config: Config, first, last, detections, pos
     return 0
 
 
-def run_report(config_path: Path, config: Config, first, last, detections, poses, tracks, weak, name=None) -> int:
+def run_report(config: Config, first, last, detections, poses, tracks, weak, name=None) -> int:
     """Every stage, written to `reports/<name>/` (the video's name by default): fight.json, summary.md, review.png and timeline.html.
     A named run covers one phase the user chose, so its range is reported as one phase."""
     rate = config.info.frame_rate
     out = ROOT / "local" / "reports" / (name or config.video.stem)
     out.mkdir(parents=True, exist_ok=True)
-    seen, strangers = find_enemies(config_path, config, first, last, detections, poses)
+    seen, strangers = find_enemies(config, first, last, detections, poses)
     found = find_volleys(tracks, weak)
     unreliable = {first + i for i, p in enumerate(poses) if not p.reliable}
     reports = [describe_volley(v, unreliable) for v in found]
@@ -267,7 +275,8 @@ def run_report(config_path: Path, config: Config, first, last, detections, poses
               "pixelsPerTile": config.pixels_per_tile}
     data = build_report(source, phases, kept, seen, player, reports, shooters, attacks, strangers, rate, config.enemy_sprites[0] if config.enemy_sprites else None)
     # Display only: the timeline bands are the approved study's phases; detection never reads them (step 153.4).
-    data["studyPhases"] = study_phases(json.loads(STUDY.read_text(encoding="utf-8"))["boundaries"], last / rate)
+    if config.study:
+        data["studyPhases"] = study_phases(json.loads(config.study.read_text(encoding="utf-8"))["boundaries"], last / rate)
     capacity = (REVIEW_SIZE[0] // 80) * (REVIEW_SIZE[1] // 94)  # report.TILE, TILE + LABEL
     # Unknown groups and the earliest low-confidence volleys share the sheet; see review_split.
     unknown = [(u, e) for u, e in zip(data["unknowns"], strangers)]
@@ -288,9 +297,23 @@ def run_report(config_path: Path, config: Config, first, last, detections, poses
     return 0
 
 
+def check_sprites(config: Config) -> int:
+    """Compares the sprite images with the game's encounter; a person resolves each mismatch (exit code 1)."""
+    names = {sprite_name(p.name) for p in config.sprites.glob("*.png")}
+    print(f"{len(names)} sprite images in {config.sprites}")
+    if not config.encounter:
+        print("no game encounter named: a new encounter has no game data to compare")
+        return 0
+    mismatches = sprite_mismatches(names, *encounter_names(config.encounter))
+    for kind, items in mismatches.items():
+        print(f"{kind}: {', '.join(items)}")
+    print("sprite images match the game's encounter" if not mismatches else "resolve each mismatch: rename, add or remove an image, or confirm it")
+    return 1 if mismatches else 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["detect", "score", "attacks", "enemies", "digits", "health", "fight", "run"])
+    parser.add_argument("command", choices=["sprites", "detect", "score", "attacks", "enemies", "digits", "health", "fight", "run"])
     parser.add_argument("config", type=Path)
     parser.add_argument("--start", type=float, help="video seconds; the configuration's start by default")
     parser.add_argument("--end", type=float, help="video seconds; the configuration's end by default")
@@ -300,6 +323,8 @@ def main() -> int:
         config = load_config(options.config)
     except ConfigError as error:
         parser.error(str(error))
+    if options.command == "sprites":
+        return check_sprites(config)
     if config.pixels_per_tile is None:
         parser.error("pixelsPerTile: not measured yet")
     start = config.start_seconds if options.start is None else options.start
@@ -315,7 +340,7 @@ def main() -> int:
         return report_health(config, first, last)
 
     began = time.perf_counter()
-    detections, poses, cached = observe(options.config, config, first, last)
+    detections, poses, cached = observe(config, first, last)
     print(f"frames {first}-{last}: {time.perf_counter() - began:.1f} s{' from the cache' if cached else ''}")
     print(f"reliable camera: {sum(p.reliable for p in poses)} of {len(poses)} frames")
     tracks, weak = follow(config, first, detections, poses)
@@ -333,17 +358,20 @@ def main() -> int:
         # A part of the fight gets its own folder, so it never overwrites the whole-fight report.
         part = options.start is not None or options.end is not None
         name = f"{config.video.stem}-{start:g}-{end:g}s" if part else None
-        return run_report(options.config, config, first, last, detections, poses, tracks, weak, name)
+        return run_report(config, first, last, detections, poses, tracks, weak, name)
     if options.command == "fight":
-        return report_fight(options.config, config, first, last, detections, poses, tracks, weak)
+        return report_fight(config, first, last, detections, poses, tracks, weak)
     if options.command == "enemies":
-        return report_enemies(options.config, config, first, last, detections, poses, tracks, weak)
+        return report_enemies(config, first, last, detections, poses, tracks, weak)
     if options.command == "attacks":
         return report_attacks(config, find_volleys(tracks, weak), first, poses)
     # The spawn is drawn on whole frames, so a volley's time is the nearest frame's.
     volleys = [(v.family, round(v.frame) / rate) for v in find_volleys(tracks, weak)]
+    if not config.study:
+        print("score: the configuration names no study to compare with", file=sys.stderr)
+        return 2
     limit = end + TOLERANCE_FRAMES / rate
-    result = score(answer_key(start, end, rate), [v for v in volleys if start <= v[1] <= limit], rate)
+    result = score(answer_key(config.study, start, end, rate), [v for v in volleys if start <= v[1] <= limit], rate)
     print(describe(result))
     return 0 if result.passed else 1
 

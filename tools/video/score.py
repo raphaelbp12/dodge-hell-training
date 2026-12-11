@@ -1,4 +1,4 @@
-"""Scores reported volleys against the approved Queen study (plan V52, Proof Target)."""
+"""Scores reported volleys against a video's hand-tagged study (plan V52, Proof Target)."""
 
 import json
 import statistics
@@ -10,7 +10,6 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 
 REPOSITORY = Path(__file__).resolve().parents[2]
-STUDY = REPOSITORY / "docs" / "killer-bee-queen-study-TFclwuPtC94.json"
 CATALOG = REPOSITORY / "app" / "src" / "game" / "data" / "projectiles.json"
 # The plan's proof target. It is never changed to make a run pass.
 TOLERANCE_FRAMES = 2
@@ -40,9 +39,9 @@ class Score:
         )
 
 
-def answer_key(start: float, end: float, frame_rate: float = 30.0) -> list[Event]:
+def answer_key(study_path: Path, start: float, end: float, frame_rate: float = 30.0) -> list[Event]:
     """The study's distinct events from `start` to 2 frames after `end`; marks of one family and time are one event."""
-    study = json.loads(STUDY.read_text(encoding="utf-8"))
+    study = json.loads(study_path.read_text(encoding="utf-8"))
     projectiles = json.loads(CATALOG.read_text(encoding="utf-8"))["projectiles"]
     return sorted(
         {
