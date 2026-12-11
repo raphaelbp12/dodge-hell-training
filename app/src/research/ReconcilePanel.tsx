@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { HelpMark } from "./HelpMark";
 import * as help from "./helpText";
+import { formatSeconds } from "./formatUnits";
 import { segmentIdOf, type Segment, type StudyV6 } from "./study";
 import type { DraftResult } from "./monsterDraft";
 import {
@@ -11,8 +12,6 @@ import {
 } from "./studyExport";
 import type { StudyWarning } from "./studyWarnings";
 import styles from "./TaggerRoute.module.css";
-
-const seconds = (value: number) => `${value.toFixed(3)} s`;
 
 /** The first `<n>.<3 digits> s` time in a warning's text, or null. */
 const WARNING_TIME = /(\d+\.\d{3}) s/;
@@ -71,10 +70,10 @@ export function ReconcilePanel({
 
   const cell = (measured: number | null, authored: number | null) => (
     <td>
-      <div>{measured === null ? "not measured" : seconds(measured)}</div>
+      <div>{measured === null ? "not measured" : formatSeconds(measured)}</div>
       <div className={styles.note}>
         {measured === null ? "export keeps " : "authored "}
-        {authored === null ? "none" : seconds(authored)}
+        {authored === null ? "none" : formatSeconds(authored)}
       </div>
     </td>
   );
@@ -167,10 +166,10 @@ export function ReconcilePanel({
                   <th scope="row">{track.id}</th>
                   <td>{segmentIdOf(track.location)}</td>
                   <td>{track.marks.filter((mark) => mark.kind === "volley").length}</td>
-                  <td>{track.periodSeconds === undefined ? "once" : seconds(track.periodSeconds)}</td>
+                  <td>{track.periodSeconds === undefined ? "once" : formatSeconds(track.periodSeconds)}</td>
                   <td>
                     {[
-                      travel === null ? null : seconds(travel),
+                      travel === null ? null : formatSeconds(travel),
                       range === null ? null : `${range.toFixed(2)} tiles`,
                     ]
                       .filter(Boolean)

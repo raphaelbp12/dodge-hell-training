@@ -3,13 +3,13 @@ import { archetypeOf, encounterConfigOf } from "../config/encounter";
 import type { EnemyState, SimulationInput } from "../models";
 import { weaponHitZone } from "./geometry";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { IDLE_INPUT as idle } from "./test-support";
 
 const config = encounterConfigOf("killer-bee-queen");
 const STEP = config.simulation.fixedStepSeconds;
 const { dpsHpPerSecond, lengthTiles } = config.player.weapon;
 const SEED = 12345;
 
-const idle: SimulationInput = { north: false, south: false, east: false, west: false };
 const aimed = (aimRadians: number | null): SimulationInput => ({ ...idle, aimRadians });
 
 /** A Queen simulation with the player just left of her, in reach. */

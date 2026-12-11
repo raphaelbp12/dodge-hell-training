@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { clampUnit } from "../game/math";
+import { formatSeconds } from "./formatUnits";
 import { TIMELINE_ROW_HEIGHT_PX, type TimelineRow } from "./timelineModel";
 import {
   FULL_WINDOW,
@@ -131,7 +133,7 @@ export function TaggerTimeline({
   }, [hasRows]);
 
   const playheadFraction =
-    durationSeconds > 0 ? Math.min(1, Math.max(0, mediaTime / durationSeconds)) : null;
+    durationSeconds > 0 ? clampUnit(mediaTime / durationSeconds) : null;
   const [zoom, setZoom] = useState<TimelineWindow>(FULL_WINDOW);
   const view = playheadFraction === null ? zoom : followPlayhead(zoom, playheadFraction);
   useEffect(() => {
@@ -192,7 +194,7 @@ export function TaggerTimeline({
           </button>
           <small>
             Showing {(view.start * durationSeconds).toFixed(3)}-
-            {(view.end * durationSeconds).toFixed(3)} s
+            {formatSeconds(view.end * durationSeconds)}
           </small>
         </div>
       )}

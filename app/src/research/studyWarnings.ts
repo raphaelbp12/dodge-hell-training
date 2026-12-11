@@ -3,6 +3,7 @@
  * removed by plan V23 Q17). A warning informs; it never blocks an export.
  */
 import {
+  byTime,
   nextSegmentId,
   segmentIdOf,
   segmentWindows,
@@ -41,7 +42,7 @@ export function studyWarnings(
   const warnings: StudyWarning[] = [];
   const structure = (text: string) => warnings.push({ where: "structure", text });
   const segmentOf = (id: string) => segments.find((segment) => segment.id === id);
-  const boundaries = [...study.boundaries].sort((a, b) => a.timeSeconds - b.timeSeconds);
+  const boundaries = byTime(study.boundaries);
   const windows = segmentWindows(boundaries, segments, input.videoEndSeconds);
   const trackWindows = new Map<string, readonly SegmentWindow[]>(
     study.tracks.map((track) => [track.id, windowsForTrack(windows, track.location)]),

@@ -82,6 +82,11 @@ export function nextUnitRandom(state: SimulationState): number {
   return unitFromSeed(state.randomSeed);
 }
 
+/** Picks one item with exactly one generator draw. */
+export function pickRandom<T>(state: SimulationState, items: readonly T[]): T {
+  return items[Math.floor(nextUnitRandom(state) * items.length)];
+}
+
 /**
  * Reads `state.phase` through an opaque call so TS does not keep narrowing
  * it to an earlier-checked literal across the fixed-step loop below, where

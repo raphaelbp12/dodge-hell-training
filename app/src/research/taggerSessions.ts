@@ -20,6 +20,8 @@ import {
   type StickySelection,
 } from "./taggingOptions";
 import type { EncounterConfig } from "../game/config/encounter";
+import { createGuards } from "./guards";
+import { errorMessage, failFrom, type Result } from "./result";
 import { studyV6FromV5, validateStudyV6, type StudyV6 } from "./study";
 
 export const TAGGER_SESSION_KEY_PREFIX = "dodge-hell-training.tagger-session.";
@@ -62,29 +64,11 @@ export type SessionStorage = {
   removeItem(key: string): void;
 };
 
+const guards = createGuards("Session draft");
+const { record, nonEmptyString, positiveFinite, nonNegativeFinite } = guards;
+// A declared function, so the compiler narrows after a call (a destructured `never` function does not).
 function reject(path: string, reason: string): never {
-  throw new RangeError(`Session draft ${path} ${reason}`);
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function record(value: unknown, path: string): Record<string, unknown> {
-  if (!isRecord(value)) reject(path, "must be an object");
-  return value;
-}
-
-function nonEmptyString(value: unknown, path: string): string {
-  if (typeof value !== "string" || value.trim().length === 0)
-    reject(path, "must be a nonempty string");
-  return value;
-}
-
-function positiveFinite(value: unknown, path: string): number {
-  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0)
-    reject(path, "must be a positive finite number");
-  return value;
+  return guards.reject(path, reason);
 }
 
 export function isLegacyDraft(
@@ -118,7 +102,7 @@ export function validateSessionDraft(value: unknown): SessionDraft | LegacySessi
         reject("study.schemaVersion", "must be 5 in a version 4 draft");
       study = validateStudyV6(converted);
     } catch (cause) {
-      reject("study", cause instanceof Error ? cause.message : String(cause));
+      reject("study", errorMessage(cause));
     }
     if (source.selectedTrackId !== null) nonEmptyString(source.selectedTrackId, "selectedTrackId");
     return { ...(value as SessionDraft), draftVersion: 5, study };
@@ -172,9 +156,7 @@ export function validateSessionDraft(value: unknown): SessionDraft | LegacySessi
     if (!Number.isInteger(perArm)) reject("sticky.shotsPerArm", "must be an integer");
   }
   if (sticky.armArcDegrees !== undefined) {
-    const arc = sticky.armArcDegrees;
-    if (typeof arc !== "number" || !Number.isFinite(arc) || arc < 0)
-      reject("sticky.armArcDegrees", "must be a nonnegative finite number");
+    nonNegativeFinite(sticky.armArcDegrees, "sticky.armArcDegrees");
   }
   for (const field of ["clockwiseDegreesPerSecond", "initialPhaseDegrees"] as const) {
     const typed = sticky[field];
@@ -276,16 +258,7 @@ export type SessionListEntry =
     }>
   | Readonly<{ readable: false; key: string }>;
 
-export type SessionResult<T> =
-  | Readonly<{ ok: true; value: T }>
-  | Readonly<{ ok: false; error: string }>;
-
-function failure(cause: unknown): { ok: false; error: string } {
-  return {
-    ok: false,
-    error: cause instanceof Error ? cause.message : String(cause),
-  };
-}
+export type SessionResult<T> = Result<T>;
 
 export class TaggerSessions {
   private storage: SessionStorage | null = null;
@@ -295,7 +268,7 @@ export class TaggerSessions {
     try {
       this.storage = getStorage();
     } catch (cause) {
-      this.unavailable = failure(cause).error;
+      this.unavailable = failFrom(cause).error;
     }
   }
 
@@ -314,7 +287,7 @@ export class TaggerSessions {
     try {
       return { ok: true, value: action(this.storage) };
     } catch (cause) {
-      return failure(cause);
+      return failFrom(cause);
     }
   }
 

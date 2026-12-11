@@ -1,4 +1,5 @@
 import {
+  frozenList,
   positiveNumber,
   record,
   reject,
@@ -104,10 +105,12 @@ function validateAppearanceTemplate(
       rows: Object.freeze(rows),
     });
   }
-  if (!Array.isArray(template.frameOuterPixels) || template.frameOuterPixels.length === 0)
-    reject(`${path}.frameOuterPixels`, "must be a nonempty array");
-  const frameOuterPixels = template.frameOuterPixels.map((outer, index) =>
-    positiveSafeInteger(outer, `${path}.frameOuterPixels[${index}]`),
+  const frameOuterPixels = frozenList(
+    template.frameOuterPixels,
+    `${path}.frameOuterPixels`,
+    "must be a nonempty array",
+    "must be a nonempty array",
+    positiveSafeInteger,
   );
   const borderPixels = positiveSafeInteger(
     template.borderPixels,
@@ -120,7 +123,7 @@ function validateAppearanceTemplate(
     );
   return Object.freeze({
     kind: "bomb" as const,
-    frameOuterPixels: Object.freeze(frameOuterPixels),
+    frameOuterPixels,
     borderPixels,
   });
 }

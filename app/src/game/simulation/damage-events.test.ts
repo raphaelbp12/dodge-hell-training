@@ -4,12 +4,12 @@ import type { EncounterConfig } from "../config/encounter";
 import type { SimulationEvent, SimulationInput } from "../models";
 import { applyPhaseTransitions, enterDrillPhase } from "./phases";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { IDLE_INPUT as idle } from "./test-support";
 
 // Plan V38 D-38-1 to D-38-6: simulation damage and heal events.
 const queen = encounterConfigOf("killer-bee-queen");
 const STEP = queen.simulation.fixedStepSeconds;
 const { dpsHpPerSecond } = queen.player.weapon;
-const idle: SimulationInput = { north: false, south: false, east: false, west: false };
 const aimed = (aimRadians: number | null): SimulationInput => ({ ...idle, aimRadians });
 
 function setup(config: EncounterConfig = queen) {

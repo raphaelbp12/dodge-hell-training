@@ -2,7 +2,9 @@ import { useState } from "react";
 import type { EncounterConfig } from "../game/config/encounter";
 import { ProjectileSprite } from "../ui/ProjectileSprite";
 import { AttackEditor } from "./AttackEditor";
+import { formatSeconds } from "./formatUnits";
 import { HelpMark } from "./HelpMark";
+import { SegmentSelect } from "./SegmentSelect";
 import * as help from "./helpText";
 import type { AttackChange } from "./monsterDraft";
 import { segmentIdOf, type Segment, type StudyV6 } from "./study";
@@ -10,38 +12,6 @@ import styles from "./TaggerRoute.module.css";
 
 /** Tracks at positions 1-9 are selected by their digit key (E10). */
 const DIGIT_KEYED_TRACKS = 9;
-
-const seconds = (value: number) => `${value.toFixed(3)} s`;
-
-function SegmentSelect({
-  label,
-  segments,
-  value,
-  onChange,
-}: Readonly<{
-  label: string;
-  segments: readonly Segment[];
-  value: string;
-  onChange: (segmentId: string) => void;
-}>) {
-  return (
-    <select
-      className={styles.cellSelect}
-      aria-label={label}
-      value={value}
-      onChange={(event) => onChange(event.target.value)}
-    >
-      {!segments.some((segment) => segment.id === value) && (
-        <option value={value}>{value} (unknown)</option>
-      )}
-      {segments.map((segment) => (
-        <option key={segment.id} value={segment.id}>
-          {segment.label}
-        </option>
-      ))}
-    </select>
-  );
-}
 
 /**
  * Plan V20 steps 86.1 and 86.2: the Attacks step's track list, the selected
@@ -221,7 +191,7 @@ export function TrackPanel({
           <p className={styles.note}>
             {selected.endSeconds === undefined
               ? "No end mark. Press X where the attack visibly stops."
-              : `End mark at ${seconds(selected.endSeconds)}; it is never exported.`}
+              : `End mark at ${formatSeconds(selected.endSeconds)}; it is never exported.`}
           </p>
           {marks.length === 0 ? (
             <p className={styles.empty}>No marks on {selected.id} yet.</p>
@@ -246,7 +216,7 @@ export function TrackPanel({
                       <td>
                         <button
                           type="button"
-                          aria-label={`Go to mark at ${seconds(mark.timeSeconds)}`}
+                          aria-label={`Go to mark at ${formatSeconds(mark.timeSeconds)}`}
                           onClick={() => onSeek(mark.timeSeconds)}
                         >
                           {mark.timeSeconds.toFixed(3)}
@@ -256,7 +226,7 @@ export function TrackPanel({
                       <td>
                         <button
                           type="button"
-                          aria-label={`Remove mark at ${seconds(mark.timeSeconds)}`}
+                          aria-label={`Remove mark at ${formatSeconds(mark.timeSeconds)}`}
                           onClick={() => onRemoveMark(mark.timeSeconds)}
                         >
                           Remove
@@ -300,11 +270,11 @@ export function TrackPanel({
                       })
                     }
                   />
-                  {seconds(mark.timeSeconds)}
+                  {formatSeconds(mark.timeSeconds)}
                 </label>{" "}
                 <button
                   type="button"
-                  aria-label={`Go to scratch mark at ${seconds(mark.timeSeconds)}`}
+                  aria-label={`Go to scratch mark at ${formatSeconds(mark.timeSeconds)}`}
                   onClick={() => onSeek(mark.timeSeconds)}
                 >
                   Go

@@ -11,14 +11,12 @@ import {
   type SubPhaseSpec,
 } from "../config/encounter";
 import { DEFAULT_DEBUG_SETTINGS } from "../config/debug";
-import type { SimulationInput } from "../models";
 import { advanceSimulation, createSimulation, setDebugSettings } from "./simulation";
 import { derivedMarkPeriod } from "./marks";
 import { cadenced } from "./test-support";
+import { IDLE_INPUT as idle, STEP_SECONDS as stepSeconds } from "./test-support";
 
 /** Plan V23 step 97.3: a marked attack fires its marks from the segment's entry. */
-const idle: SimulationInput = { north: false, south: false, east: false, west: false };
-const stepSeconds = ENCOUNTER_CONFIG.simulation.fixedStepSeconds;
 const PRIMARY = primaryArchetype(ENCOUNTER_CONFIG);
 const CADENCE_ATTACK = cadenced(PRIMARY.phases[0].attacks[0]);
 

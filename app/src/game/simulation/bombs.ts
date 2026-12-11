@@ -1,4 +1,5 @@
-import { convexBodyOverlapsCircle, transformBodyVertices } from "./geometry";
+import { convexBodyOverlapsCircle, pointOnRing, transformBodyVertices } from "./geometry";
+import { roundingToleranceSeconds } from "./float-tolerance";
 import { interpolatePosition } from "./projectiles";
 import { bombOf } from "../config/encounter/lookup";
 import { type BombSpec, type EncounterConfig } from "../config/encounter/types";
@@ -19,10 +20,7 @@ export function resolveBombDestination(
   targetTiles?: Vector2,
 ): Vector2 {
   if (targetTiles) return { x: targetTiles.x, y: targetTiles.y };
-  return {
-    x: spawnTiles.x + Math.cos(bearingRadians) * bomb.rangeTiles,
-    y: spawnTiles.y + Math.sin(bearingRadians) * bomb.rangeTiles,
-  };
+  return pointOnRing(spawnTiles, bomb.rangeTiles, bearingRadians);
 }
 
 /**
@@ -74,7 +72,7 @@ export function advanceBomb(
   playerStart: Vector2,
   playerEnd: Vector2,
 ): { alive: boolean; hitPlayer: boolean; detonated: boolean } {
-  const boundaryToleranceSeconds = bomb.lifetimeSeconds * Number.EPSILON * 16;
+  const boundaryToleranceSeconds = roundingToleranceSeconds(bomb.lifetimeSeconds);
   let targetAgeSeconds = Math.min(
     bomb.ageSeconds + elapsedSeconds,
     bomb.lifetimeSeconds,

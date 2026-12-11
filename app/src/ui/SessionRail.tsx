@@ -3,6 +3,12 @@ import type { EncounterView } from "../game/phaser/encounter";
 import { PALADIN_STATS } from "../game/config/stats";
 import { ConditionList } from "./ConditionList";
 import { PhaseLadder, type LadderPhase } from "./PhaseLadder";
+import {
+  bossHealthPercent,
+  formatSeconds,
+  formatZoom,
+  healthPercent,
+} from "./format";
 import styles from "../App.module.css";
 
 type Props = {
@@ -33,8 +39,6 @@ const statusText = (view: EncounterView) =>
         ? "Starting"
         : "Active";
 
-const zoomText = (zoom: number) =>
-  zoom.toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
 
 /**
  * The live HUD: a left rail from 1100 px up, a compact top band below. Every
@@ -55,10 +59,7 @@ export function SessionRail({
   replay = false,
   sessionTools,
 }: Props) {
-  const hpPercent = Math.max(
-    0,
-    Math.min(100, (view.healthHp / PALADIN_STATS.healthHp) * 100),
-  );
+  const hpPercent = healthPercent(view.healthHp, PALADIN_STATS.healthHp);
   return (
     <div className={styles.rail} aria-label="Session HUD">
       <div className={styles.railHead}>
@@ -75,7 +76,7 @@ export function SessionRail({
             max={1}
             value={view.bossHealthFraction}
           />
-          <span>{Math.ceil(view.bossHealthFraction * 100)}%</span>
+          <span>{bossHealthPercent(view.bossHealthFraction)}%</span>
         </div>
       )}
       {view.phaseCount > 1 && <PhaseLadder phases={phases} view={view} />}
@@ -100,7 +101,7 @@ export function SessionRail({
         </span>
         <span className={styles.clock}>
           <output aria-label="Survival time" aria-live="off">
-            {view.elapsedSeconds.toFixed(1)} s
+            {formatSeconds(view.elapsedSeconds, 1)}
           </output>
           <span>{view.hitsTaken} hits</span>
         </span>
@@ -117,7 +118,7 @@ export function SessionRail({
         <ConditionList conditions={view.conditions} showHints />
       </div>
       <p className={styles.zoomReadout}>
-        Zoom {zoomText(view.zoom)}x <kbd>O</kbd> <kbd>P</kbd>
+        Zoom {formatZoom(view.zoom)}x <kbd>O</kbd> <kbd>P</kbd>
       </p>
       <div className={styles.railFooter}>
         <div

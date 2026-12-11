@@ -3,10 +3,10 @@ import { encounterConfigOf } from "../config/encounter";
 import { advanceSimulation, createSimulation } from "../simulation/simulation";
 import { drawGroundHazard } from "./ground-hazard";
 import { pixelsPerTile, presentation } from "./presentation";
+import { IDLE_INPUT as idle } from "../simulation/test-support";
 
 const FIRST_WAVE_STEP = 26;
 const ZOOM = 2;
-const idle = { north: false, south: false, east: false, west: false };
 
 /** The drawing calls of one Celestial portal `age` steps after the first wave. */
 function callsAtAge(age: number) {

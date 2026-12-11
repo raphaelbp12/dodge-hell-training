@@ -229,3 +229,10 @@ export function estimateFrameRate(
     ? nearest
     : null;
 }
+
+const REPEAT_SUPPRESSED_KEYS = new Set([" ", "enter", "x", "s", "t", "i"]);
+
+/** A held record key must act once, so its auto-repeat events are ignored. */
+export function isRepeatSuppressedKey(key: string): boolean {
+  return REPEAT_SUPPRESSED_KEYS.has(key.toLowerCase());
+}

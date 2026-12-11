@@ -6,12 +6,12 @@ import {
   DEFAULT_ENCOUNTER_ID,
   ENCOUNTER_LIST,
   encounterConfigOf,
-  primaryArchetype,
 } from "./game/config/encounter";
+import { ladderPhasesOf } from "./ui/phaseLadderModel";
 import { AttemptHistory } from "./storage/attempts";
 import styles from "./App.module.css";
 import { ZoomPreference } from "./storage/zoom";
-import { parseDrillFromLocation, phaseLabel } from "./game/config/drill";
+import { parseDrillFromLocation } from "./game/config/drill";
 import type { DrillSelection } from "./game/models";
 import { DiscordCard } from "./ui/DiscordCard";
 import { DiscordLink } from "./ui/DiscordLink";
@@ -75,11 +75,7 @@ export default function App() {
     ),
   );
   const [previewPhase, setPreviewPhase] = useState<number | null>(null);
-  const phases = primaryArchetype(selectedConfig).phases.map((phase, index) => ({
-    index,
-    id: phase.id,
-    label: phaseLabel(phase.id, index),
-  }));
+  const phases = ladderPhasesOf(selectedConfig);
   const shownPhaseIndex = previewPhase ?? drill?.phaseIndices[0] ?? 0;
   const [homeControlsOpen, setHomeControlsOpen] = useState(false);
   const [muted, setMuted] = useState(false);

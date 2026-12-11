@@ -2,7 +2,10 @@ import { validateAttackPattern } from "./pattern";
 import type { AuthoredAttackPattern } from "./pattern";
 import type { Vector2 } from "../../models";
 import {
+  frozenList,
   nonnegativeNumber,
+  oneOf,
+  optionalField,
   positiveNumber,
   readPoint,
   record,
@@ -128,6 +131,15 @@ export type CadencedAuthoredAttack = AuthoredAttackBase &
     marks?: undefined;
   }>;
 
+function rejectRampAtOrAbove(
+  ramp: Readonly<{ maxShortenSeconds: number }>,
+  shortestCooldown: number,
+  rampPath: string,
+): void {
+  if (ramp.maxShortenSeconds >= shortestCooldown)
+    reject(`${rampPath}.maxShortenSeconds`, "must stay below the shortest cooldown");
+}
+
 /** Validates the cooldown form (one fixed value or a list) and the optional ramp. */
 function cooldownFields(
   cadence: Record<string, unknown>,
@@ -151,6 +163,7 @@ function cooldownFields(
   const fixed = hasFixed
     ? positiveNumber(cadence.cooldownAfterLastShotSeconds, `${path}.cooldownAfterLastShotSeconds`)
     : undefined;
+  const shortestCooldown = Math.min(...(choices ?? [fixed!]));
   let cooldownRamp: AuthoredCooldownRamp | undefined;
   if ("cooldownRamp" in cadence) {
     const ramp = record(cadence.cooldownRamp, `${path}.cooldownRamp`);
@@ -165,8 +178,7 @@ function cooldownFields(
         `${path}.cooldownRamp.maxShortenSeconds`,
       ),
     });
-    if (cooldownRamp.maxShortenSeconds >= Math.min(...(choices ?? [fixed!])))
-      reject(`${path}.cooldownRamp.maxShortenSeconds`, "must stay below the shortest cooldown");
+    rejectRampAtOrAbove(cooldownRamp, shortestCooldown, `${path}.cooldownRamp`);
   }
   let cooldownStepRamp: AuthoredCooldownStepRamp | undefined;
   if ("cooldownStepRamp" in cadence) {
@@ -182,8 +194,7 @@ function cooldownFields(
         `${path}.cooldownStepRamp.maxShortenSeconds`,
       ),
     });
-    if (cooldownStepRamp.maxShortenSeconds >= Math.min(...(choices ?? [fixed!])))
-      reject(`${path}.cooldownStepRamp.maxShortenSeconds`, "must stay below the shortest cooldown");
+    rejectRampAtOrAbove(cooldownStepRamp, shortestCooldown, `${path}.cooldownStepRamp`);
   }
   return Object.freeze({
     ...(fixed === undefined ? {} : { cooldownAfterLastShotSeconds: fixed }),
@@ -250,50 +261,34 @@ export function validateAttack(
   if (seenIds.has(id)) reject(`${path}.id`, "must be unique within the phase");
   seenIds.add(id);
   const selection = validateProjectileSelection(attack, path, projectileIds);
-  if (!validTuningSources.includes(attack.tuningSource as never))
-    reject(
-      `${path}.tuningSource`,
-      'must be "approved-v3", "wiki-prose", "trainer-authored", "video-observation" or "encounter-sheet"',
-    );
+  const tuningSource = oneOf(
+    attack.tuningSource,
+    `${path}.tuningSource`,
+    validTuningSources,
+    'must be "approved-v3", "wiki-prose", "trainer-authored", "video-observation" or "encounter-sheet"',
+  );
   return Object.freeze({
     id,
     ...selection,
-    ...(attack.speedChoicesTilesPerSecond === undefined
-      ? {}
-      : {
-          speedChoicesTilesPerSecond: validateSpeedChoices(
-            attack.speedChoicesTilesPerSecond,
-            `${path}.speedChoicesTilesPerSecond`,
-          ),
-        }),
-    tuningSource: attack.tuningSource as (typeof validTuningSources)[number],
+    ...optionalField(attack, "speedChoicesTilesPerSecond", path, validateSpeedChoices),
+    tuningSource,
     pattern: validateAttackPattern(attack.pattern, `${path}.pattern`),
     ...validateAttackTiming(attack, path),
-    ...(attack.minimumOwnerDistanceTiles === undefined
-      ? {}
-      : {
-          minimumOwnerDistanceTiles: nonnegativeNumber(
-            attack.minimumOwnerDistanceTiles,
-            `${path}.minimumOwnerDistanceTiles`,
-          ),
-        }),
-    ...(attack.volleyOrigins === undefined
-      ? {}
-      : { volleyOrigins: validateVolleyOrigins(attack.volleyOrigins, `${path}.volleyOrigins`) }),
-    ...(attack.target === undefined
-      ? {}
-      : { target: validateAttackTarget(attack.target, `${path}.target`) }),
+    ...optionalField(attack, "minimumOwnerDistanceTiles", path, nonnegativeNumber),
+    ...optionalField(attack, "volleyOrigins", path, validateVolleyOrigins),
+    ...optionalField(attack, "target", path, validateAttackTarget),
   });
 }
 
 function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrigins {
   const origins = record(value, path);
-  const list = origins.positionsTiles;
-  if (!Array.isArray(list) || list.length === 0)
-    reject(`${path}.positionsTiles`, "must be a nonempty array of points");
   return Object.freeze({
-    positionsTiles: Object.freeze(
-      list.map((point, index) => readPoint(point, `${path}.positionsTiles[${index}]`)),
+    positionsTiles: frozenList(
+      origins.positionsTiles,
+      `${path}.positionsTiles`,
+      "must be a nonempty array of points",
+      "must be a nonempty array of points",
+      readPoint,
     ),
     jitterTiles: nonnegativeNumber(origins.jitterTiles, `${path}.jitterTiles`),
     jitterSteps: safeCount(origins.jitterSteps, `${path}.jitterSteps`),
@@ -316,25 +311,28 @@ function validateProjectileSelection(
     known(projectile, `${path}.projectile`);
     return { projectile };
   }
-  const list = attack.projectileChoices;
-  if (!Array.isArray(list) || list.length === 0)
-    reject(`${path}.projectileChoices`, "must be a nonempty array of projectile ids");
-  const choices = list.map((entry, index) => {
-    const id = text(entry, `${path}.projectileChoices[${index}]`);
-    known(id, `${path}.projectileChoices[${index}]`);
-    return id;
-  });
+  const idsReason = "must be a nonempty array of projectile ids";
+  const choices = frozenList(
+    attack.projectileChoices,
+    `${path}.projectileChoices`,
+    idsReason,
+    idsReason,
+    (entry, idPath) => {
+      const id = text(entry, idPath);
+      known(id, idPath);
+      return id;
+    },
+  );
   if (new Set(choices).size !== choices.length)
     reject(`${path}.projectileChoices`, "must not repeat a projectile id");
-  return { projectileChoices: Object.freeze(choices) };
+  return { projectileChoices: choices };
 }
 
 function validateSpeedChoices(value: unknown, path: string): readonly number[] {
-  if (!Array.isArray(value) || value.length === 0)
-    reject(path, "must be a nonempty array of speeds");
-  const speeds = value.map((entry, index) => positiveNumber(entry, `${path}[${index}]`));
+  const reason = "must be a nonempty array of speeds";
+  const speeds = frozenList(value, path, reason, reason, positiveNumber);
   if (new Set(speeds).size !== speeds.length) reject(path, "must not repeat a speed");
-  return Object.freeze(speeds);
+  return speeds;
 }
 
 function validateAttackTiming(
@@ -352,28 +350,27 @@ function validateAttackTiming(
 
 function validateAttackMarks(value: unknown, path: string): AuthoredAttackMarks {
   const marks = record(value, path);
-  if (!Array.isArray(marks.bursts) || marks.bursts.length === 0)
-    reject(`${path}.bursts`, "must be a non-empty array of bursts");
   let previous = 0;
-  const bursts = marks.bursts.map((burst: unknown, b: number) => {
-    const burstPath = `${path}.bursts[${b}]`;
-    if (!Array.isArray(burst) || burst.length === 0)
-      reject(burstPath, "must be a non-empty array of offsets");
-    return Object.freeze(
-      burst.map((offset: unknown, s: number) => {
-        const offsetPath = `${burstPath}[${s}]`;
+  const burstsReason = "must be a non-empty array of bursts";
+  const offsetsReason = "must be a non-empty array of offsets";
+  const bursts = frozenList(
+    marks.bursts,
+    `${path}.bursts`,
+    burstsReason,
+    burstsReason,
+    (burst, burstPath) =>
+      frozenList(burst, burstPath, offsetsReason, offsetsReason, (offset, offsetPath) => {
         const seconds = nonnegativeNumber(offset, offsetPath);
         if (seconds < previous) reject(offsetPath, "must not be before the previous offset");
         previous = seconds;
         return seconds;
       }),
-    );
-  });
+  );
   const periodic = marks.periodSeconds !== undefined;
   if (!periodic && marks.stopAfterSeconds !== undefined)
     reject(`${path}.stopAfterSeconds`, "is only allowed with periodSeconds");
   return Object.freeze({
-    bursts: Object.freeze(bursts),
+    bursts,
     ...(periodic
       ? { periodSeconds: positiveNumber(marks.periodSeconds, `${path}.periodSeconds`) }
       : {}),
@@ -389,6 +386,5 @@ function validateAttackMarks(value: unknown, path: string): AuthoredAttackMarks 
 }
 
 function validateAttackTarget(value: unknown, path: string): "player" {
-  if (value !== "player") reject(path, 'must be "player"');
-  return "player";
+  return oneOf(value, path, ["player"], 'must be "player"');
 }
