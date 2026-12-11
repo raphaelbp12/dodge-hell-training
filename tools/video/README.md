@@ -77,7 +77,7 @@ It compares the volleys it finds with the hand-tagged study `docs/killer-bee-que
 python tools/video/extract.py run tools/video/queen.json --start 340.833 --end 358.833
 ```
 
-Study one phase at a time (DC-V52-15): a phase of about 20 s runs in seconds once detected and gives a summary of about 4,000 characters, while the whole fight took over 3 hours to detect and mixes phases whose settings were never checked. A run with `--start` or `--end` writes to `local/reports/<video name>-<start>-<end>s/`, so it never overwrites another phase's report; without them it covers the configuration's whole range.
+Study one phase at a time (DC-V52-15): a phase of about 20 s runs in seconds once detected and gives a summary of about 3,000 characters, while the whole fight took over 3 hours to detect and mixes phases whose settings were never checked. A run with `--start` or `--end` reports its range as one phase, with one line per attack; the changes the tool would have proposed inside it stay in `fight.json` as that phase's evidence. It writes to `local/reports/<video name>-<start>-<end>s/`, so it never overwrites another phase's report; without them it covers the configuration's whole range and proposes phases itself.
 
 It composes every stage (detection, camera, tracks, volleys, attacks, enemies, player path, health, phases) over the configuration's range and writes `local/reports/<video name>/`:
 

@@ -93,6 +93,13 @@ def propose_phases(start: float, end: float, evidence: dict[str, list[tuple[floa
     return phases
 
 
+def one_phase(start: float, end: float, proposed: list[Phase]) -> list[Phase]:
+    """A run's range as one phase, when the user chose the range to cover one phase (DC-V52-15); the changes the tool
+    proposes inside it stay as evidence."""
+    inside = [f"tool proposed a change at {p.start:.1f} s: {'; '.join(p.evidence[:2])}" for p in proposed if start < p.start < end]
+    return [Phase(start, end, ["one phase, chosen by the run's range", *inside], "high")]
+
+
 # Farthest in seconds a proposed change may be from a recorded boundary and still match it.
 MATCH_SECONDS = 5.0
 
