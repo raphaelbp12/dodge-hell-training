@@ -45,6 +45,7 @@ export function EncounterScreen({
   overlaysPreference,
   zoomStorage,
   muted,
+  music = true,
   debugSettings,
   onHome,
   history,
@@ -65,6 +66,8 @@ export function EncounterScreen({
   overlaysPreference: RefObject<boolean>;
   zoomStorage: ZoomPreference;
   muted: boolean;
+  /** Presentation-only music flag; sound effects follow `muted`. */
+  music?: boolean;
   debugSettings: DebugSettings;
   onHome: () => void;
   history: AttemptHistory;
@@ -89,6 +92,7 @@ export function EncounterScreen({
   const [phaseOpen, setPhaseOpen] = useState(false);
   const [replay, setReplay] = useState<ReplayFile | null>(null);
   const initialMuted = useRef(muted);
+  const initialMusic = useRef(music);
   const initialDebugSettings = useRef(debugSettings);
   // The launch selection is fixed for this runtime; live Apply updates the
   // session and the shared selector via the App-owned drill state.
@@ -170,6 +174,7 @@ export function EncounterScreen({
           if (active) overlaysPreference.current = visible;
         },
         initialMuted: initialMuted.current,
+        initialMusicEnabled: initialMusic.current,
         // A recording holds no debug flags, so playback runs with the defaults.
         initialDebugSettings: initialReplay.current
           ? undefined
@@ -202,6 +207,9 @@ export function EncounterScreen({
   useEffect(() => {
     runtime.current?.setMuted(muted);
   }, [muted]);
+  useEffect(() => {
+    runtime.current?.setMusicEnabled(music);
+  }, [music]);
   useEffect(() => {
     runtime.current?.setDebugSettings(debugSettings);
   }, [debugSettings]);

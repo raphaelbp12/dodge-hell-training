@@ -73,6 +73,7 @@ vi.mock("./game/phaser/encounter", () => ({
       applyDrill: adapter.applyDrill,
       advanceSubPhase: adapter.advanceSubPhase,
       setMuted: adapter.setMuted,
+      setMusicEnabled: () => undefined,
       setControlsOpen: adapter.setControlsOpen,
       setDebugSettings: adapter.setDebugSettings,
       destroy: () => {

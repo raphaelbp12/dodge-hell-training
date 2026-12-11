@@ -25,6 +25,8 @@ import {
 } from "./projectile-textures";
 import { pixelsPerTile, presentation } from "./presentation";
 import { tilesToPixelPoints } from "./tile-pixels";
+import { Backdrop } from "./fx/backdrop";
+import { EntityDecor } from "./fx/entity-decor";
 
 function hexColourToNumber(hex: string): number {
   return Phaser.Display.Color.HexStringToColor(hex).color;
@@ -73,6 +75,9 @@ export class ArenaRenderer {
   private bombsDetonated = 0;
   private bombExplosionFramesDrawn = 0;
   private fallbackShardDraws = 0;
+  /** Presentation-only scenery and body decoration; neither changes a hitbox. */
+  private backdrop: Backdrop;
+  private decor: EntityDecor;
 
   // tsconfig sets erasableSyntaxOnly, so fields are assigned by hand.
   constructor(scene: Phaser.Scene, getState: () => SimulationState) {
@@ -85,6 +90,8 @@ export class ArenaRenderer {
       scene,
       projectileAppearances(getState().config),
     );
+    this.backdrop = new Backdrop(scene, getState);
+    this.decor = new EntityDecor(scene, getState);
   }
 
   get counters() {
@@ -256,6 +263,7 @@ export class ArenaRenderer {
     if (shape.kind === "circle") this.drawCircleGround(shape);
     else if (shape.kind === "square") this.drawSquareGround(shape);
     else this.drawOctagonGround(shape);
+    this.backdrop.drawStatic();
   }
 
   /** Draws a square arena as a plain square: ground, tile grid, hazards and
@@ -486,6 +494,8 @@ export class ArenaRenderer {
         pool[index]!.setVisible(false);
     }
     this.drawBombExplosions();
+    this.backdrop.draw(zoom, cameraRotation);
+    this.decor.draw(zoom, cameraRotation);
   }
 
   private cameraRotation = 0;
@@ -582,6 +592,8 @@ export class ArenaRenderer {
 
   destroy(): void {
     this.bombExplosions = [];
+    this.backdrop.destroy();
+    this.decor.destroy();
     for (const pool of this.shardImagePools.values())
       for (const image of pool) image.destroy();
     this.shardImagePools.clear();
