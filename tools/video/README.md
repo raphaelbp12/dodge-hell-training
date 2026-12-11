@@ -17,7 +17,7 @@ The tool uses no AI model. It runs plain image processing (OpenCV, NumPy, SciPy)
    | Folder | Contents | Where it comes from |
    | --- | --- | --- |
    | `local/videos/` | The recorded fight, for example `queen.mp4` | Your own download of the video named by `sourceUrl` in the configuration |
-   | `local/sprites/<encounter>/` | One PNG per bullet, bomb or enemy sprite of one encounter, in the folder its configuration's `sprites` names; the Queen's is `local/sprites/queen/` | The encounter's wiki images; for the Queen, the 24 in `docs/reference/projectile-sprites/` (also gitignored) and her own image |
+   | `local/sprites/<encounter>/` | One PNG per bullet, bomb or enemy sprite of one encounter, in the folder its configuration's `sprites` names; the Queen's is `local/sprites/queen/` | The encounter's wiki images; for the Queen, 19 of the 24 in `docs/reference/projectile-sprites/` (also gitignored) and her own image. The 5 green images there (green ball, glaive, stingers and hive shot) belong to the encounter's hard version, not to this one, and live in `local/sprites/queen-hard/` |
    | `local/cache/` | Saved detections, one JSON file per run | Written by the tool |
    | `local/reports/` | Review images | Written by the tool |
 
@@ -64,7 +64,7 @@ Run every command from the repository root.
 python tools/video/extract.py sprites tools/video/queen.json
 ```
 
-It compares the sprite folder with the game's data for the configuration's `encounter`: the enemies the encounter spawns, its minions included, and every bullet they fire. It lists bullets and enemies the game has with no image, and images the game does not have, and exits with code 1 when there is any. A person resolves each one: rename the image to the game's name, add or remove it, or confirm the difference (the Queen's wiki images include green bullets her game data does not have). Without `encounter` there is nothing to compare, and it exits with 0. It reads no video and takes under a second.
+It compares the sprite folder with the game's data for the configuration's `encounter`: the enemies the encounter spawns, its minions included, and every bullet they fire. It lists bullets and enemies the game has with no image, and images the game does not have, and exits with code 1 when there is any. A person resolves each one: rename the image to the game's name, add or remove it, or confirm the difference. The Queen's wiki page also shows the green bullets of the encounter's hard version, which this encounter never fires: they were moved to their own folder. Without `encounter` there is nothing to compare, and it exits with 0. It reads no video and takes under a second.
 
 ### `detect`: what is in the footage
 
