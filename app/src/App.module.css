@@ -746,7 +746,8 @@ kbd {
 }
 .phaseBanner {
   position: absolute;
-  top: 30%;
+  /* Under the boss bar, clear of the camera-centred player and the boss. */
+  top: 92px;
   left: 0;
   right: 0;
   padding: 10px 0;
@@ -816,9 +817,10 @@ kbd {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* Above the spawn, so the intro never covers the player. */
+  /* The camera centres on the player beside the boss: the intro keeps to the
+     top and bottom edges so the arena centre stays readable. */
   justify-content: flex-start;
-  padding-top: 9%;
+  padding: 3% 0 4%;
   gap: 4px;
   pointer-events: none;
   color: var(--wax);
@@ -829,7 +831,8 @@ kbd {
     0 -2px var(--night);
 }
 .countdown span {
-  font: 700 140px/1 var(--display);
+  order: 2;
+  font: 700 104px/1 var(--display);
   color: var(--honey);
   text-shadow: 0 5px 0 var(--night), 0 0 40px color-mix(in srgb, var(--honey) 40%, transparent);
   animation: countPunch 600ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
@@ -850,17 +853,23 @@ kbd {
   text-transform: uppercase;
 }
 .countdown small:first-of-type {
+  order: 1;
   color: var(--honey);
   font-size: 20px;
+}
+.countdown:not(.paused) small:last-child {
+  order: 3;
+  margin-top: auto;
+  padding: 4px 12px;
+  background: color-mix(in srgb, var(--night) 70%, transparent);
 }
 .countdown kbd {
   letter-spacing: 0;
 }
 .introName {
-  font: 700 64px/1 var(--display);
+  font: 700 52px/1 var(--display);
   color: var(--wax);
   letter-spacing: 0.04em;
-  margin-bottom: 8px;
   animation: introSweep 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 @keyframes introSweep {
@@ -887,6 +896,10 @@ kbd {
   background: color-mix(in srgb, var(--comb) 92%, transparent);
   border-block: 2px solid var(--honey);
   clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+}
+.countdown.paused > span,
+.countdown.paused > small {
+  order: 0;
 }
 .paused span {
   font-size: 64px;

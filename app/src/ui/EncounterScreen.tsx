@@ -269,6 +269,11 @@ export function EncounterScreen({
           setControlsOpen(true);
         }}
         sessionTools={sessionTools}
+        onFullscreenDone={() => {
+          // Clicking the button blurred the host, which paused play. The layout just
+          // changed under the player, so the fight stays paused until they resume it.
+          if (view.status === "countdown") host.current?.focus({ preventScroll: true });
+        }}
       />
       <div className={styles.liveLayout}>
         <div className={styles.playfield}>

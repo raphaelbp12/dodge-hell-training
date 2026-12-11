@@ -3,6 +3,7 @@ import type { EncounterView } from "../game/phaser/encounter";
 import { PALADIN_STATS } from "../game/config/stats";
 import { ConditionList } from "./ConditionList";
 import { PhaseLadder, type LadderPhase } from "./PhaseLadder";
+import { FullscreenButton } from "./hud/FullscreenButton";
 import {
   bossHealthPercent,
   formatSeconds,
@@ -22,6 +23,8 @@ type Props = {
   onRetry: () => void;
   onHome: () => void;
   onControls: () => void;
+  /** Called after a fullscreen toggle, to give the game back its focus. */
+  onFullscreenDone?: () => void;
   /** Playback shows Stop only (D-46-6). */
   replay?: boolean;
   /** The Debug button and Mute checkbox, owned by `App` so refs and handlers match Home. */
@@ -56,6 +59,7 @@ export function SessionRail({
   onRetry,
   onHome,
   onControls,
+  onFullscreenDone = () => {},
   replay = false,
   sessionTools,
 }: Props) {
@@ -160,6 +164,7 @@ export function SessionRail({
               <button type="button" onClick={onControls}>
                 Controls
               </button>
+              <FullscreenButton onDone={onFullscreenDone} />
             </>
           )}
         </div>
