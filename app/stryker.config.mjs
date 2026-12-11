@@ -1,5 +1,6 @@
 // Mutation testing of the pure core (plan V22 A15-A18). Phaser and React code
 // are left to the Playwright and component suites.
+import { readFileSync } from "node:fs";
 
 /** Files Stryker mutates; a leading `!` excludes. Shared with scripts/mutation-diff.mjs. */
 export const MUTATE_GLOBS = [
@@ -75,12 +76,29 @@ const WHOLE_SET_BREAK = process.env.MUTATION_DIFF === "1" ? null : BREAK_THRESHO
  * is split). The incremental cache key includes the shard name, so the three
  * new shards start cold once; the old `simulation` cache entry is never read
  * again and ages out.
+ *
+ * geometry.ts is split out of simulation-core into four shards, each one
+ * line-range part of the file (`lines`, see lineRanges). Stryker compiles
+ * every mutant of a run into one build, with a switch at each mutation point,
+ * and geometry.ts is the simulation's hot path: with the whole file
+ * instrumented the unmutated test run took 808 seconds against 81 with none of
+ * it (dry runs of 2026-12-11), and every geometry mutant paid for that. The
+ * slowdown adds up over the parts (460, 80, 153 and 0 seconds), so a part pays
+ * only for its own lines. Each part keeps simulation-core's break of 90: when
+ * every part scores at least 90 so does the file, so the gate is not looser.
+ * Run 47874066589 (2026-12-07) scored the parts 98.9, 99.5, 98.9 and 100 and
+ * the other simulation-core files 99.2. The four shards start cold once.
  */
+const GEOMETRY = "src/game/simulation/geometry.ts";
+
 export const MUTATION_SHARDS = {
   config: { directories: ["src/game/config/"], break: 77 },
+  "geometry-1": { lines: { file: GEOMETRY, part: 1, of: 4 }, break: 90 },
+  "geometry-2": { lines: { file: GEOMETRY, part: 2, of: 4 }, break: 90 },
+  "geometry-3": { lines: { file: GEOMETRY, part: 3, of: 4 }, break: 90 },
+  "geometry-4": { lines: { file: GEOMETRY, part: 4, of: 4 }, break: 90 },
   "simulation-core": {
     files: [
-      "src/game/simulation/geometry.ts",
       "src/game/simulation/random.ts",
       "src/game/simulation/health.ts",
       "src/game/simulation/bombs.ts",
@@ -121,6 +139,30 @@ export const MUTATION_SHARDS = {
   state: { directories: ["src/game/session/", "src/storage/"], break: 83 },
 };
 
+/**
+ * Splits a formatted source into `parts` contiguous [first, last] line ranges
+ * (1-based, inclusive) of about equal length. Every range starts on a line
+ * that begins a top-level statement or its doc comment (column 0, a letter or
+ * a doc-comment opener), so no mutant spans two ranges: Stryker drops a mutant
+ * that is not wholly inside a `file:first-last` range.
+ */
+export function lineRanges(source, parts) {
+  const lines = source.trimEnd().split("\n");
+  const firsts = [1];
+  for (let part = 1; part < parts; part += 1) {
+    let first = Math.floor((lines.length * part) / parts) + 1;
+    while (first <= lines.length && !/^(?:[A-Za-z]|\/\*\*)/.test(lines[first - 1])) first += 1;
+    firsts.push(first);
+  }
+  return firsts.map((first, index) => [first, (firsts[index + 1] ?? lines.length + 1) - 1]);
+}
+
+/** The `file:first-last` mutate entry of a shard that is one line-range part of a file. */
+function linesEntry({ file, part, of }) {
+  const [first, last] = lineRanges(readFileSync(new URL(file, import.meta.url), "utf8"), of)[part - 1];
+  return `${file}:${first}-${last}`;
+}
+
 /** The options one shard overrides; none for an unset shard (the whole set). */
 export function shardOptions(name) {
   if (name === undefined || name === "") return {};
@@ -130,10 +172,11 @@ export function shardOptions(name) {
     glob.startsWith("!") ||
     (shard.directories ?? []).some((directory) => glob.startsWith(directory)),
   );
-  // A split directory's glob is replaced by the shard's own files, placed
-  // before the exclusions.
+  // A split directory's glob is replaced by the shard's own files or line
+  // range, placed before the exclusions.
+  const own = [...(shard.files ?? []), ...(shard.lines ? [linesEntry(shard.lines)] : [])];
   const firstNegated = mutate.findIndex((glob) => glob.startsWith("!"));
-  mutate.splice(firstNegated === -1 ? mutate.length : firstNegated, 0, ...(shard.files ?? []));
+  mutate.splice(firstNegated === -1 ? mutate.length : firstNegated, 0, ...own);
   return {
     mutate,
     incrementalFile: `reports/mutation/stryker-incremental-${name}.json`,
