@@ -24,7 +24,12 @@ Failing-first cases: the JSON keeps `null` for values not seen; a long fight sta
 
 The tests pass. A full Queen run writes all three files, and the step records the summary's character count and the run's duration. An agent that has read only the summary and review image answers these from them: which attacks fire in phase 3, how often, and from whom.
 
-### Step 154.2 - HTML Timeline
+**Execution record**
+
+- Added `tools/video/report.py` (report data, summary, contact sheet), `tools/video/test_report.py` (7 tests, each seen failing first: the module did not exist), a `run` command in `extract.py` (with `find_enemies`, `read_phases` and `crop_at` pulled out of existing code, no behaviour change), and a README section. No cache-key file, sprite or `queen.json` changed.
+- Command: `python tools/video/extract.py run tools/video/queen.json`. Duration 8 min 16 s; detection came from the cache in 5.1 s (the rest is the health read and crops). Output: 585 volleys, 303 attacks, 82 entities, 188 unknown. `summary.md` is 19,977 characters; `fight.json` 1.3 MB; `review.png` shows 112 of 188 unknown crops.
+- Choices: attacks are grouped within each proposed phase; a volley's shooter is its nearest enemy with an image, else `null` (unknown groups are never a shooter id); the review sheet fills with unknown crops first, so the crops of low-confidence volleys do not fit while 188 unknowns exist; the 6 least certain results appear only in the summary.
+- Answer from `summary.md` and `review.png` alone. Study phase 3 (340.8-358.8 s) spans proposed phases 7-9. Attacks (volleys, all from the Killer Bee Queen except 1-2 with no shooter): red-ball 28 (2 arms, every 0.41 s, rotating +27.9 deg/s), blue-ball in three groups of 14, 8 and 8 (12 arms every 0.82 s; 6 arms and 3 arms every 1.63 s), yellow-ball 5 (9 arms, every 2.5 s), bee-shot 4 (10-11 arms, every 6.1 s), white-bomb 4 (3-4 arms, every 3.2-9.7 s), red-glaive 3 (no speed or arms). Almost all attack lines are low confidence. Every shooter is the Queen; two Queen entities are present, no minion was named, and `review.png` shows only unknown groups, none labelled as a firing enemy.
 
 Status: pending. Dependencies: 154.1.
 
@@ -41,3 +46,10 @@ Failing-first cases: the number of marks equals the number of volleys; a name co
 **Acceptance**
 
 The tests pass. The Queen's page opens from disk, and the user confirms that it is readable.
+
+**Execution record (step 7)**
+
+- Command: `python tools/video/extract.py run tools/video/queen.json` (detection from the cache; it also rewrites `fight.json`, `summary.md`, `review.png`). Page: `tools/video/local/reports/queen/timeline.html`, 311,993 bytes, 585 marks against 585 volleys, no `src=`, the only `http` is the configuration's `sourceUrl`.
+- Choices: one row per attack sprite (not one per attack: 303 rows), one mark per volley; low confidence is a square, high a circle; minion presence rows exist but the Queen run has no named minion; the video link is added only when `sourceUrl` starts with http(s).
+- Tests: `tools/video/test_timeline.py`, seen failing first (import error), then passing; whole suite 118 tests OK.
+- Pending: the user's confirmation that the page is readable.
