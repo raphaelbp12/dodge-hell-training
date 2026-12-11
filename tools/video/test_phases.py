@@ -1,7 +1,7 @@
 import unittest
 
 from health import Reading
-from phases import attack_changes, colour_changes, match_boundaries, propose_phases, stalls
+from phases import Phase, attack_changes, colour_changes, match_boundaries, one_phase, propose_phases, stalls
 
 
 def health(values, step=1.0):
@@ -48,6 +48,17 @@ class MatchTests(unittest.TestCase):
 
     def test_a_proposal_is_not_used_twice(self):
         self.assertEqual(match_boundaries([10, 12], [11], 5), [(10, 11), (12, None)])
+
+
+class OnePhaseTests(unittest.TestCase):
+    def test_a_run_over_one_phase_is_one_phase_and_keeps_the_proposed_changes_as_evidence(self):
+        proposed = [Phase(301, 341, ["attacks: a"], "low"), Phase(341, 350, ["attacks: blue starts"], "low"),
+                    Phase(350, 400, ["colour: green"], "low")]
+        (phase,) = one_phase(340.8, 358.9, proposed)
+        self.assertEqual((phase.start, phase.end, phase.confidence), (340.8, 358.9, "high"))
+        self.assertTrue(any("341.0 s" in e for e in phase.evidence))
+        self.assertTrue(any("350.0 s" in e for e in phase.evidence))
+        self.assertFalse(any("301.0 s" in e for e in phase.evidence))
 
 
 if __name__ == "__main__":

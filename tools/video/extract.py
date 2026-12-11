@@ -31,7 +31,7 @@ from enemies import (MIN_ENEMY_SIGHTINGS, OWN_BODY_TILES, UNKNOWN_HIDDEN_FRAMES,
 from pipeline import ROOT, follow, observe, observe_enemies, read_frames
 from tracks import Sighting
 from report import build_report, contact_sheet, render_summary, render_timeline, review_split, study_phases
-from phases import attack_changes, colour_changes, match_boundaries, propose_phases, stalls
+from phases import attack_changes, colour_changes, match_boundaries, one_phase, propose_phases, stalls
 from score import STUDY, TOLERANCE_FRAMES, answer_key, describe, score
 from volleys import MIN_SIGHTINGS, find_volleys
 
@@ -246,7 +246,8 @@ def report_fight(config_path: Path, config: Config, first, last, detections, pos
 
 
 def run_report(config_path: Path, config: Config, first, last, detections, poses, tracks, weak, name=None) -> int:
-    """Every stage, written to `reports/<name>/` (the video's name by default): fight.json, summary.md, review.png and timeline.html."""
+    """Every stage, written to `reports/<name>/` (the video's name by default): fight.json, summary.md, review.png and timeline.html.
+    A named run covers one phase the user chose, so its range is reported as one phase."""
     rate = config.info.frame_rate
     out = ROOT / "local" / "reports" / (name or config.video.stem)
     out.mkdir(parents=True, exist_ok=True)
@@ -256,6 +257,8 @@ def run_report(config_path: Path, config: Config, first, last, detections, poses
     reports = [describe_volley(v, unreliable) for v in found]
     shooters = [link_shooter(v, seen + strangers) for v in found]
     _, kept, phases = read_phases(config, first, last, [(v.family, round(v.frame) / rate) for v in found])
+    if name:
+        phases = one_phase(first / rate, last / rate, phases)
     # Attacks are grouped within each phase, so an interval or a rotation never mixes two phases.
     attacks = [a for p in phases for a in group_attacks([r for r in reports if p.start <= r.frame / rate < p.end], rate)]
     player = player_path([p.matrix for p in poses], [p.reliable for p in poses], config.player_anchor, first)
