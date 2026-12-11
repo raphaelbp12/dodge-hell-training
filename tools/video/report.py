@@ -10,7 +10,6 @@ from collections import Counter
 import cv2
 import numpy as np
 
-BOSS = "killer-bee-queen"
 SUMMARY_LIMIT = 20000
 TILE = 80  # Side in pixels of one crop on the review sheet; the label takes LABEL more rows.
 LABEL = 14
@@ -36,7 +35,8 @@ def _median(values):
     return statistics.median(values) if values else None
 
 
-def build_report(source, phases, health, enemies, player, reports, shooters, attacks, strangers, rate) -> dict:
+def build_report(source, phases, health, enemies, player, reports, shooters, attacks, strangers, rate, boss=None) -> dict:
+    """`boss` is the name of the boss sprite (the configuration's first enemy sprite); other enemies are minions."""
     ids = {id(r): f"v{i}" for i, r in enumerate(reports)}
     volleys = [
         {"id": ids[id(r)], "sprite": r.family, "timeSeconds": r.frame / rate,
@@ -47,7 +47,7 @@ def build_report(source, phases, health, enemies, player, reports, shooters, att
         for r, (s, doubt) in zip(reports, shooters)
     ]
     entities = [
-        {"id": f"e{i}", "sprite": e.name, "kind": "boss" if e.name == BOSS else "minion",
+        {"id": f"e{i}", "sprite": e.name, "kind": "boss" if e.name == boss else "minion",
          "firstSeconds": e.first_seen / rate, "lastSeconds": e.last_seen / rate,
          "path": [[f / rate, x, y] for f, (x, y) in zip(e.frames, e.points)]}
         for i, e in enumerate(enemies)
@@ -83,7 +83,7 @@ def _concerns(report):
     return sorted(items)
 
 
-def _phase_section(report, number, phase):
+def _phase_section(report, number, phase, max_attacks=None):
     start, end = phase["startSeconds"], phase["endSeconds"]
     vols = {v["id"]: v for v in report["volleys"]}
     names = {e["id"]: e["sprite"] for e in report["entities"]}
@@ -93,10 +93,12 @@ def _phase_section(report, number, phase):
                       and e["firstSeconds"] < end and e["lastSeconds"] >= start)
     lines = [f"### Phase {number}: {start:.1f}-{end:.1f} s ({phase['confidence']} confidence)", f"- health: {health}",
              "- enemies: " + (", ".join(f"{escape(n)} x{c}" for n, c in present.most_common(8)) or "none named"), "- attacks:"]
-    for a in report["attacks"]:
-        mine = [vols[i] for i in a["volleyIds"]]
-        if not mine or not start <= mine[0]["timeSeconds"] < end:
-            continue
+    inside = [(a, [vols[i] for i in a["volleyIds"]]) for a in report["attacks"]]
+    inside = [(a, m) for a, m in inside if m and start <= m[0]["timeSeconds"] < end]
+    if max_attacks is not None and len(inside) > max_attacks:
+        lines.append(f"  - {len(inside) - max_attacks} more attack lines left out; fight.json has them all.")
+        inside = inside[:max_attacks]
+    for a, mine in inside:
         who = Counter(names.get(v["shooterId"], "no shooter") for v in mine).most_common(2)
         lines.append(
             f"  - {escape(a['sprite'])}: {len(mine)} volleys, from {', '.join(f'{escape(n)} x{c}' for n, c in who)}; "
@@ -112,13 +114,13 @@ def render_summary(report, limit=SUMMARY_LIMIT, review=(0, 0)) -> str:
     concerns = _concerns(report)
     unknowns = report["unknowns"]
 
-    def compose(kept):
+    def compose(kept, max_attacks=None):
         out = [f"# Fight summary: {escape(report['source']['video'])}", "",
                f"{len(report['volleys'])} volleys, {len(report['attacks'])} attacks, {len(report['entities'])} followed "
                "objects. Every value is in `fight.json`; `review.png` shows the unknown and least certain results.", "",
                "## Phases", ""]
         for i, p in enumerate(report["phases"], 1):
-            out += _phase_section(report, i, p)
+            out += _phase_section(report, i, p, max_attacks)
         out += ["", "## Low-confidence results", ""]
         out += [f"- {t:.1f} s: {escape(text)}" for t, text in concerns[:kept]]
         if kept < len(concerns):
@@ -139,8 +141,19 @@ def render_summary(report, limit=SUMMARY_LIMIT, review=(0, 0)) -> str:
     while len(text) > limit and kept > 0:
         kept = max(0, kept - max(1, (len(text) - limit) // 80))
         text = compose(kept)
-    # shortcut: when the other sections alone pass the limit, cut the text; shorten them when a fight does that.
-    return text if len(text) <= limit else text[: limit - 60].rstrip() + "\n\n(cut at the limit; see fight.json)\n"
+    # Still too long: keep fewer attack lines per phase (the line count says how many were left out).
+    top = len(report["attacks"])
+    while len(text) > limit and top > 0:
+        top = top // 2
+        text = compose(0, top)
+    return text
+
+
+def review_split(unknown, uncertain, capacity):
+    """The crops that go on the sheet: at most half its room for unknown groups (the earliest), the rest for the
+    least certain results (the earliest), so both kinds appear."""
+    first = unknown[: max(capacity // 2, capacity - len(uncertain))]
+    return first, uncertain[: capacity - len(first)]
 
 
 def contact_sheet(crops, size):
