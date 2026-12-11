@@ -70,8 +70,8 @@ def build_report(source, phases, health, enemies, player, reports, shooters, att
     }
 
 
-def _number(value, unit, digits=1, sign=False):
-    return "-" if value is None else f"{value:{'+' if sign else ''}.{digits}f} {unit}"
+def _num(value, digits=1, sign=False):
+    return "-" if value is None else f"{value:{'+' if sign else ''}.{digits}f}"
 
 
 def _concerns(report):
@@ -83,7 +83,7 @@ def _concerns(report):
     return sorted(items)
 
 
-def _phase_section(report, number, phase, max_attacks=None):
+def _phase_section(report, number, phase, codes):
     start, end = phase["startSeconds"], phase["endSeconds"]
     vols = {v["id"]: v for v in report["volleys"]}
     names = {e["id"]: e["sprite"] for e in report["entities"]}
@@ -95,32 +95,32 @@ def _phase_section(report, number, phase, max_attacks=None):
              "- enemies: " + (", ".join(f"{escape(n)} x{c}" for n, c in present.most_common(8)) or "none named"), "- attacks:"]
     inside = [(a, [vols[i] for i in a["volleyIds"]]) for a in report["attacks"]]
     inside = [(a, m) for a, m in inside if m and start <= m[0]["timeSeconds"] < end]
-    if max_attacks is not None and len(inside) > max_attacks:
-        lines.append(f"  - {len(inside) - max_attacks} more attack lines left out; fight.json has them all.")
-        inside = inside[:max_attacks]
     for a, mine in inside:
-        who = Counter(names.get(v["shooterId"], "no shooter") for v in mine).most_common(2)
+        who = Counter(codes.get(names.get(v["shooterId"]), "-") for v in mine).most_common(2)
         lines.append(
-            f"  - {escape(a['sprite'])}: {len(mine)} volleys, from {', '.join(f'{escape(n)} x{c}' for n, c in who)}; "
-            f"arms {a['arms']}; interval {_number(a['intervalSeconds'], 's', 2)}; "
-            f"rotation {_number(a['rotationDegreesPerSecond'], 'deg/s', 1, True)}; "
-            f"speed {_number(_median(v['speedTilesPerSecond'] for v in mine), 'tiles/s')}; "
-            f"lifetime {_number(_median(v['lifetimeSeconds'] for v in mine), 's', 2)}; {a['confidence']}")
+            f"  - {escape(a['sprite'])}|{len(mine)}|{','.join(f'{n}x{c}' for n, c in who)}|{a['arms']}|"
+            f"{_num(a['intervalSeconds'], 2)}|{_num(a['rotationDegreesPerSecond'], 1, True)}|"
+            f"{_num(_median(v['speedTilesPerSecond'] for v in mine), 1)}|"
+            f"{_num(_median(v['lifetimeSeconds'] for v in mine), 2)}|{a['confidence'][0].upper()}")
     return lines
 
 
 def render_summary(report, limit=SUMMARY_LIMIT, review=(0, 0)) -> str:
-    """The Markdown summary, within `limit` characters; the low-confidence list shrinks first."""
+    """The Markdown summary, within `limit` characters; only the low-confidence list shrinks; every attack keeps its line."""
     concerns = _concerns(report)
     unknowns = report["unknowns"]
+    codes = {n: f"E{i}" for i, n in enumerate(sorted({e["sprite"] for e in report["entities"] if e["kind"] != "player"}), 1)}
 
-    def compose(kept, max_attacks=None):
+    def compose(kept):
         out = [f"# Fight summary: {escape(report['source']['video'])}", "",
                f"{len(report['volleys'])} volleys, {len(report['attacks'])} attacks, {len(report['entities'])} followed "
                "objects. Every value is in `fight.json`; `review.png` shows the unknown and least certain results.", "",
-               "## Phases", ""]
+               "## Phases", "",
+               "Attack line: sprite|volleys|shooter (code x volleys, - none)|arms|interval s|rotation deg/s|"
+               "speed tiles/s|lifetime s|confidence (H high, L low). Shooters: "
+               + (", ".join(f"{c} = {escape(n)}" for n, c in codes.items()) or "none named") + ".", ""]
         for i, p in enumerate(report["phases"], 1):
-            out += _phase_section(report, i, p, max_attacks)
+            out += _phase_section(report, i, p, codes)
         out += ["", "## Low-confidence results", ""]
         out += [f"- {t:.1f} s: {escape(text)}" for t, text in concerns[:kept]]
         if kept < len(concerns):
@@ -141,11 +141,6 @@ def render_summary(report, limit=SUMMARY_LIMIT, review=(0, 0)) -> str:
     while len(text) > limit and kept > 0:
         kept = max(0, kept - max(1, (len(text) - limit) // 80))
         text = compose(kept)
-    # Still too long: keep fewer attack lines per phase (the line count says how many were left out).
-    top = len(report["attacks"])
-    while len(text) > limit and top > 0:
-        top = top // 2
-        text = compose(0, top)
     return text
 
 

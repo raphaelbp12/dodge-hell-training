@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 
 import numpy as np
@@ -59,15 +60,19 @@ class ReportTest(unittest.TestCase):
         self.assertLessEqual(len(text), 5000)
         self.assertRegex(text, r"\d+ more low-confidence entries left out; fight.json has them all")
 
-    def test_a_long_per_phase_part_is_shortened_without_cutting_sections(self):
-        vs = [volley(300 + i) for i in range(300)]
-        attacks = [Attack("ball", 3, 1.0, None, [v], []) for v in vs]
-        text = render_summary(make(vs, attacks), 3000, (0, 0))
-        self.assertLessEqual(len(text), 3000)
-        self.assertRegex(text, r"\d+ more attack lines left out; fight.json has them all")
+    def test_every_attack_keeps_its_line_within_the_limit(self):
+        shooter = Enemy("killer-bee-queen", [0, 9000], [(1.0, 2.0)] * 2)
+        vs = [volley(300 + 40 * i, reasons=["r"]) for i in range(303)]
+        attacks = [Attack("red-ball", 12, 0.41, 27.9, [v], ["r"]) for v in vs]
+        phases = [Phase(10.0 + 15 * i, 25.0 + 15 * i, ["e"], "low") for i in range(28)]
+        report = make(vs, attacks, enemies=[shooter], phases=phases, shooters=[(0, [])] * 303, boss="killer-bee-queen")
+        text = render_summary(report, 20000, (0, 0))
+        self.assertLessEqual(len(text), 20000)
+        self.assertEqual(len(re.findall(r"\n  - red-ball\b", text)), 303)
+        self.assertNotIn("attack lines left out", text)
+        self.assertRegex(text, r"\d+ more low-confidence entries left out; fight.json has them all")
         for heading in ("## Low-confidence results", "## Unknown objects", "## What one video cannot show"):
             self.assertIn(heading, text)
-        self.assertTrue(text.endswith("\n") and "(cut" not in text)
 
     def test_the_boss_comes_from_the_configuration(self):
         e = Enemy("other-boss", [300], [(0.0, 0.0)])
