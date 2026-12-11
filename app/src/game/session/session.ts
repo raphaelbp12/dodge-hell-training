@@ -52,6 +52,21 @@ export type InputSource = (
 
 const liveInputSource: InputSource = (_step, liveInput) => liveInput;
 
+function isFinished(state: SimulationState): boolean {
+  return state.phase === "ended" || state.phase === "cleared";
+}
+
+function dispatchAdvance(
+  advance: ReturnType<typeof advanceSimulation>,
+  onHit?: (hit: AcceptedHit) => void,
+  onDetonation?: (event: DetonationEvent) => void,
+  onEvents?: (events: readonly SimulationEvent[]) => void,
+): void {
+  for (const hit of advance.acceptedHits) onHit?.(hit);
+  for (const event of advance.detonations) onDetonation?.(event);
+  onEvents?.(advance.events);
+}
+
 export class SessionController {
   phase: SessionPhase = "home";
   simulation: SimulationState;
@@ -117,8 +132,7 @@ export class SessionController {
    * open. Only a live attempt (playing or paused) accepts it, so Home and an
    * ended attempt cannot be resurrected. The abandoned attempt never produces a
    * result, so it cannot enter attempt history.
-   */
-  /**
+   *
    * `initialize` fully recreates the simulation, so the fresh primary enemy
    * is already placed by `createSimulation`'s own `spawnEnemy` call, which
    * resolves 40.1's placement rule (arena-center for the Queen, unchanged
@@ -208,8 +222,7 @@ export class SessionController {
       this.replayPendingSeconds += elapsedSeconds;
       while (
         this.replayPendingSeconds + 1e-9 >= step &&
-        this.simulation.phase !== "ended" &&
-        this.simulation.phase !== "cleared"
+        !isFinished(this.simulation)
       ) {
         this.replayPendingSeconds -= step;
         const advance = advanceSimulation(
@@ -217,9 +230,7 @@ export class SessionController {
           step,
           this.inputSource(this.simulation.ticksElapsed, input),
         );
-        for (const hit of advance.acceptedHits) onHit?.(hit);
-        for (const event of advance.detonations) onDetonation?.(event);
-        onEvents?.(advance.events);
+        dispatchAdvance(advance, onHit, onDetonation, onEvents);
       }
     } else {
       const stepInput = this.inputSource(this.simulation.ticksElapsed, input);
@@ -232,15 +243,9 @@ export class SessionController {
       // Only steps that ran carry an input, so steps strictly increase.
       if (this.simulation.ticksElapsed > startStep)
         this.recorder.observe(startStep, stepInput);
-      for (const hit of advance.acceptedHits) onHit?.(hit);
-      for (const event of advance.detonations) onDetonation?.(event);
-      onEvents?.(advance.events);
+      dispatchAdvance(advance, onHit, onDetonation, onEvents);
     }
-    if (
-      this.simulation.phase !== "ended" &&
-      this.simulation.phase !== "cleared"
-    )
-      return null;
+    if (!isFinished(this.simulation)) return null;
     this.phase = "ended";
     this.result = Object.freeze({
       attemptId: this.attemptId,

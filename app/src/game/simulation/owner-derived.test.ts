@@ -8,19 +8,18 @@ import {
   type MovementSpec,
   type PhaseSpawnSpec,
 } from "../config/encounter";
-import type { EnemyState, SimulationInput } from "../models";
+import type { EnemyState } from "../models";
 import { SWARM_CONFIG } from "../../test/swarm-config";
-import { advanceSimulation, createSimulation } from "./simulation";
+import { createSimulation } from "./simulation";
 import { validateEncounterConfig } from "../config/encounter";
 import { cadenced } from "./test-support";
 import { createEnemy } from "./enemies";
 import { enterPhase } from "./phases";
+import { advanceIdle, STEP_SECONDS as STEP } from "./test-support";
 
 // Plan V45 phase 134, steps 134.2 and 134.3: owner-derived spawn resolution
 // and the delayed square loop. Example values come from the owned sheet.
 
-const idle: SimulationInput = { north: false, south: false, east: false, west: false };
-const STEP = SWARM_CONFIG.simulation.fixedStepSeconds;
 const PRIMARY = primaryArchetype(SWARM_CONFIG);
 const BASE_ATTACK = cadenced(PRIMARY.phases[0].attacks[0]);
 const CUBE = { x: -1.5, y: 0.5 };
@@ -84,9 +83,7 @@ function start(config: EncounterConfig) {
   state.player.positionTiles = { x: -12, y: -12 };
   return state;
 }
-const run = (state: ReturnType<typeof start>, ticks: number) => {
-  for (let i = 0; i < ticks; i++) advanceSimulation(state, STEP, idle);
-};
+const run = (state: ReturnType<typeof start>, ticks: number) => advanceIdle(state, STEP, ticks);
 
 const PORTALS = {
   kind: "offsets-from-owner" as const,

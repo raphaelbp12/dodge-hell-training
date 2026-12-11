@@ -20,7 +20,7 @@ export type ConditionKey =
 export type Vector2 = Readonly<{ x: number; y: number }>;
 
 /** Plan V38 D-38-3: HP an enemy lost (clamped to its remaining health, D-38-4). */
-export type EnemyDamagedEvent = Readonly<{
+type EnemyDamagedEvent = Readonly<{
   kind: "enemy-damaged";
   enemyId: number;
   archetypeId: string;
@@ -32,7 +32,7 @@ export type EnemyDamagedEvent = Readonly<{
 }>;
 
 /** Plan V38 D-38-6: HP an enemy gained from a phase-entry reset; `amountHp` is positive. */
-export type EnemyHealedEvent = Readonly<{
+type EnemyHealedEvent = Readonly<{
   kind: "enemy-healed";
   enemyId: number;
   archetypeId: string;
@@ -153,7 +153,7 @@ export type SimulationInput = Readonly<{
 }>;
 
 /** Per-application Bleeding state; the duration is `conditionSeconds.bleeding` alone. */
-export type BleedingState = {
+type BleedingState = {
   /** Fixed effect updates processed since this application began. */
   updatesProcessed: number;
   /** Normalized raw damage of one tick, before defence and rounding. */

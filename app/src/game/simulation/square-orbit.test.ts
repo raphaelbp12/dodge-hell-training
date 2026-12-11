@@ -9,9 +9,8 @@ import {
 import { validateMovement } from "../config/data";
 import { SWARM_CONFIG } from "../../test/swarm-config";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { IDLE_INPUT as idle, STEP_SECONDS as step, advanceIdle } from "./test-support";
 
-const idle = { north: false, south: false, east: false, west: false };
-const step = SWARM_CONFIG.simulation.fixedStepSeconds;
 const PRIMARY = primaryArchetype(SWARM_CONFIG);
 const centre = SWARM_CONFIG.arena.shape.centerTiles;
 
@@ -36,9 +35,7 @@ const offset = (s: ReturnType<typeof start>) => ({
   x: s.enemies[0].positionTiles.x - centre.x,
   y: s.enemies[0].positionTiles.y - centre.y,
 });
-const run = (s: ReturnType<typeof start>, ticks: number) => {
-  for (let i = 0; i < ticks; i++) advanceSimulation(s, step, idle);
-};
+const run = (s: ReturnType<typeof start>, ticks: number) => advanceIdle(s, step, ticks);
 const ticksFor = (tiles: number, speed: number) => Math.round(tiles / (speed * step));
 
 test("facing south from (5,0) it reaches (5,5) after 5 tiles, then goes west", () => {

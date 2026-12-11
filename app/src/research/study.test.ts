@@ -1,10 +1,18 @@
 import { describe, expect, test } from "vitest";
 import { unsafeFixture } from "../test/fixture";
-import { archetypeOf, encounterConfigOf } from "../game/config/encounter";
-import { blocksOfMonster } from "./monsterDraft";
+import {
+  archetypeOf,
+  encounterConfigOf,
+  type AttackSpec,
+  type PhaseSpec,
+} from "../game/config/encounter";
 import {
   attackIdsInPhaseOf,
+  attacksOfPhase,
+  byTime,
   nextSegmentId,
+  phaseOfSegmentId,
+  segmentRefOf,
   segmentIdOf,
   segmentWindows,
   segmentsOfMonster,
@@ -55,7 +63,11 @@ describe("segments", () => {
 
   test("segmentsOfMonster on the Queen yields the block ids", () => {
     expect(segments.map((entry) => entry.id)).toEqual(
-      blocksOfMonster(queen).map((block) => block.id),
+      queen.phases.flatMap((phase) =>
+        phase.subPhases && phase.subPhases.length > 0
+          ? phase.subPhases.map((sub) => `${phase.id}/${sub.id}`)
+          : [phase.id],
+      ),
     );
     const phase = segments.find((entry) => entry.ref.subPhaseId === null);
     expect(phase?.durationSeconds).toBeNull();
@@ -202,6 +214,7 @@ describe("validateStudyV6", () => {
     ["tracks\\[0\\].periodSeconds", { tracks: [{ ...track("t"), periodSeconds: 0 }] }],
     ["tracks\\[0\\].periodSeconds", { tracks: [{ ...track("t"), periodSeconds: Number.NaN }] }],
     ["tracks\\[0\\].periodSeconds", { tracks: [{ ...track("t"), periodSeconds: "2" }] }],
+    ["scale.tileWidthFraction", { scale: { tileWidthFraction: 0 } }],
   ])("rejects a fault at %s", (path, overrides) => {
     expect(() => validateStudyV6({ ...minimalStudy(), ...overrides })).toThrow(new RegExp(path));
   });
@@ -254,5 +267,38 @@ describe("studyV6FromV5 (plan V23 Q15)", () => {
       statusSpans: [{ kind: "invulnerable", inSeconds: 3, outSeconds: null }],
     });
     expect(validateStudyV6(study)).toBe(study);
+  });
+});
+
+describe("attacksOfPhase", () => {
+  test("lists the phase's attacks, then its sub-phases'", () => {
+    const attack = (id: string) => ({ id }) as unknown as AttackSpec;
+    const phase = {
+      attacks: [attack("a")],
+      subPhases: [{ attacks: [attack("b")] }, { attacks: [attack("c")] }],
+    } as unknown as PhaseSpec;
+    expect(attacksOfPhase(phase).map((entry) => entry.id)).toEqual(["a", "b", "c"]);
+    expect(attacksOfPhase({ attacks: [attack("d")] } as unknown as PhaseSpec)).toHaveLength(1);
+  });
+});
+
+describe("segment id parsing", () => {
+  test("splits an id into its phase and sub-phase", () => {
+    expect(segmentRefOf("one")).toEqual({ phaseId: "one", subPhaseId: null });
+    expect(segmentRefOf("one/a")).toEqual({ phaseId: "one", subPhaseId: "a" });
+    expect(phaseOfSegmentId("one")).toBe("one");
+    expect(phaseOfSegmentId("one/a")).toBe("one");
+  });
+});
+
+describe("byTime", () => {
+  test("sorts a copy by time and keeps the order of equal times", () => {
+    const list = [
+      { timeSeconds: 2, id: "a" },
+      { timeSeconds: 1, id: "b" },
+      { timeSeconds: 2, id: "c" },
+    ];
+    expect(byTime(list).map((entry) => entry.id)).toEqual(["b", "a", "c"]);
+    expect(list.map((entry) => entry.id)).toEqual(["a", "b", "c"]);
   });
 });

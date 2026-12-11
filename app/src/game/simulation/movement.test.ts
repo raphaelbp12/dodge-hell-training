@@ -14,14 +14,8 @@ import { SWARM_CONFIG as ENCOUNTER_CONFIG } from "../../test/swarm-config";
 import { PALADIN_DERIVED_STATS } from "../config/stats";
 import type { SimulationInput } from "../models";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { IDLE_INPUT as idle, STEP_SECONDS as stepSeconds } from "./test-support";
 
-const idle: SimulationInput = {
-  north: false,
-  south: false,
-  east: false,
-  west: false,
-};
-const stepSeconds = ENCOUNTER_CONFIG.simulation.fixedStepSeconds;
 // The Crystal Worm's arena stays circular (P38); narrow once for this file's
 // direct radius/centre reads.
 if (ENCOUNTER_CONFIG.arena.shape.kind !== "circle")

@@ -2,14 +2,14 @@ import { expect, test } from "vitest";
 import { encounterConfigOf } from "../config/encounter";
 import type { EnemyState, ShardState } from "../models";
 import { nextSeed } from "./random";
-import { advanceSimulation, createSimulation } from "./simulation";
+import { createSimulation } from "./simulation";
+import { advanceIdle, startGodMode } from "./test-support";
 
 // The real shipped Miasma data through the fixed-step simulation (v1: plan V45
 // phase 136, step 136.2). Expected values are written from the owned sheet
 // (docs/miasma-encounter.md v2) section by section; "step n" is the n-th
 // fixed update, at elapsed n/60 s. Headings: 0 east, 90 south, y points south.
 
-const idle = { north: false, south: false, east: false, west: false };
 const CONFIG = encounterConfigOf("miasma");
 const STEP = CONFIG.simulation.fixedStepSeconds;
 const CUBE = { x: 0, y: 0 };
@@ -18,14 +18,8 @@ const PLAYER = { x: -10.5, y: 8.5 };
 type Sim = ReturnType<typeof createSimulation>;
 
 /** A run whose player cannot be hurt, so it measures the emitters and not the death. */
-function start(seed = 1, godMode = true): Sim {
-  const state = createSimulation(CONFIG, seed);
-  state.debugSettings = { ...state.debugSettings, godMode };
-  return state;
-}
-const tick = (state: Sim, count = 1) => {
-  for (let i = 0; i < count; i++) advanceSimulation(state, STEP, idle);
-};
+const start = (seed = 1, godMode = true): Sim => startGodMode(CONFIG, seed, godMode);
+const tick = (state: Sim, count = 1) => advanceIdle(state, STEP, count);
 const of = (state: Sim, archetypeId: string) => state.enemies.filter((e) => e.archetypeId === archetypeId);
 const shardsOf = (state: Sim, projectileId: string) => state.shards.filter((s) => s.projectileId === projectileId);
 

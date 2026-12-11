@@ -7,6 +7,7 @@
  * simulation/session layers so the derivation is testable as plain arithmetic.
  */
 import type { AuthoredAttack } from "../game/config/data";
+import { createGuards } from "./guards";
 import { studyV6FromV5, validateStudyV6, type StudyV6 } from "./study";
 
 /**
@@ -229,52 +230,20 @@ const TAG_PATTERNS: readonly TagPattern[] = [
 const TAG_AIMS: readonly TagAim[] = ["player", "fixed", "front"];
 const TAG_ARM_PATTERNS: readonly TagArmPattern[] = ["spread", "scatter", "ring"];
 
+const guards = createGuards("Observation export");
+const {
+  record,
+  nonEmptyString,
+  string,
+  finite,
+  positiveFinite,
+  nonNegativeFinite,
+  nonNegativeInteger,
+  positiveInteger,
+} = guards;
+// A declared function, so the compiler narrows after a call (a destructured `never` function does not).
 function reject(path: string, reason: string): never {
-  throw new RangeError(`Observation export ${path} ${reason}`);
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function record(value: unknown, path: string): Record<string, unknown> {
-  if (!isRecord(value)) reject(path, "must be an object");
-  return value;
-}
-
-function nonEmptyString(value: unknown, path: string): string {
-  if (typeof value !== "string" || value.trim().length === 0)
-    reject(path, "must be a nonempty string");
-  return value;
-}
-
-function string(value: unknown, path: string): string {
-  if (typeof value !== "string") reject(path, "must be a string");
-  return value;
-}
-
-function positiveFinite(value: unknown, path: string): number {
-  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0)
-    reject(path, "must be a positive finite number");
-  return value;
-}
-
-function nonNegativeFinite(value: unknown, path: string): number {
-  if (typeof value !== "number" || !Number.isFinite(value) || value < 0)
-    reject(path, "must be a nonnegative finite number");
-  return value;
-}
-
-function nonNegativeInteger(value: unknown, path: string): number {
-  const number = nonNegativeFinite(value, path);
-  if (!Number.isInteger(number)) reject(path, "must be an integer");
-  return number;
-}
-
-function positiveInteger(value: unknown, path: string): number {
-  const number = positiveFinite(value, path);
-  if (!Number.isInteger(number)) reject(path, "must be an integer");
-  return number;
+  return guards.reject(path, reason);
 }
 
 /** The exact ISO-8601 form `Date#toISOString` writes, with a timezone. */
@@ -298,12 +267,6 @@ function tagPattern(value: unknown, path: string): TagPattern {
   if (!TAG_PATTERNS.includes(value as TagPattern))
     reject(path, `must be one of ${TAG_PATTERNS.join(", ")}`);
   return value as TagPattern;
-}
-
-function finite(value: unknown, path: string): number {
-  if (typeof value !== "number" || !Number.isFinite(value))
-    reject(path, "must be a finite number");
-  return value;
 }
 
 /**
@@ -593,8 +556,7 @@ export function validateMonsterDraft(value: unknown, path: string): MonsterDraft
   });
   const anchors = record(draft.anchors, `${path}.anchors`);
   for (const [id, seconds] of Object.entries(anchors))
-    if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds < 0)
-      reject(`${path}.anchors.${id}`, "must be a nonnegative finite number");
+    nonNegativeFinite(seconds, `${path}.anchors.${id}`);
   return value as MonsterDraft;
 }
 

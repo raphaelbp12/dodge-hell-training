@@ -10,16 +10,9 @@ import {
 // Periodic spawning and the large arena are exercised on the pre-V34 swarm
 // fixture (DC-V34-12, plan V34).
 import { SWARM_CONFIG as ENCOUNTER_CONFIG } from "../../test/swarm-config";
-import type { SimulationInput } from "../models";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { IDLE_INPUT as idle, STEP_SECONDS as stepSeconds } from "./test-support";
 
-const idle: SimulationInput = {
-  north: false,
-  south: false,
-  east: false,
-  west: false,
-};
-const stepSeconds = ENCOUNTER_CONFIG.simulation.fixedStepSeconds;
 /** The weapon deals 10 HP/s in these fixtures (D-31-19: the drain now comes through the weapon path). */
 const TEST_CONFIG: EncounterConfig = {
   ...ENCOUNTER_CONFIG,

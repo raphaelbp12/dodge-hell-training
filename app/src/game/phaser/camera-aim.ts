@@ -1,3 +1,4 @@
+import type { Vector2 } from "../models";
 import { cameraRelativeMovement } from "./camera-relative-input";
 
 /**
@@ -9,7 +10,7 @@ import { cameraRelativeMovement } from "./camera-relative-input";
  * from +x, or `null` when the pointer is exactly on the player.
  */
 export function pointerAimRadians(
-  offsetFromPlayer: { x: number; y: number },
+  offsetFromPlayer: Vector2,
   cameraAngleRadians: number,
 ): number | null {
   if (offsetFromPlayer.x === 0 && offsetFromPlayer.y === 0) return null;

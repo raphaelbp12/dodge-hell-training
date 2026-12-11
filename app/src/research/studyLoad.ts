@@ -8,6 +8,7 @@ import {
   type StudyState,
   type VideoProvenance,
 } from "./tagging";
+import { errorMessage } from "./result";
 import type { StudyV6 } from "./study";
 
 /**
@@ -30,9 +31,7 @@ export function parseStudyFile(
     study = studyFromExport(validateObservationExport(parsed));
   } catch (cause) {
     throw new Error(
-      `The study file is not a valid study: ${
-        cause instanceof Error ? cause.message : String(cause)
-      }`,
+      `The study file is not a valid study: ${errorMessage(cause)}`,
       { cause },
     );
   }
@@ -58,17 +57,6 @@ export function videoChoiceDecision(input: {
 }): "keep" | "confirm-reset" | "reset" {
   if (input.keepTagsOnNextVideo) return "keep";
   return input.tagCount > 0 || input.hasDraft ? "confirm-reset" : "reset";
-}
-
-/** V16 S19: changing encounter asks whenever tags or saved attacks would be cleared. */
-export function encounterChangeDecision(input: {
-  tagCount: number;
-  savedAttackCount: number;
-  hasDraft?: boolean;
-}): "change" | "confirm" {
-  return input.tagCount > 0 || input.savedAttackCount > 0 || input.hasDraft
-    ? "confirm"
-    : "change";
 }
 
 /** Z16: warn, never block, when the study and the open video differ by name. */
