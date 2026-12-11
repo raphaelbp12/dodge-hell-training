@@ -1,63 +1,103 @@
 import type Phaser from "phaser";
-import type { AttemptResult } from "../../session/session";
+import type { AcceptedHit, SimulationEvent } from "../../models";
+import type { SessionController } from "../../session/session";
+import type { DetonationEvent } from "../../simulation/simulation";
 import { createAudioFx, type AudioFx } from "./audio";
 import { FrameEventTracker } from "./frame-events";
 import { createJuiceFx } from "./juice";
-import type { EncounterFxListener, FxFrame } from "./types";
+import type { EncounterFxListener } from "./types";
 
-export type FrameInput = Omit<FxFrame, "derived"> & {
-  countdownRemainingSeconds: number;
-  result: AttemptResult | null;
-};
+const MILLISECONDS_PER_SECOND = 1000;
 
 /**
  * The encounter scene's single door to every presentation-only effect layer
  * (visual juice and audio). The scene reports each frame once; this derives
- * the frame's events and fans it out.
+ * the frame's events and fans it out. Nothing here writes to the simulation.
  */
 export class EncounterFx {
   private readonly tracker = new FrameEventTracker();
-  private readonly audio: AudioFx;
-  private readonly listeners: readonly EncounterFxListener[];
+  private readonly scene: Phaser.Scene;
+  private readonly getHost: () => HTMLElement;
+  private readonly getAudioContext: () => AudioContext | null;
+  private audio: AudioFx | null = null;
+  /** Built on the first frame: a scene cannot add objects before it has booted. */
+  private listeners: readonly EncounterFxListener[] | null = null;
+  private muted = false;
+  private musicEnabled = true;
 
   constructor(
     scene: Phaser.Scene,
-    host: HTMLElement,
+    getHost: () => HTMLElement,
     getAudioContext: () => AudioContext | null,
   ) {
-    this.audio = createAudioFx(getAudioContext);
-    this.listeners = [createJuiceFx(scene, host), this.audio];
+    this.scene = scene;
+    this.getHost = getHost;
+    this.getAudioContext = getAudioContext;
   }
 
-  frame(input: FrameInput): void {
-    const { countdownRemainingSeconds, result, ...frame } = input;
-    const derived = this.tracker.step(
-      input.state,
-      input.sessionPhase,
-      countdownRemainingSeconds,
-      result,
-    );
-    for (const listener of this.listeners) listener.frame({ ...frame, derived });
+  private layers(): readonly EncounterFxListener[] {
+    if (!this.listeners) {
+      this.audio = createAudioFx(this.getAudioContext);
+      this.audio.setMuted(this.muted);
+      this.audio.setMusicEnabled(this.musicEnabled);
+      this.listeners = [createJuiceFx(this.scene, this.getHost()), this.audio];
+    }
+    return this.listeners;
+  }
+
+  /** Reports one rendered frame; `activeSeconds` is the simulated time it advanced. */
+  frame(
+    session: SessionController,
+    zoom: number,
+    cameraRotation: number,
+    deltaMilliseconds: number,
+    activeSeconds: number,
+    hits: readonly AcceptedHit[] = [],
+    detonations: readonly DetonationEvent[] = [],
+    events: readonly SimulationEvent[] = [],
+  ): void {
+    const state = session.simulation;
+    const frame = {
+      state,
+      sessionPhase: session.phase,
+      zoom,
+      cameraRotation,
+      activeSeconds,
+      deltaSeconds: deltaMilliseconds / MILLISECONDS_PER_SECOND,
+      hits,
+      detonations,
+      events,
+      derived: this.tracker.step(
+        state,
+        session.phase,
+        session.countdownRemainingSeconds,
+        session.result,
+      ),
+    };
+    for (const listener of this.layers()) listener.frame(frame);
   }
 
   reset(): void {
     this.tracker.reset();
-    for (const listener of this.listeners) listener.reset();
+    for (const listener of this.listeners ?? []) listener.reset();
   }
 
   setPaused(paused: boolean): void {
-    for (const listener of this.listeners) listener.setPaused(paused);
+    for (const listener of this.listeners ?? []) listener.setPaused(paused);
   }
 
   setMuted(muted: boolean): void {
-    this.audio.setMuted(muted);
+    this.muted = muted;
+    this.audio?.setMuted(muted);
   }
 
   setMusicEnabled(enabled: boolean): void {
-    this.audio.setMusicEnabled(enabled);
+    this.musicEnabled = enabled;
+    this.audio?.setMusicEnabled(enabled);
   }
 
   destroy(): void {
-    for (const listener of this.listeners) listener.destroy();
+    for (const listener of this.listeners ?? []) listener.destroy();
+    this.listeners = [];
   }
 }
