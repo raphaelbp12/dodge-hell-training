@@ -7,12 +7,11 @@ import { SWARM_CONFIG } from "../../test/swarm-config";
 import { nextSeed, unitFromSeed } from "./random";
 import { advanceSimulation, createSimulation } from "./simulation";
 import { steppedShortenSeconds } from "./step-ramp";
+import { IDLE_INPUT as idle, STEP_SECONDS as step } from "./test-support";
 
 // Plan V45 phase 135, step 135.3: the stepped cooldown ramp. Values are the
 // owned sheet's cadence: 90/60 s start, every 60/60 s, 1/60 s quantum, cap 100/60 s.
 
-const idle = { north: false, south: false, east: false, west: false };
-const step = SWARM_CONFIG.simulation.fixedStepSeconds;
 const PRIMARY = primaryArchetype(SWARM_CONFIG);
 const BASE = cadenced(PRIMARY.phases[0].attacks[0]);
 const RAMP = { startSeconds: 90 / 60, everySeconds: 1, shortenSeconds: 1 / 60, maxShortenSeconds: 100 / 60 };

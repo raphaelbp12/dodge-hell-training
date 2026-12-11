@@ -9,11 +9,15 @@ import type { Vector2 } from "../../models";
 import {
   boolean,
   finiteNumber,
+  frozenList,
   nonnegativeNumber,
+  oneOf,
+  optionalField,
   positiveNumber,
   readPoint,
   record,
   reject,
+  ringRadiusFraction,
   safeCount,
   safeNonnegativeCount,
   text,
@@ -49,9 +53,7 @@ function validateHealth(value: unknown, path: string): AuthoredHealth {
       health.progression === undefined
         ? Object.freeze({ kind: "none" })
         : validateProgression(health.progression, `${path}.progression`),
-    ...(health.respawnOnDeath !== undefined
-      ? { respawnOnDeath: boolean(health.respawnOnDeath, `${path}.respawnOnDeath`) }
-      : {}),
+    ...optionalField(health, "respawnOnDeath", path, boolean),
   });
 }
 
@@ -67,10 +69,47 @@ export const TELEGRAPH_COLOR_NAMES = [
 export type TelegraphColorName = (typeof TELEGRAPH_COLOR_NAMES)[number];
 
 function validateTelegraphColor(value: unknown, path: string): TelegraphColorName {
-  const name = text(value, path);
-  if (!TELEGRAPH_COLOR_NAMES.includes(name as TelegraphColorName))
-    reject(path, `must be one of ${TELEGRAPH_COLOR_NAMES.join(", ")}`);
-  return name as TelegraphColorName;
+  return oneOf(
+    text(value, path),
+    path,
+    TELEGRAPH_COLOR_NAMES,
+    `must be one of ${TELEGRAPH_COLOR_NAMES.join(", ")}`,
+  );
+}
+
+/** Both phases and sub-phases author these two times, adjacent in their results. */
+function validateTelegraphTimes(
+  scope: Record<string, unknown>,
+  path: string,
+): Pick<AuthoredSubPhase, "telegraphSeconds" | "invulnerableOnEnterSeconds"> {
+  return {
+    telegraphSeconds: nonnegativeNumber(
+      scope.telegraphSeconds,
+      `${path}.telegraphSeconds`,
+    ),
+    invulnerableOnEnterSeconds: nonnegativeNumber(
+      scope.invulnerableOnEnterSeconds,
+      `${path}.invulnerableOnEnterSeconds`,
+    ),
+  };
+}
+
+function validateScopeAttacks(
+  attacks: readonly unknown[],
+  path: string,
+  projectileIds: ReadonlySet<string>,
+  seenAttackIds: Set<string>,
+): readonly AuthoredAttack[] {
+  return Object.freeze(
+    attacks.map((attack, index) =>
+      validateAttack(
+        attack,
+        `${path}.attacks[${index}]`,
+        projectileIds,
+        seenAttackIds,
+      ),
+    ),
+  );
 }
 
 export type AuthoredSubPhase = Readonly<{
@@ -100,27 +139,16 @@ function validateSubPhase(
       subPhase.durationSeconds,
       `${path}.durationSeconds`,
     ),
-    telegraphSeconds: nonnegativeNumber(
-      subPhase.telegraphSeconds,
-      `${path}.telegraphSeconds`,
-    ),
-    invulnerableOnEnterSeconds: nonnegativeNumber(
-      subPhase.invulnerableOnEnterSeconds,
-      `${path}.invulnerableOnEnterSeconds`,
-    ),
+    ...validateTelegraphTimes(subPhase, path),
     movement:
       subPhase.movement === undefined || subPhase.movement === null
         ? null
         : validateMovement(subPhase.movement, `${path}.movement`),
-    attacks: Object.freeze(
-      subPhase.attacks.map((attack, index) =>
-        validateAttack(
-          attack,
-          `${path}.attacks[${index}]`,
-          projectileIds,
-          seenAttackIds,
-        ),
-      ),
+    attacks: validateScopeAttacks(
+      subPhase.attacks,
+      path,
+      projectileIds,
+      seenAttackIds,
     ),
     spawns: validatePhaseSpawns(
       subPhase.spawns,
@@ -138,18 +166,19 @@ function validateSubPhases(
   maxConcurrentMinions: number,
 ): readonly AuthoredSubPhase[] | null {
   if (value === undefined || value === null) return null;
-  if (!Array.isArray(value)) reject(path, "must be an array of sub-phases");
-  if (value.length === 0) reject(path, "must define at least one sub-phase");
-  return Object.freeze(
-    value.map((subPhase, index) =>
+  return frozenList(
+    value,
+    path,
+    "must be an array of sub-phases",
+    "must define at least one sub-phase",
+    (subPhase, subPhasePath) =>
       validateSubPhase(
         subPhase,
-        `${path}[${index}]`,
+        subPhasePath,
         projectileIds,
         seenAttackIds,
         maxConcurrentMinions,
       ),
-    ),
   );
 }
 
@@ -193,13 +222,13 @@ function validateSpawnPlacement(
     });
   }
   if (placement.kind === "arena-ring") {
-    const ringRadiusFraction = positiveNumber(
-      placement.ringRadiusFraction,
-      `${path}.ringRadiusFraction`,
-    );
-    if (ringRadiusFraction >= 1)
-      reject(`${path}.ringRadiusFraction`, "must be inside the arena, below 1");
-    return Object.freeze({ kind: "arena-ring", ringRadiusFraction });
+    return Object.freeze({
+      kind: "arena-ring",
+      ringRadiusFraction: ringRadiusFraction(
+        placement.ringRadiusFraction,
+        `${path}.ringRadiusFraction`,
+      ),
+    });
   }
   if (placement.kind === "offsets-from-owner") {
     if (!Array.isArray(placement.instances) || placement.instances.length === 0)
@@ -207,14 +236,12 @@ function validateSpawnPlacement(
     const derivedHeading = placement.headingFromOwnerBearingOffsetDegrees;
     return Object.freeze({
       kind: "offsets-from-owner",
-      ...(derivedHeading === undefined
-        ? {}
-        : {
-            headingFromOwnerBearingOffsetDegrees: finiteNumber(
-              derivedHeading,
-              `${path}.headingFromOwnerBearingOffsetDegrees`,
-            ),
-          }),
+      ...optionalField(
+        placement,
+        "headingFromOwnerBearingOffsetDegrees",
+        path,
+        finiteNumber,
+      ),
       instances: Object.freeze(
         placement.instances.map((entry: unknown, index: number) => {
           const at = `${path}.instances[${index}]`;
@@ -226,30 +253,9 @@ function validateSpawnPlacement(
             );
           return Object.freeze({
             offsetTiles: readPoint(instance.offsetTiles, `${at}.offsetTiles`),
-            ...(instance.initialAttackDelaySeconds === undefined
-              ? {}
-              : {
-                  initialAttackDelaySeconds: nonnegativeNumber(
-                    instance.initialAttackDelaySeconds,
-                    `${at}.initialAttackDelaySeconds`,
-                  ),
-                }),
-            ...(instance.orbitPhaseDegrees === undefined
-              ? {}
-              : {
-                  orbitPhaseDegrees: finiteNumber(
-                    instance.orbitPhaseDegrees,
-                    `${at}.orbitPhaseDegrees`,
-                  ),
-                }),
-            ...(instance.headingDegrees === undefined
-              ? {}
-              : {
-                  headingDegrees: finiteNumber(
-                    instance.headingDegrees,
-                    `${at}.headingDegrees`,
-                  ),
-                }),
+            ...optionalField(instance, "initialAttackDelaySeconds", at, nonnegativeNumber),
+            ...optionalField(instance, "orbitPhaseDegrees", at, finiteNumber),
+            ...optionalField(instance, "headingDegrees", at, finiteNumber),
           });
         }),
       ),
@@ -299,12 +305,12 @@ function validatePhaseSpawns(
   maxConcurrentMinions: number,
 ): readonly AuthoredPhaseSpawn[] | null {
   if (value === undefined || value === null) return null;
-  if (!Array.isArray(value)) reject(path, "must be an array of spawns");
-  if (value.length === 0) reject(path, "must define at least one spawn");
-  return Object.freeze(
-    value.map((spawn, index) =>
-      validatePhaseSpawn(spawn, `${path}[${index}]`, maxConcurrentMinions),
-    ),
+  return frozenList(
+    value,
+    path,
+    "must be an array of spawns",
+    "must define at least one spawn",
+    (spawn, spawnPath) => validatePhaseSpawn(spawn, spawnPath, maxConcurrentMinions),
   );
 }
 
@@ -350,14 +356,7 @@ function validatePhase(
     id: text(phase.id, `${path}.id`),
     enterAtHpFraction,
     exitAfterSeconds,
-    telegraphSeconds: nonnegativeNumber(
-      phase.telegraphSeconds,
-      `${path}.telegraphSeconds`,
-    ),
-    invulnerableOnEnterSeconds: nonnegativeNumber(
-      phase.invulnerableOnEnterSeconds,
-      `${path}.invulnerableOnEnterSeconds`,
-    ),
+    ...validateTelegraphTimes(phase, path),
     telegraphColor: validateTelegraphColor(
       phase.telegraphColor,
       `${path}.telegraphColor`,
@@ -367,16 +366,7 @@ function validatePhase(
       phase.progression === null
         ? null
         : validateProgression(phase.progression, `${path}.progression`),
-    attacks: Object.freeze(
-      phase.attacks.map((attack, index) =>
-        validateAttack(
-          attack,
-          `${path}.attacks[${index}]`,
-          projectileIds,
-          seenAttackIds,
-        ),
-      ),
-    ),
+    attacks: validateScopeAttacks(phase.attacks, path, projectileIds, seenAttackIds),
     subPhases: validateSubPhases(
       phase.subPhases,
       `${path}.subPhases`,
@@ -389,22 +379,8 @@ function validatePhase(
       `${path}.spawns`,
       maxConcurrentMinions,
     ),
-    ...(phase.contactDamageHp === undefined
-      ? {}
-      : {
-          contactDamageHp: nonnegativeNumber(
-            phase.contactDamageHp,
-            `${path}.contactDamageHp`,
-          ),
-        }),
-    ...(phase.contactCooldownSeconds === undefined
-      ? {}
-      : {
-          contactCooldownSeconds: nonnegativeNumber(
-            phase.contactCooldownSeconds,
-            `${path}.contactCooldownSeconds`,
-          ),
-        }),
+    ...optionalField(phase, "contactDamageHp", path, nonnegativeNumber),
+    ...optionalField(phase, "contactCooldownSeconds", path, nonnegativeNumber),
   });
 }
 
@@ -419,15 +395,13 @@ function validatePhases(
   projectileIds: ReadonlySet<string>,
   maxConcurrentMinions: number,
 ): readonly AuthoredPhase[] {
-  if (!Array.isArray(value)) reject(path, "must be an array of phases");
-  if (value.length === 0) reject(path, "must define at least one phase");
-  const phases = value.map((phase, index) =>
-    validatePhase(
-      phase,
-      `${path}[${index}]`,
-      projectileIds,
-      maxConcurrentMinions,
-    ),
+  const phases = frozenList(
+    value,
+    path,
+    "must be an array of phases",
+    "must define at least one phase",
+    (phase, phasePath) =>
+      validatePhase(phase, phasePath, projectileIds, maxConcurrentMinions),
   );
   if (phases[0].enterAtHpFraction !== 1)
     reject(`${path}[0].enterAtHpFraction`, "must be exactly 1");
@@ -449,7 +423,7 @@ function validatePhases(
         "must be strictly less than the previous phase's, unless the previous phase exits by duration",
       );
   }
-  return Object.freeze(phases);
+  return phases;
 }
 
 export type AuthoredArchetype = Readonly<{
@@ -478,9 +452,7 @@ export type AuthoredArchetype = Readonly<{
 }>;
 
 function validateDrawAs(value: unknown, path: string): "ground-hazard" | "hidden" {
-  if (value !== "ground-hazard" && value !== "hidden")
-    reject(path, 'must be "ground-hazard" or "hidden"');
-  return value;
+  return oneOf(value, path, ["ground-hazard", "hidden"], 'must be "ground-hazard" or "hidden"');
 }
 
 function validateArchetype(
@@ -495,9 +467,7 @@ function validateArchetype(
     id,
     spawnTiles: readPoint(archetype.spawnTiles, `${path}.spawnTiles`),
     body: validateBody(archetype.body, `${path}.body`),
-    ...(archetype.health !== undefined
-      ? { health: validateHealth(archetype.health, `${path}.health`) }
-      : {}),
+    ...optionalField(archetype, "health", path, validateHealth),
     contactDamageHp: nonnegativeNumber(
       archetype.contactDamageHp,
       `${path}.contactDamageHp`,
@@ -515,34 +485,12 @@ function validateArchetype(
       `${path}.contactCooldownSeconds`,
     ),
     blocksPlayer: boolean(archetype.blocksPlayer, `${path}.blocksPlayer`),
-    ...(archetype.initialHeadingDegrees === undefined
-      ? {}
-      : {
-          initialHeadingDegrees: finiteNumber(
-            archetype.initialHeadingDegrees,
-            `${path}.initialHeadingDegrees`,
-          ),
-        }),
-    ...(archetype.spawnWaves === undefined
-      ? {}
-      : {
-          spawnWaves: validateSpawnWaves(
-            archetype.spawnWaves,
-            `${path}.spawnWaves`,
-            maxConcurrentMinions,
-          ),
-        }),
-    ...(archetype.despawnAfterSeconds === undefined
-      ? {}
-      : {
-          despawnAfterSeconds: positiveNumber(
-            archetype.despawnAfterSeconds,
-            `${path}.despawnAfterSeconds`,
-          ),
-        }),
-    ...(archetype.drawAs === undefined
-      ? {}
-      : { drawAs: validateDrawAs(archetype.drawAs, `${path}.drawAs`) }),
+    ...optionalField(archetype, "initialHeadingDegrees", path, finiteNumber),
+    ...optionalField(archetype, "spawnWaves", path, (waves, wavesPath) =>
+      validateSpawnWaves(waves, wavesPath, maxConcurrentMinions),
+    ),
+    ...optionalField(archetype, "despawnAfterSeconds", path, positiveNumber),
+    ...optionalField(archetype, "drawAs", path, validateDrawAs),
     phases: validatePhases(
       archetype.phases,
       `${path}.phases`,

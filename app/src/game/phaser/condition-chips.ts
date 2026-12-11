@@ -1,6 +1,7 @@
 import type Phaser from "phaser";
 import { conditionChipLabel, type VisibleCondition } from "../simulation/conditions";
-import { presentation } from "./presentation";
+import type { Vector2 } from "../models";
+import { overlayTextStyle, presentation } from "./presentation";
 import { uprightPlacement } from "./camera-upright";
 
 /** Draws one labelled chip per condition below the health bar and returns the created texts. */
@@ -8,7 +9,7 @@ export function drawConditionChipsFor(
   scene: Phaser.Scene,
   chips: Phaser.GameObjects.Graphics,
   conditions: readonly VisibleCondition[],
-  anchor: { x: number; y: number },
+  anchor: Vector2,
   left: number,
   topOfBar: number,
   border: number,
@@ -22,9 +23,7 @@ export function drawConditionChipsFor(
   for (const condition of conditions) {
     const text = scene.add
       .text(0, 0, conditionChipLabel(condition), {
-        fontFamily: '"Barlow Semi Condensed", sans-serif',
-        fontStyle: "600",
-        fontSize: `${policy.fontSizeCssPixels}px`,
+        ...overlayTextStyle(policy.fontSizeCssPixels),
         color: condition.inert ? policy.inertTextColor : policy.activeTextColor,
       })
       .setOrigin(0, 0)

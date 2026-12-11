@@ -39,13 +39,8 @@ import {
   maximumBodyCenterDistance,
   transformBodyVertices,
 } from "./geometry";
+import { IDLE_INPUT as idle } from "./test-support";
 
-const idle: SimulationInput = {
-  north: false,
-  south: false,
-  east: false,
-  west: false,
-};
 const east: SimulationInput = { ...idle, east: true };
 const stepSeconds = 1 / 60;
 // The debug-tunable encounter stays hardwired to the Crystal Worm's approved

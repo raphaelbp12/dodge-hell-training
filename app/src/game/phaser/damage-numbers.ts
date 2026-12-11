@@ -48,6 +48,11 @@ export function hitboxXRangeTiles(
   return { minTiles: Math.min(...xs), maxTiles: Math.max(...xs) };
 }
 
+/** The lowest point (largest Y) of the body's vertices, relative to the entity position. */
+export function hitboxBottomTiles(vertices: readonly { y: number }[]): number {
+  return Math.max(...vertices.map((vertex) => vertex.y));
+}
+
 /** A random X offset in tiles inside `[minTiles, maxTiles]` (the real hitbox, even if asymmetric), from the injected `random` in `[0, 1)`. */
 export function damageNumberOffsetXTiles(
   random: () => number,

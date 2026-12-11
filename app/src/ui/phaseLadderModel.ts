@@ -1,4 +1,16 @@
+import { phaseLabel } from "../game/config/drill";
+import { primaryArchetype, type EncounterConfig } from "../game/config/encounter";
 import type { DrillSelection } from "../game/models";
+import type { LadderPhase } from "./PhaseLadder";
+
+export function ladderPhasesOf(config: EncounterConfig): LadderPhase[] {
+  return primaryArchetype(config).phases.map((phase, index) => ({
+    index,
+    id: phase.id,
+    label: phaseLabel(phase.id, index),
+    telegraphColor: phase.telegraphColor,
+  }));
+}
 
 export type LadderRowState = "done" | "current" | "upcoming" | "excluded";
 

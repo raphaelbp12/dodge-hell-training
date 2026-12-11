@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { distanceTiles, tileWidthFractionOf } from "./scale";
+import { distanceTiles, overlayPromptOf, pointerFractions, tileWidthFractionOf } from "./scale";
 
 const point = (xFraction: number, yFraction: number) => ({ xFraction, yFraction });
 
@@ -20,4 +20,24 @@ test("a zero-length drag, a non-positive body width and a non-positive scale are
   expect(() => tileWidthFractionOf(point(0.2, 0.2), point(0.2, 0.2), 2, 1)).toThrow(RangeError);
   expect(() => tileWidthFractionOf(point(0.2, 0.2), point(0.4, 0.2), 0, 1)).toThrow(RangeError);
   expect(() => distanceTiles(point(0.2, 0.2), point(0.4, 0.2), 0, 1)).toThrow(RangeError);
+});
+
+test("the overlay prompt names each armed gesture and is null when idle", () => {
+  const pair = { throwSeconds: 1, detonationSeconds: 2 };
+  expect(overlayPromptOf(null)).toBeNull();
+  expect(overlayPromptOf({ kind: "scale" })).toBe("Drag across the monster's body.");
+  expect(overlayPromptOf({ kind: "range-throw", trackId: "a", pairIndex: 0, pair })).toBe(
+    "Click the monster's centre at this throw frame.",
+  );
+  expect(
+    overlayPromptOf({ kind: "range-detonation", trackId: "a", pairIndex: 0, from: point(0.1, 0.1) }),
+  ).toBe("Click the explosion's centre at this detonation frame.");
+});
+
+test("pointer fractions are relative to the rect and carry its aspect ratio", () => {
+  const rect = { left: 100, top: 50, width: 400, height: 200 };
+  expect(pointerFractions(rect, 300, 100)).toEqual({
+    point: { xFraction: 0.5, yFraction: 0.25 },
+    aspectRatio: 0.5,
+  });
 });

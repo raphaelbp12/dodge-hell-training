@@ -16,12 +16,12 @@ import { nextSeed, unitFromSeed } from "./random";
 import { transformBodyVertices } from "./geometry";
 import { createShard } from "./projectiles";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { IDLE_INPUT as idle, advanceIdle, startGodMode } from "./test-support";
 
 // The real shipped Patience data through the fixed-step simulation. Expected values are written from
 // the owned sheet (docs/patience-encounter.md v1), section by section; "step n" is the n-th fixed
 // update, at elapsed n/60 s. Headings: 0 east, 90 south, y points south.
 
-const idle = { north: false, south: false, east: false, west: false };
 const CONFIG = encounterConfigOf("patience");
 const STEP = CONFIG.simulation.fixedStepSeconds;
 const DEFENSE = PALADIN_STATS.defense;
@@ -42,14 +42,8 @@ const TURRET_HEADINGS = [
 type Sim = ReturnType<typeof createSimulation>;
 
 /** A run whose player cannot be hurt, so it measures the emitters and not the death. */
-function start(seed = 1, godMode = true, config: EncounterConfig = CONFIG): Sim {
-  const state = createSimulation(config, seed);
-  state.debugSettings = { ...state.debugSettings, godMode };
-  return state;
-}
-const tick = (state: Sim, count = 1) => {
-  for (let i = 0; i < count; i++) advanceSimulation(state, STEP, idle);
-};
+const start = (seed = 1, godMode = true, config: EncounterConfig = CONFIG): Sim => startGodMode(config, seed, godMode);
+const tick = (state: Sim, count = 1) => advanceIdle(state, STEP, count);
 const of = (state: Sim, archetypeId: string) => state.enemies.filter((e) => e.archetypeId === archetypeId);
 const bearing = (v: { x: number; y: number }) => (((Math.atan2(v.y, v.x) * 180) / Math.PI) % 360 + 360) % 360;
 const sameBearing = (actual: number, expected: number) => {

@@ -5,13 +5,11 @@ import {
   type EncounterView,
 } from "../game/phaser/encounter";
 import { PALADIN_STATS } from "../game/config/stats";
-import {
-  primaryArchetype,
-  type EncounterConfig,
-} from "../game/config/encounter";
+import type { EncounterConfig } from "../game/config/encounter";
+import { ladderPhasesOf } from "./phaseLadderModel";
+import { createRuntimeId } from "./runtimeId";
 import type { AttemptHistory, HistorySnapshot } from "../storage/attempts";
 import type { ZoomPreference } from "../storage/zoom";
-import { phaseLabel } from "../game/config/drill";
 import type { DrillSelection } from "../game/models";
 import { DEBUG_RULES_VERSION, type DebugSettings } from "../game/config/debug";
 import { PhaseSelector } from "./PhaseSelector";
@@ -40,20 +38,6 @@ function readSeedFromLocation(): number | undefined {
   if (raw === null) return undefined;
   const seed = Number(raw);
   return Number.isFinite(seed) ? Math.trunc(seed) : undefined;
-}
-
-// crypto.randomUUID exists only in secure contexts; plain HTTP pages lack it.
-function createRuntimeId(): string {
-  const source = typeof crypto === "undefined" ? undefined : crypto;
-  if (typeof source?.randomUUID === "function") return source.randomUUID();
-  const bytes = new Uint8Array(16);
-  if (typeof source?.getRandomValues === "function") source.getRandomValues(bytes);
-  // Last resort: the id is only a history key, not security-sensitive.
-  else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
-  bytes[6] = (bytes[6] & 0x0f) | 0x40;
-  bytes[8] = (bytes[8] & 0x3f) | 0x80;
-  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
 export function EncounterScreen({
@@ -110,14 +94,7 @@ export function EncounterScreen({
   // session and the shared selector via the App-owned drill state.
   const initialDrill = useRef(drill);
   const initialReplay = useRef(replayFile);
-  const phases: LadderPhase[] = primaryArchetype(config).phases.map(
-    (phase, index) => ({
-      index,
-      id: phase.id,
-      label: phaseLabel(phase.id, index),
-      telegraphColor: phase.telegraphColor,
-    }),
-  );
+  const phases: LadderPhase[] = ladderPhasesOf(config);
   const initialPhaseIndex = drill?.phaseIndices[0] ?? 0;
   const [view, setView] = useState<EncounterView>({
     healthHp: PALADIN_STATS.healthHp,

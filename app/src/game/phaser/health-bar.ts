@@ -1,3 +1,5 @@
+import { clampUnit } from "../math";
+
 /**
  * Pure health-bar layout shared by the player and every enemy (plan V31
  * D-31-12, D-31-16): no Phaser, DOM or React. Rectangles are in the local
@@ -40,7 +42,7 @@ export interface HealthBarInput {
 export function healthBarLayout(input: HealthBarInput): HealthBarLayout | null {
   const { healthHp, maxHealthHp, hidden, style, zoom } = input;
   if (hidden || healthHp === null || maxHealthHp === null) return null;
-  const ratio = Math.min(1, Math.max(0, healthHp / maxHealthHp));
+  const ratio = clampUnit(healthHp / maxHealthHp);
   const width = style.widthCssPixels / zoom;
   const height = style.heightCssPixels / zoom;
   const border = style.borderCssPixels / zoom;

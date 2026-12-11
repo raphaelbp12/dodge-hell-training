@@ -1,12 +1,13 @@
 import type { EnemyArchetype, PhaseSpawnSpec, PhaseSpec } from "../config/encounter/types";
 import type { EnemyState, SimulationEvent } from "../models";
-import { applyOwnerDerivedInstance, createEnemy } from "./enemies";
+import { applyOwnerDerivedInstance, createEnemy, liveMinionCount } from "./enemies";
 import { fireDueMarkedVolleys } from "./attacks";
 import { pushSimulationEvent } from "./state";
 import type { SimulationState } from "./state";
 import { archetypeOf } from "../config/encounter/lookup";
 import { arenaInradiusTiles, pointOnRing } from "./geometry";
 import { createAttackClocks, currentPhaseOf } from "./phase-queries";
+import { degreesToRadians } from "../config/encounter/build";
 import { derivedMarkPeriod } from "./marks";
 import { nextDrillPhaseIndex } from "../config/drill";
 export {
@@ -89,12 +90,9 @@ function resolveSpawn(
   owner: EnemyState,
   spec: PhaseSpawnSpec,
 ): void {
-  const currentMinions = state.enemies.filter(
-    (enemy) => enemy.spawnedByEnemyId !== null,
-  ).length;
   const toSpawn = Math.min(
     spec.count,
-    Math.max(0, state.config.maxConcurrentMinions - currentMinions),
+    Math.max(0, state.config.maxConcurrentMinions - liveMinionCount(state)),
   );
   const { placement } = spec;
   const center =
@@ -142,7 +140,7 @@ function resolveSpawn(
       },
     );
     if (instance?.headingDegrees !== undefined)
-      minion.headingRadians = (instance.headingDegrees * Math.PI) / 180;
+      minion.headingRadians = degreesToRadians(instance.headingDegrees);
     else if (
       instance !== undefined &&
       placement.kind === "offsets-from-owner" &&
@@ -154,7 +152,7 @@ function resolveSpawn(
       );
       minion.headingRadians = normalizedRadians(
         bearingToOwnerRadians +
-          (placement.headingFromOwnerBearingOffsetDegrees * Math.PI) / 180,
+          degreesToRadians(placement.headingFromOwnerBearingOffsetDegrees),
       );
     }
     state.enemies.push(minion);

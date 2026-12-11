@@ -4,15 +4,13 @@ import {
   type EncounterConfig,
   type SpawnWaveSpec,
 } from "../config/encounter";
-import type { SimulationInput } from "../models";
 import { SWARM_CONFIG } from "../../test/swarm-config";
 import { advanceSimulation, createSimulation } from "./simulation";
 import { nextSeed, unitFromSeed } from "./random";
+import { IDLE_INPUT as idle, STEP_SECONDS as STEP } from "./test-support";
 
 // Plan V51 phase 149, step 149.1: repeating spawn waves (DC-V51-5).
 
-const idle: SimulationInput = { north: false, south: false, east: false, west: false };
-const STEP = SWARM_CONFIG.simulation.fixedStepSeconds;
 const PRIMARY = primaryArchetype(SWARM_CONFIG);
 const CENTRE = SWARM_CONFIG.arena.shape.centerTiles;
 const PATTERNS = [

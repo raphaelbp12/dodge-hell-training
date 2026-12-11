@@ -21,14 +21,8 @@ import {
   forceNextSubPhase,
   healthFraction,
 } from "./phases";
+import { IDLE_INPUT as idle, STEP_SECONDS as stepSeconds } from "./test-support";
 
-const idle: SimulationInput = {
-  north: false,
-  south: false,
-  east: false,
-  west: false,
-};
-const stepSeconds = ENCOUNTER_CONFIG.simulation.fixedStepSeconds;
 const PRIMARY = primaryArchetype(ENCOUNTER_CONFIG);
 const TEST_SEED = 20261028;
 

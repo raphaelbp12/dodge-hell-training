@@ -9,6 +9,7 @@ import {
   positiveNumber,
   record,
   reject,
+  rejectAuthoredFields,
   text,
 } from "./primitives";
 
@@ -157,16 +158,6 @@ export type AuthoredProjectile = AuthoredBullet | AuthoredBomb;
 
 const rangeDerivedKinds = ["linear", "turning", "wavy"] as const;
 
-function rejectIfAuthored(
-  motion: Record<string, unknown>,
-  path: string,
-  field: "reversalAgeSeconds" | "lifetimeSeconds",
-  kindLabel: string,
-): void {
-  if (field in motion)
-    reject(`${path}.${field}`, `must not be authored on a ${kindLabel} projectile`);
-}
-
 function validateProjectileMotion(
   value: unknown,
   path: string,
@@ -190,8 +181,12 @@ function validateProjectileMotion(
   }
   if (rangeDerivedKinds.includes(motion.kind as never)) {
     const kindLabel = motion.kind as (typeof rangeDerivedKinds)[number];
-    rejectIfAuthored(motion, path, "reversalAgeSeconds", kindLabel);
-    rejectIfAuthored(motion, path, "lifetimeSeconds", kindLabel);
+    rejectAuthoredFields(
+      motion,
+      path,
+      ["reversalAgeSeconds", "lifetimeSeconds"],
+      `must not be authored on a ${kindLabel} projectile`,
+    );
     const rangeTiles = positiveNumber(motion.rangeTiles, `${path}.rangeTiles`);
     if (kindLabel === "linear") return Object.freeze({ kind: "linear", rangeTiles });
     if (kindLabel === "turning") {
@@ -250,9 +245,12 @@ export function validateProjectile(
     hitPolicy: text(projectile.hitPolicy, `${path}.hitPolicy`),
   };
   if (projectile.type === "bomb") {
-    for (const field of ["speedTilesPerSecond", "motion"] as const)
-      if (field in projectile)
-        reject(`${path}.${field}`, "must not be authored on a bomb");
+    rejectAuthoredFields(
+      projectile,
+      path,
+      ["speedTilesPerSecond", "motion"],
+      "must not be authored on a bomb",
+    );
     return Object.freeze({
       ...common,
       type: "bomb",
@@ -270,13 +268,12 @@ export function validateProjectile(
   }
   if (projectile.type !== undefined)
     reject(`${path}.type`, 'must be "bomb" or absent');
-  for (const field of [
-    "rangeTiles",
-    "travelSeconds",
-    "detonationRadiusTiles",
-  ] as const)
-    if (field in projectile)
-      reject(`${path}.${field}`, "must only be authored on a bomb");
+  rejectAuthoredFields(
+    projectile,
+    path,
+    ["rangeTiles", "travelSeconds", "detonationRadiusTiles"],
+    "must only be authored on a bomb",
+  );
   const motion = validateProjectileMotion(projectile.motion, `${path}.motion`);
   const speedTilesPerSecond = positiveNumber(
     projectile.speedTilesPerSecond,
