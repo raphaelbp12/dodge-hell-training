@@ -9,7 +9,7 @@
 // marked as partial. `--changed` takes the file `scripts/mutation-diff.mjs`
 // writes and switches to the pull-request layout.
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { isMain } from "./is-main.mjs";
 import { shardOptions } from "../stryker.config.mjs";
 
 const DETECTED = new Set(["Killed", "Timeout"]);
@@ -150,7 +150,7 @@ export function blockingAnnotations(summary, limit = ANNOTATION_LIMIT) {
     );
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const args = process.argv.slice(2);
   const changedIndex = args.indexOf("--changed");
   const changedPath = changedIndex === -1 ? null : args[changedIndex + 1];

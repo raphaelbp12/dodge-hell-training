@@ -8,6 +8,7 @@ import {
   frameStepSeconds,
   isActivationTarget,
   isEditableTarget,
+  isRepeatSuppressedKey,
   isTaggerRequested,
   parseFrameRate,
 } from "./taggingRoute";
@@ -282,4 +283,10 @@ describe("estimateFrameRate", () => {
     }));
     expect(estimateFrameRate(late)).toBe(30);
   });
+});
+
+test("only the record keys suppress auto-repeat, in either case", () => {
+  for (const key of [" ", "Enter", "x", "X", "s", "S", "t", "T", "i", "I"])
+    expect(isRepeatSuppressedKey(key)).toBe(true);
+  for (const key of ["ArrowLeft", "[", "Delete", "1"]) expect(isRepeatSuppressedKey(key)).toBe(false);
 });

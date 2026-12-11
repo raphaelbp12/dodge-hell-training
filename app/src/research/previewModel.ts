@@ -5,6 +5,7 @@ import {
   type ProjectileAppearanceSpec,
   type ProjectileSpec,
 } from "../game/config/encounter";
+import { wrapDegrees } from "../game/math";
 import type { ArenaShape, Vector2 } from "../game/models";
 import { resolveBombDestination } from "../game/simulation/bombs";
 import { scatterDrawCount } from "../game/simulation/patterns";
@@ -58,7 +59,7 @@ export function emitterTilesOf(config: EncounterConfig): Vector2 {
  */
 export function initialHeadingSliderDegrees(config: EncounterConfig): number {
   const degrees = primaryArchetype(config).initialHeadingDegrees ?? 0;
-  return ((degrees % 360) + 360) % 360;
+  return wrapDegrees(degrees);
 }
 
 type PoseAtAge = Readonly<{

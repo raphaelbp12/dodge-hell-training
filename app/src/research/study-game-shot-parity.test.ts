@@ -24,6 +24,7 @@ import { segmentIdOf, type AttackTrack, type StudyV6 } from "./study";
 import { exportedTracksOf, studyWindowsOfFile } from "./studyExport";
 import { validateObservationExport } from "./tagging";
 import { firstWindowOf } from "./trackMarks";
+import { IDLE_INPUT as IDLE } from "../game/simulation/test-support";
 
 const STUDY_FILE = "killer-bee-queen-study-TFclwuPtC94.json";
 const DOCS = new URL("../../../docs/", import.meta.url);
@@ -42,7 +43,6 @@ const config = encounterConfigOf("killer-bee-queen");
 const archetype = primaryArchetype(config);
 const windows = studyWindowsOfFile(study, AUTHORED_MONSTER_FILES["killer-bee-queen"]);
 const { fixedStepSeconds } = config.simulation;
-const IDLE = { north: false, south: false, east: false, west: false };
 const exported = exportedTracksOf(study, windows).map(({ track }) => track);
 
 type Shot = Readonly<{

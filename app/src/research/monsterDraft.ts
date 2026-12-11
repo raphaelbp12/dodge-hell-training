@@ -16,38 +16,14 @@ import {
   encounterConfigOf,
   validateAttackSpec,
   type EncounterConfig,
-  type EnemyArchetype,
   type PhaseSpawnSpec,
 } from "../game/config/encounter";
 import { EXPORT_TUNING_SOURCE } from "./exportAttack";
+import { failFrom, type Result } from "./result";
 
-export type DraftBlock = Readonly<{
-  /** `phaseId`, or `phaseId/subPhaseId` for a sub-phase. */
-  id: string;
-  phaseId: string;
-  subPhaseId: string | null;
-  label: string;
-  /** The sub-phase's telegraph, or the phase's when it has no sub-phases. */
-  telegraphSeconds: number;
-  /** `durationSeconds`, or `exitAfterSeconds`; null when neither is authored. */
-  durationSeconds: number | null;
-}>;
+export type DraftResult<T> = Result<T>;
 
-export type DraftResult<T> =
-  | Readonly<{ ok: true; value: T }>
-  | Readonly<{ ok: false; error: string }>;
-
-const BLOCK_SEPARATOR = "/";
-
-export function blockIdOf(phaseId: string, subPhaseId: string | null): string {
-  return subPhaseId === null ? phaseId : `${phaseId}${BLOCK_SEPARATOR}${subPhaseId}`;
-}
-
-function fail<T>(error: string): DraftResult<T> {
-  return { ok: false, error };
-}
-
-// ---- Monsters and blocks (74.1) -------------------------------------------
+// ---- Monsters (74.1) ------------------------------------------------------
 
 /** L05: the primary monster, then every monster reached by authored spawns. */
 export function monstersOfEncounter(config: EncounterConfig): readonly string[] {
@@ -94,31 +70,6 @@ export function taggingConfigOf(encounterId: string): EncounterConfig {
 export function taggableMonsters(config: EncounterConfig): readonly string[] {
   const own = monstersOfEncounter(config);
   return [...own, ...Object.keys(config.archetypes).filter((id) => !own.includes(id))];
-}
-
-/** L17, L18: one block per phase with no sub-phases, and one per sub-phase. */
-export function blocksOfMonster(archetype: EnemyArchetype): readonly DraftBlock[] {
-  return archetype.phases.flatMap((phase): DraftBlock[] => {
-    if (phase.subPhases && phase.subPhases.length > 0)
-      return phase.subPhases.map((sub) => ({
-        id: blockIdOf(phase.id, sub.id),
-        phaseId: phase.id,
-        subPhaseId: sub.id,
-        label: `${phase.id} / ${sub.id}`,
-        telegraphSeconds: sub.telegraphSeconds,
-        durationSeconds: sub.durationSeconds,
-      }));
-    return [
-      {
-        id: phase.id,
-        phaseId: phase.id,
-        subPhaseId: null,
-        label: phase.id,
-        telegraphSeconds: phase.telegraphSeconds,
-        durationSeconds: phase.exitAfterSeconds,
-      },
-    ];
-  });
 }
 
 /** L24: the repository-relative path of a monster's file. */
@@ -210,7 +161,7 @@ function validated(
     validateAttackSpec(config, attackSpecFromAuthored(checked));
     return { ok: true, value: attack };
   } catch (cause) {
-    return fail(cause instanceof Error ? cause.message : String(cause));
+    return failFrom(cause);
   }
 }
 

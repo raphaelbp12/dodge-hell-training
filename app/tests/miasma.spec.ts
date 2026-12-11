@@ -1,13 +1,14 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
 import cubeData from "../src/game/data/enemies/miasma-cube.json" with { type: "json" };
 import arenaData from "../src/game/data/arena.json" with { type: "json" };
 import {
   controlledFrameMilliseconds,
-  finishCountdown,
+  enemyCount,
   inspect,
   installControlledClock,
-  seededUrl,
+  openingView,
+  startFromHome,
   stepUntil,
 } from "./helpers.ts";
 
@@ -17,12 +18,7 @@ const miasma = encounterData.encounters.miasma;
 const countOf = (archetype: string) =>
   cubeData.phases[0].spawns.find((spawn) => spawn.archetype === archetype)!.count;
 
-async function startMiasmaFromHome(page: import("@playwright/test").Page) {
-  await page.goto(seededUrl());
-  await page.getByRole("radio", { name: miasma.displayName }).check();
-  await page.getByRole("button", { name: "Start", exact: true }).click();
-  await finishCountdown(page);
-}
+const startMiasmaFromHome = (page: Page) => startFromHome(page, miasma.displayName);
 
 test("Miasma starts from Home with its cube, green and red portals in a square arena (docs/miasma-encounter.md v2)", async ({
   page,
@@ -33,10 +29,9 @@ test("Miasma starts from Home with its cube, green and red portals in a square a
   const total = 1 + countOf("miasma-portal") + countOf("miasma-red-portal");
   // Spawns happen on cube entry; wait on observable enemy counts, not time.
   // Local run: about 1 frame; the bound is the 20-frame floor.
-  const opening = await stepUntil(page, () => inspect(page), (view) => view.enemies.length >= total, 20);
+  const opening = await openingView(page, total);
   expect(opening.rulesVersion).toBe(miasma.rulesVersion);
-  const count = (archetype: string) =>
-    opening.enemies.filter((enemy) => enemy.archetypeId === archetype).length;
+  const count = (archetype: string) => enemyCount(opening, archetype);
   expect(opening.enemies).toHaveLength(total);
   expect(count(miasma.primaryArchetype)).toBe(1);
   expect(count("miasma-portal")).toBe(countOf("miasma-portal"));

@@ -224,6 +224,27 @@ export async function stepUntil<T>(
   return value;
 }
 
+/** One 60 Hz simulation step in milliseconds, for specs that advance the controlled clock a step at a time. */
+export const ONE_STEP_MILLISECONDS = 1000 / 60;
+
+/** Opens Home, picks the encounter by its display name, starts it and finishes the countdown. */
+export async function startFromHome(page: Page, displayName: string, resumeClock = true) {
+  await page.goto(seededUrl());
+  await page.getByRole("radio", { name: displayName }).check();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await finishCountdown(page, resumeClock);
+}
+
+/** Steps the controlled clock until `expectedEnemies` enemies exist; the 20-frame floor is the bound. */
+export async function openingView(page: Page, expectedEnemies: number) {
+  return stepUntil(page, () => inspect(page), (view) => view.enemies.length >= expectedEnemies, 20);
+}
+
+/** How many enemies of one archetype a view holds. */
+export function enemyCount(view: Inspection, archetype: string) {
+  return view.enemies.filter((enemy) => enemy.archetypeId === archetype).length;
+}
+
 /**
  * Waits for `frames` browser animation frames, an observable replacement for a
  * fixed sleep when a test must see that state stays unchanged. The count is

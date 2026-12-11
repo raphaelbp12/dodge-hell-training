@@ -2,6 +2,7 @@ import { pairDetonations, type DetonationPair } from "./cadenceFit";
 import { CommitInput } from "./CommitInput";
 import { HelpMark } from "./HelpMark";
 import * as help from "./helpText";
+import { formatSeconds, formatTiles } from "./formatUnits";
 import type { AttackTrack } from "./study";
 import { measuredRangeTilesOf, measuredTravelSeconds } from "./studyExport";
 import styles from "./TaggerRoute.module.css";
@@ -12,7 +13,6 @@ export type AuthoredBombValues = Readonly<{ travelSeconds: number; rangeTiles: n
 const DEFAULT_PERIOD_SECONDS = 1;
 
 const plural =(count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
-const tiles = (value: number) => `${value.toFixed(3)} tiles`;
 
 /**
  * Plan V20 steps 87.1 and 87.3, plan V23 Q14: a bomb track's measured flight
@@ -57,9 +57,9 @@ function BombRows({
               <td>
                 {flight === null
                   ? "A throw followed by its detonation would determine this."
-                  : `${flight.toFixed(3)} s`}
+                  : formatSeconds(flight)}
               </td>
-              <td>{bomb.travelSeconds.toFixed(3)} s</td>
+              <td>{formatSeconds(bomb.travelSeconds)}</td>
             </tr>
             <tr aria-label="Range">
               <th scope="row">Range</th>
@@ -68,9 +68,9 @@ function BombRows({
                   ? "Calibrate the scale in the Structure step to measure range."
                   : range === null
                     ? "Measure a pair below to determine this."
-                    : tiles(range)}
+                    : formatTiles(range)}
               </td>
-              <td>{tiles(bomb.rangeTiles)}</td>
+              <td>{formatTiles(bomb.rangeTiles)}</td>
             </tr>
           </tbody>
         </table>
@@ -86,8 +86,8 @@ function BombRows({
             const value = track.measuredRangeTiles?.[index];
             return (
               <li key={pair.throwSeconds}>
-                {pair.throwSeconds.toFixed(3)} s to {pair.detonationSeconds.toFixed(3)} s:{" "}
-                {value === undefined || value === null ? "not measured" : `${tiles(value)} measured`}{" "}
+                {formatSeconds(pair.throwSeconds)} to {formatSeconds(pair.detonationSeconds)}:{" "}
+                {value === undefined || value === null ? "not measured" : `${formatTiles(value)} measured`}{" "}
                 <button
                   type="button"
                   aria-label={`Measure pair ${index + 1}`}

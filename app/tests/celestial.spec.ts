@@ -3,11 +3,15 @@ import encounterData from "../src/game/data/encounter.json" with { type: "json" 
 import arenaData from "../src/game/data/arena.json" with { type: "json" };
 import projectileData from "../src/game/data/projectiles.json" with { type: "json" };
 import {
+  ONE_STEP_MILLISECONDS,
   controlledFrameMilliseconds,
+  enemyCount,
   finishCountdown,
   inspect,
   installControlledClock,
+  openingView,
   seededUrl,
+  startFromHome,
   stepUntil,
 } from "./helpers.ts";
 
@@ -18,13 +22,8 @@ const celestial = encounterData.encounters.celestial;
 const OPENING = 6;
 const PORTAL_CAP = 31;
 
-async function startCelestialFromHome(page: import("@playwright/test").Page) {
-  await page.goto(seededUrl());
-  await page.getByRole("radio", { name: celestial.displayName }).check();
-  await page.getByRole("button", { name: "Start", exact: true }).click();
-  // The clock stays paused: a resumed one runs the fight between page round trips, so a slow runner skips steps.
-  await finishCountdown(page, false);
-}
+// The clock stays paused: a resumed one runs the fight between page round trips, so a slow runner skips steps.
+const startCelestialFromHome = (page: Page) => startFromHome(page, celestial.displayName, false);
 
 test("Celestial starts from Home with one prism, four gunners and one spawner in the octagonal arena", async ({
   page,
@@ -32,9 +31,9 @@ test("Celestial starts from Home with one prism, four gunners and one spawner in
   test.setTimeout(120_000);
   await startCelestialFromHome(page);
   // Local run: about 1 frame; the bound is the 20-frame floor.
-  const opening = await stepUntil(page, () => inspect(page), (view) => view.enemies.length >= OPENING, 20);
+  const opening = await openingView(page, OPENING);
   expect(opening.rulesVersion).toBe(celestial.rulesVersion);
-  const count = (archetype: string) => opening.enemies.filter((enemy) => enemy.archetypeId === archetype).length;
+  const count = (archetype: string) => enemyCount(opening, archetype);
   expect(count("celestial-prism")).toBe(1);
   expect(count("celestial-gunner")).toBe(4);
   expect(count("celestial-spawner")).toBe(1);
@@ -121,7 +120,6 @@ test("portal hazards appear harmless, fade and disappear, and every shot and ent
 
 type Page = import("@playwright/test").Page;
 type Vector = { x: number; y: number };
-const ONE_STEP_MILLISECONDS = 1000 / 60;
 const KEYS = { north: "w", south: "s", east: "d", west: "a" } as const;
 
 /** Holds exactly the movement keys that point from `from` toward `to` (a dead band of `band` tiles per axis). */

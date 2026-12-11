@@ -7,15 +7,9 @@ import { createBomb } from "../simulation/bombs";
 import { bombOf } from "../config/encounter/lookup";
 import { SessionController } from "./session";
 import { DEFAULT_DEBUG_SETTINGS, DEBUG_RULES_VERSION } from "../config/debug";
+import { IDLE_INPUT as idle, STEP_SECONDS as tick } from "../simulation/test-support";
 
-const idle: SimulationInput = {
-  north: false,
-  south: false,
-  east: false,
-  west: false,
-};
 const east: SimulationInput = { ...idle, east: true };
-const tick = ENCOUNTER_CONFIG.simulation.fixedStepSeconds;
 // Spawn placement draws from the injected generator, so these tests pin a seed
 // and compare against a simulation built from the same seed. Without this, two
 // fresh attempts legitimately differ in the opening enemy's bearing (G14).

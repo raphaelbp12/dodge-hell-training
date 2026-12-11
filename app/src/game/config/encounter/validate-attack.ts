@@ -21,6 +21,12 @@ export function assertPositive(value: number, name: string): void {
   if (value === 0) throw new RangeError(`${name} must be positive`);
 }
 
+export function assertPositiveSafeInteger(value: number, name: string): void {
+  assertPositive(value, name);
+  if (!Number.isSafeInteger(value))
+    throw new RangeError(`${name} must be a safe integer`);
+}
+
 export function validatePoint(point: Vector2): void {
   if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) {
     throw new RangeError("Tile coordinates must be finite");
@@ -196,9 +202,7 @@ export function validateAttackSpec(
       throw new RangeError("volleyOrigins must list at least one position");
     for (const point of positionsTiles) validatePoint(point);
     assertNonnegative(jitterTiles, "jitterTiles");
-    assertPositive(jitterSteps, "jitterSteps");
-    if (!Number.isSafeInteger(jitterSteps))
-      throw new RangeError("jitterSteps must be a safe integer");
+    assertPositiveSafeInteger(jitterSteps, "jitterSteps");
   }
 }
 
@@ -261,17 +265,20 @@ function validateCooldowns(cadence: AttackCadence): void {
     assertNonnegative(ramp.startSeconds, "cooldownRamp.startSeconds");
     assertPositive(ramp.shortenSecondsPerSecond, "cooldownRamp.shortenSecondsPerSecond");
     assertPositive(ramp.maxShortenSeconds, "cooldownRamp.maxShortenSeconds");
-    if (shortestCooldownSeconds(cadence) <= 0)
-      throw new RangeError("cooldownRamp could bring a cooldown to zero or below");
+    assertCooldownStaysPositive(cadence, "cooldownRamp");
   }
   if (stepRamp !== undefined) {
     assertNonnegative(stepRamp.startSeconds, "cooldownStepRamp.startSeconds");
     assertPositive(stepRamp.everySeconds, "cooldownStepRamp.everySeconds");
     assertPositive(stepRamp.shortenSeconds, "cooldownStepRamp.shortenSeconds");
     assertPositive(stepRamp.maxShortenSeconds, "cooldownStepRamp.maxShortenSeconds");
-    if (shortestCooldownSeconds(cadence) <= 0)
-      throw new RangeError("cooldownStepRamp could bring a cooldown to zero or below");
+    assertCooldownStaysPositive(cadence, "cooldownStepRamp");
   }
+}
+
+function assertCooldownStaysPositive(cadence: AttackCadence, rampName: string): void {
+  if (shortestCooldownSeconds(cadence) <= 0)
+    throw new RangeError(`${rampName} could bring a cooldown to zero or below`);
 }
 
 /** Validates a ring, spread or scatter, or a one-of and each of its entries. */
@@ -304,10 +311,7 @@ function validatePatternShape(pattern: AttackPattern): void {
     assertNonnegative(pattern.arcDegrees, "arcDegrees");
     if (pattern.arcDegrees >= 360)
       throw new RangeError("A spread's arcDegrees must be below 360 degrees");
-    if (pattern.aim === "fixed" && !Number.isFinite(pattern.fixedBearingDegrees))
-      throw new RangeError("fixedBearingDegrees must be finite");
-    if (pattern.aim === "front" && !Number.isFinite(pattern.offsetDegrees))
-      throw new RangeError("offsetDegrees must be finite");
+    assertAimFinite(pattern);
   } else {
     assertNonnegative(pattern.emitterRadiusTiles, "emitterRadiusTiles");
     const choices = pattern.offsetChoicesDegrees;
@@ -321,9 +325,17 @@ function validatePatternShape(pattern: AttackPattern): void {
       if (pattern.coneDegrees > 360)
         throw new RangeError("A scatter's coneDegrees must be at most 360 degrees");
     }
-    if (pattern.aim === "fixed" && !Number.isFinite(pattern.fixedBearingDegrees))
-      throw new RangeError("fixedBearingDegrees must be finite");
-    if (pattern.aim === "front" && !Number.isFinite(pattern.offsetDegrees))
-      throw new RangeError("offsetDegrees must be finite");
+    assertAimFinite(pattern);
   }
+}
+
+function assertAimFinite(pattern: {
+  aim: string;
+  fixedBearingDegrees?: number;
+  offsetDegrees?: number;
+}): void {
+  if (pattern.aim === "fixed" && !Number.isFinite(pattern.fixedBearingDegrees))
+    throw new RangeError("fixedBearingDegrees must be finite");
+  if (pattern.aim === "front" && !Number.isFinite(pattern.offsetDegrees))
+    throw new RangeError("offsetDegrees must be finite");
 }

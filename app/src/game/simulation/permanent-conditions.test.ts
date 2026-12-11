@@ -16,9 +16,8 @@ import {
 import { advanceSimulation, createSimulation } from "./simulation";
 import { regeneratePlayer } from "./health";
 import { SLOWED_SPEED_TILES_PER_SECOND } from "./conditions";
+import { IDLE_INPUT as idle, STEP_SECONDS as stepSeconds } from "./test-support";
 
-const idle = { north: false, south: false, east: false, west: false } as const;
-const stepSeconds = ENCOUNTER_CONFIG.simulation.fixedStepSeconds;
 
 // Every enemy is suppressed so only the condition rules are observed.
 const QUIET: EncounterConfig = {

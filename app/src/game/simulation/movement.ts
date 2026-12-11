@@ -1,26 +1,13 @@
-import type {
-  Arena,
-  EnemyState,
-  SimulationInput,
-  Vector2,
-} from "../models";
+import type { EnemyState, SimulationInput, Vector2 } from "../models";
 import type { EnemyArchetype, MovementSpec } from "../config/encounter/types";
 import { fullTurnRadians, nextUnitRandom } from "./state";
 import type { SimulationState } from "./state";
 import { activeMovement } from "./phase-queries";
 import { archetypeOf } from "../config/encounter/lookup";
-import { constrainBodyToArena, pursueBody } from "./geometry";
+import { constrainBodyToArena, distanceBetween, pointOnRing, pursueBody } from "./geometry";
 import { degreesToRadians } from "../config/encounter/build";
 import { effectiveInput, playerTravelTiles } from "./conditions";
 import { movementSpeedTilesPerSecond } from "../config/encounter/validate";
-
-export function constrainToArena(
-  positionTiles: Vector2,
-  verticesTiles: readonly Vector2[],
-  arena: Arena,
-): Vector2 {
-  return constrainBodyToArena(verticesTiles, positionTiles, arena);
-}
 
 /** Point-based travel toward a target: not body-aware, and a zero remaining
  * distance travels zero (the retired `chaseArenaCenter` inline block's exact
@@ -68,10 +55,7 @@ function advanceOrbitMovement(
     enemy.movementPhaseRadians = bearingRadians;
     return movePointToward(
       enemy.positionTiles,
-      {
-        x: arenaCenterTiles.x + Math.cos(bearingRadians) * movement.radiusTiles,
-        y: arenaCenterTiles.y + Math.sin(bearingRadians) * movement.radiusTiles,
-      },
+      pointOnRing(arenaCenterTiles, movement.radiusTiles, bearingRadians),
       movement.approachSpeedTilesPerSecond * stepSeconds,
     );
   }
@@ -81,14 +65,7 @@ function advanceOrbitMovement(
       : -movement.degreesPerSecond;
   enemy.movementPhaseRadians =
     bearingRadians + degreesToRadians(signedDegreesPerSecond) * stepSeconds;
-  return {
-    x:
-      arenaCenterTiles.x +
-      Math.cos(enemy.movementPhaseRadians) * movement.radiusTiles,
-    y:
-      arenaCenterTiles.y +
-      Math.sin(enemy.movementPhaseRadians) * movement.radiusTiles,
-  };
+  return pointOnRing(arenaCenterTiles, movement.radiusTiles, enemy.movementPhaseRadians);
 }
 
 /** Unit tangents of the four sides in perimeter order, clockwise on screen. */
@@ -227,10 +204,7 @@ function advanceChaseReturnMovement(
   const cycleStep = (ageSteps - leadInSteps) % cycleSteps;
   if (cycleStep < chaseSteps) {
     const playerTiles = state.player.positionTiles;
-    const distanceTiles = Math.hypot(
-      enemy.positionTiles.x - playerTiles.x,
-      enemy.positionTiles.y - playerTiles.y,
-    );
+    const distanceTiles = distanceBetween(enemy.positionTiles, playerTiles);
     if (!(distanceTiles < movement.chaseWithinTiles)) return enemy.positionTiles;
     return pursueBody(
       archetype.verticesTiles,
@@ -244,10 +218,7 @@ function advanceChaseReturnMovement(
   if (remainingReturnSteps <= 0) return enemy.positionTiles;
   if (remainingReturnSteps === 1) return { ...enemy.spawnHomeTiles };
   const home = enemy.spawnHomeTiles;
-  const remainingTiles = Math.hypot(
-    home.x - enemy.positionTiles.x,
-    home.y - enemy.positionTiles.y,
-  );
+  const remainingTiles = distanceBetween(home, enemy.positionTiles);
   return movePointToward(
     enemy.positionTiles,
     home,
@@ -272,10 +243,7 @@ function advanceWanderMovement(
 ): Vector2 {
   const arrived =
     enemy.wanderTargetTiles !== null &&
-    Math.hypot(
-      enemy.positionTiles.x - enemy.wanderTargetTiles.x,
-      enemy.positionTiles.y - enemy.wanderTargetTiles.y,
-    ) <= wanderArrivalToleranceTiles;
+    distanceBetween(enemy.positionTiles, enemy.wanderTargetTiles) <= wanderArrivalToleranceTiles;
   if (
     enemy.wanderTargetTiles === null ||
     arrived ||
@@ -283,10 +251,7 @@ function advanceWanderMovement(
   ) {
     const angleRadians = nextUnitRandom(state) * fullTurnRadians;
     const radiusTiles = nextUnitRandom(state) * movement.radiusTiles;
-    enemy.wanderTargetTiles = {
-      x: arenaCenterTiles.x + Math.cos(angleRadians) * radiusTiles,
-      y: arenaCenterTiles.y + Math.sin(angleRadians) * radiusTiles,
-    };
+    enemy.wanderTargetTiles = pointOnRing(arenaCenterTiles, radiusTiles, angleRadians);
     enemy.wanderRetargetAtSeconds =
       state.elapsedSeconds + movement.retargetSeconds;
   }
@@ -419,7 +384,8 @@ export function updateMovement(state: SimulationState, input: SimulationInput): 
   const unitY = directionY / directionScale;
   const directionLength = Math.hypot(unitX, unitY) || 1;
   const playerTravel = playerTravelTiles(state.player, stepSeconds);
-  state.player.positionTiles = constrainToArena(
+  state.player.positionTiles = constrainBodyToArena(
+    config.player.verticesTiles,
     {
       x:
         state.player.positionTiles.x +
@@ -428,16 +394,15 @@ export function updateMovement(state: SimulationState, input: SimulationInput): 
         state.player.positionTiles.y +
         (unitY / directionLength) * playerTravel,
     },
-    config.player.verticesTiles,
     config.arena,
   );
 
   for (const enemy of state.enemies) {
     const archetype = archetypeOf(config, enemy.archetypeId);
     const startTiles = enemy.positionTiles;
-    enemy.positionTiles = constrainToArena(
-      advanceEnemyMovement(state, enemy, archetype, stepSeconds),
+    enemy.positionTiles = constrainBodyToArena(
       archetype.verticesTiles,
+      advanceEnemyMovement(state, enemy, archetype, stepSeconds),
       config.arena,
     );
     // A square loop owns its heading: turns change it without displacement.
