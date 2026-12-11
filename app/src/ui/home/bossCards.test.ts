@@ -1,10 +1,15 @@
 import { expect, test } from "vitest";
-import { ENCOUNTER_LIST, encounterConfigOf } from "../../game/config/encounter";
+import {
+  DEFAULT_ENCOUNTER_ID,
+  ENCOUNTER_LIST,
+  encounterConfigOf,
+} from "../../game/config/encounter";
 import { BOSS_ACCENTS, bossCardsOf } from "./bossCards";
 
 test("one card per encounter, each with its own accent and its phase count", () => {
   const cards = bossCardsOf([]);
-  expect(cards.map((card) => card.id)).toEqual(ENCOUNTER_LIST.map((e) => e.id));
+  const others = ENCOUNTER_LIST.map((e) => e.id).filter((id) => id !== DEFAULT_ENCOUNTER_ID);
+  expect(cards.map((card) => card.id)).toEqual([DEFAULT_ENCOUNTER_ID, ...others]);
   for (const card of cards) {
     expect(card.accent).toBe(BOSS_ACCENTS[card.id]);
     expect(card.phaseCount).toBeGreaterThan(0);

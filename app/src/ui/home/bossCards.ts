@@ -1,4 +1,8 @@
-import { ENCOUNTER_LIST, encounterConfigOf } from "../../game/config/encounter";
+import {
+  DEFAULT_ENCOUNTER_ID,
+  ENCOUNTER_LIST,
+  encounterConfigOf,
+} from "../../game/config/encounter";
 import { retainedBestSeconds, type AttemptRecord } from "../../storage/attempts";
 import { ladderPhasesOf } from "../phaseLadderModel";
 
@@ -22,8 +26,12 @@ export const BOSS_ACCENTS: Readonly<Record<string, string>> = {
 };
 const FALLBACK_ACCENT = "#F2A91E";
 
+/** The default encounter leads the row, since it is the one selected on load; the rest keep their order. */
+const isDefault = (entry: { id: string }) => Number(entry.id === DEFAULT_ENCOUNTER_ID);
+
 export function bossCardsOf(records: readonly AttemptRecord[]): BossCard[] {
-  return ENCOUNTER_LIST.map(({ id, displayName }) => {
+  const ordered = [...ENCOUNTER_LIST].sort((a, b) => isDefault(b) - isDefault(a));
+  return ordered.map(({ id, displayName }) => {
     const config = encounterConfigOf(id);
     return {
       id,
