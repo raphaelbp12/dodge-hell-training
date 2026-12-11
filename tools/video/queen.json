@@ -8,6 +8,7 @@
   "playerAnchor": [520, 445],
   "healthText": [835, 25, 150, 33],
   "pixelsPerTile": 35.1,
+  "enemySprites": ["killer-bee-queen"],
   "spriteSets": [
     {
       "startSeconds": 340.833,

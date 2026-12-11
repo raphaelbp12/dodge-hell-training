@@ -35,6 +35,8 @@ class Config:
     info: VideoInfo
     # (start, end, sprite names): a person who watched the footage lists the sprites a phase can show.
     sprite_sets: tuple[tuple[float, float, tuple[str, ...]], ...] = ()
+    # Sprites of enemies, not bullets: they are followed apart from the bullets (plan V52 step 153.3).
+    enemy_sprites: tuple[str, ...] = ()
 
     def sprites_at(self, seconds: float) -> tuple[str, ...] | None:
         """The sprites to search for at this video time, or None for every sprite."""
@@ -122,6 +124,7 @@ def load_config(path: Path, probe=probe_video) -> Config:
             pixels_per_tile=scale,
             info=info,
             sprite_sets=_sprite_sets(data.get("spriteSets", [])),
+            enemy_sprites=tuple(data.get("enemySprites", [])),
         )
     except KeyError as missing:
         raise ConfigError(f"{missing.args[0]}: field is missing") from None

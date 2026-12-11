@@ -43,11 +43,30 @@ def sprite_name(file_name: str) -> str:
     return re.sub(r"^(eh-)?(queen-)?", "", stem)
 
 
-def _cell_size(art: np.ndarray, mask: np.ndarray) -> int:
-    """The greatest common divisor of every colour edge's position: the size of one native pixel."""
+# Greatest native-pixel size the outline-tolerant grid search tries, in image pixels.
+MAX_CELL_PX = 16
+# Share of colour edges that must sit on one grid line phase for a cell size to count.
+GRID_EDGE_SHARE = 0.6
+
+
+def _edges(art: np.ndarray, mask: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Positions of every colour edge along the columns and along the rows."""
     labels = np.where(mask, art.astype(np.int64) @ [1, 256, 65536], -1)
-    edges = np.concatenate([np.nonzero(np.diff(grid, axis=1))[1] + 1 for grid in (labels, labels.T)])
-    return math.gcd(*edges.tolist(), *mask.shape)
+    return tuple(np.nonzero(np.diff(grid, axis=1))[1] + 1 for grid in (labels, labels.T))
+
+
+def _grid(art: np.ndarray, mask: np.ndarray) -> tuple[int, int, int]:
+    """Native pixel size and the first cell's offset along rows and columns, in image pixels."""
+    by_column, by_row = _edges(art, mask)
+    cell = math.gcd(*by_column.tolist(), *by_row.tolist(), *mask.shape)
+    if cell > 1:
+        return cell, 0, 0
+    # Thin outlines put edges off the grid, so the gcd is 1: take the smallest size whose lines hold most edges.
+    for cell in range(2, MAX_CELL_PX + 1):
+        phases = [np.bincount(edges % cell, minlength=cell) for edges in (by_row, by_column)]
+        if sum(p.max() for p in phases) >= GRID_EDGE_SHARE * (len(by_row) + len(by_column)):
+            return cell, int(phases[0].argmax()), int(phases[1].argmax())
+    return 1, 0, 0
 
 
 def load_sprite(path: Path) -> Sprite:
@@ -64,11 +83,11 @@ def load_sprite(path: Path) -> Sprite:
     rows, columns = np.nonzero(mask)
     crop = slice(rows.min(), rows.max() + 1), slice(columns.min(), columns.max() + 1)
     art, mask = image[crop][..., :3], mask[crop]
-    cell = _cell_size(art, mask)
+    cell, top, left = _grid(art, mask)
     if cell == 1:
         return Sprite(sprite_name(path.name), art, mask, ROTATED_ART_UPSCALE)
-    middle = slice(cell // 2, None, cell)
-    return Sprite(sprite_name(path.name), art[middle, middle], mask[middle, middle], 1)
+    rows, columns = slice(top + cell // 2, None, cell), slice(left + cell // 2, None, cell)
+    return Sprite(sprite_name(path.name), art[rows, columns], mask[rows, columns], 1)
 
 
 def load_sprites(folder: Path) -> dict[str, Sprite]:
