@@ -30,7 +30,7 @@ from enemies import (MIN_ENEMY_SIGHTINGS, OWN_BODY_TILES, UNKNOWN_HIDDEN_FRAMES,
                      player_path)
 from pipeline import ROOT, follow, observe, observe_enemies, read_frames
 from tracks import Sighting
-from report import build_report, contact_sheet, render_summary, render_timeline
+from report import build_report, contact_sheet, render_summary, render_timeline, review_split
 from phases import attack_changes, colour_changes, match_boundaries, propose_phases, stalls
 from score import TOLERANCE_FRAMES, answer_key, describe, score
 from volleys import MIN_SIGHTINGS, find_volleys
@@ -262,16 +262,19 @@ def run_report(config_path: Path, config: Config, first, last, detections, poses
     shooters = [(None if i is None or i >= len(seen) else i, doubt) for i, doubt in shooters]
     source = {"video": config.video.name, "sourceUrl": config.source_url, "frameRate": rate,
               "pixelsPerTile": config.pixels_per_tile}
-    data = build_report(source, phases, kept, seen, player, reports, shooters, attacks, strangers, rate)
+    data = build_report(source, phases, kept, seen, player, reports, shooters, attacks, strangers, rate, config.enemy_sprites[0] if config.enemy_sprites else None)
+    capacity = (REVIEW_SIZE[0] // 80) * (REVIEW_SIZE[1] // 94)  # report.TILE, TILE + LABEL
+    # Unknown groups and the earliest low-confidence volleys share the sheet; see review_split.
+    unknown = [(u, e) for u, e in zip(data["unknowns"], strangers)]
+    uncertain = [v for v in data["volleys"] if v["confidence"] == "low"]
+    unknown, uncertain = review_split(unknown, uncertain, capacity)
     crops = [(u["id"], crop_at(config, poses, first, e.frames[len(e.frames) // 2], e.points[len(e.frames) // 2]))
-             for u, e in zip(data["unknowns"], strangers)]
-    # Then the least certain volleys, the lowest-scoring first is not measured; the earliest low-confidence ones stand in.
-    crops += [(v["id"], crop_at(config, poses, first, round(v["timeSeconds"] * rate), v["origin"]))
-              for v in data["volleys"] if v["confidence"] == "low"][:max(0, 112 - len(crops))]
+             for u, e in unknown]
+    crops += [(v["id"], crop_at(config, poses, first, round(v["timeSeconds"] * rate), v["origin"])) for v in uncertain]
     sheet, shown = contact_sheet(crops, REVIEW_SIZE)
     cv2.imwrite(str(out / "review.png"), sheet)
     (out / "fight.json").write_text(json.dumps(data), encoding="utf-8")
-    text = render_summary(data, review=(shown, len(crops)))
+    text = render_summary(data, review=(shown, len(data["unknowns"]) + sum(v["confidence"] == "low" for v in data["volleys"])))
     (out / "summary.md").write_text(text, encoding="utf-8")
     (out / "timeline.html").write_text(render_timeline(data), encoding="utf-8")
     print(f"{len(data['volleys'])} volleys, {len(attacks)} attacks, {len(data['entities'])} entities, "

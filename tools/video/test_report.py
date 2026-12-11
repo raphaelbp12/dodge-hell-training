@@ -7,7 +7,7 @@ from attacks import Attack, Bullet, VolleyReport
 from enemies import Enemy
 from health import Reading
 from phases import Phase
-from report import build_report, contact_sheet, escape, render_summary
+from report import build_report, contact_sheet, escape, render_summary, review_split
 
 SOURCE = {"video": "queen.mp4", "sourceUrl": None, "frameRate": 30.0, "pixelsPerTile": 35.0}
 
@@ -16,11 +16,11 @@ def volley(frame, bullets=(), reasons=()):
     return VolleyReport("ball", frame, (1.0, 2.0), list(bullets), 3, True, 120.0, list(reasons))
 
 
-def make(volleys, attacks=(), strangers=(), enemies=(), phases=None, shooters=None):
+def make(volleys, attacks=(), strangers=(), enemies=(), phases=None, shooters=None, boss=None):
     phases = phases or [Phase(10.0, 40.0, ["attacks change"], "low")]
     shooters = shooters or [(None, [])] * len(volleys)
     return build_report(SOURCE, phases, [(11.0, Reading(900, 1000, True))], list(enemies), [(300, 1.0, 2.0)],
-                        volleys, shooters, list(attacks), list(strangers), 30.0)
+                        volleys, shooters, list(attacks), list(strangers), 30.0, boss)
 
 
 class ReportTest(unittest.TestCase):
@@ -42,7 +42,7 @@ class ReportTest(unittest.TestCase):
         a, b = volley(300), volley(330)
         enemy = Enemy("killer-bee-queen", [300, 330], [(1.0, 2.0), (1.0, 2.0)])
         attack = Attack("ball", 3, 1.0, None, [a, b], [])
-        report = make([a, b], [attack], enemies=[enemy], shooters=[(0, []), (0, [])])
+        report = make([a, b], [attack], enemies=[enemy], shooters=[(0, []), (0, [])], boss="killer-bee-queen")
         self.assertEqual(report["attacks"][0]["volleyIds"], ["v0", "v1"])
         self.assertEqual(report["volleys"][0]["shooterId"], "e0")
         self.assertEqual(report["entities"][0]["kind"], "boss")
@@ -58,6 +58,27 @@ class ReportTest(unittest.TestCase):
         text = render_summary(report, 5000, (0, 0))
         self.assertLessEqual(len(text), 5000)
         self.assertRegex(text, r"\d+ more low-confidence entries left out; fight.json has them all")
+
+    def test_a_long_per_phase_part_is_shortened_without_cutting_sections(self):
+        vs = [volley(300 + i) for i in range(300)]
+        attacks = [Attack("ball", 3, 1.0, None, [v], []) for v in vs]
+        text = render_summary(make(vs, attacks), 3000, (0, 0))
+        self.assertLessEqual(len(text), 3000)
+        self.assertRegex(text, r"\d+ more attack lines left out; fight.json has them all")
+        for heading in ("## Low-confidence results", "## Unknown objects", "## What one video cannot show"):
+            self.assertIn(heading, text)
+        self.assertTrue(text.endswith("\n") and "(cut" not in text)
+
+    def test_the_boss_comes_from_the_configuration(self):
+        e = Enemy("other-boss", [300], [(0.0, 0.0)])
+        self.assertEqual(make([volley(300)], enemies=[e], boss="other-boss")["entities"][0]["kind"], "boss")
+        self.assertEqual(make([volley(300)], enemies=[e], boss="killer-bee-queen")["entities"][0]["kind"], "minion")
+
+    def test_the_review_sheet_holds_unknown_groups_and_least_certain_results(self):
+        unknown, uncertain = review_split(list(range(188)), list(range(300)), 112)
+        self.assertEqual(len(unknown) + len(uncertain), 112)
+        self.assertTrue(unknown and uncertain)
+        self.assertEqual(review_split([1], [2, 3], 112), ([1], [2, 3]))
 
     def test_text_from_names_is_escaped(self):
         self.assertEqual(escape("a|b\n*c*"), "a\\|b \\*c\\*")
