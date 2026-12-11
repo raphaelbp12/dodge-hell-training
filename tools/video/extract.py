@@ -92,13 +92,17 @@ def to_arena(poses, first, detections, family=None):
 
 
 def crop_at(config: Config, poses, first, number: int, point):
-    """The video frame `number`, cropped around the arena point."""
+    """The video frame `number`, cropped around the arena point, with a small magenta cross on the point:
+    a crop holds several objects, and the person naming it must know which one is meant."""
     matrix = poses[number - first].matrix
     x, y = np.linalg.solve(matrix[:, :2], np.array(point) - matrix[:, 2])
     half = round(2 * config.pixels_per_tile)
     _, image = next(read_frames(config.video, number, number))
     x, y = int(x), int(y)
-    return image[max(0, y - half) : y + half, max(0, x - half) : x + half]
+    top, left = max(0, y - half), max(0, x - half)
+    crop = np.ascontiguousarray(image[top : y + half, left : x + half])
+    cv2.drawMarker(crop, (x - left, y - top), (255, 0, 255), cv2.MARKER_TILTED_CROSS, round(0.4 * config.pixels_per_tile), 1)
+    return crop
 
 
 def write_closeup(config: Config, poses, first, enemy, index: int) -> Path:
