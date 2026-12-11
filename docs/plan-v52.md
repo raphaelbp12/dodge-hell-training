@@ -59,6 +59,7 @@ These defaults were shown to the user, who did not object:
 The user decided these after the first draft, which had proposed saved pages:
 
 - **DC-V52-6. Claude in Chrome.** An agent reads RealmEye pages through the official Claude in Chrome extension, in the user's own browser. It is used only to find enemy names and image addresses, a few pages per fight; the images are then downloaded with `curl`.
+- **DC-V52-15. One phase at a time (2026-12-11).** The tool is run and reviewed on one phase at a time, not the whole fight. This narrows DC-V52-3: the whole-fight run of step 153.4 stays as a record, but no later step needs one. The user also stated that the Killer Bee Queen dies at 512.333 s, after which only minions remain, so the `killer-bee-queen` tracks at about 525-563 s are minions matched against the Queen's image.
 - **DC-V52-14. Own worktree.** Every phase is implemented in a git worktree separate from the main checkout. Git does not copy ignored files into a worktree, so the video and sprites are copied into its `tools/video/local/` by hand.
 
 ## Proof Target
@@ -155,7 +156,7 @@ Review gates:
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
 | 152 | Detection Proof On Queen Phase 3 | complete | none |
-| 153 | Full Fight Extraction | blocked (153.3) | 152 passed |
+| 153 | Full Fight Extraction | complete | 152 passed |
 | 154 | Report And Timeline | complete | 153 |
 
 ## Phase 152: Detection Proof On Queen Phase 3
@@ -170,11 +171,13 @@ Outcome: the proof passed with 88 of 92 events found (95.7%) and 1 false volley 
 
 ## Phase 153: Full Fight Extraction
 
-Status: blocked on step 153.3. Dependencies: phase 152 passed. Adds geometry, enemies, the player, health and phase changes over the whole fight. [Phase 153 prompt](plan/phase-153.md).
+Status: complete. Dependencies: phase 152 passed. Adds geometry, enemies, the player, health and phase changes over the whole fight. [Phase 153 record](plan-archive/phase-153.md).
 
-- 153.1 Volley Geometry And Attacks - complete. Attacks are grouped with arms, interval and rotation; the blue spirals and bee bursts are not resolved on phase 3.
+Outcome: after the user's review of phase 3, every attack there matches the study or the user's own count; the red spiral (about 28 deg/s, not 40) and the yellow ring (9 arms, not 8) correct the study and are recorded in D73. The proof score is 88 found and 1 false. The tool is reviewed one phase at a time (DC-V52-15).
+
+- 153.1 Volley Geometry And Attacks - complete. Attacks are grouped with arms, bullets per arm, interval and rotation; overlapping spirals of one sprite are fitted together.
 - 153.2 Enemy Images From RealmEye - complete. Only the Queen has an image; every minion stays `unknown`.
-- 153.3 Enemy And Player Paths - blocked. False Queen tracks at about 525-563 s leave the arena in the path review image; removing them needs tuning outside phase 3, a user decision. The 188 `unknown` enemies are listed only in the local run log.
+- 153.3 Enemy And Player Paths - complete. In phase 3 the Queen's and the player's paths stay inside the arena; the whole fight's false Queen tracks after 525 s are minions, because the Queen dies at 512.333 s.
 - 153.4 Boss Health And Phase Changes - complete. The whole fight ran in 11,332 s; volleys found per untuned study phase range from 10% to 90%, and 12 of 14 boundaries have a proposed change within 5 s.
 
 ## Phase 154: Report And Timeline

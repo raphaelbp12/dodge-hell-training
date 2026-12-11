@@ -277,8 +277,9 @@ def run_report(config_path: Path, config: Config, first, last, detections, poses
     cv2.imwrite(str(out / "review.png"), sheet)
     (out / "fight.json").write_text(json.dumps(data), encoding="utf-8")
     text = render_summary(data, review=(shown, len(data["unknowns"]) + sum(v["confidence"] == "low" for v in data["volleys"])))
-    (out / "summary.md").write_text(text, encoding="utf-8")
-    (out / "timeline.html").write_text(render_timeline(data), encoding="utf-8")
+    # "\n" endings on every system, so the summary's size on disk is the size its limit checks.
+    (out / "summary.md").write_text(text, encoding="utf-8", newline="\n")
+    (out / "timeline.html").write_text(render_timeline(data), encoding="utf-8", newline="\n")
     print(f"{len(data['volleys'])} volleys, {len(attacks)} attacks, {len(data['entities'])} entities, "
           f"{len(data['unknowns'])} unknown; summary {len(text)} characters; written to {out}")
     return 0
