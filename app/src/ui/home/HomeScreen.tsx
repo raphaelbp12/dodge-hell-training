@@ -2,6 +2,8 @@ import type { ChangeEvent, CSSProperties, RefObject } from "react";
 import type { EncounterConfig } from "../../game/config/encounter";
 import type { DrillSelection } from "../../game/models";
 import type { HistorySnapshot } from "../../storage/attempts";
+import type { EarnedMedal } from "../../storage/achievements";
+import { MedalCase } from "../achievements/MedalCase";
 import { ArenaPlate } from "../ArenaPlate";
 import { Changelog } from "../Changelog";
 import { DiscordCard } from "../DiscordCard";
@@ -23,6 +25,7 @@ type Props = Readonly<{
   shownPhaseIndex: number;
   drill: DrillSelection | null;
   historySnapshot: HistorySnapshot;
+  earnedMedals: readonly EarnedMedal[];
   rulesVersion: string;
   replayError: string | null;
   startButton: RefObject<HTMLButtonElement | null>;
@@ -126,6 +129,14 @@ export function HomeScreen(props: Props) {
           <p className={styles.panelKicker}>Hall of records</p>
           <h2 id="record-title">Practice record</h2>
           <History snapshot={props.historySnapshot} rulesVersion={props.rulesVersion} />
+        </section>
+        <section
+          className={`${styles.panel} ${styles.medalPanel}`}
+          aria-labelledby="medal-title"
+        >
+          <p className={styles.panelKicker}>Trophies of the hive</p>
+          <h2 id="medal-title">Medal case</h2>
+          <MedalCase earned={props.earnedMedals} />
         </section>
       </div>
       <div className={styles.quiet}>

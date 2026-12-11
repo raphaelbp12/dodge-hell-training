@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { EncounterHandle } from "./game/phaser/encounter";
 import {
   DEBUG_TUNABLE_ENCOUNTER_ID,
@@ -7,7 +7,7 @@ import {
   encounterConfigOf,
 } from "./game/config/encounter";
 import { ladderPhasesOf } from "./ui/phaseLadderModel";
-import { AttemptHistory } from "./storage/attempts";
+import { AttemptHistory, type HistorySnapshot } from "./storage/attempts";
 import styles from "./App.module.css";
 import { ZoomPreference } from "./storage/zoom";
 import { parseDrillFromLocation } from "./game/config/drill";
@@ -22,6 +22,8 @@ import { readReplayFile } from "./ui/readReplayFile";
 import type { ReplayFile } from "./game/replay/replay";
 import { HomeScreen } from "./ui/home/HomeScreen";
 import { TitleLogo } from "./ui/home/TitleLogo";
+import { MedalToast } from "./ui/achievements/MedalToast";
+import { useMedals } from "./ui/achievements/useMedals";
 
 /**
  * K14: `?encounter=<id>` links a specific encounter; an unknown id is ignored
@@ -40,6 +42,16 @@ export default function App() {
   );
   const [historySnapshot, setHistorySnapshot] = useState(() =>
     history.snapshot(),
+  );
+  const medals = useMedals(historySnapshot.records);
+  const recordMedals = medals.record;
+  // Stable, because the fight screen's runtime effect depends on it.
+  const onHistoryChange = useCallback(
+    (snapshot: HistorySnapshot) => {
+      setHistorySnapshot(snapshot);
+      recordMedals(snapshot.records);
+    },
+    [recordMedals],
   );
   const [launched, setLaunched] = useState(false);
   /** The file being played back; null for a live attempt (D-46-6). */
@@ -153,7 +165,7 @@ export default function App() {
               }}
               history={history}
               historySnapshot={historySnapshot}
-              onHistoryChange={setHistorySnapshot}
+              onHistoryChange={onHistoryChange}
               encounterHandle={encounterHandle}
               config={selectedConfig}
               displayName={selectedEncounter.displayName}
@@ -173,6 +185,7 @@ export default function App() {
                 shownPhaseIndex={shownPhaseIndex}
                 drill={drill}
                 historySnapshot={historySnapshot}
+                earnedMedals={medals.earned}
                 rulesVersion={rulesVersion}
                 replayError={replayError}
                 startButton={startButton}
@@ -226,6 +239,7 @@ export default function App() {
           />
         )}
       </div>
+      <MedalToast id={medals.toast} onDone={medals.dismiss} />
     </main>
   );
 }
