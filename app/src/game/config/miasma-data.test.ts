@@ -210,6 +210,6 @@ test("the bodies are the sheet's placeholders", () => {
 test("the rules fingerprint gains miasma and keeps the other encounters' versions", () => {
   expect(fingerprint.miasma.rulesVersion).toBe("miasma-paladin-v2");
   expect(fingerprint.loom.rulesVersion).toBe("loom-paladin-v1");
-  expect(fingerprint["killer-bee-queen"].rulesVersion).toBe("killer-bee-queen-nest-paladin-v20");
+  expect(fingerprint["killer-bee-queen"].rulesVersion).toBe("killer-bee-queen-nest-paladin-v21");
   expect(fingerprint["crystal-worm"].rulesVersion).toBe("crystal-worm-child-solo-paladin-v3");
 });

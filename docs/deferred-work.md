@@ -249,6 +249,8 @@ Rules for this register:
 
 ### D25 - Re-Tag And Retune The Killer Bee Queen's Phase-3 Bee Shot
 
+**Status.** The burst's shape question is applied by plan V53 (D-53-4): a ring of 4 arms of 3 shots over 16 degrees. Rotation and cooldown stay as authored (D-53-5). The entry stays as the record.
+
 **What.** Re-tag phase 3's `bee-shot` with the burst-capable tagger from plan V13, then decide whether `bee-shot-burst-occasional` should change its `shotsPerBurst`, `shotIntervalSeconds`, cooldown or `clockwiseDegreesPerSecond`, with a new rules version if it does.
 
 **Why deferred.** Plan V13's Z34 keeps that plan to tooling. A retune should rest on the new evidence, which cannot exist until the tool ships, and gameplay changes should not be mixed with tooling.
@@ -720,6 +722,8 @@ Rules for this register:
 **Fidelity gap this leaves.** None to gameplay. Extraction errors stay in the report, and moving a measured value into the game remains manual.
 
 ### D73 - Apply Plan V52's Phase-3 Footage Measurements To The Killer Bee Queen
+
+**Status.** Applied by plan V53 (rules version `killer-bee-queen-nest-paladin-v21`) for the four phase-3 findings: white bomb timing (new `white-bomb-v3`, 1.6 s and 4.5 tiles), bee burst shape, red spiral 28 deg/s and yellow ring 9 arms. Remaining: the other phases' measurements and the roughly 5% bullet-speed gap, which no plan has applied.
 
 **What.** Change the Queen's game data to match what plan V52's video tool and the user measured in phase 3 of the recorded fight (video `TFclwuPtC94`, 340.833-358.833 s), with a new rules version and a rules-fingerprint update:
 
