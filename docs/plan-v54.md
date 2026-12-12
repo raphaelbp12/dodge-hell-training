@@ -209,20 +209,20 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 156 | Survive Goal And Difficulty Transform | pending | none |
+| 156 | Survive Goal And Difficulty Transform | complete | none |
 | 157 | Playlists And The Run Model | pending | 156 |
 | 158 | Challenge Screen | pending | 157 |
 | 159 | Challenge Acceptance And Handoff | pending | 158 |
 
 ## Phase 156: Survive Goal And Difficulty Transform
 
-Status: pending. Dependencies: none. [Phase 156 prompt](plan/phase-156.md).
+Status: complete. Dependencies: none. [Phase 156 prompt](plan/phase-156.md).
 
 - 156.1 Survive Goal In The Simulation - complete. Dependencies: none.
 - 156.2 Difficulty Data, Validation And Version - complete. Dependencies: none.
 - 156.3 Difficulty Transform: Damage, Health And Cooldown Fire Rate - complete. Dependencies: 156.2.
 - 156.4 Difficulty Transform: Marked Attacks - complete. Dependencies: 156.3.
-- 156.5 Every Difficulty Inside The Bounds - pending. Dependencies: 156.1, 156.4.
+- 156.5 Every Difficulty Inside The Bounds - complete. Dependencies: 156.1, 156.4.
 
 ## Phase 157: Playlists And The Run Model
 
