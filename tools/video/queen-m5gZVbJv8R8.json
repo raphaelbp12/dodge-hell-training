@@ -1,0 +1,26 @@
+{
+  "video": "local/videos/queen-m5gZVbJv8R8.mp4",
+  "sourceUrl": "https://www.youtube.com/watch?v=m5gZVbJv8R8",
+  "encounter": "killer-bee-queen",
+  "sprites": "local/sprites/queen",
+  "startSeconds": 227.167,
+  "endSeconds": 242.667,
+  "playArea": [0, 0, 1460, 1080],
+  "ignoreAreas": [[100, 0, 425, 165], [1150, 0, 310, 130], [1385, 148, 75, 75], [100, 970, 460, 110]],
+  "playerAnchor": [780, 518],
+  "healthText": [1165, 42, 180, 40],
+  "pixelsPerTile": 58.4,
+  "enemySprites": ["killer-bee-queen", "red-killer-bee", "blue-killer-bee", "yellow-killer-bee", "small-worker-bee"],
+  "spriteSets": [
+    {
+      "startSeconds": 227.167,
+      "endSeconds": 234.6,
+      "sprites": ["blue-ball", "red-ball", "yellow-ball", "white-bomb", "bee-shot", "red-glaive"]
+    },
+    {
+      "startSeconds": 234.601,
+      "endSeconds": 242.667,
+      "sprites": ["red-glaive", "blue-glaive", "yellow-glaive"]
+    }
+  ]
+}

@@ -96,6 +96,7 @@ It composes every stage (detection, camera, tracks, volleys, attacks, enemies, p
 | --- | --- |
 | `fight.json` | The full data: phases, health, entities and their paths, volleys, attacks and unknown groups. A value the footage does not show is `null`. |
 | `summary.md` | At most 20,000 characters: each phase with its time range, health range, enemies and one line per attack (sprite, shooter, arms, interval, rotation, speed, lifetime, confidence), then low-confidence results with their video time, the unknown objects and what one video cannot show. A long fight shortens the low-confidence list first and says how many entries were left out. |
+| `unknowns/` | One close-up per unknown group, enlarged 4x, with a magenta cross on the object, for a person to name. Rewritten on every run of the range |
 | `review.png` | One sheet of at most 1280 x 720: a labelled crop of each unknown group, then of the least certain volleys. |
 
 **An agent reads only `summary.md` and `review.png`.** It never opens video frames, the cache or the whole `fight.json`; it queries `fight.json` for single values.
@@ -162,6 +163,8 @@ Check each of these on a new video before trusting its results:
 | `BOMB_AREA_TILES`, `BOMB_WIDTH_TILES`, `BOMB_LENGTH_TILES`, `BOMB_PURE_SHARE` | `detect.py` | White bomb trails and bee wings; red and blue bombs were never seen |
 | `VOID_CHANNEL` | `camera.py` | The black void beside this arena's walls |
 | The volley rules | `volleys.py` | Phase 3's patterns: rings, spirals, bee bursts, glaive waves and bomb throws |
+| `COLOUR_SPRITES`, `BLUE_MAX_RED_OVER_GREEN`, `COLOUR_CLOSE_PX`, `COLOUR_PIXELS`, `COLOUR_MERGE_PX` | `detect.py` | Phase 4's blue and red glaives, which compression breaks into scattered squares of their colour; found by colour on moving pixels, not by shape |
+| `COLOUR_PROVEN_PATHS`, `COLOUR_SAME_VOLLEY_FRAMES`, `COLOUR_SPAWN_FRAMES`, `COLOUR_SHOOTER_PATHS` | `volleys.py` | Phase 4's glaive waves: three colours fire together, so a colour's wave is timed by its distance from another colour's known shooter |
 
 ### Lessons from phase 152
 
@@ -175,7 +178,8 @@ Check each of these on a new video before trusting its results:
 
 ## Known limits
 
-- Measured bullet speeds are about 5% below the game's catalog for every sprite. The cause is not known.
+- Measured speeds in the first Queen video are 5.4% low. Its `pixelsPerTile` of 35.1 was fitted from balls, but the floor repeats every 33.31 px; multiply its speeds and distances by 1.054 to get tiles. The scale is not corrected in `queen.json` because detection was tuned at 35.1: at 33.31, phase 4 dropped from 17 to 15 of 20 found, with 5 false. The second Queen video's 58.4 px/tile was measured from the floor, so its speeds need no correction.
+- Phase 4's dense glaive waves score 17 of 20 study events; the other 3 are study tags of balls at 358.833 s that the footage does not show. The 5 glaives inside one fan merge into one band about 40 degrees wide, so their spacing is not measured. The Queen's red damage numbers are marked as red glaives, because near her they have the same colour.
 - A ball more than half covered by another scores below the limit in that frame; tracking spans short gaps.
 - A bomb trail mixed with bee wings, or faint at the end of its throw, can be missed in single frames.
 - Without a `spriteSets` entry, small stinger sprites match parts of the boss and of the player's pet.
