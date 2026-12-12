@@ -216,7 +216,7 @@ Review gates:
 
 ## Phase 156: Survive Goal And Difficulty Transform
 
-Status: complete. Dependencies: none. [Phase 156 prompt](plan/phase-156.md).
+Status: complete. Dependencies: none. [Phase 156 record](plan-archive/phase-156.md).
 
 - 156.1 Survive Goal In The Simulation - complete. Dependencies: none.
 - 156.2 Difficulty Data, Validation And Version - complete. Dependencies: none.
@@ -224,9 +224,11 @@ Status: complete. Dependencies: none. [Phase 156 prompt](plan/phase-156.md).
 - 156.4 Difficulty Transform: Marked Attacks - complete. Dependencies: 156.3.
 - 156.5 Every Difficulty Inside The Bounds - complete. Dependencies: 156.1, 156.4.
 
+Outcome: a survive goal, a validated difficulty data file and a pure transform that scales damage, health, fire rate and marked attacks exist, and all eighteen encounter and difficulty combinations build and run inside their live bounds.
+
 ## Phase 157: Playlists And The Run Model
 
-Status: complete. Dependencies: 156. [Phase 157 prompt](plan/phase-157.md).
+Status: complete. Dependencies: 156. [Phase 157 record](plan-archive/phase-157.md).
 
 - 157.1 Playlist Data And Validation - complete. Dependencies: 156.2.
 - 157.2 Challenge Entry Configuration And Rules Identity - complete. Dependencies: 157.1, 156.5.
@@ -237,7 +239,7 @@ Outcome: three validated bundled playlists, a pure entry resolver with challenge
 
 ## Phase 158: Challenge Screen
 
-Status: complete. Dependencies: 157. [Phase 158 prompt](plan/phase-158.md).
+Status: complete. Dependencies: 157. [Phase 158 record](plan-archive/phase-158.md).
 
 - 158.1 Mode Switch And Playlist Screen - complete. Dependencies: 157.1, 157.4.
 - 158.2 Playing A Run - complete. Dependencies: 158.1, 157.2, 157.3.
@@ -247,7 +249,9 @@ Outcome: a Training / Challenge switch opens a playlist screen, and a run plays 
 
 ## Phase 159: Challenge Acceptance And Handoff
 
-Status: complete. Dependencies: 158. [Phase 159 prompt](plan/phase-159.md).
+Status: complete. Dependencies: 158. [Phase 159 record](plan-archive/phase-159.md).
 
 - 159.1 Browser Acceptance - complete. Dependencies: 158.3.
 - 159.2 Documentation And Register Handoff - complete. Dependencies: 159.1. No placeholder was lowered by step 156.5; every value stays as in the Placeholder Values table.
+
+Outcome: a browser spec covers the Challenge screen end to end, and the mechanics document, the deferred register and the plan index record the Challenge mode.

@@ -280,15 +280,13 @@ class EncounterScene extends Phaser.Scene {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     this.hitAudio.unlock();
     if (event.code === "KeyR" || event.code === "Escape") {
-      if (
-        event.code === "Escape" &&
-        !["playing", "paused"].includes(this.session.phase)
-      )
+      if (event.code === "Escape" && !["playing", "paused"].includes(this.session.phase))
         return;
       event.preventDefault();
       if (event.repeat || this.heldControls.has(event.code)) return;
       this.heldControls.add(event.code);
-      if (event.code === "KeyR") { if (!this.controlsOpen) this.onRetryRequest(); } else if (this.session.phase === "paused") this.resume();
+      if (event.code === "KeyR") this.onRetryRequest();
+      else if (this.session.phase === "paused") this.resume();
       else this.pauseForFocus();
       return;
     }

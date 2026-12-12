@@ -149,6 +149,16 @@ test("a death ends the run, offers only a new run, and the best result survives 
   await finishCountdown(page, false);
   await expect(page.getByLabel("Challenge entry")).toHaveText(entryLine(0, easy));
 
+  // Leaving the new run abandons it; the playlist screen already shows the failed run's best result.
+  await page.getByRole("button", { name: "Training", exact: true }).click();
+  await page.getByRole("button", { name: "Challenge", exact: true }).click();
+  await expect(page.getByRole("region", { name: easy.displayName, exact: true })).toContainText(
+    `Best: 1 of ${easy.entries.length} entries`,
+  );
+  await page.getByRole("region", { name: easy.displayName, exact: true }).getByRole("button", { name: "Start", exact: true }).click();
+  await finishCountdown(page, false);
+  await expect(page.getByLabel("Challenge entry")).toHaveText(entryLine(0, easy));
+
   // Reloading during a run abandons it and opens Training.
   await page.reload();
   await expect(page.getByRole("button", { name: "Training", exact: true })).toHaveAttribute("aria-pressed", "true");

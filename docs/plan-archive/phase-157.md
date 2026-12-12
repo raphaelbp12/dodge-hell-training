@@ -101,5 +101,5 @@ Run progress is never written here: only the best result (DC-V54-18).
 **Execution and verification**
 
 - Changed: new `app/src/storage/challenge.ts` (`ChallengeBestStore`, `CHALLENGE_STORAGE_KEY`, `CHALLENGE_SCHEMA_VERSION`) and `challenge.test.ts` (17 tests). The store reads once at construction and keeps the snapshot in memory, so a throwing storage degrades to a memory-only best. `persistence-contract.test.ts` does not enumerate storage keys, so it is unchanged.
-- Checks: `challenge.test.ts` and the storage suites pass; written before the module existed. `npx tsc -b` and `npm run lint` clean. `npm run verify` and `npm run test:mutation:diff` were not run (not allowed in this session); the orchestrator and the `verifier` run them for the phase.
-- Acceptance: met apart from the phase-level `npm run verify` and the mutation run, which are pending.
+- Checks: `challenge.test.ts` and the storage suites pass; written before the module existed. `npx tsc -b` and `npm run lint` clean. The orchestrator then ran `npm run verify` and `npm run test:mutation:diff` for the phase: both passed, with a 100% mutation score and no survivors.
+- Acceptance: met.
