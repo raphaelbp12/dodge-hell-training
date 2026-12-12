@@ -70,7 +70,7 @@ test("every Killer Bee Queen projectile names an appearance, and the Crystal Wor
   const queenIds = Object.keys(AUTHORED_PROJECTILES).filter(
     (id) => id !== "crystal-worm-child-shard" && !id.startsWith("loom-") && !id.startsWith("miasma-") && !id.startsWith("patience-") && !id.startsWith("celestial-"),
   );
-  expect(queenIds).toHaveLength(44);
+  expect(queenIds).toHaveLength(45);
   for (const id of queenIds) {
     expect(AUTHORED_PROJECTILES[id]!.appearance).toBeDefined();
     expect(AUTHORED_PROJECTILES[id]!.body).toBeUndefined();
@@ -127,6 +127,7 @@ const EXPECTED_APPEARANCE_BY_PROJECTILE: Readonly<Record<string, string>> = {
   "red-bomb-v2": "red-bomb",
   "white-bomb-v1": "white-bomb",
   "white-bomb-v2": "white-bomb",
+  "white-bomb-v3": "white-bomb",
   "blue-bomb": "blue-bomb",
 };
 

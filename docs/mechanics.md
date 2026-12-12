@@ -933,6 +933,8 @@ Plan V40 (phases 122-125) added the mechanics the Loom encounter needs. Every va
 - **No boss, no win.** The core has no health (DC-V40-17) and there is no win state (DC-V40-18); a run ends only when the player dies, and the results record the survival time and show no boss health bar.
 - **Rules identity.** Loom is `loom-paladin-v1`. The `rectangle` shape changed the Crystal Worm and Killer Bee Queen hashes, so they became `crystal-worm-child-solo-paladin-v3` and `killer-bee-queen-nest-paladin-v20` (DC-V40-22).
 
+**Plan V53 (phase 155): `killer-bee-queen-nest-paladin-v21`.** Applies the phase-3 findings of plan V52 to the Queen: a new `white-bomb-v3` (1.6 s, 4.5 tiles) used only by `white-bomb-compass-ring` (`white-bomb-v1` and `white-bomb-v2` unchanged); `bee-shot-burst-occasional` is a ring of 4 arms of 3 shots over 16 degrees (8 degrees between shots); `red-ball-spiral-cw` turns 28 deg/s; `yellow-ball-ring-frequent` has 9 arms. The rules fingerprint changed with it. **This breaks comparison with v20 runs**, which are kept and shown as other rules.
+
 ## The Miasma Encounter (Plan V45)
 
 Plan V45 (phases 134-136) added Miasma as a fourth encounter beside the Queen, the Worm and Loom, which stay unchanged. Every value comes from [the Miasma value sheet](miasma-encounter.md) (version 1). Timings are steps / 60 s and distances are 64 px = 1 tile, an approved assumption and not a measured claim. Angles use the application convention (0 east, 90 south, y south).

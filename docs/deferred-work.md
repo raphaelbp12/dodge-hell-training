@@ -249,6 +249,8 @@ Rules for this register:
 
 ### D25 - Re-Tag And Retune The Killer Bee Queen's Phase-3 Bee Shot
 
+**Status.** The burst's shape question is applied by plan V53 (D-53-4): a ring of 4 arms of 3 shots over 16 degrees. Rotation and cooldown stay as authored (D-53-5). The entry stays as the record.
+
 **What.** Re-tag phase 3's `bee-shot` with the burst-capable tagger from plan V13, then decide whether `bee-shot-burst-occasional` should change its `shotsPerBurst`, `shotIntervalSeconds`, cooldown or `clockwiseDegreesPerSecond`, with a new rules version if it does.
 
 **Why deferred.** Plan V13's Z34 keeps that plan to tooling. A retune should rest on the new evidence, which cannot exist until the tool ships, and gameplay changes should not be mixed with tooling.
@@ -721,6 +723,8 @@ Rules for this register:
 
 ### D73 - Apply Plan V52's Phase-3 Footage Measurements To The Killer Bee Queen
 
+**Status.** Applied by plan V53 (rules version `killer-bee-queen-nest-paladin-v21`) for the four phase-3 findings: white bomb timing (new `white-bomb-v3`, 1.6 s and 4.5 tiles), bee burst shape, red spiral 28 deg/s and yellow ring 9 arms. Remaining: the other phases' measurements and the roughly 5% bullet-speed gap, which no plan has applied.
+
 **What.** Change the Queen's game data to match what plan V52's video tool and the user measured in phase 3 of the recorded fight (video `TFclwuPtC94`, 340.833-358.833 s), with a new rules version and a rules-fingerprint update:
 
 - **White bomb timing and reach.** `white-bomb-v1`, used by `white-bomb-compass-ring`, is authored with `travelSeconds: 0.6` and `rangeTiles: 1.8`, both trainer-authored. In the footage the throw at 351.233 s explodes 1.60 s later: the trails are last visible at +1.57 s and every trail bursts in the frame at +1.60 s, about 4-5 tiles from the Queen. In the other five throws of the window, tracking loses the trails 1.1-1.5 s after the throw and 3.5-4.8 tiles out, which fits the same explosion time. Only one throw was checked frame by frame.
@@ -737,6 +741,46 @@ The study (`docs/killer-bee-queen-study-TFclwuPtC94.json`) carries the same auth
 **Blocked on.** A plan that changes the Queen's data, ideally after plan V52's phase 153 measures the other phases, so that one rules version carries all the changes. The white bomb change should be confirmed on more than one throw first.
 
 **Fidelity gap this leaves.** In the trainer, phase 3's white bombs explode after 0.6 s at 1.8 tiles instead of about 1.6 s at about 4-5 tiles, and each bee arm is one shot instead of three. Not part of this item: measured bullet speeds are about 5% below the catalog for every family, with an unknown cause that may be the tool's scale or timing rather than the game; and the study's white-bomb mark at 357.567 s is about 5 frames before the footage shows the bomb. Neither is a confirmed data change.
+
+### D74 - Challenge Replays
+
+**What.** Recording, downloading and loading a replay of an attempt played in Challenge mode, which needs the replay file to carry the playlist entry's difficulty and drill.
+
+**Why deferred.** Plan V54 (DC-V54-24) hides the replay controls in Challenge and leaves the replay format unchanged. The user said on 2026-12-11 that the replay will be changed later.
+
+**Blocked on.** The user's planned replay change, and a decision on the new format version and what it records for a challenge entry.
+
+**Fidelity gap this leaves.** None to ROTMG. A challenge attempt cannot be saved or replayed.
+
+### D75 - Difficulty Levers Beyond Fire Rate, Damage And Health
+
+**What.** Further ways for a difficulty to change an encounter: a multiplier on the number of arms and shots per volley, a bullet speed multiplier, a multiplier on the interval of minion spawn waves, and free per-attack overrides in place of multipliers.
+
+**Why deferred.** Plan V54 (DC-V54-3, DC-V54-4, DC-V54-6) gives a difficulty three multipliers only. A count multiplier changes pattern geometry and needs a rounding rule per pattern kind, and free overrides would be a second authored value set per encounter.
+
+**Blocked on.** Play-testing showing that the three multipliers cannot make an encounter easy or hard enough, and a decision on rounding and on gap sectors for a count multiplier.
+
+**Fidelity gap this leaves.** None. A harder difficulty fires the same patterns more often; it never fires denser or faster ones.
+
+### D76 - Playlist-Chosen Goals
+
+**What.** A playlist entry that chooses its own goal instead of taking the encounter's: surviving a killable boss for a set time, or clearing the Crystal Worm on the first kill of its head.
+
+**Why deferred.** Plan V54 (DC-V54-12, DC-V54-13) fixes the goal by the encounter: a primary with health that does not respawn is defeated, anything else is survived. That needs no new clear rule.
+
+**Blocked on.** The user wanting an entry such as "survive the Queen for 60 seconds", and for the Crystal Worm a decision on what a respawning head's first death means.
+
+**Fidelity gap this leaves.** None. The Killer Bee Queen can only be a defeat entry and the other five encounters only survive entries.
+
+### D77 - Playlist Links, Run-Time Playlists, Run History And A Ladder Panel
+
+**What.** Four conveniences around Challenge mode: a `?playlist=<id>` link that opens a playlist directly, loading a playlist file at run time, a stored history of runs with their total time, and a panel showing every entry of the playlist and its state during a run.
+
+**Why deferred.** Plan V54 keeps the mode minimal: a header switch and no link (DC-V54-26), playlists bundled with the game (DC-V54-29), one best result per playlist and no run history (DC-V54-20), and a single HUD line (DC-V54-27).
+
+**Blocked on.** The user asking for any of them. A run-time playlist also needs a decision on how it stays clear of the out-of-scope tuning UI, and a run history needs a decision on what a run records.
+
+**Fidelity gap this leaves.** None. A playlist cannot be shared by link or added without a new build, and only the best result of a playlist is kept.
 
 ## Out Of Scope - Not Planned
 
