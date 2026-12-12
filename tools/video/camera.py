@@ -10,10 +10,11 @@ import numpy as np
 MAX_CORNERS = 600
 # A corner's strength as a share of the strongest one; low, because the floor's contrast is low beside the arena's edge.
 CORNER_QUALITY = 0.02
-# Pixels between corners: about a quarter of a tile in the Queen footage.
-CORNER_SPACING_PX = 9
-# Optical-flow window in pixels: most of one floor tile, so that one repeated detail does not decide a match.
-FLOW_WINDOW_PX = 25
+# Tiles between corners: about a quarter of a tile (9 px in the 720p Queen footage at 35.1 px/tile).
+CORNER_SPACING_TILES = 9 / 35.1
+# Optical-flow window in tiles: most of one floor tile, so that one repeated detail does not decide a match (25 px at
+# 35.1 px/tile). In pixels it lost the 1080p Queen video's camera for 5 s while the player ran.
+FLOW_WINDOW_TILES = 25 / 35.1
 # Halvings of the image in the flow search: coarse levels see the arena's outline, which does not repeat.
 FLOW_LEVELS = 3
 # A point followed forwards and back must return within this many pixels.
@@ -69,6 +70,8 @@ def _turn_degrees(matrix: np.ndarray) -> float:
 class Camera:
     def __init__(self, pixels_per_tile: float, player_anchor, size: tuple[int, int], ignore_areas=()):
         self.scale = pixels_per_tile
+        self.flow_window_px = int(round(FLOW_WINDOW_TILES * pixels_per_tile))
+        self.corner_spacing_px = int(round(CORNER_SPACING_TILES * pixels_per_tile))
         self.anchor = np.array([*player_anchor, 1.0])
         self.size = size
         self.fixed_mask = np.full(size[::-1], 255, np.uint8)
@@ -135,11 +138,11 @@ class Camera:
         old_image, old_mask, _ = source
         warped = cv2.warpAffine(old_image, guess[:2], self.size)
         usable = cv2.min(cv2.warpAffine(old_mask, guess[:2], self.size, flags=cv2.INTER_NEAREST), mask)
-        usable = cv2.erode(usable, np.ones((FLOW_WINDOW_PX // 2,) * 2, np.uint8), borderValue=0)
-        start = cv2.goodFeaturesToTrack(warped, MAX_CORNERS, CORNER_QUALITY, CORNER_SPACING_PX, mask=usable)
+        usable = cv2.erode(usable, np.ones((self.flow_window_px // 2,) * 2, np.uint8), borderValue=0)
+        start = cv2.goodFeaturesToTrack(warped, MAX_CORNERS, CORNER_QUALITY, self.corner_spacing_px, mask=usable)
         if start is None or len(start) < MIN_POINTS:
             return None
-        flow = {"winSize": (FLOW_WINDOW_PX,) * 2, "maxLevel": FLOW_LEVELS}
+        flow = {"winSize": (self.flow_window_px,) * 2, "maxLevel": FLOW_LEVELS}
         end, went, _ = cv2.calcOpticalFlowPyrLK(warped, image, start, None, **flow)
         back, came, _ = cv2.calcOpticalFlowPyrLK(image, warped, end, None, **flow)
         good = (went & came).ravel().astype(bool) & (np.linalg.norm(start - back, axis=2).ravel() < ROUND_TRIP_PX)
@@ -160,9 +163,26 @@ class Camera:
 
 def moving_blobs(frames, poses, pixels_per_tile: float, visible=None) -> list[tuple[float, float]]:
     """Centres, in the middle of three frames, of objects that are at no nearby frame's floor position."""
+    moving = moving_pixels(frames, poses, visible)
+    if moving is None:
+        return []
+    closed = cv2.morphologyEx(moving.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    closed = cv2.morphologyEx(closed, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    _, _, stats, centres = cv2.connectedComponentsWithStats(closed, connectivity=8)
+    low, high = (area * pixels_per_tile**2 for area in MOVING_AREA_TILES)
+    return [
+        (float(x), float(y))
+        for (x, y), area in zip(centres[1:], stats[1:, cv2.CC_STAT_AREA])
+        if low <= area <= high
+    ]
+
+
+def moving_pixels(frames, poses, visible=None) -> np.ndarray | None:
+    """The pixels of the middle of three frames that are at no nearby frame's floor position; None without a reliable
+    camera in all three."""
     before, frame, after = (f.astype(np.float32) for f in frames)
     if not all(pose.reliable for pose in poses):
-        return []
+        return None
     size = frame.shape[1::-1]
     moving = frame.max(axis=2) >= VOID_CHANNEL
     if visible is not None:
@@ -173,12 +193,4 @@ def moving_blobs(frames, poses, pixels_per_tile: float, visible=None) -> list[tu
         floor = cv2.warpAffine(other, matrix, size)
         known = cv2.warpAffine(np.ones(size[::-1], np.uint8), matrix, size, flags=cv2.INTER_NEAREST)
         moving &= (np.linalg.norm(frame - floor, axis=2) > MOVING_DISTANCE) & (known > 0)
-    closed = cv2.morphologyEx(moving.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-    closed = cv2.morphologyEx(closed, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-    _, _, stats, centres = cv2.connectedComponentsWithStats(closed, connectivity=8)
-    low, high = (area * pixels_per_tile**2 for area in MOVING_AREA_TILES)
-    return [
-        (float(x), float(y))
-        for (x, y), area in zip(centres[1:], stats[1:, cv2.CC_STAT_AREA])
-        if low <= area <= high
-    ]
+    return moving

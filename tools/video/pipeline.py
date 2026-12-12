@@ -12,9 +12,9 @@ import numpy as np
 import camera
 import detect
 import sprites
-from camera import Camera, Pose, moving_blobs
+from camera import Camera, Pose, moving_blobs, moving_pixels
 from config import Config
-from detect import MIN_SCORE, UNKNOWN, Detection, Detector, cache_key
+from detect import MIN_SCORE, UNKNOWN, Detection, Detector, cache_key, colour_objects
 import enemies
 from enemies import ENEMY_MIN_SCORE
 from tracks import Sighting, Track, link
@@ -98,7 +98,12 @@ def _follow_camera(config: Config, first: int, last: int, detections) -> tuple[l
         poses.append(follower.update(frame, places.get(number, [])))
         recent = [*recent[-2:], frame]
         if len(recent) == 3:
-            known = np.array(places.get(number - 1, [(-1e6, -1e6)]))
+            moving = moving_pixels(recent, poses[-3:], visible)
+            names = config.sprites_at((number - 1) / config.info.frame_rate)
+            # Sprites found by colour on moving pixels count as sure matches, and as known objects below.
+            coloured = [] if moving is None else colour_objects(recent[1], moving, names)
+            unknowns += [Detection(number - 1, name, x, y, 0.0, MIN_SCORE) for name, x, y in coloured]
+            known = np.array(places.get(number - 1, []) + [(x, y) for _, x, y in coloured] or [(-1e6, -1e6)])
             for x, y in moving_blobs(recent, poses[-3:], config.pixels_per_tile, visible):
                 if np.hypot(*(known - (x, y)).T).min() > KNOWN_RADIUS_TILES * config.pixels_per_tile:
                     unknowns.append(Detection(number - 1, UNKNOWN, x, y, 0.0, 0.0))
