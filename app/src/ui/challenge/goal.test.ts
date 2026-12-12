@@ -1,10 +1,11 @@
 import { expect, test } from "vitest";
 import { difficultySpecOf } from "../../game/config/difficulties";
-import { encounterConfigOf, primaryArchetype } from "../../game/config/encounter";
+import { ENCOUNTER_LIST, encounterConfigOf, primaryArchetype } from "../../game/config/encounter";
 import { PLAYLISTS } from "../../game/config/playlists";
 import {
   challengeGoalOf,
   difficultyLines,
+  encounterName,
   healthGoalCaption,
   healthGoalProgress,
   playlistDifficultyLines,
@@ -94,4 +95,18 @@ test("a playlist whose entries change the fight differently has no single set of
   const [easy] = PLAYLISTS;
   const mixed = { ...easy, entries: [easy.entries[0], { ...easy.entries[1], difficulty: "hard" as const }] };
   expect(playlistDifficultyLines(mixed)).toBeNull();
+});
+
+test("a playlist of defeat fights has difficulty lines but no survive time", () => {
+  const [easy] = PLAYLISTS;
+  const queen = { encounterId: "killer-bee-queen", difficulty: "easy" as const };
+  expect(playlistDifficultyLines({ ...easy, entries: [queen, queen] })).toEqual(
+    difficultyLines(difficultySpecOf("killer-bee-queen", "easy")),
+  );
+});
+
+test("an encounter is named by its display name, and an unknown id is shown as it is", () => {
+  const { id, displayName } = ENCOUNTER_LIST[0];
+  expect(encounterName(id)).toBe(displayName);
+  expect(encounterName("no-such-encounter")).toBe("no-such-encounter");
 });

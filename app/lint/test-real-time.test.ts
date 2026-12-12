@@ -11,12 +11,12 @@ const appRoot = fileURLToPath(new URL("..", import.meta.url));
 const allowlistPath = fileURLToPath(new URL("./test-real-time-allowlist.json", import.meta.url));
 
 /** Runs the rule over `files` (absolute paths), returning the reported `<spec>::<title>` keys. */
-function reportedKeys(files: string[], allowlist: false | string): string[] {
+function reportedKeys(files: string[], allowlist: false | string | undefined): string[] {
   const directory = mkdtempSync(join(tmpdir(), "test-real-time-"));
   const configPath = join(directory, ".oxlintrc.json");
   writeFileSync(
     configPath,
-    JSON.stringify({ jsPlugins: [pluginPath], rules: { "test-real-time/no-real-time-fight": ["error", { allowlist }] } }),
+    JSON.stringify({ jsPlugins: [pluginPath], rules: { "test-real-time/no-real-time-fight": allowlist === undefined ? ["error"] : ["error", { allowlist }] } }),
   );
   let output: string;
   try {
@@ -80,6 +80,85 @@ describe("no-real-time-fight", () => {
   it("does not report an allowlisted test, and still reports the others", () => {
     const source = `${preamble}test("kept", async () => { await launch(page); });\ntest("new", async () => { await launch(page); });`;
     expect(lint(source, { "tests/fixture.spec.ts::kept": "asserts real elapsed time" })).toEqual(["new"]);
+  });
+
+  it("does not treat a call that merely looks like a test as one", () => {
+    const source = `${preamble}helper("a", async () => { await launch(page); });\ntest.describe("b", async () => { await launch(page); });\nother.only("c", async () => { await launch(page); });\ntest("real", async () => { await launch(page); });`;
+    expect(lint(source)).toEqual(["real"]);
+  });
+
+  it("reports a test written with a function expression", () => {
+    expect(lint(`${preamble}test("a", async function () { await launch(page); });`)).toEqual(["a"]);
+  });
+
+  it.each([
+    ["a nested callback", 'await page.route("**/x", async () => { await launch(page); });'],
+    ["a test with a variable title", "test(name, async () => { await launch(page); });"],
+    ["a test with a numeric title", "test(5, async () => { await launch(page); });"],
+  ])("attributes a call inside %s to the enclosing test", (_label, inner) => {
+    expect(lint(`${preamble}declare const name: string;\ntest("outer", async () => {\n${inner}\n});`)).toEqual(["outer"]);
+  });
+
+  it("does not report calls that only resemble launch or clock.resume", () => {
+    const declared = ["helper", "timer"].map((id) => `declare const ${id}: any;\n`).join("");
+    const body = ["helper(page);", "timer.resume();", "page.timer.resume();", "page.resume();", "page.clock.runFor(1);"].join("\n");
+    expect(lint(`${preamble}${declared}test("quiet", async () => {\n${body}\n});\ntest("loud", async () => { await launch(page); });`)).toEqual(["loud"]);
+  });
+
+  it("keeps reporting after calls that are not violations, including nested test calls", () => {
+    const body = [
+      "await launch(page, false);",
+      "test.slow();",
+      'test.skip(flag, "why");',
+      "test(name, handler);",
+      "test(name, async () => {});",
+      'await page.route("**/x", async () => {});',
+      "await launch(page);",
+    ].join("\n");
+    const declared = ["name", "flag", "handler"].map((id) => `declare const ${id}: any;\n`).join("");
+    expect(lint(`${preamble}${declared}test("fights", async () => {\n${body}\n});`)).toEqual(["fights"]);
+  });
+
+  it("does not report a call after a test that has ended", () => {
+    expect(lint(`${preamble}test("a", async () => { await launch(page, false); });\nasync function helper() { await launch(page); }`)).toEqual([]);
+  });
+
+  it("does not check a call outside any test even when a test follows", () => {
+    expect(lint(`${preamble}async function helper() { await launch(page); }\ntest("t", async () => { await launch(page); });`)).toEqual(["t"]);
+  });
+
+  it("leaves a test with a title that is not a literal unchecked", () => {
+    expect(lint(`${preamble}declare const name: string;\ntest(name, async () => { await launch(page); });`)).toEqual([]);
+  });
+
+  it("exempts only a test tagged @soak, not one whose body or other options mention it", () => {
+    expect(lint(`${preamble}test("a", async () => {\n// not @soak\nawait launch(page);\n});`)).toEqual(["a"]);
+    expect(lint(`${preamble}test("b", { tag: "@fast" }, async () => { await launch(page); });`)).toEqual(["b"]);
+    expect(lint(`${preamble}test("c", { tag: ["@soak"] }, async () => { await launch(page); });`)).toEqual([]);
+  });
+});
+
+describe("the allowlist option", () => {
+  const list = JSON.parse(readFileSync(allowlistPath, "utf8")) as Record<string, string>;
+  const [spec, title] = Object.keys(list)
+    .find((key) => !/["\\$]/.test(key))!
+    .split("::");
+
+  /** Lints a fixture named like an allowlisted spec; `undefined` leaves the rule on its default option. */
+  function lintAsListedSpec(allowlist: false | undefined): string[] {
+    const directory = mkdtempSync(join(tmpdir(), "test-real-time-listed-"));
+    mkdirSync(join(directory, "tests"));
+    const file = join(directory, spec);
+    writeFileSync(file, `${preamble}test("${title}", async () => { await launch(page); });\ntest("not listed", async () => { await launch(page); });`);
+    return reportedKeys([file], allowlist);
+  }
+
+  it("uses the project allowlist when no option is given", () => {
+    expect(lintAsListedSpec(undefined)).toEqual([`${spec}::not listed`]);
+  });
+
+  it("ignores the project allowlist when the option is false", () => {
+    expect(lintAsListedSpec(false)).toEqual([`${spec}::${title}`, `${spec}::not listed`]);
   });
 });
 

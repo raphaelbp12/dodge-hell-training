@@ -44,3 +44,30 @@ test("the rate limiter drops events inside the gap and recovers after reset", ()
   limiter.reset();
   expect(limiter.allow(0.61)).toBe(true);
 });
+
+test("the first step starts one start delay after now, even at time zero", () => {
+  expect(new StepScheduler(0.125).due(0)[0]!.time).toBe(AUDIO_POLICY.startDelaySeconds);
+});
+
+test("restart re-anchors the next step just after now", () => {
+  const scheduler = new StepScheduler(0.125);
+  scheduler.due(1);
+  scheduler.restart();
+  expect(scheduler.due(1)[0]!.time).toBe(1 + AUDIO_POLICY.startDelaySeconds);
+});
+
+test("a step due exactly now is kept, not pushed back", () => {
+  const scheduler = new StepScheduler(0.125);
+  const last = scheduler.due(0).at(-1)!;
+  const now = last.time + 0.125;
+  expect(scheduler.due(now)[0]!.time).toBe(now);
+});
+
+test("a new step length spaces the following steps", () => {
+  const scheduler = new StepScheduler(0.125);
+  scheduler.due(0);
+  scheduler.setStepSeconds(0.05);
+  const steps = scheduler.due(0.3);
+  expect(steps.length).toBeGreaterThan(2);
+  expect(steps[1]!.time - steps[0]!.time).toBeCloseTo(0.05);
+});

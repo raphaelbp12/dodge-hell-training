@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { decideLiteEffects, isSoftwareRendererName } from "./quality";
 
 it.each([
@@ -31,4 +31,41 @@ it("lets the address override the detection either way", () => {
   expect(decideLiteEffects("?seed=7&effects=full", "Google SwiftShader")).toBe(false);
   expect(decideLiteEffects("?effects=lite", "Apple M2")).toBe(true);
   expect(decideLiteEffects("?effects=other", "Apple M2")).toBe(false);
+});
+
+type FakeGl = { getExtension: (name: string) => unknown; getParameter?: (id: number) => unknown };
+
+/** Loads a fresh copy of the module (its answer is cached per page) with a faked browser. */
+async function liteWith(gl: FakeGl | null | "no-webgl", search = ""): Promise<boolean> {
+  vi.resetModules();
+  vi.stubGlobal("location", { search });
+  if (gl !== "no-webgl") {
+    vi.stubGlobal("WebGLRenderingContext", function WebGL() {});
+    vi.stubGlobal("document", { createElement: () => ({ getContext: () => gl }) });
+  }
+  const result = (await import("./quality")).liteEffects();
+  vi.unstubAllGlobals();
+  return result;
+}
+
+it("reads the unmasked renderer from the WebGL context and releases the context", async () => {
+  const loseContext = vi.fn();
+  const extensions: Record<string, unknown> = {
+    WEBGL_debug_renderer_info: { UNMASKED_RENDERER_WEBGL: 37446 },
+    WEBGL_lose_context: { loseContext },
+  };
+  const gl = (name: string): FakeGl => ({
+    getExtension: (ext) => extensions[ext] ?? null,
+    getParameter: (id) => (id === 37446 ? name : "wrong parameter"),
+  });
+  expect(await liteWith(gl("Google SwiftShader"))).toBe(true);
+  expect(loseContext).toHaveBeenCalledTimes(1);
+  expect(await liteWith(gl("Apple M2"))).toBe(false);
+  expect(await liteWith(gl("Google SwiftShader"), "?effects=full")).toBe(false);
+});
+
+it("reports full effects when WebGL or its renderer extension is unavailable", async () => {
+  expect(await liteWith("no-webgl")).toBe(false);
+  expect(await liteWith(null)).toBe(false);
+  expect(await liteWith({ getExtension: () => null })).toBe(false);
 });

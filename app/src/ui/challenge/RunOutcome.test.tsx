@@ -56,3 +56,14 @@ test("nothing shows until the run has taken the fight's outcome", () => {
   const { container } = render(<RunOutcome challenge={session({ runStatus: "playing" })} />);
   expect(container).toBeEmptyDOMElement();
 });
+
+const pipStates = (container: HTMLElement) =>
+  [...container.querySelectorAll("[data-state]")].map((pip) => pip.getAttribute("data-state"));
+
+test("the run line's pips show the fights cleared, and the lost fight when the run ends", () => {
+  const cleared = render(<RunOutcome challenge={session()} />);
+  expect(pipStates(cleared.container)).toEqual(["done", "done", "ahead", "ahead"]);
+  cleared.unmount();
+  const failed = render(<RunOutcome challenge={session({ runStatus: "failed" })} />);
+  expect(pipStates(failed.container)).toEqual(["done", "lost", "ahead", "ahead"]);
+});

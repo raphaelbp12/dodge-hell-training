@@ -38,7 +38,7 @@ test("attempt counters count drills and stale rules", () => {
   expect(earnedMedals(stale(100))).toContain("attempts-100");
 });
 
-test("survival thresholds are inclusive and need a current full fight", () => {
+test("survival thresholds are inclusive and need a current-rules fight", () => {
   expect(earnedMedals([record({ elapsedSeconds: 29.9 })])).not.toContain("survive-30");
   expect(earnedMedals([record({ elapsedSeconds: 30 })])).toContain("survive-30");
   expect(earnedMedals([record({ elapsedSeconds: 60 })])).toEqual(
@@ -66,7 +66,7 @@ test("clear medals by hits taken", () => {
   expect(earnedMedals([record({ hitsTaken: 0 })])).not.toContain("clear");
 });
 
-test("every-boss medals need each encounter's current full fight", () => {
+test("every-boss medals need each encounter at its current rules", () => {
   const tried = versions.map((rulesVersion) => record({ rulesVersion }));
   expect(earnedMedals(tried.slice(1))).not.toContain("try-every-boss");
   expect(earnedMedals(tried)).toContain("try-every-boss");

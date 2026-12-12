@@ -20,3 +20,12 @@ test("an unknown earned id counts for nothing", () => {
   render(<MedalCase earned={[{ id: "retired-medal", earnedAt: 1 }]} />);
   expect(screen.getByText(`0 of ${MEDALS.length} earned`)).toBeInTheDocument();
 });
+
+test("locked medals show no date and a full case shows none as locked", () => {
+  const when = Date.UTC(2026, 11, 12, 12);
+  const { container, rerender } = render(<MedalCase earned={[{ id: MEDALS[0].id, earnedAt: when }]} />);
+  expect(container.querySelectorAll("li")[1]).not.toHaveTextContent("2026");
+  rerender(<MedalCase earned={MEDALS.map(({ id }) => ({ id, earnedAt: when }))} />);
+  expect(screen.getByText(`${MEDALS.length} of ${MEDALS.length} earned`)).toBeInTheDocument();
+  expect(screen.queryByText("(locked)")).toBeNull();
+});

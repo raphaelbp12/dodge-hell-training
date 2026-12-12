@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { encounterView } from "../../test/encounter-view";
 import type { ChallengeSession } from "../challengeSession";
-import { RailGoal, RunPips, SurviveBar } from "./ChallengeHud";
-import { challengeGoalOf } from "./goal";
+import { GoalCall, RailGoal, RunPips, SurviveBar } from "./ChallengeHud";
+import { challengeGoalOf, healthGoalProgress } from "./goal";
 
 const noop = () => undefined;
 const session = (overrides: Partial<ChallengeSession> = {}): ChallengeSession => ({
@@ -91,4 +91,58 @@ test("the survive bar over the playfield is decorative and drains with the time 
   expect(bar).toHaveTextContent("Loom");
   expect(bar).toHaveTextContent("30.0 s");
   expect(bar.querySelector<HTMLElement>("[style]")!.style.width).toBe("75%");
+});
+
+const trackWidth = (container: HTMLElement) =>
+  parseFloat(container.querySelector<HTMLElement>("[aria-hidden] > span[style]")!.style.width);
+
+test("the rail track of a survive fight drains with the time left", () => {
+  const challenge = session();
+  const seconds = challenge.goal.surviveSeconds!;
+  const { container } = render(
+    <RailGoal challenge={challenge} view={encounterView({ status: "running", elapsedSeconds: seconds / 4 })} />,
+  );
+  expect(trackWidth(container)).toBeCloseTo(75);
+});
+
+test("the rail track of a defeat fight fills as the boss is cut toward the goal", () => {
+  const challenge = session({
+    goal: challengeGoalOf({ encounterId: "killer-bee-queen", difficulty: "easy", drillPhaseIndices: [2] }),
+  });
+  const { from, to } = challenge.goal.health!;
+  const halfway = (from + to) / 2;
+  const { container } = render(
+    <RailGoal challenge={challenge} view={encounterView({ status: "running", bossHealthFraction: halfway })} />,
+  );
+  expect(trackWidth(container)).toBeCloseTo(healthGoalProgress(challenge.goal.health!, halfway) * 100);
+  expect(trackWidth(container)).toBeCloseTo(50);
+});
+
+test("a defeat fight shows no boss health until the boss's health is known", () => {
+  const challenge = session({ goal: challengeGoalOf({ encounterId: "killer-bee-queen", difficulty: "easy" }) });
+  render(<RailGoal challenge={challenge} view={encounterView({ status: "running", bossHealthFraction: null })} />);
+  expect(screen.queryByText(/^Boss at/)).not.toBeInTheDocument();
+});
+
+test("a survive fight shows no boss health even when the view reports one", () => {
+  render(<RailGoal challenge={session()} view={encounterView({ status: "running", bossHealthFraction: 0.5 })} />);
+  expect(screen.queryByText(/^Boss at/)).not.toBeInTheDocument();
+});
+
+test("a completed playlist marks every fight so far as cleared on the rail", () => {
+  const { container } = render(
+    <RailGoal
+      challenge={session({ runStatus: "complete", entryNumber: 4 })}
+      view={encounterView({ status: "ended" })}
+    />,
+  );
+  expect(states(container)).toEqual(["done", "done", "done", "done"]);
+});
+
+test("the goal call states the goal and how to meet it", () => {
+  const goal = challengeGoalOf({ encounterId: "loom", difficulty: "easy" });
+  render(<GoalCall goal={goal} />);
+  expect(screen.getByText("Goal")).toBeVisible();
+  expect(screen.getByText(goal.title)).toBeVisible();
+  expect(screen.getByText(goal.hint)).toBeVisible();
 });
