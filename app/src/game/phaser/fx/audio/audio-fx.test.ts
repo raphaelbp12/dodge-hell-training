@@ -164,7 +164,7 @@ test("music: drone and bass in the countdown, more layers when played, stops on 
       fx.frame(frame(input));
     }
   };
-  run(2, { phase: "home", activeSeconds: 0 });
+  run(2, { phase: "countdown", activeSeconds: 0 });
   const countdownNotes = fx.inspect().musicNotesPlayed;
   expect(countdownNotes).toBeGreaterThan(0);
   expect(fx.inspect().musicLevel).toBe("countdown");
