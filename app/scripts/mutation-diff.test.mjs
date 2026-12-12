@@ -136,6 +136,22 @@ test("drops soaks, benches, test support and the canvas drawer", () => {
   ).toEqual([]);
 });
 
+test("a changed component test selects the component or the hook beside it", () => {
+  const exists = (file) =>
+    ["src/ui/challenge/RunOutcome.tsx", "src/ui/achievements/useMedals.ts"].includes(file);
+  expect(
+    selectMutatedFiles(
+      ["src/ui/challenge/RunOutcome.test.tsx", "src/ui/achievements/useMedals.test.tsx"],
+      undefined,
+      exists,
+    ),
+  ).toEqual(["src/ui/achievements/useMedals.ts", "src/ui/challenge/RunOutcome.tsx"]);
+});
+
+test("a component test is never mutated itself", () => {
+  expect(selectMutatedFiles(["src/ui/challenge/ChallengeHud.test.tsx"], undefined, () => false)).toEqual([]);
+});
+
 test("drops files outside the mutated set", () => {
   expect(
     selectMutatedFiles([

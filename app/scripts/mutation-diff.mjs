@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { isMain } from "./is-main.mjs";
 import { MUTATE_GLOBS } from "../stryker.config.mjs";
 
-const SIBLING_TEST = /\.(property\.)?test\.ts$/;
+const SIBLING_TEST = /\.(property\.)?test\.tsx?$/;
 
 /**
  * Modules split out of `simulation.ts` and `phases.ts` (phase 129) that have no
@@ -31,13 +31,14 @@ const SPLIT_MODULES_TESTED_THROUGH = {
  * module it tests, or the weakened test would never show as new survivors.
  * A soak (`x.soak.test.ts`) maps to `x.soak.ts`, which never exists, so it
  * selects nothing. Tests not named after one module (`*-contract.test.ts`)
- * select nothing either; their modules are mutated when they change.
+ * select nothing either; their modules are mutated when they change. A
+ * component test (`x.test.tsx`) sits beside `x.tsx`, or beside `x.ts` for a hook.
  */
 function testedModule(file, exists) {
   if (!SIBLING_TEST.test(file)) return [];
-  const module = file.replace(SIBLING_TEST, ".ts");
+  const stem = file.replace(SIBLING_TEST, "");
   const split = SPLIT_MODULES_TESTED_THROUGH[file] ?? [];
-  return [module, ...split].filter((candidate) => exists(candidate));
+  return [`${stem}.ts`, `${stem}.tsx`, ...split].filter((candidate) => exists(candidate));
 }
 
 /**

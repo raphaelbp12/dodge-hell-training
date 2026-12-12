@@ -40,10 +40,14 @@ export function GoalCall({ goal, underPlate = false }: { goal: ChallengeGoal; un
   );
 }
 
-const remainingOf = (surviveSeconds: number, view: EncounterView) =>
-  Math.max(0, surviveSeconds - view.elapsedSeconds);
+// Declarations, not module-level arrows: Stryker counts the creation of an arrow as code no test runs.
+function remainingOf(surviveSeconds: number, view: EncounterView) {
+  return Math.max(0, surviveSeconds - view.elapsedSeconds);
+}
 
-const percent = (fraction: number) => `${fraction * 100}%`;
+function percent(fraction: number) {
+  return `${fraction * 100}%`;
+}
 
 /** The rail's run block: where the run stands, the fight's goal and how far it is from met. */
 export function RailGoal({ challenge, view }: { challenge: ChallengeSession; view: EncounterView }) {

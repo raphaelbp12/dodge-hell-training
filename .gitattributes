@@ -2,3 +2,8 @@
 # gitignored (each dev container builds its own graph), so the driver never
 # runs; the line is committed so container creation leaves the tree clean.
 graphify-out/graph.json merge=graphify
+
+# The monster and playlist data is compared with its canonical text, which uses
+# LF. Checked out with CRLF (Windows, core.autocrlf) that test fails, and with
+# it the unmutated run that every mutation run starts with.
+app/src/game/data/**/*.json text eol=lf
