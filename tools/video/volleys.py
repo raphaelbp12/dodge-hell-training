@@ -49,6 +49,15 @@ PAIR_SIGHTINGS = 8
 # pass within 0.03 tile.
 LONE_SIGHTINGS = 15
 LONE_TOLERANCE_TILES = 0.15
+# A path is the boss's volley when its line passes this close to the boss's tracked position: half the Queen image's
+# diagonal (enemies.SHOOTER_TILES), as her tracked position jitters by 0.6 tiles. In the Queen's phase 1 her stinger and
+# white bomb paths pass within 1.2 tiles of her.
+BOSS_TOLERANCE_TILES = 1.4
+# The boss rule applies only while the boss travels: her median positions in the BOSS_TRAVEL_FRAMES before and after a
+# spawn lie more than BOSS_TRAVEL_TILES apart. A boss that stands still (Queen phase 3: at most 0.4) or circles in place
+# (phase 4: at most 1.1) has a fixed origin, which the rules above time more exactly. Phase 1 measures 0.5 to 4.1.
+BOSS_TRAVEL_FRAMES = 15
+BOSS_TRAVEL_TILES = 1.2
 # Two results of one family this close in time, in frames, are one volley: an arm that was hidden longer than the others.
 SAME_VOLLEY_FRAMES = 3
 # A throw is first visible at most this many frames after the time its trails suggest.
@@ -233,6 +242,39 @@ def _from_shooter(paths: list[_Path], proven: list[Volley]) -> list[Volley]:
     return found
 
 
+def _travels(boss, frame: float) -> bool:
+    """Whether the boss's median positions before and after a frame are more than BOSS_TRAVEL_TILES apart."""
+    frames, points = np.array(boss.frames), np.array(boss.points)
+    before = points[(frames >= frame - BOSS_TRAVEL_FRAMES) & (frames < frame)]
+    after = points[(frames > frame) & (frames <= frame + BOSS_TRAVEL_FRAMES)]
+    return len(before) > 0 and len(after) > 0 and np.hypot(*(np.median(after, 0) - np.median(before, 0))) > BOSS_TRAVEL_TILES
+
+
+def _from_boss(paths: list[_Path], bosses) -> list[Volley]:
+    """Volleys of paths whose lines start at the boss's tracked position, even one path alone: the Queen circles her pond
+    at about 6 tiles per second in phase 1, so her volleys share no fixed origin for the rules above to prove."""
+    spawns = []
+    for path in paths:
+        best = None
+        for frame in np.arange(path.track.first_frame - MAX_HIDDEN_FRAMES, path.track.first_frame + EARLY_FRAMES, 0.5):
+            for boss in bosses:
+                if (at := boss.at(frame)) is not None and _travels(boss, frame):
+                    miss = float(np.hypot(*(path.start + path.velocity * frame - at)))
+                    if miss <= BOSS_TOLERANCE_TILES and (best is None or miss < best[0]):
+                        best = miss, float(frame), path.track, at
+        if best:
+            spawns.append(best[1:])
+    volleys, group = [], []
+    for spawn in sorted(spawns, key=lambda s: (s[1].family, s[0])) + [(np.inf, None, None)]:
+        if group and (spawn[1] is None or spawn[1].family != group[0][1].family or spawn[0] - group[-1][0] > SAME_VOLLEY_FRAMES):
+            at = group[len(group) // 2][2]
+            frame = float(np.median([f for f, _, _ in group]))
+            volleys.append(Volley(group[0][1].family, frame, (float(at[0]), float(at[1])), [t for _, t, _ in group]))
+            group = []
+        group.append(spawn)
+    return volleys
+
+
 def _rings(sightings: list[Sighting], shooter) -> list[tuple[int, float, float]]:
     """Frame, distance and summed score of every ring of sightings around the shooter."""
     by_frame = defaultdict(list)
@@ -307,8 +349,9 @@ def _waves(weak: list[Sighting], proven: list[Volley], frame_rate: float) -> lis
     return [wave for wave, _ in waves]
 
 
-def find_volleys(tracks: list[Track], weak: list[Sighting] = ()) -> list[Volley]:
-    """`weak` are sightings below the detection score, used only for dense waves and the start of bomb throws."""
+def find_volleys(tracks: list[Track], weak: list[Sighting] = (), bosses=()) -> list[Volley]:
+    """`weak` are sightings below the detection score, used only for dense waves and the start of bomb throws.
+    `bosses` are the boss's tracked paths (enemies.Enemy), whose positions are known shooters."""
     families = {}
     for path in _paths(tracks):
         families.setdefault(path.track.family, []).append(path)
@@ -331,7 +374,11 @@ def find_volleys(tracks: list[Track], weak: list[Sighting] = ()) -> list[Volley]
         volleys += pairs
         lone += [volley for path in left if (volley := _lone(path, proven))]
     frame_rate = tracks[0].frame_rate if tracks else 30.0
-    for volley in lone + _waves(weak, [v for v in proven if not is_bomb(v.family)], frame_rate):
+    used = {id(t) for v in volleys for t in v.tracks}
+    free = [p for paths in families.values() if paths[0].track.family not in COLOUR_SPRITES for p in paths
+            if id(p.track) not in used]
+    boss = [v for family in {p.track.family for p in free} for v in _from_boss([p for p in free if p.track.family == family], bosses)]
+    for volley in lone + _waves(weak, [v for v in proven if not is_bomb(v.family)], frame_rate) + boss:
         if all(v.family != volley.family or abs(v.frame - volley.frame) > SAME_VOLLEY_FRAMES for v in volleys):
             volleys.append(volley)
     volleys = [_first_visible(v, weak, proven) if is_bomb(v.family) else v for v in volleys]
