@@ -85,6 +85,12 @@ class CameraTest(unittest.TestCase):
         camera.update(view(arena, 0, (0, 0)), [])
         self.assertFalse(camera.update(view(arena, 0, (0.6 * SCALE, 0)), []).reliable)
 
+    def test_flow_window_and_corner_spacing_follow_the_scale(self):
+        # The 1080p Queen video (58.4 px/tile) lost the camera for 5 s with the 720p video's pixel sizes.
+        for scale, window, spacing in ((35.1, 25, 9), (58.4, 42, 15)):
+            camera = Camera(scale, ANCHOR, SIZE)
+            self.assertEqual((camera.flow_window_px, camera.corner_spacing_px), (window, spacing), scale)
+
     def test_ignores_moving_sprites(self):
         camera = Camera(SCALE, ANCHOR, SIZE)
         for step in range(6):

@@ -70,6 +70,25 @@ BOMB_CLOSE_PX = 5
 BOMB_AREA_TILES = (0.10, 0.37)
 BOMB_WIDTH_TILES = (0.2, 0.45)
 BOMB_LENGTH_TILES = (0.45, 1.6)
+# Sprites found by colour on a moving object instead of by shape: video compression breaks each of these glaives into a
+# few scattered squares of its colour (Queen phase 4, 362.967 s), so its shape never matches. The test of a BGR pixel:
+# blue glaives measure blue above both other channels by 40 or more; red glaives red above 2 x green + blue by 60 or
+# more. The orange floor passes neither test for blue, and passes the red one only where it does not move.
+# Purple player shots also have blue above both other channels, but red far above green: their pixels measure red - green
+# of 80-100 in frame 10896 of the Queen, the blue glaives' 90th percentile 22-25 and 97th 33-64.
+BLUE_MAX_RED_OVER_GREEN = 50
+COLOUR_SPRITES = {
+    "blue-glaive": lambda b, g, r: (b - np.maximum(g, r) >= 40) & (r - g < BLUE_MAX_RED_OVER_GREEN),
+    "red-glaive": lambda b, g, r: r - 2 * g - b >= 60,
+}
+# Moving specks of one colour this close in pixels are one object: a red glaive's specks are about 2-6 pixels apart.
+COLOUR_CLOSE_PX = 7
+# Fewest moving pixels of the colour in one object: fewer is compression noise.
+COLOUR_PIXELS = 10
+# Objects of one colour whose centres are closer than this in pixels are one glaive (about 0.7 tile, below a glaive's
+# 0.78-tile width): frame 10896 of the Queen marked each blue glaive about 3 times, 13-17 pixels apart. A red object this
+# close to a blue one is compression's red fringe on the blue glaive's specks.
+COLOUR_MERGE_PX = 24
 # Two detections closer than this share of the smaller sprite's width are one object.
 SAME_OBJECT_SHARE = 0.4
 # A smaller sprite whose centre is within this share of a larger sprite's width is a part of it: a ball's corners reach 0.63.
@@ -308,6 +327,41 @@ class Detector:
             ):
                 kept.append(item)
         return kept
+
+
+def colour_objects(frame: np.ndarray, moving: np.ndarray, names) -> list[tuple[str, float, float]]:
+    """Name and centre of every group of moving pixels with the colour of a colour sprite among `names`, the sprites
+    this phase can show. Only moving pixels count, because the floor shares the red glaive's colour."""
+    b, g, r = (frame[..., i].astype(np.int32) for i in range(3))
+    found = []
+    for name, test in COLOUR_SPRITES.items():
+        if name not in (names or ()):
+            continue
+        chosen = (test(b, g, r) & moving).astype(np.uint8)
+        closed = cv2.morphologyEx(chosen, cv2.MORPH_CLOSE, np.ones((COLOUR_CLOSE_PX, COLOUR_CLOSE_PX), np.uint8))
+        count, labels = cv2.connectedComponents(closed, connectivity=8)
+        parts = []
+        for label in range(1, count):
+            rows, columns = np.nonzero((labels == label) & (chosen > 0))
+            parts.append((len(rows), columns.sum(), rows.sum()))
+        # The largest part takes every part whose centre is near its own, without chaining, so a fan's glaives stay apart.
+        parts.sort(key=lambda part: -part[0])
+        while parts:
+            size, xs, ys = parts.pop(0)
+            near = [i for i, p in enumerate(parts) if np.hypot(p[1] / p[0] - xs / size, p[2] / p[0] - ys / size) < COLOUR_MERGE_PX]
+            joined = [parts[i] for i in near]
+            parts = [p for i, p in enumerate(parts) if i not in near]
+            size, xs, ys = size + sum(p[0] for p in joined), xs + sum(p[1] for p in joined), ys + sum(p[2] for p in joined)
+            # shortcut: the Queen's red damage numbers pass as red glaives (their green, 16-18, is as low as the
+            # glaives' at spawn, so a colour limit loses red waves); tell them apart by their slow upward motion if needed.
+            if size >= COLOUR_PIXELS:
+                found.append((name, float(xs / size), float(ys / size)))
+    blues = [(x, y) for name, x, y in found if name == "blue-glaive"]
+    return [
+        (name, x, y)
+        for name, x, y in found
+        if name != "red-glaive" or all(np.hypot(x - bx, y - by) >= COLOUR_MERGE_PX for bx, by in blues)
+    ]
 
 
 def cache_key(video: Path, inputs: list[Path], frames: tuple) -> str:
