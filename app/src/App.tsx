@@ -10,6 +10,8 @@ import { ladderPhasesOf } from "./ui/phaseLadderModel";
 import { AttemptHistory, type HistorySnapshot } from "./storage/attempts";
 import styles from "./App.module.css";
 import { ZoomPreference } from "./storage/zoom";
+import { ChallengeBestStore } from "./storage/challenge";
+import { ChallengeScreen } from "./ui/ChallengeScreen";
 import { parseDrillFromLocation } from "./game/config/drill";
 import type { DrillSelection } from "./game/models";
 import { DiscordLink } from "./ui/DiscordLink";
@@ -24,6 +26,11 @@ import { HomeScreen } from "./ui/home/HomeScreen";
 import { TitleLogo } from "./ui/home/TitleLogo";
 import { MedalToast } from "./ui/achievements/MedalToast";
 import { useMedals } from "./ui/achievements/useMedals";
+
+const MODES = [
+  { id: "training", label: "Training" },
+  { id: "challenge", label: "Challenge" },
+] as const;
 
 /**
  * K14: `?encounter=<id>` links a specific encounter; an unknown id is ignored
@@ -53,6 +60,11 @@ export default function App() {
     },
     [recordMedals],
   );
+  const [bests] = useState(() => new ChallengeBestStore(() => window.localStorage));
+  /** React state only: no URL parameter and no stored preference (DC-V54-26). */
+  const [mode, setMode] = useState<"training" | "challenge">("training");
+  /** The encounter of the challenge entry being played; null with no run on. */
+  const [runEncounterId, setRunEncounterId] = useState<string | null>(null);
   const [launched, setLaunched] = useState(false);
   /** The file being played back; null for a live attempt (D-46-6). */
   const [replayFile, setReplayFile] = useState<ReplayFile | null>(null);
@@ -95,7 +107,7 @@ export default function App() {
   const rulesVersion = selectedRulesVersion(selectedConfig, drill);
   // The Mute checkbox and Debug button live in the Home header and, once an
   // attempt starts, in the session rail; one fragment keeps handlers identical.
-  const sessionTools = (
+  const audioControls = (
     <>
       <label className={styles.mute}>
         <input
@@ -115,6 +127,11 @@ export default function App() {
         />
         Music
       </label>
+    </>
+  );
+  const sessionTools = (
+    <>
+      {audioControls}
       {isDebugTunable && (
         <button
           ref={debugButton}
@@ -129,27 +146,59 @@ export default function App() {
       )}
     </>
   );
+  const training = mode === "training";
+  // A fight takes the whole window in either mode: no page header, no page scroll.
+  const inFight = training ? launched : runEncounterId !== null;
   return (
     <main
-      className={`${styles.shell} ${launched ? styles.session : ""}`}
-      data-encounter={selectedEncounterId}
+      className={`${styles.shell} ${inFight ? styles.session : ""}`}
+      data-encounter={runEncounterId ?? selectedEncounterId}
     >
-      {!launched && (
+      {!inFight && (
         <header className={styles.header}>
           <TitleLogo />
           <div className={styles.headerTools}>
+            <div role="group" aria-label="Mode">
+              {MODES.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={mode === id}
+                  onClick={() => setMode(id)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <button type="button" onClick={() => setHomeControlsOpen(true)}>
               Controls
             </button>
             <DiscordLink />
-            {sessionTools}
+            {training ? sessionTools : audioControls}
           </div>
         </header>
+      )}
+      {homeControlsOpen && !inFight && (
+        <ControlsDialog onClose={() => setHomeControlsOpen(false)} />
       )}
       <p className={styles.keyboardNotice}>Desktop keyboard required</p>
       <div className={styles.debugLayout}>
         <div className={styles.mainContent}>
-          {launched ? (
+          {!training ? (
+            <ChallengeScreen
+              zoomPreference={zoomPreference}
+              overlaysPreference={overlaysPreference}
+              zoomStorage={zoomStorage}
+              muted={muted}
+              music={music}
+              history={history}
+              historySnapshot={historySnapshot}
+              onHistoryChange={onHistoryChange}
+              bests={bests}
+              sessionTools={audioControls}
+              onRunChange={setRunEncounterId}
+            />
+          ) : launched ? (
             <EncounterScreen
               zoomPreference={zoomPreference}
               overlaysPreference={overlaysPreference}
@@ -221,9 +270,6 @@ export default function App() {
                         setDebugOpen(false);
                 }}
               />
-              {homeControlsOpen && (
-                <ControlsDialog onClose={() => setHomeControlsOpen(false)} />
-              )}
             </>
           )}
         </div>

@@ -359,6 +359,13 @@ export function advanceSimulation(
       regeneratePlayer(state.player, fixedStepSeconds);
     }
     stepsExecuted++;
+    // Plan V54 survive goal: a death on this step has already ended the attempt, so it wins.
+    // A death sets the phase to "ended", so the phase check alone keeps the death result.
+    if (
+      state.elapsedSeconds >= (state.config.surviveSeconds ?? Infinity) &&
+      state.phase === "playing"
+    )
+      state.phase = "cleared";
     if (state.player.healthHp === 0 || currentPhase(state) === "cleared") {
       state.accumulatorSeconds = 0;
       return {

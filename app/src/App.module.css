@@ -1198,3 +1198,191 @@ kbd {
   margin-top: 8px;
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- A challenge entry's run block in the rail ---------- */
+.rail[data-challenge] {
+  grid-template-areas:
+    "head boss"
+    "goal goal"
+    "vitals vitals"
+    "cond cond"
+    "foot foot";
+}
+.railGoal {
+  grid-area: goal;
+  display: flex;
+  align-items: baseline;
+  gap: 4px 12px;
+  height: 28px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.railGoal small,
+.railGoalTrack {
+  display: none;
+}
+.railEntry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--smoke);
+}
+.railGoalKicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--smoke);
+}
+.railGoal strong {
+  color: var(--honey);
+}
+.railGoal output {
+  min-width: 56px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.railGoalTarget {
+  color: var(--wax);
+}
+@media (min-width: 1100px) {
+  .railGoal {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    height: auto;
+    padding: 10px 12px 12px;
+    white-space: normal;
+    overflow: visible;
+    background: color-mix(in srgb, var(--night) 55%, transparent);
+    border: 1px solid var(--seam);
+    border-left: 2px solid var(--honey);
+  }
+  .railEntry {
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .railGoalKicker {
+    margin-top: 4px;
+    color: var(--honey);
+  }
+  .railGoal strong {
+    font: 700 24px/1.05 var(--display);
+    color: var(--wax);
+  }
+  .railGoal output {
+    font-size: 40px;
+    line-height: 1;
+    color: var(--honey);
+  }
+  .railGoalTrack {
+    display: block;
+    height: 6px;
+    background: var(--hp-empty);
+  }
+  .railGoalTrack span {
+    display: block;
+    height: 100%;
+    background: var(--honey);
+  }
+  .railGoal small {
+    display: block;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--smoke);
+  }
+  /* The time left is the number that matters in a run; the time survived steps back. */
+  .rail[data-challenge] .clock output {
+    font-size: 18px;
+  }
+}
+
+/* What a run makes redundant in the rail: the character sheet, and on a survive fight the time
+   survived beside the time left. The time stays in the page for assistive technology. */
+.rail[data-challenge] .stats,
+.rail[data-challenge="survive"] .clock output {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* Focus lands on the results heading for screen readers; it is not a control, so it draws no ring. */
+.results h2:focus-visible {
+  outline: 0;
+}
+.finalHits::before {
+  content: "Last hits";
+  align-self: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--smoke);
+}
+.resultTime small {
+  font-size: 0.45em;
+  font-weight: 600;
+  color: var(--smoke);
+}
+
+/* The line under the boss's name on the countdown crosses arena edges and rings of its own colour. */
+.countdown:not(.paused) small:first-of-type {
+  padding: 2px 12px;
+  background: color-mix(in srgb, var(--night) 82%, transparent);
+}
+.railGoalEnds {
+  display: none;
+}
+/* The fight is over: the results panel has the numbers now. */
+.railGoal[data-ended] {
+  opacity: 0.45;
+}
+/* A run's results carry few tiles, so each takes the row. */
+.results[data-run] dl div {
+  grid-column: 1 / -1;
+}
+@media (min-width: 1100px) {
+  .railGoalEnds {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--smoke);
+  }
+}
+
+/* A run's band in a mid-width window: two rows instead of four, so the fight keeps the height. */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .rail[data-challenge] {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "head goal"
+      "vitals foot"
+      "cond cond";
+  }
+  .rail[data-challenge] .railFooter {
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  .rail[data-challenge] .railGoal {
+    align-items: center;
+  }
+}
+@media (min-width: 1100px) {
+  .railGoalEnds {
+    font-size: 12px;
+  }
+  .railGoalEnds span:last-child {
+    color: var(--honey);
+  }
+}

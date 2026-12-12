@@ -7,6 +7,8 @@ type Props = {
   view: EncounterView;
   displayName: string;
   phases: readonly LadderPhase[];
+  /** Replaces the phase row under the bar, for a challenge fight's goal against the boss's health. */
+  caption?: Readonly<{ label: string; value: string }> | null;
 };
 
 const percent = (fraction: number) => `${Math.max(0, Math.min(1, fraction)) * 100}%`;
@@ -16,7 +18,7 @@ const percent = (fraction: number) => `${Math.max(0, Math.min(1, fraction)) * 10
  * accessible boss progress lives in the rail. Texts are drawn from data
  * attributes so they never duplicate text the rail already exposes.
  */
-export function BossBar({ view, displayName, phases }: Props) {
+export function BossBar({ view, displayName, phases, caption = null }: Props) {
   const fraction = view.bossHealthFraction;
   return (
     <div className={styles.bossBar} aria-hidden="true">
@@ -34,7 +36,7 @@ export function BossBar({ view, displayName, phases }: Props) {
         </div>
       )}
       <div className={styles.phaseRow}>
-        {phases.length > 1 && (
+        {phases.length > 1 && !caption && (
           <span className={styles.pips}>
             {phases.map((phase) => (
               <span
@@ -56,7 +58,11 @@ export function BossBar({ view, displayName, phases }: Props) {
             ))}
           </span>
         )}
-        <span className={styles.phase} data-text={view.phaseLabel} />
+        {caption ? (
+          <span className={styles.goal} data-text={caption.label} data-value={caption.value} />
+        ) : (
+          <span className={styles.phase} data-text={view.phaseLabel} />
+        )}
       </div>
     </div>
   );

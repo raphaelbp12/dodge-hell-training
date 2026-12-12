@@ -79,6 +79,31 @@
   color: var(--smoke);
   text-shadow: 0 1px 2px var(--night);
 }
+/* A plate under the label: it crosses arena edges and telegraph rings, and must stay readable on both. */
+.phase {
+  padding: 1px 8px;
+  background: color-mix(in srgb, var(--night) 72%, transparent);
+}
+/* A challenge goal, in the shape of the survive line: a small label and the live number large. */
+.goal {
+  padding: 1px 10px;
+  background: color-mix(in srgb, var(--night) 72%, transparent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--wax);
+}
+.goal::before {
+  content: attr(data-text);
+}
+.goal::after {
+  content: attr(data-value);
+  margin-left: 8px;
+  font-size: 20px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--honey);
+}
 .pips {
   display: flex;
   gap: 4px;

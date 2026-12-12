@@ -28,6 +28,9 @@ import { BossBar } from "./hud/BossBar";
 import { PlayerVitals } from "./hud/PlayerVitals";
 import type { LadderPhase } from "./PhaseLadder";
 import { liteEffects } from "../game/phaser/fx/quality";
+import { GoalCall, SurviveBar } from "./challenge/ChallengeHud";
+import { healthGoalCaption } from "./challenge/goal";
+import type { ChallengeSession } from "./challengeSession";
 import styles from "../App.module.css";
 
 /**
@@ -72,6 +75,7 @@ export function EncounterScreen({
   onDebugOpenChange,
   sessionTools,
   replayFile = null,
+  challenge,
 }: {
   zoomPreference: RefObject<number>;
   /** Presentation-only overlays flag, kept in memory across Retry and Home (D-50-4). */
@@ -95,6 +99,8 @@ export function EncounterScreen({
   sessionTools: ReactNode;
   /** A replay to play back with Stop only; its attempt never reaches history (D-46-6, D-46-8). */
   replayFile?: ReplayFile | null;
+  /** A challenge entry: hides the Training-only controls and reports the outcome (plan V54). */
+  challenge?: ChallengeSession;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
@@ -110,6 +116,10 @@ export function EncounterScreen({
   // session and the shared selector via the App-owned drill state.
   const initialDrill = useRef(drill);
   const initialReplay = useRef(replayFile);
+  // A challenge entry is fixed for this runtime: the Challenge screen remounts this screen per entry and per run.
+  const initialChallenge = challenge !== undefined;
+  const challengeRef = useRef(challenge);
+  challengeRef.current = challenge;
   const phases: LadderPhase[] = ladderPhasesOf(config);
   const initialPhaseIndex = drill?.phaseIndices[0] ?? 0;
   const [view, setView] = useState<EncounterView>({
@@ -188,7 +198,8 @@ export function EncounterScreen({
         initialMuted: initialMuted.current,
         initialMusicEnabled: initialMusic.current,
         // A recording holds no debug flags, so playback runs with the defaults.
-        initialDebugSettings: initialReplay.current
+        // Neither a recording nor a challenge entry takes debug flags (DC-V54-28).
+        initialDebugSettings: initialReplay.current || initialChallenge
           ? undefined
           : initialDebugSettings.current,
         onZoomChange: (zoom) => {
@@ -206,7 +217,9 @@ export function EncounterScreen({
           onHistoryChange(
             history.save({ id: `${runtimeId}:${attemptId}`, ...metrics }),
           );
+          challengeRef.current?.onOutcome(result.outcome);
         },
+        onRetryRequest: initialChallenge ? () => challengeRef.current?.onNewRun() : undefined,
       },
     );
     runtime.current = handle;
@@ -223,8 +236,8 @@ export function EncounterScreen({
     runtime.current?.setMusicEnabled(music);
   }, [music]);
   useEffect(() => {
-    runtime.current?.setDebugSettings(debugSettings);
-  }, [debugSettings]);
+    if (!initialChallenge) runtime.current?.setDebugSettings(debugSettings);
+  }, [debugSettings, initialChallenge]);
   const openPhasePanel = () => {
     runtime.current?.setControlsOpen(false);
     setControlsOpen(false);
@@ -237,11 +250,16 @@ export function EncounterScreen({
     runtime.current?.resume();
   };
   const retryAttempt = () => {
+    if (challenge) {
+      challenge.onNewRun();
+      return;
+    }
     setPhaseOpen(false);
     runtime.current?.retry();
   };
   const rulesVersionMismatch =
     replayFile !== null && replayFile.rulesVersion !== config.rulesVersion;
+  const surviveSeconds = challenge?.goal.surviveSeconds ?? null;
   const dangerous =
     view.status === "running" &&
     view.healthHp / PALADIN_STATS.healthHp < DANGER_HEALTH_FRACTION;
@@ -275,6 +293,7 @@ export function EncounterScreen({
           // changed under the player, so the fight stays paused until they resume it.
           if (view.status === "countdown") host.current?.focus({ preventScroll: true });
         }}
+        challenge={challenge}
       />
       <div className={styles.liveLayout}>
         <div className={styles.playfield}>
@@ -297,8 +316,18 @@ export function EncounterScreen({
           {!liteEffects() && <div className={styles.vignette} aria-hidden="true" />}
           {view.status !== "countdown" && !view.result && (
             <>
-              <BossBar view={view} displayName={displayName} phases={phases} />
-              <PlayerVitals view={view} />
+              {surviveSeconds === null ? (
+                <BossBar
+                  view={view}
+                  displayName={displayName}
+                  phases={phases}
+                  caption={challenge && healthGoalCaption(challenge.goal, view.bossHealthFraction)}
+                />
+              ) : (
+                <SurviveBar displayName={displayName} surviveSeconds={surviveSeconds} view={view} />
+              )}
+              {/* In a run a second clock counting up competes with the goal. */}
+              <PlayerVitals view={view} showStreak={!challenge} />
             </>
           )}
           {view.status === "running" && view.elapsedSeconds < GO_FLASH_SECONDS && (
@@ -319,7 +348,8 @@ export function EncounterScreen({
               <span key={Math.ceil(view.countdownRemainingSeconds)}>
                 {Math.ceil(view.countdownRemainingSeconds)}
               </span>
-              <small>{view.phaseLabel}</small>
+              <small>{challenge ? challenge.entryLine : view.phaseLabel}</small>
+              {challenge && <GoalCall goal={challenge.goal} />}
               <small>
                 <kbd>WASD</kbd> to move
               </small>
@@ -331,7 +361,9 @@ export function EncounterScreen({
               aria-label="Paused overlay"
             >
               <span>Paused</span>
-              <small>{view.phaseLabel}</small>
+              {/* Before the lines, which the pause styles pick out by position. */}
+              {challenge && <GoalCall goal={challenge.goal} underPlate />}
+              <small>{challenge ? challenge.entryLine : view.phaseLabel}</small>
               <small>Press Esc to resume</small>
             </div>
           )}
@@ -358,9 +390,10 @@ export function EncounterScreen({
               displayName={displayName}
               historySnapshot={historySnapshot}
               heading={resultHeading}
-              replay={replay}
+              replay={challenge ? null : replay}
               onRetry={() => runtime.current?.retry()}
               onHome={onHome}
+              challenge={challenge}
             />
           )}
         </div>
