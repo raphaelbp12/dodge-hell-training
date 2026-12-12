@@ -102,6 +102,12 @@ Stryker is interrupted after `DIFF_BUDGET_MINUTES` (24), inside the 30-minute jo
 **Catches:** a runtime module under `src/` with no sibling `.test.ts`, `.test.tsx` or `.property.test.ts` and no entry in `app/lint/test-presence-allowlist.json`; an allowlisted module that now has a test; an allowlisted path that no longer exists.
 **Run:** `npx vitest run lint/test-presence.test.ts`.
 
+## Real-time fights in browser specs
+
+**Catches:** a `test(...)` in `app/tests/**/*.spec.ts` that leaves the fight on a free-running clock: `launch(...)` or `finishCountdown(...)` without a literal `false` second argument, or any `<x>.clock.resume()`. Rule `test-real-time/no-real-time-fight`, on in `.oxlintrc.json`. Pass `false` and advance with `stepUntil` or `page.clock.runFor`. Exempt: a title or `{ tag }` containing `@soak`, and a test listed in `app/lint/test-real-time-allowlist.json` under `"<spec path from app/>::<title>"` (a templated title is its source text, e.g. `works at ${width}px`). Not detectable: pressing Start or Enter to begin a fight without the controlled clock.
+**Allowlist:** every entry needs a non-empty reason, and the list can only shrink: an entry whose test no longer runs a real-time fight (migrated, renamed or removed) fails `lint/test-real-time.test.ts`.
+**Run:** `npx vitest run lint/test-real-time.test.ts`; `npm run lint`.
+
 ## Pixel reads and fixed waits in browser specs (plan V37)
 
 **Catches:** a raw `getImageData` call in any `app/tests/**/*.{ts,tsx,mts,cts,js,mjs}` file (also written `ctx["getImageData"]`, destructured, in a sequence expression or through `.call`, `.apply` or `.bind`); tests read canvas pixels only through `readCanvasPixels` in `app/tests/canvas-pixels.ts`, which takes a region. The rule `test-pixel-reads/no-get-image-data` is on in `.oxlintrc.json`. The rule `test-pixel-reads/no-wait-for-timeout` is also on for all those files, with the same indirect forms; an oxlint override turns `no-get-image-data` off for `tests/canvas-pixels.ts` only. The two `@soak` tests in `app.spec.ts` sample on a fixed real-time interval that the test measures, so each of those two lines carries an `oxlint-disable-next-line` comment with that reason (owner decision, SAFE-46). A disable comment with a written reason is the only escape from either rule, and those two lines are its only use.
