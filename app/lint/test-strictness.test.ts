@@ -58,6 +58,27 @@ describe("no-bare-to-throw", () => {
     ]);
   });
 
+  it("flags a matcher written with a string or template key, and ignores a variable key", () => {
+    expect(
+      lint(
+        [
+          'expect(() => a())["toThrow"]();',
+          "expect(() => a())[`toThrowError`]();",
+          "expect(() => a())[toThrow]();",
+          'expect(() => a())["not"].toThrow();',
+          'expect(() => a()).not["toThrow"]();',
+          "expect(() => a())[not].toThrow();",
+          // A template with a placeholder is not a static name, whatever its first part.
+          "expect(() => a())[`toThrow${suffix}`]();",
+        ].join("\n"),
+      ),
+    ).toEqual([
+      "no-bare-to-throw:1",
+      "no-bare-to-throw:2",
+      "no-bare-to-throw:6",
+    ]);
+  });
+
   it("allows a call that names the error", () => {
     expect(
       lint(

@@ -8,11 +8,24 @@
 
 const THROW_MATCHERS = new Set(["toThrow", "toThrowError"]);
 
+/**
+ * The static name of a property key, or null when it is computed from a
+ * variable: `x["toThrow"]()` is the same call as `x.toThrow()`. Each rule file
+ * is a standalone plugin, so this is the same helper as in test-pixel-reads.js
+ * and determinism.js.
+ */
+function keyName(key, computed) {
+  if (!computed && key.type === "Identifier") return key.name;
+  if (key.type === "Literal" && typeof key.value === "string") return key.value;
+  if (key.type === "TemplateLiteral" && key.expressions.length === 0)
+    return key.quasis[0].value.cooked;
+  return null;
+}
+
 /** True when `node` is `<expr>.not`. */
 const isNot = (node) =>
   node?.type === "MemberExpression" &&
-  node.property.type === "Identifier" &&
-  node.property.name === "not";
+  keyName(node.property, node.computed) === "not";
 
 const noBareToThrow = {
   meta: {
@@ -26,17 +39,17 @@ const noBareToThrow = {
     return {
       CallExpression(node) {
         const { callee } = node;
+        if (callee.type !== "MemberExpression") return;
+        const matcher = keyName(callee.property, callee.computed);
         if (
-          callee.type !== "MemberExpression" ||
-          callee.property.type !== "Identifier" ||
-          !THROW_MATCHERS.has(callee.property.name) ||
+          !THROW_MATCHERS.has(matcher) ||
           node.arguments.length > 0 ||
           isNot(callee.object)
         )
           return;
         context.report({
           node,
-          message: `${callee.property.name}() with no argument passes on any error: pass the error class or a message pattern that identifies the check.`,
+          message: `${matcher}() with no argument passes on any error: pass the error class or a message pattern that identifies the check.`,
         });
       },
     };

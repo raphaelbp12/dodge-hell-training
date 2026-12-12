@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 
@@ -19,7 +19,8 @@ function modulesUnder(directory: string, appRoot: string): string[] {
     const path = join(directory, name);
     if (statSync(path).isDirectory()) return name === "__fixtures__" ? [] : modulesUnder(path, appRoot);
     if (!/\.tsx?$/.test(name) || NOT_A_MODULE.test(name)) return [];
-    return [relative(appRoot, path)];
+    // Forward slashes on every host: the allowlist keys are written that way.
+    return [relative(appRoot, path).split(sep).join("/")];
   });
 }
 
