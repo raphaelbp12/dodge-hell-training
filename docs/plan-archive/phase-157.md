@@ -6,7 +6,7 @@ This phase adds data, pure logic and one storage adapter. It adds no screen. Eve
 
 ### Step 157.1 - Playlist Data And Validation
 
-Status: pending. Dependencies: 156.2.
+Status: complete. Dependencies: 156.2.
 
 **Implementation prompt**
 
@@ -24,9 +24,15 @@ Add a validator and typed accessor under `app/src/game/config/` that discovers t
 
 **Acceptance:** the three shipped playlists validate and match DC-V54-30; each rule rejects its counterexample; adding a fourth playlist needs only a new JSON file.
 
+**Execution and verification**
+
+- Changed: new `app/src/game/data/playlists/{easy,normal,hard}.json` and `app/src/game/config/playlists.ts` (`validatePlaylist`, `orderPlaylists`, `loadPlaylists`, `PLAYLISTS`, `playlistOf`, discovered with `import.meta.glob`, validated at load). `data-contract.test.ts` gained a claim for the playlist files. Encounter, difficulty and drill checks reuse `isDefeatEncounter`, `DIFFICULTY_IDS` and the primary archetype's phase count; no `validateEncounterConfig` call (plan author's ruling).
+- Checks: `playlists.test.ts` (each rejection rule with file and path, shipped files, order, entry lists, index 2 is `phase-3-pond-barrage`, a fourth file needs no code) seen failing first (module missing), then passing; `data-contract.test.ts` passes; `npx tsc -b` and `npm run lint` clean.
+- Acceptance: all met.
+
 ### Step 157.2 - Challenge Entry Configuration And Rules Identity
 
-Status: pending. Dependencies: 157.1, 156.5.
+Status: complete. Dependencies: 157.1, 156.5.
 
 **Implementation prompt**
 
@@ -43,9 +49,15 @@ The `normal` difficulty produces today's values but still gets its own challenge
 
 **Acceptance:** every entry of the three shipped playlists resolves to a validated configuration with the right goal, drill and identity; baseline configurations and identities are untouched.
 
+**Execution and verification**
+
+- Changed: new `app/src/game/config/challenge-entry.ts` (`resolveChallengeEntry`, `challengeRulesVersion`) and `challenge-entry.test.ts`. The entry applies `applyDifficulty`, sets `surviveSeconds` only when the difficulty row has one, and sets `rulesVersion` to `<baseline>-challenge-<difficulty>-d<difficultiesVersion>`; a drill is `normalizeDrillSelection({ phaseIndices, loop: false })`, and the simulation adds `-drill-p2-once` itself through `drillRulesVersion`. No `validateEncounterConfig` call (plan author's ruling); the transform already validates what it scales.
+- Checks: `challenge-entry.test.ts` (11 tests: goal, drill, identity strings, version change, no baseline identity reused, baseline object untouched, every shipped entry, and a fixed-step Queen run that ends `cleared` in phase index 2 only) passes; the test file was written before the module existed. `npx tsc -b` and `npm run lint` clean.
+- Acceptance: all met.
+
 ### Step 157.3 - Run Model
 
-Status: pending. Dependencies: 157.1.
+Status: complete. Dependencies: 157.1.
 
 **Implementation prompt**
 
@@ -62,9 +74,15 @@ There is no retry-entry transition and no resume: the only way out of `failed` o
 
 **Acceptance:** the model encodes DC-V54-16, DC-V54-18 and DC-V54-19 with no path that resumes or retries an entry; it imports nothing from React, Phaser, the DOM or storage.
 
+**Execution and verification**
+
+- Changed: new `app/src/game/config/challenge-run.ts` (`startRun`, `applyAttemptResult`, `nextEntry`, `entriesCleared`) and `challenge-run.test.ts` (11 tests). Choice: `applyAttemptResult` on a run that is not `playing` returns it unchanged, so no result can retry or resume an entry.
+- Checks: the suite passes; written before the module existed. `npx tsc -b` and `npm run lint` clean.
+- Acceptance: all met (the module imports only the `Playlist` type).
+
 ### Step 157.4 - Best-Result Storage
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -79,3 +97,9 @@ Run progress is never written here: only the best result (DC-V54-18).
 **Focused checks:** failing tests first: round trip; a lower later result does not replace a higher one; `completed` is sticky; two playlists do not affect each other; malformed JSON, a wrong schema version and a throwing storage each read as empty. Extend `persistence-contract.test.ts` if it enumerates the storage keys. Then `npx tsc -b`.
 
 **Acceptance:** best results persist per playlist as DC-V54-20 states; no other run state is stored; phase-level `npm run verify` passes; the `verifier` has run `npm run test:mutation:diff` for the changed modules.
+
+**Execution and verification**
+
+- Changed: new `app/src/storage/challenge.ts` (`ChallengeBestStore`, `CHALLENGE_STORAGE_KEY`, `CHALLENGE_SCHEMA_VERSION`) and `challenge.test.ts` (17 tests). The store reads once at construction and keeps the snapshot in memory, so a throwing storage degrades to a memory-only best. `persistence-contract.test.ts` does not enumerate storage keys, so it is unchanged.
+- Checks: `challenge.test.ts` and the storage suites pass; written before the module existed. `npx tsc -b` and `npm run lint` clean. The orchestrator then ran `npm run verify` and `npm run test:mutation:diff` for the phase: both passed, with a 100% mutation score and no survivors.
+- Acceptance: met.
