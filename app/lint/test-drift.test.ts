@@ -71,6 +71,19 @@ describe("no-hardcoded-rules-version", () => {
       ),
     ).toEqual([]);
   });
+
+  it("flags a multi-digit drill suffix and ignores a version inside longer text", () => {
+    expect(
+      lint(
+        [
+          'const a = "crystal-worm-child-swarm-paladin-v7-drill-p10-12-once";',
+          'const b = "see crystal-worm-v7";',
+          "declare const x: string;",
+          "const c = `crystal-worm-v7${x}`;",
+        ].join("\n"),
+      ),
+    ).toEqual(["no-hardcoded-rules-version:1"]);
+  });
 });
 
 describe("no-clock-step-in-poll", () => {
@@ -106,6 +119,22 @@ describe("no-clock-step-in-poll", () => {
       ),
     ).toEqual([]);
   });
+
+  it("flags only clock steps inside a poll, whatever else is called around them", () => {
+    expect(
+      lint(
+        [
+          ...prelude,
+          "declare function helper(callback: () => void): void;",
+          "helper();",
+          "helper(() => page.clock.runFor(1));",
+          "helper(() => page.runFor(1));",
+          "await expect.poll(async () => { await page.runFor(1); await page.other.runFor(1); runFor(1); return 1; }).toBe(1);",
+          "await expect.poll(async () => { await page.clock.runFor(1); return 1; }).toBe(1);",
+        ].join("\n"),
+      ),
+    ).toEqual(["no-clock-step-in-poll:8"]);
+  });
 });
 
 describe("typed-exact-expectation", () => {
@@ -135,5 +164,17 @@ describe("typed-exact-expectation", () => {
         ].join("\n"),
       ),
     ).toEqual([]);
+  });
+
+  it("keeps reporting after a matcher called with no argument", () => {
+    expect(
+      lint(
+        [
+          "declare const expect: (value: unknown) => any;",
+          "expect(1).toEqual();",
+          "expect(1).toEqual({ x: 0 });",
+        ].join("\n"),
+      ),
+    ).toEqual(["typed-exact-expectation:3"]);
   });
 });

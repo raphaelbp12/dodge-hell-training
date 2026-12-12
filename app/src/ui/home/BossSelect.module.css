@@ -1,0 +1,105 @@
+.select {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 8px 10px;
+  text-align: center;
+  color: var(--smoke);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--card-accent) 7%, transparent), transparent 70%),
+    color-mix(in srgb, var(--comb) 88%, transparent);
+  border: 1px solid var(--seam);
+  /* Clipped corners instead of rounded ones: the hive is cut, not moulded. */
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%, 0 10px);
+  cursor: pointer;
+  transition: transform 160ms ease-out, background-color 160ms, color 160ms;
+}
+/* Visually hidden but focusable and checkable (not display: none). */
+.card input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.card:hover {
+  color: var(--wax);
+  border-color: color-mix(in srgb, var(--card-accent) 45%, var(--seam));
+}
+.emblem {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  color: color-mix(in srgb, var(--card-accent) 55%, var(--seam));
+  transition: color 160ms, filter 160ms;
+}
+.name {
+  font: 700 22px / 1.05 var(--display);
+  color: var(--wax);
+  overflow-wrap: anywhere;
+}
+.meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.best {
+  color: var(--card-accent);
+  font-weight: 600;
+}
+.card:has(input:checked) {
+  color: var(--wax);
+  border-color: var(--card-accent);
+  background:
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--card-accent) 22%, transparent), transparent 70%),
+    var(--comb-raised);
+  box-shadow: inset 0 -3px 0 var(--card-accent);
+  transform: translateY(-4px);
+}
+.card:has(input:checked) .emblem {
+  color: var(--card-accent);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--card-accent) 60%, transparent));
+}
+.card:has(input:checked) .name {
+  color: var(--card-accent);
+}
+.card:has(input:focus-visible) {
+  outline: 2px solid var(--card-accent);
+  outline-offset: -4px;
+}
+
+@media (max-width: 900px) {
+  .select {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .select {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .emblem {
+    width: 44px;
+    height: 44px;
+  }
+  .emblem svg {
+    width: 40px;
+    height: 40px;
+  }
+}

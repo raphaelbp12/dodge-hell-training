@@ -1,0 +1,37 @@
+/**
+ * Every colour the entity decoration draws. Dark ink reads on the coral body,
+ * the player's white and every telegraph colour; translucent layers are
+ * listed with their alpha so the test can check their blend over the floor
+ * and the honey against the reserved colours.
+ */
+export const decorColours = {
+  shadow: 0x0a070e,
+  ink: 0x241a2c,
+  gold: 0xb8862a,
+  goldDark: 0x7a5418,
+  cape: 0x7a2335,
+  royalCape: 0x4a2a6a,
+  comb: 0x5a3a20,
+  crystalCore: 0x5fd0d8,
+  crystalLine: 0x2e5a6a,
+  lilac: 0x8c7bd0,
+  miasma: 0x4e8a5a,
+  portalRed: 0x8e2a3a,
+  thread: 0x9a9bb0,
+  shadeGlow: 0x9c9ce0,
+  wingQueen: 0xc8d8e8,
+  wingBlue: 0x8cb8e8,
+  wingRed: 0x6a2e3e,
+  wingYellow: 0xe8d070,
+} as const;
+
+export type DecorColour = (typeof decorColours)[keyof typeof decorColours];
+
+/** Alphas of the translucent layers drawn under the bodies. */
+export const decorAlphas = {
+  shadow: 0.38,
+  wing: 0.45,
+  aura: 0.22,
+  wisp: 0.4,
+  thread: 0.7,
+} as const;

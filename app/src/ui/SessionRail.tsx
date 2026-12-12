@@ -3,12 +3,14 @@ import type { EncounterView } from "../game/phaser/encounter";
 import { PALADIN_STATS } from "../game/config/stats";
 import { ConditionList } from "./ConditionList";
 import { PhaseLadder, type LadderPhase } from "./PhaseLadder";
+import { FullscreenButton } from "./hud/FullscreenButton";
 import {
   bossHealthPercent,
   formatSeconds,
   formatZoom,
   healthPercent,
 } from "./format";
+import { RailGoal } from "./challenge/ChallengeHud";
 import type { ChallengeSession } from "./challengeSession";
 import styles from "../App.module.css";
 
@@ -23,19 +25,25 @@ type Props = {
   onRetry: () => void;
   onHome: () => void;
   onControls: () => void;
+  /** Called after a fullscreen toggle, to give the game back its focus. */
+  onFullscreenDone?: () => void;
   /** Playback shows Stop only (D-46-6). */
   replay?: boolean;
   /** The Debug button and Mute checkbox, owned by `App` so refs and handlers match Home. */
   sessionTools: ReactNode;
-  /** A challenge entry: its HUD line and countdown replace the Phases button (DC-V54-27, DC-V54-28). */
-  challenge?: Pick<ChallengeSession, "entryLine" | "surviveSeconds">;
+  /** A challenge entry: its run block replaces the ladder and the Phases button (DC-V54-27, DC-V54-28). */
+  challenge?: ChallengeSession;
 };
 
-const statusText = (view: EncounterView) =>
+const statusText = (view: EncounterView, challenge: boolean) =>
   view.status === "ended"
     ? view.result?.outcome === "cleared"
-      ? "Boss defeated"
-      : "Defeated"
+      ? // A challenge entry can end on the clock or on a phase, with the boss alive.
+        challenge
+        ? "Goal met"
+        : "Boss defeated"
+      : // Under the boss's name, "Defeated" read as the boss's defeat.
+        "You died"
     : view.status === "paused"
       ? "Paused"
       : view.status === "countdown"
@@ -59,20 +67,24 @@ export function SessionRail({
   onRetry,
   onHome,
   onControls,
+  onFullscreenDone = () => {},
   replay = false,
   sessionTools,
   challenge,
 }: Props) {
   const hpPercent = healthPercent(view.healthHp, PALADIN_STATS.healthHp);
+  // The styles drop what a run makes redundant: on a survive fight, the time survived beside the time left.
+  const kind = challenge && (challenge.goal.surviveSeconds === null ? "defeat" : "survive");
   return (
-    <div className={styles.rail} aria-label="Session HUD">
+    <div className={styles.rail} aria-label="Session HUD" data-challenge={kind}>
       <div className={styles.railHead}>
         <h1 className={styles.railName}>{displayName}</h1>
         <span role="status" aria-label="Session status">
-          {statusText(view)}
+          {statusText(view, !!challenge)}
         </span>
       </div>
-      {view.bossHealthFraction !== null && (
+      {challenge && <RailGoal challenge={challenge} view={view} />}
+      {view.bossHealthFraction !== null && !challenge && (
         <div className={styles.bossBar}>
           <meter
             aria-label="Boss progress"
@@ -83,7 +95,7 @@ export function SessionRail({
           <span>{bossHealthPercent(view.bossHealthFraction)}%</span>
         </div>
       )}
-      {view.phaseCount > 1 && <PhaseLadder phases={phases} view={view} />}
+      {view.phaseCount > 1 && !challenge && <PhaseLadder phases={phases} view={view} />}
       <div className={styles.vitals}>
         <span className={styles.health}>
           <span className={styles.hpTrack}>
@@ -108,16 +120,6 @@ export function SessionRail({
             {formatSeconds(view.elapsedSeconds, 1)}
           </output>
           <span>{view.hitsTaken} hits</span>
-          {challenge && (
-            <>
-              <span aria-label="Challenge entry">{challenge.entryLine}</span>
-              {challenge.surviveSeconds !== null && (
-                <output aria-label="Time remaining" aria-live="off">
-                  {formatSeconds(Math.max(0, challenge.surviveSeconds - view.elapsedSeconds), 1)}
-                </output>
-              )}
-            </>
-          )}
         </span>
         <span aria-label="Primary stats" className={styles.stats}>
           <span>{PALADIN_STATS.vitality} VIT</span>
@@ -135,6 +137,9 @@ export function SessionRail({
         Zoom {formatZoom(view.zoom)}x <kbd>O</kbd> <kbd>P</kbd>
       </p>
       <div className={styles.railFooter}>
+        {!view.result && (
+          <span className={styles.railLabel} aria-hidden="true" data-text="Menu" />
+        )}
         <div
           className={`${styles.actions} ${view.result ? styles.hiddenActions : ""}`}
           inert={!!view.result}
@@ -164,15 +169,17 @@ export function SessionRail({
               >
                 Resume
               </button>
+              {/* A challenge has no retry of one fight: both leave the run (DC-V54-16). */}
               <button type="button" onClick={onRetry}>
-                Retry
+                {challenge ? "Restart run" : "Retry"}
               </button>
               <button type="button" onClick={onHome}>
-                Home
+                {challenge ? "Quit run" : "Home"}
               </button>
               <button type="button" onClick={onControls}>
                 Controls
               </button>
+              <FullscreenButton onDone={onFullscreenDone} />
             </>
           )}
         </div>

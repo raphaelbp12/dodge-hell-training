@@ -80,4 +80,26 @@ describe("determinism/no-ambient-entropy", () => {
       ),
     ).toEqual([3]);
   });
+
+  it("keeps reporting after plain calls, constructors and unrelated members", () => {
+    expect(
+      lint(
+        [
+          "declare const clock: { now(): number };",
+          "const random = () => 4;",
+          "random();",
+          "clock.now();",
+          "new Map();",
+          "new Foo();",
+          "Math.random();",
+        ].join("\n"),
+      ),
+    ).toEqual([7]);
+  });
+
+  it("does not report a computed member that merely shares a forbidden name", () => {
+    expect(
+      lint(["const random = 'floor';", "Math[random]();"].join("\n")),
+    ).toEqual([]);
+  });
 });

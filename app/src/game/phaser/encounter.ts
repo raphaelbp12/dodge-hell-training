@@ -60,11 +60,13 @@ import { weaponZonePixels } from "./hit-zone-drawing";
 import { drawConditionChipsFor } from "./condition-chips";
 import {
   acceptsGameplayKeys,
+  GAMEPLAY_KEY_CODES,
   nextOverlaysVisible,
   shownWhenVisible,
   weaponZoneShown,
 } from "./overlay-visibility";
 import { WEAPON_HIT_ZONE_WIDTH_TILES } from "../config/data";
+import { EncounterFx } from "./fx/encounter-fx";
 
 export type EncounterView = {
   healthHp: number;
@@ -100,6 +102,8 @@ export type EncounterHandle = {
   retry(): void;
   applyDrill(drill: DrillSelection | null): void;
   setMuted(muted: boolean): void;
+  /** Turns only the music on or off; sound effects follow `setMuted`. */
+  setMusicEnabled(enabled: boolean): void;
   setControlsOpen(open: boolean): void;
   setDebugSettings(settings: DebugSettings): void;
   /** Debug panel's "next sub-phase" action; a no-op without sub-phases. */
@@ -116,6 +120,8 @@ type EncounterOptions = {
   replay?: ConstructorParameters<typeof SessionController>[3];
   initialZoom?: number;
   initialMuted?: boolean;
+  /** Presentation-only music flag; omitted means on. */
+  initialMusicEnabled?: boolean;
   initialDebugSettings?: DebugSettings;
   onZoomChange?: (zoom: number) => void;
   /** Presentation-only overlays flag (V50); omitted means visible. */
@@ -170,6 +176,9 @@ class EncounterScene extends Phaser.Scene {
       : null,
   );
   private unlockAudio = (): void => this.hitAudio.unlock();
+  /** Presentation-only effect layers (particles, shake, sound); they never touch the simulation. */
+  private fx = new EncounterFx(this, () => this.host, () =>
+    this.sound instanceof Phaser.Sound.WebAudioSoundManager ? this.sound.context : null);
   private keys!: Record<
     "north" | "south" | "east" | "west" | "rotateLeft" | "rotateRight",
     Phaser.Input.Keyboard.Key
@@ -214,7 +223,8 @@ class EncounterScene extends Phaser.Scene {
     this.overlaysVisible = options.initialOverlaysVisible ?? true;
     this.onOverlaysVisibleChange = options.onOverlaysVisibleChange;
     this.onRetryRequest = options.onRetryRequest ?? (() => this.retry());
-    this.hitAudio.setMuted(options.initialMuted ?? false);
+    this.setMuted(options.initialMuted ?? false);
+    this.fx.setMusicEnabled(options.initialMusicEnabled ?? true);
     this.session.setDebugSettings(
       options.initialDebugSettings ?? DEFAULT_DEBUG_SETTINGS,
     );
@@ -291,21 +301,7 @@ class EncounterScene extends Phaser.Scene {
       return;
     }
     if (!acceptsGameplayKeys(document.activeElement === this.host, this.session.phase)) return;
-    if (
-      ![
-        "KeyW",
-        "KeyA",
-        "KeyS",
-        "KeyD",
-        "KeyO",
-        "KeyP",
-        "KeyQ",
-        "KeyE",
-        "KeyZ",
-        "KeyH",
-      ].includes(event.code)
-    )
-      return;
+    if (!GAMEPLAY_KEY_CODES.has(event.code)) return;
     event.preventDefault();
     if (event.repeat) return;
     this.suppressedMovement.delete(event.code);
@@ -341,14 +337,8 @@ class EncounterScene extends Phaser.Scene {
   };
 
   private clearMovement(): void {
-    for (const [direction, code] of Object.entries({
-      north: "KeyW",
-      south: "KeyS",
-      east: "KeyD",
-      west: "KeyA",
-      rotateLeft: "KeyQ",
-      rotateRight: "KeyE",
-    })) {
+    const codes = { north: "KeyW", south: "KeyS", east: "KeyD", west: "KeyA", rotateLeft: "KeyQ", rotateRight: "KeyE" };
+    for (const [direction, code] of Object.entries(codes)) {
       if (this.keys[direction as keyof typeof this.keys].isDown)
         this.suppressedMovement.add(code);
     }
@@ -379,6 +369,7 @@ class EncounterScene extends Phaser.Scene {
     if (this.disposed) return;
     this.session.pause();
     this.hitAudio.stop();
+    this.fx.setPaused(true);
     this.clearMovement();
     this.publishView();
   }
@@ -394,6 +385,7 @@ class EncounterScene extends Phaser.Scene {
     this.clearMovement();
     this.hitAudio.unlock();
     this.session.resume();
+    this.fx.setPaused(false);
     this.host.focus({ preventScroll: true });
     this.publishView();
   }
@@ -430,6 +422,7 @@ class EncounterScene extends Phaser.Scene {
     this.clearHitNumbers();
     this.arenaRenderer.clearExplosions();
     this.arenaRenderer.resetCounters();
+    this.fx.reset();
     this.hitAudio.reset();
     this.hitAudio.unlock();
     this.finalHitAmounts = [];
@@ -439,7 +432,9 @@ class EncounterScene extends Phaser.Scene {
     this.hudRemainingMilliseconds = 0;
   }
 
+  setMusicEnabled = (enabled: boolean): void => this.fx.setMusicEnabled(enabled);
   setMuted(muted: boolean): void {
+    this.fx.setMuted(muted);
     this.hitAudio.setMuted(muted);
     if (!muted) this.hitAudio.unlock();
   }
@@ -478,10 +473,12 @@ class EncounterScene extends Phaser.Scene {
       !this.keys ||
       this.controlsOpen ||
       this.session.phase === "paused" ||
-      this.session.phase === "ended" ||
       document.hidden
     )
       return;
+    // After the end nothing simulates; effects still play out.
+    if (this.session.phase === "ended")
+      return this.fx.frame(this.session, this.zoom, this.cameraRotation, delta, 0);
     if (
       document.activeElement !== this.host &&
       !(document.activeElement as HTMLElement | null)?.closest(
@@ -563,6 +560,7 @@ class EncounterScene extends Phaser.Scene {
     else this.arenaRenderer.clearExplosions();
     this.drawEntities();
     this.centerCamera();
+    this.fx.frame(this.session, this.zoom, this.cameraRotation, delta, activeSeconds, currentHits, newDetonations, newEvents, aimRadians);
     this.hudRemainingMilliseconds -= delta;
     if (
       this.hudRemainingMilliseconds <= 0 ||
@@ -880,6 +878,7 @@ class EncounterScene extends Phaser.Scene {
     this.disposed = true;
     this.clearHitNumbers();
     this.arenaRenderer?.destroy();
+    this.fx.destroy();
     this.hitAudio.dispose();
     this.session.home();
     this.input?.keyboard?.resetKeys();
@@ -937,6 +936,7 @@ export function createEncounter(
     retry: () => scene?.retry(),
     applyDrill: (drill) => scene?.applyDrill(drill),
     setMuted: (muted) => scene?.setMuted(muted),
+    setMusicEnabled: (enabled) => scene?.setMusicEnabled(enabled),
     setControlsOpen: (open) => scene?.setControlsOpen(open),
     setDebugSettings: (settings) => {
       options.initialDebugSettings = settings;

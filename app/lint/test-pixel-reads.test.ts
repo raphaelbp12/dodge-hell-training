@@ -93,6 +93,31 @@ describe("indirect forms", () => {
   }
 });
 
+describe("static key detection", () => {
+  it("does not flag a variable key, a rest element or an interpolated template", () => {
+    expect(
+      lint(
+        [
+          "declare const ctx: any;",
+          "declare const key: string;",
+          "const { ...rest } = ctx;",
+          "ctx[key];",
+          "ctx[`getImageData${key}`];",
+          "ctx.getImageData(0, 0, 1, 1);",
+        ].join("\n"),
+      ),
+    ).toEqual(["no-get-image-data:6"]);
+  });
+
+  it("does not flag a variable that is named like the banned member", () => {
+    expect(
+      lint(
+        ["declare const ctx: any;", "const getImageData = 'a';", "ctx[getImageData];"].join("\n"),
+      ),
+    ).toEqual([]);
+  });
+});
+
 describe("no-wait-for-timeout", () => {
   it("flags a fixed wait", () => {
     expect(

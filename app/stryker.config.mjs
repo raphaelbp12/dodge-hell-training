@@ -1,5 +1,7 @@
-// Mutation testing of the pure core (plan V22 A15-A18). Phaser and React code
-// are left to the Playwright and component suites.
+// Mutation testing of the pure core (plan V22 A15-A18), and since 2026-12-12
+// (user decision) of the presentation logic listed below. Drawing code and the
+// screens that only lay out other components are left to the Playwright and
+// component suites.
 import { readFileSync } from "node:fs";
 
 /** Files Stryker mutates; a leading `!` excludes. Shared with scripts/mutation-diff.mjs. */
@@ -16,7 +18,25 @@ export const MUTATE_GLOBS = [
   "src/game/session/**/*.ts",
   "src/storage/**/*.ts",
   "src/research/*.ts",
+  // Presentation logic (user decision, 2026-12-12): what a Challenge fight
+  // asks and how a run ends, the medal rules and their display, the untouched
+  // streak, the boss cards, and the decisions behind the effects. Each is
+  // listed by file, so a module joins only with tests that were measured
+  // against it. The .tsx tests run in the mutation run's `dom` project.
+  "src/ui/challenge/goal.ts",
+  "src/ui/challenge/ChallengeHud.tsx",
+  "src/ui/challenge/RunOutcome.tsx",
+  "src/ui/achievements/medals.ts",
+  "src/ui/achievements/useMedals.ts",
+  "src/ui/achievements/MedalToast.tsx",
+  "src/ui/achievements/MedalCase.tsx",
+  "src/ui/hud/streak.ts",
+  "src/ui/home/bossCards.ts",
+  "src/game/phaser/fx/quality.ts",
+  "src/game/phaser/fx/frame-events.ts",
+  "src/game/phaser/fx/audio/scheduler.ts",
   "!**/*.test.ts",
+  "!**/*.test.tsx",
   "!**/*.property.test.ts",
   "!**/*.soak.test.ts",
   "!**/*.bench.ts",
@@ -27,6 +47,47 @@ export const MUTATE_GLOBS = [
   "!src/research/helpText.ts",
   "!src/research/stepGuide.ts",
 ];
+
+/**
+ * Phrases in the names of tests too slow for a mutation run: the Queen's
+ * full-fight, five-minute and other long runs take 1 to 15 seconds each
+ * unmutated and ten times that instrumented, and every mutant they cover would
+ * pay for them. `vitest.mutation.config.ts` skips every test whose full name
+ * contains one. A fast test whose name happens to contain a phrase is skipped
+ * too, silently: until 2026-12-12 the phrase was "full fight", which also
+ * skipped five drill and session tests of 0 to 2 ms each, one of them written
+ * to kill mutants, and two medal tests. So each phrase is as narrow as its
+ * slow tests allow, and `scripts/mutation-shards.test.mjs` fails when a file
+ * outside SLOW_TEST_FILES uses one.
+ */
+export const SLOW_TEST_NAMES = [
+  "Queen's full fight",
+  "five-minute moving",
+  "eight phases carry",
+  "non-realigning glaive",
+  "stalled frame",
+];
+
+/** The only test files that may hold a test named with a SLOW_TEST_NAMES phrase. */
+export const SLOW_TEST_FILES = ["src/game/config/config.test.ts", "src/game/simulation/simulation.test.ts"];
+
+/**
+ * The project's own lint rules. They guard the test suite (determinism,
+ * strictness, drift, pixel reads, real-time fights), so a rule that stops
+ * reporting weakens every other gate without a test failing. They are mutated
+ * in the `lint` shard only (user decision, 2026-12-12) and are not in
+ * MUTATE_GLOBS: see LINT_SHARD_OPTIONS for why they need their own run.
+ */
+export const LINT_RULES = [
+  "lint/determinism.js",
+  "lint/test-drift.js",
+  "lint/test-pixel-reads.js",
+  "lint/test-real-time.js",
+  "lint/test-strictness.js",
+];
+
+/** Test files of the mutation run's `dom` project: the component tests beside a mutated .tsx or hook. */
+export const MUTATION_DOM_TESTS = ["src/ui/challenge/*.test.tsx", "src/ui/achievements/*.test.tsx"];
 
 /**
  * The break threshold is the dated baseline score rounded down, minus 5 points
@@ -137,6 +198,12 @@ export const MUTATION_SHARDS = {
   },
   research: { directories: ["src/research/"], break: 70 },
   state: { directories: ["src/game/session/", "src/storage/"], break: 83 },
+  // The presentation logic listed by file in MUTATE_GLOBS. Cold run of
+  // 2026-12-12: 463 of 476 detected, 97.3 percent, so 92 = floor(97.3) - 5.
+  presentation: { directories: ["src/ui/", "src/game/phaser/"], break: 92 },
+  // The lint rules, run with LINT_SHARD_OPTIONS. Cold run of 2026-12-12:
+  // 388 of 437 detected, 88.8 percent, so 83 = floor(88.8) - 5.
+  lint: { files: LINT_RULES, childProcess: true, break: 83 },
 };
 
 /**
@@ -163,6 +230,29 @@ function linesEntry({ file, part, of }) {
   return `${file}:${first}-${last}`;
 }
 
+/**
+ * What the `lint` shard changes. A rule's test runs the rule inside an oxlint
+ * child process, so Stryker's per-test coverage, taken in the test process,
+ * sees no mutant covered and would report every one as not covered. Coverage
+ * analysis is therefore off (every mutant runs the five rule tests, about
+ * three seconds), which also rules out `ignoreStatic`. The shard's own Vitest
+ * configuration hands the active mutant to the child process
+ * (`lint/mutation-setup.ts`).
+ *
+ * The shard is never incremental. Without coverage data Stryker cannot tell
+ * which tests a mutant depends on, so an incremental run reuses a mutant's old
+ * result after a test-only change: measured 2026-12-12, a re-run after new
+ * tests returned the previous 74 survivors in 9 seconds, and a weakened test
+ * would keep its old "killed" the same way. A cold run takes about six
+ * minutes at six workers.
+ */
+const LINT_SHARD_OPTIONS = {
+  vitest: { configFile: "vitest.mutation-lint.config.ts", related: false },
+  coverageAnalysis: "off",
+  ignoreStatic: false,
+  incremental: false,
+};
+
 /** The options one shard overrides; none for an unset shard (the whole set). */
 export function shardOptions(name) {
   if (name === undefined || name === "") return {};
@@ -183,6 +273,7 @@ export function shardOptions(name) {
     htmlReporter: { fileName: `reports/mutation/${name}/mutation.html` },
     jsonReporter: { fileName: `reports/mutation/${name}/mutation.json` },
     thresholds: { ...THRESHOLDS, break: shard.break },
+    ...(shard.childProcess ? LINT_SHARD_OPTIONS : {}),
   };
 }
 
