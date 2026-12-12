@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { PALADIN_STATS } from "../../../config/stats";
 import type { FxFrame } from "../types";
-import { cuesOf, isLowHealth } from "./cues";
+import { cuesOf, GrazeRun, isLowHealth } from "./cues";
 import { createAudioFx } from "./index";
 
 const param = () => ({
@@ -65,6 +65,7 @@ function frame(input: FrameInput = {}): FxFrame {
       enemiesSpawned: [],
       enemiesRemoved: [],
       shotsFired: 0,
+      grazes: [],
       ended: null,
       ...input.derived,
     },
@@ -81,6 +82,7 @@ test("cuesOf maps frame events to cues", () => {
   expect(kinds({ detonations: [{}] })).toEqual(["detonation"]);
   expect(kinds({ derived: { phaseChange: { phaseIndex: 1, telegraphColor: "" } } })).toEqual(["phase"]);
   expect(kinds({ derived: { shotsFired: 3 } })).toEqual(["volley"]);
+  expect(kinds({ derived: { grazes: [{ x: 0, y: 0 }] } })).toEqual(["graze"]);
   expect(kinds({ events: [{ kind: "enemy-damaged", source: "other" }] })).toEqual([]);
   const result = (outcome: "death" | "cleared") => ({ attemptId: 1, rulesVersion: "", elapsedSeconds: 1, hitsTaken: 0, outcome });
   expect(kinds({ derived: { ended: result("death") } })).toEqual(["defeat"]);
@@ -207,4 +209,10 @@ test("ended nodes are disconnected and destroy releases everything", () => {
   const created = fake.port.createOscillator.mock.calls.length;
   fx.frame(frame({ derived: { started: true } }));
   expect(fake.port.createOscillator.mock.calls.length).toBe(created);
+});
+
+test("graze ticks rise a step in quick succession and start over after a quiet second", () => {
+  const run = new GrazeRun();
+  expect([0, 0.2, 0.4].map((t) => run.next(t))).toEqual([0, 1, 2]);
+  expect(run.next(1.5)).toBe(0);
 });

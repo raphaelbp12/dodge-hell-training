@@ -18,6 +18,16 @@ export const juicePalette = {
   trail: 0x7a6aa0,
   glow: 0x6a4c2a,
   mote: 0x9a8cb8,
+  /** Graze: a tight near miss answers with pale gold sparks and a thin ring. */
+  grazeSparks: [0xffe27a, 0xfff0a8, 0xffd25a],
+  grazeRing: 0xffe27a,
+  /** The sword blade along the weapon zone; cool steel, kept off the reserved colours. */
+  blade: {
+    edge: 0x5fb4d6,
+    core: 0xb4e6f4,
+    shimmer: 0xcdf0f8,
+    tip: 0x9fe0f0,
+  },
   /** Phase-change pulse by telegraph colour name. */
   telegraph: {
     white: 0xc8d0e8,
@@ -27,6 +37,9 @@ export const juicePalette = {
     cyan: 0x50e0f0,
   } as Readonly<Record<string, number>>,
 } as const;
+
+/** The blade is never drawn above this alpha, so it cannot blend into a reserved colour over honey. */
+export const BLADE_MAX_ALPHA = 0.7;
 
 export function allJuiceColours(): number[] {
   return Object.values(juicePalette).flatMap((value) =>

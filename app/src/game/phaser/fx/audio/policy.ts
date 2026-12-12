@@ -38,6 +38,14 @@ export const AUDIO_POLICY = {
     volleyGapSeconds: 0.45,
     spawnGapSeconds: 0.09,
     deathGapSeconds: 0.07,
+    grazeGapSeconds: 0.06,
+  },
+  graze: {
+    /** Quiet spell after which the rising run starts again. */
+    runResetSeconds: 1,
+    maxSteps: 7,
+    /** Semitones each tick in a run rises by. */
+    semitonesPerStep: 1,
   },
   heartbeat: {
     healthFraction: 0.25,
@@ -75,6 +83,10 @@ export const AUDIO_POLICY = {
     weaponBaseHz: 600,
     weaponRiseHz: 300,
     weaponSeconds: 0.03,
+    /** Softer than the hit blip (peak 0.018 straight to the output, before this mix is scaled by master 0.2). */
+    grazePeak: 0.06,
+    grazeHz: 1760,
+    grazeSeconds: 0.035,
     volleyPeak: 0.025,
     volleyHz: 1200,
     volleySeconds: 0.025,
