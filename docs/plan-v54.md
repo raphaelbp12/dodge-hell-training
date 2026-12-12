@@ -218,10 +218,10 @@ Review gates:
 
 Status: pending. Dependencies: none. [Phase 156 prompt](plan/phase-156.md).
 
-- 156.1 Survive Goal In The Simulation - pending. Dependencies: none.
-- 156.2 Difficulty Data, Validation And Version - pending. Dependencies: none.
-- 156.3 Difficulty Transform: Damage, Health And Cooldown Fire Rate - pending. Dependencies: 156.2.
-- 156.4 Difficulty Transform: Marked Attacks - pending. Dependencies: 156.3.
+- 156.1 Survive Goal In The Simulation - complete. Dependencies: none.
+- 156.2 Difficulty Data, Validation And Version - complete. Dependencies: none.
+- 156.3 Difficulty Transform: Damage, Health And Cooldown Fire Rate - complete. Dependencies: 156.2.
+- 156.4 Difficulty Transform: Marked Attacks - complete. Dependencies: 156.3.
 - 156.5 Every Difficulty Inside The Bounds - pending. Dependencies: 156.1, 156.4.
 
 ## Phase 157: Playlists And The Run Model

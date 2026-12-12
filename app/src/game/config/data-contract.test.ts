@@ -17,6 +17,8 @@ import {
   validateEncounterData,
   validateProjectiles,
 } from "./data";
+import { validateDifficulties } from "./difficulties";
+import { ENCOUNTER_CONFIGS } from "./encounter/authored";
 
 /**
  * Plan V22 A11: every shipped data file is claimed by exactly one validator and
@@ -62,6 +64,10 @@ const CLAIMS: readonly Claim[] = [
   {
     pattern: /^\.\.\/data\/projectile-appearances\.json$/,
     validate: (value) => validateAppearances(value),
+  },
+  {
+    pattern: /^\.\.\/data\/difficulties\.json$/,
+    validate: (value) => validateDifficulties(value, ENCOUNTER_CONFIGS),
   },
   {
     // shapes.json is validated at module load by an unexported function; the
