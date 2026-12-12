@@ -122,6 +122,7 @@ type EncounterOptions = {
   initialOverlaysVisible?: boolean;
   onOverlaysVisibleChange?: (visible: boolean) => void;
   onResult?: (result: AttemptResult, recording?: SessionController["recording"]) => void;
+  /** Challenge (DC-V54-16): the R key asks for a new run instead of retrying. */ onRetryRequest?: () => void;
 };
 
 /** Cap group of the player's numbers (D-36-9); enemies use their numeric id. Used only for the cap. */
@@ -191,6 +192,7 @@ class EncounterScene extends Phaser.Scene {
   private onResult: EncounterOptions["onResult"];
   private onZoomChange: EncounterOptions["onZoomChange"];
   private onOverlaysVisibleChange: EncounterOptions["onOverlaysVisibleChange"];
+  private onRetryRequest: () => void;
 
   constructor(
     host: HTMLElement,
@@ -211,6 +213,7 @@ class EncounterScene extends Phaser.Scene {
     this.onZoomChange = options.onZoomChange;
     this.overlaysVisible = options.initialOverlaysVisible ?? true;
     this.onOverlaysVisibleChange = options.onOverlaysVisibleChange;
+    this.onRetryRequest = options.onRetryRequest ?? (() => this.retry());
     this.hitAudio.setMuted(options.initialMuted ?? false);
     this.session.setDebugSettings(
       options.initialDebugSettings ?? DEFAULT_DEBUG_SETTINGS,
@@ -285,8 +288,7 @@ class EncounterScene extends Phaser.Scene {
       event.preventDefault();
       if (event.repeat || this.heldControls.has(event.code)) return;
       this.heldControls.add(event.code);
-      if (event.code === "KeyR") this.retry();
-      else if (this.session.phase === "paused") this.resume();
+      if (event.code === "KeyR") { if (!this.controlsOpen) this.onRetryRequest(); } else if (this.session.phase === "paused") this.resume();
       else this.pauseForFocus();
       return;
     }
