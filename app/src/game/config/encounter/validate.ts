@@ -33,6 +33,8 @@ function assertBodyInsideArena(
 export function validateEncounterConfig(config: EncounterConfig): void {
   if (config.rulesVersion.trim().length === 0)
     throw new RangeError("rulesVersion must not be empty");
+  if (config.surviveSeconds !== undefined)
+    assertPositive(config.surviveSeconds, "surviveSeconds");
   const positiveValues = {
     fixedStepSeconds: config.simulation.fixedStepSeconds,
     maxStepsPerUpdate: config.simulation.maxStepsPerUpdate,

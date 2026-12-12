@@ -174,7 +174,7 @@
     {
       // DC-V41-3: this file's line count when the cap landed. The value may only go down.
       "files": ["src/game/phaser/encounter.ts"],
-      "rules": { "max-lines": ["error", { "max": 957 }] }
+      "rules": { "max-lines": ["error", { "max": 955 }] }
     },
     {
       // DC-V41-3: this file's line count when the cap landed. The value may only go down.

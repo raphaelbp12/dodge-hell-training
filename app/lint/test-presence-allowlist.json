@@ -1,6 +1,7 @@
 {
   "src/main.tsx": "entry point: mounts the app; covered by Playwright",
   "src/game/models.ts": "types only",
+  "src/ui/challengeSession.ts": "types only: the ChallengeSession prop type, checked by the compiler and exercised by ChallengeScreen.test.tsx",
   "src/game/config/encounter.ts": "exercised by config.test.ts, arm-pattern.test.ts and the other config tests, which test the whole encounter configuration",
   "src/game/config/encounter/types.ts": "types only",
   "src/game/config/encounter/build.ts": "exercised by config.test.ts, encounter.mutation-kill.test.ts and the other configuration tests, which build and check ENCOUNTER_CONFIG (DC-V41-7)",

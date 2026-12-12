@@ -128,6 +128,7 @@ type EncounterOptions = {
   initialOverlaysVisible?: boolean;
   onOverlaysVisibleChange?: (visible: boolean) => void;
   onResult?: (result: AttemptResult, recording?: SessionController["recording"]) => void;
+  /** Challenge (DC-V54-16): the R key asks for a new run instead of retrying. */ onRetryRequest?: () => void;
 };
 
 /** Cap group of the player's numbers (D-36-9); enemies use their numeric id. Used only for the cap. */
@@ -177,8 +178,7 @@ class EncounterScene extends Phaser.Scene {
   private unlockAudio = (): void => this.hitAudio.unlock();
   /** Presentation-only effect layers (particles, shake, sound); they never touch the simulation. */
   private fx = new EncounterFx(this, () => this.host, () =>
-    this.sound instanceof Phaser.Sound.WebAudioSoundManager ? this.sound.context : null,
-  );
+    this.sound instanceof Phaser.Sound.WebAudioSoundManager ? this.sound.context : null);
   private keys!: Record<
     "north" | "south" | "east" | "west" | "rotateLeft" | "rotateRight",
     Phaser.Input.Keyboard.Key
@@ -201,6 +201,7 @@ class EncounterScene extends Phaser.Scene {
   private onResult: EncounterOptions["onResult"];
   private onZoomChange: EncounterOptions["onZoomChange"];
   private onOverlaysVisibleChange: EncounterOptions["onOverlaysVisibleChange"];
+  private onRetryRequest: () => void;
 
   constructor(
     host: HTMLElement,
@@ -221,6 +222,7 @@ class EncounterScene extends Phaser.Scene {
     this.onZoomChange = options.onZoomChange;
     this.overlaysVisible = options.initialOverlaysVisible ?? true;
     this.onOverlaysVisibleChange = options.onOverlaysVisibleChange;
+    this.onRetryRequest = options.onRetryRequest ?? (() => this.retry());
     this.setMuted(options.initialMuted ?? false);
     this.fx.setMusicEnabled(options.initialMusicEnabled ?? true);
     this.session.setDebugSettings(
@@ -288,15 +290,12 @@ class EncounterScene extends Phaser.Scene {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     this.hitAudio.unlock();
     if (event.code === "KeyR" || event.code === "Escape") {
-      if (
-        event.code === "Escape" &&
-        !["playing", "paused"].includes(this.session.phase)
-      )
+      if (event.code === "Escape" && !["playing", "paused"].includes(this.session.phase))
         return;
       event.preventDefault();
       if (event.repeat || this.heldControls.has(event.code)) return;
       this.heldControls.add(event.code);
-      if (event.code === "KeyR") this.retry();
+      if (event.code === "KeyR") this.onRetryRequest();
       else if (this.session.phase === "paused") this.resume();
       else this.pauseForFocus();
       return;
@@ -434,7 +433,6 @@ class EncounterScene extends Phaser.Scene {
   }
 
   setMusicEnabled = (enabled: boolean): void => this.fx.setMusicEnabled(enabled);
-
   setMuted(muted: boolean): void {
     this.fx.setMuted(muted);
     this.hitAudio.setMuted(muted);

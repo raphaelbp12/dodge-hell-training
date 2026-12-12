@@ -14,7 +14,7 @@ const LOW_HEALTH_FRACTION = 0.25;
  * accessible health meter and conditions live in the rail, so texts come from
  * data attributes and never duplicate them for assistive tech or text queries.
  */
-export function PlayerVitals({ view }: { view: EncounterView }) {
+export function PlayerVitals({ view, showStreak = true }: { view: EncounterView; showStreak?: boolean }) {
   // React's "adjust state while rendering" pattern: one update per new sample.
   // The sampled time is stored as given: rebuilding it from the streak's own
   // floats does not always compare equal, and the update would never settle.
@@ -52,11 +52,13 @@ export function PlayerVitals({ view }: { view: EncounterView }) {
           data-text={`${Math.ceil(view.healthHp)} / ${PALADIN_STATS.healthHp}`}
         />
       </div>
-      <div
-        className={styles.streak}
-        data-text={`Untouched ${streak.currentSeconds.toFixed(1)} s`}
-        data-best={`Best ${streak.bestSeconds.toFixed(1)} s`}
-      />
+      {showStreak && (
+        <div
+          className={styles.streak}
+          data-text={`Untouched ${streak.currentSeconds.toFixed(1)} s`}
+          data-best={`Best ${streak.bestSeconds.toFixed(1)} s`}
+        />
+      )}
     </div>
   );
 }

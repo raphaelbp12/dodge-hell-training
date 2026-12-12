@@ -47,7 +47,7 @@ test("shows the encounter name, an active status and the session tools", () => {
 test.each([
   [{ status: "paused" as const }, "Paused"],
   [{ status: "countdown" as const }, "Starting"],
-  [{ status: "ended" as const }, "Defeated"],
+  [{ status: "ended" as const }, "You died"],
 ])("a %o session reads %s", (overrides, text) => {
   renderRail(encounterView(overrides));
   expect(screen.getByRole("status", { name: "Session status" })).toHaveTextContent(text);

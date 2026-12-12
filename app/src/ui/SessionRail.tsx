@@ -10,6 +10,8 @@ import {
   formatZoom,
   healthPercent,
 } from "./format";
+import { RailGoal } from "./challenge/ChallengeHud";
+import type { ChallengeSession } from "./challengeSession";
 import styles from "../App.module.css";
 
 type Props = {
@@ -29,13 +31,19 @@ type Props = {
   replay?: boolean;
   /** The Debug button and Mute checkbox, owned by `App` so refs and handlers match Home. */
   sessionTools: ReactNode;
+  /** A challenge entry: its run block replaces the ladder and the Phases button (DC-V54-27, DC-V54-28). */
+  challenge?: ChallengeSession;
 };
 
-const statusText = (view: EncounterView) =>
+const statusText = (view: EncounterView, challenge: boolean) =>
   view.status === "ended"
     ? view.result?.outcome === "cleared"
-      ? "Boss defeated"
-      : "Defeated"
+      ? // A challenge entry can end on the clock or on a phase, with the boss alive.
+        challenge
+        ? "Goal met"
+        : "Boss defeated"
+      : // Under the boss's name, "Defeated" read as the boss's defeat.
+        "You died"
     : view.status === "paused"
       ? "Paused"
       : view.status === "countdown"
@@ -62,17 +70,21 @@ export function SessionRail({
   onFullscreenDone = () => {},
   replay = false,
   sessionTools,
+  challenge,
 }: Props) {
   const hpPercent = healthPercent(view.healthHp, PALADIN_STATS.healthHp);
+  // The styles drop what a run makes redundant: on a survive fight, the time survived beside the time left.
+  const kind = challenge && (challenge.goal.surviveSeconds === null ? "defeat" : "survive");
   return (
-    <div className={styles.rail} aria-label="Session HUD">
+    <div className={styles.rail} aria-label="Session HUD" data-challenge={kind}>
       <div className={styles.railHead}>
         <h1 className={styles.railName}>{displayName}</h1>
         <span role="status" aria-label="Session status">
-          {statusText(view)}
+          {statusText(view, !!challenge)}
         </span>
       </div>
-      {view.bossHealthFraction !== null && (
+      {challenge && <RailGoal challenge={challenge} view={view} />}
+      {view.bossHealthFraction !== null && !challenge && (
         <div className={styles.bossBar}>
           <meter
             aria-label="Boss progress"
@@ -83,7 +95,7 @@ export function SessionRail({
           <span>{bossHealthPercent(view.bossHealthFraction)}%</span>
         </div>
       )}
-      {view.phaseCount > 1 && <PhaseLadder phases={phases} view={view} />}
+      {view.phaseCount > 1 && !challenge && <PhaseLadder phases={phases} view={view} />}
       <div className={styles.vitals}>
         <span className={styles.health}>
           <span className={styles.hpTrack}>
@@ -139,15 +151,17 @@ export function SessionRail({
             </button>
           ) : (
             <>
-              <button
-                ref={phaseButton}
-                type="button"
-                aria-expanded={phaseOpen}
-                aria-controls={phaseOpen ? "phase-selector" : undefined}
-                onClick={onPhases}
-              >
-                Phases
-              </button>
+              {!challenge && (
+                <button
+                  ref={phaseButton}
+                  type="button"
+                  aria-expanded={phaseOpen}
+                  aria-controls={phaseOpen ? "phase-selector" : undefined}
+                  onClick={onPhases}
+                >
+                  Phases
+                </button>
+              )}
               <button
                 type="button"
                 disabled={view.status !== "paused"}
@@ -155,11 +169,12 @@ export function SessionRail({
               >
                 Resume
               </button>
+              {/* A challenge has no retry of one fight: both leave the run (DC-V54-16). */}
               <button type="button" onClick={onRetry}>
-                Retry
+                {challenge ? "Restart run" : "Retry"}
               </button>
               <button type="button" onClick={onHome}>
-                Home
+                {challenge ? "Quit run" : "Home"}
               </button>
               <button type="button" onClick={onControls}>
                 Controls
