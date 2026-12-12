@@ -800,6 +800,16 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 
 **Fidelity gap this leaves.** None to the trainer's rules; this is a test-coverage gap. A pull request that weakens a lint rule or its test is caught by the next scheduled run, not by its own checks.
 
+### D79 - Exact Per-Wave Start Angles For The Queen's Phase 4
+
+**What.** Reproduce the footage's exact fan directions in phase 4: blue 0, 45, 67.5, 0, 45, 22.5; red 67.5, 22.5, 45, 22.5, 67.5, 45; yellow 45, 0, 22.5, 45, 0, 67.5 degrees, which repeat. This needs a list of start angles per burst on the ring pattern (a new authored field, with schema, validator and simulation changes). Red also sits +22.5 degrees from blue in waves 4-6 (one recording) against -22.5 in waves 1-3 (both).
+
+**Why deferred.** Plan V55 (D-55-5) uses one steady turn of +22.5 degrees per wave and fixed colour offsets, which needs no new capability.
+
+**Blocked on.** A user decision that the drift from the footage matters, and a second recording confirming waves 4-6.
+
+**Fidelity gap this leaves.** After wave 1, the fan directions differ from the footage by up to 45 degrees; the fan shape, speeds and cadence match.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.
