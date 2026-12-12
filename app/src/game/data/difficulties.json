@@ -1,0 +1,123 @@
+{
+  "comment": "Trainer-authored placeholders, user approval pending tuning (plan V54 DC-V54-11). Every value here is a placeholder. 'normal' is the baseline: its multipliers must be 1. surviveSeconds exists only for survive encounters (DC-V54-14). difficultiesVersion is raised whenever any multiplier or survive time changes, together with difficulties-fingerprint.json (DC-V54-23).",
+  "difficultiesVersion": 1,
+  "encounters": {
+    "crystal-worm": {
+      "easy": {
+        "fireRateMultiplier": 0.75,
+        "damageMultiplier": 0.75,
+        "healthMultiplier": 0.75,
+        "surviveSeconds": 30
+      },
+      "normal": {
+        "fireRateMultiplier": 1,
+        "damageMultiplier": 1,
+        "healthMultiplier": 1,
+        "surviveSeconds": 45
+      },
+      "hard": {
+        "fireRateMultiplier": 1.25,
+        "damageMultiplier": 1.25,
+        "healthMultiplier": 1.25,
+        "surviveSeconds": 60
+      }
+    },
+    "loom": {
+      "easy": {
+        "fireRateMultiplier": 0.75,
+        "damageMultiplier": 0.75,
+        "healthMultiplier": 0.75,
+        "surviveSeconds": 30
+      },
+      "normal": {
+        "fireRateMultiplier": 1,
+        "damageMultiplier": 1,
+        "healthMultiplier": 1,
+        "surviveSeconds": 45
+      },
+      "hard": {
+        "fireRateMultiplier": 1.25,
+        "damageMultiplier": 1.25,
+        "healthMultiplier": 1.25,
+        "surviveSeconds": 60
+      }
+    },
+    "killer-bee-queen": {
+      "easy": {
+        "fireRateMultiplier": 0.75,
+        "damageMultiplier": 0.75,
+        "healthMultiplier": 0.75
+      },
+      "normal": {
+        "fireRateMultiplier": 1,
+        "damageMultiplier": 1,
+        "healthMultiplier": 1
+      },
+      "hard": {
+        "fireRateMultiplier": 1.25,
+        "damageMultiplier": 1.25,
+        "healthMultiplier": 1.25
+      }
+    },
+    "miasma": {
+      "easy": {
+        "fireRateMultiplier": 0.75,
+        "damageMultiplier": 0.75,
+        "healthMultiplier": 0.75,
+        "surviveSeconds": 30
+      },
+      "normal": {
+        "fireRateMultiplier": 1,
+        "damageMultiplier": 1,
+        "healthMultiplier": 1,
+        "surviveSeconds": 45
+      },
+      "hard": {
+        "fireRateMultiplier": 1.25,
+        "damageMultiplier": 1.25,
+        "healthMultiplier": 1.25,
+        "surviveSeconds": 60
+      }
+    },
+    "patience": {
+      "easy": {
+        "fireRateMultiplier": 0.75,
+        "damageMultiplier": 0.75,
+        "healthMultiplier": 0.75,
+        "surviveSeconds": 30
+      },
+      "normal": {
+        "fireRateMultiplier": 1,
+        "damageMultiplier": 1,
+        "healthMultiplier": 1,
+        "surviveSeconds": 45
+      },
+      "hard": {
+        "fireRateMultiplier": 1.25,
+        "damageMultiplier": 1.25,
+        "healthMultiplier": 1.25,
+        "surviveSeconds": 60
+      }
+    },
+    "celestial": {
+      "easy": {
+        "fireRateMultiplier": 0.75,
+        "damageMultiplier": 0.75,
+        "healthMultiplier": 0.75,
+        "surviveSeconds": 30
+      },
+      "normal": {
+        "fireRateMultiplier": 1,
+        "damageMultiplier": 1,
+        "healthMultiplier": 1,
+        "surviveSeconds": 45
+      },
+      "hard": {
+        "fireRateMultiplier": 1.25,
+        "damageMultiplier": 1.25,
+        "healthMultiplier": 1.25,
+        "surviveSeconds": 60
+      }
+    }
+  }
+}

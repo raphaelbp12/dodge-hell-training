@@ -389,6 +389,8 @@ export type SpawnRule = Readonly<{
 
 export type EncounterConfig = Readonly<{
   rulesVersion: string;
+  /** Plan V54: clears the attempt once elapsed time reaches it. Absent in Training. */
+  surviveSeconds?: number;
   /** Conditions every player attempt starts with and keeps until death. */
   permanentConditions?: readonly ConditionKey[];
   spawns: SpawnRule;

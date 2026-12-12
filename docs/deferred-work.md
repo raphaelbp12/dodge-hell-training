@@ -513,23 +513,23 @@ Rules for this register:
 
 ### D52 - A Survive-For-N-Seconds Goal, Exits And Camera Zoom
 
-**What.** A goal that clears an encounter once the player has survived a set time, optional further time goals, an exit the player must reach afterwards, and a camera that zooms in after a set time to raise the difficulty.
+**What.** A survive goal in Training, optional further time goals, an exit the player must reach afterwards, and a camera that zooms in after a set time to raise the difficulty. Plan V54 shipped the Challenge survive goal (DC-V54-1): in a playlist, a survive encounter is cleared once the player has survived its `surviveSeconds`. That part is no longer deferred.
 
-**Why deferred.** Plan V40 (DC-V40-18) makes Loom endless, with the time survived as the result, because that needs no new win rule. An encounter is still cleared only by killing its primary monster.
+**Why deferred.** Plan V54 (DC-V54-2) gives the survive goal to Challenge only, so Training's endless encounters, Loom among them, stay endless with the time survived as the result (plan V40, DC-V40-18). Further time goals, exits and the camera zoom were never promoted.
 
-**Blocked on.** The user wanting an encounter with nothing to kill to have a win state, and the goal times for it.
+**Blocked on.** The user wanting a win state in Training, further goal times, an exit or a camera zoom, and the values for them.
 
-**Fidelity gap this leaves.** None to ROTMG. Loom can never be won, only survived for longer.
+**Fidelity gap this leaves.** None to ROTMG. In Training, Loom can never be won, only survived for longer. The Challenge survive times are trainer-authored placeholders.
 
 ### D53 - Difficulty Presets
 
-**What.** Named difficulty levels that scale an encounter's values, for example bullet speed and damage, from one baseline.
+**What.** Difficulty levels in Training, and levers beyond the three multipliers (recorded in D75). Plan V54 shipped three difficulty levels (`easy`, `normal`, `hard`) for Challenge only (DC-V54-2, DC-V54-5): each is a fire-rate, damage and health multiplier over the baseline, with its own challenge rules identity. That part is no longer deferred.
 
-**Why deferred.** Plan V40 (DC-V40-5) authors one set of values. A preset system is a new layer across every encounter and would split each encounter's attempt history by difficulty.
+**Why deferred.** Plan V54 keeps Training on one value set. A difficulty in Training would split each encounter's attempt history by difficulty on the training page.
 
-**Blocked on.** The user asking for an easier or harder version of an encounter, and a decision on how presets and `rulesVersion` interact.
+**Blocked on.** The user asking for an easier or harder version of an encounter in Training, and a decision on how that difficulty and `rulesVersion` interact there.
 
-**Fidelity gap this leaves.** None. Every player plays the same values.
+**Fidelity gap this leaves.** None to ROTMG. Training plays one set of values. The Challenge multipliers are trainer-authored placeholders pending tuning.
 
 ### D54 - Enemy Art
 
