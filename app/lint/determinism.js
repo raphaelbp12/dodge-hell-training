@@ -19,6 +19,20 @@ const FORBIDDEN_CALLS = new Map([
   ["crypto", new Set(["getRandomValues", "randomUUID"])],
 ]);
 
+/**
+ * The static name of a property key, or null when it is computed from a
+ * variable. `Math["random"]()` and Math[`random`]() are the same call as
+ * `Math.random()`. Each rule file is a standalone plugin, so this is the same
+ * helper as in test-pixel-reads.js and test-strictness.js.
+ */
+function keyName(key, computed) {
+  if (!computed && key.type === "Identifier") return key.name;
+  if (key.type === "Literal" && typeof key.value === "string") return key.value;
+  if (key.type === "TemplateLiteral" && key.expressions.length === 0)
+    return key.quasis[0].value.cooked;
+  return null;
+}
+
 const noAmbientEntropy = {
   meta: {
     type: "problem",
@@ -31,18 +45,12 @@ const noAmbientEntropy = {
     return {
       CallExpression(node) {
         const callee = node.callee;
-        if (
-          callee.type !== "MemberExpression" ||
-          callee.computed ||
-          callee.object.type !== "Identifier" ||
-          callee.property.type !== "Identifier"
-        )
-          return;
-        const methods = FORBIDDEN_CALLS.get(callee.object.name);
-        if (methods?.has(callee.property.name))
+        if (callee.type !== "MemberExpression") return;
+        const method = keyName(callee.property, callee.computed);
+        if (FORBIDDEN_CALLS.get(callee.object.name)?.has(method))
           context.report({
             node,
-            message: `${callee.object.name}.${callee.property.name}() reads ambient entropy or time. Use the seeded random source or the fixed simulation step (G13).`,
+            message: `${callee.object.name}.${method}() reads ambient entropy or time. Use the seeded random source or the fixed simulation step (G13).`,
           });
       },
       NewExpression(node) {

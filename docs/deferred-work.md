@@ -784,7 +784,7 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 
 **What.** Four conveniences around Challenge mode: a `?playlist=<id>` link that opens a playlist directly, loading a playlist file at run time, a stored history of runs with their total time, and a panel showing every entry of the playlist and its state during a run.
 
-**Why deferred.** Plan V54 keeps the mode minimal: a header switch and no link (DC-V54-26), playlists bundled with the game (DC-V54-29), one best result per playlist and no run history (DC-V54-20), and a single HUD line (DC-V54-27).
+**Why deferred.** Plan V54 keeps the mode minimal: a header switch and no link (DC-V54-26), playlists bundled with the game (DC-V54-29), one best result per playlist and no run history (DC-V54-20), and one HUD line and a goal block (DC-V54-27, as amended on 2026-12-12).
 
 **Blocked on.** The user asking for any of them. A run-time playlist also needs a decision on how it stays clear of the out-of-scope tuning UI, and a run history needs a decision on what a run records.
 
@@ -799,6 +799,16 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 **Blocked on.** A user decision to accept the second process in the pull-request job (about six minutes cold at six workers, more on a hosted runner).
 
 **Fidelity gap this leaves.** None to the trainer's rules; this is a test-coverage gap. A pull request that weakens a lint rule or its test is caught by the next scheduled run, not by its own checks.
+
+### D79 - Exact Per-Wave Start Angles For The Queen's Phase 4
+
+**What.** Reproduce the footage's exact fan directions in phase 4: blue 0, 45, 67.5, 0, 45, 22.5; red 67.5, 22.5, 45, 22.5, 67.5, 45; yellow 45, 0, 22.5, 45, 0, 67.5 degrees, which repeat. This needs a list of start angles per burst on the ring pattern (a new authored field, with schema, validator and simulation changes). Red also sits +22.5 degrees from blue in waves 4-6 (one recording) against -22.5 in waves 1-3 (both).
+
+**Why deferred.** Plan V55 (D-55-5) uses one steady turn of +22.5 degrees per wave and fixed colour offsets, which needs no new capability.
+
+**Blocked on.** A user decision that the drift from the footage matters, and a second recording confirming waves 4-6.
+
+**Fidelity gap this leaves.** After wave 1, the fan directions differ from the footage by up to 45 degrees; the fan shape, speeds and cadence match.
 
 ## Out Of Scope - Not Planned
 

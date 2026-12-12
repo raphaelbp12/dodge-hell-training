@@ -102,4 +102,24 @@ describe("determinism/no-ambient-entropy", () => {
       lint(["const random = 'floor';", "Math[random]();"].join("\n")),
     ).toEqual([]);
   });
+
+  it("reports a forbidden call written with a string or template key", () => {
+    expect(
+      lint(
+        [
+          'Math["random"]();',
+          "Date[`now`]();",
+          'crypto["randomUUID"]();',
+          'Math["floor"](1);',
+          // A template with a placeholder is not a static name, whatever its first part.
+          "Math[`random${suffix}`]();",
+          // A variable key, a numeric key and a call on a call must not stop the rule.
+          "Math[random]();",
+          "Math[0]();",
+          "source().random();",
+          "this.Math.random();",
+        ].join("\n"),
+      ),
+    ).toEqual([1, 2, 3]);
+  });
 });
