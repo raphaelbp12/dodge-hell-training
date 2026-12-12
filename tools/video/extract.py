@@ -145,6 +145,11 @@ def find_enemies(config: Config, first, last, detections, poses):
     return seen, strangers
 
 
+def bosses_of(config: Config, seen) -> list:
+    """The boss's paths, whose positions are known shooters: the configuration names the boss first among the enemy sprites."""
+    return [e for e in seen if config.enemy_sprites and e.name == config.enemy_sprites[0]]
+
+
 def study_boundaries(config: Config) -> list[tuple[float, str]]:
     """The study's (time, segment id) boundaries in order; none without a study."""
     if not config.study:
@@ -165,7 +170,7 @@ def report_enemies(config: Config, first, last, detections, poses, tracks, weak)
     print(f"player path: {len(player)} points; review image: {write_paths(config, seen, player)}")
     bounds = study_boundaries(config)
     shooters, gaps = Counter(), []
-    for v in find_volleys(tracks, weak):
+    for v in find_volleys(tracks, weak, bosses_of(config, seen)):
         near = [np.hypot(*(np.array(p) - v.origin)) for e in seen if (p := e.at(v.frame))]
         gaps += [min(near)] if near else []
         segment = next((s.split("/")[0] for t, s in reversed(bounds) if t <= v.frame / rate), "before")
@@ -228,7 +233,8 @@ def report_fight(config: Config, first, last, detections, poses, tracks, weak) -
     """Everything over a whole fight: the enemy report of step 153.3, then health, proposed phases and the scores."""
     rate = config.info.frame_rate
     report_enemies(config, first, last, detections, poses, tracks, weak)
-    volleys = [(v.family, round(v.frame) / rate) for v in find_volleys(tracks, weak)]
+    bosses = bosses_of(config, find_enemies(config, first, last, detections, poses)[0])
+    volleys = [(v.family, round(v.frame) / rate) for v in find_volleys(tracks, weak, bosses)]
     boundaries = study_boundaries(config)
     starts = {}
     for t, name in boundaries:
@@ -264,7 +270,7 @@ def run_report(config: Config, first, last, detections, poses, tracks, weak, nam
     out = ROOT / "local" / "reports" / (name or config.video.stem)
     out.mkdir(parents=True, exist_ok=True)
     seen, strangers = find_enemies(config, first, last, detections, poses)
-    found = find_volleys(tracks, weak)
+    found = find_volleys(tracks, weak, bosses_of(config, seen))
     unreliable = {first + i for i, p in enumerate(poses) if not p.reliable}
     reports = [describe_volley(v, unreliable) for v in found]
     shooters = [link_shooter(v, seen + strangers) for v in found]
@@ -374,10 +380,11 @@ def main() -> int:
         return report_fight(config, first, last, detections, poses, tracks, weak)
     if options.command == "enemies":
         return report_enemies(config, first, last, detections, poses, tracks, weak)
+    bosses = bosses_of(config, find_enemies(config, first, last, detections, poses)[0])
     if options.command == "attacks":
-        return report_attacks(config, find_volleys(tracks, weak), first, poses)
+        return report_attacks(config, find_volleys(tracks, weak, bosses), first, poses)
     # The spawn is drawn on whole frames, so a volley's time is the nearest frame's.
-    volleys = [(v.family, round(v.frame) / rate) for v in find_volleys(tracks, weak)]
+    volleys = [(v.family, round(v.frame) / rate) for v in find_volleys(tracks, weak, bosses)]
     if not config.study:
         print("score: the configuration names no study to compare with", file=sys.stderr)
         return 2

@@ -2,6 +2,7 @@ import math
 import random
 import unittest
 
+from enemies import Enemy
 from tracks import Sighting, Track
 from volleys import find_volleys
 
@@ -57,6 +58,20 @@ class VolleyTest(unittest.TestCase):
         self.assertEqual(find_volleys([track("red", 112, 70)]), [])
         beside = track("red", 112, 70, origin=(ORIGIN[0] + 0.5, ORIGIN[1]))
         self.assertEqual(len(find_volleys(shooter + [beside])), 1)
+
+    def test_bullets_that_start_at_a_moving_boss_are_its_volleys(self):
+        # The Queen circles her pond at about 6 tiles per second in phase 1, so her volleys share no fixed origin.
+        boss = Enemy("boss", frames=list(range(60, 200)), points=[(f * 0.2, 0.0) for f in range(60, 200)])
+        at = lambda frame: (frame * 0.2, 0.0)
+        bullets = [track("red", 100, 90, origin=at(100)), track("red", 100, 250, origin=at(100)), track("white-bomb", 130, 30, origin=at(130))]
+        volleys = find_volleys(bullets, bosses=[boss])
+        self.assertEqual([(v.family, round(v.frame), len(v.tracks)) for v in volleys], [("red", 100, 2), ("white-bomb", 130, 1)])
+        self.assertAlmostEqual(math.dist(volleys[0].origin, at(100)), 0, delta=0.1)
+        self.assertEqual(find_volleys(bullets), [])
+        beside = track("red", 100, 90, origin=(at(100)[0], 2.0))
+        self.assertEqual(find_volleys([beside], bosses=[boss]), [])
+        still = Enemy("boss", frames=list(range(60, 200)), points=[at(100)] * 140)
+        self.assertEqual(find_volleys(bullets[:1], bosses=[still]), [])
 
     def test_a_late_part_of_a_found_volley_is_not_a_second_one(self):
         late = track("blue", 100, 200, first_seen=20)
