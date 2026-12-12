@@ -14,6 +14,11 @@
   "enemySprites": ["killer-bee-queen", "red-killer-bee", "blue-killer-bee", "yellow-killer-bee", "small-worker-bee"],
   "spriteSets": [
     {
+      "startSeconds": 301.133,
+      "endSeconds": 314.533,
+      "sprites": ["blue-bomb", "white-bomb", "red-stinger-large", "blue-stinger-large", "yellow-stinger-small"]
+    },
+    {
       "startSeconds": 340.833,
       "endSeconds": 358.833,
       "sprites": ["blue-ball", "red-ball", "yellow-ball", "white-bomb", "bee-shot", "red-glaive"]
