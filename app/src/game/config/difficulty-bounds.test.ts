@@ -10,8 +10,8 @@ import { CONDITION_KEYS } from "../simulation/conditions";
 import { validateAttackTiming } from "./validate/attack";
 
 // Plan V54 step 156.5 (DC-V54-31): every encounter at every difficulty stays inside the existing bounds.
-// The existing suites assert that a run's peak live shards and collision parts never exceed the derived
-// bounds of the configuration being run; that is the limit reused here, applied to the transformed config.
+// Owner decision (2026-12-12): easy and normal stay inside the baseline (untransformed) encounter's bounds;
+// hard may exceed the live-shard and collision-part ceiling, so hard is checked against its own recalculated bound.
 const RUN_STEPS = 1200; // 20 seconds of fixed steps
 const SEED = 20261212;
 
@@ -42,15 +42,15 @@ function run(config: EncounterConfig): Peaks {
   return { shards, bombs, enemies, conditions, parts, phase: state.phase, elapsed: state.elapsedSeconds };
 }
 
-/** Bounds comparison for a run. `bounds` is the configuration whose derived bounds apply (default: the run's own). */
-function boundViolations(config: EncounterConfig, peaks: Peaks, bounds: EncounterConfig = config): string[] {
+/** Bounds comparison for a run. `bounds` is the configuration whose derived bounds apply (the baseline for easy and normal). */
+function boundViolations(peaks: Peaks, bounds: EncounterConfig): string[] {
   const shardBound = liveShardBoundForEncounter(bounds);
   const partBound = liveCollisionPartBoundForEncounter(bounds);
   const checks: [string, number, number][] = [
     ["shards", peaks.shards, shardBound],
     ["parts", peaks.parts, partBound],
     ["bombs", peaks.bombs, shardBound],
-    ["enemies", peaks.enemies, config.spawns.maxConcurrent + config.maxConcurrentMinions],
+    ["enemies", peaks.enemies, bounds.spawns.maxConcurrent + bounds.maxConcurrentMinions],
     ["conditions", peaks.conditions, CONDITION_KEYS.length],
   ];
   return checks.filter(([, peak, bound]) => peak > bound).map(([name, peak, bound]) => `${name} ${peak} > ${bound}`);
@@ -104,7 +104,9 @@ describe.each(Object.keys(ENCOUNTER_CONFIGS))("%s", (id) => {
     expect(Number.isFinite(shardBound) && shardBound > 0).toBe(true);
     assertScaledConfig(config, difficulty !== "normal");
     const first = run(config);
-    expect(boundViolations(config, first)).toEqual([]);
+    // easy and normal: baseline bounds. hard: own recalculated bound (owner decision 2026-12-12, DC-V54-31).
+    const bounds = difficulty === "hard" ? config : ENCOUNTER_CONFIGS[id];
+    expect(boundViolations(first, bounds)).toEqual([]);
     expect(run(config)).toEqual(first);
   });
 });
@@ -113,8 +115,8 @@ test("the bounds check reports a violation when a run exceeds the bound it is me
   const worm = ENCOUNTER_CONFIGS["crystal-worm"];
   const oversized = applyDifficultyMultipliers(worm, { fireRateMultiplier: 50, damageMultiplier: 1, healthMultiplier: 1 });
   const peaks = run(oversized);
-  // The same helper the real test uses: passes against the oversized configuration's own derived bound...
-  expect(boundViolations(oversized, peaks)).toEqual([]);
+  // The same helper the real test uses: passes against the oversized configuration's own derived bound (the hard rule)...
+  expect(boundViolations(peaks, oversized)).toEqual([]);
   // ...and fails when the oversized run is measured against the baseline's bound.
-  expect(boundViolations(oversized, peaks, worm).some((message) => message.startsWith("shards"))).toBe(true);
+  expect(boundViolations(peaks, worm).some((message) => message.startsWith("shards"))).toBe(true);
 });

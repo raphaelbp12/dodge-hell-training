@@ -97,7 +97,7 @@ Content:
 
 - **DC-V54-29. Bundled playlists.** Playlists are JSON files in the repository, validated at load like other data. A player cannot load one at run time. (Question 25a.)
 - **DC-V54-30. Three shipped playlists.** Easy, Normal and Hard. Each has the same six entries at its own difficulty, in this order: Crystal Worm, Loom, Killer Bee Queen phase 3 only, Miasma, Patience, Celestial. (Questions 26b and 32a.)
-- **DC-V54-31. Every difficulty stays inside the existing bounds.** Each encounter at each difficulty must pass `validateEncounterConfig` and the existing projectile and collision-part bounds. A placeholder multiplier that breaks one is lowered, not the bound. (Stated with question 27 and again with question 37; no objection.)
+- **DC-V54-31. Every difficulty stays inside the existing bounds.** Each encounter at each difficulty must pass `validateEncounterConfig` and the existing projectile and collision-part bounds. A placeholder multiplier that breaks one is lowered, not the bound. **Amended (owner decision, 2026-12-12):** `easy` and `normal` stay inside the existing (baseline, i.e. the untransformed encounter's) bounds; `hard` may exceed the live-shard and collision-part ceiling. (Stated with question 27 and again with question 37; no objection.)
 
 ## Placeholder Values
 
