@@ -112,13 +112,3 @@ export class DecorClock {
     return this.seconds;
   }
 }
-
-/** Seconds between blinks, and how long the eyes stay shut. */
-export const BLINK_PERIOD_SECONDS = 3.7;
-export const BLINK_SECONDS = 0.13;
-
-/** Whether eyes keyed by `seed` are shut at decoration time `seconds`; seeds spread blinks apart. */
-export function isBlinking(seconds: number, seed: number): boolean {
-  const phase = (seconds + seed * 0.618 * BLINK_PERIOD_SECONDS) % BLINK_PERIOD_SECONDS;
-  return phase < BLINK_SECONDS;
-}
