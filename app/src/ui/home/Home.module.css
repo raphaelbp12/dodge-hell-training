@@ -1,0 +1,409 @@
+/* ---------- Title and boss-select screen ---------- */
+.home {
+  width: 100%;
+  padding: 0 max(28px, calc((100% - 1280px) / 2)) 32px;
+}
+/* A dim honeycomb under a vignette, fixed so it also sits behind the header. */
+.home::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 38%, transparent 0%, rgb(8 6 11 / 0.55) 70%, rgb(8 6 11 / 0.9) 100%),
+    radial-gradient(ellipse 60% 40% at 50% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='150' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66v34M0 50v50M56 50v50' fill='none' stroke='%23F2A91E' stroke-opacity='0.07' stroke-width='1.2'/%3E%3C/svg%3E"),
+    var(--night);
+}
+
+/* ---------- Logo (lives in the header) ---------- */
+.logo {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+}
+.logoWord {
+  font: 700 clamp(40px, 4.4vw, 60px) / 0.95 var(--display);
+  background: linear-gradient(100deg, var(--honey) 0%, var(--honey) 40%, #ffe3a1 50%, var(--honey) 60%, #c97a12 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgb(229 72 47 / 0.45)) drop-shadow(0 2px 0 #2a0f08);
+  animation: shimmer 7s ease-in-out infinite;
+}
+.logoKicker {
+  margin-top: 4px;
+  padding-left: 0.2em;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.42em;
+  color: #e8794a;
+}
+/* Embers drifting up off the logo. */
+.logo::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 30%;
+  height: 40px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 2px at 12% 80%, var(--ember), transparent),
+    radial-gradient(circle 1.5px at 38% 90%, var(--honey), transparent),
+    radial-gradient(circle 2px at 64% 70%, var(--ember), transparent),
+    radial-gradient(circle 1.5px at 88% 85%, var(--honey), transparent);
+  opacity: 0;
+  animation: embers 4.5s ease-out infinite;
+}
+@keyframes shimmer {
+  0%, 55% { background-position: 100% 0; }
+  100% { background-position: 0% 0; }
+}
+@keyframes embers {
+  0% { transform: translateY(10px); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translateY(-34px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logoWord,
+  .logo::after {
+    animation: none;
+  }
+}
+
+/* ---------- Hero: boss cards, briefing, arena window ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+  grid-template-areas:
+    "select select"
+    "briefing stage";
+  gap: 28px 40px;
+  padding: 20px 0 32px;
+}
+.hero > fieldset {
+  grid-area: select;
+}
+.briefing {
+  grid-area: briefing;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+.kicker,
+.panelKicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--accent-deep);
+}
+.briefing .kicker {
+  color: var(--accent);
+  opacity: 0.8;
+}
+.bossName {
+  margin: -6px 0 0;
+  font: 700 clamp(40px, 5vw, 76px) / 0.95 var(--display);
+  color: var(--accent);
+  text-shadow: 0 0 28px color-mix(in srgb, var(--accent) 35%, transparent), 0 3px 0 rgb(0 0 0 / 0.6);
+  overflow-wrap: anywhere;
+}
+.tagline {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--smoke);
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+  /* drop-shadow, not box-shadow: the button's clip-path would cut a box-shadow. */
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 40%, transparent));
+}
+.start {
+  min-width: 220px;
+  padding: 10px 48px 14px;
+  font: 700 40px / 1 var(--display);
+  color: #1a1006;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 55%, #fff5d6), var(--accent) 45%, color-mix(in srgb, var(--accent) 70%, #5a2a05));
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+  transition: filter 140ms, transform 140ms;
+}
+.start:hover:not(:disabled) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 40%, #fff5d6), var(--accent) 45%, color-mix(in srgb, var(--accent) 70%, #5a2a05));
+  filter: brightness(1.08);
+}
+.start:active {
+  transform: translateY(1px);
+}
+/* Inset ring: the clip-path would cut an outline. */
+.start:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 0 0 2px rgb(26 16 6 / 0.55);
+}
+.keyHint {
+  font-size: 13px;
+  color: var(--smoke);
+}
+
+.practice {
+  width: 100%;
+  padding: 10px 14px 4px;
+  background: color-mix(in srgb, var(--comb) 80%, transparent);
+  border: 1px solid var(--seam);
+  border-left: 3px solid color-mix(in srgb, var(--accent) 60%, var(--seam));
+}
+.practiceTitle {
+  margin: 0 0 2px;
+  font: 700 20px / 1.1 var(--display);
+  color: var(--wax);
+}
+.practice legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.practice fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+  border-top: 0;
+  font-size: 14px;
+}
+.practice fieldset > label:first-of-type {
+  grid-column: 1 / -1;
+}
+
+.loadReplay {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 14px;
+  color: var(--smoke);
+}
+.loadReplay input {
+  max-width: 100%;
+  font-size: 13px;
+  color: var(--smoke);
+}
+.loadReplay input::file-selector-button {
+  margin-right: 8px;
+  padding: 4px 10px;
+  font: inherit;
+  color: var(--wax);
+  background: transparent;
+  border: 1px solid var(--seam);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+/* ---------- The arena window ---------- */
+.stage {
+  grid-area: stage;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.window {
+  position: relative;
+  padding: 10px;
+  background: linear-gradient(180deg, #221b2b, #120e17);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--seam));
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.6), 0 0 40px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.windowView {
+  position: relative;
+  height: clamp(300px, 60svh, 620px);
+  background: var(--night);
+  border: 1px solid #000;
+  overflow: hidden;
+}
+/* Inner shadow above the canvas: the arena is seen through an opening. */
+.windowView::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 70px 10px rgb(0 0 0 / 0.75);
+}
+.corners,
+.corners::before,
+.corners::after {
+  position: absolute;
+  pointer-events: none;
+}
+.corners {
+  inset: -5px;
+  --c: var(--accent);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 34px 3px,
+    linear-gradient(var(--c), var(--c)) top left / 3px 34px,
+    linear-gradient(var(--c), var(--c)) top right / 34px 3px,
+    linear-gradient(var(--c), var(--c)) top right / 3px 34px,
+    linear-gradient(var(--c), var(--c)) bottom left / 34px 3px,
+    linear-gradient(var(--c), var(--c)) bottom left / 3px 34px,
+    linear-gradient(var(--c), var(--c)) bottom right / 34px 3px,
+    linear-gradient(var(--c), var(--c)) bottom right / 3px 34px;
+  background-repeat: no-repeat;
+}
+.caption {
+  position: absolute;
+  left: 50%;
+  bottom: -16px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 40px);
+  margin: 0;
+  padding: 4px 28px 6px;
+  font: 700 22px / 1.1 var(--display);
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #120e17;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--seam));
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+}
+.previewNote {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--smoke);
+}
+.intel {
+  padding: 12px 16px 4px;
+  background: color-mix(in srgb, var(--comb) 85%, transparent);
+  border: 1px solid var(--seam);
+  border-top: 2px solid color-mix(in srgb, var(--accent) 55%, var(--seam));
+}
+.intel > section {
+  padding: 6px 0 8px;
+  background: none;
+  border: 0;
+}
+.intel h3 {
+  font: 700 24px / 1.1 var(--display);
+}
+
+/* ---------- Character and records ---------- */
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 8px 0 28px;
+}
+.panel {
+  min-width: 0;
+  padding: 16px 20px;
+  background: color-mix(in srgb, var(--comb) 85%, transparent);
+  border: 1px solid var(--seam);
+}
+.medalPanel {
+  grid-column: 1 / -1;
+}
+.panel h2 {
+  margin: 2px 0 12px;
+  font: 700 32px / 1 var(--display);
+  color: var(--wax);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.stats li {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  background: var(--night);
+  border: 1px solid var(--seam);
+  border-left: 2px solid var(--honey);
+}
+.stats strong {
+  font-size: 20px;
+  line-height: 1.1;
+  color: var(--honey);
+}
+.stats span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--smoke);
+}
+.slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.slots li {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  font-weight: 600;
+  background: linear-gradient(135deg, rgb(242 169 30 / 0.08), transparent 60%), var(--night);
+  border: 1px solid var(--seam);
+}
+.slots li span {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--smoke);
+}
+
+.quiet {
+  opacity: 0.85;
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "select"
+      "stage"
+      "briefing";
+  }
+  .lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .windowView {
+    height: auto;
+    aspect-ratio: 1;
+    max-height: 60svh;
+  }
+}
+@media (max-width: 600px) {
+  .home {
+    padding: 0 16px 24px;
+  }
+  .start {
+    min-width: 0;
+    font-size: 34px;
+  }
+}

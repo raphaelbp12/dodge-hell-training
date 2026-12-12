@@ -110,23 +110,26 @@
 /* ---------- Home header ---------- */
 .header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  min-height: 56px;
-  padding: 8px 28px;
-  border-bottom: 1px solid var(--seam);
-}
-.brand {
-  font-weight: 600;
-  font-size: 18px;
+  padding: 18px max(28px, calc((100% - 1280px) / 2)) 4px;
 }
 .headerTools {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px 16px;
+  gap: 6px 14px;
+  padding: 4px 4px 4px 12px;
+  font-size: 13px;
+  background: rgb(10 8 13 / 0.6);
+  border: 1px solid var(--seam);
+}
+.headerTools button,
+.headerTools a {
+  padding: 4px 10px;
+  font-size: 13px;
 }
 .mute {
   display: flex;
@@ -219,6 +222,7 @@ kbd {
   flex: 1;
   min-width: 0;
   min-height: 320px;
+  overflow: hidden;
 }
 .arena {
   position: absolute;
@@ -407,6 +411,9 @@ kbd {
   color: var(--smoke);
   font-size: 13px;
 }
+.railLabel {
+  display: none;
+}
 .railFooter {
   grid-area: foot;
   display: flex;
@@ -523,7 +530,8 @@ kbd {
     height: auto;
   }
   .railName {
-    font: 700 40px/1 var(--display);
+    font: 700 32px/1 var(--display);
+    letter-spacing: 0.02em;
     color: var(--accent);
     white-space: normal;
     overflow: visible;
@@ -576,14 +584,52 @@ kbd {
   .railFooter {
     flex-direction: column;
     align-items: stretch;
+    padding-top: 10px;
+    border-top: 1px solid var(--seam);
+  }
+  .railLabel {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--smoke);
+  }
+  .railLabel::before {
+    content: attr(data-text);
   }
   .actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
+  /* Game-menu buttons: flat, uppercase, a honey edge on hover. */
+  .railFooter .actions button {
+    padding: 7px 10px;
+    background: color-mix(in srgb, var(--night) 60%, transparent);
+    border: 1px solid var(--seam);
+    border-left: 2px solid var(--seam);
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+  .railFooter .actions button:hover:not(:disabled) {
+    border-left-color: var(--honey);
+    color: var(--honey);
+  }
+  .rail {
+    background: linear-gradient(180deg, var(--comb), var(--night));
+  }
   .ladder ol {
     flex-direction: column;
     gap: 0;
+    counter-reset: stage;
+    border-left: 1px solid var(--seam);
+  }
+  .ladderRow {
+    counter-increment: stage;
   }
   .ladderRow {
     height: 24px;
@@ -657,12 +703,14 @@ kbd {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  box-shadow: inset 0 0 48px 4px var(--warning);
-  animation: hitFlash 220ms ease-out forwards;
+  box-shadow:
+    inset 0 0 0 3px var(--ember),
+    inset 0 0 90px 12px color-mix(in srgb, var(--ember) 80%, transparent);
+  animation: hitFlash 320ms ease-out forwards;
 }
 @keyframes hitFlash {
   from {
-    opacity: 0.55;
+    opacity: 0.85;
   }
   to {
     opacity: 0;
@@ -677,29 +725,90 @@ kbd {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  box-shadow: inset 0 0 72px 8px color-mix(in srgb, var(--ember) 45%, transparent);
+  box-shadow: inset 0 0 110px 14px color-mix(in srgb, var(--ember) 50%, transparent);
+  animation: danger 800ms ease-in-out infinite alternate;
+}
+@keyframes danger {
+  from {
+    opacity: 0.55;
+  }
+}
+/* Darkens the playfield corners; the centre, where the player dodges, stays clear. */
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    color-mix(in srgb, var(--night) 70%, transparent) 100%
+  );
 }
 .phaseBanner {
   position: absolute;
-  top: 0;
+  /* Under the boss bar, clear of the camera-centred player and the boss. */
+  top: 92px;
   left: 0;
   right: 0;
-  height: 40px;
+  padding: 10px 0;
   display: grid;
   place-items: center;
   pointer-events: none;
-  background: color-mix(in srgb, var(--comb) 85%, transparent);
-  border-bottom: 3px solid var(--wax);
-  font-weight: 600;
-  font-size: 18px;
-  animation: bannerIn 180ms ease-out;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--night) 88%, transparent) 20% 80%,
+    transparent
+  );
+  border-block: 2px solid var(--banner-colour, var(--wax));
+  color: var(--banner-colour, var(--wax));
+  font: 700 40px/1 var(--display);
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 0 var(--night), 0 0 18px var(--night);
+  animation: bannerIn 2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 @keyframes bannerIn {
+  0% {
+    clip-path: polygon(0 0, 0 0, -8% 100%, -8% 100%);
+    transform: translateX(-4%) skewX(-12deg);
+  }
+  18%,
+  100% {
+    clip-path: polygon(0 0, 108% 0, 100% 100%, -8% 100%);
+    transform: none;
+  }
+}
+/* "Dodge!" as the countdown ends; driven by simulation time, so no timer. */
+.goFlash {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.goFlash::before,
+.introName::before {
+  content: attr(data-text);
+}
+.goFlash::before {
+  font: 700 96px/1 var(--display);
+  color: var(--honey);
+  text-transform: uppercase;
+  text-shadow: 0 4px 0 var(--night), 0 0 30px color-mix(in srgb, var(--honey) 50%, transparent);
+  animation: goFlash 800ms ease-out both;
+}
+@keyframes goFlash {
   from {
-    transform: translateY(-100%);
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  25% {
+    transform: scale(1);
+    opacity: 1;
   }
   to {
-    transform: translateY(0);
+    transform: scale(1.1);
+    opacity: 0;
   }
 }
 .countdown {
@@ -708,7 +817,10 @@ kbd {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* The camera centres on the player beside the boss: the intro keeps to the
+     top and bottom edges so the arena centre stays readable. */
+  justify-content: flex-start;
+  padding: 3% 0 4%;
   gap: 4px;
   pointer-events: none;
   color: var(--wax);
@@ -719,19 +831,85 @@ kbd {
     0 -2px var(--night);
 }
 .countdown span {
-  font-weight: 600;
-  font-size: 64px;
-  line-height: 1;
+  order: 2;
+  font: 700 104px/1 var(--display);
+  color: var(--honey);
+  text-shadow: 0 5px 0 var(--night), 0 0 40px color-mix(in srgb, var(--honey) 40%, transparent);
+  animation: countPunch 600ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@keyframes countPunch {
+  from {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
 }
 .countdown small {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
+.countdown small:first-of-type {
+  order: 1;
+  color: var(--honey);
+  font-size: 20px;
+}
+.countdown:not(.paused) small:last-child {
+  order: 3;
+  margin-top: auto;
+  padding: 4px 12px;
+  background: color-mix(in srgb, var(--night) 70%, transparent);
+}
+.countdown kbd {
+  letter-spacing: 0;
+}
+.introName {
+  font: 700 52px/1 var(--display);
+  color: var(--wax);
+  letter-spacing: 0.04em;
+  animation: introSweep 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes introSweep {
+  from {
+    transform: translateX(-30%);
+    opacity: 0;
+    letter-spacing: 0.4em;
+  }
+}
+/* The pause card: the playfield blurs and dims behind a sharp panel. */
 .paused {
+  isolation: isolate;
+  justify-content: center;
+  padding-top: 0;
   background: color-mix(in srgb, var(--night) 55%, transparent);
+  backdrop-filter: blur(4px) saturate(0.6);
+}
+.paused::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(360px, calc(100% - 32px));
+  height: 190px;
+  background: color-mix(in srgb, var(--comb) 92%, transparent);
+  border-block: 2px solid var(--honey);
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+}
+.countdown.paused > span,
+.countdown.paused > small {
+  order: 0;
 }
 .paused span {
-  font-size: 40px;
+  font-size: 64px;
+  color: var(--wax);
+  animation: none;
+  text-shadow: 0 3px 0 var(--night);
+}
+.paused small:last-child {
+  color: var(--smoke);
+  font-size: 13px;
 }
 
 /* ---------- Results ---------- */
@@ -743,19 +921,52 @@ kbd {
   width: min(380px, calc(100% - 32px));
   max-height: calc(100% - 24px);
   overflow: auto;
-  padding: 24px 28px;
-  background: color-mix(in srgb, var(--comb) 96%, transparent);
+  padding: 20px 28px 24px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--night) 96%, transparent), color-mix(in srgb, var(--comb) 96%, transparent));
   border: 1px solid var(--seam);
-  border-top: 3px solid var(--accent-deep);
-  border-radius: 3px;
+  border-top: 3px solid var(--outcome-colour, var(--accent-deep));
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--night) 45%, transparent);
+  --outcome-colour: var(--ember);
+  /* Opacity only, so controls keep their place and are clickable at once. */
+  animation: resultsIn 400ms ease-out 350ms backwards;
+}
+.results[data-outcome="cleared"] {
+  --outcome-colour: var(--honey);
+}
+@keyframes resultsIn {
+  from {
+    opacity: 0;
+  }
 }
 .resultsName {
   color: var(--smoke);
-  font-size: 14px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.resultsTitle {
+  display: block;
+  font: 700 72px/0.95 var(--display);
+  color: var(--outcome-colour);
+  letter-spacing: 0.03em;
+  text-shadow: 0 3px 0 var(--night), 0 0 28px color-mix(in srgb, var(--outcome-colour) 35%, transparent);
+  animation: introSweep 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 350ms backwards;
+}
+.resultsTitle::before {
+  content: attr(data-text);
 }
 .results h2 {
-  margin: 4px 0 16px;
+  margin: 2px 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--smoke);
+}
+.results:not([data-outcome]) h2 {
   font: 700 44px/1 var(--display);
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--accent);
 }
 .results h2:focus-visible {
@@ -771,24 +982,54 @@ kbd {
   font-weight: 600;
   font-size: 18px;
 }
+/* The score card: tiles, the survival time across the top. */
 .results dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
   margin: 0 0 12px;
 }
 .results dl div {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--seam);
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 6px 10px;
+  background: color-mix(in srgb, var(--night) 70%, transparent);
+  border-left: 2px solid var(--seam);
+  animation: resultsIn 300ms ease-out backwards;
+  animation-delay: calc(450ms + var(--tile-delay, 0ms));
+}
+.results dl div:first-child {
+  grid-column: 1 / -1;
+  border-left-color: var(--outcome-colour, var(--accent));
+}
+.results dl div:nth-child(2) {
+  --tile-delay: 120ms;
+}
+.results dl div:nth-child(3) {
+  --tile-delay: 200ms;
+}
+.results dl div:nth-child(4) {
+  --tile-delay: 280ms;
+}
+.results dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--smoke);
 }
 .results dd {
   margin: 0;
+  font-size: 17px;
+  line-height: 1.15;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
+  color: var(--wax);
 }
 .results dd.resultTime {
-  font-size: 40px;
-  font-weight: 600;
+  font-size: 44px;
   line-height: 1;
 }
 .comparison,
@@ -802,6 +1043,23 @@ kbd {
 }
 .results .actions {
   margin: 0;
+}
+.results .actions .primary {
+  flex-basis: 100%;
+  padding: 10px 16px;
+  font: 700 26px/1 var(--display);
+  letter-spacing: 0.06em;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+.results .actions .primary kbd {
+  margin-left: 10px;
+  padding: 2px 6px;
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  font: 700 12px/1 "Barlow Semi Condensed", sans-serif;
+  vertical-align: middle;
+  opacity: 0.75;
 }
 
 /* ---------- Practice record ---------- */
@@ -863,92 +1121,7 @@ kbd {
   padding: 16px 0 0;
 }
 
-/* ---------- Home ---------- */
-.home {
-  width: min(1280px, 100%);
-  margin: 0 auto;
-  padding: 0 28px 32px;
-}
-.hero {
-  display: grid;
-  grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
-  gap: 32px;
-  min-height: calc(100svh - 57px);
-  padding: 24px 0;
-}
-.heroControls {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  min-width: 0;
-}
-.heroControls p {
-  margin: 0;
-  max-width: 44ch;
-  color: var(--smoke);
-}
-.encounterChoice {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.encounterChoice label {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 8px 12px;
-  text-align: center;
-  font-weight: 600;
-  background: var(--comb);
-  border: 2px solid var(--seam);
-  border-radius: 3px;
-  cursor: pointer;
-}
-.encounterChoice input {
-  appearance: none;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  cursor: pointer;
-}
-.encounterChoice label:has(input:checked) {
-  border-color: var(--accent);
-  background: var(--comb-raised);
-}
-.encounterChoice label:has(input:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.bossName {
-  margin: 8px 0 0;
-  font: 700 clamp(44px, 6vw, 88px) / 1 var(--display);
-  color: var(--accent);
-  overflow-wrap: anywhere;
-}
-.heroStage {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-  min-height: 0;
-}
-.stagePlate {
-  position: relative;
-  flex: 1;
-  min-height: 280px;
-  background: var(--night);
-  border: 1px solid var(--seam);
-  overflow: hidden;
-}
+/* ---------- Home components (layout lives in ui/home/Home.module.css) ---------- */
 .arenaPlate {
   position: absolute;
   inset: 0;
@@ -961,11 +1134,6 @@ kbd {
 }
 .previewHost canvas {
   display: block;
-}
-.previewCaption {
-  margin: -4px 0 0;
-  color: var(--smoke);
-  font-size: 13px;
 }
 .dossier {
   padding: 12px 16px;
@@ -991,34 +1159,9 @@ kbd {
   list-style: none;
   font-size: 15px;
 }
-.record,
-.preset {
-  padding: 20px 0;
-  border-top: 1px solid var(--seam);
-}
-.record h2,
-.preset h2,
 .changelog h2 {
   font-size: 20px;
   margin: 0 0 8px;
-}
-.preset {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  align-items: center;
-}
-.preset h2 {
-  margin: 0;
-}
-.preset ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--smoke);
 }
 .changelog {
   padding: 24px 0;
@@ -1056,31 +1199,190 @@ kbd {
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 900px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-    gap: 20px;
-  }
-  .heroStage {
-    order: -1;
-  }
-  .stagePlate {
-    flex: none;
-    aspect-ratio: 1;
-    max-height: 60svh;
-    min-height: 0;
-    width: 100%;
-  }
+/* ---------- A challenge entry's run block in the rail ---------- */
+.rail[data-challenge] {
+  grid-template-areas:
+    "head boss"
+    "goal goal"
+    "vitals vitals"
+    "cond cond"
+    "foot foot";
 }
-@media (max-width: 600px) {
-  .home {
-    padding: 0 16px 24px;
+.railGoal {
+  grid-area: goal;
+  display: flex;
+  align-items: baseline;
+  gap: 4px 12px;
+  height: 28px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.railGoal small,
+.railGoalTrack {
+  display: none;
+}
+.railEntry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--smoke);
+}
+.railGoalKicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--smoke);
+}
+.railGoal strong {
+  color: var(--honey);
+}
+.railGoal output {
+  min-width: 56px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.railGoalTarget {
+  color: var(--wax);
+}
+@media (min-width: 1100px) {
+  .railGoal {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    height: auto;
+    padding: 10px 12px 12px;
+    white-space: normal;
+    overflow: visible;
+    background: color-mix(in srgb, var(--night) 55%, transparent);
+    border: 1px solid var(--seam);
+    border-left: 2px solid var(--honey);
+  }
+  .railEntry {
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .railGoalKicker {
+    margin-top: 4px;
+    color: var(--honey);
+  }
+  .railGoal strong {
+    font: 700 24px/1.05 var(--display);
+    color: var(--wax);
+  }
+  .railGoal output {
+    font-size: 40px;
+    line-height: 1;
+    color: var(--honey);
+  }
+  .railGoalTrack {
+    display: block;
+    height: 6px;
+    background: var(--hp-empty);
+  }
+  .railGoalTrack span {
+    display: block;
+    height: 100%;
+    background: var(--honey);
+  }
+  .railGoal small {
+    display: block;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--smoke);
+  }
+  /* The time left is the number that matters in a run; the time survived steps back. */
+  .rail[data-challenge] .clock output {
+    font-size: 18px;
   }
 }
 
-.loadReplay {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+/* What a run makes redundant in the rail: the character sheet, and on a survive fight the time
+   survived beside the time left. The time stays in the page for assistive technology. */
+.rail[data-challenge] .stats,
+.rail[data-challenge="survive"] .clock output {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* Focus lands on the results heading for screen readers; it is not a control, so it draws no ring. */
+.results h2:focus-visible {
+  outline: 0;
+}
+.finalHits::before {
+  content: "Last hits";
+  align-self: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--smoke);
+}
+.resultTime small {
+  font-size: 0.45em;
+  font-weight: 600;
+  color: var(--smoke);
+}
+
+/* The line under the boss's name on the countdown crosses arena edges and rings of its own colour. */
+.countdown:not(.paused) small:first-of-type {
+  padding: 2px 12px;
+  background: color-mix(in srgb, var(--night) 82%, transparent);
+}
+.railGoalEnds {
+  display: none;
+}
+/* The fight is over: the results panel has the numbers now. */
+.railGoal[data-ended] {
+  opacity: 0.45;
+}
+/* A run's results carry few tiles, so each takes the row. */
+.results[data-run] dl div {
+  grid-column: 1 / -1;
+}
+@media (min-width: 1100px) {
+  .railGoalEnds {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--smoke);
+  }
+}
+
+/* A run's band in a mid-width window: two rows instead of four, so the fight keeps the height. */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .rail[data-challenge] {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "head goal"
+      "vitals foot"
+      "cond cond";
+  }
+  .rail[data-challenge] .railFooter {
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  .rail[data-challenge] .railGoal {
+    align-items: center;
+  }
+}
+@media (min-width: 1100px) {
+  .railGoalEnds {
+    font-size: 12px;
+  }
+  .railGoalEnds span:last-child {
+    color: var(--honey);
+  }
 }

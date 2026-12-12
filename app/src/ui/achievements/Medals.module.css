@@ -1,0 +1,152 @@
+/* ---------- Medal tokens: one hive cell, cast in the tier's metal ---------- */
+.token {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  --metal: #c27a45;
+  --metal-light: #f0b98a;
+}
+.bronze {
+  --metal: #c27a45;
+  --metal-light: #f0b98a;
+}
+.silver {
+  --metal: #a9adbf;
+  --metal-light: #eef0f7;
+}
+.gold {
+  --metal: #f2a91e;
+  --metal-light: #ffe3a1;
+}
+.rim {
+  fill: var(--metal);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--metal) 55%, transparent));
+}
+.face {
+  fill: #241c2c;
+  stroke: var(--metal-light);
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+}
+.glyph {
+  fill: var(--metal-light);
+}
+.locked .rim {
+  fill: #3a3244;
+  filter: none;
+}
+.locked .face {
+  fill: #1b1621;
+  stroke: #4a4155;
+}
+.locked .glyph {
+  fill: #4a4155;
+}
+
+/* ---------- The case on the Home screen ---------- */
+.count {
+  margin: -6px 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--smoke);
+}
+.case {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entry {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--night);
+  border: 1px solid var(--seam);
+}
+.entry p,
+.toast p {
+  margin: 0;
+}
+.dim .name,
+.dim .description {
+  opacity: 0.6;
+}
+.name {
+  font: 700 19px / 1.1 var(--display);
+  color: var(--wax);
+}
+.lockNote {
+  font: 600 11px / 1 "Barlow Semi Condensed", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--smoke);
+}
+.description {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--smoke);
+}
+.date {
+  margin-top: 2px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--honey);
+}
+
+/* ---------- The toast over the fight ---------- */
+.toastRegion {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 320px;
+  padding: 10px 16px 10px 12px;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--metal) 18%, #15111b), #15111b 70%);
+  border: 1px solid color-mix(in srgb, var(--metal) 60%, transparent);
+  border-left: 3px solid var(--metal);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.6), 0 0 24px color-mix(in srgb, var(--metal) 20%, transparent);
+  animation: toast-in 4s ease both;
+}
+.toast .token {
+  width: 56px;
+  height: 56px;
+}
+.toastKicker {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--metal-light);
+}
+@keyframes toast-in {
+  0% {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  8%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

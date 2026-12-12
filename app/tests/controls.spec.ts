@@ -14,6 +14,7 @@ import {
   sourceExport,
   renderedPixels,
   stepUntil,
+  ONE_STEP_MILLISECONDS,
 } from "./helpers.ts";
 
 /**
@@ -626,7 +627,8 @@ test("resize preserves zoom, movement speed, camera center and the simulation at
 test("holding E turns the camera at the module's rate and Z resets it", async ({
   page,
 }) => {
-  await launch(page);
+  // Paused fake clock: the hold lasts exactly the simulated time stepped below.
+  await launch(page, false);
   const rate = (await sourceExport(
     page,
     "src/game/phaser/camera-rotation.ts",
@@ -638,48 +640,38 @@ test("holding E turns the camera at the module's rate and Z resets it", async ({
   expect((await inspect(page)).cameraRotationRadians).toBe(0);
   const before = await inspect(page);
   await page.keyboard.down("e");
-  // The fixed hold window starts at the first sample that shows the key took
-  // effect, so a late key registration under load is not counted as held time.
+  // The hold window starts at the first frame that shows the key took effect.
   const holdMilliseconds = 400;
-  let turningAtStart = 0;
-  await expect
-    .poll(
-      async () => {
-        const turning =
-          (await inspect(page)).cameraRotationTurningSeconds -
-          before.cameraRotationTurningSeconds;
-        if (turning > 0 && turningAtStart === 0) turningAtStart = turning;
-        return turning;
-      },
-      { intervals: [20] },
-    )
-    .toBeGreaterThan(0);
-  // Hold until the rotation model's own clock has advanced by the window.
-  await expect
-    .poll(
-      async () =>
-        (await inspect(page)).cameraRotationTurningSeconds -
-        before.cameraRotationTurningSeconds -
-        turningAtStart,
-      { intervals: [10] },
-    )
-    .toBeGreaterThanOrEqual(holdMilliseconds / 1000);
+  const started = await stepUntil(
+    page,
+    async () =>
+      (await inspect(page)).cameraRotationTurningSeconds -
+      before.cameraRotationTurningSeconds,
+    (turning) => turning > 0,
+    20, // takes 1 frame; 20 is the cap
+    ONE_STEP_MILLISECONDS,
+  );
+  expect(started).toBeGreaterThan(0);
+  await page.clock.runFor(holdMilliseconds);
   await page.keyboard.up("e");
   const after = await inspect(page);
   // The rotation model's own clock: the frame deltas it was stepped with.
   const turningSeconds =
     after.cameraRotationTurningSeconds - before.cameraRotationTurningSeconds;
-  expect(turningSeconds).toBeGreaterThan(0.2);
   expect(after.cameraRotationRadians).toBeGreaterThan(
     rate * turningSeconds * 0.99,
   );
   expect(after.cameraRotationRadians).toBeLessThan(
     rate * turningSeconds * 1.01,
   );
-  // Wall-clock sanity: the model's turning time inside the window is about the
-  // 0.4 s the key was held.
-  expect(turningSeconds - turningAtStart).toBeGreaterThan(0.4 * 0.85);
-  expect(turningSeconds - turningAtStart).toBeLessThan(0.4 * 1.15 + 0.1);
+  // Replaces the old wall-clock bound: the model's turning time inside the
+  // window equals the simulated time stepped, within one frame.
+  expect(turningSeconds - started).toBeGreaterThan(
+    holdMilliseconds / 1000 - ONE_STEP_MILLISECONDS / 1000,
+  );
+  expect(turningSeconds - started).toBeLessThan(
+    holdMilliseconds / 1000 + ONE_STEP_MILLISECONDS / 1000,
+  );
   await page.keyboard.press("z");
   const reset = await inspect(page);
   expect(reset.cameraRotationRadians).toBe(0);

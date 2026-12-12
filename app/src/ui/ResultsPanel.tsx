@@ -8,6 +8,7 @@ import { downloadReplay } from "./downloadReplay";
 import { History } from "./History";
 import { compareResult, selectedRulesVersion } from "./historyModel";
 import { bossHealthPercent, formatSeconds } from "./format";
+import { RunOutcome } from "./challenge/RunOutcome";
 import type { ChallengeSession } from "./challengeSession";
 import styles from "../App.module.css";
 
@@ -40,28 +41,58 @@ export function ResultsPanel({
   const result = view.result!;
   const rulesVersion = selectedRulesVersion(config, view.drill);
   const isDebug = result.rulesVersion === DEBUG_RULES_VERSION;
+  const survive = challenge?.goal.surviveSeconds ?? null;
   const comparison = isDebug
     ? null
     : compareResult(result.elapsedSeconds, historySnapshot.records, rulesVersion);
   return (
-    <section className={styles.results} aria-labelledby="result-title">
+    <section
+      className={styles.results}
+      data-outcome={result.outcome}
+      data-run={challenge ? "" : undefined}
+      aria-labelledby="result-title"
+    >
+      <b
+        className={styles.resultsTitle}
+        aria-hidden="true"
+        // One fight of a run is not the win: "Victory" waits for the last one.
+        data-text={result.outcome !== "cleared" ? "Slain" : challenge?.next ? "Cleared" : "Victory"}
+      />
       <span className={styles.resultsName}>{displayName}</span>
       <h2 id="result-title" ref={heading} tabIndex={-1}>
-        {result.outcome === "cleared" ? "Boss defeated" : "Attempt complete"}
+        {challenge
+          ? // A challenge fight can end on the clock or on a phase, with the boss alive.
+            `Goal ${result.outcome === "cleared" ? "met" : "failed"}: ${challenge.goal.title}`
+          : result.outcome === "cleared"
+            ? "Boss defeated"
+            : "Attempt complete"}
       </h2>
+      {challenge && <RunOutcome challenge={challenge} />}
       {isDebug && <p className={styles.debugBadge}>Debug attempt / not saved</p>}
       <dl>
+        {/* A met survive goal already states its time in the heading. */}
+        {!(survive !== null && result.outcome === "cleared") && (
         <div>
           <dt>Survival time</dt>
           <dd className={styles.resultTime}>
             {formatSeconds(result.elapsedSeconds, 2)}
+            {survive !== null && <small> of {survive} s</small>}
           </dd>
         </div>
+        )}
         <div>
           <dt>Hits taken</dt>
           <dd>{result.hitsTaken}</dd>
         </div>
-        {view.bossHealthFraction !== null && (
+        {view.bossHealthFraction !== null && challenge?.goal.health && (
+          <div>
+            <dt>Boss health</dt>
+            <dd>
+              {bossHealthPercent(view.bossHealthFraction)}%, goal {bossHealthPercent(challenge.goal.health.to)}%
+            </dd>
+          </div>
+        )}
+        {view.bossHealthFraction !== null && !challenge && (
           <>
             <div>
               <dt>Reached</dt>
@@ -74,7 +105,7 @@ export function ResultsPanel({
           </>
         )}
       </dl>
-      {comparison && (
+      {comparison && !challenge && (
         <p
           className={
             comparison.kind === "best" ? styles.newBest : styles.comparison
@@ -86,7 +117,7 @@ export function ResultsPanel({
             `${formatSeconds(comparison.seconds, 2)} short of your best`}
         </p>
       )}
-      {!!view.finalHitAmounts?.length && (
+      {!!view.finalHitAmounts?.length && !challenge && (
         <div
           role="group"
           aria-label="Final hit amounts"
@@ -97,36 +128,10 @@ export function ResultsPanel({
           ))}
         </div>
       )}
-      {challenge ? (
-        <>
-          {challenge.runStatus === "complete" && <p>Playlist complete</p>}
-          {challenge.runStatus === "failed" && (
-            <p>
-              Run over at entry {challenge.entryNumber} of {challenge.entryCount}
-            </p>
-          )}
-          <div className={styles.actions}>
-            {challenge.runStatus === "entry-cleared" && (
-              <button className={styles.primary} type="button" onClick={challenge.onNext}>
-                Next
-              </button>
-            )}
-            {challenge.runStatus === "failed" && (
-              <button className={styles.primary} type="button" onClick={challenge.onNewRun}>
-                New run
-              </button>
-            )}
-            {challenge.runStatus !== "playing" && (
-              <button type="button" onClick={challenge.onPlaylists}>
-                Playlists
-              </button>
-            )}
-          </div>
-        </>
-      ) : (
+      {!challenge && (
         <div className={styles.actions}>
           <button className={styles.primary} type="button" onClick={onRetry}>
-            Retry
+            Retry <kbd aria-hidden="true">R</kbd>
           </button>
           <button type="button" onClick={onHome}>
             Home

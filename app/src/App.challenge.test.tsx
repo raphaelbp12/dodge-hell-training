@@ -29,6 +29,7 @@ vi.mock("./game/phaser/encounter", () => ({
       applyDrill: vi.fn(),
       advanceSubPhase: vi.fn(),
       setMuted: vi.fn(),
+      setMusicEnabled: vi.fn(),
       setControlsOpen: vi.fn(),
       setDebugSettings: vi.fn(),
       destroy: () => {
@@ -73,7 +74,7 @@ test("the switch is keyboard operable and Challenge lists the playlists", async 
   expect(window.location.search).toBe("");
 });
 
-test("switching to Training and back shows the playlist screen with no run in progress", async () => {
+test("quitting a run, then switching to Training and back, shows the playlist screen with no run in progress", async () => {
   const user = userEvent.setup();
   render(<App />);
   await user.click(screen.getByRole("button", { name: "Challenge" }));
@@ -81,8 +82,11 @@ test("switching to Training and back shows the playlist screen with no run in pr
   expect(adapter.created).toBe(1);
   act(() => adapter.publish!(encounterView({ status: "running" })));
   expect(screen.getByLabelText("Challenge entry")).toBeVisible();
-  await user.click(screen.getByRole("button", { name: "Training" }));
+  // A run takes the whole window: the header and its mode switch come back when the run is left.
+  expect(screen.queryByRole("button", { name: "Training" })).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Quit run" }));
   expect(adapter.destroyed).toBe(1);
+  await user.click(screen.getByRole("button", { name: "Training" }));
   expect(screen.getByRole("group", { name: "Encounter" })).toBeVisible();
   await user.click(screen.getByRole("button", { name: "Challenge" }));
   expect(screen.getByRole("region", { name: "Easy" })).toBeVisible();

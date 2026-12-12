@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { EncounterHandle } from "./game/phaser/encounter";
-import { PALADIN_STATS, PALADIN_DERIVED_STATS } from "./game/config/stats";
 import {
   DEBUG_TUNABLE_ENCOUNTER_ID,
   DEFAULT_ENCOUNTER_ID,
@@ -8,41 +7,29 @@ import {
   encounterConfigOf,
 } from "./game/config/encounter";
 import { ladderPhasesOf } from "./ui/phaseLadderModel";
-import { AttemptHistory } from "./storage/attempts";
+import { AttemptHistory, type HistorySnapshot } from "./storage/attempts";
 import styles from "./App.module.css";
 import { ZoomPreference } from "./storage/zoom";
 import { ChallengeBestStore } from "./storage/challenge";
 import { ChallengeScreen } from "./ui/ChallengeScreen";
 import { parseDrillFromLocation } from "./game/config/drill";
 import type { DrillSelection } from "./game/models";
-import { DiscordCard } from "./ui/DiscordCard";
 import { DiscordLink } from "./ui/DiscordLink";
-import { PhaseSelector } from "./ui/PhaseSelector";
 import { DEFAULT_DEBUG_SETTINGS, type DebugSettings } from "./game/config/debug";
 import { DebugPanel } from "./ui/DebugPanel";
 import { ControlsDialog } from "./ui/ControlsDialog";
-import { History } from "./ui/History";
 import { selectedRulesVersion } from "./ui/historyModel";
 import { EncounterScreen } from "./ui/EncounterScreen";
-import { Changelog } from "./ui/Changelog";
-import { Footer } from "./ui/Footer";
-import { ArenaPlate } from "./ui/ArenaPlate";
-import { PhaseDossier } from "./ui/PhaseDossier";
 import { readReplayFile } from "./ui/readReplayFile";
 import type { ReplayFile } from "./game/replay/replay";
-import { PhasePreview, motionAllowed } from "./ui/PhasePreview";
+import { HomeScreen } from "./ui/home/HomeScreen";
+import { TitleLogo } from "./ui/home/TitleLogo";
+import { MedalToast } from "./ui/achievements/MedalToast";
+import { useMedals } from "./ui/achievements/useMedals";
 
 const MODES = [
   { id: "training", label: "Training" },
   { id: "challenge", label: "Challenge" },
-] as const;
-
-/** The Paladin's authored equipment, matching `PALADIN_EQUIPMENT_BONUSES`. */
-const PALADIN_EQUIPMENT = [
-  "Archon Sword",
-  "Vengeance Armor",
-  "Seal of the Divine",
-  "Ring of Paramount Health",
 ] as const;
 
 /**
@@ -63,9 +50,21 @@ export default function App() {
   const [historySnapshot, setHistorySnapshot] = useState(() =>
     history.snapshot(),
   );
+  const medals = useMedals(historySnapshot.records);
+  const recordMedals = medals.record;
+  // Stable, because the fight screen's runtime effect depends on it.
+  const onHistoryChange = useCallback(
+    (snapshot: HistorySnapshot) => {
+      setHistorySnapshot(snapshot);
+      recordMedals(snapshot.records);
+    },
+    [recordMedals],
+  );
   const [bests] = useState(() => new ChallengeBestStore(() => window.localStorage));
   /** React state only: no URL parameter and no stored preference (DC-V54-26). */
   const [mode, setMode] = useState<"training" | "challenge">("training");
+  /** The encounter of the challenge entry being played; null with no run on. */
+  const [runEncounterId, setRunEncounterId] = useState<string | null>(null);
   const [launched, setLaunched] = useState(false);
   /** The file being played back; null for a live attempt (D-46-6). */
   const [replayFile, setReplayFile] = useState<ReplayFile | null>(null);
@@ -89,6 +88,7 @@ export default function App() {
   const shownPhaseIndex = previewPhase ?? drill?.phaseIndices[0] ?? 0;
   const [homeControlsOpen, setHomeControlsOpen] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [music, setMusic] = useState(true);
   const [debugOpen, setDebugOpen] = useState(false);
   const [debugSettings, setDebugSettings] = useState<DebugSettings>(
     DEFAULT_DEBUG_SETTINGS,
@@ -107,20 +107,31 @@ export default function App() {
   const rulesVersion = selectedRulesVersion(selectedConfig, drill);
   // The Mute checkbox and Debug button live in the Home header and, once an
   // attempt starts, in the session rail; one fragment keeps handlers identical.
-  const muteControl = (
-    <label className={styles.mute}>
-      <input
-        type="checkbox"
-        aria-label="Mute hit audio"
-        checked={muted}
-        onChange={(event) => setMuted(event.target.checked)}
-      />
-      Mute
-    </label>
+  const audioControls = (
+    <>
+      <label className={styles.mute}>
+        <input
+          type="checkbox"
+          aria-label="Mute hit audio"
+          checked={muted}
+          onChange={(event) => setMuted(event.target.checked)}
+        />
+        Mute
+      </label>
+      <label className={styles.mute}>
+        <input
+          type="checkbox"
+          aria-label="Play music"
+          checked={music}
+          onChange={(event) => setMusic(event.target.checked)}
+        />
+        Music
+      </label>
+    </>
   );
   const sessionTools = (
     <>
-      {muteControl}
+      {audioControls}
       {isDebugTunable && (
         <button
           ref={debugButton}
@@ -136,14 +147,16 @@ export default function App() {
     </>
   );
   const training = mode === "training";
+  // A fight takes the whole window in either mode: no page header, no page scroll.
+  const inFight = training ? launched : runEncounterId !== null;
   return (
     <main
-      className={`${styles.shell} ${training && launched ? styles.session : ""}`}
-      data-encounter={selectedEncounterId}
+      className={`${styles.shell} ${inFight ? styles.session : ""}`}
+      data-encounter={runEncounterId ?? selectedEncounterId}
     >
-      {(!training || !launched) && (
+      {!inFight && (
         <header className={styles.header}>
-          <span className={styles.brand}>Dodge Hell Training</span>
+          <TitleLogo />
           <div className={styles.headerTools}>
             <div role="group" aria-label="Mode">
               {MODES.map(({ id, label }) => (
@@ -157,17 +170,16 @@ export default function App() {
                 </button>
               ))}
             </div>
-            {training && (
-              <>
-                <button type="button" onClick={() => setHomeControlsOpen(true)}>
-                  Controls
-                </button>
-                <DiscordLink />
-                {sessionTools}
-              </>
-            )}
+            <button type="button" onClick={() => setHomeControlsOpen(true)}>
+              Controls
+            </button>
+            <DiscordLink />
+            {training ? sessionTools : audioControls}
           </div>
         </header>
+      )}
+      {homeControlsOpen && !inFight && (
+        <ControlsDialog onClose={() => setHomeControlsOpen(false)} />
       )}
       <p className={styles.keyboardNotice}>Desktop keyboard required</p>
       <div className={styles.debugLayout}>
@@ -178,11 +190,13 @@ export default function App() {
               overlaysPreference={overlaysPreference}
               zoomStorage={zoomStorage}
               muted={muted}
+              music={music}
               history={history}
               historySnapshot={historySnapshot}
-              onHistoryChange={setHistorySnapshot}
+              onHistoryChange={onHistoryChange}
               bests={bests}
-              sessionTools={muteControl}
+              sessionTools={audioControls}
+              onRunChange={setRunEncounterId}
             />
           ) : launched ? (
             <EncounterScreen
@@ -190,6 +204,7 @@ export default function App() {
               overlaysPreference={overlaysPreference}
               zoomStorage={zoomStorage}
               muted={muted}
+              music={music}
               debugSettings={debugSettings}
               replayFile={replayFile}
               onHome={() => {
@@ -199,7 +214,7 @@ export default function App() {
               }}
               history={history}
               historySnapshot={historySnapshot}
-              onHistoryChange={setHistorySnapshot}
+              onHistoryChange={onHistoryChange}
               encounterHandle={encounterHandle}
               config={selectedConfig}
               displayName={selectedEncounter.displayName}
@@ -210,65 +225,32 @@ export default function App() {
               sessionTools={sessionTools}
             />
           ) : (
-            <div className={styles.home}>
-              <section
-                className={styles.hero}
-                aria-label="Encounter selection"
-              >
-                <div className={styles.heroControls}>
-                  <fieldset
-                    className={styles.encounterChoice}
-                    aria-label="Encounter"
-                  >
-                    {ENCOUNTER_LIST.map((entry) => (
-                      <label key={entry.id}>
-                        <input
-                          type="radio"
-                          name="encounter"
-                          value={entry.id}
-                          checked={selectedEncounterId === entry.id}
-                          onChange={() => {
-                            setSelectedEncounterId(entry.id);
-                            setDrill(null);
-                            setPreviewPhase(null);
-                          }}
-                        />
-                        {entry.displayName}
-                      </label>
-                    ))}
-                  </fieldset>
-                  <h1 className={styles.bossName}>
-                    {selectedEncounter.displayName}
-                  </h1>
-                  <p>
-                    A fixed Paladin, one arena, and another attempt whenever
-                    you are ready.
-                  </p>
-                  <PhaseSelector
-                    mode="home"
-                    phases={phases}
-                    drill={drill}
-                    onChange={setDrill}
-                    onPreviewPhase={setPreviewPhase}
-                  />
-                  <button
-                    ref={startButton}
-                    className={styles.primary}
-                    type="button"
-                    onClick={() => {
-                      setLaunched(true);
-                      setDebugOpen(false);
-                      setPreviewPhase(null);
-                    }}
-                  >
-                    Start
-                  </button>
-                  <label className={styles.loadReplay}>
-                    Load replay
-                    <input
-                      type="file"
-                      accept=".json,application/json"
-                      onChange={async (event) => {
+            <>
+              <HomeScreen
+                encounterId={selectedEncounterId}
+                displayName={selectedEncounter.displayName}
+                config={selectedConfig}
+                phases={phases}
+                shownPhaseIndex={shownPhaseIndex}
+                drill={drill}
+                historySnapshot={historySnapshot}
+                earnedMedals={medals.earned}
+                rulesVersion={rulesVersion}
+                replayError={replayError}
+                startButton={startButton}
+                onSelectEncounter={(id) => {
+                  setSelectedEncounterId(id);
+                  setDrill(null);
+                  setPreviewPhase(null);
+                }}
+                onDrillChange={setDrill}
+                onPreviewPhase={setPreviewPhase}
+                onStart={() => {
+                  setLaunched(true);
+                  setDebugOpen(false);
+                  setPreviewPhase(null);
+                }}
+                onReplayChange={async (event) => {
                         const input = event.currentTarget;
                         const file = input.files?.[0];
                         if (!file) return;
@@ -286,64 +268,9 @@ export default function App() {
                         setReplayFile(read.replay);
                         setLaunched(true);
                         setDebugOpen(false);
-                      }}
-                    />
-                  </label>
-                  {replayError && <p role="alert">{replayError}</p>}
-                  <DiscordCard />
-                </div>
-                <div className={styles.heroStage}>
-                  <div className={styles.stagePlate}>
-                    <ArenaPlate arena={selectedConfig.arena} />
-                    <PhasePreview
-                      config={selectedConfig}
-                      phaseIndex={shownPhaseIndex}
-                    />
-                  </div>
-                  {motionAllowed() && (
-                    <p className={styles.previewCaption}>
-                      Live preview. The Paladin stands still here.
-                    </p>
-                  )}
-                  <PhaseDossier
-                    config={selectedConfig}
-                    phaseIndex={shownPhaseIndex}
-                    label={phases[shownPhaseIndex].label}
-                  />
-                </div>
-              </section>
-              <section className={styles.record} aria-labelledby="record-title">
-                <h2 id="record-title">Practice record</h2>
-                <History
-                  snapshot={historySnapshot}
-                  rulesVersion={rulesVersion}
-                />
-              </section>
-              <section className={styles.preset} aria-labelledby="preset-title">
-                <h2 id="preset-title">Paladin</h2>
-                <span>{PALADIN_STATS.healthHp} HP</span>
-                <span>{PALADIN_STATS.vitality} VIT</span>
-                <span>{PALADIN_STATS.speed} SPD</span>
-                <span>{PALADIN_STATS.defense} DEF</span>
-                <span>
-                  {PALADIN_DERIVED_STATS.speedTilesPerSecond.toFixed(1)} tiles/s
-                </span>
-                <span>
-                  {PALADIN_DERIVED_STATS.regenerationHpPerSecond.toFixed(1)}{" "}
-                  HP/s regeneration
-                </span>
-                <ul aria-label="Equipment">
-                  {PALADIN_EQUIPMENT.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-              <Changelog />
-              <Footer />
-              {homeControlsOpen && (
-                <ControlsDialog onClose={() => setHomeControlsOpen(false)} />
-              )}
-            </div>
+                }}
+              />
+            </>
           )}
         </div>
         {isDebugTunable && debugOpen && (
@@ -358,6 +285,7 @@ export default function App() {
           />
         )}
       </div>
+      <MedalToast id={medals.toast} onDone={medals.dismiss} />
     </main>
   );
 }

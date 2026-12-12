@@ -15,6 +15,7 @@ vi.mock("./game/phaser/encounter", () => ({
       applyDrill: noop,
       advanceSubPhase: noop,
       setMuted: noop,
+      setMusicEnabled: noop,
       setControlsOpen: noop,
       setDebugSettings: noop,
       destroy: () => canvas.remove(),

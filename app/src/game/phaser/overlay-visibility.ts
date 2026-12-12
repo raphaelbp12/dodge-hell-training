@@ -9,6 +9,11 @@ export function nextOverlaysVisible(
   return event.code === OVERLAY_TOGGLE_CODE && !event.repeat ? !visible : visible;
 }
 
+/** The keys the encounter handles as gameplay: movement, zoom, camera rotation and its reset, overlays. */
+export const GAMEPLAY_KEY_CODES: ReadonlySet<string> = new Set([
+  "KeyW", "KeyA", "KeyS", "KeyD", "KeyO", "KeyP", "KeyQ", "KeyE", "KeyZ", "KeyH",
+]);
+
 /** Keyboard input reaches the encounter only while the game host has focus in the countdown or playing phase (D-50-5). */
 export function acceptsGameplayKeys(hostFocused: boolean, phase: string): boolean {
   return hostFocused && (phase === "countdown" || phase === "playing");
