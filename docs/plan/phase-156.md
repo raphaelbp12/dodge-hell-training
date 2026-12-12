@@ -119,7 +119,7 @@ No shipped data authors `periodSeconds` on a mark today; cover that branch with 
 
 ### Step 156.5 - Every Difficulty Inside The Bounds
 
-Status: pending. Dependencies: 156.1, 156.4.
+Status: complete. Dependencies: 156.1, 156.4.
 
 **Implementation prompt**
 
