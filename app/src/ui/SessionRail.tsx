@@ -9,6 +9,7 @@ import {
   formatZoom,
   healthPercent,
 } from "./format";
+import type { ChallengeSession } from "./challengeSession";
 import styles from "../App.module.css";
 
 type Props = {
@@ -26,6 +27,8 @@ type Props = {
   replay?: boolean;
   /** The Debug button and Mute checkbox, owned by `App` so refs and handlers match Home. */
   sessionTools: ReactNode;
+  /** A challenge entry: its HUD line and countdown replace the Phases button (DC-V54-27, DC-V54-28). */
+  challenge?: Pick<ChallengeSession, "entryLine" | "surviveSeconds">;
 };
 
 const statusText = (view: EncounterView) =>
@@ -58,6 +61,7 @@ export function SessionRail({
   onControls,
   replay = false,
   sessionTools,
+  challenge,
 }: Props) {
   const hpPercent = healthPercent(view.healthHp, PALADIN_STATS.healthHp);
   return (
@@ -104,6 +108,16 @@ export function SessionRail({
             {formatSeconds(view.elapsedSeconds, 1)}
           </output>
           <span>{view.hitsTaken} hits</span>
+          {challenge && (
+            <>
+              <span aria-label="Challenge entry">{challenge.entryLine}</span>
+              {challenge.surviveSeconds !== null && (
+                <output aria-label="Time remaining" aria-live="off">
+                  {formatSeconds(Math.max(0, challenge.surviveSeconds - view.elapsedSeconds), 1)}
+                </output>
+              )}
+            </>
+          )}
         </span>
         <span aria-label="Primary stats" className={styles.stats}>
           <span>{PALADIN_STATS.vitality} VIT</span>
@@ -132,15 +146,17 @@ export function SessionRail({
             </button>
           ) : (
             <>
-              <button
-                ref={phaseButton}
-                type="button"
-                aria-expanded={phaseOpen}
-                aria-controls={phaseOpen ? "phase-selector" : undefined}
-                onClick={onPhases}
-              >
-                Phases
-              </button>
+              {!challenge && (
+                <button
+                  ref={phaseButton}
+                  type="button"
+                  aria-expanded={phaseOpen}
+                  aria-controls={phaseOpen ? "phase-selector" : undefined}
+                  onClick={onPhases}
+                >
+                  Phases
+                </button>
+              )}
               <button
                 type="button"
                 disabled={view.status !== "paused"}

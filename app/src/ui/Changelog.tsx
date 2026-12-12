@@ -9,6 +9,14 @@ type ChangelogEntry = Readonly<{
 
 const ENTRIES: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-12",
+    label: "12 Dec 2026",
+    items: [
+      "New Challenge mode, behind a switch in the header: play a playlist of six encounters in a row at Easy, Normal or Hard. Dying ends the run, and your best result is kept. The old page is now called Training.",
+      "Difficulty values and survive times are placeholders for play-testing, not ROTMG values.",
+    ],
+  },
+  {
     date: "2026-11-06",
     label: "6 Nov 2026",
     items: [

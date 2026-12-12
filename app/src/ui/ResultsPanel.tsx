@@ -8,6 +8,7 @@ import { downloadReplay } from "./downloadReplay";
 import { History } from "./History";
 import { compareResult, selectedRulesVersion } from "./historyModel";
 import { bossHealthPercent, formatSeconds } from "./format";
+import type { ChallengeSession } from "./challengeSession";
 import styles from "../App.module.css";
 
 type Props = {
@@ -20,6 +21,8 @@ type Props = {
   replay?: ReplayFile | null;
   onRetry: () => void;
   onHome: () => void;
+  /** A challenge entry: its wording and controls replace Retry, Home and the replay download (DC-V54-19). */
+  challenge?: ChallengeSession;
 };
 
 /** Always rendered with a finished attempt, so `view.result` is present. */
@@ -32,6 +35,7 @@ export function ResultsPanel({
   replay,
   onRetry,
   onHome,
+  challenge,
 }: Props) {
   const result = view.result!;
   const rulesVersion = selectedRulesVersion(config, view.drill);
@@ -93,19 +97,47 @@ export function ResultsPanel({
           ))}
         </div>
       )}
-      <div className={styles.actions}>
-        <button className={styles.primary} type="button" onClick={onRetry}>
-          Retry
-        </button>
-        <button type="button" onClick={onHome}>
-          Home
-        </button>
-        {replay && (
-          <button type="button" onClick={() => downloadReplay(replay)}>
-            Download replay (.json)
+      {challenge ? (
+        <>
+          {challenge.runStatus === "complete" && <p>Playlist complete</p>}
+          {challenge.runStatus === "failed" && (
+            <p>
+              Run over at entry {challenge.entryNumber} of {challenge.entryCount}
+            </p>
+          )}
+          <div className={styles.actions}>
+            {challenge.runStatus === "entry-cleared" && (
+              <button className={styles.primary} type="button" onClick={challenge.onNext}>
+                Next
+              </button>
+            )}
+            {challenge.runStatus === "failed" && (
+              <button className={styles.primary} type="button" onClick={challenge.onNewRun}>
+                New run
+              </button>
+            )}
+            {challenge.runStatus !== "playing" && (
+              <button type="button" onClick={challenge.onPlaylists}>
+                Playlists
+              </button>
+            )}
+          </div>
+        </>
+      ) : (
+        <div className={styles.actions}>
+          <button className={styles.primary} type="button" onClick={onRetry}>
+            Retry
           </button>
-        )}
-      </div>
+          <button type="button" onClick={onHome}>
+            Home
+          </button>
+          {replay && (
+            <button type="button" onClick={() => downloadReplay(replay)}>
+              Download replay (.json)
+            </button>
+          )}
+        </div>
+      )}
       <History snapshot={historySnapshot} rulesVersion={rulesVersion} />
     </section>
   );
