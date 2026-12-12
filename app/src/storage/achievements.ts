@@ -42,7 +42,7 @@ export class AchievementStore {
       }
       this.storage = storage;
     } catch {
-      this.storage = null;
+      // Unreadable or unrecognised: `storage` stays null, so the saved text is never overwritten.
     }
   }
 

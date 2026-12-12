@@ -72,6 +72,7 @@ test.each([
   ["a missing time", saved([{ id: "a" }])],
   ["a string time", saved([{ id: "a", earnedAt: "1" }])],
   ["a negative time", saved([{ id: "a", earnedAt: -1 }])],
+  ["one bad entry among good ones", saved([{ id: "b", earnedAt: 1 }, { id: "c", earnedAt: "1" }])],
   ["an infinite time", '{"schemaVersion":1,"earned":[{"id":"a","earnedAt":1e999}]}'],
 ])("rejects %s, keeps the saved text and earns for this visit only", (_, text) => {
   const storage = boundary(text);
