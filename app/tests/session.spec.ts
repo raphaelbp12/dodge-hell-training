@@ -67,19 +67,28 @@ test("Start countdown freezes world, focus pause preserves it, and R skips count
 test("held R restarts once, burst retry fully resets, and Escape resumes without stale input", async ({
   page,
 }) => {
-  // CPU-starved runners: polls over inspect() round trips need more than 5 s.
+  // CPU-starved runners: stepped frames over inspect() round trips need more than 5 s.
   test.setTimeout(90_000);
-  const slowExpect = expect.configure({ timeout: 30_000 });
-  await launch(page);
+  // The fake clock stays paused for the whole test: time advances only by the
+  // frames stepped here, so the outcome never depends on machine speed.
+  const stepFor = <T>(read: () => Promise<T>, done: (value: T) => boolean) =>
+    stepUntil(page, read, done, 60); // each wait takes 1-9 frames of 250 ms; 60 is the cap
+  await launch(page, false);
   const canvas = await page.locator("canvas").elementHandle();
   await page.keyboard.press("p");
-  await slowExpect
-    .poll(async () => (await inspect(page)).volleysFired)
-    .toBeGreaterThan(0);
+  expect(
+    await stepFor(
+      async () => (await inspect(page)).volleysFired,
+      (volleys) => volleys > 0,
+    ),
+  ).toBeGreaterThan(0);
   await page.keyboard.down("d");
-  await slowExpect
-    .poll(async () => (await inspect(page)).player.positionTiles.x)
-    .toBeGreaterThan(0);
+  expect(
+    await stepFor(
+      async () => (await inspect(page)).player.positionTiles.x,
+      (x) => x > 0,
+    ),
+  ).toBeGreaterThan(0);
   const reset = await retrySnapshot(page);
   expect(reset.player).toEqual({
     positionTiles: { x: 0, y: 0 },
@@ -154,23 +163,32 @@ test("held R restarts once, burst retry fully resets, and Escape resumes without
   expect(reset.hitsTaken).toBe(0);
   expect(reset.result).toBeNull();
   expect(reset.zoom).toBe(1.125);
-  await waitAnimationFrames(page, 9); // about 150 ms at 60 Hz
+  await page.clock.runFor(150); // about 150 ms at 60 Hz
   expect((await inspect(page)).player.positionTiles).toEqual({
     x: 0,
     y: 0,
   } satisfies Vector2);
   await page.keyboard.up("d");
   await page.keyboard.down("r");
-  await slowExpect.poll(async () => (await inspect(page)).attemptId).toBe(3);
+  expect(
+    await stepFor(
+      async () => (await inspect(page)).attemptId,
+      (id) => id === 3,
+    ),
+  ).toBe(3);
   await page.keyboard.down("r");
   await page.keyboard.down("r");
+  await page.clock.runFor(250);
   expect((await inspect(page)).attemptId).toBe(3);
   await page.keyboard.up("r");
   for (let attempt = 4; attempt <= 6; attempt++) {
     await page.keyboard.press("r");
-    await slowExpect
-      .poll(async () => (await inspect(page)).attemptId)
-      .toBe(attempt);
+    expect(
+      await stepFor(
+        async () => (await inspect(page)).attemptId,
+        (id) => id === attempt,
+      ),
+    ).toBe(attempt);
     expect((await inspect(page)).keydownListeners).toBe(1);
     expect(
       await canvas!.evaluate(
@@ -179,20 +197,29 @@ test("held R restarts once, burst retry fully resets, and Escape resumes without
     ).toBe(true);
   }
   await page.keyboard.down("d");
-  await slowExpect
-    .poll(async () => (await inspect(page)).player.positionTiles.x)
-    .toBeGreaterThan(0);
+  expect(
+    await stepFor(
+      async () => (await inspect(page)).player.positionTiles.x,
+      (x) => x > 0,
+    ),
+  ).toBeGreaterThan(0);
   await page.keyboard.press("Escape");
-  await slowExpect
-    .poll(async () => (await inspect(page)).sessionPhase)
-    .toBe("paused");
+  expect(
+    await stepFor(
+      async () => (await inspect(page)).sessionPhase,
+      (phase) => phase === "paused",
+    ),
+  ).toBe("paused");
   const paused = await inspect(page);
-  await waitAnimationFrames(page, 12); // about 200 ms at 60 Hz
+  await page.clock.runFor(200); // about 200 ms at 60 Hz
   expect(await inspect(page)).toEqual(paused);
   await page.keyboard.press("Escape");
-  await slowExpect
-    .poll(async () => (await inspect(page)).elapsedSeconds)
-    .toBeGreaterThan(paused.elapsedSeconds);
+  expect(
+    await stepFor(
+      async () => (await inspect(page)).elapsedSeconds,
+      (elapsed) => elapsed > paused.elapsedSeconds,
+    ),
+  ).toBeGreaterThan(paused.elapsedSeconds);
   expect((await inspect(page)).player.positionTiles).toEqual(
     paused.player.positionTiles,
   );
@@ -206,9 +233,12 @@ test("held R restarts once, burst retry fully resets, and Escape resumes without
   await page.keyboard.press("r");
   await expect(page.locator("canvas")).toHaveCount(0);
   await page.getByRole("button", { name: "Start", exact: true }).click();
-  await slowExpect
-    .poll(async () => (await inspect(page))?.sessionPhase)
-    .toBe("countdown");
+  expect(
+    await stepFor(
+      async () => (await inspect(page))?.sessionPhase,
+      (phase) => phase === "countdown",
+    ),
+  ).toBe("countdown");
   expect((await inspect(page)).zoom).toBe(1.125);
   expect((await inspect(page)).result).toBeNull();
 });
