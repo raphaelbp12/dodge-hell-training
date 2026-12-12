@@ -93,6 +93,7 @@ export function HomeScreen(props: Props) {
             />
           </label>
           {props.replayError && <p role="alert">{props.replayError}</p>}
+          <DiscordCard />
         </div>
         <div className={styles.stage}>
           <div className={styles.window}>
@@ -140,7 +141,6 @@ export function HomeScreen(props: Props) {
         </section>
       </div>
       <div className={styles.quiet}>
-        <DiscordCard />
         <Changelog />
         <Footer />
       </div>
