@@ -210,7 +210,7 @@ Review gates:
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
 | 156 | Survive Goal And Difficulty Transform | complete | none |
-| 157 | Playlists And The Run Model | pending | 156 |
+| 157 | Playlists And The Run Model | complete | 156 |
 | 158 | Challenge Screen | pending | 157 |
 | 159 | Challenge Acceptance And Handoff | pending | 158 |
 
@@ -226,12 +226,14 @@ Status: complete. Dependencies: none. [Phase 156 prompt](plan/phase-156.md).
 
 ## Phase 157: Playlists And The Run Model
 
-Status: pending. Dependencies: 156. [Phase 157 prompt](plan/phase-157.md).
+Status: complete. Dependencies: 156. [Phase 157 prompt](plan/phase-157.md).
 
-- 157.1 Playlist Data And Validation - pending. Dependencies: 156.2.
-- 157.2 Challenge Entry Configuration And Rules Identity - pending. Dependencies: 157.1, 156.5.
-- 157.3 Run Model - pending. Dependencies: 157.1.
-- 157.4 Best-Result Storage - pending. Dependencies: none.
+- 157.1 Playlist Data And Validation - complete. Dependencies: 156.2.
+- 157.2 Challenge Entry Configuration And Rules Identity - complete. Dependencies: 157.1, 156.5.
+- 157.3 Run Model - complete. Dependencies: 157.1.
+- 157.4 Best-Result Storage - complete. Dependencies: none.
+
+Outcome: three validated bundled playlists, a pure entry resolver with challenge identities, an in-memory run model and a best-result storage adapter exist, with no screen.
 
 ## Phase 158: Challenge Screen
 

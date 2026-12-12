@@ -19,6 +19,7 @@ import {
 } from "./data";
 import { validateDifficulties } from "./difficulties";
 import { ENCOUNTER_CONFIGS } from "./encounter/authored";
+import { validatePlaylist } from "./playlists";
 
 /**
  * Plan V22 A11: every shipped data file is claimed by exactly one validator and
@@ -68,6 +69,11 @@ const CLAIMS: readonly Claim[] = [
   {
     pattern: /^\.\.\/data\/difficulties\.json$/,
     validate: (value) => validateDifficulties(value, ENCOUNTER_CONFIGS),
+  },
+  {
+    pattern: /^\.\.\/data\/playlists\/([a-z0-9-]+)\.json$/,
+    validate: (value, path) =>
+      validatePlaylist(value, /\/([a-z0-9-]+)\.json$/.exec(path)?.[1] ?? "", ENCOUNTER_CONFIGS),
   },
   {
     // shapes.json is validated at module load by an unexported function; the

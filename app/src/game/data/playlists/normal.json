@@ -1,0 +1,12 @@
+{
+  "id": "normal",
+  "displayName": "Normal",
+  "entries": [
+    { "encounterId": "crystal-worm", "difficulty": "normal" },
+    { "encounterId": "loom", "difficulty": "normal" },
+    { "encounterId": "killer-bee-queen", "difficulty": "normal", "drillPhaseIndices": [2] },
+    { "encounterId": "miasma", "difficulty": "normal" },
+    { "encounterId": "patience", "difficulty": "normal" },
+    { "encounterId": "celestial", "difficulty": "normal" }
+  ]
+}
