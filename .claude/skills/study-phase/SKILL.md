@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 Study one phase of one recorded encounter with the tool in `tools/video/`: `$ARGUMENTS`. If that reads as a literal placeholder, use the words the user typed after `/study-phase`. If the encounter or the phase is missing, list the configurations (`tools/video/*.json`) and ask. Follow [the project instructions](../../../AGENTS.md) throughout. [The tool's README](../../../tools/video/README.md) explains every command, configuration field and setting: read its section for a step before doing it, not the whole file.
 
-This skill comes from plan V52 (phases 152-154, decision DC-V52-15). The only phase studied so far is the Killer Bee Queen's phase 3 (`queen.json`, 340.833-358.833 s); its results are the reference for what a finished study looks like.
+This skill comes from plan V52 (phases 152-154, decision DC-V52-15). Studied so far: the Killer Bee Queen's phase 3 (`queen.json`, 340.833-358.833 s, PASSED 88 of 92) and phase 4 (358.833-370.367 s, 17 of 20; the other 3 are study tags the footage does not show), and both phases again on a second recording, `queen-m5gZVbJv8R8.json` (1080p, camera does not turn, no study; phase 3 227.167-234.600 s, phase 4 234.600-242.667 s). Phase 3 is the reference for what a finished study looks like; D73 in the deferred register holds every finding.
 
 ## Rules
 
@@ -20,7 +20,7 @@ This skill comes from plan V52 (phases 152-154, decision DC-V52-15). The only ph
 
 ## Steps
 
-1. **Find or set up the encounter.** The configuration is `tools/video/<name>.json`. If none exists for this video, follow the README's "Using it on another encounter or phase" steps first, one at a time with the user: download the video into `tools/video/local/videos/`; collect the bullet and enemy sprites into the encounter's own folder, `local/sprites/<encounter>/` (read the RealmEye wiki through Claude in Chrome, download images with `curl`); write the configuration (`sprites` names the folder, `encounter` the game's key when the game has it) and measure `pixelsPerTile`. Every setting in the README's "measured only on the Queen's phase 3" table is unproven on a new video: check them on the first phase studied.
+1. **Find or set up the encounter.** The configuration is `tools/video/<name>.json`. If none exists for this video, follow the README's "Using it on another encounter or phase" steps first, one at a time with the user: download the video into `tools/video/local/videos/`; collect the bullet and enemy sprites into the encounter's own folder, `local/sprites/<encounter>/` (read the RealmEye wiki through Claude in Chrome, download images with `curl`); write the configuration (`sprites` names the folder, `encounter` the game's key when the game has it) and measure `pixelsPerTile` from the floor's repeat distance, never from bullet sprites (README, "Measuring the scale"). A new layout also needs its own `playArea`, `ignoreAreas`, `playerAnchor` and `healthText`: the 1080p Queen recording has its side panel at x 1460 and the player above the vertical centre, and its boss health number is not read (`health.py` knows only 720p glyphs). Every setting in the README's "measured only on the Queen's phase 3" table is unproven on a new video: check them on the first phase studied.
 
    Then check the sprites against the game, for a new encounter or an old one:
    ```
@@ -32,7 +32,7 @@ This skill comes from plan V52 (phases 152-154, decision DC-V52-15). The only ph
    ```
    python -c "import json,sys;s=json.load(open(sys.argv[1],encoding='utf-8'));[print(f\"{b['timeSeconds']:.3f}\",b['segmentId']) for b in sorted(s['boundaries'],key=lambda b:b['timeSeconds'])]" <study path>
    ```
-   A phase runs from its first segment (`phase-N-.../...` sub-segments are one phase) to the next phase's start. Ask the user when the boss dies: the last phase ends there, and only minions remain after it (the Queen dies at 512.333 s). Without a study, ask the user for the range; `run` works without one, `score` does not.
+   A phase runs from its first segment (`phase-N-.../...` sub-segments are one phase) to the next phase's start. Ask the user when the boss dies: the last phase ends there, and only minions remain after it (the Queen dies at 512.333 s). Without a study, ask the user for the range; `run` works without one, `score` does not. Then check each attack line against a studied recording of the same encounter (for the Queen, `queen.json` and D73) and against the user's eyes; agreement between two recordings is the evidence, since neither has a score.
 
 3. **Check the sprite list.** The configuration must have a `spriteSets` entry for exactly this range, and `enemySprites` must name the boss first. If either is missing, ask the user which bullet and enemy sprites the phase shows. Without a list, small sprites match the boss and the player's pet, and every sprite searched costs detection time.
 
@@ -65,3 +65,13 @@ These came from the user's review, after the score had already passed:
 - **Studies can be wrong.** Hand tags can be up to 5 frames early, and phase 3's study had the red spiral at 40°/s (footage: about 28) and the yellow ring at 8 arms (footage and user: 9).
 - **Timeline phases come from the study,** not from the tool's proposed changes: the tool proposed 28 phases for the Queen's 8.
 - **Windows writes CRLF.** Write report files with `newline="\n"`, or a summary near its 20,000-character cap goes over it on disk.
+
+## Lessons from the Queen's phase 4
+
+- **Ask the user for the facts first.** Their eye facts (first shot at 361.9 s; 20 glaives per colour as 4 groups of 5; blue fastest, yellow slowest; fixed wave directions every fight) settled more than any tuning. Ask what fires, how many, how fast relative to each other, and whether the pattern repeats every fight.
+- **Compression breaks small coloured sprites into specks.** Shape matching missed the blue and red glaives; `detect.colour_objects` finds them by colour on moving pixels. A colour rule is per sprite and needs its own false-positive checks: the player's purple shots passed the blue test, the red fringe on blue glaives passed the red test, and the Queen's red damage numbers still do (a colour limit that rejected them lost red waves).
+- **Review per-frame marks with the user**, not only the score: they found duplicate marks, player shots marked as glaives and marks between groups, and gave the structure to check against (at most 20 per colour, groups of 5 on an arc around the boss).
+- **Measure angles on a recording whose camera does not turn.** With a turning camera only directions relative to each other are reliable; the floor grid's angle gives the arena's axes. Patterns with 4 identical fans are known only modulo 90 degrees.
+- **A glaive's centre is the middle of its 2x2 block** of 2 white and 2 coloured native pixels (user). Measure fan spacing at a moment when the fan has spread and nothing overlaps it (241.633 s in the 1080p recording).
+- **The boss can move while firing.** The Queen circles 0.58 tile at 121 degrees per second in phase 4; the tool's enemy tracker sees her in a fifth of the frames, so per-frame template matching was needed.
+- **Measuring scripts** (floor scale, fan angles, the Queen's track and circle fit) are kept uncommitted in `tools/video/local/scripts/` of the worktree they ran in, with usage notes in its README; they are throwaway code, so check a result before trusting it.
