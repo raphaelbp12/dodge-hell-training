@@ -105,11 +105,11 @@ def crop_at(config: Config, poses, first, number: int, point):
     return crop
 
 
-def write_closeup(config: Config, poses, first, enemy, index: int) -> Path:
+def write_closeup(config: Config, poses, first, enemy, index: int, folder: Path | None = None) -> Path:
     """The video frame in the middle of an unknown enemy's sightings, cropped around it."""
     number = enemy.frames[len(enemy.frames) // 2]
     crop = crop_at(config, poses, first, number, enemy.points[len(enemy.frames) // 2])
-    path = ROOT / "local" / "reports" / f"{config.video.stem}-unknown-{index}-{number}.png"
+    path = (folder or ROOT / "local" / "reports") / f"{config.video.stem}-unknown-{index}-{number}.png"
     cv2.imwrite(str(path), cv2.resize(crop, None, fx=4, fy=4, interpolation=cv2.INTER_NEAREST))
     return path
 
@@ -283,6 +283,13 @@ def run_report(config: Config, first, last, detections, poses, tracks, weak, nam
         data["studyPhases"] = study_phases(json.loads(config.study.read_text(encoding="utf-8"))["boundaries"], last / rate)
     capacity = (REVIEW_SIZE[0] // 80) * (REVIEW_SIZE[1] // 94)  # report.TILE, TILE + LABEL
     # Unknown groups and the earliest low-confidence volleys share the sheet; see review_split.
+    # Every unknown group gets a close-up beside the report, for a person to name; old close-ups of this range go first.
+    closeups = out / "unknowns"
+    closeups.mkdir(exist_ok=True)
+    for old in closeups.glob("*.png"):
+        old.unlink()
+    for i, e in enumerate(strangers):
+        write_closeup(config, poses, first, e, i, closeups)
     unknown = [(u, e) for u, e in zip(data["unknowns"], strangers)]
     uncertain = [v for v in data["volleys"] if v["confidence"] == "low"]
     unknown, uncertain = review_split(unknown, uncertain, capacity)
