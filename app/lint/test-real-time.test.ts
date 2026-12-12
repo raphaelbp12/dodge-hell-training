@@ -1,0 +1,104 @@
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+
+const pluginPath = fileURLToPath(new URL("./test-real-time.js", import.meta.url));
+const oxlintPath = fileURLToPath(new URL("../node_modules/oxlint/bin/oxlint", import.meta.url));
+const appRoot = fileURLToPath(new URL("..", import.meta.url));
+const allowlistPath = fileURLToPath(new URL("./test-real-time-allowlist.json", import.meta.url));
+
+/** Runs the rule over `files` (absolute paths), returning the reported `<spec>::<title>` keys. */
+function reportedKeys(files: string[], allowlist: false | string): string[] {
+  const directory = mkdtempSync(join(tmpdir(), "test-real-time-"));
+  const configPath = join(directory, ".oxlintrc.json");
+  writeFileSync(
+    configPath,
+    JSON.stringify({ jsPlugins: [pluginPath], rules: { "test-real-time/no-real-time-fight": ["error", { allowlist }] } }),
+  );
+  let output: string;
+  try {
+    output = execFileSync(process.execPath, [oxlintPath, "-c", configPath, "-f", "unix", ...files], { encoding: "utf8" });
+  } catch (error) {
+    output = (error as { stdout: string }).stdout;
+  }
+  return [...new Set([...output.matchAll(/\[\[(.*)\]\]/g)].map(([, key]) => key))];
+}
+
+/** Lints one fixture as `tests/fixture.spec.ts`, optionally with a scratch allowlist. */
+function lint(source: string, allowlist: Record<string, string> | false = false): string[] {
+  const directory = mkdtempSync(join(tmpdir(), "test-real-time-fixture-"));
+  mkdirSync(join(directory, "tests"));
+  const file = join(directory, "tests", "fixture.spec.ts");
+  writeFileSync(file, source);
+  let list: false | string = false;
+  if (allowlist) {
+    list = join(directory, "allowlist.json");
+    writeFileSync(list, JSON.stringify(allowlist));
+  }
+  return reportedKeys([file], list).map((key) => key.replace("tests/fixture.spec.ts::", ""));
+}
+
+const preamble = "declare const test: any;\ndeclare const page: any;\ndeclare const launch: any;\ndeclare const finishCountdown: any;\n";
+const inTest = (body: string, title = "fights") => `${preamble}test("${title}", async () => {\n${body}\n});`;
+
+describe("no-real-time-fight", () => {
+  it.each([
+    ["launch with no flag", "await launch(page);"],
+    ["launch with true", "await launch(page, true);"],
+    ["launch with a variable", "await launch(page, flag);"],
+    ["finishCountdown with no flag", "await finishCountdown(page);"],
+    ["clock.resume", "await page.clock.resume();"],
+  ])("reports %s", (_label, body) => {
+    expect(lint(inTest(body))).toEqual(["fights"]);
+  });
+
+  it("reports test.only and test.fixme", () => {
+    expect(lint(`${preamble}test.only("a", async () => { await launch(page); });\ntest.fixme("b", async () => { await launch(page); });`)).toEqual(["a", "b"]);
+  });
+
+  it("does not report launch(page, false) or finishCountdown(page, false)", () => {
+    expect(lint(inTest("await launch(page, false);\nawait finishCountdown(page, false);\nawait page.clock.runFor(100);"))).toEqual([]);
+  });
+
+  it("does not report a call outside a test", () => {
+    expect(lint(`${preamble}async function helper() { await launch(page); }`)).toEqual([]);
+  });
+
+  it("does not report a test titled @soak or tagged @soak", () => {
+    expect(lint(inTest("await launch(page);", "runs 60 seconds @soak"))).toEqual([]);
+    expect(lint(`${preamble}test("long", { tag: "@soak" }, async () => { await launch(page); });`)).toEqual([]);
+  });
+
+  it("keys a templated title in a loop by its source text", () => {
+    const source = `${preamble}for (const width of [1, 2]) {\n  test(\`works at \${width}px\`, async () => { await launch(page); });\n}`;
+    expect(lint(source)).toEqual(["works at ${width}px"]);
+  });
+
+  it("does not report an allowlisted test, and still reports the others", () => {
+    const source = `${preamble}test("kept", async () => { await launch(page); });\ntest("new", async () => { await launch(page); });`;
+    expect(lint(source, { "tests/fixture.spec.ts::kept": "asserts real elapsed time" })).toEqual(["new"]);
+  });
+});
+
+describe("the real-time allowlist", () => {
+  const allowlist = JSON.parse(readFileSync(allowlistPath, "utf8")) as Record<string, string>;
+  const specs = readdirSync(join(appRoot, "tests"))
+    .filter((name) => name.endsWith(".spec.ts"))
+    .map((name) => join(appRoot, "tests", name));
+  const reported = reportedKeys(specs, false);
+
+  it("has a reason on every entry", () => {
+    expect(Object.entries(allowlist).filter(([, reason]) => reason.trim().length === 0)).toEqual([]);
+  });
+
+  it("lists every test that runs a fight on a free-running clock", () => {
+    expect(reported.filter((key) => allowlist[key] === undefined)).toEqual([]);
+  });
+
+  it("has no stale entry: each key still matches a reported test", () => {
+    expect(Object.keys(allowlist).filter((key) => !reported.includes(key))).toEqual([]);
+  });
+});
