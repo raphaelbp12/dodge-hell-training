@@ -164,6 +164,7 @@ Check each of these on a new video before trusting its results:
 | `VOID_CHANNEL` | `camera.py` | The black void beside this arena's walls |
 | The volley rules | `volleys.py` | Phase 3's patterns: rings, spirals, bee bursts, glaive waves and bomb throws |
 | `COLOUR_SPRITES`, `BLUE_MAX_RED_OVER_GREEN`, `COLOUR_CLOSE_PX`, `COLOUR_PIXELS`, `COLOUR_MERGE_PX` | `detect.py` | Phase 4's blue and red glaives, which compression breaks into scattered squares of their colour; found by colour on moving pixels, not by shape |
+| `BOSS_TOLERANCE_TILES`, `BOSS_TRAVEL_FRAMES`, `BOSS_TRAVEL_TILES` | `volleys.py` | Phase 1's stinger and white bomb paths, which pass within 1.2 tiles of the travelling Queen's tracked position; she moves at most 0.4 tile in phase 3 and 1.1 in phase 4 over the same window, so the rule leaves those phases unchanged |
 | `COLOUR_PROVEN_PATHS`, `COLOUR_SAME_VOLLEY_FRAMES`, `COLOUR_SPAWN_FRAMES`, `COLOUR_SHOOTER_PATHS` | `volleys.py` | Phase 4's glaive waves: three colours fire together, so a colour's wave is timed by its distance from another colour's known shooter |
 
 ### Lessons from phase 152
