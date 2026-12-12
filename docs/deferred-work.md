@@ -790,6 +790,16 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 
 **Fidelity gap this leaves.** None. A playlist cannot be shared by link or added without a new build, and only the best result of a playlist is kept.
 
+### D78 - Mutating A Changed Lint Rule In The Pull-Request Run
+
+**What.** The pull-request mutation run (`npm run test:mutation:diff`) would also mutate a changed rule under `app/lint/`, or the rule beside a changed rule test, and block on a line no test runs, as it does for the modules in `MUTATE_GLOBS`.
+
+**Why deferred.** The rules need their own Stryker run: coverage analysis off, the `lint` Vitest configuration and no incremental file (`LINT_SHARD_OPTIONS` in `app/stryker.config.mjs`). The diff run is one Stryker process with per-test coverage, and its summary reads one report. Adding the rules means a second process in `scripts/mutation-diff.mjs` and a summary that merges two reports. The scheduled `lint` shard already fails when the rules' score falls below its break value, twice a week.
+
+**Blocked on.** A user decision to accept the second process in the pull-request job (about six minutes cold at six workers, more on a hosted runner).
+
+**Fidelity gap this leaves.** None to the trainer's rules; this is a test-coverage gap. A pull request that weakens a lint rule or its test is caught by the next scheduled run, not by its own checks.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.

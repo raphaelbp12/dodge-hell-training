@@ -20,6 +20,21 @@ vi.mock("./projectile-textures", () => ({
   destroyAppearanceTextures: () => undefined,
 }));
 
+// Scenery and body decoration draw on their own objects and are tested apart.
+vi.mock("./fx/backdrop", () => ({
+  Backdrop: class {
+    drawStatic() {}
+    draw() {}
+    destroy() {}
+  },
+}));
+vi.mock("./fx/entity-decor", () => ({
+  EntityDecor: class {
+    draw() {}
+    destroy() {}
+  },
+}));
+
 import { encounterConfigOf } from "../config/encounter";
 import { advanceSimulation, createSimulation } from "../simulation/simulation";
 import { ArenaRenderer } from "./arena-renderer";

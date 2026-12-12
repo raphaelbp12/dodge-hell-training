@@ -22,7 +22,7 @@ const surviveSecondsOf = (encounterId: string, difficulty: string): number | und
     .surviveSeconds;
 const label = (word: string) => `${word[0].toUpperCase()}${word.slice(1)}`;
 const entryLine = (index: number, playlist: PlaylistFile) =>
-  `Entry ${index + 1} of ${playlist.entries.length}, ${label(playlist.entries[index].difficulty)}`;
+  `Fight ${index + 1} of ${playlist.entries.length}, ${label(playlist.entries[index].difficulty)}`;
 
 /** The best-result storage key, read through the dev server so a rename cannot leave a copy behind. */
 async function bestKey(page: Page) {
@@ -90,11 +90,16 @@ test("the header switch opens the Challenge screen with every playlist and its e
   await expect(page.getByRole("button", { name: "Challenge", exact: true })).toHaveAttribute("aria-pressed", "true");
   for (const playlist of playlists) {
     const card = page.getByRole("region", { name: playlist.displayName, exact: true });
-    await expect(card.getByRole("listitem")).toHaveCount(playlist.entries.length);
-    for (const [index, entry] of playlist.entries.entries())
-      await expect(card.getByRole("listitem").nth(index)).toContainText(
-        `${encounters[entry.encounterId].displayName}, ${label(entry.difficulty)}`,
-      );
+    // A card holds two lists: what its difficulty changes, and its fights.
+    const fights = card.getByRole("list", { name: "Fights" }).getByRole("listitem");
+    await expect(fights).toHaveCount(playlist.entries.length);
+    for (const [index, entry] of playlist.entries.entries()) {
+      await expect(fights.nth(index)).toContainText(encounters[entry.encounterId].displayName);
+      // Each fight states its goal: a time to survive, or a boss health to reach.
+      const seconds = surviveSecondsOf(entry.encounterId, entry.difficulty);
+      await expect(fights.nth(index)).toContainText(seconds === undefined ? "boss" : `Survive ${seconds} s`);
+    }
+    await expect(card.getByRole("list", { name: "What this difficulty changes" }).getByRole("listitem")).not.toHaveCount(0);
   }
   expect(playlists.map((playlist) => playlist.displayName)).toEqual(["Easy", "Normal", "Hard"]);
   await expect(page.getByText("Load replay")).toHaveCount(0);
@@ -110,6 +115,9 @@ test("a cleared entry offers Next and the next entry starts with full health", a
   await expect(page.getByLabel("Challenge entry")).toHaveText(entryLine(0, easy));
   const countdown = page.getByLabel("Time remaining");
   await expect(countdown).toBeVisible();
+  await expect(page.getByLabel("Session HUD")).toContainText(`Survive ${surviveSeconds} s`);
+  // Nothing sits under the playfield in a run: the attempt history waits for the results panel.
+  await expect(page.getByRole("region", { name: "Attempt history" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Phases", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Debug", exact: true })).toHaveCount(0);
   await expect(page.getByText("Load replay")).toHaveCount(0);
@@ -140,7 +148,7 @@ test("a death ends the run, offers only a new run, and the best result survives 
   // Entry 2 without god mode: the standing player dies. 120 frames of 250 ms is 30 s of simulated time.
   expect((await stepToResult(page, 120, 250)).outcome).toBe("death");
   const panel = page.getByRole("region", { name: /./ }).filter({ has: page.getByRole("heading", { level: 2 }) });
-  await expect(panel.getByText(`Run over at entry 2 of ${easy.entries.length}`)).toBeVisible();
+  await expect(panel.getByText(`Run over at fight 2 of ${easy.entries.length}`)).toBeVisible();
   await expect(panel).toContainText(encounters[easy.entries[1].encounterId].displayName);
   await expect(page.getByRole("button", { name: "New run", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Next", exact: true })).toHaveCount(0);
@@ -150,11 +158,14 @@ test("a death ends the run, offers only a new run, and the best result survives 
   await expect(page.getByLabel("Challenge entry")).toHaveText(entryLine(0, easy));
 
   // Leaving the new run abandons it; the playlist screen already shows the failed run's best result.
+  // A run hides the page header, so it is left from its own menu.
+  await expect(page.getByRole("button", { name: "Training", exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Quit run", exact: true }).click();
+  await expect(page.getByRole("region", { name: easy.displayName, exact: true })).toContainText(
+    `Best run: 1 of ${easy.entries.length} fights`,
+  );
   await page.getByRole("button", { name: "Training", exact: true }).click();
   await page.getByRole("button", { name: "Challenge", exact: true }).click();
-  await expect(page.getByRole("region", { name: easy.displayName, exact: true })).toContainText(
-    `Best: 1 of ${easy.entries.length} entries`,
-  );
   await page.getByRole("region", { name: easy.displayName, exact: true }).getByRole("button", { name: "Start", exact: true }).click();
   await finishCountdown(page, false);
   await expect(page.getByLabel("Challenge entry")).toHaveText(entryLine(0, easy));
@@ -170,7 +181,7 @@ test("a death ends the run, offers only a new run, and the best result survives 
   expect(await page.evaluate((storageKey) => localStorage.getItem(storageKey), key)).not.toBeNull();
   await page.getByRole("button", { name: "Challenge", exact: true }).click();
   const card = page.getByRole("region", { name: easy.displayName, exact: true });
-  await expect(card).toContainText(`Best: 1 of ${easy.entries.length} entries`);
+  await expect(card).toContainText(`Best run: 1 of ${easy.entries.length} fights`);
 });
 
 test("Training keeps its controls and starts its default encounter", async ({ page }) => {

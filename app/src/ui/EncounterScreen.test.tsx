@@ -37,6 +37,7 @@ beforeEach(() => {
     retry: vi.fn(),
     applyDrill: vi.fn(),
     setMuted: vi.fn(),
+    setMusicEnabled: vi.fn(),
     setControlsOpen: vi.fn(),
     setDebugSettings: vi.fn(),
     advanceSubPhase: vi.fn(),

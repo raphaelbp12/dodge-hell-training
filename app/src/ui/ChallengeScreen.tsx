@@ -8,36 +8,29 @@ import {
   type ChallengeRun,
 } from "../game/config/challenge-run";
 import { DEFAULT_DEBUG_SETTINGS } from "../game/config/debug";
-import { ENCOUNTER_LIST, encounterConfigOf } from "../game/config/encounter";
-import { PLAYLISTS, type Playlist, type PlaylistEntry } from "../game/config/playlists";
+import { PLAYLISTS, type Playlist } from "../game/config/playlists";
 import type { EncounterHandle } from "../game/phaser/encounter";
 import type { AttemptHistory, HistorySnapshot } from "../storage/attempts";
 import type { ChallengeBestStore } from "../storage/challenge";
 import type { ZoomPreference } from "../storage/zoom";
+import { RunPips } from "./challenge/ChallengeHud";
+import { challengeGoalOf, encounterName, playlistDifficultyLines } from "./challenge/goal";
 import type { ChallengeSession } from "./challengeSession";
 import { EncounterScreen } from "./EncounterScreen";
-import { History } from "./History";
-import { selectedRulesVersion } from "./historyModel";
-import { ladderPhasesOf } from "./phaseLadderModel";
-import styles from "../App.module.css";
+import { BossEmblem } from "./home/BossEmblem";
+import styles from "./challenge/Challenge.module.css";
 
 const noop = () => undefined;
 
 const capitalised = (word: string) => `${word[0].toUpperCase()}${word.slice(1)}`;
 
-const encounterName = (encounterId: string) =>
-  ENCOUNTER_LIST.find((entry) => entry.id === encounterId)?.displayName ?? encounterId;
+/** "6 fights in a row. " while every playlist has the same length; nothing otherwise. */
+const fightsInARow = (playlists: readonly Playlist[]) =>
+  playlists.every((playlist) => playlist.entries.length === playlists[0].entries.length)
+    ? `${playlists[0].entries.length} fights in a row. `
+    : "";
 
-/** "Killer Bee Queen, Hard, Phase 3 - Pond Barrage": the encounter, the difficulty and any drilled phases. */
-function entryText(entry: PlaylistEntry): string {
-  const parts = [encounterName(entry.encounterId), capitalised(entry.difficulty)];
-  if (entry.drillPhaseIndices) {
-    const phases = ladderPhasesOf(encounterConfigOf(entry.encounterId));
-    parts.push(entry.drillPhaseIndices.map((index) => phases[index].label).join(", "));
-  }
-  return parts.join(", ");
-}
-
+/** One playlist: what its difficulty changes, each fight with its goal, the best run and Start. */
 function PlaylistCard({
   playlist,
   bests,
@@ -48,18 +41,47 @@ function PlaylistCard({
   onStart: () => void;
 }) {
   const best = bests.read(playlist.id);
+  const count = playlist.entries.length;
+  const changes = playlistDifficultyLines(playlist);
   return (
-    <section className={styles.record} aria-label={playlist.displayName}>
-      <h2>{playlist.displayName}</h2>
-      <ol>
-        {playlist.entries.map((entry, index) => (
-          <li key={index}>{entryText(entry)}</li>
+    <section className={styles.card} data-playlist={playlist.id} aria-label={playlist.displayName}>
+      {/* Start sits in the head so a short window never hides it under the list. */}
+      <div className={styles.cardHead}>
+        <h2>{playlist.displayName}</h2>
+        <button className={styles.start} type="button" onClick={onStart}>
+          Start
+        </button>
+      </div>
+      <ul className={styles.changes} aria-label="What this difficulty changes">
+        {(changes ?? ["Difficulty varies by fight"]).map((line) => (
+          <li key={line}>{line}</li>
         ))}
+      </ul>
+      <ol className={styles.route} aria-label="Fights">
+        {playlist.entries.map((entry, index) => {
+          const goal = challengeGoalOf(entry);
+          return (
+            <li key={index}>
+              <span className={styles.emblem}>
+                <BossEmblem id={entry.encounterId} />
+              </span>
+              <span className={styles.fight}>
+                {encounterName(entry.encounterId)}
+                {/* Only a mixed playlist needs the level on each fight. */}
+                {!changes && <small>{capitalised(entry.difficulty)}</small>}
+              </span>
+              <span className={styles.goal}>
+                {goal.title}
+                {goal.detail && <small>{goal.detail}</small>}
+              </span>
+            </li>
+          );
+        })}
       </ol>
-      <p>{best.completed ? "Completed" : `Best: ${best.entriesCleared} of ${playlist.entries.length} entries`}</p>
-      <button className={styles.primary} type="button" onClick={onStart}>
-        Start
-      </button>
+      <p className={styles.best}>
+        <RunPips count={count} cleared={best.completed ? count : best.entriesCleared} />
+        {best.completed ? "Completed" : `Best run: ${best.entriesCleared} of ${count} fights`}
+      </p>
     </section>
   );
 }
@@ -74,21 +96,26 @@ export function ChallengeScreen({
   overlaysPreference,
   zoomStorage,
   muted,
+  music,
   history,
   historySnapshot,
   onHistoryChange,
   bests,
   sessionTools,
+  onRunChange = noop,
 }: {
   zoomPreference: RefObject<number>;
   overlaysPreference: RefObject<boolean>;
   zoomStorage: ZoomPreference;
   muted: boolean;
+  music?: boolean;
   history: AttemptHistory;
   historySnapshot: HistorySnapshot;
   onHistoryChange: (snapshot: HistorySnapshot) => void;
   bests: ChallengeBestStore;
   sessionTools: ReactNode;
+  /** The encounter being played, or null with no run on: the page gives a fight the whole window and its accent. */
+  onRunChange?: (encounterId: string | null) => void;
 }) {
   const [run, setRun] = useState<ChallengeRun | null>(null);
   const [serial, setSerial] = useState(0);
@@ -96,13 +123,14 @@ export function ChallengeScreen({
   const encounterHandle = useRef<EncounterHandle | null>(null);
   const entry = run?.playlist.entries[run.entryIndex];
   const resolved = useMemo(
-    () => (entry ? resolveChallengeEntry(entry) : null),
+    () => (entry ? { ...resolveChallengeEntry(entry), goal: challengeGoalOf(entry) } : null),
     // The entry object is stable per playlist index, so a status change does not re-resolve.
     [entry],
   );
   const update = (next: ChallengeRun | null) => {
     runRef.current = next;
     setRun(next);
+    onRunChange(next ? next.playlist.entries[next.entryIndex].encounterId : null);
   };
   const newRun = (playlist: Playlist) => {
     setSerial((value) => value + 1);
@@ -110,16 +138,30 @@ export function ChallengeScreen({
   };
   if (!run || !entry || !resolved) {
     return (
-      <div className={styles.home}>
-        {PLAYLISTS.map((playlist) => (
-          <PlaylistCard key={playlist.id} playlist={playlist} bests={bests} onStart={() => newRun(playlist)} />
-        ))}
+      <div className={styles.list}>
+        <header className={styles.intro}>
+          <h1>One run, no retries</h1>
+          <ul>
+            <li>{fightsInARow(PLAYLISTS)}Meet each fight&apos;s goal to move on to the next.</li>
+            <li>Every fight starts at full health.</li>
+            <li>A death ends the run. The next run starts from the first fight.</li>
+          </ul>
+        </header>
+        <div className={styles.cards}>
+          {PLAYLISTS.map((playlist) => (
+            <PlaylistCard key={playlist.id} playlist={playlist} bests={bests} onStart={() => newRun(playlist)} />
+          ))}
+        </div>
       </div>
     );
   }
+  const following = run.playlist.entries[run.entryIndex + 1];
   const session: ChallengeSession = {
-    entryLine: `Entry ${run.entryIndex + 1} of ${run.playlist.entries.length}, ${capitalised(entry.difficulty)}`,
-    surviveSeconds: resolved.config.surviveSeconds ?? null,
+    entryLine: `Fight ${run.entryIndex + 1} of ${run.playlist.entries.length}, ${capitalised(entry.difficulty)}`,
+    goal: resolved.goal,
+    next: following
+      ? { name: encounterName(following.encounterId), goal: challengeGoalOf(following).title }
+      : null,
     runStatus: run.status,
     entryNumber: run.entryIndex + 1,
     entryCount: run.playlist.entries.length,
@@ -136,31 +178,27 @@ export function ChallengeScreen({
     onPlaylists: () => update(null),
   };
   return (
-    <>
-      <EncounterScreen
-        key={`${serial}:${run.entryIndex}`}
-        zoomPreference={zoomPreference}
-        overlaysPreference={overlaysPreference}
-        zoomStorage={zoomStorage}
-        muted={muted}
-        debugSettings={DEFAULT_DEBUG_SETTINGS}
-        onHome={session.onPlaylists}
-        history={history}
-        historySnapshot={historySnapshot}
-        onHistoryChange={onHistoryChange}
-        encounterHandle={encounterHandle}
-        config={resolved.config}
-        displayName={encounterName(entry.encounterId)}
-        drill={resolved.drill}
-        onDrillChange={noop}
-        debugOpen={false}
-        onDebugOpenChange={noop}
-        sessionTools={sessionTools}
-        challenge={session}
-      />
-      {run.status === "playing" && (
-        <History snapshot={historySnapshot} rulesVersion={selectedRulesVersion(resolved.config, resolved.drill)} />
-      )}
-    </>
+    <EncounterScreen
+      key={`${serial}:${run.entryIndex}`}
+      zoomPreference={zoomPreference}
+      overlaysPreference={overlaysPreference}
+      zoomStorage={zoomStorage}
+      muted={muted}
+      music={music}
+      debugSettings={DEFAULT_DEBUG_SETTINGS}
+      onHome={session.onPlaylists}
+      history={history}
+      historySnapshot={historySnapshot}
+      onHistoryChange={onHistoryChange}
+      encounterHandle={encounterHandle}
+      config={resolved.config}
+      displayName={encounterName(entry.encounterId)}
+      drill={resolved.drill}
+      onDrillChange={noop}
+      debugOpen={false}
+      onDebugOpenChange={noop}
+      sessionTools={sessionTools}
+      challenge={session}
+    />
   );
 }

@@ -8,6 +8,7 @@ import {
   seededUrl,
   inspect,
   finishCountdown,
+  stepUntil,
   renderedPixels,
 } from "./helpers.ts";
 
@@ -42,6 +43,7 @@ for (const viewport of [
   test(`renders readable nonblank arena at ${viewport.width}px without layout overlap`, async ({
     page,
   }, testInfo) => {
+    test.setTimeout(120_000); // many stepped inspect()/pixel round trips (SAFE-39)
     await page.setViewportSize(viewport);
     await page.goto(seededUrl());
     await expect(
@@ -92,7 +94,8 @@ for (const viewport of [
     });
     await page.keyboard.press("Enter");
     await expect
-      .poll(async () => (await inspect(page))?.sessionPhase)
+      // Waits for the scene to boot, not for game time; a starved runner needs more than 5 s.
+      .poll(async () => (await inspect(page))?.sessionPhase, { timeout: 30_000 })
       .toBe("countdown");
     const countdownBox = await page
       .getByRole("region", { name: "Encounter", exact: true })
@@ -105,6 +108,11 @@ for (const viewport of [
     // minZoom (0.05) is off the zoomStep grid and shrinks the player to ~1px,
     // so exercise a grid-aligned zoom-out where the player stays visible.
     expect(camera.minZoom).toBeLessThan(0.5);
+    // Freeze the fake clock so the fight cannot end (and the zoom keys stop
+    // being accepted) while the zoom sequence runs; time advances only by the
+    // stepped frames below, never by machine speed.
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+    const stepFrameMilliseconds = 50;
     for (const target of [
       0.5,
       camera.defaultZoom,
@@ -119,21 +127,49 @@ for (const viewport of [
       ) {
         await page.keyboard.press(target < current ? "o" : "p");
       }
-      await expect.poll(async () => (await inspect(page)).zoom).toBe(target);
-      await expect
-        .poll(async () => (await renderedPixels(page)).player)
-        .toBeGreaterThan(10);
-      await expect
-        .poll(async () => (await renderedPixels(page)).healthBar)
-        .toBeGreaterThan(150);
+      expect(
+        await stepUntil(
+          page,
+          async () => (await inspect(page)).zoom,
+          (zoom) => zoom === target,
+          40, // zoom applies on the next frame; 20 is generous at 50 ms
+          stepFrameMilliseconds,
+        ),
+      ).toBe(target);
+      expect(
+        (
+          await stepUntil(
+            page,
+            async () => (await renderedPixels(page)).player,
+            (player) => player > 10,
+            40,
+            stepFrameMilliseconds,
+          )
+        ),
+      ).toBeGreaterThan(10);
+      expect(
+        await stepUntil(
+          page,
+          async () => (await renderedPixels(page)).healthBar,
+          (healthBar) => healthBar > 150,
+          40,
+          stepFrameMilliseconds,
+        ),
+      ).toBeGreaterThan(150);
       await page.screenshot({
         path: testInfo.outputPath(`geometry-${viewport.width}-${target}.png`),
         fullPage: true,
       });
     }
-    await expect
-      .poll(async () => (await inspect(page)).elapsedSeconds)
-      .toBeGreaterThan(0);
+    expect(
+      await stepUntil(
+        page,
+        async () => (await inspect(page)).elapsedSeconds,
+        (elapsed) => elapsed > 0,
+        100, // the 3 s countdown is the only wait: at most 60 frames of 50 ms
+        stepFrameMilliseconds,
+      ),
+    ).toBeGreaterThan(0);
     expect(
       await page
         .getByRole("region", { name: "Encounter", exact: true })
@@ -144,9 +180,15 @@ for (const viewport of [
     await expect(page.getByLabel("Primary stats")).toContainText("32 DEF");
     await page.keyboard.press("o");
     await page.keyboard.press("o");
-    await expect
-      .poll(async () => (await inspect(page)).shards.length, { timeout: 6000 })
-      .toBeGreaterThan(0);
+    expect(
+      await stepUntil(
+        page,
+        async () => (await inspect(page)).shards.length,
+        (count) => count > 0,
+        100, // first volley is due 2 s after the countdown: about 40 frames of 50 ms
+        stepFrameMilliseconds,
+      ),
+    ).toBeGreaterThan(0);
     const state = await inspect(page);
     const arenaBox = await page
       .getByRole("region", { name: "Encounter", exact: true })
@@ -154,34 +196,40 @@ for (const viewport of [
     expect(state.viewport.width).toBe(arenaBox!.width);
     let pixels = await renderedPixels(page);
     if (viewport.width > 600)
-      await expect
-        .poll(async () => {
-          pixels = await renderedPixels(page);
-          return pixels.enemy;
-        })
-        .toBeGreaterThan(10);
+      expect(
+        await stepUntil(
+          page,
+          async () => (pixels = await renderedPixels(page)).enemy,
+          (enemy) => enemy > 10,
+          40,
+          stepFrameMilliseconds,
+        ),
+      ).toBeGreaterThan(10);
     // Shards draw above bodies and can cover the small player for a frame, so
-    // poll for a sample that shows it instead of asserting on a single frame
+    // step until a sample shows it instead of asserting on a single frame
     // (SAFE-39: one 390px sample read 0 on CI).
-    await expect
-      .poll(async () => {
-        pixels = await renderedPixels(page);
-        return pixels.player;
-      })
-      .toBeGreaterThan(10);
+    expect(
+      await stepUntil(
+        page,
+        async () => (pixels = await renderedPixels(page)).player,
+        (player) => player > 10,
+        40,
+        stepFrameMilliseconds,
+      ),
+    ).toBeGreaterThan(10);
     // Pursuit brings the enemy into a viewport only ~11 tiles tall, and
-    // shards cover bodies, so wait for one sample that shows both.
-    await expect
-      .poll(
-        async () => {
-          pixels = await renderedPixels(page);
-          return viewport.width > 600
-            ? Math.min(pixels.shards, pixels.enemy)
-            : pixels.shards;
-        },
-        { timeout: 25000 },
-      )
-      .toBeGreaterThan(10);
+    // shards cover bodies, so step until one sample shows both.
+    const bodiesAndShards = (sample: typeof pixels) =>
+      viewport.width > 600 ? Math.min(sample.shards, sample.enemy) : sample.shards;
+    expect(
+      await stepUntil(
+        page,
+        async () => bodiesAndShards((pixels = await renderedPixels(page))),
+        (visible) => visible > 10,
+        200, // the original wait allowed 25 s real time; frames are 50 ms here
+        stepFrameMilliseconds,
+      ),
+    ).toBeGreaterThan(10);
     expect(pixels.ground).toBeGreaterThan(1000);
     if (viewport.width > 600) expect(pixels.enemy).toBeGreaterThan(10);
     const boxes = await page.evaluate(() => {

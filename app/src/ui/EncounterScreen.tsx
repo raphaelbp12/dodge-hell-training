@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import {
   createEncounter,
   type EncounterHandle,
@@ -17,7 +24,12 @@ import { ControlsDialog } from "./ControlsDialog";
 import { ResultsPanel } from "./ResultsPanel";
 import type { ReplayFile } from "../game/replay/replay";
 import { SessionRail } from "./SessionRail";
+import { BossBar } from "./hud/BossBar";
+import { PlayerVitals } from "./hud/PlayerVitals";
 import type { LadderPhase } from "./PhaseLadder";
+import { liteEffects } from "../game/phaser/fx/quality";
+import { GoalCall, SurviveBar } from "./challenge/ChallengeHud";
+import { healthGoalCaption } from "./challenge/goal";
 import type { ChallengeSession } from "./challengeSession";
 import styles from "../App.module.css";
 
@@ -29,6 +41,8 @@ const PHASE_BANNER_SECONDS = 2;
 
 /** Below this share of full health the playfield edge turns ember. Presentation only. */
 const DANGER_HEALTH_FRACTION = 0.25;
+/** How long "Dodge!" flashes after the countdown, in simulation seconds so pause freezes it. */
+const GO_FLASH_SECONDS = 0.8;
 
 /**
  * Optional `?seed=<integer>` pins spawn placement, so a run can be reproduced
@@ -46,6 +60,7 @@ export function EncounterScreen({
   overlaysPreference,
   zoomStorage,
   muted,
+  music = true,
   debugSettings,
   onHome,
   history,
@@ -67,6 +82,8 @@ export function EncounterScreen({
   overlaysPreference: RefObject<boolean>;
   zoomStorage: ZoomPreference;
   muted: boolean;
+  /** Presentation-only music flag; sound effects follow `muted`. */
+  music?: boolean;
   debugSettings: DebugSettings;
   onHome: () => void;
   history: AttemptHistory;
@@ -93,6 +110,7 @@ export function EncounterScreen({
   const [phaseOpen, setPhaseOpen] = useState(false);
   const [replay, setReplay] = useState<ReplayFile | null>(null);
   const initialMuted = useRef(muted);
+  const initialMusic = useRef(music);
   const initialDebugSettings = useRef(debugSettings);
   // The launch selection is fixed for this runtime; live Apply updates the
   // session and the shared selector via the App-owned drill state.
@@ -178,6 +196,7 @@ export function EncounterScreen({
           if (active) overlaysPreference.current = visible;
         },
         initialMuted: initialMuted.current,
+        initialMusicEnabled: initialMusic.current,
         // A recording holds no debug flags, so playback runs with the defaults.
         // Neither a recording nor a challenge entry takes debug flags (DC-V54-28).
         initialDebugSettings: initialReplay.current || initialChallenge
@@ -214,6 +233,9 @@ export function EncounterScreen({
     runtime.current?.setMuted(muted);
   }, [muted]);
   useEffect(() => {
+    runtime.current?.setMusicEnabled(music);
+  }, [music]);
+  useEffect(() => {
     if (!initialChallenge) runtime.current?.setDebugSettings(debugSettings);
   }, [debugSettings, initialChallenge]);
   const openPhasePanel = () => {
@@ -237,6 +259,7 @@ export function EncounterScreen({
   };
   const rulesVersionMismatch =
     replayFile !== null && replayFile.rulesVersion !== config.rulesVersion;
+  const surviveSeconds = challenge?.goal.surviveSeconds ?? null;
   const dangerous =
     view.status === "running" &&
     view.healthHp / PALADIN_STATS.healthHp < DANGER_HEALTH_FRACTION;
@@ -265,6 +288,11 @@ export function EncounterScreen({
           setControlsOpen(true);
         }}
         sessionTools={sessionTools}
+        onFullscreenDone={() => {
+          // Clicking the button blurred the host, which paused play. The layout just
+          // changed under the player, so the fight stays paused until they resume it.
+          if (view.status === "countdown") host.current?.focus({ preventScroll: true });
+        }}
         challenge={challenge}
       />
       <div className={styles.liveLayout}>
@@ -274,6 +302,7 @@ export function EncounterScreen({
             tabIndex={0}
             role="region"
             aria-label="Encounter"
+            data-effects={liteEffects() ? "lite" : "full"}
             className={styles.arena}
           />
           {view.status === "running" && view.hitsTaken > 0 && (
@@ -284,10 +313,30 @@ export function EncounterScreen({
             />
           )}
           {dangerous && <div className={styles.danger} aria-hidden="true" />}
+          {!liteEffects() && <div className={styles.vignette} aria-hidden="true" />}
+          {view.status !== "countdown" && !view.result && (
+            <>
+              {surviveSeconds === null ? (
+                <BossBar
+                  view={view}
+                  displayName={displayName}
+                  phases={phases}
+                  caption={challenge && healthGoalCaption(challenge.goal, view.bossHealthFraction)}
+                />
+              ) : (
+                <SurviveBar displayName={displayName} surviveSeconds={surviveSeconds} view={view} />
+              )}
+              {/* In a run a second clock counting up competes with the goal. */}
+              <PlayerVitals view={view} showStreak={!challenge} />
+            </>
+          )}
+          {view.status === "running" && view.elapsedSeconds < GO_FLASH_SECONDS && (
+            <div className={styles.goFlash} aria-hidden="true" data-text="Dodge!" />
+          )}
           {banner && !view.result && (
             <div
               className={styles.phaseBanner}
-              style={{ borderBottomColor: banner.colour }}
+              style={{ "--banner-colour": banner.colour } as CSSProperties}
               aria-hidden="true"
             >
               {banner.label}
@@ -295,8 +344,12 @@ export function EncounterScreen({
           )}
           {view.status === "countdown" && (
             <div className={styles.countdown} aria-hidden="true">
-              <span>{Math.ceil(view.countdownRemainingSeconds)}</span>
-              <small>{view.phaseLabel}</small>
+              <b className={styles.introName} data-text={displayName} />
+              <span key={Math.ceil(view.countdownRemainingSeconds)}>
+                {Math.ceil(view.countdownRemainingSeconds)}
+              </span>
+              <small>{challenge ? challenge.entryLine : view.phaseLabel}</small>
+              {challenge && <GoalCall goal={challenge.goal} />}
               <small>
                 <kbd>WASD</kbd> to move
               </small>
@@ -308,7 +361,9 @@ export function EncounterScreen({
               aria-label="Paused overlay"
             >
               <span>Paused</span>
-              <small>{view.phaseLabel}</small>
+              {/* Before the lines, which the pause styles pick out by position. */}
+              {challenge && <GoalCall goal={challenge.goal} underPlate />}
+              <small>{challenge ? challenge.entryLine : view.phaseLabel}</small>
               <small>Press Esc to resume</small>
             </div>
           )}
