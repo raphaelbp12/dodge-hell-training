@@ -7,7 +7,6 @@
 export const decorColours = {
   shadow: 0x0a070e,
   ink: 0x241a2c,
-  eyeWhite: 0xe8dcc0,
   gold: 0xb8862a,
   goldDark: 0x7a5418,
   cape: 0x7a2335,

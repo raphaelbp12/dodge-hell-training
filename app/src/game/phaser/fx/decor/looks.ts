@@ -50,7 +50,7 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "celestial-spawner": { kind: "none", accent: c.ink },
 };
 
-/** Shadow and eyes, so an archetype added later still looks alive. */
+/** A shadow only, so an archetype added later is still grounded. */
 export const FALLBACK_LOOK: Look = { kind: "generic", accent: c.thread };
 
 export function lookOf(archetypeId: string): Look {

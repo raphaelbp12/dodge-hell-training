@@ -23,7 +23,7 @@ it("has no entry for a file that no longer exists", () => {
   expect(Object.keys(LOOKS).sort()).toEqual(enemies.map((enemy) => enemy.id).sort());
 });
 
-it("falls back to shadow and eyes for an unknown archetype", () => {
+it("falls back to a plain shadow for an unknown archetype", () => {
   expect(lookOf("not-an-archetype")).toBe(FALLBACK_LOOK);
   expect(FALLBACK_LOOK.kind).toBe("generic");
 });

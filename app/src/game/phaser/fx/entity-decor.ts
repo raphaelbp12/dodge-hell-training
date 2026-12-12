@@ -4,7 +4,7 @@ import type { Vector2 } from "../../models";
 import type { SimulationState } from "../../simulation/simulation";
 import { uprightOrientation } from "../camera-upright";
 import { type DecorContext, drawingOf } from "./decor/draw-looks";
-import { type BodyExtents, bodyExtentsOf, DecorClock, isBlinking, localDirection } from "./decor/geometry";
+import { type BodyExtents, bodyExtentsOf, DecorClock, localDirection } from "./decor/geometry";
 import { lookOf } from "./decor/looks";
 import { Pen } from "./decor/pen";
 import { drawPaladinOver, drawPaladinUnder, type PlayerPose } from "./decor/player-look";
@@ -22,7 +22,7 @@ const FACING_EASE = 0.25;
 
 /**
  * Presentation-only decoration of the player and enemies (shadows, wings,
- * eyes ...), drawn around and inside the hitbox polygons `ArenaRenderer`
+ * markings ...), drawn around and inside the hitbox polygons `ArenaRenderer`
  * keeps drawing unchanged. Shared by the live encounter and the Home preview.
  */
 export class EntityDecor {
@@ -32,7 +32,7 @@ export class EntityDecor {
   private readonly pen = new Pen();
   private readonly clock = new DecorClock();
   private readonly extents = new WeakMap<readonly Vector2[], BodyExtents>();
-  private readonly ctx: DecorContext = { t: 0, lookX: 0, lookY: 0, blink: false, accent: 0, seed: 0 };
+  private readonly ctx: DecorContext = { t: 0, lookX: 0, lookY: 0, accent: 0, seed: 0 };
   private readonly pose: PlayerPose = { facingX: 0, facingY: 1, motion: 0, t: 0 };
   private readonly direction = { x: 0, y: 0 };
   private lastPlayerX = Number.NaN;
@@ -69,7 +69,6 @@ export class EntityDecor {
       ctx.t = t;
       ctx.lookX = this.direction.x;
       ctx.lookY = this.direction.y;
-      ctx.blink = isBlinking(t, enemy.id);
       ctx.accent = look.accent;
       ctx.seed = enemy.id;
       const drawing = drawingOf(look.kind);

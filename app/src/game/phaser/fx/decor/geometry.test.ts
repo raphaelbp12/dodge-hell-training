@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { ENCOUNTER_CONFIG } from "../../../config/encounter";
 import {
-  BLINK_PERIOD_SECONDS,
   bodyExtentsOf,
   DecorClock,
   DETAIL_MARGIN_FRACTION,
   insideDistanceTiles,
-  isBlinking,
   localDirection,
   STILL_FRAME_SECONDS,
 } from "./geometry";
@@ -75,15 +73,5 @@ describe("DecorClock", () => {
     expect(clock.advance(0.5)).toBeCloseTo(0.5 + 2 * STILL_FRAME_SECONDS);
     // A restarted attempt rewinds the simulation clock; decoration time never runs back.
     expect(clock.advance(0)).toBeCloseTo(0.5 + 3 * STILL_FRAME_SECONDS);
-  });
-});
-
-describe("isBlinking", () => {
-  it("shuts the eyes briefly once per period", () => {
-    const samples = 1000;
-    let shut = 0;
-    for (let i = 0; i < samples; i++) if (isBlinking((i / samples) * BLINK_PERIOD_SECONDS, 3)) shut++;
-    expect(shut).toBeGreaterThan(0);
-    expect(shut / samples).toBeLessThan(0.05);
   });
 });
