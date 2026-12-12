@@ -112,6 +112,19 @@ class VolleyTest(unittest.TestCase):
         still = [Sighting(s.frame, "red-glaive", *self.on_ring(s, 3.0), 0.35) for s in wave]
         self.assertEqual([v.family for v in find_volleys(shooter, still)], ["blue"])
 
+    def test_waves_fired_together_at_different_speeds_are_separate_volleys(self):
+        # Queen phase 4 (user, 2026-12-11): blue, red and yellow glaive rings fire at once; blue fastest, yellow slowest.
+        def wave(family, speed, turn):
+            return [
+                Sighting(100 + age, family,
+                         ORIGIN[0] + speed / RATE * age * math.cos(math.radians(40 * arm + turn)),
+                         ORIGIN[1] + speed / RATE * age * math.sin(math.radians(40 * arm + turn)), 0.35)
+                for age in range(3, 12) for arm in range(9)
+            ]
+        waves = wave("blue-glaive", 12, 0) + wave("red-glaive", 8, 13) + wave("yellow-glaive", 4, 26)
+        found = find_volleys(ring("blue", 90, 6), waves)
+        self.assertEqual(sorted(v.family for v in found if v.frame > 95), ["blue-glaive", "red-glaive", "yellow-glaive"])
+
     def test_weak_sightings_all_over_the_floor_are_no_wave(self):
         generator = random.Random(52)
         noise = [
@@ -126,6 +139,28 @@ class VolleyTest(unittest.TestCase):
     def test_a_pair_of_short_paths_is_no_volley(self):
         pair = ring("red", 112, 2, length=6)
         self.assertEqual([v.family for v in find_volleys(ring("blue", 100, 6) + pair)], ["blue"])
+
+    def test_colour_glaives_that_miss_a_known_shooter_sideways_are_timed_by_their_distance_from_it(self):
+        # Queen phase 4: red glaive fans are followed by their specks' centre, which drifts sideways, so their lines miss
+        # the shooter; their distance from it still grows from the spawn.
+        def aside(degrees, spawn=100):
+            path = track("red-glaive", spawn, degrees, first_seen=10, speed=4.0)
+            side = (-0.5 * math.sin(math.radians(degrees)), 0.5 * math.cos(math.radians(degrees)))
+            path.points = [(x + side[0], y + side[1]) for x, y in path.points]
+            path.fit()
+            return path
+
+        shooter = ring("blue-glaive", 100, 8)
+        red = [v for v in find_volleys(shooter + [aside(90 * arm + 20) for arm in range(4)]) if v.family == "red-glaive"]
+        self.assertEqual(len(red), 1)
+        self.assertAlmostEqual(red[0].frame, 100, delta=1)
+        self.assertEqual([v for v in find_volleys([aside(90 * arm + 20) for arm in range(4)])], [])
+        # Yellow glaives are found by shape, yet fire with the others.
+        by_yellow = find_volleys(ring("yellow-glaive", 100, 4) + [aside(90 * arm + 20) for arm in range(4)])
+        self.assertEqual(sorted(v.family for v in by_yellow), ["red-glaive", "yellow-glaive"])
+        self.assertEqual(len(find_volleys(ring("blue-ball", 100, 4) + [aside(90 * arm + 20) for arm in range(4)])), 1)
+        spread = [aside(90 * arm + 20, spawn=100 + 9 * arm) for arm in range(4)]
+        self.assertEqual([v.family for v in find_volleys(shooter + spread)], ["blue-glaive"])
 
     @staticmethod
     def on_ring(sighting, radius):

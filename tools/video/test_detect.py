@@ -6,7 +6,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from detect import MIN_SCORE, Detector, cache_key
+from detect import MIN_SCORE, Detector, cache_key, colour_objects
 from sprites import Sprite, load_sprites, render, sprite_name
 
 SCALE = 35.0  # Pixels per tile, close to the Queen footage.
@@ -186,6 +186,50 @@ class CacheKeyTest(unittest.TestCase):
                     file.write_text("SETTING = 25")
                     self.assertNotEqual(first, cache_key(files[0], files[1:], (0, 10)))
                     file.write_text("SETTING = 1")
+
+
+class ColourObjectsTest(unittest.TestCase):
+    BOTH = ("blue-glaive", "red-glaive")
+
+    def setUp(self):
+        self.frame = np.full((60, 80, 3), (30, 110, 220), np.uint8)  # The orange floor, BGR.
+        self.moving = np.ones((60, 80), bool)
+
+    def test_groups_the_moving_specks_of_one_glaive_colour(self):
+        # A glaive arrives as scattered squares of its colour (Queen phase 4); nearby specks are one object.
+        self.frame[20:23, 20:22] = self.frame[20:23, 24:26] = (180, 40, 0)  # Blue.
+        self.frame[40:43, 60:64] = (0, 30, 150)  # A red glaive's red.
+        found = colour_objects(self.frame, self.moving, self.BOTH)
+        self.assertEqual(found, [("blue-glaive", 22.5, 21.0), ("red-glaive", 61.5, 41.0)])
+
+    def test_still_floor_of_the_colour_off_list_sprites_and_specks_are_nothing(self):
+        self.frame[40:43, 60:63] = (0, 10, 150)
+        still = self.moving.copy()
+        still[40:43, 60:63] = False
+        self.assertEqual(colour_objects(self.frame, still, self.BOTH), [])
+        self.assertEqual(colour_objects(self.frame, self.moving, ("blue-glaive",)), [])
+        self.assertEqual(colour_objects(self.frame, self.moving, None), [])
+        self.frame[10, 10] = (180, 40, 0)  # One pixel is noise.
+        self.assertEqual(colour_objects(self.frame, self.moving, ("blue-glaive",)), [])
+
+    def test_specks_of_one_glaive_15_pixels_apart_are_one_object_and_glaives_40_apart_stay_two(self):
+        # Queen phase 4, frame 10896: one blue glaive was marked about 3 times, its marks 13-17 pixels apart.
+        self.frame = np.full((60, 120, 3), (30, 110, 220), np.uint8)
+        self.moving = np.ones((60, 120), bool)
+        for x in (10, 25, 50, 65):
+            self.frame[20:24, x : x + 3] = (180, 40, 0)
+        found = colour_objects(self.frame, self.moving, self.BOTH)
+        self.assertEqual(len(found), 2)
+
+    def test_purple_player_shots_are_no_blue_glaive(self):
+        # Player shots measure BGR about (200, 50, 140) in frame 10896: blue above green and red, red far above green.
+        self.frame[20:24, 20:24] = (200, 50, 140)
+        self.assertEqual(colour_objects(self.frame, self.moving, self.BOTH), [])
+
+    def test_a_red_fringe_on_a_blue_glaive_is_no_red_glaive(self):
+        self.frame[20:24, 20:24] = (180, 40, 0)
+        self.frame[24:27, 20:24] = (0, 10, 150)  # Compression's red edge below the blue specks.
+        self.assertEqual([name for name, _, _ in colour_objects(self.frame, self.moving, self.BOTH)], ["blue-glaive"])
 
 
 if __name__ == "__main__":

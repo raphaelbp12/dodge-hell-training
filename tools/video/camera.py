@@ -160,9 +160,26 @@ class Camera:
 
 def moving_blobs(frames, poses, pixels_per_tile: float, visible=None) -> list[tuple[float, float]]:
     """Centres, in the middle of three frames, of objects that are at no nearby frame's floor position."""
+    moving = moving_pixels(frames, poses, visible)
+    if moving is None:
+        return []
+    closed = cv2.morphologyEx(moving.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    closed = cv2.morphologyEx(closed, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    _, _, stats, centres = cv2.connectedComponentsWithStats(closed, connectivity=8)
+    low, high = (area * pixels_per_tile**2 for area in MOVING_AREA_TILES)
+    return [
+        (float(x), float(y))
+        for (x, y), area in zip(centres[1:], stats[1:, cv2.CC_STAT_AREA])
+        if low <= area <= high
+    ]
+
+
+def moving_pixels(frames, poses, visible=None) -> np.ndarray | None:
+    """The pixels of the middle of three frames that are at no nearby frame's floor position; None without a reliable
+    camera in all three."""
     before, frame, after = (f.astype(np.float32) for f in frames)
     if not all(pose.reliable for pose in poses):
-        return []
+        return None
     size = frame.shape[1::-1]
     moving = frame.max(axis=2) >= VOID_CHANNEL
     if visible is not None:
@@ -173,12 +190,4 @@ def moving_blobs(frames, poses, pixels_per_tile: float, visible=None) -> list[tu
         floor = cv2.warpAffine(other, matrix, size)
         known = cv2.warpAffine(np.ones(size[::-1], np.uint8), matrix, size, flags=cv2.INTER_NEAREST)
         moving &= (np.linalg.norm(frame - floor, axis=2) > MOVING_DISTANCE) & (known > 0)
-    closed = cv2.morphologyEx(moving.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-    closed = cv2.morphologyEx(closed, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-    _, _, stats, centres = cv2.connectedComponentsWithStats(closed, connectivity=8)
-    low, high = (area * pixels_per_tile**2 for area in MOVING_AREA_TILES)
-    return [
-        (float(x), float(y))
-        for (x, y), area in zip(centres[1:], stats[1:, cv2.CC_STAT_AREA])
-        if low <= area <= high
-    ]
+    return moving

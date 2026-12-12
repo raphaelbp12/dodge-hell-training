@@ -17,6 +17,11 @@
       "startSeconds": 340.833,
       "endSeconds": 358.833,
       "sprites": ["blue-ball", "red-ball", "yellow-ball", "white-bomb", "bee-shot", "red-glaive"]
+    },
+    {
+      "startSeconds": 358.834,
+      "endSeconds": 370.367,
+      "sprites": ["red-glaive", "blue-glaive", "yellow-glaive"]
     }
   ]
 }

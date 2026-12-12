@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from detect import UNKNOWN
+from detect import COLOUR_SPRITES, UNKNOWN
 from sprites import is_bomb
 from tracks import MAX_SPEED, Sighting, Track, fit_line
 
@@ -29,6 +29,17 @@ EARLY_FRAMES = 1.5
 SPEED_SHARE = 0.2
 # A volley of this many paths proves its origin by itself. Two paths always pass near each other somewhere.
 PROVEN_PATHS = 3
+# A sprite found by colour (detect.COLOUR_SPRITES) breaks into many short pieces, and any few of them meet somewhere by
+# chance, so its volley needs this many paths and is never a pair or a lone path. Measured on the Queen's phase 4.
+COLOUR_PROVEN_PATHS = 6
+# Their pieces' noisy speeds also spread one wave's fitted time over about 0.4 s after it, so a smaller volley of the same
+# colour sprite within this many frames of a larger one is that wave. The Queen's phase-4 waves are 1.4 s apart.
+COLOUR_SAME_VOLLEY_FRAMES = 12
+# A colour sprite's path timed by its distance from a known shooter joins that shooter's volley when its spawn is this
+# many frames from it: the Queen's glaive colours fire together (user), and their distance fits spread by about 5 frames.
+COLOUR_SPAWN_FRAMES = 6
+# Fewest such paths that make a volley: one wave of red glaives shows about 4 to 8 (Queen phase 4, 4 arms of 5).
+COLOUR_SHOOTER_PATHS = 4
 # A pair is a volley only where a proven volley of any family had its origin, within this distance and time.
 SHOOTER_TOLERANCE_TILES = 0.6
 SHOOTER_FRAMES = 60
@@ -196,6 +207,32 @@ def _first_visible(throw: Volley, weak: list[Sighting], proven: list[Volley]) ->
     return throw if throw.frame - frame > MAX_HIDDEN_FRAMES else Volley(throw.family, frame, throw.origin, throw.tracks)
 
 
+def _from_shooter(paths: list[_Path], proven: list[Volley]) -> list[Volley]:
+    """Volleys of a colour sprite timed by each path's distance from the shooter of a proven volley of another glaive
+    family (yellow glaives are found by shape), because the Queen's glaive colours fire together (user); other shooters' volleys are often without glaives.
+    A colour glaive's position is the centre of its specks, which drifts sideways, so its line misses the shooter by up
+    to about a tile (Queen phase 4); its distance from the shooter still grows from the spawn."""
+    found = []
+    for volley in proven:
+        if volley.family == paths[0].track.family or not volley.family.endswith("-glaive"):
+            continue
+        shooter = _shooter(proven, volley.frame, volley.origin)
+        spawns, members = [], []
+        for path in paths:
+            track = path.track
+            if not -EARLY_FRAMES <= track.first_frame - volley.frame <= MAX_HIDDEN_FRAMES:
+                continue
+            frames = np.array(track.frames[:PATH_SIGHTINGS], float)
+            distances = np.hypot(*(np.array(track.points[:PATH_SIGHTINGS]) - shooter).T)
+            pace, start = np.polyfit(frames, distances, 1)
+            if pace > 0 and abs(-start / pace - volley.frame) <= COLOUR_SPAWN_FRAMES:
+                spawns.append(-start / pace)
+                members.append(track)
+        if len(members) >= COLOUR_SHOOTER_PATHS:
+            found.append(Volley(members[0].family, float(np.median(spawns)), (float(shooter[0]), float(shooter[1])), members))
+    return found
+
+
 def _rings(sightings: list[Sighting], shooter) -> list[tuple[int, float, float]]:
     """Frame, distance and summed score of every ring of sightings around the shooter."""
     by_frame = defaultdict(list)
@@ -259,13 +296,15 @@ def _waves(weak: list[Sighting], proven: list[Volley], frame_rate: float) -> lis
                         spawn = float(-start[0] / pace[0])
                         if _stands_out(near, shooter, spawn, pace[0]):
                             origin = (float(shooter[0]), float(shooter[1]))
-                            options.append((sum(r[2] for r in on), Volley(family, spawn, origin)))
+                            options.append((sum(r[2] for r in on), Volley(family, spawn, origin), pace[0]))
     waves = []
-    # A dense wave also resembles other families weakly; the best total score names it.
-    for _, wave in sorted(options, key=lambda option: -option[0]):
-        if all(abs(wave.frame - other.frame) > WAVE_SPAN_FRAMES for other in waves):
-            waves.append(wave)
-    return waves
+    # A dense wave also resembles other families weakly; the best total score names it. Waves of one time but different
+    # speeds are separate: in the Queen's phase 4 the three glaive colours fire together at three speeds (user).
+    for _, wave, speed in sorted(options, key=lambda option: -option[0]):
+        if all(abs(wave.frame - other.frame) > WAVE_SPAN_FRAMES or abs(speed - pace) > SPEED_SHARE * max(speed, pace)
+               for other, pace in waves):
+            waves.append((wave, speed))
+    return [wave for wave, _ in waves]
 
 
 def find_volleys(tracks: list[Track], weak: list[Sighting] = ()) -> list[Volley]:
@@ -275,9 +314,11 @@ def find_volleys(tracks: list[Track], weak: list[Sighting] = ()) -> list[Volley]
         families.setdefault(path.track.family, []).append(path)
     proven, rest = [], []
     for paths in families.values():
-        volleys, left = _take(paths, lambda m: m[0] >= PROVEN_PATHS)
+        family = paths[0].track.family
+        least = COLOUR_PROVEN_PATHS if family in COLOUR_SPRITES else PROVEN_PATHS
+        volleys, left = _take(paths, lambda m: m[0] >= least)
         proven += volleys
-        if not is_bomb(paths[0].track.family):
+        if not is_bomb(family) and family not in COLOUR_SPRITES:
             rest.append([path for path in left if len(path.track.frames) >= PAIR_SIGHTINGS])
 
     def from_known_shooter(meeting) -> bool:
@@ -294,4 +335,13 @@ def find_volleys(tracks: list[Track], weak: list[Sighting] = ()) -> list[Volley]
         if all(v.family != volley.family or abs(v.frame - volley.frame) > SAME_VOLLEY_FRAMES for v in volleys):
             volleys.append(volley)
     volleys = [_first_visible(v, weak, proven) if is_bomb(v.family) else v for v in volleys]
-    return sorted(volleys, key=lambda v: (v.frame, v.family))
+    # A colour sprite's volley timed from a known shooter goes first: its own paths' meeting runs up to 3 frames late
+    # (blue at 363.3 s), because a glaive's position is the centre of drifting specks.
+    timed = [v for paths in families.values() if paths[0].track.family in COLOUR_SPRITES for v in _from_shooter(paths, proven)]
+    kept = []
+    for volley in timed + sorted(volleys, key=lambda v: -len(v.tracks)):
+        if volley.family not in COLOUR_SPRITES or all(
+            v.family != volley.family or abs(v.frame - volley.frame) > COLOUR_SAME_VOLLEY_FRAMES for v in kept
+        ):
+            kept.append(volley)
+    return sorted(kept, key=lambda v: (v.frame, v.family))
