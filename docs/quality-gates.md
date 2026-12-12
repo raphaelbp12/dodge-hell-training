@@ -71,6 +71,12 @@ A pull request that changes only `*.md` or `.claude/**` files runs the Pages che
 **Run:** `npx vitest run src/game/config/data-contract.test.ts src/game/config/rules-fingerprint.test.ts src/research/export-contract.test.ts`.
 **Reproduce:** the fingerprint test prints the new entry for `app/src/game/config/rules-fingerprint.json`; copy it in the same change as the data edit and the `rulesVersion` bump. The test never writes the file. Appearance, `comment`, `source`, `telegraphColor` and `displayName` fields are excluded from the hash.
 
+## Difficulty fingerprint and bounds (plan V54, DC-V54-23, DC-V54-31)
+
+**Catches:** a multiplier or survive time changed in `app/src/game/data/difficulties.json` without a `difficultiesVersion` bump, or a bump without a refreshed `app/src/game/config/difficulties-fingerprint.json`; and, in the eighteen-combination bounds test, any of the six encounters at any of the three difficulties that breaks timing validation, a whole-number damage or health rule, or its live shard or collision-part bound in a 20-second fixed-seed run.
+**Run:** `npx vitest run src/game/config/difficulties.test.ts src/game/config/difficulty-bounds.test.ts`; both also run in `npm test`.
+**Reproduce:** the fingerprint test prints the new entry; copy it into the fingerprint file in the same change as the data edit and the version bump (the test never writes the file). A multiplier that breaks a bound is lowered, never the bound.
+
 ## Frozen persistence fixtures (A14)
 
 **Catches:** a change that stops an older saved attempt history, study or tagger autosave from loading. Fixtures live in `src/storage/__fixtures__/` and `src/research/__fixtures__/`, plus `docs/killer-bee-queen-study-TFclwuPtC94.json`.

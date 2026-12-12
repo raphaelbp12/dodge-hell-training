@@ -212,7 +212,7 @@ Review gates:
 | 156 | Survive Goal And Difficulty Transform | complete | none |
 | 157 | Playlists And The Run Model | complete | 156 |
 | 158 | Challenge Screen | complete | 157 |
-| 159 | Challenge Acceptance And Handoff | pending | 158 |
+| 159 | Challenge Acceptance And Handoff | complete | 158 |
 
 ## Phase 156: Survive Goal And Difficulty Transform
 
@@ -247,7 +247,7 @@ Outcome: a Training / Challenge switch opens a playlist screen, and a run plays 
 
 ## Phase 159: Challenge Acceptance And Handoff
 
-Status: pending. Dependencies: 158. [Phase 159 prompt](plan/phase-159.md).
+Status: complete. Dependencies: 158. [Phase 159 prompt](plan/phase-159.md).
 
-- 159.1 Browser Acceptance - pending. Dependencies: 158.3.
-- 159.2 Documentation And Register Handoff - pending. Dependencies: 159.1.
+- 159.1 Browser Acceptance - complete. Dependencies: 158.3.
+- 159.2 Documentation And Register Handoff - complete. Dependencies: 159.1. No placeholder was lowered by step 156.5; every value stays as in the Placeholder Values table.
