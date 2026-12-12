@@ -335,7 +335,7 @@ function validateSpeedChoices(value: unknown, path: string): readonly number[] {
   return speeds;
 }
 
-function validateAttackTiming(
+export function validateAttackTiming(
   attack: Record<string, unknown>,
   path: string,
 ):

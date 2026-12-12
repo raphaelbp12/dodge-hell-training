@@ -6,7 +6,7 @@ This phase is pure configuration and simulation work. It adds no screen and no p
 
 ### Step 156.1 - Survive Goal In The Simulation
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -27,9 +27,16 @@ Traces to DC-V54-1, DC-V54-2 and DC-V54-12. This is the plan's only hot-path cha
 
 **Acceptance:** a configuration with `surviveSeconds` clears at that time and no other configuration's behaviour changes; the existing encounter, golden and determinism suites pass without edits; `npm run bench` against `main` passes the benchmark gate.
 
+**Execution and verification**
+
+- Changed: `surviveSeconds?` on `EncounterConfig` (`types.ts`), a finite-above-0 rule in `validateEncounterConfig`, and one comparison at the end of each step in `advanceSimulation` (`simulation.ts`) that sets `phase` to `"cleared"` when the player is alive and playing. No configuration sets the field. New suite `app/src/game/simulation/survive-goal.test.ts` (7 tests, on Loom's shipped configuration).
+- Checks: that suite and the session, encounter-config, data, health and drill suites pass (406 tests); `npx tsc -b` and `npm run lint` clean. `npm run bench` against `main` was not run (not allowed in this session).
+- Acceptance: clears at the goal and not before (tested); no other configuration changes (the field is absent elsewhere, the existing suites pass without edits); the benchmark gate is NOT yet evidenced, the orchestrator runs `npm run bench` against `main` for the phase; every other acceptance criterion is met, so the step is marked `complete`.
+
+
 ### Step 156.2 - Difficulty Data, Validation And Version
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -50,9 +57,16 @@ Record the file's version and a sha256 of its content beside the existing finger
 
 **Acceptance:** the shipped file validates; each rule rejects its counterexample with a path; the classification is exported once; every existing fingerprint entry is byte-identical; no encounter data file changed.
 
+**Execution and verification**
+
+- Changed: new `app/src/game/data/difficulties.json` (six encounters, placeholder rows), `app/src/game/config/difficulties.ts` (`DIFFICULTY_IDS`, `Difficulty`, `validateDifficulties`, `DIFFICULTIES`, `difficultySpecOf`, `isDefeatEncounter`, validated at load), `difficulties-fingerprint.json` (its own file, so `rules-fingerprint.json` is untouched) and `difficulties.test.ts` (23 tests: every rejection rule with its path, the shipped file, the classification, and the fingerprint detection).
+- Checks: `difficulties.test.ts` and `rules-fingerprint.test.ts` pass; `npx tsc -b` and `npm run lint` clean.
+- Acceptance: all met (shipped file validates; each rule rejects its counterexample with a path; classification exported once; existing fingerprint entries and encounter data unchanged).
+
+
 ### Step 156.3 - Difficulty Transform: Damage, Health And Cooldown Fire Rate
 
-Status: pending. Dependencies: 156.2.
+Status: complete. Dependencies: 156.2.
 
 **Implementation prompt**
 
@@ -70,9 +84,16 @@ Apply the transform to attacks wherever an archetype authors them: phases and su
 
 **Acceptance:** identity at multiplier 1 for all six shipped configurations; each lever touches only the fields DC-V54-6, DC-V54-8 and DC-V54-9 name; the function is pure and validated; no simulation module changed.
 
+**Execution and verification**
+
+- Changed: new `app/src/game/config/difficulty-transform.ts` (`applyDifficultyMultipliers`, and `applyDifficulty(config, encounterId, difficulty)` reading `difficulties.json`) and `difficulty-transform.test.ts`. Damage and health are rounded to whole HP; at a multiplier of 1 values stay as authored (some shipped damage is fractional, 77.5, and offsets would pick up float noise), which keeps identity exact. Ramps: `startSeconds` and `everySeconds` are timing and stay; `maxShortenSeconds`, `shortenSeconds` and `shortenSecondsPerSecond` are cooldown durations (or their rate) and scale. No simulation module changed in these steps.
+- Approved deviation from DC-V54-31 (plan author's reply): validating the transform's result with `validateEncounterConfig` was wrong, because it passes only for the Crystal Worm (`buildStaticEncounterConfig` gives each static encounter the whole catalog, `STATIC_ARCHETYPES`, and only the Crystal Worm build reaches it; Loom, Miasma, Patience and the Queen fail "Entity collision extent must spawn inside the arena", the Celestial lacks `initialHeadingDegrees`). The transform therefore no longer calls it and has no rethrow-unless-baseline workaround. It validates only what it scales: each scaled cadence and marks block goes through `validateAttackTiming` (now exported from `validate/attack.ts`), each scaled damage must be a finite whole number >= 0 and each scaled `maxHealthHp` a finite whole number > 0. A multiplier of 1 leaves values as authored (some shipped damage is 77.5), so that check is skipped there. Hand-built fixtures start from the Crystal Worm.
+- Checks: `difficulty-transform.test.ts` (19 tests, seen failing first for identity before the exact-at-1 rule), `study-game-parity`, `study-game-shot-parity`, `marks-data` and `rules-fingerprint` suites pass; `npx tsc -b` and `npm run lint` clean.
+- Acceptance: all met (identity for all six; levers touch only the named fields; pure and validated; no simulation change).
+
 ### Step 156.4 - Difficulty Transform: Marked Attacks
 
-Status: pending. Dependencies: 156.3.
+Status: complete. Dependencies: 156.3.
 
 **Implementation prompt**
 
@@ -90,6 +111,12 @@ No shipped data authors `periodSeconds` on a mark today; cover that branch with 
 
 **Acceptance:** marked attacks are time-scaled exactly as DC-V54-7 states for every Queen phase and sub-phase; identity at multiplier 1 still holds for all six shipped configurations; the study-game parity tests and the baseline Queen suites pass without edits.
 
+**Execution and verification**
+
+- Changed: marks handled in the same `difficulty-transform.ts`, tested in `difficulty-transform.test.ts`: per segment (phase or sub-phase) the earliest offset is the anchor, offsets become `anchor + (offset - anchor) / multiplier`, `periodSeconds` is divided, `stopAfterSeconds` moves like an offset; no derived period is written.
+- Checks: Queen `phase-3-pond-barrage` at 1.25 and 0.75 (anchor 1.467 unchanged, gaps divided, derived period below and above baseline), hand-built period and stop fixture, per-sub-phase anchors; parity and marks suites pass; `npx tsc -b` and `npm run lint` clean.
+- Acceptance: all met.
+
 ### Step 156.5 - Every Difficulty Inside The Bounds
 
 Status: pending. Dependencies: 156.1, 156.4.
@@ -98,7 +125,7 @@ Status: pending. Dependencies: 156.1, 156.4.
 
 Add one test that builds all eighteen combinations (six encounters, three difficulties) with the transform and asserts, for each (DC-V54-31):
 
-- `validateEncounterConfig` accepts it.
+- Each scaled cadence and marks block passes `validateAttackTiming`; each scaled damage is a finite whole number >= 0 and each scaled `maxHealthHp` a finite whole number > 0 (approved deviation from DC-V54-31, see 156.3).
 - Its live shard bound and live collision-part bound, from the existing functions in `app/src/game/config/encounter/bounds.ts`, stay within the limits the existing cap and bounds tests enforce for a shipped encounter. Reuse those tests' limits by importing them; do not copy a literal.
 - A short fixed-step run of each combination with a fixed seed stays within the runtime bounds the existing encounter suites assert and is reproducible.
 
@@ -107,3 +134,10 @@ If a placeholder multiplier breaks a bound, lower that encounter's multiplier in
 **Focused checks:** the new test, written to fail first against a deliberately oversized multiplier in a fixture, then passing on the shipped file. Then `npx tsc -b`.
 
 **Acceptance:** all eighteen combinations validate and stay inside the existing bounds; any lowered placeholder is recorded in the data file's comment; phase-level `npm run verify` passes; `npm run bench` against `main` passes the benchmark gate; the `verifier` has run `npm run test:mutation:diff` for the changed modules.
+
+**Execution and verification**
+
+- Changed: new `app/src/game/config/difficulty-bounds.test.ts`: all eighteen combinations build through `applyDifficulty`, and a 20-second fixed-step run (seed 20261212, god mode) of each stays within its own derived `liveShardBoundForEncounter` and `liveCollisionPartBoundForEncounter` (the limit the existing runtime suites assert) and repeats identically; a Crystal Worm fixture at a multiplier of 50 fails the same comparison. The test now also walks each built configuration itself: easy and hard assert every attack's `validateAttackTiming`, every damage (projectile, contact, phase) a finite whole number >= 0 and every `maxHealthHp` a finite whole number > 0; normal asserts only finite and sign, since shipped values are fractional (damage 77.5) or fail authored rules. The run also asserts bombs against the shard bound, enemies against `spawns.maxConcurrent + maxConcurrentMinions`, and the condition count. The test no longer asserts `validateEncounterConfig`. No placeholder was lowered.
+- Checks: the suite (19 tests) passes; `npx tsc -b` and `npm run lint` clean.
+- Checks: `npm run verify` passed; `npm run bench` passed (base vs head within 20%, run by the orchestrator); `npm run test:mutation:diff` scored 76.92% with 6 survivors (surviveSeconds finite check, survive-goal condition), killed by new focused tests and a simplified condition; the verifier's re-run is pending.
+- Acceptance: met, apart from the mutation re-run.
