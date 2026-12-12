@@ -23,6 +23,8 @@ export type FrameEvents = Readonly<{
   }>[];
   /** Shards and bombs created since the previous frame. */
   shotsFired: number;
+  /** Shards that first came within graze range of the player this frame (capped). */
+  grazes: readonly Vector2[];
   /** Set on the single frame the attempt ends. */
   ended: AttemptResult | null;
 }>;
@@ -44,6 +46,8 @@ export type FxFrame = Readonly<{
   detonations: readonly DetonationEvent[];
   events: readonly SimulationEvent[];
   derived: FrameEvents;
+  /** The weapon aim in radians (as the scene passes it to the session), null when none. */
+  aimRadians: number | null;
 }>;
 
 /**

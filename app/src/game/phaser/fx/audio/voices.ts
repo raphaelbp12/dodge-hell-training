@@ -38,6 +38,9 @@ export function playCue(synth: Synth, out: AudioNode, cue: Cue, at: number): voi
     case "volley":
       synth.tone({ type: "triangle", startHz: S.volleyHz, at, attackSeconds: 0.003, durationSeconds: S.volleySeconds, peak: S.volleyPeak }, out);
       return;
+    case "graze":
+      synth.tone({ type: "sine", startHz: S.grazeHz * 2 ** ((cue.step * AUDIO_POLICY.graze.semitonesPerStep) / 12), at, attackSeconds: 0.002, durationSeconds: S.grazeSeconds, peak: S.grazePeak }, out);
+      return;
     case "defeat":
       S.defeatHz.forEach((hz, index) => {
         synth.tone({ type: "sawtooth", startHz: hz, endHz: hz * 0.97, at: at + index * S.defeatNoteGapSeconds, attackSeconds: 0.02, durationSeconds: S.defeatNoteSeconds, peak: S.defeatPeak, lowpassHz: S.defeatLowpassHz }, out);

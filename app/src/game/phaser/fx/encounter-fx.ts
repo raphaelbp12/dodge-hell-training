@@ -55,6 +55,7 @@ export class EncounterFx {
     hits: readonly AcceptedHit[] = [],
     detonations: readonly DetonationEvent[] = [],
     events: readonly SimulationEvent[] = [],
+    aimRadians: number | null = null,
   ): void {
     const state = session.simulation;
     const frame = {
@@ -67,6 +68,7 @@ export class EncounterFx {
       hits,
       detonations,
       events,
+      aimRadians,
       derived: this.tracker.step(
         state,
         session.phase,

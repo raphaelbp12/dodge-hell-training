@@ -562,7 +562,7 @@ class EncounterScene extends Phaser.Scene {
     else this.arenaRenderer.clearExplosions();
     this.drawEntities();
     this.centerCamera();
-    this.fx.frame(this.session, this.zoom, this.cameraRotation, delta, activeSeconds, currentHits, newDetonations, newEvents);
+    this.fx.frame(this.session, this.zoom, this.cameraRotation, delta, activeSeconds, currentHits, newDetonations, newEvents, aimRadians);
     this.hudRemainingMilliseconds -= delta;
     if (
       this.hudRemainingMilliseconds <= 0 ||

@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import { projectileOf } from "../../../config/encounter";
 import { pixelsPerTile } from "../../presentation";
 import type { EncounterFxListener, FxFrame } from "../types";
+import { drawBlade } from "./blade";
 import { EventEffects } from "./event-effects";
 import { juicePalette } from "./juice-palette";
 import { createMotes, stepMotes, type Mote } from "./motes";
@@ -20,6 +21,7 @@ const GLOW_CAPACITY = 400;
 const GLOW_ALPHA = 0.3;
 const GLOW_TEXTURE_PIXELS = 64;
 const GLOW_DEPTH = 0.4;
+const BLADE_DEPTH = 2.2; // above the weapon-zone rectangle (2), below the particles
 const SHAKE_SECONDS = 0.15;
 const SHAKE_STEPS = 6;
 
@@ -89,6 +91,8 @@ export function createJuiceFx(
   const overGraphics = scene.add.graphics().setDepth(OVER_DEPTH);
   const underGraphics = scene.add.graphics().setDepth(UNDER_DEPTH);
   const moteGraphics = scene.add.graphics().setDepth(UNDER_DEPTH);
+  const bladeGraphics = scene.add.graphics().setDepth(BLADE_DEPTH);
+  let bladeClockSeconds = 0;
 
   let shake: Animation | null = null;
   const effects = new EventEffects(over, under, reducedMotion, (strength) => {
@@ -153,6 +157,22 @@ export function createJuiceFx(
     }
   }
 
+  function drawSword(frame: FxFrame, dt: number): void {
+    bladeGraphics.clear();
+    if (frame.sessionPhase !== "playing" || frame.aimRadians === null) return;
+    bladeClockSeconds += dt;
+    const cutting = frame.events.some((e) => e.kind === "enemy-damaged" && e.source === "weapon");
+    drawBlade(
+      bladeGraphics,
+      frame.state.player.positionTiles,
+      frame.aimRadians,
+      frame.state.config.player.weapon.lengthTiles,
+      bladeClockSeconds,
+      cutting,
+      frame.zoom,
+    );
+  }
+
   return {
     frame(frame) {
       const dt = Math.min(frame.deltaSeconds, MAX_FRAME_SECONDS);
@@ -163,6 +183,7 @@ export function createJuiceFx(
       drawField(underGraphics, under, frame.zoom);
       drawMotes(scene.cameras.main.worldView, dt, frame.zoom);
       drawGlows(frame);
+      drawSword(frame, dt);
     },
     reset() {
       effects.reset();
@@ -170,6 +191,7 @@ export function createJuiceFx(
       under.clear();
       overGraphics.clear();
       underGraphics.clear();
+      bladeGraphics.clear();
       shake?.cancel();
       shake = null;
     },
@@ -180,6 +202,7 @@ export function createJuiceFx(
       overGraphics.destroy();
       underGraphics.destroy();
       moteGraphics.destroy();
+      bladeGraphics.destroy();
       for (const image of glows) image.destroy();
       glows.length = 0;
       if (glowKey) scene.textures.remove(glowKey);

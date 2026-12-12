@@ -10,6 +10,7 @@ const noEvents = {
   enemiesSpawned: [],
   enemiesRemoved: [],
   shotsFired: 0,
+  grazes: [],
   ended: null,
 };
 
@@ -40,6 +41,23 @@ function make(reduced = false) {
   const fx = new EventEffects(over, under, reduced, (s) => shakes.push(s));
   return { over, under, shakes, fx };
 }
+
+const graze = { x: 0.5, y: 0 };
+
+describe("graze effect", () => {
+  it("sparks fly from the shot toward the player, plus one ring, and fewer under reduced motion", () => {
+    const { over, fx } = make();
+    fx.frame(frameOf({}, { grazes: [graze, graze] }));
+    const live = over.particles.slice(0, over.count);
+    expect(live.filter((p) => p.kind === "ring")).toHaveLength(1);
+    const sparks = live.filter((p) => p.kind === "dot");
+    expect(sparks).toHaveLength(6);
+    expect(sparks.every((p) => p.xTiles === 0.5 && p.vxTilesPerSecond < 0)).toBe(true);
+    const reduced = make(true);
+    reduced.fx.frame(frameOf({}, { grazes: [graze] }));
+    expect(reduced.over.particles.slice(0, reduced.over.count).filter((p) => p.kind === "dot")).toHaveLength(1);
+  });
+});
 
 const hit = { shardId: 1, damageHp: 45, positionTiles: { x: 1, y: 1 } };
 

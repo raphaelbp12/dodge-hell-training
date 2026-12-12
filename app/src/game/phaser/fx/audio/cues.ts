@@ -12,8 +12,26 @@ export type Cue =
   | { kind: "death" }
   | { kind: "weapon"; bossHealthFraction: number }
   | { kind: "volley" }
+  | { kind: "graze"; step: number }
   | { kind: "defeat" }
   | { kind: "victory" };
+
+/** Counts grazes in quick succession so each tick rises a step; resets after a quiet spell. */
+export class GrazeRun {
+  private last = -Infinity;
+  private step = 0;
+
+  next(now: number): number {
+    this.step = now - this.last > AUDIO_POLICY.graze.runResetSeconds ? 0 : Math.min(this.step + 1, AUDIO_POLICY.graze.maxSteps);
+    this.last = now;
+    return this.step;
+  }
+
+  reset(): void {
+    this.last = -Infinity;
+    this.step = 0;
+  }
+}
 
 /** Allows one event per `gapSeconds` of audio time; the rest are dropped, never queued. */
 export class RateLimiter {
@@ -65,6 +83,7 @@ export function cuesOf(frame: FxFrame): Cue[] {
   if (frame.events.some((event) => event.kind === "enemy-damaged" && event.source === "weapon")) {
     cues.push({ kind: "weapon", bossHealthFraction: bossHealthFraction(frame.state) ?? 1 });
   }
+  if (derived.grazes.length > 0) cues.push({ kind: "graze", step: 0 });
   if (derived.shotsFired > 0) cues.push({ kind: "volley" });
   if (derived.ended) {
     cues.push({ kind: derived.ended.outcome === "cleared" ? "victory" : "defeat" });

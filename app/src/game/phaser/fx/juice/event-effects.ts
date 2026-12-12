@@ -8,6 +8,9 @@ const TRAIL_MIN_STEP_TILES = 0.015;
 const TRAIL_MAX_STEP_TILES = 2; // a larger jump is a teleport or reset, not movement
 const CONFETTI_SECONDS = 1.6;
 const CONFETTI_PER_SECOND = 90;
+const GRAZE_SPARKS = 3;
+const GRAZE_SPREAD_RADIANS = 0.4;
+const GRAZE_SPARK_SPEED = 6; // tiles per second
 const MAX_SHAKE_CSS_PIXELS = 6;
 
 /** Particle counts shrink under reduced motion. */
@@ -75,6 +78,8 @@ export class EventEffects {
       this.ring(at, 1.7, juicePalette.hitRing, 0.28, 0.9, 0.1);
       if (!this.reducedMotion) this.onShake(shakeStrengthCssPixels(hit.damageHp));
     }
+    for (const at of derived.grazes) this.graze(at, player);
+    if (derived.grazes.length > 0) this.ring(player, 0.75, juicePalette.grazeRing, 0.18, 0.7, 0.3);
     for (const bomb of frame.detonations) {
       const at = bomb.positionTiles;
       this.ring(at, bomb.radiusTiles, juicePalette.bombRing, 0.45, 0.8, 0.12);
@@ -108,6 +113,27 @@ export class EventEffects {
     }
     this.confetti(dt);
     this.trail(frame, player);
+  }
+
+  /** A few quick sparks leap from the shot toward the player; small, so no bullet is hidden. */
+  private graze(from: Vector2, to: Vector2): void {
+    const toward = Math.atan2(to.y - from.y, to.x - from.x);
+    const count = this.reducedMotion ? 1 : GRAZE_SPARKS;
+    for (let i = 0; i < count; i++) {
+      const angle = toward + (i - (GRAZE_SPARKS - 1) / 2) * GRAZE_SPREAD_RADIANS;
+      this.over.emit({
+        xTiles: from.x,
+        yTiles: from.y,
+        vxTilesPerSecond: Math.cos(angle) * GRAZE_SPARK_SPEED,
+        vyTilesPerSecond: Math.sin(angle) * GRAZE_SPARK_SPEED,
+        dragPerSecond: 5,
+        lifeSeconds: 0.16,
+        color: juicePalette.grazeSparks[i % juicePalette.grazeSparks.length]!,
+        startSizeTiles: 0.06,
+        endSizeTiles: 0.02,
+        alpha: 0.9,
+      });
+    }
   }
 
   private playerDeath(at: Vector2): void {

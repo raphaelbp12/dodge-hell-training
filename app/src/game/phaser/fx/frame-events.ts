@@ -5,6 +5,10 @@ import { currentPhaseOf } from "../../simulation/phases";
 import type { SimulationState } from "../../simulation/simulation";
 import type { FrameEvents, SessionPhase } from "./types";
 
+/** Centre distance under which a passing shard counts as a graze (player hitbox is about 0.56 x 0.78 tiles). */
+export const GRAZE_RADIUS_TILES = 0.75;
+export const MAX_GRAZES_PER_FRAME = 4;
+
 type SeenEnemy = { archetypeId: string; positionTiles: Vector2 };
 
 /**
@@ -18,6 +22,7 @@ export class FrameEventTracker {
   private countdownWhole: number | null = null;
   private sessionPhase: SessionPhase | null = null;
   private endReported = false;
+  private grazed = new Set<number>();
 
   /** Forgets the previous attempt, so the next frame is a baseline with no events. */
   reset(): void {
@@ -26,6 +31,7 @@ export class FrameEventTracker {
     this.countdownWhole = null;
     this.sessionPhase = null;
     this.endReported = false;
+    this.grazed = new Set();
   }
 
   step(
@@ -79,6 +85,8 @@ export class FrameEventTracker {
     const ended = result && !this.endReported ? result : null;
     if (result) this.endReported = true;
 
+    const grazes = this.findGrazes(state, sessionPhase, baseline);
+
     return {
       countdownTick,
       started,
@@ -86,7 +94,31 @@ export class FrameEventTracker {
       enemiesSpawned,
       enemiesRemoved,
       shotsFired,
+      grazes,
       ended,
     };
+  }
+
+  /** Each shard grazes once in its life; the set is pruned to live shards so it cannot grow. */
+  private findGrazes(state: SimulationState, sessionPhase: SessionPhase, baseline: boolean): Vector2[] {
+    const grazes: Vector2[] = [];
+    const alive = new Set<number>();
+    const player = state.player.positionTiles;
+    for (const shard of state.shards) {
+      if (this.grazed.has(shard.id)) alive.add(shard.id);
+      else if (
+        !baseline &&
+        sessionPhase === "playing" &&
+        !shard.hasHitPlayer &&
+        grazes.length < MAX_GRAZES_PER_FRAME &&
+        Math.hypot(shard.positionTiles.x - player.x, shard.positionTiles.y - player.y) <=
+          GRAZE_RADIUS_TILES
+      ) {
+        alive.add(shard.id);
+        grazes.push({ x: shard.positionTiles.x, y: shard.positionTiles.y });
+      }
+    }
+    this.grazed = alive;
+    return grazes;
   }
 }

@@ -1,5 +1,5 @@
 import type { EncounterFxListener, FxFrame } from "../types";
-import { bossHealthFraction, cuesOf, isLowHealth, primaryEnemy, RateLimiter, type Cue } from "./cues";
+import { bossHealthFraction, cuesOf, GrazeRun, isLowHealth, primaryEnemy, RateLimiter, type Cue } from "./cues";
 import { barNotes, intensityOf, planOf, stepSecondsOf, type MusicNote, type MusicPlan } from "./music-theory";
 import { AUDIO_POLICY } from "./policy";
 import { StepScheduler } from "./scheduler";
@@ -80,12 +80,14 @@ export function createAudioFx(getContext: () => AudioContext | null): AudioFx {
   let musicNotes = 0;
   let cueCounts: Record<string, number> = {};
   let barCache: { bar: number; notes: MusicNote[] } | null = null;
+  const grazeRun = new GrazeRun();
   const scheduler = new StepScheduler(stepSeconds);
   const limiters: Partial<Record<Cue["kind"], RateLimiter>> = {
     detonation: new RateLimiter(policy.rate.detonationGapSeconds),
     weapon: new RateLimiter(policy.rate.weaponGapSeconds),
     volley: new RateLimiter(policy.rate.volleyGapSeconds),
     spawn: new RateLimiter(policy.rate.spawnGapSeconds),
+    graze: new RateLimiter(policy.rate.grazeGapSeconds),
     death: new RateLimiter(policy.rate.deathGapSeconds),
   };
 
@@ -126,7 +128,7 @@ export function createAudioFx(getContext: () => AudioContext | null): AudioFx {
   const playOne = (g: Graph, cue: Cue, now: number): void => {
     if (limiters[cue.kind] && !limiters[cue.kind]!.allow(now)) return;
     cueCounts[cue.kind] = (cueCounts[cue.kind] ?? 0) + 1;
-    playCue(g.sfx, g.sfxBus, cue, now);
+    playCue(g.sfx, g.sfxBus, cue.kind === "graze" ? { kind: "graze", step: grazeRun.next(now) } : cue, now);
   };
 
   const scheduleMusic = (g: Graph, frame: FxFrame, now: number): void => {
@@ -187,6 +189,7 @@ export function createAudioFx(getContext: () => AudioContext | null): AudioFx {
       musicNotes = 0;
       cueCounts = {};
       for (const limiter of Object.values(limiters)) limiter.reset();
+      grazeRun.reset();
       scheduler.restart();
       graph?.sfx.stopAll();
       graph?.music.stopAll();
