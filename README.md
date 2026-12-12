@@ -8,6 +8,8 @@ This project is heavily inspired by the idea behind [Just Dodge](https://store.s
 
 ## Current State
 
+**Challenge mode (plan V54).** A header switch opens Challenge beside the page, now called Training: three bundled playlists (Easy, Normal, Hard) of six entries each, a run that ends on death, an Easy, Normal or Hard multiplier on fire rate, damage and health, and a survive goal for encounters with nothing to kill. Every multiplier and survive time is a trainer-authored placeholder, not a ROTMG value; see [the mechanics notes](docs/mechanics.md).
+
 Two selectable encounters ship side by side, chosen from a plain radio list on Home (`?encounter=crystal-worm` or `?encounter=killer-bee-queen` links one directly; an unknown id falls back to the default). Each encounter has its own rules version, arena spawn rule and session values, and attempt history/bests never compare across them.
 
 - **Crystal Worm Swarm** (`crystal-worm-child-swarm-paladin-v4`) is the unchanged v4 encounter: proven identical to its pre-v5 behaviour by a regression test covering cadence, positions, death times and the 671-volley/30-60-120 Hz equivalence.

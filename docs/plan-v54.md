@@ -97,7 +97,7 @@ Content:
 
 - **DC-V54-29. Bundled playlists.** Playlists are JSON files in the repository, validated at load like other data. A player cannot load one at run time. (Question 25a.)
 - **DC-V54-30. Three shipped playlists.** Easy, Normal and Hard. Each has the same six entries at its own difficulty, in this order: Crystal Worm, Loom, Killer Bee Queen phase 3 only, Miasma, Patience, Celestial. (Questions 26b and 32a.)
-- **DC-V54-31. Every difficulty stays inside the existing bounds.** Each encounter at each difficulty must pass `validateEncounterConfig` and the existing projectile and collision-part bounds. A placeholder multiplier that breaks one is lowered, not the bound. (Stated with question 27 and again with question 37; no objection.)
+- **DC-V54-31. Every difficulty stays inside the existing bounds.** Each encounter at each difficulty must pass `validateEncounterConfig` and the existing projectile and collision-part bounds. A placeholder multiplier that breaks one is lowered, not the bound. **Amended (owner decision, 2026-12-12):** `easy` and `normal` stay inside the existing (baseline, i.e. the untransformed encounter's) bounds; `hard` may exceed the live-shard and collision-part ceiling. (Stated with question 27 and again with question 37; no objection.)
 
 ## Placeholder Values
 
@@ -209,41 +209,49 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 156 | Survive Goal And Difficulty Transform | pending | none |
-| 157 | Playlists And The Run Model | pending | 156 |
-| 158 | Challenge Screen | pending | 157 |
-| 159 | Challenge Acceptance And Handoff | pending | 158 |
+| 156 | Survive Goal And Difficulty Transform | complete | none |
+| 157 | Playlists And The Run Model | complete | 156 |
+| 158 | Challenge Screen | complete | 157 |
+| 159 | Challenge Acceptance And Handoff | complete | 158 |
 
 ## Phase 156: Survive Goal And Difficulty Transform
 
-Status: pending. Dependencies: none. [Phase 156 prompt](plan/phase-156.md).
+Status: complete. Dependencies: none. [Phase 156 record](plan-archive/phase-156.md).
 
-- 156.1 Survive Goal In The Simulation - pending. Dependencies: none.
-- 156.2 Difficulty Data, Validation And Version - pending. Dependencies: none.
-- 156.3 Difficulty Transform: Damage, Health And Cooldown Fire Rate - pending. Dependencies: 156.2.
-- 156.4 Difficulty Transform: Marked Attacks - pending. Dependencies: 156.3.
-- 156.5 Every Difficulty Inside The Bounds - pending. Dependencies: 156.1, 156.4.
+- 156.1 Survive Goal In The Simulation - complete. Dependencies: none.
+- 156.2 Difficulty Data, Validation And Version - complete. Dependencies: none.
+- 156.3 Difficulty Transform: Damage, Health And Cooldown Fire Rate - complete. Dependencies: 156.2.
+- 156.4 Difficulty Transform: Marked Attacks - complete. Dependencies: 156.3.
+- 156.5 Every Difficulty Inside The Bounds - complete. Dependencies: 156.1, 156.4.
+
+Outcome: a survive goal, a validated difficulty data file and a pure transform that scales damage, health, fire rate and marked attacks exist, and all eighteen encounter and difficulty combinations build and run inside their live bounds.
 
 ## Phase 157: Playlists And The Run Model
 
-Status: pending. Dependencies: 156. [Phase 157 prompt](plan/phase-157.md).
+Status: complete. Dependencies: 156. [Phase 157 record](plan-archive/phase-157.md).
 
-- 157.1 Playlist Data And Validation - pending. Dependencies: 156.2.
-- 157.2 Challenge Entry Configuration And Rules Identity - pending. Dependencies: 157.1, 156.5.
-- 157.3 Run Model - pending. Dependencies: 157.1.
-- 157.4 Best-Result Storage - pending. Dependencies: none.
+- 157.1 Playlist Data And Validation - complete. Dependencies: 156.2.
+- 157.2 Challenge Entry Configuration And Rules Identity - complete. Dependencies: 157.1, 156.5.
+- 157.3 Run Model - complete. Dependencies: 157.1.
+- 157.4 Best-Result Storage - complete. Dependencies: none.
+
+Outcome: three validated bundled playlists, a pure entry resolver with challenge identities, an in-memory run model and a best-result storage adapter exist, with no screen.
 
 ## Phase 158: Challenge Screen
 
-Status: pending. Dependencies: 157. [Phase 158 prompt](plan/phase-158.md).
+Status: complete. Dependencies: 157. [Phase 158 record](plan-archive/phase-158.md).
 
-- 158.1 Mode Switch And Playlist Screen - pending. Dependencies: 157.1, 157.4.
-- 158.2 Playing A Run - pending. Dependencies: 158.1, 157.2, 157.3.
-- 158.3 Results, Next Entry And Best Result - pending. Dependencies: 158.2.
+- 158.1 Mode Switch And Playlist Screen - complete. Dependencies: 157.1, 157.4.
+- 158.2 Playing A Run - complete. Dependencies: 158.1, 157.2, 157.3.
+- 158.3 Results, Next Entry And Best Result - complete. Dependencies: 158.2.
+
+Outcome: a Training / Challenge switch opens a playlist screen, and a run plays its entries in the existing encounter screen with a HUD line, countdown, challenge results controls and a stored best result.
 
 ## Phase 159: Challenge Acceptance And Handoff
 
-Status: pending. Dependencies: 158. [Phase 159 prompt](plan/phase-159.md).
+Status: complete. Dependencies: 158. [Phase 159 record](plan-archive/phase-159.md).
 
-- 159.1 Browser Acceptance - pending. Dependencies: 158.3.
-- 159.2 Documentation And Register Handoff - pending. Dependencies: 159.1.
+- 159.1 Browser Acceptance - complete. Dependencies: 158.3.
+- 159.2 Documentation And Register Handoff - complete. Dependencies: 159.1. No placeholder was lowered by step 156.5; every value stays as in the Placeholder Values table.
+
+Outcome: a browser spec covers the Challenge screen end to end, and the mechanics document, the deferred register and the plan index record the Challenge mode.
