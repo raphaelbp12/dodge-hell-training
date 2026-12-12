@@ -211,7 +211,7 @@ Review gates:
 | ----- | ----- | ------ | ------------ |
 | 156 | Survive Goal And Difficulty Transform | complete | none |
 | 157 | Playlists And The Run Model | complete | 156 |
-| 158 | Challenge Screen | pending | 157 |
+| 158 | Challenge Screen | complete | 157 |
 | 159 | Challenge Acceptance And Handoff | pending | 158 |
 
 ## Phase 156: Survive Goal And Difficulty Transform
@@ -237,11 +237,13 @@ Outcome: three validated bundled playlists, a pure entry resolver with challenge
 
 ## Phase 158: Challenge Screen
 
-Status: pending. Dependencies: 157. [Phase 158 prompt](plan/phase-158.md).
+Status: complete. Dependencies: 157. [Phase 158 prompt](plan/phase-158.md).
 
-- 158.1 Mode Switch And Playlist Screen - pending. Dependencies: 157.1, 157.4.
-- 158.2 Playing A Run - pending. Dependencies: 158.1, 157.2, 157.3.
-- 158.3 Results, Next Entry And Best Result - pending. Dependencies: 158.2.
+- 158.1 Mode Switch And Playlist Screen - complete. Dependencies: 157.1, 157.4.
+- 158.2 Playing A Run - complete. Dependencies: 158.1, 157.2, 157.3.
+- 158.3 Results, Next Entry And Best Result - complete. Dependencies: 158.2.
+
+Outcome: a Training / Challenge switch opens a playlist screen, and a run plays its entries in the existing encounter screen with a HUD line, countdown, challenge results controls and a stored best result.
 
 ## Phase 159: Challenge Acceptance And Handoff
 

@@ -11,6 +11,8 @@ import { ladderPhasesOf } from "./ui/phaseLadderModel";
 import { AttemptHistory } from "./storage/attempts";
 import styles from "./App.module.css";
 import { ZoomPreference } from "./storage/zoom";
+import { ChallengeBestStore } from "./storage/challenge";
+import { ChallengeScreen } from "./ui/ChallengeScreen";
 import { parseDrillFromLocation } from "./game/config/drill";
 import type { DrillSelection } from "./game/models";
 import { DiscordCard } from "./ui/DiscordCard";
@@ -29,6 +31,11 @@ import { PhaseDossier } from "./ui/PhaseDossier";
 import { readReplayFile } from "./ui/readReplayFile";
 import type { ReplayFile } from "./game/replay/replay";
 import { PhasePreview, motionAllowed } from "./ui/PhasePreview";
+
+const MODES = [
+  { id: "training", label: "Training" },
+  { id: "challenge", label: "Challenge" },
+] as const;
 
 /** The Paladin's authored equipment, matching `PALADIN_EQUIPMENT_BONUSES`. */
 const PALADIN_EQUIPMENT = [
@@ -56,6 +63,9 @@ export default function App() {
   const [historySnapshot, setHistorySnapshot] = useState(() =>
     history.snapshot(),
   );
+  const [bests] = useState(() => new ChallengeBestStore(() => window.localStorage));
+  /** React state only: no URL parameter and no stored preference (DC-V54-26). */
+  const [mode, setMode] = useState<"training" | "challenge">("training");
   const [launched, setLaunched] = useState(false);
   /** The file being played back; null for a live attempt (D-46-6). */
   const [replayFile, setReplayFile] = useState<ReplayFile | null>(null);
@@ -97,17 +107,20 @@ export default function App() {
   const rulesVersion = selectedRulesVersion(selectedConfig, drill);
   // The Mute checkbox and Debug button live in the Home header and, once an
   // attempt starts, in the session rail; one fragment keeps handlers identical.
+  const muteControl = (
+    <label className={styles.mute}>
+      <input
+        type="checkbox"
+        aria-label="Mute hit audio"
+        checked={muted}
+        onChange={(event) => setMuted(event.target.checked)}
+      />
+      Mute
+    </label>
+  );
   const sessionTools = (
     <>
-      <label className={styles.mute}>
-        <input
-          type="checkbox"
-          aria-label="Mute hit audio"
-          checked={muted}
-          onChange={(event) => setMuted(event.target.checked)}
-        />
-        Mute
-      </label>
+      {muteControl}
       {isDebugTunable && (
         <button
           ref={debugButton}
@@ -122,27 +135,56 @@ export default function App() {
       )}
     </>
   );
+  const training = mode === "training";
   return (
     <main
-      className={`${styles.shell} ${launched ? styles.session : ""}`}
+      className={`${styles.shell} ${training && launched ? styles.session : ""}`}
       data-encounter={selectedEncounterId}
     >
-      {!launched && (
+      {(!training || !launched) && (
         <header className={styles.header}>
           <span className={styles.brand}>Dodge Hell Training</span>
           <div className={styles.headerTools}>
-            <button type="button" onClick={() => setHomeControlsOpen(true)}>
-              Controls
-            </button>
-            <DiscordLink />
-            {sessionTools}
+            <div role="group" aria-label="Mode">
+              {MODES.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={mode === id}
+                  onClick={() => setMode(id)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {training && (
+              <>
+                <button type="button" onClick={() => setHomeControlsOpen(true)}>
+                  Controls
+                </button>
+                <DiscordLink />
+                {sessionTools}
+              </>
+            )}
           </div>
         </header>
       )}
       <p className={styles.keyboardNotice}>Desktop keyboard required</p>
       <div className={styles.debugLayout}>
         <div className={styles.mainContent}>
-          {launched ? (
+          {!training ? (
+            <ChallengeScreen
+              zoomPreference={zoomPreference}
+              overlaysPreference={overlaysPreference}
+              zoomStorage={zoomStorage}
+              muted={muted}
+              history={history}
+              historySnapshot={historySnapshot}
+              onHistoryChange={setHistorySnapshot}
+              bests={bests}
+              sessionTools={muteControl}
+            />
+          ) : launched ? (
             <EncounterScreen
               zoomPreference={zoomPreference}
               overlaysPreference={overlaysPreference}
