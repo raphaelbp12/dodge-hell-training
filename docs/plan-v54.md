@@ -83,6 +83,7 @@ Run rules:
 History and replays:
 
 - **DC-V54-22. Attempt history.** Each entry's attempts are saved under a challenge rules identity, separate from the baseline history, and the existing History panel shows the current entry's attempts beside the run. (Questions 21a and 29a.)
+  - Approved deviation (user decision, 2026-12-12, pull request #136): the History panel is shown on the results panel after each fight, not beside the run. A panel beside the run made the game window smaller. Attempts are saved as stated above.
 - **DC-V54-23. Challenge rules identity.** Derived from DC-V54-22 and plan V22 A12, not a new user choice: the identity is the baseline `rulesVersion`, then `-challenge-<difficulty>-d<difficultiesVersion>`, then the existing drill suffix when the entry drills. `difficultiesVersion` is an integer in the difficulty file that is raised whenever any multiplier or survive time changes, and a stored fingerprint of that file makes the test fail when one changes without the other. Raising it breaks comparison with earlier challenge attempts and is recorded as such.
 - **DC-V54-24. No challenge replays.** Replay download and replay load are hidden in Challenge. The replay format does not change in this plan; the user will change it later. (Question 22a.)
 
@@ -90,7 +91,9 @@ Screen:
 
 - **DC-V54-25. Names.** The new mode is "Challenge" and the existing page is "Training". "Playlist" stays the data term. (Question 33a.)
 - **DC-V54-26. A separate screen behind a switch.** A Training / Challenge switch in the page header opens a separate Challenge screen that lists the playlists. There is no `?playlist=` link. (Questions 23b and 34a.)
+  - Approved deviation (user decision, 2026-12-12, pull request #136): the page header, and the switch with it, is hidden while a fight is on screen, in Training and in Challenge, so the fight takes the whole window. The switch is unchanged on every other screen.
 - **DC-V54-27. HUD.** One line, for example "Entry 3 of 6, Hard", and a countdown on a survive entry. No ladder panel. (Question 24a.)
+  - Approved deviation (user decision, 2026-12-12, pull request #136): the one line alone did not tell a player what to do. The HUD now also shows a goal block: a title ("Survive 30 s", "Cut the boss to 60% health" or "Defeat the boss"), a one-line hint, and the progress toward the goal. Player-facing text says "fight" where this plan says "entry": "Fight 3 of 6, Hard", "Run over at fight 3 of 6", "Best run: 3 of 6 fights". Each playlist card states what its difficulty changes (fire rate, hit damage, enemy health and the survive time). There is still no ladder panel. The data and the code keep the word "entry".
 - **DC-V54-28. Training controls hidden.** The phase selector, the debug panel, replay download and replay load are not available during a run. (Question 35a.)
 
 Content:
