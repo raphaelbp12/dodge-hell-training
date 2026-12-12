@@ -52,7 +52,7 @@ Each video has one committed JSON file; [`queen.json`](queen.json) is the Killer
 
 ### Measuring the scale
 
-There is no command for this yet. In phase 152 the scale was the median of 171 fits of red and blue balls, made with a throwaway script. A quick estimate: a ball is 8 native pixels, which is 0.889 tile, so `pixelsPerTile` is a ball's width in video pixels divided by 0.889. Detection is sensitive to the scale, so measure several balls in different frames.
+There is no command for this yet. Measure it from the floor: the floor pattern repeats once per tile, so the peak of the 2D autocorrelation of a plain-floor rectangle (refined at 3 tiles, over frames where the camera holds still) is `pixelsPerTile`, and its direction is the grid's angle on screen. The script used on 2026-12-12 is kept, uncommitted, in `local/scripts/floor_scale.py` of the worktree it ran in. Do not fit the scale from bullet sprites: a sprite can be drawn larger than its native pixels suggest, and in phase 152 the median of 171 ball fits gave 35.1 for a floor of 33.31, so every speed read 5.4% low. `queen.json` keeps 35.1 because its detection was tuned at that value (see Known limits).
 
 ## Commands
 
