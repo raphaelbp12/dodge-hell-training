@@ -2,6 +2,7 @@ import type Phaser from "phaser";
 import type { SimulationState } from "../../simulation/simulation";
 import { pixelsPerTile } from "../presentation";
 import { animationAt, bakeScale, buildScenery, type Prim, type Scenery } from "./backdrop/layout";
+import { liteEffects } from "./quality";
 
 /** Below the floor (depth 0): static scenery, then the animated touches. */
 const stillDepth = -3;
@@ -61,6 +62,7 @@ export class Backdrop {
   /** Called once, right after the arena floor is drawn. */
   drawStatic(): void {
     this.destroy();
+    if (liteEffects()) return;
     const { config } = this.getState();
     const scenery = buildScenery(config.arena.shape, config.primaryArchetypeId);
     this.scenery = scenery;

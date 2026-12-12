@@ -5,6 +5,7 @@ import type { DetonationEvent } from "../../simulation/simulation";
 import { createAudioFx, type AudioFx } from "./audio";
 import { FrameEventTracker } from "./frame-events";
 import { createJuiceFx } from "./juice";
+import { liteEffects } from "./quality";
 import type { EncounterFxListener } from "./types";
 
 const MILLISECONDS_PER_SECOND = 1000;
@@ -40,7 +41,8 @@ export class EncounterFx {
       this.audio = createAudioFx(this.getAudioContext);
       this.audio.setMuted(this.muted);
       this.audio.setMusicEnabled(this.musicEnabled);
-      this.listeners = [createJuiceFx(this.scene, this.getHost()), this.audio];
+      const juice = liteEffects() ? [] : [createJuiceFx(this.scene, this.getHost())];
+      this.listeners = [...juice, this.audio];
     }
     return this.listeners;
   }

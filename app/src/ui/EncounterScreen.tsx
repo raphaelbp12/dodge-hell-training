@@ -27,6 +27,7 @@ import { SessionRail } from "./SessionRail";
 import { BossBar } from "./hud/BossBar";
 import { PlayerVitals } from "./hud/PlayerVitals";
 import type { LadderPhase } from "./PhaseLadder";
+import { liteEffects } from "../game/phaser/fx/quality";
 import styles from "../App.module.css";
 
 /**
@@ -282,6 +283,7 @@ export function EncounterScreen({
             tabIndex={0}
             role="region"
             aria-label="Encounter"
+            data-effects={liteEffects() ? "lite" : "full"}
             className={styles.arena}
           />
           {view.status === "running" && view.hitsTaken > 0 && (
@@ -292,7 +294,7 @@ export function EncounterScreen({
             />
           )}
           {dangerous && <div className={styles.danger} aria-hidden="true" />}
-          <div className={styles.vignette} aria-hidden="true" />
+          {!liteEffects() && <div className={styles.vignette} aria-hidden="true" />}
           {view.status !== "countdown" && !view.result && (
             <>
               <BossBar view={view} displayName={displayName} phases={phases} />
