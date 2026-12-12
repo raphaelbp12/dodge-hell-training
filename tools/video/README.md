@@ -178,7 +178,7 @@ Check each of these on a new video before trusting its results:
 
 ## Known limits
 
-- Measured bullet speeds are about 5% below the game's catalog for every sprite. The cause is not known.
+- Measured speeds in the first Queen video are 5.4% low. Its `pixelsPerTile` of 35.1 was fitted from balls, but the floor repeats every 33.31 px; multiply its speeds and distances by 1.054 to get tiles. The scale is not corrected in `queen.json` because detection was tuned at 35.1: at 33.31, phase 4 dropped from 17 to 15 of 20 found, with 5 false. The second Queen video's 58.4 px/tile was measured from the floor, so its speeds need no correction.
 - Phase 4's dense glaive waves score 17 of 20 study events; the other 3 are study tags of balls at 358.833 s that the footage does not show. The 5 glaives inside one fan merge into one band about 40 degrees wide, so their spacing is not measured. The Queen's red damage numbers are marked as red glaives, because near her they have the same colour.
 - A ball more than half covered by another scores below the limit in that frame; tracking spans short gaps.
 - A bomb trail mixed with bee wings, or faint at the end of its throw, can be missed in single frames.
