@@ -277,6 +277,20 @@ export function shardOptions(name) {
   };
 }
 
+/**
+ * Stryker's `concurrency` (test workers at once) from STRYKER_CONCURRENCY; unset
+ * keeps Stryker's default of one per CPU core minus one. Each worker grows to
+ * about 2 GB, so a small machine (the 8 GB Multica VM sets 1) runs out of memory
+ * with the default.
+ */
+export function concurrencyOption(value) {
+  if (value === undefined || value === "") return {};
+  const concurrency = Number(value);
+  if (!Number.isInteger(concurrency) || concurrency < 1)
+    throw new Error(`STRYKER_CONCURRENCY must be a positive integer, got "${value}"`);
+  return { concurrency };
+}
+
 /** @type {import("@stryker-mutator/api/core").PartialStrykerOptions} */
 export default {
   testRunner: "vitest",
@@ -320,4 +334,5 @@ export default {
   cleanTempDir: true,
   // `MUTATION_SHARD=<name>` (see MUTATION_SHARDS) narrows the run to one shard.
   ...shardOptions(process.env.MUTATION_SHARD),
+  ...concurrencyOption(process.env.STRYKER_CONCURRENCY),
 };
