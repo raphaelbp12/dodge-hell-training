@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dodge Hell Training - Living Diorama - System</title>
+<link rel="stylesheet" href="diorama.css">
+<style>
+  .h { font-size: 36px; line-height: 40px; color: var(--chalk); text-shadow: 4px 4px 0 var(--soot); }
+  .p { font-size: 24px; line-height: 24px; color: #c9c3b2; }
+  .p em { font-style: normal; color: var(--lamp); }
+  .cap { font-size: 20px; line-height: 20px; color: #a9a597; white-space: nowrap; }
+  .sw { width: calc(28 * var(--u)); }
+  .sw b { display: block; font-size: 22px; line-height: 22px; color: var(--chalk); }
+  .static { position: absolute; right: auto; top: calc(var(--y) * var(--u)); animation: none; }
+  .key.down { transform: translateY(4px); box-shadow: 0 0 0 4px var(--soot); background: #bdb7a8; }
+  .plaque { color: var(--plank-ink); }
+  .plaque .n { font-size: 45px; line-height: 44px; }
+  .plaque .prompt { color: var(--plank-ink); text-shadow: none; font-size: 30px; }
+</style>
+</head>
+<body>
+<main class="stage" aria-label="Living Diorama design system">
+  <canvas class="world" id="world" width="480" height="270" aria-hidden="true"></canvas>
+
+  <!-- Header -->
+  <h1 class="at title" style="--x:18; --y:7; margin:0; font-weight:400; font-size:80px; line-height:72px">Living Diorama</h1>
+  <div class="at" style="--x:208; --y:9; width:1040px">
+    <div class="h">Home screen design system, plan V57</div>
+    <div class="p" style="margin-top:6px">Both combined: Training and Challenge are equal destinations in one walkable night clearing. Every control is a thing in the world. Discord is the second action. One world pixel is four screen pixels; light falls off in three hard bands.</div>
+  </div>
+
+  <!-- Palette -->
+  <div class="at h" style="--x:16; --y:48">Palette</div>
+  <div class="at sw" style="--x:18;  --y:73.5"><b>Night</b><span class="cap">#0A1228</span></div>
+  <div class="at sw" style="--x:46;  --y:73.5"><b>Moss</b><span class="cap">#2E4E39</span></div>
+  <div class="at sw" style="--x:74;  --y:73.5"><b>Verdigris</b><span class="cap">#3D7B72</span></div>
+  <div class="at sw" style="--x:102; --y:73.5"><b>Slate</b><span class="cap">#5B6377</span></div>
+  <div class="at sw" style="--x:130; --y:73.5"><b>Plank</b><span class="cap">#C4935A</span></div>
+  <div class="at sw" style="--x:18;  --y:103.5"><b>Lamp</b><span class="cap">#FFC35A</span></div>
+  <div class="at sw" style="--x:46;  --y:103.5"><b>Ember</b><span class="cap">#E8792F</span></div>
+  <div class="at sw" style="--x:74;  --y:103.5"><b>Oxblood</b><span class="cap">#6B2431</span></div>
+  <div class="at sw" style="--x:102; --y:103.5"><b>Camp</b><span class="cap">#4E56B4</span></div>
+  <div class="at sw" style="--x:130; --y:103.5"><b>Chalk</b><span class="cap">#ECE3CC</span></div>
+  <div class="at cap mid" style="--x:24;  --y:139">#F2A91E</div>
+  <div class="at cap mid" style="--x:47;  --y:139">#69E8EA</div>
+  <div class="at cap mid" style="--x:70;  --y:139">#C3A6F0</div>
+  <div class="at cap mid" style="--x:93;  --y:139">#A6D45C</div>
+  <div class="at cap mid" style="--x:116; --y:139">#E3C98F</div>
+  <div class="at cap mid" style="--x:139; --y:139">#8FB2FF</div>
+  <div class="at cap" style="--x:16; --y:118.5">Door banners: one accent and one 7 x 7 emblem per fight</div>
+
+  <!-- Type -->
+  <div class="at h" style="--x:16; --y:158">Type</div>
+  <div class="at" style="--x:16; --y:170">
+    <div class="title" style="font-size:96px; line-height:76px">Dodge Hell</div>
+    <div class="cap">Jacquard 12, 96px. Title and sheet names only, gilt on oxblood cloth</div>
+    <div style="font-size:45px; line-height:48px; margin-top:12px">Challenge tower</div>
+    <div class="cap">Jersey 15, 45px. Building signs</div>
+    <div style="font-size:36px; line-height:40px; margin-top:10px">Training hall</div>
+    <div class="cap">Jersey 15, 36px. Walk prompts</div>
+    <div style="font-size:24px; line-height:24px; margin-top:10px">Killer Bee Queen, Easy, Normal, Hard</div>
+    <div class="cap">Jersey 15, 24px. Ground labels, boards, body. Hard 4px pixel shadow</div>
+  </div>
+
+  <!-- Buttons: prompts and states -->
+  <div class="at h" style="--x:172; --y:48">Prompts and states</div>
+  <div class="at" style="--x:174; --y:62">
+    <div class="prompt">Training hall <span class="key">A</span></div>
+    <div class="cap" style="margin-top:6px">Idle walk prompt</div>
+  </div>
+  <div class="at" style="--x:244; --y:62">
+    <div class="prompt"><span class="key down">D</span> Challenge tower</div>
+    <div class="cap" style="margin-top:6px">Key held: cap sinks 4px</div>
+  </div>
+  <div class="hit is-near" style="--x:184; --y:95; --w:16; --h:31"></div>
+  <div class="at mid prompt small" style="--x:228; --y:104"><span class="key">E</span> Train</div>
+  <div class="at mid cap" style="--x:196; --y:140">Near or focused: lamp frame</div>
+  <div class="at mid cap" style="--x:278; --y:131">Gate lamps: one, two, three</div>
+  <div class="at mid cap" style="--x:278; --y:136">for Easy, Normal, Hard</div>
+
+  <!-- Discord call to action -->
+  <div class="at h" style="--x:366; --y:48">Discord, the second action</div>
+  <a class="camp-banner static at" style="--x:330; --y:47" href="https://discord.gg/9eyDU3tEYE" aria-label="Join the Discord">
+    <svg viewBox="0 0 32 63" width="128" height="252" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="0" y="0" width="32" height="3" fill="#4b2f1a"/>
+      <rect x="0" y="0" width="32" height="1" fill="#8a5a34"/>
+      <rect x="5" y="3" width="2" height="2" fill="#d7a744"/>
+      <rect x="25" y="3" width="2" height="2" fill="#d7a744"/>
+      <rect x="3" y="4" width="26" height="52" fill="#4e56b4"/>
+      <rect x="4" y="56" width="24" height="2" fill="#4e56b4"/>
+      <rect x="6" y="58" width="20" height="2" fill="#4e56b4"/>
+      <rect x="9" y="60" width="14" height="2" fill="#4e56b4"/>
+      <rect x="3" y="4" width="2" height="52" fill="#7179d8"/>
+      <rect x="27" y="4" width="2" height="52" fill="#363c8a"/>
+      <rect x="5" y="7" width="22" height="1" fill="#d7a744"/>
+      <rect x="5" y="52" width="22" height="1" fill="#d7a744"/>
+      <g fill="#ece3cc">
+        <rect x="11" y="12" width="10" height="1"/>
+        <rect x="10" y="13" width="12" height="1"/>
+        <rect x="9" y="14" width="14" height="4"/>
+        <rect x="10" y="18" width="12" height="1"/>
+        <rect x="11" y="19" width="10" height="1"/>
+        <rect x="12" y="20" width="3" height="1"/>
+        <rect x="12" y="21" width="2" height="1"/>
+      </g>
+      <rect x="12" y="15" width="8" height="1" fill="#4e56b4"/>
+      <rect x="12" y="17" width="5" height="1" fill="#4e56b4"/>
+    </svg>
+    <span class="t">Discord</span>
+    <span class="s">Join the camp</span>
+  </a>
+  <div class="at p" style="--x:366; --y:60; width:396px">The banner hangs from the top edge of every screen and sways 1.4 degrees. In the world, the campfire board is the Discord spot: walk there and press <em>E</em>. Both open the invite at discord.gg/9eyDU3tEYE.</div>
+  <div class="at prompt small" style="--x:366; --y:96"><span class="key">E</span> Join the Discord</div>
+
+  <!-- Sample panel -->
+  <div class="at h" style="--x:172; --y:158">Sample panel: door plaque</div>
+  <div class="at plaque" style="--x:204; --y:180">
+    <div class="n">Crystal Worm</div>
+    <div class="p" style="color:var(--plank-ink)">Training hall, second door</div>
+    <div class="p" style="color:var(--plank-ink); margin-top:4px">Your best: 1:42 survived</div>
+  </div>
+  <div class="at plaque" style="--x:184; --y:212; display:flex; gap:28px">
+    <span class="prompt"><span class="key">E</span> Train</span>
+    <span class="prompt"><span class="key" style="width:56px">Esc</span> Step back</span>
+  </div>
+  <div class="at cap" style="--x:176; --y:240">Rises from the ground beside your door; never a floating window</div>
+
+  <!-- Preview decision -->
+  <div class="at h" style="--x:328; --y:158">Fight preview: the scrying pool</div>
+  <div class="at" style="--x:396; --y:172; width:276px">
+    <div style="font-size:32px; line-height:32px; color:var(--lamp)">Shown, in the world</div>
+    <div class="p" style="margin-top:6px">The pool in the plaza plays the pattern of the fight behind the door you face. Away from the doors it replays your last fight. No video window, no web panel.</div>
+  </div>
+  <div class="at mid carved" style="--x:362; --y:238">Facing: Crystal Worm</div>
+</main>
+<script src="world.js"></script>
+<script>paint(document.getElementById("world"), 480, 270, drawSystem);</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+/* Living Diorama tokens and in-world text. One world pixel = 4 screen pixels (--u). */
+
+@font-face {
+  font-family: "Jacquard 12";
+  src: url("fonts/jacquard-12-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: "Jersey 15";
+  src: url("fonts/jersey-15-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+
+:root {
+  --u: 4px;
+  --night: #0a1228;
+  --moss: #2e4e39;
+  --verdigris: #3d7b72;
+  --slate: #5b6377;
+  --plank: #c4935a;
+  --plank-ink: #2a190c;
+  --lamp: #ffc35a;
+  --ember: #e8792f;
+  --oxblood: #6b2431;
+  --gilt: #f2c75c;
+  --chalk: #ece3cc;
+  --soot: #06080e;
+  --camp: #4e56b4;
+  --camp-hi: #7179d8;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  background: var(--night);
+  overflow: hidden;
+}
+body {
+  font-family: "Jersey 15", monospace;
+  font-weight: 400;
+  font-synthesis: none;
+  color: var(--chalk);
+}
+b { font-weight: 400; }
+
+.stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+.world {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  image-rendering: pixelated;
+}
+
+/* Place anything on the world grid: style="--x:..; --y:.." in world pixels. */
+.at {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+}
+.mid { transform: translateX(-50%); text-align: center; }
+.end { transform: translateX(-100%); text-align: right; }
+
+/* ---- type ---- */
+.title {
+  font-family: "Jacquard 12", serif;
+  font-size: 96px;
+  line-height: 80px;
+  color: var(--gilt);
+  text-shadow: 4px 4px 0 #2b0b12;
+  white-space: nowrap;
+}
+.kicker {
+  display: block;
+  font-size: 30px;
+  line-height: 32px;
+  letter-spacing: 10px;
+  color: var(--chalk);
+  text-shadow: 4px 4px 0 #2b0b12;
+}
+.sign {
+  width: calc(84 * var(--u));
+  height: calc(22 * var(--u));
+  padding-top: 8px;
+  color: var(--plank-ink);
+}
+.sign b {
+  display: block;
+  font-size: 45px;
+  line-height: 44px;
+}
+.sign span {
+  display: block;
+  font-size: 24px;
+  line-height: 24px;
+}
+.carved {
+  font-size: 24px;
+  line-height: 21px;
+  color: var(--chalk);
+  text-shadow: 4px 4px 0 var(--soot);
+  white-space: nowrap;
+}
+.carved.big { font-size: 32px; line-height: 44px; }
+
+/* ---- interaction prompts ---- */
+.key {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 4px;
+  background: #d9d3c4;
+  color: var(--plank-ink);
+  font: 400 24px/1 "Jersey 15", monospace;
+  text-shadow: none;
+  box-shadow: inset 0 -4px 0 #8f897a, 0 0 0 4px var(--soot);
+}
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 36px;
+  line-height: 40px;
+  color: var(--chalk);
+  text-decoration: none;
+  white-space: nowrap;
+  text-shadow: 4px 4px 0 var(--soot);
+}
+.prompt.small { font-size: 26px; gap: 8px; }
+.end.prompt { justify-content: flex-end; }
+
+/* Hit areas over world sprites: invisible until hovered or focused, then a lamp-lit pixel frame. */
+.hit {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  outline: none;
+}
+.hit:hover, .hit:focus-visible, .hit.is-near {
+  box-shadow: 0 0 0 4px var(--lamp), 0 0 0 8px var(--soot);
+}
+.prompt:focus-visible {
+  outline: 4px solid var(--lamp);
+  outline-offset: 4px;
+}
+
+/* ---- notice board copy ---- */
+.board {
+  width: calc(66 * var(--u));
+  color: var(--plank-ink);
+  font-size: 24px;
+  line-height: 22px;
+  text-decoration: none;
+}
+.board b { display: block; font-size: 32px; line-height: 32px; margin-bottom: 4px; }
+.board .prompt { margin-top: 8px; color: var(--plank-ink); text-shadow: none; font-size: 26px; gap: 8px; }
+
+/* ---- floating Discord banner: hangs from the top edge, stays on screen ---- */
+.camp-banner {
+  position: fixed;
+  top: 0;
+  right: 36px;
+  width: 128px;
+  height: 252px;
+  transform-origin: 50% 0;
+  animation: sway 5s ease-in-out infinite;
+  color: var(--chalk);
+  text-decoration: none;
+  text-align: center;
+  z-index: 5;
+}
+.camp-banner svg { position: absolute; inset: 0; }
+.camp-banner .t {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 108px;
+  font-size: 32px;
+  line-height: 32px;
+  text-shadow: 4px 4px 0 #23285e;
+}
+.camp-banner .s {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 146px;
+  font-size: 24px;
+  line-height: 22px;
+  text-shadow: 4px 4px 0 #23285e;
+}
+.camp-banner:focus-visible { outline: 4px solid var(--lamp); outline-offset: 4px; }
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50% { transform: rotate(1.4deg); }
+}
+
+/* The one ambient motion besides the banner: the campfire breathes. */
+.firelight {
+  position: absolute;
+  width: 360px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 170, 70, 0.22), rgba(255, 170, 70, 0));
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%);
+  animation: breathe 2.6s steps(4) infinite;
+  pointer-events: none;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camp-banner, .firelight { animation: none; }
+}

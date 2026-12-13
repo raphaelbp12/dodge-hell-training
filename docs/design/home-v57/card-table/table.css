@@ -1,0 +1,375 @@
+/* Card Table design system: shared tokens and components for home.html and system.html. */
+
+@font-face { font-family: "Big Shoulders Display"; font-weight: 600; src: url("fonts/big-shoulders-display-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Big Shoulders Display"; font-weight: 800; src: url("fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Big Shoulders Display"; font-weight: 900; src: url("fonts/big-shoulders-display-latin-900-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 400; src: url("fonts/barlow-semi-condensed-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; src: url("fonts/barlow-semi-condensed-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; src: url("fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; src: url("fonts/barlow-semi-condensed-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  /* Table */
+  --felt-lit: #2f6e52;
+  --felt: #1c4a39;
+  --felt-shade: #0a2219;
+  --room: #040706;
+  --rail: #3b1d12;
+  --rail-lit: #6a3520;
+  /* Print and metal */
+  --brass: #d2a94f;
+  --brass-dim: rgba(210, 169, 79, 0.55);
+  --brass-deep: #8a6524;
+  /* Cards */
+  --bone: #ece3cf;
+  --bone-shade: #d3c7ab;
+  --ink: #1d1a15;
+  --window: #12161b;
+  /* Chips */
+  --chip-red: #a8262b;
+  --chip-white: #e9e4d8;
+  --chip-black: #17181a;
+  --discord: #5865f2;
+
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --text: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+
+  --ease-deal: cubic-bezier(0.18, 0.9, 0.25, 1.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+button { font: inherit; color: inherit; }
+
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--room); }
+
+body {
+  font-family: var(--text);
+  color: var(--bone);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- The table surface ---------- */
+
+.table {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 980px 620px at 50% 44%, var(--felt-lit) 0%, var(--felt) 48%, var(--felt-shade) 100%);
+}
+
+/* Felt nap: an inline SVG noise layer, blended so the lamp pool keeps its colour. */
+.felt-nap { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: overlay; opacity: 0.55; pointer-events: none; }
+
+/* The lamp's edge falloff into the dark room. */
+.table::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 1250px 760px at 50% 46%, transparent 55%, rgba(2, 5, 4, 0.78) 100%);
+  pointer-events: none;
+}
+
+/* Padded wooden rail along the player's side. */
+.rail {
+  position: absolute;
+  left: -340px;
+  right: -340px;
+  top: 1004px;
+  height: 520px;
+  border-radius: 50% 50% 0 0 / 120px 120px 0 0;
+  background:
+    linear-gradient(180deg, var(--rail-lit) 0%, var(--rail) 28%, #1d0d07 70%);
+  box-shadow:
+    0 -3px 0 var(--brass-deep),
+    0 -5px 0 rgba(0, 0, 0, 0.6),
+    0 -26px 40px rgba(0, 0, 0, 0.55);
+  z-index: 3;
+}
+
+/* Gold ink printed into the felt: rules arcs, boxes, captions. */
+.print { color: var(--brass-dim); fill: var(--brass-dim); stroke: var(--brass-dim); }
+
+/* ---------- Cards ---------- */
+
+.card {
+  --accent: var(--brass);
+  position: relative;
+  width: 228px;
+  height: 330px;
+  border-radius: 16px;
+  background:
+    linear-gradient(160deg, #f4ecda 0%, var(--bone) 45%, var(--bone-shade) 100%);
+  color: var(--ink);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 2px 2px rgba(0, 0, 0, 0.35),
+    0 18px 30px rgba(0, 0, 0, 0.45),
+    0 36px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Accent frame line, the card's colour of play. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.card .index {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  width: 30px;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 40px;
+  line-height: 0.9;
+  text-align: center;
+}
+
+.card .index i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 6px auto 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--ink) inset;
+}
+
+.card .index.flip { top: auto; left: auto; bottom: 16px; right: 18px; transform: rotate(180deg); }
+
+/* The dark art window: the encounter's emblem glows in its accent. */
+.card .art {
+  position: absolute;
+  left: 52px;
+  right: 52px;
+  top: 30px;
+  height: 168px;
+  border-radius: 62px 62px 10px 10px;
+  background:
+    radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--accent) 38%, transparent) 0%, transparent 62%),
+    var(--window);
+  box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px color-mix(in srgb, var(--accent) 50%, var(--bone));
+  display: grid;
+  place-items: center;
+}
+
+.card .art svg { width: 84px; height: 84px; color: var(--accent); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 60%, transparent)); }
+
+.card .name {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 212px;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 29px;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+}
+
+.card .name.long { font-size: 25px; top: 215px; }
+
+.card .goal {
+  position: absolute;
+  left: 50px;
+  right: 50px;
+  top: 254px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.15;
+  color: #4b4436;
+}
+
+/* Back of a card: oxblood with a woven lattice, used for the Training deck. */
+.card-back {
+  position: absolute;
+  width: 150px;
+  height: 218px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 30px, transparent 31px),
+    repeating-linear-gradient(45deg, rgba(210, 169, 79, 0.22) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(-45deg, rgba(210, 169, 79, 0.22) 0 2px, transparent 2px 14px),
+    #5a1820;
+  border: 7px solid var(--bone);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.4), 0 14px 26px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Chips ---------- */
+
+.chip {
+  --chip: var(--chip-red);
+  --spot: var(--chip-white);
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--chip) 0 44%, var(--spot) 44% 46%, var(--chip) 46% 62%, transparent 62%),
+    repeating-conic-gradient(var(--chip) 0deg 22.5deg, var(--spot) 22.5deg 45deg);
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.35),
+    0 3px 0 color-mix(in srgb, var(--chip) 55%, black),
+    0 6px 0 color-mix(in srgb, var(--chip) 40%, black),
+    0 14px 22px rgba(0, 0, 0, 0.5);
+  display: grid;
+  place-items: center;
+}
+
+.chip > span {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 30px;
+  color: var(--spot);
+}
+
+.chip.white { --chip: var(--chip-white); --spot: #3f6b5a; }
+.chip.white > span { color: #24493b; }
+.chip.black { --chip: var(--chip-black); --spot: var(--brass); }
+.chip.discord { --chip: var(--discord); --spot: #eef0ff; }
+.chip.discord svg { width: 46%; height: auto; }
+
+/* ---------- Buttons ---------- */
+
+.btn-start {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 26px;
+  padding: 22px 30px 24px 36px;
+  border: 0;
+  border-radius: 14px;
+  text-align: left;
+  text-decoration: none;
+  color: #1c160b;
+  cursor: pointer;
+  background:
+    linear-gradient(180deg, #f6d886 0%, #d9ac4a 48%, #b8872f 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 245, 210, 0.9) inset,
+    0 -3px 0 rgba(90, 60, 15, 0.5) inset,
+    0 0 0 3px #4a3410,
+    0 0 0 6px rgba(210, 169, 79, 0.35),
+    0 0 60px rgba(242, 200, 110, 0.35),
+    0 18px 30px rgba(0, 0, 0, 0.5);
+}
+
+.btn-start b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.btn-start small { display: block; margin-top: 6px; font-weight: 600; font-size: 21px; color: #4a3712; }
+
+.key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-family: var(--text);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--bone);
+  background: linear-gradient(180deg, #2a2e2c, #151816);
+  box-shadow: 0 3px 0 #050605, 0 0 0 1px rgba(236, 227, 207, 0.25) inset;
+}
+
+.btn-start .key { color: #f6e7bd; background: linear-gradient(180deg, #4a3410, #2b1e08); box-shadow: 0 3px 0 #1a1204; }
+
+/* Secondary: printed-felt outline, the language of the table, not of the dealer's gold. */
+.btn-felt {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px 12px 22px;
+  border-radius: 10px;
+  border: 2px solid var(--brass-dim);
+  background: rgba(6, 22, 16, 0.45);
+  color: var(--bone);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-felt .key { height: 34px; min-width: 38px; font-size: 15px; }
+
+/* Discord action: chip blue face with bone text. */
+.btn-discord {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 22px 12px 16px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #6b77ff, var(--discord) 60%, #4652d6);
+  box-shadow: 0 0 0 2px #232a7a, 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 10px 20px rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.btn-discord svg { width: 34px; height: auto; }
+
+/* Visible keyboard focus: a brass ring printed around the control. */
+.btn-start:focus-visible, .btn-felt:focus-visible, .btn-discord:focus-visible, .float-discord:focus-visible, .stack:focus-visible {
+  outline: 3px solid #fff1c4;
+  outline-offset: 6px;
+}
+
+/* Floating Discord chip: stays on the rail in every screen. */
+.float-discord {
+  position: fixed;
+  right: 46px;
+  bottom: 30px;
+  z-index: 20;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--bone);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.float-discord .chip { width: 104px; height: 104px; transform: rotate(-12deg); }
+
+/* Paladin token: the player's shield on a brass base. */
+.token {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 40% 35%, #f3d68c, #c39237 55%, #7d5a1d 100%);
+  box-shadow: 0 0 0 3px #3e2a0b, 0 4px 0 #5a3f12, 0 14px 22px rgba(0, 0, 0, 0.55), 0 0 30px rgba(242, 200, 110, 0.45);
+}
+
+.token svg { width: 44px; height: 50px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

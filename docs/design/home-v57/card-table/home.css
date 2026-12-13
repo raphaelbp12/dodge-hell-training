@@ -1,0 +1,206 @@
+/* Home screen layout: the Challenge table. Components live in table.css. */
+
+.felt-print { position: absolute; inset: 0; z-index: 1; }
+.felt-print .rules { font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: 0.08em; stroke: none; }
+
+.logo {
+  position: absolute;
+  left: 84px;
+  top: 52px;
+  z-index: 2;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 96px;
+  line-height: 0.82;
+  color: transparent;
+  background: linear-gradient(180deg, #fbe6a8 0%, #d8a945 55%, #9c7128 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.45));
+}
+
+.logo span { display: block; font-weight: 800; font-size: 50px; letter-spacing: 0.32em; margin-top: 10px; }
+
+/* ---------- Spread header ---------- */
+
+.spread-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46px;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.spread-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 84px;
+  line-height: 0.9;
+  color: var(--bone);
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.mini-chip {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--chip-red) 0 52%, transparent 52%),
+    repeating-conic-gradient(var(--chip-red) 0 22.5deg, var(--chip-white) 22.5deg 45deg);
+  box-shadow: 0 3px 0 #4d1013, 0 6px 10px rgba(0, 0, 0, 0.5);
+}
+
+.furthest {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 600;
+  font-size: 28px;
+  color: #f4dfa6;
+}
+
+.pips { display: flex; gap: 6px; }
+.pips i { width: 26px; height: 10px; border-radius: 5px; border: 2px solid var(--brass-dim); }
+.pips i.on { background: var(--brass); border-color: var(--brass); box-shadow: 0 0 10px rgba(242, 200, 110, 0.5); }
+
+/* ---------- The spread ---------- */
+
+.spread { list-style: none; position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 4; }
+
+.spread .card {
+  position: absolute;
+  left: calc(960px - 114px + var(--x));
+  top: calc(214px + var(--y));
+  transform: rotate(var(--r));
+  animation: deal 0.6s var(--ease-deal) calc(var(--i) * 80ms) both;
+}
+
+@keyframes deal {
+  from { transform: translate(calc(780px - var(--x)), -360px) rotate(32deg); opacity: 0; }
+  60% { opacity: 1; }
+  to { transform: rotate(var(--r)); opacity: 1; }
+}
+
+/* Fights not reached yet sit outside the lamp's pool. */
+.spread .card.ahead { filter: brightness(0.8) saturate(0.85); }
+
+/* Cleared stamp: a small brass seal with a rounded tick. */
+.seal {
+  position: absolute;
+  right: -14px;
+  top: -14px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #f3d68c, #b98a33 70%);
+  box-shadow: 0 0 0 3px #3e2a0b, 0 6px 10px rgba(0, 0, 0, 0.45);
+}
+
+.seal::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 11px;
+  width: 16px;
+  height: 9px;
+  border-left: 5px solid #3e2a0b;
+  border-bottom: 5px solid #3e2a0b;
+  border-radius: 0 0 0 3px;
+  transform: rotate(-45deg);
+}
+
+/* The player's shield rests on the furthest card reached. */
+.furthest-card { box-shadow: 0 0 0 4px rgba(242, 200, 110, 0.8), 0 0 50px rgba(242, 200, 110, 0.35), 0 18px 30px rgba(0, 0, 0, 0.45), 0 36px 60px rgba(0, 0, 0, 0.25) !important; }
+
+.token.on-card { position: absolute; left: 50%; top: -40px; margin-left: -38px; z-index: 2; }
+
+/* ---------- Betting row ---------- */
+
+.stakes {
+  position: absolute;
+  left: 220px;
+  top: 760px;
+  width: 470px;
+  height: 196px;
+  z-index: 4;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.stack {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  border: 0;
+  background: none;
+  color: var(--bone);
+  cursor: pointer;
+  opacity: 0.72;
+}
+
+.stack .chip { width: 92px; height: 92px; margin-bottom: 12px; }
+.stack .chip > span { font-size: 26px; }
+.stack b { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1; }
+.stack small { font-weight: 500; font-size: 17px; color: rgba(236, 227, 207, 0.75); }
+
+.stack.is-on { opacity: 1; transform: translateY(-10px); }
+.stack.is-on .chip {
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.35),
+    0 3px 0 #6b1418, 0 6px 0 #57090d, 0 9px 0 #6b1418, 0 12px 0 #57090d,
+    0 0 0 8px rgba(242, 200, 110, 0.35),
+    0 22px 26px rgba(0, 0, 0, 0.55);
+}
+.stack.is-on small { color: #f4dfa6; }
+
+.play {
+  position: absolute;
+  left: 960px;
+  top: 776px;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: 470px;
+}
+
+.discord-box {
+  position: absolute;
+  left: 1230px;
+  top: 760px;
+  width: 470px;
+  height: 196px;
+  z-index: 4;
+  padding: 30px 40px;
+  display: grid;
+  align-content: center;
+  gap: 18px;
+}
+
+.discord-box p { font-weight: 500; font-size: 22px; line-height: 1.3; color: rgba(236, 227, 207, 0.86); max-width: 380px; }
+.discord-box .btn-discord { justify-self: start; }
+
+/* ---------- Training corner ---------- */
+
+.training {
+  position: absolute;
+  right: 72px;
+  top: 52px;
+  z-index: 4;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.deck { position: relative; width: 164px; height: 232px; }
+.deck .card-back { left: 0; top: 0; }
+
+.training-copy { display: grid; justify-items: end; text-align: right; gap: 8px; padding-top: 18px; }
+.training-copy h2 { font-family: var(--display); font-weight: 800; font-size: 40px; line-height: 1; color: var(--bone); }
+.training-copy p { font-size: 19px; font-weight: 500; color: rgba(236, 227, 207, 0.72); max-width: 220px; line-height: 1.25; margin-bottom: 8px; }

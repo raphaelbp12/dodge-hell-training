@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dodge Hell Training - Ink Dojo system</title>
+    <link rel="stylesheet" href="ink-dojo.css" />
+    <link rel="stylesheet" href="system.css" />
+  </head>
+  <body>
+    <main class="frame sheet">
+      <!-- Drawing kit, the same definitions home.html uses. -->
+      <svg class="defs" aria-hidden="true">
+        <defs>
+          <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <filter id="brush-heavy" x="-5%" y="-20%" width="110%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.02 0.18" numOctaves="3" seed="11" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <filter id="fibre">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <filter id="dye">
+            <feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="3" seed="7" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <symbol id="enso" viewBox="0 0 150 150">
+            <path d="M113.6 29 A60 60 0 1 1 90.5 17" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" filter="url(#brush)" />
+            <path d="M118 36 A58 58 0 1 1 96 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.45" filter="url(#brush)" />
+          </symbol>
+          <symbol id="e-kbq" viewBox="0 0 64 64">
+            <g fill="none" stroke="currentColor" stroke-linecap="round">
+              <ellipse cx="14" cy="22" rx="9" ry="6" fill="currentColor" stroke="none" opacity="0.45" />
+              <ellipse cx="50" cy="22" rx="9" ry="6" fill="currentColor" stroke="none" opacity="0.45" />
+              <ellipse cx="32" cy="34" rx="13" ry="19" stroke-width="4" />
+              <path d="M21 27 H43 M19.5 35 H44.5 M22 43 H42" stroke-width="4.5" />
+            </g>
+          </symbol>
+          <symbol id="paladin" viewBox="0 0 64 64">
+            <path d="M32 6 C40 10 48 11 54 11 C54 34 46 50 32 58 C18 50 10 34 10 11 C16 11 24 10 32 6 Z" fill="currentColor" />
+            <path d="M32 20 V44 M23 29 H41" stroke="var(--shu)" stroke-width="5" stroke-linecap="round" />
+          </symbol>
+          <symbol id="chop" viewBox="0 0 100 100">
+            <g filter="url(#brush)">
+              <rect x="4" y="4" width="92" height="92" rx="9" fill="currentColor" />
+              <rect x="11" y="11" width="78" height="78" rx="5" fill="none" stroke="var(--resist)" stroke-width="2" opacity="0.85" />
+            </g>
+          </symbol>
+          <symbol id="swash" viewBox="0 0 600 120" preserveAspectRatio="none">
+            <g filter="url(#brush-heavy)" fill="currentColor">
+              <path d="M16 62 C20 30 64 18 124 16 C262 10 420 8 556 18 C588 22 598 42 592 64 C586 92 560 104 520 106 C380 112 222 112 92 108 C40 106 12 94 16 62 Z" />
+              <path d="M540 24 C566 26 584 30 598 40 L596 46 C580 38 562 34 540 32 Z" opacity="0.7" />
+              <path d="M30 98 C70 108 120 110 170 110 L170 114 C120 115 66 113 30 104 Z" opacity="0.6" />
+            </g>
+          </symbol>
+        </defs>
+      </svg>
+
+      <header class="sheet-head">
+        <h1>Ink Dojo</h1>
+        <p>Training first: the six stations lead, Challenge waits on the side wall</p>
+      </header>
+
+      <div class="col a">
+        <section>
+          <h2>Palette</h2>
+          <ul class="swatches">
+            <li class="swatch" style="background: var(--aizome)"><b>Aizome</b>#1A2742, the indigo-dyed hall</li>
+            <li class="swatch" style="background: var(--aizome-deep)"><b>Aizome deep</b>#101A2E, folds and lacquer shade</li>
+            <li class="swatch" style="background: var(--resist); color: var(--sumi)"><b>Resist</b>#D9E2E8, ink on indigo</li>
+            <li class="swatch" style="background: var(--washi); color: var(--sumi)"><b>Washi</b>#C4CED6, scroll paper</li>
+            <li class="swatch" style="background: var(--sumi)"><b>Sumi</b>#14203A, ink on paper</li>
+            <li class="swatch" style="background: var(--shu)"><b>Shu</b>#D8432C, seals and the play stroke only</li>
+          </ul>
+          <ul class="dyes">
+            <li style="--accent: #f2a91e">Killer Bee Queen</li>
+            <li style="--accent: #69e8ea">Crystal Worm</li>
+            <li style="--accent: #c3a6f0">Loom</li>
+            <li style="--accent: #a6d45c">Miasma</li>
+            <li style="--accent: #e3c98f">Patience</li>
+            <li style="--accent: #8fb2ff">Celestial</li>
+          </ul>
+          <p class="note" style="margin-top: 14px">Each station keeps its accent as a dye: a band down the scroll edge and a soft wash behind its emblem, never as text colour.</p>
+        </section>
+
+        <section>
+          <h2>Type</h2>
+          <dl class="specimen">
+            <dt>Potta One<br />title, station names, buttons</dt>
+            <dd class="s-brush">Begin training</dd>
+            <dt>Yuji Syuku<br />times, tablets, the kicker</dt>
+            <dd class="s-hand">2:14 Easy Normal Hard</dd>
+            <dt>Zen Kaku Gothic Antique<br />body, hints, Discord copy</dt>
+            <dd class="s-text">Run the whole fight, or drill one phase at a time. Sentence case, plain verbs, no labels above headings.</dd>
+          </dl>
+          <p class="note" style="margin-top: 16px">All three under the SIL Open Font License 1.1, stored in fonts/ with their licence files.</p>
+        </section>
+      </div>
+
+      <div class="col b">
+        <section>
+          <h2>Buttons</h2>
+          <div class="actions" style="width: 500px">
+            <a class="btn-play" href="#play">
+              <svg class="swash" aria-hidden="true"><use href="#swash" /></svg>
+              <span>Begin training</span>
+              <span class="key">Enter</span>
+            </a>
+          </div>
+          <p class="note" style="margin: 18px 0 22px">Primary: one vermilion brush stroke per screen. Focus adds a resist-white ring outside the stroke.</p>
+          <div class="row">
+            <ul class="tablets solo">
+              <li><a class="tablet" href="#easy">Easy</a></li>
+              <li><a class="tablet hard" href="#hard">Hard</a></li>
+            </ul>
+            <p class="note">Challenge tablets: lacquer, resist-white ink. Hard carries a vermilion edge. Keys are drawn as outlined caps.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Discord call to action</h2>
+          <div class="row">
+            <a class="float-seal static" href="https://discord.gg/9eyDU3tEYE" aria-label="Join us on Discord">
+              <svg class="chop" aria-hidden="true"><use href="#chop" /></svg>
+              <small>Join us on</small>
+              <span>Discord</span>
+            </a>
+            <p class="note">The floating seal is stamped on the top-right corner of every screen and stays there. In the bottom band, the outlined button sits directly under Begin training.</p>
+          </div>
+          <div class="actions" style="width: 520px; margin-top: 18px">
+            <a class="btn-discord" href="https://discord.gg/9eyDU3tEYE">
+              <span class="mini-seal" aria-hidden="true"><svg width="24" height="26" viewBox="0 0 64 64"><use href="#paladin" style="color: var(--resist)" /></svg></span>
+              Report a bug or share an idea on Discord
+            </a>
+          </div>
+        </section>
+
+        <section>
+          <h2>Per-fight preview: shown</h2>
+          <div class="preview-row">
+            <figure class="preview" style="margin: 0" aria-label="Ink preview sample">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <circle cx="80" cy="76" r="68" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.6" filter="url(#brush)" />
+                <g fill="currentColor" opacity="0.85">
+                  <circle cx="80.0" cy="56.0" r="3.6" /><circle cx="91.6" cy="50.0" r="3.4" /><circle cx="107.5" cy="51.2" r="3.1" /><circle cx="123.3" cy="61.9" r="2.9" /><circle cx="133.7" cy="81.6" r="2.6" /><circle cx="134.1" cy="107.3" r="2.4" />
+                  <circle cx="97.3" cy="86.0" r="3.6" /><circle cx="96.8" cy="99.1" r="3.4" /><circle cx="87.7" cy="112.2" r="3.1" /><circle cx="70.5" cy="120.5" r="2.9" /><circle cx="48.3" cy="119.7" r="2.6" /><circle cx="25.9" cy="107.3" r="2.4" />
+                  <circle cx="62.7" cy="86.0" r="3.6" /><circle cx="51.7" cy="79.0" r="3.4" /><circle cx="44.8" cy="64.6" r="3.1" /><circle cx="46.2" cy="45.6" r="2.9" /><circle cx="58.0" cy="26.7" r="2.6" /><circle cx="80.0" cy="13.5" r="2.4" />
+                </g>
+                <circle cx="80" cy="76" r="15" fill="#f2a91e" opacity="0.6" />
+                <use href="#e-kbq" x="66" y="62" width="28" height="28" />
+                <use href="#paladin" x="72" y="128" width="16" height="18" style="color: var(--sumi)" />
+              </svg>
+            </figure>
+            <p class="note">Chosen station only, as a washi tile beside its name. The live preview redrawn in ink: sumi shots, the boss as its dye wash, the Paladin shield. Reduced motion holds the first frame.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="col c">
+        <section>
+          <h2>Sample panel</h2>
+          <ol class="stations solo">
+            <li class="scroll chosen" style="--accent: #f2a91e">
+              <div class="rod"></div>
+              <div class="paper">
+                <div class="mark">
+                  <div class="wash"></div>
+                  <svg viewBox="0 0 150 150" aria-hidden="true"><use href="#enso" /><use href="#e-kbq" x="43" y="43" width="64" height="64" /></svg>
+                </div>
+                <h3 class="station-name">Killer Bee Queen</h3>
+                <span class="stroke" aria-hidden="true"></span>
+                <p class="station-best"><strong>2:14</strong>best survival</p>
+                <svg class="chosen-seal" viewBox="0 0 100 100" aria-hidden="true" style="color: var(--shu)">
+                  <use href="#chop" />
+                  <use href="#paladin" x="24" y="22" width="52" height="56" style="color: var(--resist)" />
+                </svg>
+              </div>
+              <div class="rod bottom"></div>
+            </li>
+          </ol>
+          <p class="note" style="margin-top: 18px">A station scroll. Chosen: hangs lower, lit paper, dye-coloured edge glow and the Paladin seal.</p>
+        </section>
+      </div>
+
+      <svg class="grain" aria-hidden="true">
+        <rect width="100%" height="100%" filter="url(#dye)" opacity="0.9" />
+        <rect width="100%" height="100%" filter="url(#fibre)" opacity="0.5" />
+      </svg>
+      <svg class="grain paper-fibre" aria-hidden="true"><rect width="100%" height="100%" filter="url(#fibre)" /></svg>
+    </main>
+  </body>
+</html>

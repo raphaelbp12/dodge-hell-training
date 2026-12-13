@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dodge Hell Training - Living Diorama - Home</title>
+<link rel="stylesheet" href="diorama.css">
+</head>
+<body>
+<main class="stage" aria-label="Home: walk to the training hall or the challenge tower">
+  <canvas class="world" id="world" width="480" height="270" aria-hidden="true"></canvas>
+
+  <!-- Title banner strung across the top of the clearing -->
+  <h1 class="at mid" style="--x:240; --y:8; margin:0; font-weight:400">
+    <span class="title">Dodge Hell</span>
+    <span class="kicker">Training</span>
+  </h1>
+
+  <!-- Training hall: six doors, one per fight -->
+  <div class="at mid sign" style="--x:114; --y:58"><b>Training hall</b><span>One fight, as often as you like</span></div>
+  <a class="hit" style="--x:31; --y:93; --w:16; --h:48" href="#train-killer-bee-queen" aria-label="Train: Killer Bee Queen"></a>
+  <a class="hit" style="--x:61; --y:93; --w:16; --h:48" href="#train-crystal-worm" aria-label="Train: Crystal Worm"></a>
+  <a class="hit" style="--x:91; --y:93; --w:16; --h:48" href="#train-loom" aria-label="Train: Loom"></a>
+  <a class="hit" style="--x:121; --y:93; --w:16; --h:48" href="#train-miasma" aria-label="Train: Miasma"></a>
+  <a class="hit" style="--x:151; --y:93; --w:16; --h:48" href="#train-patience" aria-label="Train: Shatters: Patience"></a>
+  <a class="hit" style="--x:181; --y:93; --w:16; --h:48" href="#train-celestial" aria-label="Train: O3: Celestial"></a>
+  <div class="at mid carved" style="--x:39; --y:130">Killer Bee<br>Queen</div>
+  <div class="at mid carved" style="--x:69; --y:130">Crystal<br>Worm</div>
+  <div class="at mid carved" style="--x:99; --y:131.5">Loom</div>
+  <div class="at mid carved" style="--x:129; --y:131.5">Miasma</div>
+  <div class="at mid carved" style="--x:159; --y:130">Shatters:<br>Patience</div>
+  <div class="at mid carved" style="--x:189; --y:130">O3:<br>Celestial</div>
+
+  <!-- Challenge tower: three gates, one per playlist -->
+  <div class="at mid sign" style="--x:366; --y:60"><b>Challenge tower</b><span>All six fights, in order</span></div>
+  <a class="hit" style="--x:314; --y:96; --w:24; --h:45" href="#challenge-easy" aria-label="Challenge: Easy"></a>
+  <a class="hit" style="--x:354; --y:96; --w:24; --h:45" href="#challenge-normal" aria-label="Challenge: Normal"></a>
+  <a class="hit" style="--x:394; --y:96; --w:24; --h:45" href="#challenge-hard" aria-label="Challenge: Hard"></a>
+  <div class="at mid carved big" style="--x:326; --y:128">Easy</div>
+  <div class="at mid carved big" style="--x:366; --y:128">Normal</div>
+  <div class="at mid carved big" style="--x:406; --y:128">Hard</div>
+
+  <!-- Scrying pool: shows the fight you last stood in -->
+  <div class="at mid carved" style="--x:240; --y:107.5">Last fight: Crystal Worm</div>
+
+  <!-- Prompts around the avatar -->
+  <a class="at end prompt" style="--x:228; --y:156" href="#training">Training hall <span class="key">A</span></a>
+  <a class="at prompt" style="--x:252; --y:156" href="#challenge"><span class="key">D</span> Challenge tower</a>
+  <a class="at mid prompt small" style="--x:240; --y:177" href="#campfire"><span class="key">S</span> Campfire</a>
+
+  <!-- Campfire and its board: the in-world Discord spot -->
+  <div class="firelight" style="left:960px; top:916px"></div>
+  <a class="at board" style="--x:266; --y:209" href="https://discord.gg/9eyDU3tEYE">
+    <b>The campfire</b>
+    Found a bug, or a cleaner way through a pattern? Say it by the fire.
+    <span class="prompt"><span class="key">E</span> Join the Discord</span>
+  </a>
+
+  <div class="at carved" style="--x:30; --y:238.5">Walk with WASD or arrows<br>E or click to enter</div>
+
+  <!-- Floating Discord banner: hangs from the top edge and stays on screen -->
+  <a class="camp-banner" href="https://discord.gg/9eyDU3tEYE" aria-label="Join the Discord">
+    <svg viewBox="0 0 32 63" width="128" height="252" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="0" y="0" width="32" height="3" fill="#4b2f1a"/>
+      <rect x="0" y="0" width="32" height="1" fill="#8a5a34"/>
+      <rect x="5" y="3" width="2" height="2" fill="#d7a744"/>
+      <rect x="25" y="3" width="2" height="2" fill="#d7a744"/>
+      <rect x="3" y="4" width="26" height="52" fill="#4e56b4"/>
+      <rect x="4" y="56" width="24" height="2" fill="#4e56b4"/>
+      <rect x="6" y="58" width="20" height="2" fill="#4e56b4"/>
+      <rect x="9" y="60" width="14" height="2" fill="#4e56b4"/>
+      <rect x="3" y="4" width="2" height="52" fill="#7179d8"/>
+      <rect x="27" y="4" width="2" height="52" fill="#363c8a"/>
+      <rect x="5" y="7" width="22" height="1" fill="#d7a744"/>
+      <rect x="5" y="52" width="22" height="1" fill="#d7a744"/>
+      <g fill="#ece3cc">
+        <rect x="11" y="12" width="10" height="1"/>
+        <rect x="10" y="13" width="12" height="1"/>
+        <rect x="9" y="14" width="14" height="4"/>
+        <rect x="10" y="18" width="12" height="1"/>
+        <rect x="11" y="19" width="10" height="1"/>
+        <rect x="12" y="20" width="3" height="1"/>
+        <rect x="12" y="21" width="2" height="1"/>
+      </g>
+      <rect x="12" y="15" width="8" height="1" fill="#4e56b4"/>
+      <rect x="12" y="17" width="5" height="1" fill="#4e56b4"/>
+    </svg>
+    <span class="t">Discord</span>
+    <span class="s">Join the camp</span>
+  </a>
+</main>
+<script src="world.js"></script>
+<script>paint(document.getElementById("world"), 480, 270, drawHome);</script>
+</body>
+</html>

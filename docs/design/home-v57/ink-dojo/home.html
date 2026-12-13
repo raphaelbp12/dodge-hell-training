@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dodge Hell Training - Ink Dojo home</title>
+    <link rel="stylesheet" href="ink-dojo.css" />
+  </head>
+  <body>
+    <main class="frame">
+      <!-- Shared drawing kit: brush filters, emblems, seals. -->
+      <svg class="defs" aria-hidden="true">
+        <defs>
+          <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <filter id="brush-heavy" x="-5%" y="-20%" width="110%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.02 0.18" numOctaves="3" seed="11" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <filter id="fibre">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <filter id="dye">
+            <feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="3" seed="7" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+
+          <symbol id="enso" viewBox="0 0 150 150">
+            <path d="M113.6 29 A60 60 0 1 1 90.5 17" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" filter="url(#brush)" />
+            <path d="M118 36 A58 58 0 1 1 96 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.45" filter="url(#brush)" />
+          </symbol>
+
+          <symbol id="e-kbq" viewBox="0 0 64 64">
+            <g fill="none" stroke="currentColor" stroke-linecap="round">
+              <ellipse cx="14" cy="22" rx="9" ry="6" fill="currentColor" stroke="none" opacity="0.45" />
+              <ellipse cx="50" cy="22" rx="9" ry="6" fill="currentColor" stroke="none" opacity="0.45" />
+              <ellipse cx="32" cy="34" rx="13" ry="19" stroke-width="4" />
+              <path d="M21 27 H43 M19.5 35 H44.5 M22 43 H42" stroke-width="4.5" />
+            </g>
+          </symbol>
+          <symbol id="e-worm" viewBox="0 0 64 64">
+            <g fill="currentColor" stroke="currentColor">
+              <circle cx="14" cy="48" r="9" stroke="none" />
+              <circle cx="28" cy="37" r="7" fill="none" stroke-width="3.5" />
+              <circle cx="40" cy="27" r="6" stroke="none" />
+              <circle cx="50" cy="18" r="4.5" fill="none" stroke-width="3" />
+              <circle cx="57" cy="10" r="3" stroke="none" />
+            </g>
+          </symbol>
+          <symbol id="e-loom" viewBox="0 0 64 64">
+            <g fill="none" stroke="currentColor" stroke-linecap="round">
+              <path d="M32 8 Q36 8 40 13 L54 28 Q58 32 54 36 L40 51 Q36 56 32 56 Q28 56 24 51 L10 36 Q6 32 10 28 L24 13 Q28 8 32 8 Z" stroke-width="3.5" />
+              <path d="M16 26 C26 31 38 21 48 26 M12 32 C24 37 40 27 52 32 M16 38 C26 43 38 33 48 38" stroke-width="2.6" opacity="0.85" />
+            </g>
+          </symbol>
+          <symbol id="e-miasma" viewBox="0 0 64 64">
+            <g fill="currentColor">
+              <circle cx="23" cy="37" r="14" opacity="0.32" />
+              <circle cx="41" cy="35" r="13" opacity="0.32" />
+              <circle cx="32" cy="22" r="11" opacity="0.32" />
+              <circle cx="32" cy="32" r="5.5" />
+            </g>
+          </symbol>
+          <symbol id="e-patience" viewBox="0 0 64 64">
+            <path d="M29 11 A21 21 0 0 0 29 53 Z" fill="currentColor" />
+            <path d="M36 14 A21 21 0 0 1 36 56 Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" />
+          </symbol>
+          <symbol id="e-celestial" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="10" fill="currentColor" />
+            <ellipse cx="32" cy="32" rx="26" ry="8" transform="rotate(-18 32 32)" fill="none" stroke="currentColor" stroke-width="3" />
+            <circle cx="10" cy="17" r="2.6" fill="currentColor" />
+            <circle cx="54" cy="48" r="2.6" fill="currentColor" />
+          </symbol>
+          <symbol id="paladin" viewBox="0 0 64 64">
+            <path d="M32 6 C40 10 48 11 54 11 C54 34 46 50 32 58 C18 50 10 34 10 11 C16 11 24 10 32 6 Z" fill="currentColor" />
+            <path d="M32 20 V44 M23 29 H41" stroke="var(--shu)" stroke-width="5" stroke-linecap="round" />
+          </symbol>
+
+          <symbol id="chop" viewBox="0 0 100 100">
+            <g filter="url(#brush)">
+              <rect x="4" y="4" width="92" height="92" rx="9" fill="currentColor" />
+              <rect x="11" y="11" width="78" height="78" rx="5" fill="none" stroke="var(--resist)" stroke-width="2" opacity="0.85" />
+            </g>
+          </symbol>
+          <symbol id="swash" viewBox="0 0 600 120" preserveAspectRatio="none">
+            <g filter="url(#brush-heavy)" fill="currentColor">
+              <path d="M16 62 C20 30 64 18 124 16 C262 10 420 8 556 18 C588 22 598 42 592 64 C586 92 560 104 520 106 C380 112 222 112 92 108 C40 106 12 94 16 62 Z" />
+              <path d="M540 24 C566 26 584 30 598 40 L596 46 C580 38 562 34 540 32 Z" opacity="0.7" />
+              <path d="M30 98 C70 108 120 110 170 110 L170 114 C120 115 66 113 30 104 Z" opacity="0.6" />
+            </g>
+          </symbol>
+        </defs>
+      </svg>
+
+      <h1 class="title">
+        <span class="title-word">Dodge Hell</span>
+        <span class="title-kicker">Training</span>
+      </h1>
+
+      <!-- The lacquered rail the six station scrolls hang from. -->
+      <svg class="rail" viewBox="0 0 1440 80" aria-hidden="true">
+        <path d="M0 14 C300 10 1100 10 1440 14 L1440 28 C1100 25 300 25 0 28 Z" fill="currentColor" filter="url(#brush)" />
+        <g fill="#2b3655">
+          <circle cx="140" cy="21" r="5" /><circle cx="372" cy="21" r="5" /><circle cx="604" cy="21" r="5" />
+          <circle cx="836" cy="21" r="5" /><circle cx="1068" cy="21" r="5" /><circle cx="1300" cy="21" r="5" />
+        </g>
+      </svg>
+
+      <ol class="stations" aria-label="Training stations">
+        <li class="scroll chosen" style="--accent: #f2a91e">
+          <div class="rod"></div>
+          <div class="paper">
+            <div class="mark">
+              <div class="wash"></div>
+              <svg viewBox="0 0 150 150" aria-hidden="true"><use href="#enso" /><use href="#e-kbq" x="43" y="43" width="64" height="64" /></svg>
+            </div>
+            <h2 class="station-name">Killer Bee Queen</h2>
+            <span class="stroke" aria-hidden="true"></span>
+            <p class="station-best"><strong>2:14</strong>best survival</p>
+            <svg class="chosen-seal" viewBox="0 0 100 100" aria-hidden="true" style="color: var(--shu)">
+              <use href="#chop" />
+              <use href="#paladin" x="24" y="22" width="52" height="56" style="color: var(--resist)" />
+            </svg>
+          </div>
+          <div class="rod bottom"></div>
+        </li>
+        <li class="scroll" style="--accent: #69e8ea">
+          <div class="rod"></div>
+          <div class="paper">
+            <div class="mark">
+              <div class="wash"></div>
+              <svg viewBox="0 0 150 150" aria-hidden="true"><use href="#enso" /><use href="#e-worm" x="43" y="43" width="64" height="64" /></svg>
+            </div>
+            <h2 class="station-name">Crystal Worm</h2>
+            <span class="stroke" aria-hidden="true"></span>
+            <p class="station-best"><strong>0:48</strong>best survival</p>
+          </div>
+          <div class="rod bottom"></div>
+        </li>
+        <li class="scroll" style="--accent: #c3a6f0">
+          <div class="rod"></div>
+          <div class="paper">
+            <div class="mark">
+              <div class="wash"></div>
+              <svg viewBox="0 0 150 150" aria-hidden="true"><use href="#enso" /><use href="#e-loom" x="43" y="43" width="64" height="64" /></svg>
+            </div>
+            <h2 class="station-name">Loom</h2>
+            <span class="stroke" aria-hidden="true"></span>
+            <p class="station-best"><strong>1:31</strong>best survival</p>
+          </div>
+          <div class="rod bottom"></div>
+        </li>
+        <li class="scroll" style="--accent: #a6d45c">
+          <div class="rod"></div>
+          <div class="paper">
+            <div class="mark">
+              <div class="wash"></div>
+              <svg viewBox="0 0 150 150" aria-hidden="true"><use href="#enso" /><use href="#e-miasma" x="43" y="43" width="64" height="64" /></svg>
+            </div>
+            <h2 class="station-name">Miasma</h2>
+            <span class="stroke" aria-hidden="true"></span>
+            <p class="station-best"><strong>Untried</strong>no run yet</p>
+          </div>
+          <div class="rod bottom"></div>
+        </li>
+        <li class="scroll" style="--accent: #e3c98f">
+          <div class="rod"></div>
+          <div class="paper">
+            <div class="mark">
+              <div class="wash"></div>
+              <svg viewBox="0 0 150 150" aria-hidden="true"><use href="#enso" /><use href="#e-patience" x="43" y="43" width="64" height="64" /></svg>
+            </div>
+            <h2 class="station-name">Shatters: Patience</h2>
+            <span class="stroke" aria-hidden="true"></span>
+            <p class="station-best"><strong>0:57</strong>best survival</p>
+          </div>
+          <div class="rod bottom"></div>
+        </li>
+        <li class="scroll" style="--accent: #8fb2ff">
+          <div class="rod"></div>
+          <div class="paper">
+            <div class="mark">
+              <div class="wash"></div>
+              <svg viewBox="0 0 150 150" aria-hidden="true"><use href="#enso" /><use href="#e-celestial" x="43" y="43" width="64" height="64" /></svg>
+            </div>
+            <h2 class="station-name">O3: Celestial</h2>
+            <span class="stroke" aria-hidden="true"></span>
+            <p class="station-best"><strong>Untried</strong>no run yet</p>
+          </div>
+          <div class="rod bottom"></div>
+        </li>
+      </ol>
+
+      <!-- Challenge: present, but a plaque on the side wall, not a station. -->
+      <section class="challenge" aria-labelledby="challenge-title">
+        <h2 id="challenge-title">Challenge</h2>
+        <p>Six stations, back to back.</p>
+        <ul class="tablets">
+          <li><a class="tablet" href="#challenge-easy">Easy</a></li>
+          <li><a class="tablet" href="#challenge-normal">Normal</a></li>
+          <li><a class="tablet hard" href="#challenge-hard">Hard</a></li>
+        </ul>
+        <ol class="order">
+          <li style="--stop: #69e8ea">Crystal Worm</li>
+          <li style="--stop: #c3a6f0">Loom</li>
+          <li style="--stop: #f2a91e">Killer Bee Queen drill</li>
+          <li style="--stop: #a6d45c">Miasma</li>
+          <li style="--stop: #e3c98f">Patience</li>
+          <li style="--stop: #8fb2ff">Celestial</li>
+        </ol>
+      </section>
+
+      <div class="band">
+        <figure class="preview" aria-label="Opening pattern of Killer Bee Queen">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <circle cx="80" cy="76" r="68" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.6" filter="url(#brush)" />
+            <g fill="currentColor" opacity="0.85">
+              <circle cx="80.0" cy="56.0" r="3.6" /><circle cx="91.6" cy="50.0" r="3.4" /><circle cx="107.5" cy="51.2" r="3.1" /><circle cx="123.3" cy="61.9" r="2.9" /><circle cx="133.7" cy="81.6" r="2.6" /><circle cx="134.1" cy="107.3" r="2.4" />
+              <circle cx="97.3" cy="86.0" r="3.6" /><circle cx="96.8" cy="99.1" r="3.4" /><circle cx="87.7" cy="112.2" r="3.1" /><circle cx="70.5" cy="120.5" r="2.9" /><circle cx="48.3" cy="119.7" r="2.6" /><circle cx="25.9" cy="107.3" r="2.4" />
+              <circle cx="62.7" cy="86.0" r="3.6" /><circle cx="51.7" cy="79.0" r="3.4" /><circle cx="44.8" cy="64.6" r="3.1" /><circle cx="46.2" cy="45.6" r="2.9" /><circle cx="58.0" cy="26.7" r="2.6" /><circle cx="80.0" cy="13.5" r="2.4" />
+            </g>
+            <circle cx="80" cy="76" r="15" fill="#f2a91e" opacity="0.6" />
+            <use href="#e-kbq" x="66" y="62" width="28" height="28" />
+            <use href="#paladin" x="72" y="128" width="16" height="18" style="color: var(--sumi)" />
+          </svg>
+        </figure>
+        <div class="chosen-text">
+          <h2>Killer Bee Queen</h2>
+          <p>Best survival 2:14. Run the whole fight, or drill one phase at a time. The sketch shows the opening pattern and moves while a station stays chosen.</p>
+        </div>
+        <div class="actions">
+          <a class="btn-play" href="#play">
+            <svg class="swash" aria-hidden="true"><use href="#swash" /></svg>
+            <span>Begin training</span>
+            <span class="key">Enter</span>
+          </a>
+          <a class="btn-discord" href="https://discord.gg/9eyDU3tEYE">
+            <span class="mini-seal" aria-hidden="true"><svg width="24" height="26" viewBox="0 0 64 64"><use href="#paladin" style="color: var(--resist)" /></svg></span>
+            Report a bug or share an idea on Discord
+          </a>
+        </div>
+      </div>
+
+      <ul class="hints" aria-label="Controls">
+        <li><span class="key">Left</span><span class="key">Right</span>choose a station</li>
+        <li><span class="key">Enter</span>begin training</li>
+        <li><span class="key">C</span>challenge</li>
+      </ul>
+
+      <!-- Floating Discord seal: stamped on the corner, always on screen. -->
+      <a class="float-seal" href="https://discord.gg/9eyDU3tEYE" aria-label="Join us on Discord">
+        <svg class="chop" aria-hidden="true"><use href="#chop" /></svg>
+        <small>Join us on</small>
+        <span>Discord</span>
+      </a>
+
+      <svg class="grain" aria-hidden="true">
+        <rect width="100%" height="100%" filter="url(#dye)" opacity="0.9" />
+        <rect width="100%" height="100%" filter="url(#fibre)" opacity="0.5" />
+      </svg>
+      <svg class="grain paper-fibre" aria-hidden="true"><rect width="100%" height="100%" filter="url(#fibre)" /></svg>
+    </main>
+  </body>
+</html>

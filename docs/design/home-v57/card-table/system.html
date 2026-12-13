@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Dodge Hell Training - Card Table system</title>
+<link rel="stylesheet" href="table.css">
+<link rel="stylesheet" href="system.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="nap" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7"/>
+      <feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.55 0"/>
+    </filter>
+    <symbol id="em-crystal-worm" viewBox="0 0 100 100">
+      <g fill="currentColor" stroke="#12161b" stroke-width="5">
+        <rect x="58" y="66" width="30" height="20" rx="10"/>
+        <rect x="44" y="50" width="32" height="22" rx="11"/>
+        <rect x="28" y="33" width="34" height="24" rx="12"/>
+        <rect x="10" y="14" width="36" height="26" rx="13"/>
+      </g>
+    </symbol>
+    <symbol id="em-loom" viewBox="0 0 100 100">
+      <g fill="currentColor">
+        <rect x="24" y="14" width="11" height="72" rx="5.5"/>
+        <rect x="45" y="14" width="11" height="72" rx="5.5"/>
+        <rect x="66" y="14" width="11" height="72" rx="5.5"/>
+      </g>
+      <g fill="currentColor" stroke="#12161b" stroke-width="4" opacity="0.92">
+        <rect x="12" y="25" width="76" height="12" rx="6"/>
+        <rect x="12" y="44" width="76" height="12" rx="6"/>
+        <rect x="12" y="63" width="76" height="12" rx="6"/>
+      </g>
+    </symbol>
+    <symbol id="em-killer-bee-queen" viewBox="0 0 100 100">
+      <polygon points="50,14 82,32 82,68 50,86 18,68 18,32" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
+      <rect x="30" y="38" width="40" height="9" rx="4.5" fill="currentColor"/>
+      <rect x="30" y="54" width="40" height="9" rx="4.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="em-miasma" viewBox="0 0 100 100">
+      <g fill="currentColor">
+        <circle cx="38" cy="56" r="22" opacity="0.45"/>
+        <circle cx="62" cy="46" r="24" opacity="0.45"/>
+        <circle cx="58" cy="68" r="17" opacity="0.45"/>
+        <circle cx="52" cy="54" r="12"/>
+      </g>
+    </symbol>
+    <symbol id="em-patience" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <circle cx="50" cy="50" r="35" stroke-width="7" stroke-dasharray="40 15"/>
+        <circle cx="50" cy="50" r="19" stroke-width="7" stroke-dasharray="22 8" transform="rotate(30 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="5" fill="currentColor"/>
+    </symbol>
+    <symbol id="em-celestial" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="15" fill="currentColor"/>
+      <ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="currentColor" stroke-width="5" transform="rotate(-22 50 50)"/>
+      <circle cx="85" cy="36" r="6" fill="currentColor"/>
+    </symbol>
+    <symbol id="paladin" viewBox="0 0 100 100">
+      <path d="M50 10 L83 21 V47 C83 68 68 82 50 90 C32 82 17 68 17 47 V21 Z" fill="#20314a" stroke="#f5e6bd" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="45.5" y="30" width="9" height="40" rx="2" fill="#f5e6bd"/>
+      <rect x="34" y="42" width="32" height="9" rx="2" fill="#f5e6bd"/>
+    </symbol>
+    <symbol id="discord" viewBox="0 0 64 48">
+      <path fill="currentColor" d="M40.575 0C39.9562 1.09866 39.4006 2.2352 38.8954 3.397C34.0967 2.67719 29.2096 2.67719 24.3982 3.397C23.9057 2.2352 23.3374 1.09866 22.7186 0C18.2104 0.770324 13.8157 2.12155 9.64839 4.02841C1.38951 16.2652 -0.845688 28.1863 0.265599 39.9432C5.10222 43.517 10.5197 46.2447 16.2909 47.9874C17.5916 46.2447 18.7407 44.3883 19.7257 42.4562C17.8568 41.7616 16.0509 40.8903 14.3208 39.88C14.7755 39.5517 15.2175 39.2107 15.6468 38.8824C25.7873 43.6559 37.5316 43.6559 47.6847 38.8824C48.1141 39.236 48.5561 39.577 49.0107 39.88C47.2806 40.9029 45.4748 41.7616 43.5931 42.4688C44.5781 44.4009 45.7273 46.2573 47.028 48C52.7991 46.2573 58.2167 43.5422 63.0533 39.9684C64.3666 26.3299 60.8055 14.5099 53.6452 4.04104C49.4905 2.13418 45.0959 0.782952 40.5876 0.0252565L40.575 0ZM21.1401 32.7072C18.0209 32.7072 15.4321 29.8785 15.4321 26.3804C15.4321 22.8824 17.9199 20.041 21.1275 20.041C24.3351 20.041 26.886 22.895 26.8354 26.3804C26.7849 29.8658 24.3224 32.7072 21.1401 32.7072ZM42.1788 32.7072C39.047 32.7072 36.4834 29.8785 36.4834 26.3804C36.4834 22.8824 38.9712 20.041 42.1788 20.041C45.3864 20.041 47.9246 22.895 47.8741 26.3804C47.8236 29.8658 45.3611 32.7072 42.1788 32.7072Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="table">
+  <svg class="felt-nap" aria-hidden="true"><rect width="100%" height="100%" filter="url(#nap)"/></svg>
+
+  <div class="sheet">
+    <header class="sheet-head">
+      <h1>Card Table</h1>
+      <p>Challenge first. Encounters are cards dealt on lit felt; a playlist is a spread played left to right; chips choose the stakes; gold ink is printed into the table, never floated over it.</p>
+    </header>
+
+    <section class="col">
+      <div>
+        <h2>Palette</h2>
+        <ul class="swatches">
+          <li><span class="flat" style="background:#2f6e52"></span><span><b>Felt, lit</b><small>#2F6E52 lamp pool</small></span></li>
+          <li><span class="flat" style="background:#0a2219"></span><span><b>Felt, shade</b><small>#0A2219 table edge</small></span></li>
+          <li><span class="flat" style="background:#3b1d12"></span><span><b>Rail</b><small>#3B1D12 padded wood</small></span></li>
+          <li><span class="flat" style="background:#d2a94f"></span><span><b>Brass</b><small>#D2A94F ink, start, tokens</small></span></li>
+          <li><span class="flat" style="background:#ece3cf"></span><span><b>Card stock</b><small>#ECE3CF faces only</small></span></li>
+          <li><span class="flat" style="background:#12161b"></span><span><b>Art window</b><small>#12161B behind emblems</small></span></li>
+          <li><span class="chip" style="--chip:#a8262b;--spot:#e9e4d8"></span><span><b>Chip red</b><small>#A8262B Normal</small></span></li>
+          <li><span class="chip" style="--chip:#17181a;--spot:#d2a94f"></span><span><b>Chip black</b><small>#17181A Hard</small></span></li>
+          <li><span class="chip" style="--chip:#e9e4d8;--spot:#3f6b5a"></span><span><b>Chip white</b><small>#E9E4D8 Easy</small></span></li>
+          <li><span class="chip" style="--chip:#5865f2;--spot:#eef0ff"></span><span><b>Discord chip</b><small>#5865F2 only for Discord</small></span></li>
+        </ul>
+        <div class="accents" aria-label="Encounter accents, used only inside a card's frame and art window">
+          <i style="background:#69E8EA">Worm</i><i style="background:#C3A6F0">Loom</i><i style="background:#F2A91E">Queen</i><i style="background:#A6D45C">Miasma</i><i style="background:#E3C98F">Patience</i><i style="background:#8FB2FF">Celestial</i>
+        </div>
+        <p class="note" style="margin-top:10px">Encounter accents live inside a card: its frame line, index pip and art window. Never on felt.</p>
+      </div>
+      <div class="decision">
+        <b>Per-fight preview: not on the table</b>
+        <p class="note">The home table shows no moving preview. Each card face carries the emblem, the name and the goal, which is all a run needs before Start. The fight preview stays in Training, behind the face-down deck, so six previews never compete with the start control.</p>
+      </div>
+    </section>
+
+    <section class="col">
+      <div>
+        <h2>Type</h2>
+        <div class="specimen"><span class="s1">Start run</span><small>Big Shoulders Display 900, 72 to 96 px: title, start, playlist name</small></div>
+        <div class="specimen"><span class="s2">Killer Bee Queen</span><small>Big Shoulders Display 800, 28 to 40 px: card names, controls</small></div>
+        <div class="specimen"><span class="s3">A death ends the run.</span><small>Big Shoulders Display 600, tracked 0.08 em: gold ink printed in the felt</small></div>
+        <div class="specimen"><span class="s4">Furthest: 3 of 6</span><small>Barlow Semi Condensed 600, 20 to 28 px: records, goals</small></div>
+        <div class="specimen"><span class="s5">Practise any fight or phase. No run at stake.</span><small>Barlow Semi Condensed 500, 17 to 22 px: body</small></div>
+      </div>
+      <div>
+        <h2>Buttons</h2>
+        <div class="btn-row">
+          <button class="btn-start" type="button"><span><b>Start run</b><small>Normal, 6 fights</small></span><span class="key">Enter</span></button>
+          <span class="state">Primary. One per screen,<br>always the brightest gold.</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn-felt" type="button">Open training <span class="key">T</span></button>
+          <button class="btn-felt is-focus" type="button">Focused <span class="key">T</span></button>        </div>
+        <p class="state" style="margin-top:12px">Secondary is printed felt with a brass outline. Focus is a cream ring offset 6 px.</p>
+      </div>
+    </section>
+
+    <section class="col">
+      <div>
+        <h2>Discord call to action</h2>
+        <div class="cta">
+          <p>Found a bug or have a suggestion? Tell us on Discord.</p>
+          <a class="btn-discord" href="https://discord.gg/9eyDU3tEYE" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 64 48"><use href="#discord"/></svg>Join the Discord</a>
+          <span class="float-sample" aria-hidden="true"><span class="chip discord"><svg viewBox="0 0 64 48" style="color:#fff"><use href="#discord"/></svg></span>Floating chip</span>
+        </div>
+        <p class="note" style="margin-top:12px">Second only to Start: a box beside it on the felt, plus a Discord chip resting on the rail at bottom right of every screen.</p>
+      </div>
+      <div>
+        <h2>Sample panel</h2>
+        <div class="sample">
+          <div class="card" style="--accent:#C3A6F0">
+            <span class="index">2<i></i></span>
+            <span class="art"><svg><use href="#em-loom"/></svg></span>
+            <span class="name">Loom</span>
+            <span class="goal">Survive 45 s</span>
+            <span class="index flip">2<i></i></span>
+          </div>
+          <div class="mini-spread">
+            <p class="note">A playlist reads as a row of six. Played cards are lit, the shield marks the furthest, the rest sit in shadow.</p>
+            <div class="row"><b>Easy</b>
+              <span class="face" style="--c:#69E8EA"><svg><use href="#em-crystal-worm"/></svg></span><span class="face" style="--c:#C3A6F0"><svg><use href="#em-loom"/></svg></span><span class="face" style="--c:#F2A91E"><svg><use href="#em-killer-bee-queen"/></svg></span><span class="face" style="--c:#A6D45C"><svg><use href="#em-miasma"/></svg></span><span class="face" style="--c:#E3C98F"><svg><use href="#em-patience"/></svg></span><span class="face" style="--c:#8FB2FF"><svg><use href="#em-celestial"/></svg></span>
+            </div>
+            <span class="t">Completed</span>
+            <div class="row"><b>Normal</b>
+              <span class="face" style="--c:#69E8EA"><svg><use href="#em-crystal-worm"/></svg></span><span class="face" style="--c:#C3A6F0"><svg><use href="#em-loom"/></svg></span><span class="face" style="--c:#F2A91E;box-shadow:0 0 0 3px #d2a94f, 0 0 14px rgba(242,200,110,.6)"><svg><use href="#paladin"/></svg></span><span class="face dim" style="--c:#A6D45C"><svg><use href="#em-miasma"/></svg></span><span class="face dim" style="--c:#E3C98F"><svg><use href="#em-patience"/></svg></span><span class="face dim" style="--c:#8FB2FF"><svg><use href="#em-celestial"/></svg></span>
+            </div>
+            <span class="t">Furthest: 3 of 6</span>
+            <div class="row"><b>Hard</b>
+              <span class="face back"></span><span class="face back"></span><span class="face back"></span><span class="face back"></span><span class="face back"></span><span class="face back"></span>
+            </div>
+            <span class="t">Not played yet: dealt face down</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="rail" aria-hidden="true"></div>
+
+  <a class="float-discord" href="https://discord.gg/9eyDU3tEYE" target="_blank" rel="noopener noreferrer" aria-label="Join our Discord to report bugs and send suggestions">
+    <span class="chip discord"><svg viewBox="0 0 64 48" style="color:#fff"><use href="#discord"/></svg></span>
+    Discord
+  </a>
+</main>
+</body>
+</html>
