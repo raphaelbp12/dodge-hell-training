@@ -94,8 +94,8 @@ describe("previewVolleysOf (plan V23 step 99.1)", () => {
   });
 
   describe("cadence volleys, exactly", () => {
-    const withCadence = (cadence: object, overrides: Partial<AttackTrack> = {}) =>
-      track({ exportsCadence: true, attack: { ...attack, cadence } as CadencedAuthoredAttack, ...overrides });
+    const withCadence = (cadence: AttackTrack["attack"]["cadence"], overrides: Partial<AttackTrack> = {}) =>
+      track({ exportsCadence: true, attack: { ...attack, cadence }, ...overrides });
     // Telegraph ends at 11.5 (+0.5 delay = 12); period (3 - 1) * 0.25 + 0.75 = 1.25.
     const burst = withCadence({
       shotsPerBurst: 3,
@@ -159,9 +159,10 @@ describe("previewVolleysOf (plan V23 step 99.1)", () => {
     });
 
     test("a cadence that cannot be previewed draws nothing", () => {
-      const probabilistic = withCadence({
+      const probabilisticCadence: object = {
         kind: "probabilistic", initialDelaySeconds: 0, attemptEverySeconds: 1, successChance: 1, shotDelaySeconds: 0.5,
-      });
+      };
+      const probabilistic = withCadence(probabilisticCadence as AttackTrack["attack"]["cadence"]);
       const choices = withCadence({
         shotsPerBurst: 1, shotIntervalSeconds: 0.1, cooldownChoicesSeconds: [1, 2], initialDelaySeconds: 0,
       });
