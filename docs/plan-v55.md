@@ -42,14 +42,14 @@ Stated as a delta against the current data. Everything not listed stays as it is
 - **D-55-2. Endless repetition.** The plan counts no waves: the cadence and the per-wave turn repeat for as long as the phase lasts. (Questions 1, 4, 6a.)
 - **D-55-3. Cadence.** 1.45 s between waves, first wave at 3.067 s, no pause between cycles. (Questions 4, 6a.)
 - **D-55-4. Queen's circle reproduced.** Radius 0.58 tile, 121 degrees per second, counter-clockwise. (Question 2b.)
-- **D-55-5. Fixed step, fixed offsets.** One steady rotation of 22.5 degrees per wave, counter-clockwise (`perBurstAdvanceDegrees: -22.5`, corrected by the owner from the first clockwise reading), for all three colours, with fixed offsets (red -22.5, yellow +45 from blue). This keeps the data structure unchanged: no new ring field, no schema or validator change. The footage's uneven turns (45, 22.5, 22.5, 45, 67.5 degrees) and red's +22.5 in waves 4-6 are not reproduced; see deferred item D79. (Questions 3, 7, 8, 9a, 10a, 11a.)
+- **D-55-5. Fixed step, fixed offsets.** One steady rotation of 22.5 degrees per wave, counter-clockwise (`perBurstAdvanceDegrees: -22.5`, corrected by the owner from the first clockwise reading), for all three colours, with fixed offsets (red -22.5, yellow +45 from blue). The ring data keeps its structure (no new ring field). Three owner-approved exceptions, approved by the owner on the issue, were added later: the study field `exportsCadence` with the matching exporter change, and the validator value `tuningSource: "footage-measured"`. The footage's uneven turns (45, 22.5, 22.5, 45, 67.5 degrees) and red's +22.5 in waves 4-6 are not reproduced; see deferred item D79. (Questions 3, 7, 8, 9a, 10a, 11a.)
 - **D-55-6. Fan shape.** 4 fans per colour, 5 glaives each, 6 degrees apart, the same for every colour. (Issue text and D73; the owner later changed 8 degrees to 6, see the phase-160 execution record.)
 - **D-55-7. Speeds unchanged.** 2.5, 4 and 6 tiles per second equal the catalog. (Issue text.)
 - **D-55-8. New rules version.** `killer-bee-queen-nest-paladin-v22`, with the rules fingerprint and the study updated in the same change (plan V22 A12). This breaks comparison with v21 runs and is recorded as such.
 
 ## Architecture
 
-No new module, data shape or capability. All changes are authored data:
+No new module or capability. The changes are authored data, plus three exceptions the owner approved on the issue: the study field `exportsCadence` (study type, validator and exporter), and the `footage-measured` tuning source in the validator. The authored data:
 
 - `app/src/game/data/enemies/killer-bee-queen.json`: phase 4's movement and its three attacks (cadence in place of marks, `armPattern`, step, offset, source text).
 - `app/src/game/data/encounter.json` and `app/src/game/config/rules-fingerprint.json`: the rules version and fingerprint.

@@ -52,6 +52,14 @@ describe("tracksFromMonsterFile and emptyStudy", () => {
     expect(tracks.every((track) => track.marks.length === 0 && track.attack.cadence !== undefined)).toBe(true);
   });
 
+  test("a track built from a cadence-only shipped attack exports its cadence; a marked attack does not", () => {
+    const tracks = tracksFromMonsterFile(rawFile);
+    const glaive = tracks.find((track) => track.id === "blue-glaive-spread-ring")!;
+    expect(glaive.exportsCadence).toBe(true);
+    const marked = tracks.find((track) => track.id === "machine-gun")!;
+    expect(marked.exportsCadence).toBeUndefined();
+  });
+
   test("emptyStudy has no boundaries, spans or marks and validates", () => {
     const study = emptyStudy({ encounterId: QUEEN, archetypeId: QUEEN, provenance, recordedAt, rawFile });
     expect(study.boundaries).toEqual([]);

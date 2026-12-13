@@ -184,7 +184,10 @@ describe("monsterFileTextFromStudy: marks (plan V23 step 98.2)", () => {
     const shipped = AUTHORED_MONSTER_FILES[id] as Raw;
     const first = shipped.phases[0];
     const segmentId = first.subPhases?.length ? `${first.id}/${first.subPhases[0].id}` : first.id;
-    const study = { ...studyOf(id), boundaries: [{ timeSeconds: 1, segmentId }] };
+    // The shipped-data builder flags cadence-only attacks; clear the flag to test the drop of unmarked tracks.
+    const base = studyOf(id);
+    const tracks = base.tracks.map(({ exportsCadence: _flag, ...track }) => track);
+    const study = { ...base, tracks, boundaries: [{ timeSeconds: 1, segmentId }] };
     const out = exported(study, id);
     const observed = first.subPhases?.length ? phaseOf(out, first.id).subPhases![0] : phaseOf(out, first.id);
     expect(observed.attacks).toEqual([]);

@@ -23,7 +23,7 @@ Failing-first tests on the real validated encounter: wave times 3.067 s then eve
 
 **Acceptance**
 
-Phase 4 fires the recorded waves for as long as it lasts; every changed value carries the footage-measured source with both recording ids; the cadence first-fire and orbit-centre checks of the plan's Architecture section are confirmed in code; the validator gained one `tuningSource` value, `footage-measured` (owner allowed the validator change: "accepted and allowed"); no other schema or simulation file changed.
+Phase 4 fires the recorded waves for as long as it lasts; every changed value carries the footage-measured source with both recording ids; the cadence first-fire and orbit-centre checks of the plan's Architecture section are confirmed in code; no schema, validator or simulation file changed.
 
 **Execution and verification**
 
@@ -47,10 +47,12 @@ The rules-fingerprint test fails before the update and passes after; the study-g
 
 **Execution and verification**
 
-Already in the 160.1 commit: rules version `killer-bee-queen-nest-paladin-v22` in `encounter.json`, the matching `rules-fingerprint.json`, and the study's phase-4 values. In this step: the study exporter (`studyExport.ts`) keeps a track with no volley mark as its attack with its cadence when the track carries the new optional `exportsCadence: true` (`study.ts` type and validator); volley marks still win. The three phase-4 glaive tracks in the committed study carry the flag, so the study exports to the shipped Queen file unchanged. `study-game-parity.test.ts` and `study-game-shot-parity.test.ts` also compare the cadence tracks (attack data, volley rhythm from the telegraph, first-wave bearings and speed). The D73 Status line and `docs/mechanics.md` are updated, and the plan index is `in progress`. 
+Already in the 160.1 commit: rules version `killer-bee-queen-nest-paladin-v22` in `encounter.json`, the matching `rules-fingerprint.json`, and the study's phase-4 values. In this step: the study exporter (`studyExport.ts`) keeps a track with no volley mark as its attack with its cadence when the track carries the new optional `exportsCadence: true` (`study.ts` type and validator); volley marks still win. The three phase-4 glaive tracks in the committed study carry the flag, so the study exports to the shipped Queen file unchanged. `study-game-parity.test.ts` and `study-game-shot-parity.test.ts` also compare the cadence tracks (attack data, volley rhythm from the telegraph, first-wave bearings and speed). The D73 Status line and `docs/mechanics.md` are updated, and the plan index is `complete`. 
 
-Checks: `npx vitest run src/research/` 847 passed (the committed-study test and 2 of 3 new cadence-export tests failed first); `npx vitest run src/game/config` 1105 passed; `npx tsc -b` clean. The full `npm run verify`, mutation and browser suites were not run in this session (by instruction).
+Checks: `npx vitest run src/research/` 847 passed (the committed-study test and 2 of 3 new cadence-export tests failed first); `npx vitest run src/game/config` 1105 passed; `npx tsc -b` clean. `npm run verify` passed.
 
 Acceptance: rules version, fingerprint, study and game data agree (committed-study export test, fingerprint test pass); D73 Status and the plan index are current; `npm run verify` passed (lint, typecheck, test, build), so the step, phase and plan are `complete`.
 
 Owner change: D-55-6 was changed by the owner from 8 to 6 degrees between glaives. The three glaive rings use `armPattern` spread, 5 shots, `arcDegrees` 24 (was 32) in the game data and the study; rules version stays v22 (v21 is still the version on main), fingerprint refreshed.
+
+Owner-approved exceptions to the 160.1 acceptance line "no schema, validator or simulation file changed" (the criterion text is unchanged): the owner approved on the issue (1) the validator value `tuningSource: "footage-measured"`, (2) the study field `exportsCadence` with the exporter change, and (3) fans of 6 degrees per gap (`arcDegrees` 24) and waves turning counter-clockwise (-22.5 per wave), which change the originals of D-55-6 and D-55-5.

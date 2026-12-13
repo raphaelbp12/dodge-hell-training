@@ -180,6 +180,43 @@ export function withMeasuredBomb(projectile: ProjectileSpec, track: AttackTrack)
 }
 
 /**
+ * A cadence track (step 160.2) fires like the game: from each window's
+ * telegraph end plus the initial delay, `shotsPerBurst` volleys
+ * `shotIntervalSeconds` apart, then the cooldown; a window's last volley is
+ * before its end. Only a fixed cadence is previewed.
+ */
+function cadenceVolleysOf(
+  track: AttackTrack,
+  windows: readonly SegmentWindow[],
+  timeSeconds: number,
+  lifetimeSeconds: number,
+): readonly Readonly<{ volley: DraftVolley; epochSeconds: number }>[] {
+  const cadence = track.attack.cadence;
+  if (!("shotsPerBurst" in cadence) || cadence.cooldownAfterLastShotSeconds === undefined) return [];
+  const { shotsPerBurst, shotIntervalSeconds, cooldownAfterLastShotSeconds, initialDelaySeconds } = cadence;
+  const period = (shotsPerBurst - 1) * shotIntervalSeconds + cooldownAfterLastShotSeconds;
+  if (!(period > 0)) return [];
+  const segmentWindowsOfTrack = windowsForTrack(windows, track.location);
+  const volleys: { volley: DraftVolley; epochSeconds: number }[] = [];
+  for (const window of trackWindowsOf(track, windows)) {
+    if (window.startSeconds > timeSeconds) continue;
+    const first = window.epochSeconds + initialDelaySeconds;
+    const lastBurst = Math.floor((Math.min(timeSeconds, window.endSeconds) - first) / period);
+    for (let burst = Math.max(0, Math.ceil((timeSeconds - lifetimeSeconds - first) / period) - 1); burst <= lastBurst; burst++)
+      for (let shot = 0; shot < shotsPerBurst; shot++) {
+        const volleySeconds = first + burst * period + shot * shotIntervalSeconds;
+        if (volleySeconds > timeSeconds || volleySeconds < timeSeconds - lifetimeSeconds || volleySeconds >= window.endSeconds)
+          continue;
+        volleys.push({
+          volley: { timeSeconds: volleySeconds, burstIndex: burst, volleyIndex: shot },
+          epochSeconds: (windowAt(segmentWindowsOfTrack, volleySeconds) ?? window).epochSeconds,
+        });
+      }
+  }
+  return volleys;
+}
+
+/**
  * Plan V23 Q04, Q17: each window of the track replays the volleys
  * `markedVolleysBetween` gives for the track's exported marks, from the
  * window's start, while still drawn and before the window's end. Each volley's
@@ -192,7 +229,7 @@ export function previewVolleysOf(
   lifetimeSeconds: number,
 ): readonly Readonly<{ volley: DraftVolley; epochSeconds: number }>[] {
   const marks = trackMarksOf(track, windows);
-  if (marks === null) return [];
+  if (marks === null) return track.exportsCadence ? cadenceVolleysOf(track, windows, timeSeconds, lifetimeSeconds) : [];
   const segmentWindowsOfTrack = windowsForTrack(windows, track.location);
   return trackWindowsOf(track, windows)
     .filter((window) => window.startSeconds <= timeSeconds)

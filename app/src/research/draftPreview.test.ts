@@ -86,6 +86,17 @@ describe("projectilesOfVolley: scatter", () => {
 describe("previewVolleysOf (plan V23 step 99.1)", () => {
   const windows = [window(10, 20), window(30, 40)];
 
+  test("a cadence track draws its volleys from the telegraph end, one per cooldown", () => {
+    const cadence = track({ exportsCadence: true });
+    // The window's telegraph ends at 11; one shot per burst, a 0.5 s cooldown.
+    expect(timesOf(previewVolleysOf(cadence, windows, 12.6, 100))).toEqual([11, 11.5, 12, 12.5]);
+    expect(timesOf(previewVolleysOf(cadence, windows, 31.2, 100)).slice(-2)).toEqual([19.5, 31]);
+  });
+
+  test("a track with neither marks nor exportsCadence draws nothing", () => {
+    expect(previewVolleysOf(track(), windows, 15, 100)).toEqual([]);
+  });
+
   test("a marked track draws its marks in its first window and the same offsets in a later window (Q04)", () => {
     const marked = track({ marks: volleys(12, 12.5, 15, 35.2) });
     expect(timesOf(previewVolleysOf(marked, windows, 39, 100))).toEqual([12, 12.5, 15, 32, 32.5, 35]);

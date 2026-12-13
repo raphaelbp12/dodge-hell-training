@@ -393,6 +393,8 @@ function tracksOfLists(
       location,
       attack: cadencedAttack(attack),
       marks: [],
+      // A cadence-only attack (no marks in the file) keeps firing by its cadence on export.
+      ...(attack.marks === undefined ? { exportsCadence: true as const } : {}),
     })),
   );
 }

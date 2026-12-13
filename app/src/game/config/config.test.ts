@@ -39,6 +39,7 @@ import {
   type EnemyArchetype,
 } from "./encounter";
 import { loadOutline } from "./data";
+import fingerprint from "./rules-fingerprint.json";
 import { advanceSimulation, createSimulation } from "../simulation/simulation";
 
 /**
@@ -971,7 +972,7 @@ test("the Killer Bee Queen is the default selection and spawns exactly one enemy
   const queenConfig = encounterConfigOf("killer-bee-queen");
   expect(queenConfig.spawns.maxConcurrent).toBe(1);
   expect(queenConfig.spawns.everySeconds).toBeNull();
-  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v22");
+  expect(queenConfig.rulesVersion).toBe(fingerprint["killer-bee-queen"].rulesVersion);
   const state = createSimulation(queenConfig, 1);
   expect(state.enemies).toHaveLength(1);
   const idle = { north: false, south: false, east: false, west: false };
@@ -987,7 +988,7 @@ test("the Killer Bee Queen is the default selection and spawns exactly one enemy
 // from the new rules version's best.
 test("older Killer Bee Queen attempt records are retained but excluded from the v13 best", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
-  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v22");
+  expect(queenConfig.rulesVersion).toBe(fingerprint["killer-bee-queen"].rulesVersion);
   const records = [
     {
       id: "a",
