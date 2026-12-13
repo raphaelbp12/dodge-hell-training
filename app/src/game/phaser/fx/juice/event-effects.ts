@@ -30,6 +30,8 @@ export class EventEffects {
   private lastPlayer: Vector2 | null = null;
   private lastBoss: Vector2 | null = null;
   private confettiSecondsLeft = 0;
+  /** Confetti pieces due but not yet emitted, kept fractional. */
+  private confettiOwed = 0;
   private confettiSources: Vector2[] = [];
 
   private readonly over: ParticleField;
@@ -55,6 +57,7 @@ export class EventEffects {
     this.lastPlayer = null;
     this.lastBoss = null;
     this.confettiSecondsLeft = 0;
+    this.confettiOwed = 0;
     this.confettiSources = [];
   }
 
@@ -108,6 +111,7 @@ export class EventEffects {
     if (derived.ended?.outcome === "death") this.playerDeath(player);
     if (derived.ended?.outcome === "cleared") {
       this.confettiSecondsLeft = CONFETTI_SECONDS;
+      this.confettiOwed = 0;
       this.confettiSources = [{ ...player }];
       if (this.lastBoss) this.confettiSources.push(this.lastBoss);
     }
@@ -144,9 +148,10 @@ export class EventEffects {
   private confetti(dt: number): void {
     if (this.confettiSecondsLeft <= 0) return;
     this.confettiSecondsLeft -= dt;
-    const perSource = Math.round(
-      (CONFETTI_PER_SECOND * dt * this.scale(1)) / this.confettiSources.length,
-    );
+    // Carry the fraction between frames, so the rate does not depend on the display's frame rate.
+    this.confettiOwed += CONFETTI_PER_SECOND * dt * this.scale(1);
+    const perSource = Math.floor(this.confettiOwed / this.confettiSources.length);
+    this.confettiOwed -= perSource * this.confettiSources.length;
     for (const source of this.confettiSources)
       this.over.burst(
         this.spec(source, perSource, 2, 7, juicePalette.confetti, 1.4, 0.09, 1.6),

@@ -16,7 +16,7 @@ test("the first frame is a baseline and later frames report only what changed", 
   const state = createSimulation(encounterConfigOf("killer-bee-queen"), 1);
   state.debugSettings = { ...state.debugSettings, godMode: true };
   const tracker = new FrameEventTracker();
-  const first = tracker.step(state, "home", 3, null);
+  const first = tracker.step(state, "countdown", 3, null);
   expect(first).toEqual({
     countdownTick: 3,
     started: false,
@@ -27,8 +27,8 @@ test("the first frame is a baseline and later frames report only what changed", 
     grazes: [],
     ended: null,
   });
-  expect(tracker.step(state, "home", 2.5, null).countdownTick).toBeNull();
-  expect(tracker.step(state, "home", 2, null).countdownTick).toBe(2);
+  expect(tracker.step(state, "countdown", 2.5, null).countdownTick).toBeNull();
+  expect(tracker.step(state, "countdown", 2, null).countdownTick).toBe(2);
   expect(tracker.step(state, "playing", 0, null)).toMatchObject({
     countdownTick: null,
     started: true,
@@ -61,7 +61,7 @@ test("the first frame is a baseline and later frames report only what changed", 
   expect(tracker.step(state, "ended", 0, result).ended).toBeNull();
 
   tracker.reset();
-  expect(tracker.step(state, "home", 3, null)).toMatchObject({
+  expect(tracker.step(state, "countdown", 3, null)).toMatchObject({
     countdownTick: 3,
     enemiesSpawned: [],
     shotsFired: 0,
@@ -69,38 +69,71 @@ test("the first frame is a baseline and later frames report only what changed", 
   });
 });
 
-test("a shard grazes once, only in play, never after a hit, capped per frame", () => {
+test("a shard grazes once, when it leaves the radius or expires there, only in play, never when it hits, capped per frame", () => {
   const state = createSimulation(encounterConfigOf("killer-bee-queen"), 1);
   state.debugSettings = { ...state.debugSettings, godMode: true };
-  for (let step = 0; step < 600 && state.shards.length < 6; step++)
+  const needed = 3 + MAX_GRAZES_PER_FRAME + 1;
+  for (let step = 0; step < 1200 && state.shards.length < needed; step++)
     advanceSimulation(state, state.config.simulation.fixedStepSeconds, idle);
-  expect(state.shards.length).toBeGreaterThanOrEqual(6);
-  const [a, b, ...rest] = state.shards;
+  expect(state.shards.length).toBeGreaterThanOrEqual(needed);
+  const [a, b, c, ...rest] = state.shards;
   const park = (shard: typeof a, dx: number) => {
     shard!.positionTiles = { x: state.player.positionTiles.x + dx, y: state.player.positionTiles.y };
+    return shard!.positionTiles;
   };
+  const near = GRAZE_RADIUS_TILES - 0.1;
   const far = GRAZE_RADIUS_TILES + 5;
+  const grazes = (phase: "countdown" | "playing" = "playing") =>
+    tracker.step(state, phase, 0, null).grazes;
   for (const shard of state.shards) park(shard, far);
   const tracker = new FrameEventTracker();
-  expect(tracker.step(state, "playing", 0, null).grazes).toEqual([]);
-  park(a, GRAZE_RADIUS_TILES - 0.1);
-  expect(tracker.step(state, "home", 0, null).grazes).toEqual([]);
-  const first = tracker.step(state, "playing", 0, null).grazes;
-  expect(first).toEqual([a!.positionTiles]);
-  expect(tracker.step(state, "playing", 0, null).grazes).toEqual([]);
+  expect(grazes()).toEqual([]); // baseline
+
+  park(a, near);
+  expect(grazes("countdown")).toEqual([]);
   park(a, far);
-  park(a, GRAZE_RADIUS_TILES - 0.1);
-  expect(tracker.step(state, "playing", 0, null).grazes).toEqual([]); // once per shard id
+  expect(grazes("countdown")).toEqual([]); // a pass outside play is never a graze
+  park(a, near);
+  expect(grazes()).toEqual([]); // inside: it may still hit
+  const passed = park(a, near - 0.05);
+  expect(grazes()).toEqual([]);
+  park(a, far);
+  expect(grazes()).toEqual([passed]); // left the radius: the last position inside
+  park(a, near);
+  expect(grazes()).toEqual([]);
+  expect(grazes()).toEqual([]);
+  park(a, far);
+  expect(grazes()).toEqual([]); // once per shard id, however long it lingers inside
+
+  park(b, near);
+  expect(grazes()).toEqual([]);
   b!.hasHitPlayer = true;
   park(b, 0.1);
-  expect(tracker.step(state, "playing", 0, null).grazes).toEqual([]);
-  for (const shard of rest) park(shard, 0.2);
-  expect(tracker.step(state, "playing", 0, null).grazes.length).toBeLessThanOrEqual(
-    MAX_GRAZES_PER_FRAME,
-  );
+  expect(grazes()).toEqual([]);
+  park(b, far);
+  expect(grazes()).toEqual([]); // a hit is never a graze
+
+  const expiredAt = park(c, near);
+  expect(grazes()).toEqual([]);
+  const cIndex = state.shards.indexOf(c!);
+  state.shards.splice(cIndex, 1);
+  expect(grazes("countdown")).toEqual([]); // expired outside play
+  state.shards.splice(cIndex, 0, c!);
+  expect(grazes()).toEqual([]);
+  state.shards.splice(cIndex, 1);
+  expect(grazes()).toEqual([expiredAt]); // expired inside without hitting
+
+  for (const shard of rest) park(shard, near);
+  expect(grazes()).toEqual([]);
+  for (const shard of rest) park(shard, far);
+  expect(grazes()).toHaveLength(MAX_GRAZES_PER_FRAME);
+
   tracker.reset();
-  expect(tracker.step(state, "playing", 0, null).grazes).toEqual([]); // baseline
-  expect(tracker.step(state, "playing", 0, null).grazes).toContainEqual(a!.positionTiles);
+  park(a, near);
+  expect(grazes()).toEqual([]); // baseline
+  expect(grazes()).toEqual([]);
+  park(a, far);
+  expect(grazes()).toHaveLength(1); // a reset forgets which shards grazed
 });
 
 function baselineTracker() {
@@ -134,23 +167,23 @@ test("only the primary enemy's phase drives a phase change", () => {
   expect(tracker.step(state, "playing", 0, null).phaseChange).toBeNull();
 });
 
-test("the countdown ticks only at home, never for zero, and not again for the same second", () => {
+test("the countdown ticks only in the countdown, never for zero, and not again for the same second", () => {
   const state = createSimulation(encounterConfigOf("killer-bee-queen"), 1);
   const zero = new FrameEventTracker();
-  expect(zero.step(state, "home", 0, null).countdownTick).toBeNull();
+  expect(zero.step(state, "countdown", 0, null).countdownTick).toBeNull();
   const tracker = new FrameEventTracker();
   expect(tracker.step(state, "playing", 2, null).countdownTick).toBeNull();
-  expect(tracker.step(state, "home", 2, null).countdownTick).toBe(2);
-  expect(tracker.step(state, "home", 1.5, null).countdownTick).toBeNull();
+  expect(tracker.step(state, "countdown", 2, null).countdownTick).toBe(2);
+  expect(tracker.step(state, "countdown", 1.5, null).countdownTick).toBeNull();
 });
 
-test("started fires once, on the home to playing change only", () => {
+test("started fires once, on the countdown to playing change only", () => {
   const state = createSimulation(encounterConfigOf("killer-bee-queen"), 1);
   const tracker = new FrameEventTracker();
-  const started = (phase: "home" | "playing") => tracker.step(state, phase, 1, null).started;
+  const started = (phase: "countdown" | "playing") => tracker.step(state, phase, 1, null).started;
   expect([started("playing"), started("playing")]).toEqual([false, false]);
   tracker.reset();
-  expect([started("home"), started("home"), started("playing"), started("playing")]).toEqual([
+  expect([started("countdown"), started("countdown"), started("playing"), started("playing")]).toEqual([
     false,
     false,
     true,
@@ -178,5 +211,7 @@ test("a shard exactly at the graze radius grazes", () => {
   shard!.hasHitPlayer = false;
   shard!.positionTiles = { x: GRAZE_RADIUS_TILES, y: 0 };
   tracker.step(state, "playing", 0, null);
+  tracker.step(state, "playing", 0, null);
+  shard!.positionTiles = { x: GRAZE_RADIUS_TILES + 1, y: 0 };
   expect(tracker.step(state, "playing", 0, null).grazes).toHaveLength(1);
 });

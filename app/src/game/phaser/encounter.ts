@@ -391,14 +391,10 @@ class EncounterScene extends Phaser.Scene {
   }
 
   retry(): void {
-    if (
-      this.disposed ||
-      this.controlsOpen ||
-      document.hidden ||
-      !this.session.retry()
-    )
-      return;
+    if (this.disposed || this.controlsOpen || document.hidden || !this.session.retry()) return;
     this.resetAttemptCleanup();
+    // Retry from the pause menu starts a running attempt without resume(), so unpause the fx here.
+    this.fx.setPaused(false);
     this.host.focus({ preventScroll: true });
     this.drawEntities();
     this.centerCamera();
