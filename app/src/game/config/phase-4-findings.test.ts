@@ -31,7 +31,7 @@ test("each ring fires on one 1.45 s cadence with no marks and no wave count", ()
       cooldownAfterLastShotSeconds: 1.45,
       initialDelaySeconds: 0,
     });
-    expect(attack.tuningSource).toBe("video-observation");
+    expect(attack.tuningSource).toBe("footage-measured");
   }
 });
 

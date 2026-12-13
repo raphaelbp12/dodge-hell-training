@@ -1283,7 +1283,7 @@
         {
           "id": "yellow-glaive-spread-ring",
           "projectile": "yellow-glaive-v1",
-          "tuningSource": "video-observation",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 4,
@@ -1307,7 +1307,7 @@
         {
           "id": "red-glaive-spread-ring",
           "projectile": "red-glaive-v2",
-          "tuningSource": "video-observation",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 4,
@@ -1331,7 +1331,7 @@
         {
           "id": "blue-glaive-spread-ring",
           "projectile": "blue-glaive-v1",
-          "tuningSource": "video-observation",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 4,
