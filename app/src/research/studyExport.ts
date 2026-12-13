@@ -98,13 +98,14 @@ export function bombVariantOf(
 }
 
 /** Q10: the track's attack with `cadence` replaced by its marks, and its measured variant. */
-function exportedAttack(track: AttackTrack, marks: AttackMarks): unknown {
+function exportedAttack(track: AttackTrack, marks: AttackMarks | null): unknown {
   const variant = bombVariantOf(track);
-  const { cadence: _cadence, ...attack } = structuredClone(track.attack);
+  const { cadence, ...attack } = structuredClone(track.attack);
   return {
     ...attack,
     ...(variant ? { projectile: variant.id } : {}),
-    marks: structuredClone(marks),
+    // Plan V55 step 160.2: a track with no marks fires by its cadence.
+    ...(marks === null ? { cadence } : { marks: structuredClone(marks) }),
   };
 }
 
@@ -200,14 +201,14 @@ export function studyWindowsOfFile(study: StudyV6, rawFile: unknown): readonly S
   );
 }
 
-/** Q02, Q16: the tracks export keeps, each with its marks, in study order. */
+/** Q02, Q16: the tracks export keeps, each with its marks (null for a cadence track, step 160.2), in study order. */
 export function exportedTracksOf(
   study: StudyV6,
   windows: readonly SegmentWindow[],
-): readonly Readonly<{ track: AttackTrack; marks: AttackMarks }>[] {
+): readonly Readonly<{ track: AttackTrack; marks: AttackMarks | null }>[] {
   return study.tracks.flatMap((track) => {
     const marks = trackMarksOf(track, windows);
-    return marks === null ? [] : [{ track, marks }];
+    return marks === null && !track.exportsCadence ? [] : [{ track, marks }];
   });
 }
 

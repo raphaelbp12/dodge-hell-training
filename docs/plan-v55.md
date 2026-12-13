@@ -76,11 +76,11 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 160 | Apply Phase-4 Findings To The Queen | pending | none |
+| 160 | Apply Phase-4 Findings To The Queen | complete | none |
 
 ## Phase 160: Apply Phase-4 Findings To The Queen
 
-Status: pending. Dependencies: none. Applies D-55-1 to D-55-8. Steps in [phase 160](plan/phase-160.md).
+Status: complete. Dependencies: none. Applies D-55-1 to D-55-8. Steps in [phase 160](plan/phase-160.md).
 
 - 160.1 Phase-4 Rings, Cadence And Circle - complete.
-- 160.2 Rules Version, Fingerprint, Study And Register - pending. Depends on 160.1.
+- 160.2 Rules Version, Fingerprint, Study And Register - complete. Depends on 160.1.

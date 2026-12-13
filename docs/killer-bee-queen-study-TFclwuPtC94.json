@@ -1743,6 +1743,7 @@
         }
       },
       "cadenceSource": "authored",
+      "exportsCadence": true,
       "marks": []
     },
     {
@@ -1776,6 +1777,7 @@
         }
       },
       "cadenceSource": "authored",
+      "exportsCadence": true,
       "marks": []
     },
     {
@@ -1809,6 +1811,7 @@
         }
       },
       "cadenceSource": "authored",
+      "exportsCadence": true,
       "marks": []
     },
     {

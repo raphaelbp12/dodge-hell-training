@@ -77,6 +77,32 @@ test("the committed Killer Bee Queen study exports to the shipped Queen file unc
   expect(exported(committed)).toEqual(AUTHORED_MONSTER_FILES[QUEEN]);
 });
 
+describe("cadence export (plan V55 step 160.2)", () => {
+  const boundaries: Boundary[] = [{ timeSeconds: 10, segmentId: PHASE_6 }];
+  // "machine-gun" is a phase-6 track with marks; clearing them leaves its cadence.
+  const CLEARED = { "machine-gun": { marks: [] } } as const;
+  const attackOf = (study: StudyV6) =>
+    phaseOf(exported(study), PHASE_6).attacks.find((attack) => attack.id === machineGun.attack.id);
+  const machineGun = studyOf(QUEEN).tracks.find((track) => track.id === "machine-gun")!;
+
+  test("a track flagged exportsCadence with no marks exports its attack and cadence, without marks", () => {
+    const study = queenStudy(boundaries, { "machine-gun": { marks: [], exportsCadence: true } });
+    expect(attackOf(study)).toEqual(machineGun.attack);
+  });
+
+  test("the same track without the flag is dropped, as before (Q16)", () => {
+    expect(attackOf(queenStudy(boundaries, CLEARED))).toBeUndefined();
+  });
+
+  test("a flagged track's volley marks still win over its cadence (Q15)", () => {
+    const attack = attackOf(
+      queenStudy(boundaries, { "machine-gun": { exportsCadence: true, marks: volleys(11, 12) } }),
+    )!;
+    expect(attack.marks).toBeDefined();
+    expect(attack.cadence).toBeUndefined();
+  });
+});
+
 describe("monsterFileTextFromStudy: marks (plan V23 step 98.2)", () => {
   test("an untouched study exports every monster's file byte-identical", () => {
     const ids = Object.keys(AUTHORED_MONSTER_FILES);

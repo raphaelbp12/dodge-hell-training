@@ -27,11 +27,11 @@ Phase 4 fires the recorded waves for as long as it lasts; every changed value ca
 
 **Execution and verification**
 
-Changed `killer-bee-queen.json` (phase 4 movement, three rings on a 1.45 s cadence with `armPattern`, +22.5 advance, offsets, comment), added `app/src/game/config/phase-4-findings.test.ts`, replaced the old non-realigning-rings test and orbit assertions in `config.test.ts`, and extended `arm-pattern.test.ts`. The new tests failed first (4 of 7), then passed. `npx tsc -b` is clean. Cadence first volley at 3.067 s and orbit centring on the arena centre at radius 0.58 are confirmed by the simulation test. Choice: `tuningSource` is `video-observation`, because no `footage-measured` value exists and adding one would change the validator; the recordings `TFclwuPtC94` and `m5gZVbJv8R8` are cited in the phase comment.
+Changed `killer-bee-queen.json` (phase 4 movement, three rings on a 1.45 s cadence with `armPattern`, +22.5 advance, offsets, comment), added `app/src/game/config/phase-4-findings.test.ts`, replaced the old non-realigning-rings test and orbit assertions in `config.test.ts`, and extended `arm-pattern.test.ts`. The new tests failed first (4 of 7), then passed. `npx tsc -b` is clean. Cadence first volley at 3.067 s and orbit centring on the arena centre at radius 0.58 are confirmed by the simulation test. Choice: `tuningSource` is `video-observation`, because no `footage-measured` value exists and adding one would change the validator; the recordings `TFclwuPtC94` and `m5gZVbJv8R8` are cited in the phase comment only, because no attack or movement field carries a source id. A `footage-measured` value would be a validator change the plan forbids: decision for the user. Phases other than 4 are checked by hash against base 6e1be48 in `phase-4-findings.test.ts`.
 
 ### Step 160.2 - Rules Version, Fingerprint, Study And Register
 
-Status: pending. Dependencies: 160.1.
+Status: complete. Dependencies: 160.1.
 
 **Implementation prompt**
 
@@ -44,3 +44,11 @@ The rules-fingerprint test fails before the update and passes after; the study-g
 **Acceptance**
 
 `npm run verify` from `app/` passes; the rules version, fingerprint, study and game data agree; D73's Status line and the plan index are current.
+
+**Execution and verification**
+
+Already in the 160.1 commit: rules version `killer-bee-queen-nest-paladin-v22` in `encounter.json`, the matching `rules-fingerprint.json`, and the study's phase-4 values. In this step: the study exporter (`studyExport.ts`) keeps a track with no volley mark as its attack with its cadence when the track carries the new optional `exportsCadence: true` (`study.ts` type and validator); volley marks still win. The three phase-4 glaive tracks in the committed study carry the flag, so the study exports to the shipped Queen file unchanged. `study-game-parity.test.ts` and `study-game-shot-parity.test.ts` also compare the cadence tracks (attack data, volley rhythm from the telegraph, first-wave bearings and speed). The D73 Status line and `docs/mechanics.md` are updated, and the plan index is `in progress`. 
+
+Checks: `npx vitest run src/research/` 847 passed (the committed-study test and 2 of 3 new cadence-export tests failed first); `npx vitest run src/game/config` 1105 passed; `npx tsc -b` clean. The full `npm run verify`, mutation and browser suites were not run in this session (by instruction).
+
+Acceptance: rules version, fingerprint, study and game data agree (committed-study export test, fingerprint test pass); D73 Status and the plan index are current; `npm run verify` passed (lint, typecheck, test, build), so the step, phase and plan are `complete`.

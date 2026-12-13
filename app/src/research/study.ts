@@ -39,6 +39,12 @@ export type AttackTrack = Readonly<{
   /** Plan V23 Q15: `cadence` is kept, and ignored when the track has volley marks. */
   attack: CadencedAuthoredAttack;
   marks: readonly Mark[];
+  /**
+   * Plan V55 step 160.2: true means the track fires by its `cadence`, so export
+   * keeps the attack with its cadence even without a volley mark. Volley marks
+   * still win (Q15). Absent means a track with no mark is dropped (Q16).
+   */
+  exportsCadence?: true;
   /** The stop mark on a periodic track (Q07); changes nothing otherwise. */
   endSeconds?: number;
   /** Present means periodic: its first window's marks repeat every period (Q06). */
@@ -245,6 +251,8 @@ function validateTrack(value: unknown, path: string): string {
   array(track.marks, `${path}.marks`).forEach((mark, index) =>
     validateMark(mark, `${path}.marks[${index}]`),
   );
+  if (track.exportsCadence !== undefined && track.exportsCadence !== true)
+    reject(`${path}.exportsCadence`, "must be true when present");
   if (track.endSeconds !== undefined) nonNegativeFinite(track.endSeconds, `${path}.endSeconds`);
   if (track.periodSeconds !== undefined) positiveFinite(track.periodSeconds, `${path}.periodSeconds`);
   return id;

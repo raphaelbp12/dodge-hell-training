@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { encounterConfigOf, primaryArchetype, projectileOf } from "./encounter";
 import { resolveBearings } from "../simulation/patterns";
@@ -139,7 +141,25 @@ test("the Queen circles 0.58 tile from the arena centre, counter-clockwise, in a
   expect(Math.abs(travelled)).toBeGreaterThan(2 * Math.PI * 0.97);
 });
 
-test("phases other than 4 keep their authored marks and movement", () => {
+// SHA-256 (first 16 hex digits) of each phase's authored JSON as it stood at
+// base 6e1be48, before plan V55: any edit to a phase other than 4 changes its hash.
+const BASE_PHASE_HASHES: Readonly<Record<string, string>> = {
+  "phase-1-honey-pond": "1389da836f9a1c4e",
+  "phase-2-color-chase": "ef0741d8ffc92ad4",
+  "phase-3-pond-barrage": "17fbbb3637e133d6",
+  "phase-5-color-return": "c93b738e6eeff3d3",
+  "phase-6-nests": "ed08f3121bf28348",
+  "phase-7-beehemoths": "9c7c1f30d5e67f60",
+  "phase-8-final": "49a4fcdc35e9b26b",
+};
+
+test("phases other than 4 keep their full authored data unchanged", () => {
+  const authored = JSON.parse(
+    readFileSync(new URL("../data/enemies/killer-bee-queen.json", import.meta.url), "utf8"),
+  ) as { phases: { id: string }[] };
+  const hashOf = (phase: unknown) =>
+    createHash("sha256").update(JSON.stringify(phase)).digest("hex").slice(0, 16);
+  const others = authored.phases.filter((phase) => phase.id !== phase4.id);
+  expect(Object.fromEntries(others.map((phase) => [phase.id, hashOf(phase)]))).toEqual(BASE_PHASE_HASHES);
   expect(phases[2].movement).not.toEqual(phase4.movement);
-  expect(phases[4].movement).toMatchObject({ kind: "chase", speedTilesPerSecond: 3 });
 });
