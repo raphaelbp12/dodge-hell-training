@@ -115,8 +115,64 @@ function repeatedVolleys(track: AttackTrack): Readonly<{ first: number[]; later:
   };
 }
 
+type CadencedFile = Readonly<{
+  phases: readonly Readonly<{
+    id: string;
+    telegraphSeconds: number;
+    attacks: readonly Readonly<{ id: string }>[];
+  }>[];
+}>;
+
+/** Cadence tracks (step 160.2) fire by their cadence; their attack data and volley rhythm must match the game's. */
+describe("study-game parity: cadence", () => {
+  const cadenceTracks = exportedTracksOf(study, windows).flatMap(({ track, marks }) =>
+    marks === null ? [track] : [],
+  );
+  const labelled = cadenceTracks.map((track) => [`${segmentIdOf(track.location)} ${track.id}`, track] as const);
+  /** Seconds after the drill's start of each volley the game fires from the track's attack. */
+  function gameVolleyTimes(track: AttackTrack, spanSeconds: number): number[] {
+    const phaseIndex = archetype.phases.findIndex((phase) => phase.id === track.location.phaseId);
+    const state = createSimulation(config, 1, { drill: { phaseIndices: [phaseIndex], loop: false } });
+    setDebugSettings(state, { ...DEFAULT_DEBUG_SETTINGS, godMode: true });
+    const enemy = state.enemies.find((candidate) => candidate.archetypeId === archetype.id)!;
+    const startSeconds = state.elapsedSeconds;
+    const clockOf = () => enemy.attackClocks.find((clock) => clock.attackId === track.attack.id)!;
+    const times: number[] = [];
+    let fired = clockOf().volleysFired;
+    while (state.phase === "playing" && state.elapsedSeconds < startSeconds + spanSeconds) {
+      advanceSimulation(state, fixedStepSeconds, IDLE);
+      for (; fired < clockOf().volleysFired; fired++) times.push(state.elapsedSeconds - startSeconds);
+    }
+    return times;
+  }
+
+  test("the study keeps at least one cadence track", () => expect(cadenceTracks.length).toBeGreaterThan(0));
+  test.each(labelled)("%s carries the shipped attack: projectile, pattern, fan, offsets and cadence", (_label, track) => {
+    const file = shipped as CadencedFile;
+    const game = file.phases.find((phase) => phase.id === track.location.phaseId)!.attacks.find(
+      (attack) => attack.id === track.attack.id,
+    );
+    expect(game).toMatchObject(JSON.parse(JSON.stringify(track.attack)));
+  });
+  test.each(labelled)("%s fires its volleys on the study's cadence from the segment's telegraph", (_label, track) => {
+    const cadence = track.attack.cadence;
+    const cooldownSeconds = "cooldownAfterLastShotSeconds" in cadence ? cadence.cooldownAfterLastShotSeconds : undefined;
+    if (cooldownSeconds === undefined || !("shotsPerBurst" in cadence))
+      throw new Error("a cadence track fires on a fixed rhythm");
+    const telegraphSeconds = segments.find((segment) => segment.id === segmentIdOf(track.location))!.telegraphSeconds;
+    const period = (cadence.shotsPerBurst - 1) * cadence.shotIntervalSeconds + cooldownSeconds;
+    const times = gameVolleyTimes(track, telegraphSeconds + cadence.initialDelaySeconds + 5 * period + 1);
+    expect(times.length).toBeGreaterThanOrEqual(5);
+    times.slice(0, 5).forEach((time, index) =>
+      expect(Math.abs(time - (telegraphSeconds + cadence.initialDelaySeconds + index * period))).toBeLessThanOrEqual(
+        TOLERANCE_SECONDS,
+      ),
+    );
+  });
+});
+
 describe("study-game parity: marks", () => {
-  const exported = exportedTracksOf(study, windows).map(({ track }) => track);
+  const exported = exportedTracksOf(study, windows).flatMap(({ track, marks }) => (marks === null ? [] : [track]));
   const labelled = (tracks: readonly AttackTrack[]) =>
     tracks.map((track) => [`${segmentIdOf(track.location)} ${track.id}`, track] as const);
   test("the study exports at least one marked track", () => expect(exported.length).toBeGreaterThan(0));

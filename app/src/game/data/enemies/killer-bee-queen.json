@@ -1265,7 +1265,7 @@
     },
     {
       "id": "phase-4-glaive-circle",
-      "comment": "Source (23.6): at 60% HP she slowly circles counter-clockwise in the centre while firing 4-directional glaive spreads, each colour's ring sharing one cadence but advancing its own, mutually-prime bearing per burst (7/11/13 degrees - none share a divisor with 90, so the four-arm rings never realign; asserted over many bursts rather than trusted) so standing still cannot dodge them. Also fires the Tips-sourced 'shotgun of Red Hive Shots' (200 unblockable/armour-piercing damage each, 600 total tanked) as a three-shot player-aimed spread of hive-spiral-shot-v1: the behaviour prose for this phase never mentions it, but the Tips text is specific, quantitative and names phase 4, and row 15's 200-damage armour-piercing projectile matches the quoted 600 exactly, so the conflict was resolved by including it. Plan V23 (Q16): the solo-nest video study marks no volley for that shotgun, so the export drops it; the three glaive rings fire their marked volleys. Fidelity gap: the Plagued Nest's faster spinner spreads and multicoloured 4-way spiral are excluded (K07).",
+      "comment": "Source (23.6): at 60% HP she circles counter-clockwise in the centre while firing 4-directional glaive spreads. Plan V55 (D-55-1 to D-55-7, footage-measured from recordings TFclwuPtC94 and m5gZVbJv8R8, deferred item D73): the 7/11/13 degree advances and the six marked bursts are superseded; the three rings share one 1.45 s cadence, first wave 3.067 s into the phase, repeating until the phase ends, each arm a 5-glaive fan 6 degrees apart, every ring turning -22.5 degrees (counter-clockwise) per wave from offsets blue 0, red -22.5, yellow +45; the Queen's circle is radius 0.58 tile at 121 degrees per second. Also fires the Tips-sourced 'shotgun of Red Hive Shots' (200 unblockable/armour-piercing damage each, 600 total tanked) as a three-shot player-aimed spread of hive-spiral-shot-v1: the behaviour prose for this phase never mentions it, but the Tips text is specific, quantitative and names phase 4, and row 15's 200-damage armour-piercing projectile matches the quoted 600 exactly, so the conflict was resolved by including it. Plan V23 (Q16): the solo-nest video study marks no volley for that shotgun, so the export drops it; the three glaive rings fire on their shared 1.45 s cadence instead. Fidelity gap: the Plagued Nest's faster spinner spreads and multicoloured 4-way spiral are excluded (K07).",
       "enterAtHpFraction": 0.6,
       "exitAfterSeconds": null,
       "telegraphSeconds": 3.067,
@@ -1273,8 +1273,8 @@
       "telegraphColor": "amber",
       "movement": {
         "kind": "orbit",
-        "radiusTiles": 5,
-        "degreesPerSecond": 15,
+        "radiusTiles": 0.58,
+        "degreesPerSecond": 121,
         "direction": "ccw",
         "approachSpeedTilesPerSecond": 3
       },
@@ -1283,106 +1283,73 @@
         {
           "id": "yellow-glaive-spread-ring",
           "projectile": "yellow-glaive-v1",
-          "tuningSource": "trainer-authored",
+          "tuningSource": "footage-measured",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 45,
+            "clockwiseDegreesPerSecond": 0,
+            "perBurstAdvanceDegrees": -22.5,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 5,
+              "arcDegrees": 24
+            }
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1.45,
+            "initialDelaySeconds": 0
+          }
+        },
+        {
+          "id": "red-glaive-spread-ring",
+          "projectile": "red-glaive-v2",
+          "tuningSource": "footage-measured",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": -22.5,
+            "clockwiseDegreesPerSecond": 0,
+            "perBurstAdvanceDegrees": -22.5,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 5,
+              "arcDegrees": 24
+            }
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1.45,
+            "initialDelaySeconds": 0
+          }
+        },
+        {
+          "id": "blue-glaive-spread-ring",
+          "projectile": "blue-glaive-v1",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 4,
             "emitterRadiusTiles": 0,
             "initialPhaseDegrees": 0,
             "clockwiseDegreesPerSecond": 0,
-            "perBurstAdvanceDegrees": 7
+            "perBurstAdvanceDegrees": -22.5,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 5,
+              "arcDegrees": 24
+            }
           },
-          "marks": {
-            "bursts": [
-              [
-                3.067
-              ],
-              [
-                4.467
-              ],
-              [
-                5.9
-              ],
-              [
-                7.5
-              ],
-              [
-                8.933
-              ],
-              [
-                10.333
-              ]
-            ]
-          }
-        },
-        {
-          "id": "red-glaive-spread-ring",
-          "projectile": "red-glaive-v2",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 0,
-            "initialPhaseDegrees": 30,
-            "clockwiseDegreesPerSecond": 0,
-            "perBurstAdvanceDegrees": 11
-          },
-          "marks": {
-            "bursts": [
-              [
-                3.067
-              ],
-              [
-                4.467
-              ],
-              [
-                5.9
-              ],
-              [
-                7.5
-              ],
-              [
-                8.933
-              ],
-              [
-                10.333
-              ]
-            ]
-          }
-        },
-        {
-          "id": "blue-glaive-spread-ring",
-          "projectile": "blue-glaive-v1",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 0,
-            "initialPhaseDegrees": 60,
-            "clockwiseDegreesPerSecond": 0,
-            "perBurstAdvanceDegrees": 13
-          },
-          "marks": {
-            "bursts": [
-              [
-                3.067
-              ],
-              [
-                4.467
-              ],
-              [
-                5.9
-              ],
-              [
-                7.5
-              ],
-              [
-                8.933
-              ],
-              [
-                10.333
-              ]
-            ]
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1.45,
+            "initialDelaySeconds": 0
           }
         }
       ]

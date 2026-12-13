@@ -101,3 +101,16 @@ describe("repeatTimesOf (plan V23 Q18)", () => {
     expect(repeatTimesOf(track({ marks: volleys(10), periodSeconds: 0.001 }), windows)).toHaveLength(MAX_REPEAT_TICKS);
   });
 });
+
+describe("trackMarksOf: which window supplies the marks", () => {
+  const windows = [window("p", 0, 10), window("p", 20, 30)];
+  const later = track({ marks: volleys(25) });
+
+  test("by default only the first window counts, so marks in a later one give none", () => {
+    expect(trackMarksOf(later, windows)).toBeNull();
+  });
+
+  test("with anyWindow the first window holding a volley mark counts", () => {
+    expect(trackMarksOf(later, windows, true)).toEqual({ bursts: [[5]] });
+  });
+});

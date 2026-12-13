@@ -65,6 +65,14 @@ describe("parityReport (plan V23 Q19)", () => {
     expect(report.dropped.every((track) => [PHASE_6, "phase-8-final"].includes(track.segmentId))).toBe(true);
   });
 
+  test("a cadence track in an observed segment is exported, so it is not listed as dropped", () => {
+    const report = reportOf(studyWith([{ timeSeconds: 10, segmentId: "phase-4-glaive-circle" }], {}));
+    const droppedIds = report.dropped.map((track) => track.trackId);
+    expect(droppedIds).not.toContain("blue-glaive-spread-ring");
+    expect(droppedIds).not.toContain("red-glaive-spread-ring");
+    expect(droppedIds).not.toContain("yellow-glaive-spread-ring");
+  });
+
   test("lists the segment values export changes, with both values", () => {
     const report = reportOf(studyWith(boundaries, { "machine-gun": { marks: volleys(12) } }));
     const phase6 = (shipped as { phases: { id: string; telegraphSeconds: number; exitAfterSeconds: number }[] }).phases.find(

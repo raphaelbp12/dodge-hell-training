@@ -15,7 +15,7 @@ import { AUTHORED_MONSTER_FILES } from "../game/config/data";
 import { DEFAULT_DEBUG_SETTINGS } from "../game/config/debug";
 import { attackSpecFromAuthored, encounterConfigOf, primaryArchetype } from "../game/config/encounter";
 import type { Vector2 } from "../game/models";
-import { scatterDrawCount, shotSpawnTiles } from "../game/simulation/patterns";
+import { resolveBearings, scatterDrawCount, shotSpawnTiles } from "../game/simulation/patterns";
 import { activeAttacks } from "../game/simulation/phases";
 import { resolveShardLifetime } from "../game/simulation/projectiles";
 import { advanceSimulation, createSimulation, setDebugSettings } from "../game/simulation/simulation";
@@ -43,7 +43,8 @@ const config = encounterConfigOf("killer-bee-queen");
 const archetype = primaryArchetype(config);
 const windows = studyWindowsOfFile(study, AUTHORED_MONSTER_FILES["killer-bee-queen"]);
 const { fixedStepSeconds } = config.simulation;
-const exported = exportedTracksOf(study, windows).map(({ track }) => track);
+// Cadence tracks (step 160.2) have no marks to compare; phase-4-findings.test.ts covers them.
+const exported = exportedTracksOf(study, windows).flatMap(({ track, marks }) => (marks === null ? [] : [track]));
 
 type Shot = Readonly<{
   spawnTiles: Vector2;
@@ -294,4 +295,52 @@ describe("study-game shot parity: the whole fight", () => {
   test("the Queen fires no shot the preview does not draw, on any step a drawn volley is due", () => {
     expect(comparison.extra.length, JSON.stringify(comparison.extra[0])).toBe(0);
   });
+});
+
+// Cadence tracks (step 160.2) have no marked volley for the preview to draw, so
+// their first wave is compared as the study's own attack resolves it: the same
+// fan of bearings, from the same emitter radius, with the same flight.
+describe("study-game shot parity: cadence tracks", () => {
+  const cadenceTracks = exportedTracksOf(study, windows).flatMap(({ track, marks }) =>
+    marks === null ? [track] : [],
+  );
+  const degreesMod = (value: number) => Math.round((((value % 360) + 360) % 360) * 1e6) / 1e6;
+
+  test("the study keeps at least one cadence track", () => expect(cadenceTracks.length).toBeGreaterThan(0));
+
+  test.each(cadenceTracks.map((track) => [keyOf(track), track] as const))(
+    "%s fires the first wave the study's attack resolves",
+    (_key, track) => {
+      const attack = attackSpecFromAuthored(track.attack);
+      const projectile = config.projectiles[attack.projectileId];
+      if (attack.pattern.kind === "one-of") throw new Error("a cadence track has a single pattern");
+      const expected = resolveBearings(attack.pattern, {
+        enemyPositionTiles: { x: 0, y: 0 },
+        playerPositionTiles: { x: 1, y: 0 },
+        ringPhaseRadians: attack.pattern.kind === "ring" ? attack.pattern.initialPhaseRadians : 0,
+        volleyIndexInBurst: 0,
+        burstsFired: 0,
+        secondsSinceEpoch: 0,
+      }).map((bearing) => degreesMod(degreesOf(bearing.bearingRadians))).sort((a, b) => a - b);
+      const phaseIndex = archetype.phases.findIndex((phase) => phase.id === track.location.phaseId);
+      const state = createSimulation(config, SEED, { drill: { phaseIndices: [phaseIndex], loop: false } });
+      setDebugSettings(state, { ...DEFAULT_DEBUG_SETTINGS, godMode: true });
+      let first: typeof state.shards = [];
+      for (let tick = 0; tick < 60 / fixedStepSeconds && first.length === 0; tick++) {
+        advanceSimulation(state, fixedStepSeconds, IDLE);
+        first = state.shards.filter((shard) => shard.projectileId === attack.projectileId);
+      }
+      const fired = first.map((shard) => degreesMod(degreesOf(shard.spawnOrientationRadians))).sort((a, b) => a - b);
+      expect(fired).toHaveLength(expected.length);
+      fired.forEach((bearing, index) =>
+        expect(angleBetweenDegrees(bearing, expected[index])).toBeLessThanOrEqual(BEARING_TOLERANCE_DEGREES),
+      );
+      first.forEach((shard) =>
+        expect(Math.hypot(shard.velocityTilesPerSecond.x, shard.velocityTilesPerSecond.y)).toBeCloseTo(
+          "speedTilesPerSecond" in projectile ? projectile.speedTilesPerSecond : NaN,
+          9,
+        ),
+      );
+    },
+  );
 });

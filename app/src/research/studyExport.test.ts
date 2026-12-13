@@ -77,6 +77,63 @@ test("the committed Killer Bee Queen study exports to the shipped Queen file unc
   expect(exported(committed)).toEqual(AUTHORED_MONSTER_FILES[QUEEN]);
 });
 
+describe("cadence export (plan V55 step 160.2)", () => {
+  const boundaries: Boundary[] = [{ timeSeconds: 10, segmentId: PHASE_6 }];
+  // "machine-gun" is a phase-6 track with marks; clearing them leaves its cadence.
+  const CLEARED = { "machine-gun": { marks: [] } } as const;
+  const attackOf = (study: StudyV6) =>
+    phaseOf(exported(study), PHASE_6).attacks.find((attack) => attack.id === machineGun.attack.id);
+  const machineGun = studyOf(QUEEN).tracks.find((track) => track.id === "machine-gun")!;
+
+  test("a track flagged exportsCadence with no marks exports its attack and cadence, without marks", () => {
+    const study = queenStudy(boundaries, { "machine-gun": { marks: [], exportsCadence: true } });
+    expect(attackOf(study)).toEqual(machineGun.attack);
+  });
+
+  test("the same track without the flag is dropped, as before (Q16)", () => {
+    expect(attackOf(queenStudy(boundaries, CLEARED))).toBeUndefined();
+  });
+
+  test("a flagged track's marks in a later window still win over its cadence", () => {
+    const attack = attackOf(
+      queenStudy(
+        [
+          { timeSeconds: 10, segmentId: PHASE_6, telegraphEndSeconds: 12 },
+          { timeSeconds: 20, segmentId: "other", telegraphEndSeconds: 21 },
+          { timeSeconds: 30, segmentId: PHASE_6, telegraphEndSeconds: 32 },
+          { timeSeconds: 40, segmentId: "other", telegraphEndSeconds: 41 },
+        ],
+        { "machine-gun": { exportsCadence: true, marks: volleys(35) } },
+      ),
+    )!;
+    expect(attack.marks).toBeDefined();
+    expect(attack.cadence).toBeUndefined();
+  });
+
+  test("an unflagged track whose only marks are in a later window is dropped (Q16)", () => {
+    const attack = attackOf(
+      queenStudy(
+        [
+          { timeSeconds: 10, segmentId: PHASE_6, telegraphEndSeconds: 12 },
+          { timeSeconds: 20, segmentId: "other", telegraphEndSeconds: 21 },
+          { timeSeconds: 30, segmentId: PHASE_6, telegraphEndSeconds: 32 },
+          { timeSeconds: 40, segmentId: "other", telegraphEndSeconds: 41 },
+        ],
+        { "machine-gun": { marks: volleys(35) } },
+      ),
+    );
+    expect(attack).toBeUndefined();
+  });
+
+  test("a flagged track's volley marks still win over its cadence (Q15)", () => {
+    const attack = attackOf(
+      queenStudy(boundaries, { "machine-gun": { exportsCadence: true, marks: volleys(11, 12) } }),
+    )!;
+    expect(attack.marks).toBeDefined();
+    expect(attack.cadence).toBeUndefined();
+  });
+});
+
 describe("monsterFileTextFromStudy: marks (plan V23 step 98.2)", () => {
   test("an untouched study exports every monster's file byte-identical", () => {
     const ids = Object.keys(AUTHORED_MONSTER_FILES);
@@ -158,7 +215,10 @@ describe("monsterFileTextFromStudy: marks (plan V23 step 98.2)", () => {
     const shipped = AUTHORED_MONSTER_FILES[id] as Raw;
     const first = shipped.phases[0];
     const segmentId = first.subPhases?.length ? `${first.id}/${first.subPhases[0].id}` : first.id;
-    const study = { ...studyOf(id), boundaries: [{ timeSeconds: 1, segmentId }] };
+    // The shipped-data builder flags cadence-only attacks; clear the flag to test the drop of unmarked tracks.
+    const base = studyOf(id);
+    const tracks = base.tracks.map(({ exportsCadence: _flag, ...track }) => track);
+    const study = { ...base, tracks, boundaries: [{ timeSeconds: 1, segmentId }] };
     const out = exported(study, id);
     const observed = first.subPhases?.length ? phaseOf(out, first.id).subPhases![0] : phaseOf(out, first.id);
     expect(observed.attacks).toEqual([]);

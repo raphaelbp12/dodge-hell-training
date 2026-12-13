@@ -65,6 +65,7 @@ const validTuningSources = [
   "wiki-prose",
   "trainer-authored",
   "video-observation",
+  "footage-measured",
   "encounter-sheet",
 ] as const;
 
@@ -265,7 +266,7 @@ export function validateAttack(
     attack.tuningSource,
     `${path}.tuningSource`,
     validTuningSources,
-    'must be "approved-v3", "wiki-prose", "trainer-authored", "video-observation" or "encounter-sheet"',
+    'must be "approved-v3", "wiki-prose", "trainer-authored", "video-observation", "footage-measured" or "encounter-sheet"',
   );
   return Object.freeze({
     id,

@@ -105,6 +105,8 @@ export function parityReport(
     const first = firstWindowOf(track, windows);
     if (first === null) continue;
     if (trackMarksOf(track, windows) === null) {
+      // A cadence track is exported as its attack with its cadence, so nothing is dropped.
+      if (track.exportsCadence) continue;
       dropped.push({ trackId: track.id, segmentId });
       continue;
     }

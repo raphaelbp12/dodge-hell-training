@@ -26,6 +26,16 @@ test("validateAttack accepts the video-observation tuning source", () => {
   expect(attack.tuningSource).toBe("video-observation");
 });
 
+test("validateAttack accepts the footage-measured tuning source", () => {
+  const attack = validateAttack(
+    { ...VALID_ATTACK, tuningSource: "footage-measured" },
+    "attacks[0]",
+    CATALOG_IDS,
+    new Set(),
+  );
+  expect(attack.tuningSource).toBe("footage-measured");
+});
+
 test("validateAttack rejects a duplicate id within the same archetype", () => {
   const seenIds = new Set(["spiral-shards"]);
   expect(() =>
