@@ -1,4 +1,6 @@
 import { expect, test } from "vitest";
+import { challengeRulesVersion } from "../../game/config/challenge-entry";
+import { DIFFICULTIES, DIFFICULTY_IDS } from "../../game/config/difficulties";
 import { ENCOUNTER_LIST, encounterConfigOf } from "../../game/config/encounter";
 import type { AttemptRecord } from "../../storage/attempts";
 import { earnedMedals, MEDAL_IDS, MEDALS } from "./medals";
@@ -74,4 +76,24 @@ test("every-boss medals need each encounter at its current rules", () => {
   const cleared = versions.map((rulesVersion) => record({ rulesVersion, outcome: "cleared" }));
   expect(earnedMedals(cleared)).toContain("clear-every-boss");
   expect(earnedMedals(cleared.slice(1))).not.toContain("clear-every-boss");
+});
+
+test("Six Crowns counts a full Challenge clear at any difficulty, but not a drilled or stale one", () => {
+  const { difficultiesVersion } = DIFFICULTIES;
+  const challenge = (version: string, index: number) =>
+    challengeRulesVersion(version, DIFFICULTY_IDS[index % DIFFICULTY_IDS.length]!, difficultiesVersion);
+  const [first, ...others] = versions;
+  const othersInChallenge = others.map((v, i) => record({ rulesVersion: challenge(v, i), outcome: "cleared" }));
+  const crowned = [record({ rulesVersion: first, outcome: "cleared" }), ...othersInChallenge];
+  expect(earnedMedals(crowned)).toContain("clear-every-boss");
+  expect(earnedMedals(othersInChallenge)).not.toContain("clear-every-boss");
+  const drilled = record({ rulesVersion: `${challenge(first!, 0)}-drill-p0`, outcome: "cleared" });
+  expect(earnedMedals([drilled, ...othersInChallenge])).not.toContain("clear-every-boss");
+  const stale = record({
+    rulesVersion: challengeRulesVersion(first!, "easy", difficultiesVersion - 1),
+    outcome: "cleared",
+  });
+  expect(earnedMedals([stale, ...othersInChallenge])).not.toContain("clear-every-boss");
+  // Challenge records feed no other medal.
+  expect(earnedMedals(othersInChallenge)).toEqual(["first-attempt"]);
 });

@@ -1,3 +1,5 @@
+import { challengeRulesVersion } from "../../game/config/challenge-entry";
+import { DIFFICULTIES, DIFFICULTY_IDS } from "../../game/config/difficulties";
 import { ENCOUNTER_LIST, encounterConfigOf } from "../../game/config/encounter";
 import type { AttemptRecord } from "../../storage/attempts";
 
@@ -18,6 +20,7 @@ type Facts = Readonly<{
   /** Full fights under each encounter's current rules only. */
   fights: readonly AttemptRecord[];
   encountersTried: number;
+  /** Encounters cleared in a full fight or a full Challenge entry (see CLEAR_ENCOUNTER). */
   encountersCleared: number;
 }>;
 
@@ -53,7 +56,7 @@ const RULES: readonly MedalRule[] = [
   { id: "clear-5-hits", name: "Scarred Victor", description: "Clear a full fight taking at most 5 hits.", tier: "silver", glyph: SKULL, earned: clearedWithin(5) },
   { id: "clear-no-hit", name: "Flawless", description: "Clear a full fight without taking a hit.", tier: "gold", glyph: STAR, earned: clearedWithin(0) },
   { id: "try-every-boss", name: "Pilgrim", description: "Face every boss in a full fight.", tier: "silver", glyph: EYE, earned: (f) => f.encountersTried === ENCOUNTER_LIST.length },
-  { id: "clear-every-boss", name: "Six Crowns", description: "Clear a full fight against every boss.", tier: "gold", glyph: CROWN, earned: (f) => f.encountersCleared === ENCOUNTER_LIST.length },
+  { id: "clear-every-boss", name: "Six Crowns", description: "Clear every boss, in a full fight or in Challenge.", tier: "gold", glyph: CROWN, earned: (f) => f.encountersCleared === ENCOUNTER_LIST.length },
 ];
 
 export const MEDALS: readonly Medal[] = RULES.map(
@@ -61,6 +64,23 @@ export const MEDALS: readonly Medal[] = RULES.map(
 );
 
 export const MEDAL_IDS: readonly string[] = MEDALS.map((medal) => medal.id);
+
+/**
+ * The encounter a clear counts for in Six Crowns: a full fight at its current rules, or a full
+ * Challenge entry at any difficulty under the current difficulties. Five encounters have no boss to
+ * drain and can be cleared only in Challenge, where they get a survive timer.
+ */
+const CLEAR_ENCOUNTER: ReadonlyMap<string, string> = new Map(
+  ENCOUNTER_LIST.flatMap(({ id }) => {
+    const { rulesVersion } = encounterConfigOf(id);
+    return [
+      rulesVersion,
+      ...DIFFICULTY_IDS.map((difficulty) =>
+        challengeRulesVersion(rulesVersion, difficulty, DIFFICULTIES.difficultiesVersion),
+      ),
+    ].map((version) => [version, id] as const);
+  }),
+);
 
 /** Ids of the medals the given records satisfy, in medal order. */
 export function earnedMedals(records: readonly AttemptRecord[]): string[] {
@@ -75,7 +95,10 @@ export function earnedMedals(records: readonly AttemptRecord[]): string[] {
     fights,
     encountersTried: new Set(fights.map((r) => r.rulesVersion)).size,
     encountersCleared: new Set(
-      fights.filter((r) => r.outcome === "cleared").map((r) => r.rulesVersion),
+      records
+        .filter((r) => r.outcome === "cleared")
+        .map((r) => CLEAR_ENCOUNTER.get(r.rulesVersion))
+        .filter((id) => id !== undefined),
     ).size,
   };
   return RULES.filter((rule) => rule.earned(facts)).map((rule) => rule.id);

@@ -23,6 +23,8 @@ export class FrameEventTracker {
   private sessionPhase: SessionPhase | null = null;
   private endReported = false;
   private grazed = new Set<number>();
+  /** Shards inside the graze radius that have not hit, with their latest position there. */
+  private nearMisses = new Map<number, Vector2>();
 
   /** Forgets the previous attempt, so the next frame is a baseline with no events. */
   reset(): void {
@@ -32,6 +34,7 @@ export class FrameEventTracker {
     this.sessionPhase = null;
     this.endReported = false;
     this.grazed = new Set();
+    this.nearMisses = new Map();
   }
 
   step(
@@ -75,17 +78,17 @@ export class FrameEventTracker {
       this.phaseIndex = primary.phaseIndex;
     }
 
-    const whole = sessionPhase === "home" ? Math.ceil(countdownRemainingSeconds) : null;
+    const whole = sessionPhase === "countdown" ? Math.ceil(countdownRemainingSeconds) : null;
     const countdownTick =
       whole !== null && whole > 0 && whole !== this.countdownWhole ? whole : null;
     this.countdownWhole = whole;
-    const started = this.sessionPhase === "home" && sessionPhase === "playing";
+    const started = this.sessionPhase === "countdown" && sessionPhase === "playing";
     this.sessionPhase = sessionPhase;
 
     const ended = result && !this.endReported ? result : null;
     if (result) this.endReported = true;
 
-    const grazes = this.findGrazes(state, sessionPhase, baseline);
+    const grazes = this.findGrazes(state, sessionPhase);
 
     return {
       countdownTick,
@@ -99,26 +102,38 @@ export class FrameEventTracker {
     };
   }
 
-  /** Each shard grazes once in its life; the set is pruned to live shards so it cannot grow. */
-  private findGrazes(state: SimulationState, sessionPhase: SessionPhase, baseline: boolean): Vector2[] {
-    const grazes: Vector2[] = [];
-    const alive = new Set<number>();
+  /**
+   * A shard grazes once in its life, at its last position inside the radius, when it leaves the
+   * radius or expires there without having hit: a shard still inside may yet hit. The sets are
+   * rebuilt from live shards each frame so they cannot grow.
+   * shortcut: a shard that hits and expires within one rendered frame counts as a graze; rare, as
+   * shards expire only by lifetime.
+   */
+  private findGrazes(state: SimulationState, sessionPhase: SessionPhase): Vector2[] {
+    // No baseline check: after a reset nearMisses is empty, so the first frame can only record.
+    const playing = sessionPhase === "playing";
     const player = state.player.positionTiles;
+    const grazes: Vector2[] = [];
+    const grazed = new Set<number>();
+    const nearMisses = new Map<number, Vector2>();
+    const live = new Set<number>();
+    const graze = (id: number, at: Vector2) => {
+      grazed.add(id);
+      if (grazes.length < MAX_GRAZES_PER_FRAME) grazes.push(at);
+    };
     for (const shard of state.shards) {
-      if (this.grazed.has(shard.id)) alive.add(shard.id);
-      else if (
-        !baseline &&
-        sessionPhase === "playing" &&
-        !shard.hasHitPlayer &&
-        grazes.length < MAX_GRAZES_PER_FRAME &&
-        Math.hypot(shard.positionTiles.x - player.x, shard.positionTiles.y - player.y) <=
-          GRAZE_RADIUS_TILES
-      ) {
-        alive.add(shard.id);
-        grazes.push({ x: shard.positionTiles.x, y: shard.positionTiles.y });
+      live.add(shard.id);
+      if (this.grazed.has(shard.id)) grazed.add(shard.id);
+      else if (playing && !shard.hasHitPlayer) {
+        const { x, y } = shard.positionTiles;
+        const last = this.nearMisses.get(shard.id);
+        if (Math.hypot(x - player.x, y - player.y) <= GRAZE_RADIUS_TILES) nearMisses.set(shard.id, { x, y });
+        else if (last) graze(shard.id, last);
       }
     }
-    this.grazed = alive;
+    if (playing) for (const [id, at] of this.nearMisses) if (!live.has(id)) graze(id, at);
+    this.grazed = grazed;
+    this.nearMisses = nearMisses;
     return grazes;
   }
 }

@@ -32,7 +32,7 @@ export type FrameEvents = Readonly<{
 /** Everything one rendered frame knows; handed to every effect listener. */
 export type FxFrame = Readonly<{
   state: SimulationState;
-  /** "home" is the start countdown. No frame is sent while paused. */
+  /** "countdown" is the start countdown. No frame is sent while paused. */
   sessionPhase: SessionPhase;
   zoom: number;
   /** The Phaser camera rotation in radians. */
