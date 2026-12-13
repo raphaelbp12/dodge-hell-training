@@ -971,7 +971,7 @@ test("the Killer Bee Queen is the default selection and spawns exactly one enemy
   const queenConfig = encounterConfigOf("killer-bee-queen");
   expect(queenConfig.spawns.maxConcurrent).toBe(1);
   expect(queenConfig.spawns.everySeconds).toBeNull();
-  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v21");
+  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v22");
   const state = createSimulation(queenConfig, 1);
   expect(state.enemies).toHaveLength(1);
   const idle = { north: false, south: false, east: false, west: false };
@@ -987,7 +987,7 @@ test("the Killer Bee Queen is the default selection and spawns exactly one enemy
 // from the new rules version's best.
 test("older Killer Bee Queen attempt records are retained but excluded from the v13 best", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
-  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v21");
+  expect(queenConfig.rulesVersion).toBe("killer-bee-queen-nest-paladin-v22");
   const records = [
     {
       id: "a",
@@ -1373,57 +1373,6 @@ test("the Killer Bee Queen's phase 3 reproduces the source's six-attack barrage"
   expect(damageHp).toBe(100);
 });
 
-// Step 23.6: phase 4's three glaive rings fire at different phases and must
-// never realign - the step's own first check.
-test("the Killer Bee Queen's phase 4 fires three non-realigning glaive rings", () => {
-  const queenConfig = encounterConfigOf("killer-bee-queen");
-  const archetype = primaryArchetype(queenConfig);
-  const phase4 = archetype.phases[3];
-  const rings = ["yellow-glaive-v1", "red-glaive-v2", "blue-glaive-v1"].map(
-    (projectileId) =>
-      phase4.attacks.find((attack) => attack.projectileId === projectileId)!,
-  );
-  for (const ring of rings) {
-    expect(ring.pattern.kind).toBe("ring");
-    if (ring.pattern.kind !== "ring") throw new Error("expected ring");
-    expect(ring.pattern.arms).toBe(4);
-    expect(ring.pattern.perBurstAdvanceDegrees).toBeGreaterThan(0);
-  }
-  const initialPhases = rings.map((ring) => {
-    if (ring.pattern.kind !== "ring") throw new Error("expected ring");
-    return ring.pattern.initialPhaseRadians;
-  });
-  expect(new Set(initialPhases).size).toBe(3);
-
-  const state = createSimulation(queenConfig, 1, { startPhaseIndex: 3 });
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  const idle = { north: false, south: false, east: false, west: false };
-  const bearingSetsByProjectile = new Map<string, Set<number>[]>();
-  for (const ring of rings) bearingSetsByProjectile.set(ring.projectileId, []);
-  for (let tick = 0; tick < 12000; tick++) {
-    const before = state.shards.length;
-    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
-    if (state.shards.length <= before) continue;
-    for (const ring of rings) {
-      const bearings = new Set(
-        state.shards
-          .filter((shard) => shard.projectileId === ring.projectileId)
-          .map((shard) => Math.round(shard.orientationRadians * 1000)),
-      );
-      if (bearings.size > 0)
-        bearingSetsByProjectile.get(ring.projectileId)!.push(bearings);
-    }
-  }
-  for (const [, bearingSets] of bearingSetsByProjectile) {
-    // Plan V23: each ring fires its study's six marked volleys, not a cadence.
-    expect(bearingSets.length).toBeGreaterThanOrEqual(6);
-    const distinctBearingSets = new Set(
-      bearingSets.map((set) => [...set].sort().join(",")),
-    );
-    expect(distinctBearingSets.size).toBeGreaterThan(1);
-  }
-});
-
 // Step 23.6: each glaive projectile matches its cited row; the Tips-sourced
 // hive-shot shotgun deals exactly 600 against the Paladin's defence through
 // the armour-piercing path; a paralysing yellow glaive immobilises for 0.8s.
@@ -1468,8 +1417,8 @@ test("the Killer Bee Queen's phase 4 reproduces its glaives and the Tips-sourced
 
   expect(phase4.movement).toEqual({
     kind: "orbit",
-    radiusTiles: 5,
-    degreesPerSecond: 15,
+    radiusTiles: 0.58,
+    degreesPerSecond: 121,
     direction: "ccw",
     approachSpeedTilesPerSecond: 3,
   });

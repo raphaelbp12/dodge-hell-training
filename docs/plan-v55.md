@@ -82,5 +82,5 @@ Review gates:
 
 Status: pending. Dependencies: none. Applies D-55-1 to D-55-8. Steps in [phase 160](plan/phase-160.md).
 
-- 160.1 Phase-4 Rings, Cadence And Circle - pending.
+- 160.1 Phase-4 Rings, Cadence And Circle - complete.
 - 160.2 Rules Version, Fingerprint, Study And Register - pending. Depends on 160.1.

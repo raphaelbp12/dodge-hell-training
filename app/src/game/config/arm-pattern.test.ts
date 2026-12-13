@@ -105,7 +105,7 @@ test.each([
 // The solo-nest video study the user approved on 2026-11-18 gave phase 6 six
 // machine-gun rings with a scatter per arm; every other phase-level ring
 // still loads without an armPattern.
-test("only the phase 3 bee burst and the phase 6 machine-gun rings ship a phase-level armPattern", () => {
+test("only the phase 3 bee burst, the phase 4 glaive rings and the phase 6 machine-gun rings ship a phase-level armPattern", () => {
   const withArmPattern = queen.archetypes[queen.primaryArchetypeId].phases.flatMap((phase) =>
     phase.attacks
       .filter((attack) => "armPattern" in attack.pattern)
@@ -113,6 +113,9 @@ test("only the phase 3 bee burst and the phase 6 machine-gun rings ship a phase-
   );
   expect(withArmPattern).toEqual([
     "phase-3-pond-barrage/bee-shot-burst-occasional",
+    "phase-4-glaive-circle/yellow-glaive-spread-ring",
+    "phase-4-glaive-circle/red-glaive-spread-ring",
+    "phase-4-glaive-circle/blue-glaive-spread-ring",
     ...[
       "machine-gun",
       "machine-gun-9-shots",

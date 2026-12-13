@@ -4,7 +4,7 @@
 
 ### Step 160.1 - Phase-4 Rings, Cadence And Circle
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -24,6 +24,10 @@ Failing-first tests on the real validated encounter: wave times 3.067 s then eve
 **Acceptance**
 
 Phase 4 fires the recorded waves for as long as it lasts; every changed value carries the footage-measured source with both recording ids; the cadence first-fire and orbit-centre checks of the plan's Architecture section are confirmed in code; no schema, validator or simulation file changed.
+
+**Execution and verification**
+
+Changed `killer-bee-queen.json` (phase 4 movement, three rings on a 1.45 s cadence with `armPattern`, +22.5 advance, offsets, comment), added `app/src/game/config/phase-4-findings.test.ts`, replaced the old non-realigning-rings test and orbit assertions in `config.test.ts`, and extended `arm-pattern.test.ts`. The new tests failed first (4 of 7), then passed. `npx tsc -b` is clean. Cadence first volley at 3.067 s and orbit centring on the arena centre at radius 0.58 are confirmed by the simulation test. Choice: `tuningSource` is `video-observation`, because no `footage-measured` value exists and adding one would change the validator; the recordings `TFclwuPtC94` and `m5gZVbJv8R8` are cited in the phase comment.
 
 ### Step 160.2 - Rules Version, Fingerprint, Study And Register
 
