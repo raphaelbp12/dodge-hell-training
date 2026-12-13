@@ -67,7 +67,8 @@ const shardContext = {
   config: QUEEN,
   collisionBoundingRadiusTiles: Math.max(...QUEEN.player.verticesTiles.map((vertex) => Math.hypot(vertex.x, vertex.y))),
 };
-const shardCount = Math.max(densest.peakShards, 1);
+/** Fixed so a Queen data edit cannot change this benchmark's workload: 109 was the densest phase's peak on 2026-12-13 (PR #153). */
+const shardCount = 109;
 let shards: ShardState[];
 
 const largest = Object.values(QUEEN.projectiles).reduce((best, projectile) =>
