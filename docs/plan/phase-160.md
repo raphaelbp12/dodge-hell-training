@@ -11,7 +11,7 @@ Status: complete. Dependencies: none.
 In `app/src/game/data/enemies/killer-bee-queen.json`, edit only `phase-4-glaive-circle`, tracing to D-55-2 to D-55-7:
 
 - Replace the `marks` of `yellow-glaive-spread-ring`, `red-glaive-spread-ring` and `blue-glaive-spread-ring` with one shared `cadence` of 1.45 s whose first volley is 3.067 s into the phase.
-- Give each ring's pattern an `armPattern` of kind `spread`: 5 shots, 32 degrees wide (8 degrees apart). Keep 4 arms and `emitterRadiusTiles: 0`.
+- Give each ring's pattern an `armPattern` of kind `spread`: 5 shots, 24 degrees wide (6 degrees apart). Keep 4 arms and `emitterRadiusTiles: 0`.
 - Set `perBurstAdvanceDegrees` to 22.5 for all three, and `initialPhaseDegrees` to 0 (blue), -22.5 (red) and 45 (yellow). Keep `clockwiseDegreesPerSecond: 0`.
 - Change the phase `movement` to `orbit`, radius 0.58 tile, 121 degrees per second, counter-clockwise; keep the approach speed unless it breaks the orbit.
 - Set `tuningSource` to footage-measured and cite recordings `TFclwuPtC94` and `m5gZVbJv8R8`. Rewrite the phase comment to say the 7/11/13 advances and six marks are superseded.
@@ -19,7 +19,7 @@ In `app/src/game/data/enemies/killer-bee-queen.json`, edit only `phase-4-glaive-
 
 **Focused checks**
 
-Failing-first tests on the real validated encounter: wave times 3.067 s then every 1.45 s over at least two minutes (no wave count); 20 glaives per colour per wave in 4 fans of 5, 8 degrees apart; bearings advance 22.5 degrees per wave with red and yellow offsets; speeds 2.5, 4 and 6; the Queen's distance from the arena centre is 0.58 tile and she completes a lap in about 3 s counter-clockwise; phases other than 4 are unchanged. Replace the old assertions of mutually-prime advances and six marks.
+Failing-first tests on the real validated encounter: wave times 3.067 s then every 1.45 s over at least two minutes (no wave count); 20 glaives per colour per wave in 4 fans of 5, 6 degrees apart; bearings advance 22.5 degrees per wave with red and yellow offsets; speeds 2.5, 4 and 6; the Queen's distance from the arena centre is 0.58 tile and she completes a lap in about 3 s counter-clockwise; phases other than 4 are unchanged. Replace the old assertions of mutually-prime advances and six marks.
 
 **Acceptance**
 
@@ -52,3 +52,5 @@ Already in the 160.1 commit: rules version `killer-bee-queen-nest-paladin-v22` i
 Checks: `npx vitest run src/research/` 847 passed (the committed-study test and 2 of 3 new cadence-export tests failed first); `npx vitest run src/game/config` 1105 passed; `npx tsc -b` clean. The full `npm run verify`, mutation and browser suites were not run in this session (by instruction).
 
 Acceptance: rules version, fingerprint, study and game data agree (committed-study export test, fingerprint test pass); D73 Status and the plan index are current; `npm run verify` passed (lint, typecheck, test, build), so the step, phase and plan are `complete`.
+
+Owner change: D-55-6 was changed by the owner from 8 to 6 degrees between glaives. The three glaive rings use `armPattern` spread, 5 shots, `arcDegrees` 24 (was 32) in the game data and the study; rules version stays v22 (v21 is still the version on main), fingerprint refreshed.

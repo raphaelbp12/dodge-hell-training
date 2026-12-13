@@ -27,7 +27,7 @@ The Queen's rules identity is `killer-bee-queen-nest-paladin-v21`. Phase 4 is `p
 Stated as a delta against the current data. Everything not listed stays as it is.
 
 - Phase 4's three glaive rings (`yellow-glaive-spread-ring`, `red-glaive-spread-ring`, `blue-glaive-spread-ring`) fire on one shared cadence of 1.45 s, first volley 3.067 s into the phase, repeating until the phase ends. They no longer list six marked bursts.
-- Each arm of each ring fires 5 glaives 8 degrees apart (the existing `armPattern`, kind `spread`, 5 shots, 32 degrees wide). There are still 4 arms, 90 degrees apart.
+- Each arm of each ring fires 5 glaives 6 degrees apart (the existing `armPattern`, kind `spread`, 5 shots, 24 degrees wide). There are still 4 arms, 90 degrees apart.
 - Every ring turns +22.5 degrees per wave, clockwise (`perBurstAdvanceDegrees: 22.5`), replacing 7, 11 and 13.
 - Start offsets: blue 0, red -22.5, yellow +45 degrees (`initialPhaseDegrees`), measured against the arena's axes (blue 0 is east).
 - Projectile speeds stay 2.5 (yellow), 4 (red) and 6 (blue) tiles per second.
@@ -43,7 +43,7 @@ Stated as a delta against the current data. Everything not listed stays as it is
 - **D-55-3. Cadence.** 1.45 s between waves, first wave at 3.067 s, no pause between cycles. (Questions 4, 6a.)
 - **D-55-4. Queen's circle reproduced.** Radius 0.58 tile, 121 degrees per second, counter-clockwise. (Question 2b.)
 - **D-55-5. Fixed step, fixed offsets.** One steady rotation of +22.5 degrees per wave for all three colours, with fixed offsets (red -22.5, yellow +45 from blue). This keeps the data structure unchanged: no new ring field, no schema or validator change. The footage's uneven turns (45, 22.5, 22.5, 45, 67.5 degrees) and red's +22.5 in waves 4-6 are not reproduced; see deferred item D79. (Questions 3, 7, 8, 9a, 10a, 11a.)
-- **D-55-6. Fan shape.** 4 fans per colour, 5 glaives each, 8 degrees apart, the same for every colour. (Issue text and D73.)
+- **D-55-6. Fan shape.** 4 fans per colour, 5 glaives each, 6 degrees apart, the same for every colour. (Issue text and D73; the owner later changed 8 degrees to 6, see the phase-160 execution record.)
 - **D-55-7. Speeds unchanged.** 2.5, 4 and 6 tiles per second equal the catalog. (Issue text.)
 - **D-55-8. New rules version.** `killer-bee-queen-nest-paladin-v22`, with the rules fingerprint and the study updated in the same change (plan V22 A12). This breaks comparison with v21 runs and is recorded as such.
 

@@ -35,14 +35,14 @@ test("each ring fires on one 1.45 s cadence with no marks and no wave count", ()
   }
 });
 
-test("each ring is 4 arms of a 5-glaive fan 8 degrees apart, turning 22.5 degrees per wave", () => {
+test("each ring is 4 arms of a 5-glaive fan 6 degrees apart, turning 22.5 degrees per wave", () => {
   for (const ring of rings) {
     const attack = phase4.attacks.find((entry) => entry.id === ring.id)!;
     if (attack.pattern.kind !== "ring") throw new Error("expected ring");
     expect(attack.pattern.arms).toBe(4);
     expect(attack.pattern.clockwiseDegreesPerSecond).toBe(0);
     expect(attack.pattern.perBurstAdvanceDegrees).toBe(22.5);
-    expect(attack.pattern.armPattern).toEqual({ kind: "spread", shots: 5, arcDegrees: 32 });
+    expect(attack.pattern.armPattern).toEqual({ kind: "spread", shots: 5, arcDegrees: 24 });
     const degreesAt = (burstsFired: number) =>
       resolveBearings(attack.pattern, {
         enemyPositionTiles: { x: 0, y: 0 },
@@ -59,7 +59,7 @@ test("each ring is 4 arms of a 5-glaive fan 8 degrees apart, turning 22.5 degree
     for (let arm = 0; arm < 4; arm++) {
       const centre = (((ring.offset + 90 * arm) % 360) + 360) % 360;
       for (const step of [-2, -1, 0, 1, 2]) {
-        const expected = round((((centre + 8 * step) % 360) + 360) % 360);
+        const expected = round((((centre + 6 * step) % 360) + 360) % 360);
         expect(first.map(round)).toContain(expected);
       }
     }

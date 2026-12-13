@@ -1294,7 +1294,7 @@
             "armPattern": {
               "kind": "spread",
               "shots": 5,
-              "arcDegrees": 32
+              "arcDegrees": 24
             }
           },
           "cadence": {
@@ -1318,7 +1318,7 @@
             "armPattern": {
               "kind": "spread",
               "shots": 5,
-              "arcDegrees": 32
+              "arcDegrees": 24
             }
           },
           "cadence": {
@@ -1342,7 +1342,7 @@
             "armPattern": {
               "kind": "spread",
               "shots": 5,
-              "arcDegrees": 32
+              "arcDegrees": 24
             }
           },
           "cadence": {
