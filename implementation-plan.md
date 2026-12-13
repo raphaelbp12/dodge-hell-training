@@ -63,6 +63,7 @@ This file is the reusable process for every planning effort in this repository: 
 | V54 | 156-159 | in progress | DC-V54 | [`docs/plan-v54.md`](docs/plan-v54.md) |
 | V55 | 160 | drafted | D-55 | [`docs/plan-v55.md`](docs/plan-v55.md) |
 | V56 | 161 | drafted | DC-V56 | [`docs/plan-v56.md`](docs/plan-v56.md) |
+| V57 | 162 | drafted | DC-V57 | [`docs/plan-v57.md`](docs/plan-v57.md) |
 
 (V3 was superseded before archiving; see the V4 archive's own history if that gap matters.) The active row holds the decisions, confirmed design, data shapes, scope and phase index that are specific to that effort; read it, not this file, for what that plan's phases actually build. When no plan is active, the newest archive holds the same information.
 
