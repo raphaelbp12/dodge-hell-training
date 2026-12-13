@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { matchesGlob } from "node:path";
 import { expect, test } from "vitest";
 import {
+  concurrencyOption,
   lineRanges,
   LINT_RULES,
   MUTATE_GLOBS,
@@ -173,4 +174,12 @@ test("only the lint shard changes how mutants are run", () => {
       undefined,
     ]);
   }
+});
+
+test("STRYKER_CONCURRENCY sets the worker count, and unset keeps Stryker's default", () => {
+  expect(concurrencyOption(undefined)).toEqual({});
+  expect(concurrencyOption("")).toEqual({});
+  expect(concurrencyOption("1")).toEqual({ concurrency: 1 });
+  expect(() => concurrencyOption("0")).toThrow(/positive integer/);
+  expect(() => concurrencyOption("two")).toThrow(/positive integer/);
 });
