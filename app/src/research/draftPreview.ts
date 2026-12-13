@@ -192,6 +192,7 @@ function cadenceVolleysOf(
   lifetimeSeconds: number,
 ): readonly Readonly<{ volley: DraftVolley; epochSeconds: number }>[] {
   const cadence = track.attack.cadence;
+  // Stryker disable next-line ConditionalExpression: equivalent: without shotsPerBurst the destructuring below yields an undefined count, a NaN period and the same empty result; the guard only narrows the type.
   if (!("shotsPerBurst" in cadence)) return [];
   // A missing cooldown (cooldown choices) makes the period NaN, which is not previewed below.
   const { shotsPerBurst, shotIntervalSeconds, cooldownAfterLastShotSeconds = NaN, initialDelaySeconds } = cadence;
@@ -201,6 +202,7 @@ function cadenceVolleysOf(
   const volleys: { volley: DraftVolley; epochSeconds: number }[] = [];
   for (const window of trackWindowsOf(track, windows)) {
     const first = window.epochSeconds + initialDelaySeconds;
+    // Stryker disable next-line ArithmeticOperator: equivalent: a wider upper bound only visits bursts whose volleys the per-volley window and lifetime checks below discard.
     const lastBurst = Math.floor((Math.min(timeSeconds, window.endSeconds) - first) / period);
     for (let burst = Math.max(0, Math.ceil((timeSeconds - lifetimeSeconds - first) / period) - 1); burst <= lastBurst; burst++)
       for (let shot = 0; shot < shotsPerBurst; shot++) {
