@@ -117,7 +117,7 @@ export type RingPattern = Readonly<{
    * DC-V45-14: `front` starts arm 0 at the enemy's current heading plus
    * `offsetDegrees` instead of the ring's absolute phase. Both or neither.
    */
-  aim?: "front";
+  aim?: "front" | "player";
   offsetDegrees?: number;
   /** What each arm fires; absent means a single shot (N03, N05). Inner angles stay in degrees. */
   armPattern?: ArmPattern;

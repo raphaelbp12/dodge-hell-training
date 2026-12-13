@@ -161,7 +161,7 @@
         "tuningSource": "trainer-authored",
         "pattern": {
           "kind": "ring",
-          "arms": 8,
+          "arms": 4,
           "emitterRadiusTiles": 0,
           "initialPhaseDegrees": 0,
           "clockwiseDegreesPerSecond": 0
@@ -253,7 +253,7 @@
       },
       "attack": {
         "id": "white-bomb-targeted",
-        "projectile": "white-bomb-v1",
+        "projectile": "white-bomb-v3",
         "tuningSource": "trainer-authored",
         "target": "player",
         "pattern": {
@@ -303,13 +303,19 @@
       "attack": {
         "id": "red-stinger-spread",
         "projectile": "red-stinger-large-v1",
-        "tuningSource": "trainer-authored",
+        "tuningSource": "video-observation",
         "pattern": {
-          "kind": "spread",
-          "shots": 3,
-          "arcDegrees": 30,
+          "kind": "ring",
+          "arms": 3,
           "aim": "player",
-          "emitterRadiusTiles": 0
+          "emitterRadiusTiles": 0,
+          "initialPhaseDegrees": 0,
+          "clockwiseDegreesPerSecond": 0,
+          "armPattern": {
+            "kind": "spread",
+            "shots": 2,
+            "arcDegrees": 11
+          }
         },
         "cadence": {
           "shotsPerBurst": 1,
@@ -330,10 +336,6 @@
         },
         {
           "timeSeconds": 307.266667,
-          "kind": "volley"
-        },
-        {
-          "timeSeconds": 309.233333,
           "kind": "volley"
         },
         {
@@ -363,7 +365,7 @@
         "pattern": {
           "kind": "spread",
           "shots": 3,
-          "arcDegrees": 30,
+          "arcDegrees": 18,
           "aim": "player",
           "emitterRadiusTiles": 0
         },
@@ -376,10 +378,6 @@
       },
       "cadenceSource": "authored",
       "marks": [
-        {
-          "timeSeconds": 301.166667,
-          "kind": "volley"
-        },
         {
           "timeSeconds": 301.166667,
           "kind": "volley"
@@ -415,13 +413,19 @@
       "attack": {
         "id": "yellow-stinger-spread",
         "projectile": "yellow-stinger-small-v1",
-        "tuningSource": "trainer-authored",
+        "tuningSource": "video-observation",
         "pattern": {
-          "kind": "spread",
-          "shots": 3,
-          "arcDegrees": 30,
+          "kind": "ring",
+          "arms": 3,
           "aim": "player",
-          "emitterRadiusTiles": 0
+          "emitterRadiusTiles": 0,
+          "initialPhaseDegrees": 0,
+          "clockwiseDegreesPerSecond": 0,
+          "armPattern": {
+            "kind": "spread",
+            "shots": 2,
+            "arcDegrees": 11
+          }
         },
         "cadence": {
           "shotsPerBurst": 1,

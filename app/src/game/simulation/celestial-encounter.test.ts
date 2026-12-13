@@ -450,7 +450,7 @@ const OTHER_ENCOUNTER_GOLDEN = {
   miasma: "dabcefb372a0abe222fcb13086c7693bee8d9296984fb202f7e67098633bf9fd",
   loom: "94d51281ec9e9f7c1db1c8b2aa1cf2c1b06705714ce340386633c8fed60f1db2",
   "crystal-worm": "9fb21266f486077ea4b5d98d29a51daf61ef1c3cc714779b4193d449f55ba52a",
-  "killer-bee-queen": "91841ffb15647d1a76575d1cd22400eda02c01e5d3af80644f9475677d7c501a",
+  "killer-bee-queen": "71c946353540c38c0e6009cb58be61ed43729fd5e3584b14d78e600d3211ca80",
 } as const;
 // The rules fingerprints at commit 44e3c30 (before Celestial). The Queen is left out: her fingerprint changes with
 // every rules version and is read from rules-fingerprint.json.

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { loadTestClip } from "./tagger-clip.ts";
 import {
@@ -79,14 +80,21 @@ test("the attack editor edits a track whose attack id repeats in another phase",
   // The committed study's phase 1 track "blue-bomb-ring" shares its attack id
   // with the phase 2 track "blue-bomb-ring-2". The game only requires attack
   // ids to be unique within one phase, so the edit must be accepted.
+  const studyPath = fileURLToPath(
+    new URL("../../docs/killer-bee-queen-study-TFclwuPtC94.json", import.meta.url),
+  );
+  const study = JSON.parse(readFileSync(studyPath, "utf8")) as {
+    tracks: { attack: { id: string; pattern: { arms?: number } } }[];
+  };
+  const rings = study.tracks.filter((track) => track.attack.id === "blue-bomb-ring");
+  // Phase 1 comes first; phase 2's ring (8 arms) must differ so the test can tell them apart.
+  const phase1Arms = String(rings[0].attack.pattern.arms);
+  expect(rings).toHaveLength(2);
+  expect(String(rings[1].attack.pattern.arms)).not.toBe(phase1Arms);
   await page.goto("./?tagger=1");
   const dismiss = page.getByRole("button", { name: "Dismiss list" });
   if (await dismiss.isVisible()) await dismiss.click();
-  await page
-    .locator('input[type="file"][accept*="json"]')
-    .setInputFiles(
-      fileURLToPath(new URL("../../docs/killer-bee-queen-study-TFclwuPtC94.json", import.meta.url)),
-    );
+  await page.locator('input[type="file"][accept*="json"]').setInputFiles(studyPath);
   await page.getByRole("button", { name: /^Attacks/ }).click();
   await page
     .getByRole("list", { name: "Attack tracks" })
@@ -94,7 +102,7 @@ test("the attack editor edits a track whose attack id repeats in another phase",
     .click();
   const editor = page.getByRole("group", { name: "Editing blue-bomb-ring" });
   const arms = editor.getByLabel("Arms of blue-bomb-ring");
-  await expect(arms).toHaveValue("8");
+  await expect(arms).toHaveValue(phase1Arms);
   await arms.fill("6");
   await arms.press("Enter");
   await expect(page.getByRole("alert")).toHaveCount(0);

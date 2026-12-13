@@ -1120,7 +1120,7 @@ test("the Killer Bee Queen's phase 1 fires its five sourced projectiles", () => 
   expect(phase1Attacks.map((attack) => attack.projectileId).sort()).toEqual(
     [
       "blue-bomb",
-      "white-bomb-v1",
+      "white-bomb-v3",
       "red-stinger-large-v1",
       "blue-stinger-large",
       "yellow-stinger-small-v1",

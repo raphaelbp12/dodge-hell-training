@@ -179,7 +179,10 @@ function insideGapSector(
  * source of randomness (G12 in spirit; K11 stays the only randomness path).
  */
 function resolveAimBearingRadians(
-  pattern: Extract<AttackPattern, { aim: "player" | "fixed" | "front" | "arena-center" | "owner" }>,
+  pattern:
+    | Readonly<{ aim: "player" | "arena-center" | "owner" }>
+    | Readonly<{ aim: "fixed"; fixedBearingDegrees: number }>
+    | Readonly<{ aim: "front"; offsetDegrees: number }>,
   context: PatternContext,
 ): number {
   if (pattern.aim === "fixed") return degreesToRadians(pattern.fixedBearingDegrees);
@@ -234,11 +237,14 @@ export function resolveBearings(
           );
     const spreadRadians = degreesToRadians(spreadDegrees);
     // A front ring (DC-V45-14) starts from the enemy's current heading plus
-    // its offset; every other ring starts from the attack clock's phase.
+    // its offset; a player ring (DC-V56-7) from the bearing to the player;
+    // every other ring starts from the attack clock's phase.
     const ringBaseRadians =
       pattern.aim === "front"
         ? (context.enemyHeadingRadians ?? 0) + degreesToRadians(pattern.offsetDegrees ?? 0)
-        : context.ringPhaseRadians;
+        : pattern.aim === "player"
+          ? resolveAimBearingRadians({ aim: "player" }, context)
+          : context.ringPhaseRadians;
     const gaps = pattern.gapSectorsDegrees ?? [];
     const drawsPerArm = armDrawCount(pattern.armPattern);
     const draws = context.drawnUnitRandoms ?? [];

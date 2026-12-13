@@ -190,7 +190,7 @@ function fireTargetedWhiteBomb() {
   for (let step = 0; step < 600; step++) {
     advanceSimulation(state, queen.simulation.fixedStepSeconds, idle);
     state.shards = [];
-    const bomb = state.bombs.find((entry) => entry.projectileId === "white-bomb-v1");
+    const bomb = state.bombs.find((entry) => entry.projectileId === "white-bomb-v3");
     if (bomb) {
       state.bombs = [bomb];
       return { state, bombId: bomb.id, queen, idle };
@@ -199,12 +199,19 @@ function fireTargetedWhiteBomb() {
   throw new Error("the targeted white bomb never fired");
 }
 
+/** Fixed steps to outlast the shipped bomb's travel time (white-bomb-v3, plan DC-V56-6), read from the bomb itself. */
+function travelSteps(state: { bombs: { id: number; lifetimeSeconds: number }[] }, bombId: number, stepSeconds: number) {
+  const bomb = state.bombs.find((entry) => entry.id === bombId)!;
+  return Math.ceil(bomb.lifetimeSeconds / stepSeconds) + 5;
+}
+
 test("the shipped targeted white bomb lands on a standing player and hits them once", () => {
   const { state, bombId, queen, idle } = fireTargetedWhiteBomb();
   const bomb = state.bombs.find((entry) => entry.id === bombId)!;
   expect(bomb.detonationTargetTiles).toEqual(state.player.positionTiles);
+  const steps = travelSteps(state, bombId, queen.simulation.fixedStepSeconds);
   const hits = [];
-  for (let step = 0; step < 60; step++)
+  for (let step = 0; step < steps; step++)
     hits.push(...advanceSimulation(state, queen.simulation.fixedStepSeconds, idle).acceptedHits);
   expect(hits.filter((hit) => hit.shardId === bombId)).toHaveLength(1);
 });
@@ -212,8 +219,9 @@ test("the shipped targeted white bomb lands on a standing player and hits them o
 test("the shipped targeted white bomb can be dodged by moving for its travel time", () => {
   const { state, bombId, queen } = fireTargetedWhiteBomb();
   const east = { north: false, south: false, east: true, west: false };
+  const steps = travelSteps(state, bombId, queen.simulation.fixedStepSeconds);
   const hits = [];
-  for (let step = 0; step < 60; step++)
+  for (let step = 0; step < steps; step++)
     hits.push(...advanceSimulation(state, queen.simulation.fixedStepSeconds, east).acceptedHits);
   expect(hits.filter((hit) => hit.shardId === bombId)).toHaveLength(0);
 });
