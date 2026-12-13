@@ -112,6 +112,9 @@ test("only the phase 3 bee burst, the phase 4 glaive rings and the phase 6 machi
       .map((attack) => `${phase.id}/${attack.id}`),
   );
   expect(withArmPattern).toEqual([
+    // Plan V56 phase 161 (DC-V56-8): the player-aimed stinger rings.
+    "phase-1-honey-pond/red-stinger-spread",
+    "phase-1-honey-pond/yellow-stinger-spread",
     "phase-3-pond-barrage/bee-shot-burst-occasional",
     "phase-4-glaive-circle/yellow-glaive-spread-ring",
     "phase-4-glaive-circle/red-glaive-spread-ring",

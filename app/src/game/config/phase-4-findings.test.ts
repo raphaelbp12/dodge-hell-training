@@ -148,7 +148,8 @@ test("the Queen circles 0.58 tile from the arena centre, counter-clockwise, in a
 // SHA-256 (first 16 hex digits) of each phase's authored JSON as it stood at
 // base 6e1be48, before plan V55: any edit to a phase other than 4 changes its hash.
 const BASE_PHASE_HASHES: Readonly<Record<string, string>> = {
-  "phase-1-honey-pond": "1389da836f9a1c4e",
+  // Plan V56 phase 161 deliberately changed phase 1; this is its hash after that change.
+  "phase-1-honey-pond": "51d520f94e01886a",
   "phase-2-color-chase": "ef0741d8ffc92ad4",
   "phase-3-pond-barrage": "17fbbb3637e133d6",
   "phase-5-color-return": "c93b738e6eeff3d3",

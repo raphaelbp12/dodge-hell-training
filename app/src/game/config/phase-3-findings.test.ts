@@ -28,7 +28,8 @@ test("only the phase 3 compass ring uses the 1.6 s, 4.5 tile white bomb", () => 
     rangeTiles: 4.5,
   });
   expect(projectilesFile.projectiles["white-bomb-v3"].source).toMatch(/V53.*D73/);
-  for (const id of ["white-bomb-targeted", "white-bomb-ring", "target-white-bomb"]) {
+  // Plan V56 (DC-V56-6) moved phase 1's white-bomb-targeted to white-bomb-v3.
+  for (const id of ["white-bomb-ring", "target-white-bomb"]) {
     expect(attackOf(id).projectileId).toBe("white-bomb-v1");
   }
   expect(projectileOf(queenConfig, "white-bomb-v1")).toMatchObject({ travelSeconds: 0.6, rangeTiles: 1.8 });

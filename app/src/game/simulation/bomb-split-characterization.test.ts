@@ -51,6 +51,11 @@ const withoutMiasma = (files: Readonly<Record<string, unknown>>) =>
   Object.fromEntries(
     Object.entries(files).filter(([id]) => !id.startsWith("miasma-") && !id.startsWith("patience-") && !id.startsWith("celestial-")),
   );
+/** Plan V56 DC-V56-4 lengthened the blue bomb; the recorded values use its old 0.6 s. */
+function preV56BlueBomb(blueBomb: EncounterConfig["projectiles"][string]) {
+  if (blueBomb.type !== "bomb") throw new Error("blue-bomb must be a bomb");
+  return { ...blueBomb, travelSeconds: 0.6 };
+}
 /**
  * Plan V23 step 100.1 replaced the shipped Queen with her study's export, so
  * the recorded values are checked against the Queen file as it stood before
@@ -67,6 +72,11 @@ function withPreV23Queen(shipped: EncounterConfig): EncounterConfig {
     ...shipped,
     // The recorded values predate the 2026-11-19 player spawn as well.
     player: { ...shipped.player, spawnTiles: { x: 0, y: 0 } },
+    // ... and plan V56 DC-V56-4 (blue bomb travel 0.6 s -> 1.6 s).
+    projectiles: {
+      ...shipped.projectiles,
+      "blue-bomb": preV56BlueBomb(shipped.projectiles["blue-bomb"]),
+    },
     archetypes: { ...shipped.archetypes, "killer-bee-queen": archetypeFromAuthored(authored) },
   };
 }

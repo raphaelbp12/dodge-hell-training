@@ -108,13 +108,15 @@ Review gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 161 | Apply Phase-1 Corrections To The Queen | pending | none |
+| 161 | Apply Phase-1 Corrections To The Queen | complete | none |
 
 ## Phase 161: Apply Phase-1 Corrections To The Queen
 
-Status: pending. Dependencies: none. Step prompts in [phase 161](plan/phase-161.md).
+Status: complete. Dependencies: none. [Phase 161 record](plan-archive/phase-161.md).
 
-- 161.1 Ring Aimed At The Player - pending.
-- 161.2 Phase-1 Bombs - pending.
-- 161.3 Phase-1 Stingers And Duplicate Marks - pending.
-- 161.4 Rules Version, Fingerprint And Register - pending.
+Outcome: the Queen's phase 1 now uses a player-aimed ring, 1.6 s blue bombs with 4 arms, the `white-bomb-v3` targeted bomb, corrected stinger shapes and no duplicate marks, under rules version `killer-bee-queen-nest-paladin-v23`.
+
+- 161.1 Ring Aimed At The Player - complete. A ring can be authored with `aim: "player"`, and the game and the study preview resolve it to the same bearings.
+- 161.2 Phase-1 Bombs - complete. The blue bomb takes 1.6 s, phase 1's blue ring has 4 arms and its targeted white bomb uses `white-bomb-v3`.
+- 161.3 Phase-1 Stingers And Duplicate Marks - complete. Red and yellow stingers are 3-arm player-aimed rings of 2-shot 11-degree arms, the blue stinger spans 18 degrees, and the duplicate marks are gone.
+- 161.4 Rules Version, Fingerprint And Register - complete. Rules version is `killer-bee-queen-nest-paladin-v23` with the fingerprint, mechanics notes and register updated.

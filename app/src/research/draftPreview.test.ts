@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { DEFAULT_DEBUG_SETTINGS } from "../game/config/debug";
 import type { CadencedAuthoredAttack } from "../game/config/data";
@@ -8,6 +9,10 @@ import {
   type AttackMarks,
   type EncounterConfig,
 } from "../game/config/encounter";
+import { AUTHORED_MONSTER_FILES } from "../game/config/data";
+import { resolveBearings } from "../game/simulation/patterns";
+import { exportedTracksOf, studyWindowsOfFile } from "./studyExport";
+import { validateObservationExport } from "./tagging";
 import { effectiveMarkPeriods } from "../game/simulation/test-support";
 import { advanceSimulation, createSimulation, setDebugSettings } from "../game/simulation/simulation";
 import { previewAt, previewVolleysOf, projectilesOfVolley } from "./draftPreview";
@@ -479,5 +484,82 @@ describe("phase 125: arena-center aim and one-of in the preview", () => {
     const pattern = { kind: "one-of", patterns: [center, fixed] };
     expect(fire(pattern, 0)[0].positionTiles.x).toBeLessThan(5);
     expect(fire(pattern, 1)[0].positionTiles.y).toBeGreaterThan(0.1);
+  });
+});
+
+// Plan V56 phase 161, step 161.1 (DC-V56-7): a player-aimed ring previews as the game resolves it.
+describe("projectilesOfVolley: player-aimed ring", () => {
+  const stinger = attackSpecFromAuthored({
+    ...attack,
+    pattern: {
+      kind: "ring",
+      arms: 3,
+      aim: "player",
+      emitterRadiusTiles: 0,
+      initialPhaseDegrees: 0,
+      clockwiseDegreesPerSecond: 0,
+      armPattern: { kind: "spread", shots: 2, arcDegrees: 11 },
+    },
+  });
+  const orientationsDegrees = (playerTiles: { x: number; y: number }) =>
+    projectilesOfVolley({
+      attack: stinger,
+      projectile: queen.projectiles[bullet],
+      volley: { timeSeconds: 10, burstIndex: 0, volleyIndex: 0 },
+      ageSeconds: 0,
+      epochSeconds: 10,
+      emitterTiles: { x: 0, y: 0 },
+      playerTiles,
+      headingRadians: 0,
+      tagIndex: 0,
+    }).projectiles.map((projectile) => (projectile.orientationRadians * 180) / Math.PI);
+
+  test("draws 6 bullets in pairs 120 degrees apart, centred on the player", () => {
+    const bearings = orientationsDegrees({ x: 0, y: 4 });
+    expect(bearings).toHaveLength(6);
+    [90, 210, 330].forEach((centre, arm) => {
+      expect(bearings[arm * 2]).toBeCloseTo(centre - 5.5, 6);
+      expect(bearings[arm * 2 + 1]).toBeCloseTo(centre + 5.5, 6);
+    });
+  });
+});
+
+describe("projectilesOfVolley: a loaded study track with a player-aimed ring", () => {
+  const study = validateObservationExport(
+    JSON.parse(readFileSync(new URL("../../../docs/killer-bee-queen-study-TFclwuPtC94.json", import.meta.url), "utf8")),
+  ) as StudyV6;
+  const windows = studyWindowsOfFile(study, AUTHORED_MONSTER_FILES["killer-bee-queen"]);
+  const loaded = exportedTracksOf(study, windows).find(
+    ({ track }) => track.attack.pattern.kind === "ring" && track.attack.pattern.aim === "player",
+  )!.track;
+
+  test("previews with the bearings the game resolves", () => {
+    const spec = attackSpecFromAuthored(loaded.attack);
+    const playerTiles = { x: -3, y: 7 };
+    const emitterTiles = { x: 1, y: -2 };
+    const [entry] = previewVolleysOf(loaded, windows, 1000, 1000);
+    const drawn = projectilesOfVolley({
+      attack: spec,
+      projectile: queen.projectiles[spec.projectileId],
+      volley: entry.volley,
+      ageSeconds: 0,
+      epochSeconds: entry.epochSeconds,
+      emitterTiles,
+      playerTiles,
+      headingRadians: 2,
+      tagIndex: 0,
+    }).projectiles.map((projectile) => projectile.orientationRadians);
+    const game = resolveBearings(spec.pattern, {
+      enemyPositionTiles: emitterTiles,
+      playerPositionTiles: playerTiles,
+      enemyHeadingRadians: 2,
+      ringPhaseRadians: 0,
+      volleyIndexInBurst: entry.volley.volleyIndex,
+      burstsFired: entry.volley.burstIndex,
+      secondsSinceEpoch: Math.max(0, entry.volley.timeSeconds - entry.epochSeconds),
+    }).map((bearing) => bearing.bearingRadians);
+    expect(drawn.length).toBeGreaterThan(1);
+    expect(drawn).toHaveLength(game.length);
+    drawn.forEach((radians, index) => expect(radians).toBeCloseTo(game[index], 9));
   });
 });

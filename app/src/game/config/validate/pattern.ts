@@ -36,7 +36,7 @@ export type AuthoredRingPattern = Readonly<{
   armSpreadDegreesPerSecond?: number;
   maxArmSpreadDegrees?: number;
   /** DC-V45-14: orients arm 0 from the enemy's heading; both fields or neither. */
-  aim?: "front";
+  aim?: "front" | "player";
   offsetDegrees?: number;
   armPattern?: ArmPattern;
 }>;
@@ -397,9 +397,11 @@ export function validateAttackPattern(
       "is not valid on a ring: rings keep an absolute phase (N14)",
     );
     // DC-V45-14: only `front` may orient a ring, and it needs its offset.
-    if ("aim" in pattern && pattern.aim !== "front")
-      reject(`${path}.aim`, 'must be "front" when authored on a ring');
-    const frontOptions = readFrontAim(pattern, path);
+    // DC-V56-7: `player` aims arm 0 at the player and takes no offset.
+    if ("aim" in pattern && pattern.aim !== "front" && pattern.aim !== "player")
+      reject(`${path}.aim`, 'must be "front" or "player" when authored on a ring');
+    const readFront = readFrontAim(pattern, path); // also rejects a stray offsetDegrees
+    const frontOptions = pattern.aim === "player" ? { aim: "player" as const } : readFront;
     const arms = safeCount(pattern.arms, `${path}.arms`);
     return Object.freeze({
       kind: "ring",

@@ -35,7 +35,8 @@ const rejects = (a: AttackSpec, message: string) =>
 describe("pattern shape branches", () => {
   test("a ring authors aim front and offsetDegrees together", () => {
     rejects(ring({ aim: "front" }), "must be authored together");
-    rejects(ring({ offsetDegrees: 5 }), "must be authored together");
+    rejects(ring({ aim: undefined, offsetDegrees: 5 }), "must be authored together");
+    rejects(ring({ offsetDegrees: 5 }), "player-aimed ring must not author offsetDegrees");
     rejects(ring({ aim: "front", offsetDegrees: Number.NaN }), "offsetDegrees must be finite");
     expect(() => validateAttackSpec(base, ring({ aim: "front", offsetDegrees: 5 }))).not.toThrow();
   });

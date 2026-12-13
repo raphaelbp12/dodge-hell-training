@@ -302,6 +302,8 @@ function validatePatternShape(pattern: AttackPattern): void {
     if (!Number.isFinite(pattern.initialPhaseRadians))
       throw new RangeError("initialPhaseRadians must be finite");
     validateRingPatternOptions(pattern);
+    if (pattern.aim === "player" && pattern.offsetDegrees !== undefined)
+      throw new RangeError("A player-aimed ring must not author offsetDegrees");
     if ((pattern.aim === "front") !== (pattern.offsetDegrees !== undefined))
       throw new RangeError("A ring's aim front and offsetDegrees must be authored together");
     if (pattern.offsetDegrees !== undefined && !Number.isFinite(pattern.offsetDegrees))

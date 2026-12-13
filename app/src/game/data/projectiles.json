@@ -79,7 +79,7 @@
     },
     "blue-bomb": {
       "type": "bomb",
-      "source": "killer-bee-queen-source.md row 30",
+      "source": "killer-bee-queen-source.md row 30; travel time 1.6 s from plan V56 DC-V56-4 and the user's timings in deferred-work D73 (1.63, 1.60 and 1.63 s in m5gZVbJv8R8)",
       "damageHp": 80,
       "armorPiercing": false,
       "conditions": [{ "key": "quiet", "seconds": 1 }],
@@ -87,7 +87,7 @@
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "rangeTiles": 1.8,
-      "travelSeconds": 0.6,
+      "travelSeconds": 1.6,
       "detonationRadiusTiles": 2
     },
     "red-stinger-small": {

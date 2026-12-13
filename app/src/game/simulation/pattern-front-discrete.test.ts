@@ -97,10 +97,15 @@ test("authored data accepts a front ring and a discrete scatter", () => {
   });
 });
 
+test("authored data accepts a player-aimed ring (DC-V56-7)", () => {
+  expect(authored({ ...ring, aim: "player" }).pattern).toMatchObject({ aim: "player" });
+});
+
 test("authored data rejects malformed front rings", () => {
   expect(() => authored({ ...ring, aim: "front" })).toThrow(/offsetDegrees/);
   expect(() => authored({ ...ring, aim: "front", offsetDegrees: Infinity })).toThrow(/offsetDegrees/);
-  expect(() => authored({ ...ring, aim: "player" })).toThrow(/aim/);
+  expect(() => authored({ ...ring, aim: "owner" })).toThrow(/aim/);
+  expect(() => authored({ ...ring, aim: "player", offsetDegrees: 0 })).toThrow(/offsetDegrees/);
   expect(() => authored({ ...ring, offsetDegrees: 90 })).toThrow(/offsetDegrees/);
 });
 
