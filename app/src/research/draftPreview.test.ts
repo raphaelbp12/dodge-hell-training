@@ -143,6 +143,96 @@ describe("previewVolleysOf (plan V23 step 99.1)", () => {
       expect(timesOf(previewVolleysOf(stepped, [window(10, 20, 1)], 19, 100)).slice(0, 3)).toEqual([11, 13, 14]);
     });
 
+    const rawOf = (t: AttackTrack, windowList: SegmentWindow[], time: number, lifetime: number) =>
+      previewVolleysOf(t, windowList, time, lifetime).map(({ volley }) => [
+        volley.timeSeconds,
+        volley.burstIndex,
+        volley.volleyIndex,
+      ]);
+    const noEffectRamp = { startSeconds: 1000, shortenSecondsPerSecond: 1, maxShortenSeconds: 1 };
+
+    test("a ramped multi-shot cadence fires each shot from the epoch, delay, interval and shortened cooldown", () => {
+      const ramped = withCadence({
+        shotsPerBurst: 2,
+        shotIntervalSeconds: 0.5,
+        cooldownAfterLastShotSeconds: 2,
+        initialDelaySeconds: 0.25,
+        cooldownRamp: { startSeconds: 0, shortenSecondsPerSecond: 0.1, maxShortenSeconds: 1 },
+      });
+      // Epoch 11, first 11.25; each cooldown is 2 less 0.1 per second since the epoch, measured at the burst's last shot.
+      const expected = [
+        [11.25, 0, 0], [11.75, 0, 1], [13.675, 1, 0], [14.175, 1, 1],
+        [15.8575, 2, 0], [16.3575, 2, 1], [17.82175, 3, 0], [18.32175, 3, 1], [19.589575, 4, 0],
+      ];
+      const actual = rawOf(ramped, [window(10, 20, 1)], 50, 100);
+      expect(actual).toHaveLength(expected.length);
+      actual.forEach((entry, index) => {
+        expect(entry[0]).toBeCloseTo(expected[index][0], 9);
+        expect(entry.slice(1)).toEqual(expected[index].slice(1));
+      });
+    });
+
+    test("a ramped cadence stops at the current time, the window's end and the lifetime, each bound inclusive or exclusive as the game does", () => {
+      const ramped = withCadence({
+        shotsPerBurst: 1,
+        shotIntervalSeconds: 0,
+        cooldownAfterLastShotSeconds: 1,
+        initialDelaySeconds: 0,
+        cooldownRamp: noEffectRamp,
+      });
+      // Volleys at 11, 12, 13 in a window ending at 13: the one at the end is not drawn.
+      expect(timesOf(previewVolleysOf(ramped, [window(10, 13, 1)], 50, 100))).toEqual([11, 12]);
+      // Before the later volleys' time, even though the window still runs.
+      expect(timesOf(previewVolleysOf(ramped, [window(10, 20, 1)], 11.5, 100))).toEqual([11]);
+      expect(timesOf(previewVolleysOf(ramped, [window(10, 20, 1)], 12, 100))).toEqual([11, 12]);
+      // A volley exactly one lifetime old is drawn, an older one is not.
+      expect(timesOf(previewVolleysOf(ramped, [window(10, 20, 1)], 12, 1))).toEqual([11, 12]);
+      expect(timesOf(previewVolleysOf(ramped, [window(10, 20, 1)], 12, 0.5))).toEqual([12]);
+    });
+
+    test("a ramped cadence's volleys take the epoch of the segment window they fall in", () => {
+      const ramped = withCadence({
+        shotsPerBurst: 1,
+        shotIntervalSeconds: 0,
+        cooldownAfterLastShotSeconds: 4,
+        initialDelaySeconds: 0,
+        cooldownRamp: noEffectRamp,
+      });
+      const parts: SegmentWindow[] = [
+        { segmentId: "only/a", startSeconds: 10, epochSeconds: 12, endSeconds: 20 },
+        { segmentId: "only/b", startSeconds: 20, epochSeconds: 25, endSeconds: 30 },
+      ];
+      expect(previewVolleysOf(ramped, parts, 50, 100).map((e) => [e.volley.timeSeconds, e.epochSeconds])).toEqual([
+        [12, 12], [16, 12], [20, 25], [24, 25], [28, 25],
+      ]);
+    });
+
+    test("a ramp that cuts a cooldown to zero or below ends the window's volleys", () => {
+      const cadenceWith = (shortenSecondsPerSecond: number) =>
+        withCadence({
+          shotsPerBurst: 1,
+          shotIntervalSeconds: 0,
+          cooldownAfterLastShotSeconds: 1,
+          initialDelaySeconds: 0,
+          cooldownRamp: { startSeconds: 0, shortenSecondsPerSecond, maxShortenSeconds: 5 },
+        });
+      // Shot at 11 (offset 0): cooldown 1, next 12 (offset 1): shortened by 1 or 2, so the cooldown is 0 or -1.
+      expect(timesOf(previewVolleysOf(cadenceWith(1), [window(10, 20, 1)], 19, 100))).toEqual([11, 12]);
+      expect(timesOf(previewVolleysOf(cadenceWith(2), [window(10, 20, 1)], 19, 100))).toEqual([11, 12]);
+    });
+
+    test("a cadence without a ramp fires on the closed-form schedule, one with a ramp on the game's running sum", () => {
+      const base = { shotsPerBurst: 2, shotIntervalSeconds: 0.1, cooldownAfterLastShotSeconds: 0.2, initialDelaySeconds: 0 };
+      const times = (cadence: AttackTrack["attack"]["cadence"]) =>
+        rawOf(withCadence(cadence), [window(10, 13, 1.3)], 12.3, 100).map(([time]) => time);
+      expect(times(base)).toEqual([
+        11.3, 11.4, 11.600000000000001, 11.700000000000001, 11.9, 12, 12.200000000000001, 12.3,
+      ]);
+      expect(times({ ...base, cooldownRamp: noEffectRamp })).toEqual([
+        11.3, 11.4, 11.6, 11.7, 11.899999999999999, 11.999999999999998, 12.199999999999998, 12.299999999999997,
+      ]);
+    });
+
     test("a volley at the current time is drawn, one after it is not", () => {
       expect(timesOf(previewVolleysOf(burst, win, 13.5, 100)).slice(-1)).toEqual([13.5]);
       expect(timesOf(previewVolleysOf(burst, win, 13.49, 100)).slice(-1)).toEqual([13.25]);
@@ -228,6 +318,12 @@ describe("previewVolleysOf (plan V23 step 99.1)", () => {
     expect(
       previewVolleysOf(marked, [window(10, 20)], 20, 100).map(({ volley }) => [volley.burstIndex, volley.volleyIndex]),
     ).toEqual([[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2]]);
+  });
+
+  test("a cadence track's marks in a later window win over its cadence, a plain track's are ignored", () => {
+    const later = volleys(35);
+    expect(timesOf(previewVolleysOf(track({ exportsCadence: true, marks: later }), windows, 39, 100))).toEqual([15, 35]);
+    expect(previewVolleysOf(track({ marks: later }), windows, 39, 100)).toEqual([]);
   });
 
   test("a track with no volley mark in its first window draws nothing, even with later marks (Q16)", () => {

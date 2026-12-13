@@ -110,6 +110,21 @@ describe("cadence export (plan V55 step 160.2)", () => {
     expect(attack.cadence).toBeUndefined();
   });
 
+  test("an unflagged track whose only marks are in a later window is dropped (Q16)", () => {
+    const attack = attackOf(
+      queenStudy(
+        [
+          { timeSeconds: 10, segmentId: PHASE_6, telegraphEndSeconds: 12 },
+          { timeSeconds: 20, segmentId: "other", telegraphEndSeconds: 21 },
+          { timeSeconds: 30, segmentId: PHASE_6, telegraphEndSeconds: 32 },
+          { timeSeconds: 40, segmentId: "other", telegraphEndSeconds: 41 },
+        ],
+        { "machine-gun": { marks: volleys(35) } },
+      ),
+    );
+    expect(attack).toBeUndefined();
+  });
+
   test("a flagged track's volley marks still win over its cadence (Q15)", () => {
     const attack = attackOf(
       queenStudy(boundaries, { "machine-gun": { exportsCadence: true, marks: volleys(11, 12) } }),
