@@ -93,6 +93,76 @@ describe("previewVolleysOf (plan V23 step 99.1)", () => {
     expect(timesOf(previewVolleysOf(cadence, windows, 31.2, 100)).slice(-2)).toEqual([19.5, 31]);
   });
 
+  describe("cadence volleys, exactly", () => {
+    const withCadence = (cadence: object, overrides: Partial<AttackTrack> = {}) =>
+      track({ exportsCadence: true, attack: { ...attack, cadence } as CadencedAuthoredAttack, ...overrides });
+    // Telegraph ends at 11.5 (+0.5 delay = 12); period (3 - 1) * 0.25 + 0.75 = 1.25.
+    const burst = withCadence({
+      shotsPerBurst: 3,
+      shotIntervalSeconds: 0.25,
+      cooldownAfterLastShotSeconds: 0.75,
+      initialDelaySeconds: 0.5,
+    });
+    const win = [window(10, 20, 1.5)];
+    const indicesOf = (time: number, lifetime: number) =>
+      previewVolleysOf(burst, win, time, lifetime).map(({ volley }) => [
+        volley.timeSeconds,
+        volley.burstIndex,
+        volley.volleyIndex,
+      ]);
+
+    test("each burst's shots are one interval apart and bursts one period apart", () => {
+      expect(indicesOf(14.5, 100)).toEqual([
+        [12, 0, 0], [12.25, 0, 1], [12.5, 0, 2],
+        [13.25, 1, 0], [13.5, 1, 1], [13.75, 1, 2],
+        [14.5, 2, 0],
+      ]);
+    });
+
+    test("a volley at the current time is drawn, one after it is not", () => {
+      expect(timesOf(previewVolleysOf(burst, win, 13.5, 100)).slice(-1)).toEqual([13.5]);
+      expect(timesOf(previewVolleysOf(burst, win, 13.49, 100)).slice(-1)).toEqual([13.25]);
+    });
+
+    test("a volley exactly one lifetime old is drawn, an older one is not", () => {
+      expect(timesOf(previewVolleysOf(burst, win, 13.5, 0.25))).toEqual([13.25, 13.5]);
+      expect(timesOf(previewVolleysOf(burst, win, 13.5, 0.24))).toEqual([13.5]);
+      expect(timesOf(previewVolleysOf(burst, win, 13.75, 0.5))).toEqual([13.25, 13.5, 13.75]);
+      expect(timesOf(previewVolleysOf(burst, win, 14.5, 1.25))).toEqual([13.25, 13.5, 13.75, 14.5]);
+    });
+
+    test("a volley at the window's end is not drawn, nor any before its start", () => {
+      const ends = withCadence({ shotsPerBurst: 1, shotIntervalSeconds: 0, cooldownAfterLastShotSeconds: 1, initialDelaySeconds: 0 });
+      expect(timesOf(previewVolleysOf(ends, [window(10, 13, 0)], 50, 100))).toEqual([10, 11, 12]);
+      expect(timesOf(previewVolleysOf(ends, [window(10, 13, 0)], 10, 100))).toEqual([10]);
+      expect(timesOf(previewVolleysOf(ends, [window(10, 13, 0)], 9.9, 100))).toEqual([]);
+    });
+
+    test("a window run's volleys take the epoch of the segment window they fall in", () => {
+      const run = withCadence({ shotsPerBurst: 1, shotIntervalSeconds: 0, cooldownAfterLastShotSeconds: 4, initialDelaySeconds: 0 });
+      const parts: SegmentWindow[] = [
+        { segmentId: "only/a", startSeconds: 10, epochSeconds: 12, endSeconds: 20 },
+        { segmentId: "only/b", startSeconds: 20, epochSeconds: 25, endSeconds: 30 },
+      ];
+      expect(previewVolleysOf(run, parts, 50, 100).map((e) => [e.volley.timeSeconds, e.epochSeconds])).toEqual([
+        [12, 12], [16, 12], [20, 25], [24, 25], [28, 25],
+      ]);
+    });
+
+    test("a cadence that cannot be previewed draws nothing", () => {
+      const probabilistic = withCadence({
+        kind: "probabilistic", initialDelaySeconds: 0, attemptEverySeconds: 1, successChance: 1, shotDelaySeconds: 0.5,
+      });
+      const choices = withCadence({
+        shotsPerBurst: 1, shotIntervalSeconds: 0.1, cooldownChoicesSeconds: [1, 2], initialDelaySeconds: 0,
+      });
+      const zero = withCadence({ shotsPerBurst: 1, shotIntervalSeconds: 0.1, cooldownAfterLastShotSeconds: 0, initialDelaySeconds: 0 });
+      const negative = withCadence({ shotsPerBurst: 1, shotIntervalSeconds: 0.1, cooldownAfterLastShotSeconds: -1, initialDelaySeconds: 0 });
+      for (const unpreviewable of [probabilistic, choices, zero, negative])
+        expect(previewVolleysOf(unpreviewable, win, 15, 100)).toEqual([]);
+    });
+  });
+
   test("a track with neither marks nor exportsCadence draws nothing", () => {
     expect(previewVolleysOf(track(), windows, 15, 100)).toEqual([]);
   });
