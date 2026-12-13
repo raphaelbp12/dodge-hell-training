@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { DEFAULT_DEBUG_SETTINGS } from "../game/config/debug";
 import type { CadencedAuthoredAttack } from "../game/config/data";
@@ -8,6 +9,10 @@ import {
   type AttackMarks,
   type EncounterConfig,
 } from "../game/config/encounter";
+import { AUTHORED_MONSTER_FILES } from "../game/config/data";
+import { resolveBearings } from "../game/simulation/patterns";
+import { exportedTracksOf, studyWindowsOfFile } from "./studyExport";
+import { validateObservationExport } from "./tagging";
 import { effectiveMarkPeriods } from "../game/simulation/test-support";
 import { advanceSimulation, createSimulation, setDebugSettings } from "../game/simulation/simulation";
 import { previewAt, previewVolleysOf, projectilesOfVolley } from "./draftPreview";
@@ -516,5 +521,45 @@ describe("projectilesOfVolley: player-aimed ring", () => {
       expect(bearings[arm * 2]).toBeCloseTo(centre - 5.5, 6);
       expect(bearings[arm * 2 + 1]).toBeCloseTo(centre + 5.5, 6);
     });
+  });
+});
+
+describe("projectilesOfVolley: a loaded study track with a player-aimed ring", () => {
+  const study = validateObservationExport(
+    JSON.parse(readFileSync(new URL("../../../docs/killer-bee-queen-study-TFclwuPtC94.json", import.meta.url), "utf8")),
+  ) as StudyV6;
+  const windows = studyWindowsOfFile(study, AUTHORED_MONSTER_FILES["killer-bee-queen"]);
+  const loaded = exportedTracksOf(study, windows).find(
+    ({ track }) => track.attack.pattern.kind === "ring" && track.attack.pattern.aim === "player",
+  )!.track;
+
+  test("previews with the bearings the game resolves", () => {
+    const spec = attackSpecFromAuthored(loaded.attack);
+    const playerTiles = { x: -3, y: 7 };
+    const emitterTiles = { x: 1, y: -2 };
+    const [entry] = previewVolleysOf(loaded, windows, 1000, 1000);
+    const drawn = projectilesOfVolley({
+      attack: spec,
+      projectile: queen.projectiles[spec.projectileId],
+      volley: entry.volley,
+      ageSeconds: 0,
+      epochSeconds: entry.epochSeconds,
+      emitterTiles,
+      playerTiles,
+      headingRadians: 2,
+      tagIndex: 0,
+    }).projectiles.map((projectile) => projectile.orientationRadians);
+    const game = resolveBearings(spec.pattern, {
+      enemyPositionTiles: emitterTiles,
+      playerPositionTiles: playerTiles,
+      enemyHeadingRadians: 2,
+      ringPhaseRadians: 0,
+      volleyIndexInBurst: entry.volley.volleyIndex,
+      burstsFired: entry.volley.burstIndex,
+      secondsSinceEpoch: Math.max(0, entry.volley.timeSeconds - entry.epochSeconds),
+    }).map((bearing) => bearing.bearingRadians);
+    expect(drawn.length).toBeGreaterThan(1);
+    expect(drawn).toHaveLength(game.length);
+    drawn.forEach((radians, index) => expect(radians).toBeCloseTo(game[index], 9));
   });
 });
