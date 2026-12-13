@@ -99,6 +99,8 @@ Review gates:
 
 Status: pending. Dependencies: none. Step prompts in [phase 162](plan/phase-162.md).
 
-- 162.1 Ink Dojo - Training First - pending.
-- 162.2 Card Table - Challenge First - pending.
-- 162.3 Living Diorama - Both Combined - pending.
+- 162.1 Ink Dojo - Training First - pending: mockups made; three Challenge-plaque names still differ from the app's (critic FAIL after two fix rounds).
+- 162.2 Card Table - Challenge First - complete: a Challenge-first card table with the Normal playlist fanned on felt, mockups and system sheet under `docs/design/home-v57/card-table/`.
+- 162.3 Living Diorama - Both Combined - complete: a full-frame pixel world in static SVG with a training hall and a challenge tower, mockups and system sheet under `docs/design/home-v57/living-diorama/`.
+
+The phase stays pending until step 162.1 passes and the user has reviewed the six images (plan V57 review gate).

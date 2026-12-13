@@ -16,7 +16,7 @@ Every step shares these requirements, from plan V57's Confirmed Design:
 
 ### Step 162.1 - Ink Dojo - Training First
 
-Status: pending. Dependencies: none.
+Status: pending. Dependencies: none. Critic FAIL after two fix rounds (2026-12-13): the Challenge plaque in `ink-dojo/home.html` (lines 208-211) shows "Killer Bee Queen drill", "Patience" and "Celestial" instead of the app's names "Killer Bee Queen", "Shatters: Patience" and "O3: Celestial".
 
 **Implementation prompt**
 
@@ -30,7 +30,7 @@ Design the **Ink Dojo** design system and its home screen for the **Training fir
 
 ### Step 162.2 - Card Table - Challenge First
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -44,7 +44,7 @@ Design the **Card Table** design system and its home screen for the **Challenge 
 
 ### Step 162.3 - Living Diorama - Both Combined
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
