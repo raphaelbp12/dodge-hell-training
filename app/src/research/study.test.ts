@@ -219,6 +219,17 @@ describe("validateStudyV6", () => {
     expect(() => validateStudyV6({ ...minimalStudy(), ...overrides })).toThrow(new RegExp(path));
   });
 
+  test.each([false, "true", 1, null])("rejects exportsCadence %j with its message", (value) => {
+    const study = { ...minimalStudy(), tracks: [{ ...track("t"), exportsCadence: value }] };
+    expect(() => validateStudyV6(study)).toThrow(/tracks\[0\]\.exportsCadence.*must be true when present/);
+  });
+
+  test("accepts exportsCadence true or absent", () => {
+    const withTrue = minimalStudy({ tracks: [{ ...track("t"), exportsCadence: true }] as never });
+    expect(validateStudyV6(withTrue)).toBe(withTrue);
+    expect(validateStudyV6(minimalStudy({ tracks: [track("t")] as never }))).toBeTruthy();
+  });
+
   test("a periodic track round-trips through JSON", () => {
     const study = minimalStudy({ tracks: [{ ...track("t"), periodSeconds: 4 }] as never });
     expect(validateStudyV6(JSON.parse(JSON.stringify(study)))).toEqual(study);
