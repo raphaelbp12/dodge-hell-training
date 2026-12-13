@@ -119,6 +119,30 @@ describe("previewVolleysOf (plan V23 step 99.1)", () => {
       ]);
     });
 
+    test("a cooldown ramp shortens each cooldown as the game does", () => {
+      const ramped = withCadence({
+        shotsPerBurst: 1,
+        shotIntervalSeconds: 0,
+        cooldownAfterLastShotSeconds: 2,
+        initialDelaySeconds: 0,
+        cooldownRamp: { startSeconds: 0, shortenSecondsPerSecond: 0.1, maxShortenSeconds: 1 },
+      });
+      // Epoch 11: shot at 11, cooldown 2 - 0.1 * 0 = 2; shot at 13 shortens by 0.2; at 14.8 by 0.38.
+      expect(timesOf(previewVolleysOf(ramped, [window(10, 20, 1)], 19, 100)).slice(0, 3)).toEqual([11, 13, 14.8]);
+    });
+
+    test("a stepped cooldown ramp shortens each cooldown as the game does", () => {
+      const stepped = withCadence({
+        shotsPerBurst: 1,
+        shotIntervalSeconds: 0,
+        cooldownAfterLastShotSeconds: 2,
+        initialDelaySeconds: 0,
+        cooldownStepRamp: { startSeconds: 1, everySeconds: 1, shortenSeconds: 0.5, maxShortenSeconds: 1 },
+      });
+      // Shot at 11 (offset 0, no step): next 13; offset 2 has 2 steps (cap 1): next 14.
+      expect(timesOf(previewVolleysOf(stepped, [window(10, 20, 1)], 19, 100)).slice(0, 3)).toEqual([11, 13, 14]);
+    });
+
     test("a volley at the current time is drawn, one after it is not", () => {
       expect(timesOf(previewVolleysOf(burst, win, 13.5, 100)).slice(-1)).toEqual([13.5]);
       expect(timesOf(previewVolleysOf(burst, win, 13.49, 100)).slice(-1)).toEqual([13.25]);

@@ -4,6 +4,7 @@
  * tracks. It runs no simulation and owns no clock; the video's `mediaTime` is
  * the only time it reads (M01, L32).
  */
+import { cooldownShortenSeconds } from "../game/simulation/step-ramp";
 import {
   attackSpecFromAuthored,
   type AttackSpec,
@@ -200,7 +201,27 @@ function cadenceVolleysOf(
   if (!(period > 0)) return [];
   const segmentWindowsOfTrack = windowsForTrack(windows, track.location);
   const volleys: { volley: DraftVolley; epochSeconds: number }[] = [];
+  const ramped = cadence.cooldownRamp !== undefined || cadence.cooldownStepRamp !== undefined;
   for (const window of trackWindowsOf(track, windows)) {
+    if (ramped) {
+      // The game's variable cadence: each cooldown is shortened by the ramp, measured from the window's epoch.
+      let due = window.epochSeconds + initialDelaySeconds;
+      for (let shotCount = 0; due <= timeSeconds && due < window.endSeconds; shotCount++) {
+        const shot = shotCount % shotsPerBurst;
+        if (due >= timeSeconds - lifetimeSeconds)
+          volleys.push({
+            volley: { timeSeconds: due, burstIndex: Math.floor(shotCount / shotsPerBurst), volleyIndex: shot },
+            epochSeconds: (windowAt(segmentWindowsOfTrack, due) ?? window).epochSeconds,
+          });
+        const step =
+          shot < shotsPerBurst - 1
+            ? shotIntervalSeconds
+            : cooldownAfterLastShotSeconds - cooldownShortenSeconds(cadence, due - window.epochSeconds);
+        if (!(step > 0)) break;
+        due += step;
+      }
+      continue;
+    }
     const first = window.epochSeconds + initialDelaySeconds;
     // Stryker disable next-line ArithmeticOperator: equivalent: a wider upper bound only visits bursts whose volleys the per-volley window and lifetime checks below discard.
     const lastBurst = Math.floor((Math.min(timeSeconds, window.endSeconds) - first) / period);
@@ -230,7 +251,7 @@ export function previewVolleysOf(
   timeSeconds: number,
   lifetimeSeconds: number,
 ): readonly Readonly<{ volley: DraftVolley; epochSeconds: number }>[] {
-  const marks = trackMarksOf(track, windows);
+  const marks = trackMarksOf(track, windows, track.exportsCadence === true);
   if (marks === null) return track.exportsCadence ? cadenceVolleysOf(track, windows, timeSeconds, lifetimeSeconds) : [];
   const segmentWindowsOfTrack = windowsForTrack(windows, track.location);
   return trackWindowsOf(track, windows)

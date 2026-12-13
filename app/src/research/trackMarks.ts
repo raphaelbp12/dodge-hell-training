@@ -43,6 +43,16 @@ export function firstWindowOf(
   return trackWindowsOf(track, windows)[0] ?? null;
 }
 
+/** The track's first window holding a volley mark, or null when none does: marks in any window of the segment count. */
+function markedWindowOf(
+  track: AttackTrack,
+  windows: readonly SegmentWindow[],
+): SegmentWindow | null {
+  return (
+    trackWindowsOf(track, windows).find((window) => volleyTimesInWindow(track, windows, window).length > 0) ?? null
+  );
+}
+
 /** The track's volley mark times inside `window`, one of `trackWindowsOf`, sorted. */
 export function volleyTimesInWindow(
   track: AttackTrack,
@@ -88,12 +98,14 @@ export function repeatTimesOf(
  * threshold (Q09), duplicates kept (Q08). A periodic track adds its period and,
  * when its end mark is inside the first window, its stop (Q06, Q07). Null when
  * the first window has no volley mark, so export drops the track (Q16).
+ * With `anyWindow` (a cadence track), the first window holding a volley mark is used instead.
  */
 export function trackMarksOf(
   track: AttackTrack,
   windows: readonly SegmentWindow[],
+  anyWindow = false,
 ): AttackMarks | null {
-  const window = firstWindowOf(track, windows);
+  const window = anyWindow ? markedWindowOf(track, windows) : firstWindowOf(track, windows);
   if (window === null) return null;
   const offsets = volleyTimesInWindow(track, windows, window).map((time) =>
     roundToMillisecond(time - window.startSeconds),

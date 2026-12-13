@@ -94,6 +94,22 @@ describe("cadence export (plan V55 step 160.2)", () => {
     expect(attackOf(queenStudy(boundaries, CLEARED))).toBeUndefined();
   });
 
+  test("a flagged track's marks in a later window still win over its cadence", () => {
+    const attack = attackOf(
+      queenStudy(
+        [
+          { timeSeconds: 10, segmentId: PHASE_6, telegraphEndSeconds: 12 },
+          { timeSeconds: 20, segmentId: "other", telegraphEndSeconds: 21 },
+          { timeSeconds: 30, segmentId: PHASE_6, telegraphEndSeconds: 32 },
+          { timeSeconds: 40, segmentId: "other", telegraphEndSeconds: 41 },
+        ],
+        { "machine-gun": { exportsCadence: true, marks: volleys(35) } },
+      ),
+    )!;
+    expect(attack.marks).toBeDefined();
+    expect(attack.cadence).toBeUndefined();
+  });
+
   test("a flagged track's volley marks still win over its cadence (Q15)", () => {
     const attack = attackOf(
       queenStudy(boundaries, { "machine-gun": { exportsCadence: true, marks: volleys(11, 12) } }),

@@ -207,7 +207,7 @@ export function exportedTracksOf(
   windows: readonly SegmentWindow[],
 ): readonly Readonly<{ track: AttackTrack; marks: AttackMarks | null }>[] {
   return study.tracks.flatMap((track) => {
-    const marks = trackMarksOf(track, windows);
+    const marks = trackMarksOf(track, windows, track.exportsCadence === true);
     return marks === null && !track.exportsCadence ? [] : [{ track, marks }];
   });
 }
