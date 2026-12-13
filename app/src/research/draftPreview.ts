@@ -192,14 +192,14 @@ function cadenceVolleysOf(
   lifetimeSeconds: number,
 ): readonly Readonly<{ volley: DraftVolley; epochSeconds: number }>[] {
   const cadence = track.attack.cadence;
-  if (!("shotsPerBurst" in cadence) || cadence.cooldownAfterLastShotSeconds === undefined) return [];
-  const { shotsPerBurst, shotIntervalSeconds, cooldownAfterLastShotSeconds, initialDelaySeconds } = cadence;
+  if (!("shotsPerBurst" in cadence)) return [];
+  // A missing cooldown (cooldown choices) makes the period NaN, which is not previewed below.
+  const { shotsPerBurst, shotIntervalSeconds, cooldownAfterLastShotSeconds = NaN, initialDelaySeconds } = cadence;
   const period = (shotsPerBurst - 1) * shotIntervalSeconds + cooldownAfterLastShotSeconds;
   if (!(period > 0)) return [];
   const segmentWindowsOfTrack = windowsForTrack(windows, track.location);
   const volleys: { volley: DraftVolley; epochSeconds: number }[] = [];
   for (const window of trackWindowsOf(track, windows)) {
-    if (window.startSeconds > timeSeconds) continue;
     const first = window.epochSeconds + initialDelaySeconds;
     const lastBurst = Math.floor((Math.min(timeSeconds, window.endSeconds) - first) / period);
     for (let burst = Math.max(0, Math.ceil((timeSeconds - lifetimeSeconds - first) / period) - 1); burst <= lastBurst; burst++)

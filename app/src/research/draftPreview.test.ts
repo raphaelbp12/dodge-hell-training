@@ -149,6 +149,15 @@ describe("previewVolleysOf (plan V23 step 99.1)", () => {
       ]);
     });
 
+    test("far into a long window only the volleys still drawn are found, without walking the whole window", () => {
+      // first 12, period 1.25: volleys in [97, 100] are bursts 68 to 70.
+      const times = timesOf(previewVolleysOf(burst, [window(10, 1000, 1.5)], 100, 3));
+      expect(times).toEqual([97, 97.25, 97.5, 98.25, 98.5, 98.75, 99.5, 99.75, 100]);
+      // A loop bound taken from the window's end instead of the current time would walk 1e9 bursts.
+      const one = withCadence({ shotsPerBurst: 1, shotIntervalSeconds: 0, cooldownAfterLastShotSeconds: 1, initialDelaySeconds: 0 });
+      expect(timesOf(previewVolleysOf(one, [window(10, 1e9, 0)], 12.5, 100))).toEqual([10, 11, 12]);
+    });
+
     test("a cadence that cannot be previewed draws nothing", () => {
       const probabilistic = withCadence({
         kind: "probabilistic", initialDelaySeconds: 0, attemptEverySeconds: 1, successChance: 1, shotDelaySeconds: 0.5,
