@@ -455,7 +455,7 @@ const OTHER_ENCOUNTER_GOLDEN = {
 // The rules fingerprints at commit 44e3c30 (before Celestial).
 const OTHER_FINGERPRINTS = {
   "crystal-worm": "e004394e9fcc88e8810a315ef39fb226f57cf842706c8ba2c33e886c36fc12d7",
-  "killer-bee-queen": "d634c91cea073f1017498b992b5b29e60f5080becb5907c413af5151d1129de2",
+  "killer-bee-queen": "e6f8cf1a785ba70dbcc89ee4324382a64dcdfe22ef1454a95ed37c49e61ce606",
   loom: "efcd0a21d20ff7fdc79ca368a7a4bfcbe1b54a5392fd0981d1e4a7685d6e157f",
   miasma: "371962145c4e2a63e6d4f9d64db4438b599b3e19c5f540ce000689f900c9f692",
   patience: "a46046493bdabefca66ffa155c171b80bfdd6ea9b0094ba1ff0f950db5b2ea94",

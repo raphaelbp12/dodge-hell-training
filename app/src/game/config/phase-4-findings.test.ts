@@ -35,13 +35,13 @@ test("each ring fires on one 1.45 s cadence with no marks and no wave count", ()
   }
 });
 
-test("each ring is 4 arms of a 5-glaive fan 6 degrees apart, turning 22.5 degrees per wave", () => {
+test("each ring is 4 arms of a 5-glaive fan 6 degrees apart, turning 22.5 degrees counter-clockwise per wave", () => {
   for (const ring of rings) {
     const attack = phase4.attacks.find((entry) => entry.id === ring.id)!;
     if (attack.pattern.kind !== "ring") throw new Error("expected ring");
     expect(attack.pattern.arms).toBe(4);
     expect(attack.pattern.clockwiseDegreesPerSecond).toBe(0);
-    expect(attack.pattern.perBurstAdvanceDegrees).toBe(22.5);
+    expect(attack.pattern.perBurstAdvanceDegrees).toBe(-22.5);
     expect(attack.pattern.armPattern).toEqual({ kind: "spread", shots: 5, arcDegrees: 24 });
     const degreesAt = (burstsFired: number) =>
       resolveBearings(attack.pattern, {
@@ -63,10 +63,14 @@ test("each ring is 4 arms of a 5-glaive fan 6 degrees apart, turning 22.5 degree
         expect(first.map(round)).toContain(expected);
       }
     }
-    const second = degreesAt(1);
-    expect(second.map((degrees) => round((degrees - 22.5 + 360) % 360)).sort((a, b) => a - b)).toEqual(
-      first.map(round).sort((a, b) => a - b),
-    );
+    // Bearings are atan2(dy, dx) with y south, so a larger angle is clockwise on screen (as
+    // the Queen's `ccw` orbit decreases it): every wave turns 22.5 degrees counter-clockwise.
+    const sorted = (values: number[]) => values.map(round).sort((a, b) => a - b);
+    for (const wave of [1, 2, 3]) {
+      expect(sorted(degreesAt(wave).map((degrees) => (degrees + 22.5 * wave) % 360))).toEqual(
+        sorted(first),
+      );
+    }
   }
 });
 

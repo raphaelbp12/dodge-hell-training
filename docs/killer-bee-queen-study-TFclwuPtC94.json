@@ -1728,7 +1728,7 @@
           "emitterRadiusTiles": 0,
           "initialPhaseDegrees": 45,
           "clockwiseDegreesPerSecond": 0,
-          "perBurstAdvanceDegrees": 22.5,
+          "perBurstAdvanceDegrees": -22.5,
           "armPattern": {
             "kind": "spread",
             "shots": 5,
@@ -1762,7 +1762,7 @@
           "emitterRadiusTiles": 0,
           "initialPhaseDegrees": -22.5,
           "clockwiseDegreesPerSecond": 0,
-          "perBurstAdvanceDegrees": 22.5,
+          "perBurstAdvanceDegrees": -22.5,
           "armPattern": {
             "kind": "spread",
             "shots": 5,
@@ -1796,7 +1796,7 @@
           "emitterRadiusTiles": 0,
           "initialPhaseDegrees": 0,
           "clockwiseDegreesPerSecond": 0,
-          "perBurstAdvanceDegrees": 22.5,
+          "perBurstAdvanceDegrees": -22.5,
           "armPattern": {
             "kind": "spread",
             "shots": 5,
