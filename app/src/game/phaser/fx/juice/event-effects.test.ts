@@ -119,4 +119,17 @@ describe("EventEffects", () => {
     win.fx.frame(frameOf({}));
     expect(win.over.count).toBeGreaterThan(first);
   });
+
+  it.each([
+    [60, false, 144],
+    [144, false, 144],
+    [240, false, 144],
+    [60, true, 43],
+  ])("confetti totals the same at %i Hz (reduced motion %s)", (hz, reduced, expected) => {
+    const { over, fx } = make(reduced);
+    const deltaSeconds = 1 / hz;
+    fx.frame(frameOf({ deltaSeconds }, { ended: { outcome: "cleared" } }));
+    for (let i = 0; i < 2 * hz; i++) fx.frame(frameOf({ deltaSeconds }));
+    expect(Math.abs(over.count - expected)).toBeLessThanOrEqual(3);
+  });
 });

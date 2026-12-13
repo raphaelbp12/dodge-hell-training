@@ -810,6 +810,16 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 
 **Fidelity gap this leaves.** After wave 1, the fan directions differ from the footage by up to 45 degrees; the fan shape, speeds and cadence match.
 
+### D80 - Build The Chosen Home Screen Redesign
+
+**What.** Rebuild the game's home screen (and the screens behind it) in one of the three design systems explored by plan V57 under `docs/design/home-v57/`: Ink Dojo (Training first), Card Table (Challenge first) or Living Diorama (both combined, full-screen canvas with every control in the game world).
+
+**Why deferred.** Plan V57 (DC-V57-1) produces mockups only, so the user can compare the three directions before any code is planned.
+
+**Blocked on.** The user choosing a design, or a combination of them, from the phase 162 mockups, and a new `/brainstorm` for its scope.
+
+**Fidelity gap this leaves.** None for gameplay; the home screen keeps today's look and its Training / Challenge switch.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.
