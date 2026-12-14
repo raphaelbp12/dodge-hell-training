@@ -1,7 +1,10 @@
+/* <main> scrolls, not the document: itch.io frames the game with scrolling="no",
+   and fullscreen shows only <main> (docs/itch-io/page.md, issue #162). */
 .shell {
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  height: 100svh;
+  overflow-y: auto;
 }
 .session {
   height: 100svh;
