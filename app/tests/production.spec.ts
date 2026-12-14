@@ -444,7 +444,15 @@ test("production assets serve the tagger under the Pages project path", async ({
   expect(new URL(page.url()).pathname).toBe("/dodge-hell-training/");
   await expect(tagger).toBeVisible();
   await page.goto("./");
-  await page.getByRole("link", { name: "Video tagger", exact: true }).click();
-  await expect(tagger).toBeVisible();
+  // The footer link opens a new tab, so it cannot replace the game inside the itch.io iframe.
+  const [popup] = await Promise.all([
+    page.waitForEvent("popup"),
+    page.getByRole("link", { name: "Video tagger", exact: true }).click(),
+  ]);
+  popup.on("pageerror", (error) => errors.push(error.message));
+  await expect(
+    popup.getByRole("heading", { name: / tagger$/, level: 1 }),
+  ).toBeVisible();
+  expect(new URL(popup.url()).pathname).toBe("/dodge-hell-training/");
   expect(errors).toEqual([]);
 });

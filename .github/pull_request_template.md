@@ -20,6 +20,10 @@ Mark each gate "ran" with its result, or "not applicable" with the reason (see [
 - [ ] `rulesVersion` changed: yes / no
 - [ ] `app/src/game/config/rules-fingerprint.json` changed: yes / no
 
+## itch.io page
+
+- [ ] Player-visible change (bosses, modes, Challenge rules, controls, features): `docs/itch-io/description.html` updated, to paste into the itch.io page after merge: yes / not applicable
+
 ## Deferred register
 
 - [ ] An item in `docs/deferred-work.md` was touched: no / yes, approved by:
