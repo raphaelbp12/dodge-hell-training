@@ -224,6 +224,81 @@ describe("ReplayLibrary", () => {
     expect(await broken.list()).toEqual([]);
   });
 
+  /** A factory whose opened database runs `patch` over every transaction it hands out. */
+  function patched(factory: IDBFactory, patch: (tx: IDBTransaction, mode?: IDBTransactionMode) => void) {
+    const open = factory.open.bind(factory);
+    const wrapped = Object.create(factory) as IDBFactory;
+    wrapped.open = (name, version) => {
+      const r = open(name, version);
+      r.addEventListener("success", () => {
+        const db = r.result;
+        const real = db.transaction.bind(db);
+        db.transaction = (stores, mode, options) => {
+          const tx = real(stores, mode, options);
+          patch(tx, mode);
+          return tx;
+        };
+      });
+      return r;
+    };
+    return wrapped;
+  }
+
+  describe("when a transaction fails after it started", () => {
+    it("save resolves null and stores nothing when the write aborts", { timeout: 2000 }, async () => {
+      const factory = new IDBFactory();
+      const lib = library(
+        patched(factory, (tx, mode) => {
+          if (mode === "readwrite") queueMicrotask(() => tx.abort());
+        }),
+      );
+      expect(await lib.save(file(), "a")).toBeNull();
+      expect(lib.warning).toBe("Replay could not be saved. Download it to keep it.");
+      expect(await library(factory).list()).toEqual([]);
+    });
+
+    it("remove keeps the entry and warns when the delete aborts", { timeout: 2000 }, async () => {
+      const factory = new IDBFactory();
+      await library(factory).save(file(), "a");
+      const lib = library(
+        patched(factory, (tx, mode) => {
+          if (mode === "readwrite") queueMicrotask(() => tx.abort());
+        }),
+      );
+      await lib.remove("saved:id1");
+      expect(lib.warning).toBe("Replay library could not be updated.");
+      expect((await library(factory).list()).map((e) => e.name)).toEqual(["a"]);
+    });
+
+    it("list and load resolve empty and warn when a read request errors", { timeout: 2000 }, async () => {
+      const failing = <T>(): IDBRequest<T> => {
+        const req: Partial<IDBRequest<T>> = { error: new DOMException("read failed", "UnknownError") };
+        setTimeout(() => req.onerror?.call(req as IDBRequest<T>, new Event("error")));
+        return req as IDBRequest<T>;
+      };
+      const factory = new IDBFactory();
+      await library(factory).save(file(), "a");
+      const make = () =>
+        library(
+          patched(factory, (tx) => {
+            const objectStore = tx.objectStore.bind(tx);
+            tx.objectStore = (name) => {
+              const store = objectStore(name);
+              store.getAll = failing;
+              store.get = failing;
+              return store;
+            };
+          }),
+        );
+      const listing = make();
+      expect(await listing.list()).toEqual([]);
+      expect(listing.warning).toBe("Replay library could not be updated.");
+      const loading = make();
+      expect(await loading.load("saved:id1")).toBeNull();
+      expect(loading.warning).toBe("Replay library could not be updated.");
+    });
+  });
+
   describe("when the database is unavailable", () => {
     async function expectEmpty(lib: ReplayLibrary) {
       expect(await lib.list()).toEqual([]);

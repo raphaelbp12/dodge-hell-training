@@ -66,7 +66,6 @@ function finished(tx: IDBTransaction): Promise<void> {
   return new Promise((resolve, reject) => {
     tx.oncomplete = () => resolve();
     tx.onabort = () => reject(tx.error);
-    tx.onerror = () => reject(tx.error);
   });
 }
 
