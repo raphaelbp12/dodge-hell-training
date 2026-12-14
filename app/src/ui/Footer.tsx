@@ -3,6 +3,8 @@ import styles from "../App.module.css";
 
 const REPOSITORY_URL = "https://github.com/raphaelbp12/dodge-hell-training";
 const SHORT_SHA_LENGTH = 7;
+// On itch.io the game runs in an iframe, where a link that navigates in place replaces the game.
+const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /** The deployed build's commit, or null when the build was not identified. */
 function deployedCommit(): { short: string; url: string } | null {
@@ -19,18 +21,18 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <nav aria-label="References">
-        <a href="https://www.realmeye.com/wiki/crystal-worm-child">
+        <a href="https://www.realmeye.com/wiki/crystal-worm-child" {...NEW_TAB}>
           Enemy reference
         </a>
-        <a href="https://www.realmofthemadgod.com/">Realm of the Mad God</a>
-        <a href={REPOSITORY_URL}>Source code</a>
-        <a href="?tagger=1">Video tagger</a>
+        <a href="https://www.realmofthemadgod.com/" {...NEW_TAB}>Realm of the Mad God</a>
+        <a href={REPOSITORY_URL} {...NEW_TAB}>Source code</a>
+        <a href="?tagger=1" {...NEW_TAB}>Video tagger</a>
       </nav>
       <p className={styles.build}>
         {commit ? (
           <>
             Deployed build{" "}
-            <a href={commit.url}>
+            <a href={commit.url} {...NEW_TAB}>
               <code>{commit.short}</code>
             </a>
           </>
