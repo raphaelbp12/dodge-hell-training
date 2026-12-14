@@ -400,15 +400,15 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
 
-  # Mirrors each Pages deployment to itch.io. itch serves the game from a
-  # changing path inside an iframe, so this build uses relative asset paths
-  # (`--base ./`) instead of the Pages build's `/dodge-hell-training/` base.
-  # Needs the BUTLER_API_KEY repository secret (itch.io API key).
-  deploy-itch:
-    name: Deploy itch.io
-    needs: deploy
+  # itch serves the game from a changing path inside an iframe, so its build
+  # uses relative asset paths (`--base ./`) instead of the Pages build's
+  # `/dodge-hell-training/` base. It is built here, without the itch key, so
+  # no dependency install script runs in the job that holds the key.
+  build-itch:
+    name: Build itch.io
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -424,6 +424,31 @@ jobs:
         run: npm ci
       - name: Build with relative asset paths
         run: npm run build -- --base ./ --outDir dist-itch
+      - name: Share itch.io build
+        uses: actions/upload-artifact@v7
+        with:
+          name: itch-build
+          path: app/dist-itch
+          if-no-files-found: error
+          retention-days: 1
+
+  # Mirrors each Pages deployment to itch.io. The key lives in the itch-io
+  # environment, which only main may deploy to, and this job runs no project
+  # code: it downloads the build, installs a pinned butler and pushes.
+  deploy-itch:
+    name: Deploy itch.io
+    needs: [deploy, build-itch]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: itch-io
+      url: https://gaguera.itch.io/dodge-hell-training
+    steps:
+      - name: Download itch.io build
+        uses: actions/download-artifact@v8
+        with:
+          name: itch-build
+          path: app/dist-itch
       - name: Install pinned butler
         env:
           BUTLER_VERSION: 15.32.0
