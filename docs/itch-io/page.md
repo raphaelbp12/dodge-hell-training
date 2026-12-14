@@ -18,6 +18,7 @@ The game is published at https://gaguera.itch.io/dodge-hell-training (itch.io us
 | Kind of project | HTML |
 | Pricing | No payments (the game uses Realm of the Mad God content; see the disclaimer in the description) |
 | Viewport | 1280 × 720 |
+| Embed mode | Click to launch in fullscreen (set 2026-12-15): "Run game" opens the frame in a window-sized overlay, not monitor fullscreen |
 | Mobile friendly | Off: the game needs a keyboard |
 | Automatically start on page load | Off: clicking "Run game" gives the frame keyboard focus |
 | Fullscreen button | On |
