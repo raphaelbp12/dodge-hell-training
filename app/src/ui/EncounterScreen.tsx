@@ -103,7 +103,7 @@ export function EncounterScreen({
   debugOpen: boolean;
   onDebugOpenChange: (open: boolean) => void;
   sessionTools: ReactNode;
-  /** A replay to play back with Stop only; its attempt never reaches history (D-46-6, D-46-8). */
+  /** A replay to play back with the transport bar; its attempt never reaches history (D-46-8). */
   replayFile?: ReplayFile | null;
   /** A challenge entry: hides the Training-only controls and reports the outcome (plan V54). */
   challenge?: ChallengeSession;

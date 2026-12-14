@@ -27,7 +27,7 @@ type Props = {
   onControls: () => void;
   /** Called after a fullscreen toggle, to give the game back its focus. */
   onFullscreenDone?: () => void;
-  /** Playback shows Stop only (D-46-6). */
+  /** Playback: the rail shows Stop only; the transport bar holds the other controls. */
   replay?: boolean;
   /** The Debug button and Mute checkbox, owned by `App` so refs and handlers match Home. */
   sessionTools: ReactNode;
