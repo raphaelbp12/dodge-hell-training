@@ -115,21 +115,31 @@ export class ReplayLibrary {
 
   async save(file: ReplayFile, name: string): Promise<ReplayEntry | null> {
     const clean = cleanName(name);
-    return this.run(null, SAVE_WARNING, (db) =>
-      this.store(db, file, clean, `saved:${this.newId()}`, "saved"),
-    );
+    return this.run(null, SAVE_WARNING, async (db) => {
+      const tx = db.transaction([ENTRIES, FILES], "readwrite");
+      const entry = this.write(tx, file, clean, `saved:${this.newId()}`, "saved");
+      await finished(tx);
+      return entry;
+    });
   }
 
   async offerBest(file: ReplayFile, name: string): Promise<ReplayEntry | null> {
     const clean = cleanName(name);
     const id = `best:${file.encounterId}`;
     return this.run(null, SAVE_WARNING, async (db) => {
+      // One readwrite transaction: overlapping offers run one after the other,
+      // so each compares against the latest stored best.
+      const tx = db.transaction([ENTRIES, FILES], "readwrite");
+      const done = finished(tx);
+      done.catch(() => undefined); // an early throw below must not leave this unhandled
       const best = await request<ReplayEntry | undefined>(
-        db.transaction(ENTRIES).objectStore(ENTRIES).get(id),
+        tx.objectStore(ENTRIES).get(id),
       );
-      return isBetterRun(file, best)
-        ? this.store(db, file, clean, id, "best")
+      const entry = isBetterRun(file, best)
+        ? this.write(tx, file, clean, id, "best")
         : null;
+      await done;
+      return entry;
     });
   }
 
@@ -153,14 +163,14 @@ export class ReplayLibrary {
     });
   }
 
-  /** Writes entry and file in one transaction so neither exists alone. */
-  private async store(
-    db: IDBDatabase,
+  /** Puts entry and file into `tx` so neither exists alone; aborts `tx` if a put throws. */
+  private write(
+    tx: IDBTransaction,
     file: ReplayFile,
     name: string,
     id: string,
     kind: ReplayEntry["kind"],
-  ): Promise<ReplayEntry> {
+  ): ReplayEntry {
     const entry: ReplayEntry = {
       id,
       kind,
@@ -174,7 +184,6 @@ export class ReplayLibrary {
       hitsTaken: file.hitsTaken,
       outcome: outcomeOf(file),
     };
-    const tx = db.transaction([ENTRIES, FILES], "readwrite");
     try {
       tx.objectStore(ENTRIES).put(entry);
       tx.objectStore(FILES).put(file, id);
@@ -182,7 +191,6 @@ export class ReplayLibrary {
       tx.abort(); // an uncloneable value must not leave the entry behind
       throw error;
     }
-    await finished(tx);
     return entry;
   }
 

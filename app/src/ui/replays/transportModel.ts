@@ -14,11 +14,6 @@ type Timing = Pick<PlaybackView, "fixedStepSeconds">;
 export const stepsOf = (seconds: number, view: Timing): number =>
   Math.round(seconds / view.fixedStepSeconds);
 
-export function skipTarget(view: PlaybackView, seconds: number): number {
-  const limit = Math.min(view.totalSteps, view.scannedSteps);
-  return Math.max(0, Math.min(limit, view.step + stepsOf(seconds, view)));
-}
-
 /** One target per cluster of hits: a hit less than the lead-in after the one before joins its cluster. */
 export function hitTargets(view: PlaybackView): number[] {
   const lead = stepsOf(HIT_LEAD_IN_SECONDS, view);

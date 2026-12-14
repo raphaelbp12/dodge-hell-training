@@ -299,6 +299,84 @@ describe("ReplayLibrary", () => {
     });
   });
 
+  describe("offerBest under overlap and failure", () => {
+    const better = file({ outcome: "death", durationSteps: 300 });
+    const worse = file({ outcome: "death", durationSteps: 200 });
+    const bestId = `best:${ENCOUNTER}`;
+
+    async function expectStoredBetter(lib: ReplayLibrary) {
+      expect(await lib.load(bestId)).toEqual(better);
+      const stored = (await lib.list()).filter((e) => e.id === bestId);
+      expect(stored).toHaveLength(1);
+      expect(stored[0]).toMatchObject({ durationSteps: 300, name: "A" });
+    }
+
+    it("keeps the better run when the better offer starts first", async () => {
+      const lib = library();
+      const [a, b] = await Promise.all([lib.offerBest(better, "A"), lib.offerBest(worse, "B")]);
+      expect(a).toMatchObject({ id: bestId, durationSteps: 300 });
+      expect(b).toBeNull();
+      await expectStoredBetter(lib);
+      expect(lib.warning).toBeNull();
+    });
+
+    it("keeps the better run when the worse offer starts first", async () => {
+      const lib = library();
+      const [b, a] = await Promise.all([lib.offerBest(worse, "B"), lib.offerBest(better, "A")]);
+      expect(a).toMatchObject({ id: bestId, durationSteps: 300 });
+      expect(b).toMatchObject({ id: bestId, durationSteps: 200 });
+      await expectStoredBetter(lib);
+      expect(lib.warning).toBeNull();
+    });
+
+    it("keeps the best of three overlapping offers", async () => {
+      const lib = library();
+      const mid = file({ outcome: "death", durationSteps: 250 });
+      await Promise.all([
+        lib.offerBest(worse, "B"),
+        lib.offerBest(better, "A"),
+        lib.offerBest(mid, "C"),
+      ]);
+      await expectStoredBetter(lib);
+    });
+
+    it("stores overlapping offers for different encounters", async () => {
+      const lib = library();
+      const [a, b] = await Promise.all([
+        lib.offerBest(better, "A"),
+        lib.offerBest(file({ encounterId: "other" }), "B"),
+      ]);
+      expect(a?.id).toBe(bestId);
+      expect(b?.id).toBe("best:other");
+      expect(await lib.load(bestId)).toEqual(better);
+      expect((await lib.list()).map((e) => e.id).sort()).toEqual(["best:other", bestId].sort());
+    });
+
+    it("resolves null with the save warning and keeps the previous best when the write aborts", { timeout: 2000 }, async () => {
+      const factory = new IDBFactory();
+      const first = await library(factory).offerBest(worse, "B");
+      const lib = library(
+        patched(factory, (tx, mode) => {
+          if (mode === "readwrite") queueMicrotask(() => tx.abort());
+        }),
+      );
+      expect(await lib.offerBest(better, "A")).toBeNull();
+      expect(lib.warning).toBe("Replay could not be saved. Download it to keep it.");
+      const again = library(factory);
+      expect(await again.load(bestId)).toEqual(worse);
+      expect(await again.list()).toEqual([first]);
+    });
+
+    it("leaves entry and file untouched and the warning null when not better", async () => {
+      const lib = library();
+      const stored = await lib.offerBest(better, "A");
+      expect(await lib.offerBest(worse, "B")).toBeNull();
+      expect(lib.warning).toBeNull();
+      expect(await lib.list()).toEqual([stored]);
+      expect(await lib.load(bestId)).toEqual(better);
+    });
+  });
+
   describe("when the database is unavailable", () => {
     async function expectEmpty(lib: ReplayLibrary) {
       expect(await lib.list()).toEqual([]);

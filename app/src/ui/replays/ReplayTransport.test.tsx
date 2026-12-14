@@ -24,6 +24,7 @@ function setup(playback: Partial<PlaybackView> = {}, extra: { paused?: boolean; 
     onPlay: vi.fn(),
     onPause: vi.fn(),
     onSeek: vi.fn(),
+    onSeekBy: vi.fn(),
     onSpeed: vi.fn(),
     onRestart: vi.fn(),
   };
@@ -42,13 +43,14 @@ describe("buttons", () => {
     await click("Restart");
     expect(t.onRestart).toHaveBeenCalledOnce();
     await click("Back 5 seconds");
-    expect(t.onSeek).toHaveBeenLastCalledWith(50);
+    expect(t.onSeekBy).toHaveBeenLastCalledWith(-50);
     await click("Forward 5 seconds");
-    expect(t.onSeek).toHaveBeenLastCalledWith(150);
+    expect(t.onSeekBy).toHaveBeenLastCalledWith(50);
     await click("Next frame");
-    expect(t.onSeek).toHaveBeenLastCalledWith(101);
+    expect(t.onSeekBy).toHaveBeenLastCalledWith(1);
     await click("Previous frame");
-    expect(t.onSeek).toHaveBeenLastCalledWith(99);
+    expect(t.onSeekBy).toHaveBeenLastCalledWith(-1);
+    expect(t.onSeek).not.toHaveBeenCalled();
   });
   test("frame buttons pause a playing replay first, not a paused one", async () => {
     const playing = setup();
@@ -91,11 +93,6 @@ describe("buttons", () => {
     expect(t.container.querySelectorAll('[title$="128 damage"]')).toHaveLength(2);
     expect(error).not.toHaveBeenCalled();
     error.mockRestore();
-  });
-  test("skips stop at the scanned edge", async () => {
-    const t = setup({ scannedSteps: 120 });
-    await click("Forward 5 seconds");
-    expect(t.onSeek).toHaveBeenLastCalledWith(120);
   });
 });
 
@@ -159,17 +156,17 @@ describe("keyboard", () => {
     press("KeyK");
     expect(t.onPause).toHaveBeenCalledTimes(2);
     press("ArrowLeft");
-    expect(t.onSeek).toHaveBeenLastCalledWith(50);
+    expect(t.onSeekBy).toHaveBeenLastCalledWith(-50);
     press("ArrowRight");
-    expect(t.onSeek).toHaveBeenLastCalledWith(150);
+    expect(t.onSeekBy).toHaveBeenLastCalledWith(50);
     press("ArrowRight", { shiftKey: true });
     expect(t.onSeek).toHaveBeenLastCalledWith(185);
     press("ArrowLeft", { shiftKey: true });
     expect(t.onSeek).toHaveBeenLastCalledWith(45);
     press("Period");
-    expect(t.onSeek).toHaveBeenLastCalledWith(101);
+    expect(t.onSeekBy).toHaveBeenLastCalledWith(1);
     press("Comma");
-    expect(t.onSeek).toHaveBeenLastCalledWith(99);
+    expect(t.onSeekBy).toHaveBeenLastCalledWith(-1);
     press("ArrowUp");
     expect(t.onSpeed).toHaveBeenLastCalledWith(2);
     press("ArrowDown");
@@ -196,6 +193,7 @@ describe("keyboard", () => {
     press("Space", { altKey: true });
     expect(t.onPause).not.toHaveBeenCalled();
     expect(t.onSeek).not.toHaveBeenCalled();
+    expect(t.onSeekBy).not.toHaveBeenCalled();
     t.unmount();
     const off = setup({}, { keysEnabled: false });
     press("Space");
@@ -209,11 +207,11 @@ describe("keyboard", () => {
     fireEvent.keyDown(button, { code: "KeyK" });
     expect(t.onPause).toHaveBeenCalledTimes(1);
     fireEvent.keyDown(button, { code: "ArrowRight" });
-    expect(t.onSeek).toHaveBeenLastCalledWith(150);
+    expect(t.onSeekBy).toHaveBeenLastCalledWith(50);
     fireEvent.keyDown(button, { code: "Comma" });
-    expect(t.onSeek).toHaveBeenLastCalledWith(99);
+    expect(t.onSeekBy).toHaveBeenLastCalledWith(-1);
     fireEvent.keyDown(button, { code: "Period" });
-    expect(t.onSeek).toHaveBeenLastCalledWith(101);
+    expect(t.onSeekBy).toHaveBeenLastCalledWith(1);
   });
   test("the focused slider keeps Space, K, comma and period but leaves the arrows to it", () => {
     const t = setup();
@@ -222,14 +220,15 @@ describe("keyboard", () => {
       for (const code of ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"]) fireEvent.keyDown(slider, { code, ...init });
     }
     expect(t.onSeek).not.toHaveBeenCalled();
+    expect(t.onSeekBy).not.toHaveBeenCalled();
     expect(t.onSpeed).not.toHaveBeenCalled();
     fireEvent.keyDown(slider, { code: "Space" });
     fireEvent.keyDown(slider, { code: "KeyK" });
     expect(t.onPause).toHaveBeenCalledTimes(2);
     fireEvent.keyDown(slider, { code: "Comma" });
-    expect(t.onSeek).toHaveBeenLastCalledWith(99);
+    expect(t.onSeekBy).toHaveBeenLastCalledWith(-1);
     fireEvent.keyDown(slider, { code: "Period" });
-    expect(t.onSeek).toHaveBeenLastCalledWith(101);
+    expect(t.onSeekBy).toHaveBeenLastCalledWith(1);
   });
   test("a text field, textarea, select or editable element ignores every shortcut", () => {
     const t = setup();
@@ -247,6 +246,7 @@ describe("keyboard", () => {
     }
     expect(t.onPause).not.toHaveBeenCalled();
     expect(t.onSeek).not.toHaveBeenCalled();
+    expect(t.onSeekBy).not.toHaveBeenCalled();
   });
   test("the listener is removed on unmount", () => {
     const t = setup();

@@ -348,7 +348,7 @@ export function EncounterScreen({
                 <SurviveBar displayName={displayName} surviveSeconds={surviveSeconds} view={view} />
               )}
               {/* In a run a second clock counting up competes with the goal. */}
-              <PlayerVitals view={view} showStreak={!challenge} replay={replayFile !== null} />
+              <PlayerVitals view={view} showStreak={!challenge} />
             </>
           )}
           {view.status === "running" && view.elapsedSeconds < GO_FLASH_SECONDS && (
@@ -445,6 +445,7 @@ export function EncounterScreen({
             onPlay={() => runtime.current?.resume()}
             onPause={() => runtime.current?.pause()}
             onSeek={(step) => runtime.current?.seekReplay(step)}
+            onSeekBy={(delta) => runtime.current?.seekReplay(delta, true)}
             onSpeed={(speed) => runtime.current?.setReplaySpeed(speed)}
             onRestart={() => runtime.current?.retry()}
           />

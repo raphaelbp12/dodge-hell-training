@@ -15,6 +15,7 @@ import {
   watchLoadedReplay,
   NORTH_SEED,
   controlledFrameMilliseconds,
+  ONE_STEP_MILLISECONDS,
 } from "./helpers.ts";
 
 test.beforeEach(async ({ page }) => installControlledClock(page));
@@ -91,6 +92,28 @@ test("the keyboard plays, pauses and steps frames", async ({ page }) => {
   await expect(button(page, "Pause")).toBeVisible();
   await stepFrames(page, 1);
   expect(await stepOf(page)).toBeGreaterThan(paused);
+});
+
+test("frame keys step from the live step while the shown view is stale", async ({ page }) => {
+  test.setTimeout(120_000); // about 15 short clock steps and 10 round trips
+  await watchLoadedReplay(page, loomFile);
+  await page.getByRole("radio", { name: "4x", exact: true }).click();
+  const slider = page.getByRole("slider", { name: "Replay position" });
+  // A short clock step, under the HUD publish interval, leaves the React view behind the scene.
+  const behind = await stepUntil(
+    page,
+    async () => (await stepOf(page)) - Number(await slider.inputValue()),
+    (lag) => lag >= 2,
+    40, // measured: 2-3 steps of 50 ms
+    3 * ONE_STEP_MILLISECONDS,
+  );
+  expect(behind).toBeGreaterThanOrEqual(2);
+  for (const [key, delta] of [[".", 1], [",", -1]] as const) {
+    const before = await stepOf(page);
+    await page.keyboard.press(key);
+    expect(await stepOf(page)).toBe(before + delta);
+    expect((await inspect(page)).sessionPhase).toBe("paused");
+  }
 });
 
 test("speed scales the steps taken per frame", async ({ page }) => {

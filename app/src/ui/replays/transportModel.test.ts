@@ -7,7 +7,6 @@ import {
   nextHitTarget,
   positionFraction,
   previousHitTarget,
-  skipTarget,
   slowerSpeed,
   stepsOf,
   timeLabel,
@@ -27,18 +26,10 @@ const view = (over: Partial<PlaybackView> = {}): PlaybackView => ({
 });
 const hit = (step: number, damageHp = 10): ReplayMark => ({ kind: "hit", step, damageHp });
 
-describe("stepsOf and skipTarget", () => {
+describe("stepsOf", () => {
   test("converts seconds to steps", () => {
     expect(stepsOf(5, view())).toBe(50);
-  });
-  test("skips forward and back inside the range", () => {
-    expect(skipTarget(view({ step: 100 }), 5)).toBe(150);
-    expect(skipTarget(view({ step: 100 }), -5)).toBe(50);
-  });
-  test("clamps at 0, the end and the scanned edge", () => {
-    expect(skipTarget(view({ step: 20 }), -5)).toBe(0);
-    expect(skipTarget(view({ step: 280 }), 5)).toBe(300);
-    expect(skipTarget(view({ step: 100, scannedSteps: 120 }), 5)).toBe(120);
+    expect(stepsOf(-5, view())).toBe(-50);
   });
 });
 

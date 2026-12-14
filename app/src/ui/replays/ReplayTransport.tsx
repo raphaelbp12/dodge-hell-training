@@ -6,8 +6,8 @@ import {
   nextHitTarget,
   positionFraction,
   previousHitTarget,
-  skipTarget,
   slowerSpeed,
+  stepsOf,
   SKIP_SECONDS,
   timeLabel,
 } from "./transportModel";
@@ -22,6 +22,7 @@ type Props = {
   onPlay: () => void;
   onPause: () => void;
   onSeek: (step: number) => void;
+  onSeekBy: (deltaSteps: number) => void;
   onSpeed: (speed: number) => void;
   onRestart: () => void;
   keysEnabled?: boolean;
@@ -47,12 +48,13 @@ function toggle({ playback, paused, onPlay, onPause, onRestart }: Props) {
   else onPause();
 }
 
-function frame({ playback, paused, onPause, onSeek }: Props, delta: number) {
+function frame({ playback, paused, onPause, onSeekBy }: Props, delta: number) {
   if (!paused && !playback.atEnd) onPause();
-  onSeek(Math.max(0, Math.min(seekableSteps(playback), playback.step + delta)));
+  onSeekBy(delta);
 }
 
-const skip = ({ playback, onSeek }: Props, seconds: number) => onSeek(skipTarget(playback, seconds));
+// Relative to the live step in the scene: the step in `playback` is up to one HUD interval old.
+const skip = ({ playback, onSeekBy }: Props, seconds: number) => onSeekBy(stepsOf(seconds, playback));
 
 function jump({ onSeek }: Props, target: number | null) {
   if (target !== null) onSeek(target);
@@ -62,14 +64,14 @@ const changeSpeed = ({ playback, onSpeed }: Props, next: (speed: number) => numb
   onSpeed(next(playback.speed));
 
 export function ReplayTransport(props: Props) {
-  const { playback, paused, onSeek, onSpeed, keysEnabled = true } = props;
+  const { playback, paused, onSeek, onSeekBy, onSpeed, keysEnabled = true } = props;
   const clampStep = (step: number) => Math.max(0, Math.min(seekableSteps(playback), step));
   const playing = !paused && !playback.atEnd;
   const { onPlay, onPause, onRestart } = props;
 
   useEffect(() => {
     if (!keysEnabled) return;
-    const handlerProps: Props = { playback, paused, onPlay, onPause, onSeek, onSpeed, onRestart };
+    const handlerProps: Props = { playback, paused, onPlay, onPause, onSeek, onSeekBy, onSpeed, onRestart };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (targetOwnsKey(event.target, event.code)) return;
@@ -95,7 +97,7 @@ export function ReplayTransport(props: Props) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [keysEnabled, playback, paused, onPlay, onPause, onSeek, onSpeed, onRestart]);
+  }, [keysEnabled, playback, paused, onPlay, onPause, onSeek, onSeekBy, onSpeed, onRestart]);
 
   const hits = playback.marks.filter((mark) => mark.kind === "hit").length;
   const previous = previousHitTarget(playback);

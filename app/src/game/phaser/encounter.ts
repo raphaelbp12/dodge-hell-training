@@ -116,8 +116,8 @@ export type EncounterHandle = {
   setDebugSettings(settings: DebugSettings): void;
   /** Debug panel's "next sub-phase" action; a no-op without sub-phases. */
   advanceSubPhase(): void;
-  /** Replay only: jumps to a fixed step (clamped to what the scan has covered). */
-  seekReplay(step: number): void;
+  /** Replay only: jumps to a step (clamped to the scan), or by `step` from the live step when `relative`. */
+  seekReplay(step: number, relative?: boolean): void;
   /** Replay only: one of `PLAYBACK_SPEEDS`. */
   setReplaySpeed(speed: number): void;
 };
@@ -441,9 +441,9 @@ class EncounterScene extends Phaser.Scene {
   }
 
   /** Replay seek: the old timeline's transient effects go, and the new state is drawn and published at once. */
-  seekReplay(step: number): void {
+  seekReplay(step: number, relative = false): void {
     if (this.disposed || !this.session.playback) return;
-    this.session.seek(step);
+    this.session.seek(relative ? this.session.playback.view().step + step : step);
     this.clearHitNumbers();
     this.arenaRenderer.clearExplosions();
     this.fx.reset();
@@ -940,7 +940,7 @@ export function createEncounter(
       scene?.setDebugSettings(settings);
     },
     advanceSubPhase: () => scene?.advanceSubPhase(),
-    seekReplay: (step) => scene?.seekReplay(step),
+    seekReplay: (step, relative) => scene?.seekReplay(step, relative),
     setReplaySpeed: (speed) => scene?.setReplaySpeed(speed),
     destroy: () => {
       if (disposed) return;

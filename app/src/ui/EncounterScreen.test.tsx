@@ -319,8 +319,9 @@ test("the transport shows only in a replay with a playback view, and drives the 
   await userEvent.click(screen.getByRole("button", { name: "Play" }));
   expect(handle.resume).toHaveBeenCalled();
   await userEvent.click(screen.getByRole("button", { name: "Forward 5 seconds" }));
-  expect(handle.seekReplay).toHaveBeenCalledWith(150);
-  await userEvent.click(screen.getByRole("radio", { name: "2x" }));
+  expect(handle.seekReplay).toHaveBeenLastCalledWith(50, true);
+  await userEvent.click(screen.getByRole("button", { name: "Next frame" }));
+  expect(handle.seekReplay).toHaveBeenLastCalledWith(1, true);  await userEvent.click(screen.getByRole("radio", { name: "2x" }));
   expect(handle.setReplaySpeed).toHaveBeenCalledWith(2);
   await userEvent.click(screen.getByRole("button", { name: "Restart" }));
   expect(handle.retry).toHaveBeenCalled();
