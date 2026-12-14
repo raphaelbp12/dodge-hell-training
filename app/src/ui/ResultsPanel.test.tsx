@@ -1,5 +1,5 @@
 import { createRef } from "react";
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import { DEBUG_RULES_VERSION } from "../game/config/debug";
@@ -35,6 +35,7 @@ function renderPanel(options: {
   outcome?: "death" | "cleared";
   rulesVersion?: string;
   replay?: ReplayFile | null;
+  panel?: Partial<Parameters<typeof ResultsPanel>[0]>;
   extra?: Parameters<typeof encounterView>[0];
 }) {
   const onRetry = vi.fn();
@@ -60,6 +61,7 @@ function renderPanel(options: {
       historySnapshot={{ records: options.records ?? [], warning: null }}
       heading={createRef<HTMLHeadingElement>()}
       replay={options.replay}
+      {...options.panel}
       onRetry={onRetry}
       onHome={onHome}
     />,
@@ -140,4 +142,57 @@ test("the download button appears only with a recording and hands it to the help
     screen.getByRole("button", { name: "Download replay (.json)" }),
   );
   expect(downloadReplay).toHaveBeenCalledExactlyOnceWith(replay);
+});
+
+test("Watch replay, Save replay and Download follow Retry and Home, and Watch hands over the recording", async () => {
+  const onWatchReplay = vi.fn();
+  renderPanel({
+    replay,
+    panel: { onWatchReplay, onSaveReplay: vi.fn() },
+  });
+  expect(
+    screen.getAllByRole("button").map((b) => b.textContent?.replace(/\s*R$/, "")),
+  ).toEqual(["Retry", "Home", "Watch replay", "Save replay", "Download replay (.json)"]);
+  await userEvent.click(screen.getByRole("button", { name: "Watch replay" }));
+  expect(onWatchReplay).toHaveBeenCalledExactlyOnceWith(replay);
+});
+
+test("Save replay saves once and then shows the name on a disabled button", async () => {
+  const onSaveReplay = vi.fn().mockResolvedValue({ saved: "Quiet Ember" });
+  renderPanel({ replay, panel: { onSaveReplay } });
+  await userEvent.click(screen.getByRole("button", { name: "Save replay" }));
+  expect(onSaveReplay).toHaveBeenCalledExactlyOnceWith(replay);
+  expect(await screen.findByRole("button", { name: "Saved as Quiet Ember" })).toBeDisabled();
+});
+
+test("a double click on Save replay saves once while the save is pending", async () => {
+  let finish!: (result: { saved: string }) => void;
+  const onSaveReplay = vi.fn().mockReturnValue(new Promise((resolve) => (finish = resolve)));
+  renderPanel({ replay, panel: { onSaveReplay } });
+  await userEvent.dblClick(screen.getByRole("button", { name: "Save replay" }));
+  expect(onSaveReplay).toHaveBeenCalledTimes(1);
+  await act(async () => finish({ saved: "Quiet Ember" }));
+  expect(screen.getByRole("button", { name: "Saved as Quiet Ember" })).toBeDisabled();
+});
+
+test("a failed save shows the library's warning", async () => {
+  const onSaveReplay = vi.fn().mockResolvedValue({ warning: "Storage is full" });
+  renderPanel({ replay, panel: { onSaveReplay } });
+  await userEvent.click(screen.getByRole("button", { name: "Save replay" }));
+  expect(await screen.findByRole("status")).toHaveTextContent("Storage is full");
+  expect(screen.getByRole("button", { name: "Save replay" })).toBeEnabled();
+});
+
+test("says so when the attempt became the best run", () => {
+  renderPanel({ replay, panel: { bestSaved: true } });
+  expect(screen.getByText("Best run saved to Replays")).toBeVisible();
+  cleanup();
+  renderPanel({ replay });
+  expect(screen.queryByText("Best run saved to Replays")).not.toBeInTheDocument();
+});
+
+test("without a recording there is no Watch or Save button", () => {
+  renderPanel({ panel: { onWatchReplay: vi.fn(), onSaveReplay: vi.fn() } });
+  expect(screen.queryByRole("button", { name: "Watch replay" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Save replay" })).not.toBeInTheDocument();
 });

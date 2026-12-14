@@ -601,16 +601,6 @@ Rules for this register:
 
 **Fidelity gap this leaves.** A shot can damage only once, as required by the trainer, but it remains visible until its authored expiration instead of disappearing on impact.
 
-### D61 - Replay Playback Controls
-
-**What.** Pause, speed change and scrubbing while a replay plays back.
-
-**Why deferred.** Declined in plan V46 (D-46-6): the minimal replay plays at normal speed with a stop control only. Controls would need a way to seek the simulation, which a re-run from the seed cannot do cheaply without checkpoints.
-
-**Blocked on.** A decision on checkpointing simulation state (or fast re-simulation) so a seek does not replay from step zero.
-
-**Fidelity gap this leaves.** Study of a long run means watching it from the start every time.
-
 ### D62 - Replay Ghost Overlays
 
 **What.** Drawing a recorded run as a ghost over a live attempt, to compare paths.

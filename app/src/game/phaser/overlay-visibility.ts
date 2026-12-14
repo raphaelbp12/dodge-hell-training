@@ -19,6 +19,20 @@ export function acceptsGameplayKeys(hostFocused: boolean, phase: string): boolea
   return hostFocused && (phase === "countdown" || phase === "playing");
 }
 
+/** Where keyboard focus sits, as far as the replay viewer cares. */
+export type FocusFacts = Readonly<{ inAppMain: boolean; inTextField: boolean }>;
+
+const TEXT_FIELD = "input:not([type=radio],[type=checkbox],[type=button],[type=range]), textarea, select, [contenteditable]";
+
+export function focusFacts(active: Element | null): FocusFacts {
+  return { inAppMain: active?.closest("main") != null, inTextField: active?.matches(TEXT_FIELD) ?? false };
+}
+
+/** Live play needs the canvas host focused; a replay needs focus anywhere in the app's main element outside a text field. */
+export function gameplayFocus(hostFocused: boolean, replay: boolean, focus: FocusFacts): boolean {
+  return replay ? focus.inAppMain && !focus.inTextField : hostFocused;
+}
+
 /** The weapon hit zone is drawn only with an aim, while playing and while overlays are visible (D-50-3). */
 export function weaponZoneShown(aim: number | null, phase: string, visible: boolean): boolean {
   return aim !== null && phase === "playing" && visible;

@@ -47,6 +47,8 @@ beforeEach(() => {
     setControlsOpen: vi.fn(),
     setDebugSettings: vi.fn(),
     advanceSubPhase: vi.fn(),
+    seekReplay: vi.fn(),
+    setReplaySpeed: vi.fn(),
   };
   vi.mocked(createEncounter).mockImplementation((_host, onView, opts) => {
     publish = (view) => act(() => onView(view));

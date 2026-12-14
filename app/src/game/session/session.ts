@@ -3,6 +3,7 @@ import {
   ENCOUNTER_CONFIGS,
   type EncounterConfig,
 } from "../config/encounter";
+import { DEBUG_RULES_VERSION } from "../config/debug";
 import { assertNonnegative } from "../config/stats";
 import type {
   AcceptedHit,
@@ -21,11 +22,8 @@ import {
   createSimulation,
   setDebugSettings,
 } from "../simulation/simulation";
-import {
-  ReplayPlayer,
-  ReplayRecorder,
-  type ReplayFile,
-} from "../replay/replay";
+import { ReplayPlayback } from "../replay/playback";
+import { ReplayRecorder, type ReplayFile } from "../replay/replay";
 import { arbitrarySeed } from "../simulation/random";
 import {
   DEFAULT_DEBUG_SETTINGS,
@@ -69,7 +67,9 @@ function dispatchAdvance(
 
 export class SessionController {
   phase: SessionPhase = "home";
-  simulation: SimulationState;
+  private liveSimulation: SimulationState;
+  /** Set only for a replay; it owns the shown simulation, which `seek` replaces. */
+  readonly playback: ReplayPlayback | null;
   countdownRemainingSeconds = 0;
   attemptId = 0;
   result: AttemptResult | null = null;
@@ -79,7 +79,6 @@ export class SessionController {
   /** True for a playback attempt, which never writes history or best times (D-46-8). */
   isReplay = false;
   private recorder = new ReplayRecorder();
-  private replayPendingSeconds = 0;
   private attemptSeed = 0;
   private readonly config: EncounterConfig;
   private readonly countdownRoundingToleranceSeconds: number;
@@ -100,18 +99,20 @@ export class SessionController {
     this.nextSeed = replay ? () => replay.seed : nextSeed;
     this.drillOptions = drillOptions;
     this.config = replay ? ENCOUNTER_CONFIGS[replay.encounterId] : config;
-    if (replay) {
-      const player = new ReplayPlayer(replay);
-      this.inputSource = (step) => player.inputAt(step);
-      this.isReplay = true;
-    }
+    this.playback = replay ? new ReplayPlayback(replay) : null;
+    this.isReplay = replay !== undefined;
     this.countdownRoundingToleranceSeconds =
       this.config.session.startCountdownSeconds * Number.EPSILON * 32;
-    this.simulation = createSimulation(
+    this.liveSimulation = createSimulation(
       this.config,
       this.nextSeed(),
       this.drillOptions,
     );
+  }
+
+  /** The simulation being shown; in a replay always the playback's current state. */
+  get simulation(): SimulationState {
+    return this.playback ? this.playback.state : this.liveSimulation;
   }
 
   start(): boolean {
@@ -121,8 +122,11 @@ export class SessionController {
   }
 
   retry(): boolean {
-    if (this.phase === "home" || this.isReplay) return false;
-    this.initialize(this.config.session.retryCountdownSeconds);
+    if (this.phase === "home") return false;
+    // A replay restarts at once from step 0; a live attempt counts down.
+    this.initialize(
+      this.playback ? 0 : this.config.session.retryCountdownSeconds,
+    );
     return true;
   }
 
@@ -156,11 +160,13 @@ export class SessionController {
 
   private initialize(countdownSeconds: number): void {
     this.attemptSeed = this.nextSeed();
-    this.simulation = createSimulation(
-      this.config,
-      this.attemptSeed,
-      this.drillOptions,
-    );
+    if (this.playback) this.playback.seek(0);
+    else
+      this.liveSimulation = createSimulation(
+        this.config,
+        this.attemptSeed,
+        this.drillOptions,
+      );
     setDebugSettings(this.simulation, this.debugSettings);
     this.attemptId++;
     this.result = null;
@@ -171,6 +177,8 @@ export class SessionController {
   }
 
   setDebugSettings(settings: DebugSettings): void {
+    // A replay holds no debug flags and seeks restore stored copies, so a flag would show an inconsistent state.
+    if (this.isReplay) return;
     validateDebugSettings(settings);
     this.debugSettings = { ...settings };
     if (this.phase === "ended") return;
@@ -184,8 +192,6 @@ export class SessionController {
   }
 
   pause(): void {
-    // Playback has no pause control, so nothing could resume it (D-46-6).
-    if (this.isReplay) return;
     if (this.phase !== "playing" && this.phase !== "countdown") return;
     this.phaseBeforePause = this.phase;
     this.phase = "paused";
@@ -193,6 +199,23 @@ export class SessionController {
 
   resume(): void {
     if (this.phase === "paused") this.phase = this.phaseBeforePause;
+  }
+
+  /** Replay only: jumps to a step, ends a countdown, and leaves an ended replay paused. */
+  seek(step: number): void {
+    if (!this.playback) return;
+    this.playback.seek(step);
+    this.countdownRemainingSeconds = 0;
+    if (this.phase === "countdown") this.phase = "playing";
+    if (this.phase === "ended") {
+      this.phase = "paused";
+      this.result = null;
+    }
+    this.phaseBeforePause = "playing";
+  }
+
+  setPlaybackSpeed(speed: number): void {
+    this.playback?.setSpeed(speed);
   }
 
   advance(
@@ -215,23 +238,11 @@ export class SessionController {
       if (elapsedSeconds <= this.countdownRoundingToleranceSeconds) return null;
     }
     if (this.phase !== "playing") return null;
-    if (this.isReplay) {
+    if (this.playback) {
       // Playback advances in exact fixed steps, each with its own recorded
       // input, so the result cannot depend on how frames are chunked.
-      const step = this.config.simulation.fixedStepSeconds;
-      this.replayPendingSeconds += elapsedSeconds;
-      while (
-        this.replayPendingSeconds + 1e-9 >= step &&
-        !isFinished(this.simulation)
-      ) {
-        this.replayPendingSeconds -= step;
-        const advance = advanceSimulation(
-          this.simulation,
-          step,
-          this.inputSource(this.simulation.ticksElapsed, input),
-        );
-        dispatchAdvance(advance, onHit, onDetonation, onEvents);
-      }
+      this.playback.advance(elapsedSeconds, { onHit, onDetonation, onEvents });
+      if (!this.playback.atEnd) return null;
     } else {
       const stepInput = this.inputSource(this.simulation.ticksElapsed, input);
       const startStep = this.simulation.ticksElapsed;
@@ -244,9 +255,11 @@ export class SessionController {
       if (this.simulation.ticksElapsed > startStep)
         this.recorder.observe(startStep, stepInput);
       dispatchAdvance(advance, onHit, onDetonation, onEvents);
+      if (!isFinished(this.simulation)) return null;
     }
-    if (!isFinished(this.simulation)) return null;
     this.phase = "ended";
+    // A recording that stops at its last step with the fight still going has no result.
+    if (!isFinished(this.simulation)) return null;
     this.result = Object.freeze({
       attemptId: this.attemptId,
       rulesVersion: this.simulation.rulesVersion,
@@ -269,6 +282,8 @@ export class SessionController {
     const { drill, startPhaseIndex } = this.drillOptions;
     if (encounterId === undefined || drill || startPhaseIndex !== undefined)
       return null;
+    // A replay ignores debug flags, so a debug attempt cannot be reproduced.
+    if (this.simulation.rulesVersion === DEBUG_RULES_VERSION) return null;
     return {
       formatVersion: 1,
       rulesVersion: this.simulation.rulesVersion,
@@ -277,6 +292,7 @@ export class SessionController {
       fixedStepSeconds: this.config.simulation.fixedStepSeconds,
       durationSteps: this.simulation.ticksElapsed,
       hitsTaken: this.simulation.hitsTaken,
+      outcome: this.simulation.phase === "cleared" ? "cleared" : "death",
       inputs: this.recorder.inputs.slice(),
     };
   }

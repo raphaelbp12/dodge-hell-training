@@ -112,3 +112,29 @@ test("player gives no movement before the first entry or with no entries", () =>
     ),
   ).toEqual(idle);
 });
+
+test("inputAt matches a linear scan before, between, on and after the entries", () => {
+  const inputs = [3, 7, 8, 20, 21, 50].map((step, index) => ({
+    step,
+    input: { ...idle, aimRadians: index },
+  }));
+  const player = new ReplayPlayer(validFile({ inputs }));
+  const linear = (step: number): SimulationInput => {
+    let held = idle;
+    for (const entry of inputs) if (entry.step <= step) held = entry.input;
+    return held;
+  };
+  for (let step = 0; step <= 60; step++)
+    expect(player.inputAt(step)).toEqual(linear(step));
+});
+
+test("the optional outcome accepts death, cleared and absence, and rejects anything else", () => {
+  for (const outcome of ["death", "cleared", undefined])
+    expect(() => validateReplayFile(validFile({ outcome }))).not.toThrow();
+  expect(() => validateReplayFile(validFile({ outcome: "won" }))).toThrow(
+    /outcome/,
+  );
+  expect(() => validateReplayFile(validFile({ outcome: null }))).toThrow(
+    /outcome/,
+  );
+});

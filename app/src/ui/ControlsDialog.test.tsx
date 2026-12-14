@@ -27,6 +27,14 @@ test("opens as a modal dialog titled Controls and lists the keys", () => {
   expect(screen.getByText("Immediate retry")).toBeInTheDocument();
 });
 
+test("lists the replay playback shortcuts", () => {
+  render(<ControlsDialog onClose={vi.fn()} />);
+  expect(screen.getByRole("heading", { name: "Replay playback" })).toBeInTheDocument();
+  expect(screen.getByText("Space / K")).toBeInTheDocument();
+  expect(screen.getByText("Previous / next hit")).toBeInTheDocument();
+  expect(screen.getByText("Previous / next frame")).toBeInTheDocument();
+});
+
 test("lists the camera rotation keys", () => {
   render(<ControlsDialog onClose={vi.fn()} />);
   expect(screen.getByText("Q")).toBeInTheDocument();

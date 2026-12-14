@@ -192,28 +192,8 @@
   grid-column: 1 / -1;
 }
 
-.loadReplay {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  font-size: 14px;
-  color: var(--smoke);
-}
-.loadReplay input {
-  max-width: 100%;
-  font-size: 13px;
-  color: var(--smoke);
-}
-.loadReplay input::file-selector-button {
-  margin-right: 8px;
-  padding: 4px 10px;
-  font: inherit;
-  color: var(--wax);
-  background: transparent;
-  border: 1px solid var(--seam);
-  border-radius: 0;
-  cursor: pointer;
+.replays {
+  align-self: flex-start;
 }
 
 /* ---------- The arena window ---------- */

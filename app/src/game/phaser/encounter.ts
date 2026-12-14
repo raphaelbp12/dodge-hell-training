@@ -16,7 +16,7 @@ import {
   type VisibleCondition,
 } from "../simulation/conditions";
 import { hasCondition } from "../simulation/conditions";
-import { currentPhaseOf, forceNextSubPhase } from "../simulation/phases";
+import { forceNextSubPhase } from "../simulation/phases";
 import type { CreateSimulationOptions } from "../simulation/simulation";
 import { arbitrarySeed } from "../simulation/random";
 import type {
@@ -48,11 +48,15 @@ import {
 import { uprightPlacement } from "./camera-upright";
 import { ArenaRenderer } from "./arena-renderer";
 import {
-  overlayTextStyle,
   pixelsPerTile,
   presentation,
   tilesToPixels,
 } from "./presentation";
+import { replayAimShown } from "./replay-aim";
+import { ReplayView, shownAimRadians } from "./replay-view";
+import { createNumberText } from "./hit-number-text";
+import { enemyInspection, hitNumberInspection, type DamageNumberLabel } from "./inspect-view";
+import type { PlaybackView } from "../replay/playback";
 import { enemyHealthBarLayout, healthBarLayout, type HealthBarLayout } from "./health-bar";
 import { pointerAimRadians } from "./camera-aim";
 import { attachTimeCounter, inspectTimeCounter } from "./time-counter-text";
@@ -60,7 +64,9 @@ import { weaponZonePixels } from "./hit-zone-drawing";
 import { drawConditionChipsFor } from "./condition-chips";
 import {
   acceptsGameplayKeys,
+  focusFacts,
   GAMEPLAY_KEY_CODES,
+  gameplayFocus,
   nextOverlaysVisible,
   shownWhenVisible,
   weaponZoneShown,
@@ -93,6 +99,8 @@ export type EncounterView = {
   subPhaseId: PhaseView["subPhaseId"];
   /** The player's visible conditions, for the HUD list. */
   conditions: readonly VisibleCondition[];
+  /** The replay's timeline state; null or absent for a live attempt. */
+  playback?: PlaybackView | null;
 };
 
 export type EncounterHandle = {
@@ -108,6 +116,10 @@ export type EncounterHandle = {
   setDebugSettings(settings: DebugSettings): void;
   /** Debug panel's "next sub-phase" action; a no-op without sub-phases. */
   advanceSubPhase(): void;
+  /** Replay only: jumps to a step (clamped to the scan), or by `step` from the live step when `relative`. */
+  seekReplay(step: number, relative?: boolean): void;
+  /** Replay only: one of `PLAYBACK_SPEEDS`. */
+  setReplaySpeed(speed: number): void;
 };
 
 type EncounterOptions = {
@@ -134,13 +146,6 @@ type EncounterOptions = {
 /** Cap group of the player's numbers (D-36-9); enemies use their numeric id. Used only for the cap. */
 const PLAYER_CAP_GROUP = "player";
 
-interface DamageNumberLabel {
-  /** The shard that hit the player; null for an enemy number. */
-  shardId: number | null;
-  damageHp: number;
-  text: Phaser.GameObjects.Text;
-}
-
 const encounters = new WeakMap<HTMLElement, EncounterScene>();
 
 class EncounterScene extends Phaser.Scene {
@@ -153,6 +158,7 @@ class EncounterScene extends Phaser.Scene {
   /** One bar per enemy, grown on demand and reused; surplus bars are cleared. */
   private enemyHealthBars: Phaser.GameObjects.Graphics[] = [];
   private weaponZone!: Phaser.GameObjects.Graphics;
+  private replayView!: ReplayView;
   /** Last pointer position in canvas pixels; null until the first pointer movement (D-31-11). */
   private pointerScreen: { x: number; y: number } | null = null;
   private onPointerMove = (pointer: Phaser.Input.Pointer): void => {
@@ -237,6 +243,7 @@ class EncounterScene extends Phaser.Scene {
     this.conditionChips = this.add.graphics().setDepth(3);
     attachTimeCounter(this, () => ({ state: this.state, zoom: this.zoom, cameraRotation: this.cameraRotation, overlaysVisible: this.overlaysVisible }));
     this.weaponZone = this.add.graphics().setDepth(2);
+    this.replayView = new ReplayView(this);
     this.input.on(Phaser.Input.Events.POINTER_MOVE, this.onPointerMove);
     const keyboard = this.input.keyboard!;
     this.keys = keyboard.addKeys(
@@ -267,6 +274,9 @@ class EncounterScene extends Phaser.Scene {
     this.hitAudio.unlock();
     this.publishView();
   }
+
+  private gameplayFocused = (): boolean =>
+    gameplayFocus(document.activeElement === this.host, this.session.isReplay, focusFacts(document.activeElement));
 
   private onKeyDown = (event: KeyboardEvent): void => {
     if (this.processedKeyEvents.has(event)) return;
@@ -300,7 +310,7 @@ class EncounterScene extends Phaser.Scene {
       else this.pauseForFocus();
       return;
     }
-    if (!acceptsGameplayKeys(document.activeElement === this.host, this.session.phase)) return;
+    if (!acceptsGameplayKeys(this.gameplayFocused(), this.session.phase)) return;
     if (!GAMEPLAY_KEY_CODES.has(event.code)) return;
     event.preventDefault();
     if (event.repeat) return;
@@ -347,6 +357,8 @@ class EncounterScene extends Phaser.Scene {
   }
 
   private onFocusOut = (event: FocusEvent): void => {
+    // Clicking a transport button moves focus off the host; that must not pause playback.
+    if (this.session.isReplay) return;
     if (
       event.relatedTarget instanceof HTMLElement &&
       event.relatedTarget.closest("[data-debug-tools]")
@@ -428,6 +440,29 @@ class EncounterScene extends Phaser.Scene {
     this.hudRemainingMilliseconds = 0;
   }
 
+  /** Replay seek: the old timeline's transient effects go, and the new state is drawn and published at once. */
+  seekReplay(step: number, relative = false): void {
+    if (this.disposed || !this.session.playback) return;
+    this.session.seek(relative ? this.session.playback.view().step + step : step);
+    this.clearHitNumbers();
+    this.arenaRenderer.clearExplosions();
+    this.fx.reset();
+    this.fx.setPaused(this.session.phase === "paused");
+    this.hitAudio.stop();
+    this.finalHitAmounts = [];
+    this.drawEntities();
+    this.centerCamera();
+    this.publishView();
+  }
+
+  setReplaySpeed(speed: number): void {
+    if (this.disposed || !this.session.playback) return;
+    this.session.setPlaybackSpeed(speed);
+    this.publishView();
+  }
+
+  private shownAim = (): number | null => shownAimRadians(this.session.playback, () => this.aimRadians());
+
   setMusicEnabled = (enabled: boolean): void => this.fx.setMusicEnabled(enabled);
   setMuted(muted: boolean): void {
     this.fx.setMuted(muted);
@@ -464,6 +499,7 @@ class EncounterScene extends Phaser.Scene {
   }
 
   override update(_time: number, delta: number): void {
+    if (!this.disposed) this.replayView.scan(this.session.playback, delta, () => this.publishView());
     if (
       this.disposed ||
       !this.keys ||
@@ -476,6 +512,7 @@ class EncounterScene extends Phaser.Scene {
     if (this.session.phase === "ended")
       return this.fx.frame(this.session, this.zoom, this.cameraRotation, delta, 0);
     if (
+      !this.session.isReplay &&
       document.activeElement !== this.host &&
       !(document.activeElement as HTMLElement | null)?.closest(
         "[data-debug-tools]",
@@ -489,7 +526,7 @@ class EncounterScene extends Phaser.Scene {
       return;
     }
     const previousPhase = this.session.phase;
-    const gameplayFocused = document.activeElement === this.host;
+    const gameplayFocused = this.gameplayFocused();
     const previousSeconds = this.state.elapsedSeconds;
     const currentHits: AcceptedHit[] = [];
     const newDetonations: DetonationEvent[] = [];
@@ -556,7 +593,7 @@ class EncounterScene extends Phaser.Scene {
     else this.arenaRenderer.clearExplosions();
     this.drawEntities();
     this.centerCamera();
-    this.fx.frame(this.session, this.zoom, this.cameraRotation, delta, activeSeconds, currentHits, newDetonations, newEvents, aimRadians);
+    this.fx.frame(this.session, this.zoom, this.cameraRotation, delta, activeSeconds, currentHits, newDetonations, newEvents, this.shownAim());
     this.hudRemainingMilliseconds -= delta;
     if (
       this.hudRemainingMilliseconds <= 0 ||
@@ -587,6 +624,7 @@ class EncounterScene extends Phaser.Scene {
       debug: this.state.rulesVersion === DEBUG_RULES_VERSION,
       ...phaseViewOf(this.state),
       conditions: visibleConditions(this.state.player),
+      playback: this.session.playback?.view() ?? null,
     });
   }
 
@@ -619,22 +657,6 @@ class EncounterScene extends Phaser.Scene {
       );
   }
 
-  private createNumberText(
-    damageHp: number,
-    color: string,
-  ): Phaser.GameObjects.Text {
-    const policy = presentation.hitNumbers;
-    return this.add
-      .text(0, 0, `-${damageHp}`, {
-        ...overlayTextStyle(policy.fontSizeCssPixels),
-        color,
-        stroke: policy.stroke,
-        strokeThickness: policy.strokeCssPixels,
-      })
-      .setOrigin(0.5, 1)
-      .setDepth(4);
-  }
-
   private addPlayerHitNumber(hit: AcceptedHit): void {
     const vertices = this.state.config.player.verticesTiles;
     this.damageNumbers.add({
@@ -645,7 +667,7 @@ class EncounterScene extends Phaser.Scene {
       payload: {
         shardId: hit.shardId,
         damageHp: hit.damageHp,
-        text: this.createNumberText(hit.damageHp, presentation.hitNumbers.color),
+        text: createNumberText(this, hit.damageHp, presentation.hitNumbers.color),
       },
     });
   }
@@ -664,10 +686,7 @@ class EncounterScene extends Phaser.Scene {
       (damageHp) => ({
         shardId: null,
         damageHp,
-        text: this.createNumberText(
-          damageHp,
-          presentation.hitNumbers.enemyColor,
-        ),
+        text: createNumberText(this, damageHp, presentation.hitNumbers.enemyColor),
       }),
     );
   }
@@ -773,8 +792,16 @@ class EncounterScene extends Phaser.Scene {
   /** Translucent weapon hit zone from the simulation's own geometry (D-31-14). */
   private drawWeaponZone(): void {
     this.weaponZone.clear();
-    const aim = this.aimRadians();
-    if (!weaponZoneShown(aim, this.session.phase, this.overlaysVisible) || aim === null) return;
+    this.replayView.clear();
+    const aim = this.shownAim();
+    const replay = this.session.playback !== null;
+    const shown = replay
+      ? replayAimShown(aim, this.overlaysVisible)
+      : weaponZoneShown(aim, this.session.phase, this.overlaysVisible);
+    if (!shown || aim === null) return;
+    if (replay) {
+      this.replayView.drawAim(this.state.player.positionTiles, aim, this.state.config.player.weapon.lengthTiles, this.zoom);
+    }
     const zone = presentation.weaponZone;
     this.weaponZone
       .fillStyle(zone.color, zone.alpha)
@@ -814,25 +841,10 @@ class EncounterScene extends Phaser.Scene {
   inspect() {
     return {
       ...structuredClone(this.state),
-      // phaseIndex and phaseEnteredAtSeconds are already on each cloned
-      // enemy; this adds the authored phase id the index resolves to.
-      enemyPhaseIds: this.state.enemies.map(
-        (enemy) =>
-          currentPhaseOf(
-            archetypeOf(this.state.config, enemy.archetypeId),
-            enemy,
-          ).id,
-      ),
-      volleysFired: this.state.enemies.reduce(
-        (total, enemy) =>
-          total +
-          enemy.attackClocks.reduce(
-            (clockTotal, clock) => clockTotal + clock.volleysFired,
-            0,
-          ),
-        0,
-      ),
+      ...enemyInspection(this.state),
       paused: this.session.phase === "paused",
+      playback: this.session.playback?.view() ?? null,
+      replayAimRadians: this.session.playback ? this.shownAim() : null,
       sessionPhase: this.session.phase,
       attemptId: this.session.attemptId,
       countdownRemainingSeconds: this.session.countdownRemainingSeconds,
@@ -852,18 +864,7 @@ class EncounterScene extends Phaser.Scene {
       },
       viewport: { width: this.scale.width, height: this.scale.height },
       keydownListeners: this.input.keyboard?.listenerCount("keydown"),
-      hitNumbers: this.damageNumbers.entries.map((number) => ({
-        shardId: number.payload.shardId,
-        damageHp: number.payload.damageHp,
-        ageSeconds: number.ageSeconds,
-        text: number.payload.text.text,
-        color: number.payload.text.style.color,
-        capGroupId: number.capGroupId,
-        anchorWorldY: number.positionTiles.y * pixelsPerTile,
-        textWorldY: number.payload.text.y,
-        widthCssPixels: number.payload.text.displayWidth * this.zoom,
-        heightCssPixels: number.payload.text.displayHeight * this.zoom,
-      })),
+      hitNumbers: hitNumberInspection(this.damageNumbers.entries, this.zoom),
       ...this.arenaRenderer.counters,
       audio: this.hitAudio.inspect(),
     };
@@ -939,6 +940,8 @@ export function createEncounter(
       scene?.setDebugSettings(settings);
     },
     advanceSubPhase: () => scene?.advanceSubPhase(),
+    seekReplay: (step, relative) => scene?.seekReplay(step, relative),
+    setReplaySpeed: (speed) => scene?.setReplaySpeed(speed),
     destroy: () => {
       if (disposed) return;
       disposed = true;

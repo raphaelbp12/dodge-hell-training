@@ -23,7 +23,11 @@ import { PhaseSelector } from "./PhaseSelector";
 import { ControlsDialog } from "./ControlsDialog";
 import { ResultsPanel } from "./ResultsPanel";
 import type { ReplayFile } from "../game/replay/replay";
+import type { ReplayLibrary } from "../storage/replays";
+import { replayNickname } from "./replays/replayNames";
 import { SessionRail } from "./SessionRail";
+import { ReplayTransport } from "./replays/ReplayTransport";
+import { formatSeconds } from "./format";
 import { BossBar } from "./hud/BossBar";
 import { PlayerVitals } from "./hud/PlayerVitals";
 import type { LadderPhase } from "./PhaseLadder";
@@ -76,6 +80,8 @@ export function EncounterScreen({
   sessionTools,
   replayFile = null,
   challenge,
+  library,
+  onWatchReplay,
 }: {
   zoomPreference: RefObject<number>;
   /** Presentation-only overlays flag, kept in memory across Retry and Home (D-50-4). */
@@ -97,10 +103,14 @@ export function EncounterScreen({
   debugOpen: boolean;
   onDebugOpenChange: (open: boolean) => void;
   sessionTools: ReactNode;
-  /** A replay to play back with Stop only; its attempt never reaches history (D-46-6, D-46-8). */
+  /** A replay to play back with the transport bar; its attempt never reaches history (D-46-8). */
   replayFile?: ReplayFile | null;
   /** A challenge entry: hides the Training-only controls and reports the outcome (plan V54). */
   challenge?: ChallengeSession;
+  /** Training only: where a finished attempt's recording may become the encounter's best run. */
+  library?: ReplayLibrary;
+  /** Training only: plays a recording on this screen's own runtime. */
+  onWatchReplay?: (file: ReplayFile) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
@@ -109,6 +119,7 @@ export function EncounterScreen({
   const [controlsOpen, setControlsOpen] = useState(false);
   const [phaseOpen, setPhaseOpen] = useState(false);
   const [replay, setReplay] = useState<ReplayFile | null>(null);
+  const [bestSaved, setBestSaved] = useState(false);
   const initialMuted = useRef(muted);
   const initialMusic = useRef(music);
   const initialDebugSettings = useRef(debugSettings);
@@ -146,9 +157,11 @@ export function EncounterScreen({
     colour: string;
   } | null>(null);
   const lastPhaseIndex = useRef(view.phaseIndex);
+  // A replay can stop at the end of its recording with the fight still running, so it has no result.
+  const replayEnded = replayFile !== null && !!view.playback?.atEnd;
   useEffect(() => {
-    if (view.result) resultHeading.current?.focus();
-  }, [view.result]);
+    if (view.result || replayEnded) resultHeading.current?.focus();
+  }, [view.result, replayEnded]);
   useEffect(() => {
     if (view.result) setPhaseOpen(false);
   }, [view.result]);
@@ -210,7 +223,15 @@ export function EncounterScreen({
         onResult: (result, recording) => {
           if (initialReplay.current) return;
           if (active) setReplay(recording ?? null);
+          if (active) setBestSaved(false);
           if (result.rulesVersion === DEBUG_RULES_VERSION) return;
+          if (recording && library && !challengeRef.current) {
+            void library
+              .offerBest(recording, replayNickname(recording.seed))
+              .then((entry) => {
+                if (active && entry) setBestSaved(true);
+              });
+          }
           if (!active || recordedAttempts.has(result.attemptId)) return;
           recordedAttempts.add(result.attemptId);
           const { attemptId, ...metrics } = result;
@@ -228,7 +249,7 @@ export function EncounterScreen({
       runtime.current = null;
       handle.destroy();
     };
-  }, [zoomPreference, overlaysPreference, zoomStorage, history, onHistoryChange]);
+  }, [zoomPreference, overlaysPreference, zoomStorage, history, onHistoryChange, library]);
   useEffect(() => {
     runtime.current?.setMuted(muted);
   }, [muted]);
@@ -295,7 +316,7 @@ export function EncounterScreen({
         }}
         challenge={challenge}
       />
-      <div className={styles.liveLayout}>
+      <div className={`${styles.liveLayout} ${replayFile ? styles.replayLayout : ""}`}>
         <div className={styles.playfield}>
           <div
             ref={host}
@@ -355,7 +376,7 @@ export function EncounterScreen({
               </small>
             </div>
           )}
-          {view.status === "paused" && (
+          {view.status === "paused" && !replayFile && (
             <div
               className={`${styles.countdown} ${styles.paused}`}
               aria-label="Paused overlay"
@@ -373,11 +394,18 @@ export function EncounterScreen({
               this game is on {config.rulesVersion}. Playback continues.
             </p>
           )}
-          {view.result && replayFile && (
+          {replayEnded && (
             <section aria-labelledby="replay-ended" className={styles.results}>
               <h2 id="replay-ended" ref={resultHeading} tabIndex={-1}>
                 Replay ended
               </h2>
+              <p>
+                {formatSeconds(view.elapsedSeconds, 1)}, {view.hitsTaken}{" "}
+                {view.hitsTaken === 1 ? "hit" : "hits"}
+              </p>
+              <button type="button" onClick={() => runtime.current?.retry()}>
+                Watch again
+              </button>
               <button type="button" onClick={onHome}>
                 Stop
               </button>
@@ -391,12 +419,37 @@ export function EncounterScreen({
               historySnapshot={historySnapshot}
               heading={resultHeading}
               replay={challenge ? null : replay}
+              bestSaved={bestSaved}
+              onWatchReplay={onWatchReplay}
+              onSaveReplay={
+                library
+                  ? async (file) => {
+                      const entry = await library.save(file, replayNickname(file.seed));
+                      return entry
+                        ? { saved: entry.name }
+                        : { warning: library.warning ?? "The replay could not be saved." };
+                    }
+                  : undefined
+              }
               onRetry={() => runtime.current?.retry()}
               onHome={onHome}
               challenge={challenge}
             />
           )}
         </div>
+        {replayFile && view.playback && (
+          <ReplayTransport
+            playback={view.playback}
+            paused={view.status === "paused"}
+            keysEnabled={!controlsOpen}
+            onPlay={() => runtime.current?.resume()}
+            onPause={() => runtime.current?.pause()}
+            onSeek={(step) => runtime.current?.seekReplay(step)}
+            onSeekBy={(delta) => runtime.current?.seekReplay(delta, true)}
+            onSpeed={(speed) => runtime.current?.setReplaySpeed(speed)}
+            onRestart={() => runtime.current?.retry()}
+          />
+        )}
         {phaseOpen && (
           <PhaseSelector
             mode="live"

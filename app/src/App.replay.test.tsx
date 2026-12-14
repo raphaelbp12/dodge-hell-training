@@ -3,9 +3,10 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
 import type { EncounterView } from "./game/phaser/encounter";
-import { encounterConfigOf } from "./game/config/encounter";
+import { DEBUG_TUNABLE_ENCOUNTER_ID, encounterConfigOf } from "./game/config/encounter";
 import type { AttemptResult } from "./game/session/session";
 import { HISTORY_STORAGE_KEY } from "./storage/attempts";
+import { UNAVAILABLE_WARNING } from "./storage/replays";
 
 const adapter = vi.hoisted(() => ({
   active: 0,
@@ -69,13 +70,16 @@ const replayJson = (overrides: Record<string, unknown> = {}) =>
     ...overrides,
   });
 
-const pickReplay = (content: string) =>
-  userEvent
-    .setup()
-    .upload(
-      screen.getByLabelText("Load replay"),
-      new File([content], "run.json", { type: "application/json" }),
-    );
+/** Opens the Replays screen from Home and loads a file, then watches it when it is valid. */
+const pickReplay = async (content: string, watch = true) => {
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: "Replays" }));
+  await user.upload(
+    screen.getByLabelText("Load replay file"),
+    new File([content], "run.json", { type: "application/json" }),
+  );
+  if (watch) await user.click(await screen.findByRole("button", { name: "Watch loaded replay" }));
+};
 
 test("a valid replay file starts playback of its encounter with only Stop", async () => {
   render(<App />);
@@ -94,19 +98,27 @@ test("a valid replay file starts playback of its encounter with only Stop", asyn
   expect(screen.queryByText(/rules version/i)).not.toBeInTheDocument();
 });
 
-test("an invalid replay file shows the validator's message and stays Home", async () => {
+test("a replay of the debug-tunable encounter shows no Debug button or panel", async () => {
   render(<App />);
-  await pickReplay(replayJson({ encounterId: "nowhere" }));
+  await pickReplay(replayJson({ encounterId: DEBUG_TUNABLE_ENCOUNTER_ID }));
+  expect(await screen.findByRole("button", { name: "Stop" })).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Debug" })).not.toBeInTheDocument();
+  expect(document.querySelector("[data-debug-tools]")).toBeNull();
+});
+
+test("an invalid replay file shows the validator's message on the Replays screen", async () => {
+  render(<App />);
+  await pickReplay(replayJson({ encounterId: "nowhere" }), false);
   expect(await screen.findByRole("alert")).toHaveTextContent(
     "Invalid replay file: encounterId Unknown encounter: nowhere",
   );
   expect(adapter.created).toBe(0);
-  expect(screen.getByRole("button", { name: "Start" })).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Replays", level: 2 })).toBeVisible();
 });
 
 test("a file that is not JSON shows a readable message", async () => {
   render(<App />);
-  await pickReplay("not json");
+  await pickReplay("not json", false);
   expect(await screen.findByRole("alert")).toHaveTextContent(
     "Invalid replay file: not valid JSON",
   );
@@ -126,13 +138,25 @@ test("a rules version mismatch shows a banner naming both versions and still pla
   expect(adapter.active).toBe(1);
 });
 
-test("Stop returns to the home screen", async () => {
+test("Stop returns to the Replays screen it was started from", async () => {
   const user = userEvent.setup();
   render(<App />);
   await pickReplay(replayJson());
   await user.click(await screen.findByRole("button", { name: "Stop" }));
   expect(adapter.active).toBe(0);
+  expect(screen.getByRole("heading", { name: "Replays", level: 2 })).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Back" }));
   expect(screen.getByRole("button", { name: "Start" })).toBeVisible();
+});
+
+test("without IndexedDB the Replays screen warns and Home still works", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole("button", { name: "Replays" }));
+  expect(await screen.findByText(UNAVAILABLE_WARNING)).toHaveAttribute("role", "status");
+  await user.click(screen.getByRole("button", { name: "Back" }));
+  await user.click(screen.getByRole("button", { name: "Start" }));
+  expect(adapter.active).toBe(1);
 });
 
 test("a finished replay never writes attempt history", async () => {

@@ -390,3 +390,62 @@ export async function retrySnapshot(
     return snapshot;
   }, source);
 }
+
+/** The replay half of the inspector payload (null outside a replay). */
+export type PlaybackInspection = {
+  step: number;
+  totalSteps: number;
+  scannedSteps: number;
+  fixedStepSeconds: number;
+  marks: ({ kind: "hit"; step: number; damageHp: number } | { kind: "phase"; step: number; phaseIndex: number })[];
+  speed: number;
+  atEnd: boolean;
+  verified: boolean | null;
+};
+
+/** `inspect` plus the replay fields, which `Inspection` does not list. */
+export async function inspectReplay(page: Page) {
+  return (await inspect(page)) as Inspection & {
+    playback: PlaybackInspection | null;
+    replayAimRadians: number | null;
+  };
+}
+
+/** A replay file of an idle Crystal Worm run under NORTH_SEED (the idle Paladin dies on its own). */
+export function idleReplayFile(overrides: Record<string, unknown> = {}) {
+  return {
+    formatVersion: 1,
+    rulesVersion: WORM_RULES_VERSION,
+    encounterId: "crystal-worm",
+    seed: NORTH_SEED,
+    fixedStepSeconds: 1 / 60,
+    durationSteps: 900,
+    hitsTaken: 0,
+    inputs: [{ step: 0, input: { north: false, south: false, east: false, west: false } }],
+    ...overrides,
+  };
+}
+
+/** Opens the Replays screen from Home (Training mode). */
+export async function openReplays(page: Page) {
+  await page.goto(seededUrl());
+  await page.getByRole("button", { name: "Replays", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Replays", exact: true })).toBeVisible();
+}
+
+/** Loads `file` through the Replays screen, watches it and finishes the countdown on the paused clock. */
+export async function watchLoadedReplay(page: Page, file: object) {
+  await openReplays(page);
+  await page.getByLabel("Load replay file").setInputFiles({
+    name: "run.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(file)),
+  });
+  await page.getByRole("button", { name: "Watch loaded replay" }).click();
+  await finishCountdown(page, false);
+}
+
+/** Steps `frames` controlled frames. */
+export async function stepFrames(page: Page, frames: number) {
+  for (let frame = 0; frame < frames; frame++) await page.clock.runFor(controlledFrameMilliseconds);
+}

@@ -27,7 +27,7 @@ type Props = {
   onControls: () => void;
   /** Called after a fullscreen toggle, to give the game back its focus. */
   onFullscreenDone?: () => void;
-  /** Playback shows Stop only (D-46-6). */
+  /** Playback: the rail shows Stop only; the transport bar holds the other controls. */
   replay?: boolean;
   /** The Debug button and Mute checkbox, owned by `App` so refs and handlers match Home. */
   sessionTools: ReactNode;
@@ -74,6 +74,8 @@ export function SessionRail({
 }: Props) {
   const hpPercent = healthPercent(view.healthHp, PALADIN_STATS.healthHp);
   // The styles drop what a run makes redundant: on a survive fight, the time survived beside the time left.
+  // A replay has no result panel: the ended section carries Stop, so the rail's Stop hides only then.
+  const finished = replay ? !!view.playback?.atEnd : !!view.result;
   const kind = challenge && (challenge.goal.surviveSeconds === null ? "defeat" : "survive");
   return (
     <div className={styles.rail} aria-label="Session HUD" data-challenge={kind}>
@@ -137,13 +139,13 @@ export function SessionRail({
         Zoom {formatZoom(view.zoom)}x <kbd>O</kbd> <kbd>P</kbd>
       </p>
       <div className={styles.railFooter}>
-        {!view.result && (
+        {!finished && (
           <span className={styles.railLabel} aria-hidden="true" data-text="Menu" />
         )}
         <div
-          className={`${styles.actions} ${view.result ? styles.hiddenActions : ""}`}
-          inert={!!view.result}
-          aria-hidden={!!view.result}
+          className={`${styles.actions} ${finished ? styles.hiddenActions : ""}`}
+          inert={finished}
+          aria-hidden={finished}
         >
           {replay ? (
             <button type="button" onClick={onHome}>

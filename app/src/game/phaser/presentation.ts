@@ -3,6 +3,12 @@ import { hexToNumber, palette } from "../config/palette";
 import type { Vector2 } from "../models";
 import { BOMB_EXPLOSION_FRAME_SECONDS } from "./appearance-pixels";
 
+/** Wall-clock time per frame the replay scan may use; the rest of the frame is left to drawing. */
+export const REPLAY_SCAN_BUDGET_MILLISECONDS = 4;
+
+/** Step cap per frame too: a frozen or coarse timer (a fake clock, 100 ms rounding) never ends the time budget. */
+export const REPLAY_SCAN_MAX_STEPS_PER_FRAME = 240;
+
 export const presentation = {
   hudIntervalMilliseconds: 100,
   millisecondsPerSecond: 1000,
@@ -81,6 +87,13 @@ export const presentation = {
   weaponZone: {
     color: hexToNumber(palette.entity.player),
     alpha: 0.35,
+  },
+  // Recorded aim shown in a replay: a thin line to a ring at weapon length; round shapes only.
+  replayAim: {
+    color: hexToNumber(palette.entity.player),
+    alpha: 0.8,
+    lineWidthCssPixels: 1.5,
+    ringRadiusCssPixels: 5,
   },
   conditionChip: {
     gapAboveHealthBarCssPixels: 4,

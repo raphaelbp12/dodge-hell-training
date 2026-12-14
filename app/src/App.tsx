@@ -20,7 +20,8 @@ import { DebugPanel } from "./ui/DebugPanel";
 import { ControlsDialog } from "./ui/ControlsDialog";
 import { selectedRulesVersion } from "./ui/historyModel";
 import { EncounterScreen } from "./ui/EncounterScreen";
-import { readReplayFile } from "./ui/readReplayFile";
+import { ReplayLibrary } from "./storage/replays";
+import { ReplaysScreen } from "./ui/replays/ReplaysScreen";
 import type { ReplayFile } from "./game/replay/replay";
 import { HomeScreen } from "./ui/home/HomeScreen";
 import { TitleLogo } from "./ui/home/TitleLogo";
@@ -68,7 +69,12 @@ export default function App() {
   const [launched, setLaunched] = useState(false);
   /** The file being played back; null for a live attempt (D-46-6). */
   const [replayFile, setReplayFile] = useState<ReplayFile | null>(null);
-  const [replayError, setReplayError] = useState<string | null>(null);
+  const [library] = useState(() => new ReplayLibrary(() => window.indexedDB));
+  const [screen, setScreen] = useState<"home" | "replays">("home");
+  /** True while a replay that was started from the Replays screen is on; Home returns there. */
+  const [fromReplays, setFromReplays] = useState(false);
+  /** Changes whenever a replay starts, so a fight already on screen is rebuilt for it. */
+  const [replayKey, setReplayKey] = useState(0);
   const [selectedEncounterId, setSelectedEncounterId] = useState(
     () => readEncounterIdFromLocation() ?? DEFAULT_ENCOUNTER_ID,
   );
@@ -76,7 +82,8 @@ export default function App() {
     ENCOUNTER_LIST.find((entry) => entry.id === selectedEncounterId) ??
     ENCOUNTER_LIST[0];
   const selectedConfig = encounterConfigOf(selectedEncounterId);
-  const isDebugTunable = selectedEncounterId === DEBUG_TUNABLE_ENCOUNTER_ID;
+  // A replay holds no debug flags, so it shows no debug tools.
+  const isDebugTunable = selectedEncounterId === DEBUG_TUNABLE_ENCOUNTER_ID && replayFile === null;
   const [drill, setDrill] = useState<DrillSelection | null>(() =>
     parseDrillFromLocation(
       encounterConfigOf(selectedEncounterId),
@@ -146,6 +153,16 @@ export default function App() {
       )}
     </>
   );
+  const watch = (file: ReplayFile) => {
+    setFromReplays(screen === "replays");
+    setSelectedEncounterId(file.encounterId);
+    setDrill(null);
+    setPreviewPhase(null);
+    setReplayFile(file);
+    setReplayKey((key) => key + 1);
+    setLaunched(true);
+    setDebugOpen(false);
+  };
   const training = mode === "training";
   // A fight takes the whole window in either mode: no page header, no page scroll.
   const inFight = training ? launched : runEncounterId !== null;
@@ -200,6 +217,9 @@ export default function App() {
             />
           ) : launched ? (
             <EncounterScreen
+              key={replayKey}
+              library={library}
+              onWatchReplay={watch}
               zoomPreference={zoomPreference}
               overlaysPreference={overlaysPreference}
               zoomStorage={zoomStorage}
@@ -211,6 +231,8 @@ export default function App() {
                 setLaunched(false);
                 setReplayFile(null);
                 setDrill(null);
+                setScreen(fromReplays ? "replays" : "home");
+                setFromReplays(false);
               }}
               history={history}
               historySnapshot={historySnapshot}
@@ -224,6 +246,12 @@ export default function App() {
               onDebugOpenChange={setDebugOpen}
               sessionTools={sessionTools}
             />
+          ) : screen === "replays" ? (
+            <ReplaysScreen
+              library={library}
+              onWatch={watch}
+              onBack={() => setScreen("home")}
+            />
           ) : (
             <>
               <HomeScreen
@@ -236,7 +264,6 @@ export default function App() {
                 historySnapshot={historySnapshot}
                 earnedMedals={medals.earned}
                 rulesVersion={rulesVersion}
-                replayError={replayError}
                 startButton={startButton}
                 onSelectEncounter={(id) => {
                   setSelectedEncounterId(id);
@@ -250,25 +277,7 @@ export default function App() {
                   setDebugOpen(false);
                   setPreviewPhase(null);
                 }}
-                onReplayChange={async (event) => {
-                        const input = event.currentTarget;
-                        const file = input.files?.[0];
-                        if (!file) return;
-                        const read = await readReplayFile(file);
-                        // Lets the same file be picked again after a failure.
-                        input.value = "";
-                        if ("error" in read) {
-                          setReplayError(read.error);
-                          return;
-                        }
-                        setReplayError(null);
-                        setSelectedEncounterId(read.replay.encounterId);
-                        setDrill(null);
-                        setPreviewPhase(null);
-                        setReplayFile(read.replay);
-                        setLaunched(true);
-                        setDebugOpen(false);
-                }}
+                onOpenReplays={() => setScreen("replays")}
               />
             </>
           )}

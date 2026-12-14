@@ -371,6 +371,14 @@ test("an ended attempt keeps a recording of its input changes under the pinned s
   expect(recording.hitsTaken).toBe(session.result!.hitsTaken);
 });
 
+test("a debug attempt records nothing", () => {
+  const session = running();
+  session.setDebugSettings({ ...DEFAULT_DEBUG_SETTINGS, chaseArenaCenter: true });
+  kill(session);
+  expect(session.result?.rulesVersion).toBe(DEBUG_RULES_VERSION);
+  expect(session.recording).toBeNull();
+});
+
 test("starting a new attempt replaces the recording", () => {
   const session = running();
   session.advance(tick, east);
@@ -460,16 +468,178 @@ test("a replay takes its encounter and seed from the file, not the supplier", ()
   expect(playback.simulation).toEqual(createSimulation(ENCOUNTER_CONFIG, 777));
 });
 
-test("a replay cannot be paused or retried, since playback has no such control", () => {
+/** A replay of `steps` idle steps plus the step that `kill` ends; the replay itself has no deadly shard. */
+function replayOfSteps(steps: number, skipCountdown = true): SessionController {
   const live = running();
-  live.advance(tick, idle);
+  for (let step = 0; step < steps; step++) live.advance(tick, idle);
   kill(live);
   const playback = replayOf(live.recording!);
   playback.start();
+  if (skipCountdown)
+    playback.advance(ENCOUNTER_CONFIG.session.startCountdownSeconds, idle);
+  return playback;
+}
+
+test("debug settings change nothing in a replay but apply to a live attempt", () => {
+  const replay = replayOfSteps(10);
+  const before = structuredClone(replay.simulation);
+  replay.setDebugSettings({ ...DEFAULT_DEBUG_SETTINGS, godMode: true });
+  expect(replay.simulation).toEqual(before);
+  expect(replay.simulation.rulesVersion).toBe(ENCOUNTER_CONFIG.rulesVersion);
+  const live = running();
+  live.setDebugSettings({ ...DEFAULT_DEBUG_SETTINGS, godMode: true });
+  expect(live.simulation.debugSettings.godMode).toBe(true);
+});
+
+test("a live attempt has no playback and ignores replay-only controls", () => {
+  const session = running();
+  expect(session.playback).toBeNull();
+  session.seek(5);
+  session.setPlaybackSpeed(2);
+  session.advance(3 * tick, idle);
+  expect(session.simulation.ticksElapsed).toBe(3);
+  expect(session.phase).toBe("playing");
+});
+
+test("a replay can be paused and resumed, in the countdown and while playing", () => {
+  const playback = replayOfSteps(20, false);
   playback.pause();
+  expect(playback.phase).toBe("paused");
+  playback.advance(10, idle);
+  expect(playback.phase).toBe("paused");
+  playback.resume();
   expect(playback.phase).toBe("countdown");
-  expect(playback.retry()).toBe(false);
-  expect(playback.attemptId).toBe(1);
+  playback.advance(ENCOUNTER_CONFIG.session.startCountdownSeconds, idle);
+  expect(playback.phase).toBe("playing");
+  playback.pause();
+  playback.advance(10 * tick, idle);
+  expect(playback.simulation.ticksElapsed).toBe(0);
+  playback.resume();
+  playback.advance(10 * tick, idle);
+  expect(playback.simulation.ticksElapsed).toBe(10);
+});
+
+test("the replay simulation is always the playback's current state, also after a seek", () => {
+  const playback = replayOfSteps(20);
+  playback.advance(10 * tick, idle);
+  const before = playback.simulation;
+  expect(before).toBe(playback.playback!.state);
+  playback.playback!.scan(() => true);
+  playback.seek(4);
+  expect(playback.simulation).not.toBe(before);
+  expect(playback.simulation).toBe(playback.playback!.state);
+  expect(playback.simulation.ticksElapsed).toBe(4);
+});
+
+test("seek ends a running countdown and starts playing", () => {
+  const playback = replayOfSteps(20, false);
+  playback.advance(tick, idle);
+  expect(playback.phase).toBe("countdown");
+  playback.seek(0);
+  expect(playback.phase).toBe("playing");
+  expect(playback.countdownRemainingSeconds).toBe(0);
+});
+
+test("seek from a paused countdown resumes into playing, not the countdown", () => {
+  const playback = replayOfSteps(20, false);
+  playback.pause();
+  playback.seek(0);
+  expect(playback.phase).toBe("paused");
+  playback.resume();
+  expect(playback.phase).toBe("playing");
+});
+
+test("seek keeps a playing replay playing and a paused one paused", () => {
+  const playback = replayOfSteps(40);
+  playback.playback!.scan(() => true);
+  playback.advance(10 * tick, idle);
+  playback.seek(3);
+  expect(playback.phase).toBe("playing");
+  expect(playback.simulation.ticksElapsed).toBe(3);
+  playback.pause();
+  playback.seek(8);
+  expect(playback.phase).toBe("paused");
+  expect(playback.simulation.ticksElapsed).toBe(8);
+});
+
+test("seek from ended returns to paused with no result", () => {
+  const playback = replayOfSteps(10);
+  playback.playback!.scan(() => true);
+  expect(playback.advance(1000, idle)).toBeNull();
+  expect(playback.phase).toBe("ended");
+  playback.seek(2);
+  expect(playback.phase).toBe("paused");
+  expect(playback.result).toBeNull();
+  playback.resume();
+  expect(playback.phase).toBe("playing");
+  playback.advance(tick, idle);
+  expect(playback.simulation.ticksElapsed).toBe(3);
+});
+
+test("a replay ends at durationSteps with no result while the simulation is still playing", () => {
+  const playback = replayOfSteps(10);
+  const result = playback.advance(1000, idle);
+  expect(result).toBeNull();
+  expect(playback.phase).toBe("ended");
+  expect(playback.result).toBeNull();
+  expect(playback.recording).toBeNull();
+  expect(playback.simulation.phase).toBe("playing");
+});
+
+test("a replay whose simulation finishes sets the result as before", () => {
+  const playback = replayOfSteps(10);
+  playback.advance(9 * tick, idle);
+  expect(kill(playback)?.outcome).toBe("death");
+  expect(playback.result?.outcome).toBe("death");
+  expect(playback.recording).toBeNull();
+});
+
+test("replay speed scales how many steps one frame runs and rejects an unlisted speed", () => {
+  const playback = replayOfSteps(40);
+  playback.setPlaybackSpeed(4);
+  playback.advance(5 * tick, idle);
+  expect(playback.simulation.ticksElapsed).toBe(20);
+  playback.setPlaybackSpeed(0.5);
+  playback.advance(4 * tick, idle);
+  expect(playback.simulation.ticksElapsed).toBe(22);
+  expect(() => playback.setPlaybackSpeed(3)).toThrow(RangeError);
+});
+
+test("retry in a replay restarts at step 0 and plays at once", () => {
+  const playback = replayOfSteps(10);
+  playback.advance(1000, idle);
+  expect(playback.phase).toBe("ended");
+  const attempt = playback.attemptId;
+  expect(playback.retry()).toBe(true);
+  expect(playback.phase).toBe("playing");
+  expect(playback.attemptId).toBe(attempt + 1);
+  expect(playback.simulation.ticksElapsed).toBe(0);
+  expect(playback.result).toBeNull();
+  playback.advance(3 * tick, idle);
+  expect(playback.simulation.ticksElapsed).toBe(3);
+  playback.pause();
+  expect(playback.retry()).toBe(true);
+  expect(playback.phase).toBe("playing");
+  expect(playback.simulation.ticksElapsed).toBe(0);
+});
+
+test("a replay cannot retry from home", () => {
+  const live = running();
+  live.advance(tick, idle);
+  kill(live);
+  expect(replayOf(live.recording!).retry()).toBe(false);
+});
+
+test("a finished live attempt records how it ended", () => {
+  const dead = running();
+  dead.advance(tick, idle);
+  kill(dead);
+  expect(dead.recording!.outcome).toBe("death");
+  const cleared = running();
+  cleared.advance(tick, idle);
+  cleared.simulation.phase = "cleared";
+  cleared.advance(tick, idle);
+  expect(cleared.recording!.outcome).toBe("cleared");
 });
 
 test("playback applies each recorded input at its exact fixed step whatever the chunking", () => {

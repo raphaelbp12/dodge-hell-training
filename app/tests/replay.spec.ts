@@ -1,37 +1,28 @@
 import { expect, test } from "@playwright/test";
 import {
+  idleReplayFile,
   installControlledClock,
-  NORTH_SEED,
   WORM_RULES_VERSION,
   finishCountdown,
   inspect,
+  openReplays,
   savedAttempts,
   stepUntil,
 } from "./helpers.ts";
 
 test.beforeEach(async ({ page }) => installControlledClock(page));
 
-// An idle Paladin under this seed dies on its own, so the file needs no moves.
-const replayFile = (rulesVersion: string) =>
-  JSON.stringify({
-    formatVersion: 1,
-    rulesVersion,
-    encounterId: "crystal-worm",
-    seed: NORTH_SEED,
-    fixedStepSeconds: 1 / 60,
-    durationSteps: 1,
-    hitsTaken: 0,
-    inputs: [
-      { step: 0, input: { north: false, south: false, east: false, west: false } },
-    ],
-  });
-
-const load = (page: import("@playwright/test").Page, rulesVersion: string) =>
-  page.getByLabel("Load replay").setInputFiles({
+// An idle Paladin under NORTH_SEED dies on its own (about step 166), so the file needs no moves.
+// durationSteps 900 leaves margin: the replay ends at the death, not at the file's length.
+const load = async (page: import("@playwright/test").Page, rulesVersion: string) => {
+  await openReplays(page);
+  await page.getByLabel("Load replay file").setInputFiles({
     name: "run.json",
     mimeType: "application/json",
-    buffer: Buffer.from(replayFile(rulesVersion)),
+    buffer: Buffer.from(JSON.stringify(idleReplayFile({ rulesVersion }))),
   });
+  await page.getByRole("button", { name: "Watch loaded replay" }).click();
+};
 
 test("a loaded replay shows health bars, ends on its own and saves nothing", async ({
   page,
@@ -50,20 +41,22 @@ test("a loaded replay shows health bars, ends on its own and saves nothing", asy
       page,
       async () => (await inspect(page)).sessionPhase,
       (phase) => phase === "ended",
-      250, // the seeded idle death takes 34-48 frames in session.spec.ts
+      250, // the seeded idle death needs about 12 frames of 250 ms
     ),
   ).toBe("ended");
   await page.clock.resume();
   await expect(page.getByRole("heading", { name: "Replay ended" })).toBeVisible();
   expect(await savedAttempts(page)).toBeNull();
-  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  // Started from the Replays screen, Stop returns there.
+  await page.getByRole("button", { name: "Stop", exact: true }).first().click();
+  await expect(page.getByRole("heading", { name: "Replays", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
   await expect(page.getByRole("button", { name: "Start", exact: true })).toBeVisible();
 });
 
 test("a replay from another rules version shows the banner and still plays", async ({
   page,
 }) => {
-  await page.goto("./");
   await load(page, "an-older-rules-version");
   const banner = page.getByRole("status", { name: "Rules version notice" });
   await expect(banner).toContainText("an-older-rules-version");

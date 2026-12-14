@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
   acceptsGameplayKeys,
+  gameplayFocus,
   nextOverlaysVisible,
   shownWhenVisible,
   weaponZoneShown,
@@ -15,6 +16,19 @@ describe("acceptsGameplayKeys (H is ignored while paused and on other screens)",
   });
   test("ignores keys without host focus", () => {
     expect(acceptsGameplayKeys(false, "playing")).toBe(false);
+  });
+});
+
+describe("gameplayFocus", () => {
+  const inMain = { inAppMain: true, inTextField: false };
+  test("live play needs the host focused, wherever else focus is", () => {
+    expect(gameplayFocus(true, false, inMain)).toBe(true);
+    expect(gameplayFocus(false, false, inMain)).toBe(false);
+  });
+  test("a replay accepts focus anywhere in main but not outside it or in a text field", () => {
+    expect(gameplayFocus(false, true, inMain)).toBe(true);
+    expect(gameplayFocus(true, true, { inAppMain: false, inTextField: false })).toBe(false);
+    expect(gameplayFocus(true, true, { inAppMain: true, inTextField: true })).toBe(false);
   });
 });
 
