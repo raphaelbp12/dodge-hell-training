@@ -160,7 +160,7 @@ export function advanceProjectiles(
  * Plan V31 D-31-3 to D-31-5: while the aim is a finite angle, every enemy with
  * health that is not invulnerable and whose body overlaps the weapon hit zone
  * loses `dps x step`. At zero HP the primary enemy clears the run, as the former progression drain did;
- * a minion at zero HP just stays dead (skipped by the weapon) and the run goes on.
+ * a minion at zero HP is removed from play (it stops moving, firing and touching) and the run goes on.
  */
 export function applyWeaponDamage(
   state: SimulationState,
@@ -211,6 +211,10 @@ export function applyWeaponDamage(
       state.phase = "cleared";
     }
   }
+  // A dead primary has already cleared the run or been replaced; a dead minion leaves play.
+  state.enemies = state.enemies.filter(
+    (enemy) => enemy.healthHp !== 0 || enemy.archetypeId === state.config.primaryArchetypeId,
+  );
 }
 
 /**

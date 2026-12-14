@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { archetypeOf, encounterConfigOf } from "../config/encounter";
 import type { EnemyState, SimulationInput } from "../models";
+import { applyWeaponDamage } from "./combat";
 import { weaponHitZone } from "./geometry";
 import { advanceSimulation, createSimulation } from "./simulation";
 import { IDLE_INPUT as idle } from "./test-support";
@@ -99,7 +100,7 @@ test("an enemy at zero health is cleared and the run stops", () => {
   expect(state.phase).toBe("cleared");
 });
 
-test("killing a minion does not clear the run and leaves the boss alive", () => {
+test("killing a minion removes it, does not clear the run and leaves the boss alive", () => {
   const { state, enemy } = setup();
   const bossHp = enemy.healthHp;
   const minion: EnemyState = {
@@ -114,9 +115,31 @@ test("killing a minion does not clear the run and leaves the boss alive", () => 
   state.debugSettings = { ...state.debugSettings, godMode: true };
   advanceSimulation(state, 0.5, aimed(0));
   expect(minion.healthHp).toBe(0);
+  // A dead minion leaves play, so it no longer moves, fires, touches or counts toward a cap.
+  expect(state.enemies).not.toContain(minion);
   expect(state.phase).toBe("playing");
   expect(enemy.healthHp as number).toBeGreaterThan(0);
   expect(enemy.healthHp as number).toBeLessThanOrEqual(bossHp as number);
+});
+
+test("the weapon removes only the minion it kills: the boss and a live minion out of reach stay in play", () => {
+  const { state, enemy } = setup();
+  const bee = (id: number, x: number): EnemyState => ({
+    ...enemy,
+    id,
+    archetypeId: "red-killer-bee",
+    healthHp: 1,
+    invulnerableUntilSeconds: 0,
+    positionTiles: { x, y: enemy.positionTiles.y },
+  });
+  const dying = bee(enemy.id + 1000, enemy.positionTiles.x);
+  const bystander = bee(enemy.id + 2000, state.player.positionTiles.x - 2 * lengthTiles);
+  state.enemies.push(dying, bystander);
+  applyWeaponDamage(state, 0, STEP, []);
+  expect(dying.healthHp).toBe(0);
+  expect(state.enemies).toHaveLength(2);
+  expect(state.enemies[0]).toBe(enemy);
+  expect(state.enemies[1]).toBe(bystander);
 });
 
 test("an enemy already at zero health takes no further damage and is not cleared again", () => {

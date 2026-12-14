@@ -55,6 +55,7 @@ const inputArbitrary = fc.record({
   south: fc.boolean(),
   east: fc.boolean(),
   west: fc.boolean(),
+  aimRadians: fc.option(fc.double({ min: -Math.PI, max: Math.PI, noNaN: true }), { nil: null }),
 });
 
 const scenario: fc.Arbitrary<Scenario> = fc.record({
@@ -141,7 +142,7 @@ test("advancing the same total in any partition of whole fixed steps gives a dee
   );
 });
 
-test("the player stays inside the arena, health stays within bounds and no projectile is accepted twice", () => {
+test("the player stays inside the arena, health stays within bounds, no projectile is accepted twice and no dead minion stays in play", () => {
   fc.assert(
     fc.property(scenario, (input) => {
       const state = create(input);
@@ -168,6 +169,9 @@ test("the player stays inside the arena, health stays within bounds and no proje
           ).toBe(true);
           expect(state.player.healthHp).toBeGreaterThanOrEqual(0);
           expect(state.player.healthHp).toBeLessThanOrEqual(PALADIN_STATS.healthHp);
+          for (const enemy of state.enemies)
+            if (enemy.archetypeId !== config.primaryArchetypeId)
+              expect(enemy.healthHp).not.toBe(0);
         }
       }
     }),
