@@ -10,6 +10,7 @@ import { ladderPhasesOf } from "./ui/phaseLadderModel";
 import { AttemptHistory, type HistorySnapshot } from "./storage/attempts";
 import styles from "./App.module.css";
 import { ZoomPreference } from "./storage/zoom";
+import type { Playlist } from "./game/config/playlists";
 import { ChallengeBestStore } from "./storage/challenge";
 import { ChallengeScreen } from "./ui/ChallengeScreen";
 import { parseDrillFromLocation } from "./game/config/drill";
@@ -66,6 +67,8 @@ export default function App() {
   const [mode, setMode] = useState<"training" | "challenge">("training");
   /** The encounter of the challenge entry being played; null with no run on. */
   const [runEncounterId, setRunEncounterId] = useState<string | null>(null);
+  /** The playlist a Home difficulty button started; the Challenge screen opens with its run on. */
+  const [quickPlaylist, setQuickPlaylist] = useState<Playlist | null>(null);
   const [launched, setLaunched] = useState(false);
   /** The file being played back; null for a live attempt (D-46-6). */
   const [replayFile, setReplayFile] = useState<ReplayFile | null>(null);
@@ -180,6 +183,7 @@ export default function App() {
                 <button
                   key={id}
                   type="button"
+                  data-mode={id}
                   aria-pressed={mode === id}
                   onClick={() => setMode(id)}
                 >
@@ -213,7 +217,12 @@ export default function App() {
               onHistoryChange={onHistoryChange}
               bests={bests}
               sessionTools={audioControls}
-              onRunChange={setRunEncounterId}
+              initialPlaylist={quickPlaylist}
+              onRunChange={(id) => {
+                setRunEncounterId(id);
+                // Once that run is left, coming back to Challenge shows the list again.
+                if (id === null) setQuickPlaylist(null);
+              }}
             />
           ) : launched ? (
             <EncounterScreen
@@ -278,6 +287,11 @@ export default function App() {
                   setPreviewPhase(null);
                 }}
                 onOpenReplays={() => setScreen("replays")}
+                onStartChallenge={(playlist) => {
+                  setQuickPlaylist(playlist);
+                  setRunEncounterId(playlist.entries[0].encounterId);
+                  setMode("challenge");
+                }}
               />
             </>
           )}

@@ -134,6 +134,25 @@
   padding: 4px 10px;
   font-size: 13px;
 }
+/* The way into Challenge glows while Training is on. */
+.headerTools button[data-mode="challenge"][aria-pressed="false"] {
+  color: var(--honey);
+  border-color: var(--ember);
+  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--ember) 70%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .headerTools button[data-mode="challenge"][aria-pressed="false"] {
+    animation: modeGlow 1.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes modeGlow {
+  from {
+    box-shadow: 0 0 4px color-mix(in srgb, var(--ember) 45%, transparent);
+  }
+  to {
+    box-shadow: 0 0 16px 3px color-mix(in srgb, var(--ember) 90%, transparent);
+  }
+}
 .mute {
   display: flex;
   align-items: center;
