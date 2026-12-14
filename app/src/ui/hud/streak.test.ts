@@ -11,6 +11,13 @@ describe("replayStreak", () => {
   test("no hits: the whole time is both values", () => {
     expect(at(10, [])).toEqual({ currentSeconds: 5, bestSeconds: 5 });
   });
+  test("a phase mark is not a hit", () => {
+    const marks = [{ kind: "phase" as const, step: 4, phaseIndex: 1 }];
+    expect(replayStreak({ step: 10, fixedStepSeconds: 0.5, marks })).toEqual({
+      currentSeconds: 5,
+      bestSeconds: 5,
+    });
+  });
   test("before the first hit the hit does not count yet", () => {
     expect(at(10, [20])).toEqual({ currentSeconds: 5, bestSeconds: 5 });
   });
