@@ -5,6 +5,8 @@ import { DEBUG_RULES_VERSION, DEFAULT_DEBUG_SETTINGS } from "../game/config/debu
 import { encounterConfigOf } from "../game/config/encounter";
 import { PALADIN_STATS } from "../game/config/stats";
 import { createEncounter, type EncounterHandle, type EncounterView } from "../game/phaser/encounter";
+import type { PlaybackView } from "../game/replay/playback";
+import type { ReplayFile } from "../game/replay/replay";
 import { AttemptHistory, HISTORY_STORAGE_KEY } from "../storage/attempts";
 import { encounterView } from "../test/encounter-view";
 import { EncounterScreen } from "./EncounterScreen";
@@ -41,6 +43,8 @@ beforeEach(() => {
     setControlsOpen: vi.fn(),
     setDebugSettings: vi.fn(),
     advanceSubPhase: vi.fn(),
+    seekReplay: vi.fn(),
+    setReplaySpeed: vi.fn(),
   };
   vi.mocked(createEncounter).mockImplementation((_host, onView, opts) => {
     publish = (view) => act(() => onView(view));
@@ -281,4 +285,84 @@ test("uses crypto.randomUUID when it exists", () => {
   } finally {
     vi.unstubAllGlobals();
   }
+});
+
+const replayFile: ReplayFile = {
+  formatVersion: 1,
+  rulesVersion: config.rulesVersion,
+  encounterId: "killer-bee-queen",
+  seed: 1,
+  fixedStepSeconds: 0.1,
+  durationSteps: 300,
+  hitsTaken: 1,
+  inputs: [],
+};
+const playback: PlaybackView = {
+  step: 100,
+  totalSteps: 300,
+  scannedSteps: 300,
+  fixedStepSeconds: 0.1,
+  marks: [],
+  speed: 1,
+  atEnd: false,
+  verified: true,
+};
+
+test("the transport shows only in a replay with a playback view, and drives the handle", async () => {
+  mount({ replayFile });
+  expect(screen.queryByRole("group", { name: "Replay controls" })).toBeNull();
+  publish(encounterView({ status: "running", playback }));
+  expect(screen.getByRole("group", { name: "Replay controls" })).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Pause" }));
+  expect(handle.pause).toHaveBeenCalled();
+  publish(encounterView({ status: "paused", playback }));
+  await userEvent.click(screen.getByRole("button", { name: "Play" }));
+  expect(handle.resume).toHaveBeenCalled();
+  await userEvent.click(screen.getByRole("button", { name: "Forward 5 seconds" }));
+  expect(handle.seekReplay).toHaveBeenCalledWith(150);
+  await userEvent.click(screen.getByRole("radio", { name: "2x" }));
+  expect(handle.setReplaySpeed).toHaveBeenCalledWith(2);
+  await userEvent.click(screen.getByRole("button", { name: "Restart" }));
+  expect(handle.retry).toHaveBeenCalled();
+});
+
+test("a live attempt has no transport", () => {
+  mount();
+  publish(encounterView({ status: "running", playback }));
+  expect(screen.queryByRole("group", { name: "Replay controls" })).toBeNull();
+});
+
+test("the ended section follows playback.atEnd, even with no result", async () => {
+  mount({ replayFile });
+  publish(encounterView({ status: "running", result: null, playback: { ...playback, atEnd: true, step: 300 } }));
+  const ended = screen.getByRole("region", { name: "Replay ended" });
+  expect(ended).toBeInTheDocument();
+  expect(screen.getByRole("group", { name: "Replay controls" })).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Watch again" }));
+  expect(handle.retry).toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: "Stop" })).toBeInTheDocument();
+  publish(encounterView({ status: "paused", result: null, playback }));
+  expect(screen.queryByRole("region", { name: "Replay ended" })).toBeNull();
+  expect(screen.getByRole("button", { name: "Stop" })).toBeInTheDocument();
+});
+
+test("a replay never shows the paused overlay, a live attempt does", () => {
+  const replay = mount({ replayFile });
+  publish(encounterView({ status: "paused", playback }));
+  expect(screen.queryByLabelText("Paused overlay")).toBeNull();
+  replay.unmount();
+  mount();
+  publish(encounterView({ status: "paused" }));
+  expect(screen.getByLabelText("Paused overlay")).toBeInTheDocument();
+});
+
+test("a debug attempt after a saved best run clears the best-run line", async () => {
+  const library = { offerBest: vi.fn().mockResolvedValue({ name: "Quiet Ember" }) };
+  mount({ library: library as unknown as Props["library"] });
+  const ok = { attemptId: 1, rulesVersion: config.rulesVersion, elapsedSeconds: 5, hitsTaken: 0, outcome: "death" as const };
+  await act(async () => options.onResult?.(ok, replayFile));
+  publish(encounterView({ status: "ended", result: ok, elapsedSeconds: 5, hitsTaken: 0 }));
+  expect(screen.getByText("Best run saved to Replays")).toBeVisible();
+  act(() => options.onResult?.({ ...ok, attemptId: 2, rulesVersion: DEBUG_RULES_VERSION }));
+  expect(screen.queryByText("Best run saved to Replays")).not.toBeInTheDocument();
 });

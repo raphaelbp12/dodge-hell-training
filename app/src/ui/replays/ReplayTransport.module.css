@@ -1,0 +1,139 @@
+/* A compact tape deck: two reels, buttons, a speed switch and a timeline of hits. */
+.deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 8px 14px;
+  background: color-mix(in srgb, var(--comb) 92%, var(--night));
+  border-top: 1px solid var(--seam);
+}
+.reels {
+  display: flex;
+  gap: 6px;
+}
+.reel {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--smoke);
+  /* Three soft spokes as round dots, so nothing is sharp. */
+  background:
+    radial-gradient(circle at 50% 18%, var(--smoke) 0 2px, transparent 3px),
+    radial-gradient(circle at 20% 68%, var(--smoke) 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 68%, var(--smoke) 0 2px, transparent 3px),
+    var(--night);
+}
+.reels[data-turning="true"] .reel {
+  animation: turn var(--reel-seconds, 3s) linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.buttons,
+.speeds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.deck button {
+  padding: 4px 9px;
+  font-size: 14px;
+  min-height: 28px;
+}
+.toggle {
+  min-width: 64px;
+  border-color: var(--accent);
+}
+.speeds button[aria-checked="true"] {
+  background: var(--accent);
+  color: var(--night);
+  border-color: var(--accent);
+}
+.time {
+  margin-left: auto;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.timeline {
+  position: relative;
+  flex: 1 1 100%;
+  height: 40px;
+}
+/* Inset to the middle of the range thumb, so a mark sits where the thumb stops. */
+.track {
+  position: absolute;
+  inset: 0 8px 14px;
+  background: color-mix(in srgb, var(--night) 70%, transparent);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.hit {
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--ember);
+}
+.phase {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--smoke);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--smoke);
+}
+.phase::after {
+  content: none;
+}
+.unread {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--smoke) 35%, transparent) 0 6px,
+    transparent 6px 12px
+  );
+  border-radius: 0 3px 3px 0;
+  animation: shimmer 1.6s ease-in-out infinite alternate;
+}
+@keyframes shimmer {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.range {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.note {
+  font-size: 13px;
+  color: var(--smoke);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reels[data-turning="true"] .reel,
+  .unread {
+    animation: none;
+  }
+}

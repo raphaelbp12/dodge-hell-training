@@ -84,12 +84,41 @@ export function ControlsDialog({ onClose }: { onClose: () => void }) {
         <dd>Continue a paused attempt</dd>
         <dt>Start / Retry / Home</dt>
         <dd>Screen actions</dd>
+        <dt>Watch replay</dt>
+        <dd>Result screen: play the last attempt back</dd>
+        <dt>Save replay</dt>
+        <dd>Result screen: keep the last attempt in Replays</dd>
         <dt>Download replay (.json)</dt>
-        <dd>Result screen: save the last attempt's recording</dd>
+        <dd>Result screen: save the last attempt's recording as a file</dd>
+        <dt>Replays</dt>
+        <dd>Home screen: best runs, saved replays and loading a file</dd>
         <dt>Tab / Shift+Tab</dt>
         <dd>Move focus</dd>
         <dt>Enter / Space</dt>
         <dd>Activate a focused control</dd>
+      </dl>
+      <h3>Replay playback</h3>
+      <dl>
+        <dt>
+          <kbd>Space / K</kbd>
+        </dt>
+        <dd>Play / pause (play again at the end)</dd>
+        <dt>
+          <kbd>Left / Right</kbd>
+        </dt>
+        <dd>Back / forward 5 seconds</dd>
+        <dt>
+          <kbd>Shift+Left / Shift+Right</kbd>
+        </dt>
+        <dd>Previous / next hit</dd>
+        <dt>
+          <kbd>, / .</kbd>
+        </dt>
+        <dd>Previous / next frame</dd>
+        <dt>
+          <kbd>Down / Up</kbd>
+        </dt>
+        <dd>Slower / faster</dd>
       </dl>
       <h3>Status effects</h3>
       <dl>

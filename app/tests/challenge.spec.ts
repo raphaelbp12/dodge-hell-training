@@ -102,7 +102,7 @@ test("the header switch opens the Challenge screen with every playlist and its e
     await expect(card.getByRole("list", { name: "What this difficulty changes" }).getByRole("listitem")).not.toHaveCount(0);
   }
   expect(playlists.map((playlist) => playlist.displayName)).toEqual(["Easy", "Normal", "Hard"]);
-  await expect(page.getByText("Load replay")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Replays", exact: true })).toHaveCount(0);
 });
 
 test("a cleared entry offers Next and the next entry starts with full health", async ({ page }) => {
@@ -120,7 +120,7 @@ test("a cleared entry offers Next and the next entry starts with full health", a
   await expect(page.getByRole("region", { name: "Attempt history" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Phases", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Debug", exact: true })).toHaveCount(0);
-  await expect(page.getByText("Load replay")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Replays", exact: true })).toHaveCount(0);
   const fullHealth = (await inspect(page)).player.healthHp;
   await enableGodMode(page);
   // 30 s survive time / 1 s steps = 30 frames; the bound is five times that.
@@ -188,7 +188,7 @@ test("Training keeps its controls and starts its default encounter", async ({ pa
   await page.goto(seededUrl());
   await expect(page.getByRole("button", { name: "Training", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("button", { name: "Debug", exact: true })).toBeVisible();
-  await expect(page.getByText("Load replay")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Replays", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await finishCountdown(page, false);
   await expect(page.getByRole("button", { name: "Phases", exact: true })).toBeVisible();

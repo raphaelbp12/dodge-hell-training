@@ -9,6 +9,15 @@ type ChangelogEntry = Readonly<{
 
 const ENTRIES: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-14",
+    label: "14 Dec 2026",
+    items: [
+      "New Replays screen, behind the Replays button on the home page: your best run of each encounter is kept automatically, and you can save, rename, download and load replays. A few bot recordings are there to try.",
+      "Watch a fight again straight from the results. Playback can be paused, slowed down or sped up, stepped frame by frame and scrubbed, and its timeline marks every hit you took.",
+      "A replay now shows where the player was aiming.",
+    ],
+  },
+  {
     date: "2026-12-12",
     label: "12 Dec 2026",
     items: [

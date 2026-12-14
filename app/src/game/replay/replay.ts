@@ -11,6 +11,8 @@ export type ReplayFile = Readonly<{
   fixedStepSeconds: number;
   durationSteps: number;
   hitsTaken: number;
+  /** How the recorded attempt ended; absent in files written before it existed. */
+  outcome?: "death" | "cleared";
   inputs: readonly ReplayInput[];
 }>;
 
@@ -69,12 +71,16 @@ export class ReplayPlayer {
   }
 
   inputAt(step: number): SimulationInput {
-    let held = NO_INPUT;
-    for (const entry of this.file.inputs) {
-      if (entry.step > step) break;
-      held = entry.input;
+    const { inputs } = this.file;
+    // Binary search for the last entry whose step is at or before `step`.
+    let low = 0;
+    let high = inputs.length;
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if (inputs[middle].step <= step) low = middle + 1;
+      else high = middle;
     }
-    return held;
+    return low === 0 ? NO_INPUT : inputs[low - 1].input;
   }
 }
 
@@ -135,6 +141,12 @@ export function validateReplayFile(
     reject("fixedStepSeconds", "must be positive");
   stepCount(file.durationSteps, "durationSteps");
   stepCount(file.hitsTaken, "hitsTaken");
+  if (
+    file.outcome !== undefined &&
+    file.outcome !== "death" &&
+    file.outcome !== "cleared"
+  )
+    reject("outcome", 'must be "death" or "cleared"');
   if (!Array.isArray(file.inputs)) return reject("inputs", "must be a list");
   let previousStep = -1;
   file.inputs.forEach((entry: unknown, index: number) => {

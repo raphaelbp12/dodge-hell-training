@@ -217,6 +217,10 @@ kbd {
   min-height: 0;
   min-width: 0;
 }
+/* A replay's transport bar gets its own row under the arena. */
+.replayLayout {
+  flex-direction: column;
+}
 .playfield {
   position: relative;
   flex: 1;

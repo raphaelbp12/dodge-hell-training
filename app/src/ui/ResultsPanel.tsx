@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import { useState, type RefObject } from "react";
 import { DEBUG_RULES_VERSION } from "../game/config/debug";
 import type { EncounterConfig } from "../game/config/encounter";
 import type { EncounterView } from "../game/phaser/encounter";
@@ -20,6 +20,12 @@ type Props = {
   heading: RefObject<HTMLHeadingElement | null>;
   /** The finished attempt's in-memory recording, when it has one. */
   replay?: ReplayFile | null;
+  /** The attempt was stored as the encounter's best run. */
+  bestSaved?: boolean;
+  onWatchReplay?: (file: ReplayFile) => void;
+  onSaveReplay?: (
+    file: ReplayFile,
+  ) => Promise<{ saved: string } | { warning: string }>;
   onRetry: () => void;
   onHome: () => void;
   /** A challenge entry: its wording and controls replace Retry, Home and the replay download (DC-V54-19). */
@@ -34,11 +40,16 @@ export function ResultsPanel({
   historySnapshot,
   heading,
   replay,
+  bestSaved = false,
+  onWatchReplay,
+  onSaveReplay,
   onRetry,
   onHome,
   challenge,
 }: Props) {
   const result = view.result!;
+  const [saving, setSaving] = useState(false);
+  const [saveState, setSaveState] = useState<{ saved: string } | { warning: string } | null>(null);
   const rulesVersion = selectedRulesVersion(config, view.drill);
   const isDebug = result.rulesVersion === DEBUG_RULES_VERSION;
   const survive = challenge?.goal.surviveSeconds ?? null;
@@ -136,12 +147,41 @@ export function ResultsPanel({
           <button type="button" onClick={onHome}>
             Home
           </button>
+          {replay && onWatchReplay && (
+            <button type="button" onClick={() => onWatchReplay(replay)}>
+              Watch replay
+            </button>
+          )}
+          {replay && onSaveReplay && (
+            <button
+              type="button"
+              disabled={saving || (saveState !== null && "saved" in saveState)}
+              onClick={async () => {
+                setSaving(true);
+                try {
+                  setSaveState(await onSaveReplay(replay));
+                } finally {
+                  setSaving(false);
+                }
+              }}
+            >
+              {saveState && "saved" in saveState
+                ? `Saved as ${saveState.saved}`
+                : "Save replay"}
+            </button>
+          )}
           {replay && (
             <button type="button" onClick={() => downloadReplay(replay)}>
               Download replay (.json)
             </button>
           )}
         </div>
+      )}
+      {!challenge && saveState && "warning" in saveState && (
+        <p role="status">{saveState.warning}</p>
+      )}
+      {!challenge && replay && bestSaved && (
+        <p className={styles.comparison}>Best run saved to Replays</p>
       )}
       <History snapshot={historySnapshot} rulesVersion={rulesVersion} />
     </section>

@@ -30,3 +30,15 @@ test("shows health, marks low health and counts the no-hit streak", () => {
   expect(container.querySelector("[data-low]")).not.toBeNull();
   expect(container.querySelector('[class*="flash"]')).not.toBeNull();
 });
+
+test("a replay seeking back drops the best of the timeline it left; live play keeps it", () => {
+  const best = (container: HTMLElement) =>
+    container.querySelector('[class*="streak"]')!.getAttribute("data-best");
+  for (const [replay, expected] of [[true, "Best 0.6 s"], [false, "Best 5.5 s"]] as const) {
+    const { container, rerender } = render(
+      <PlayerVitals replay={replay} view={encounterView({ elapsedSeconds: 5.5 })} />,
+    );
+    rerender(<PlayerVitals replay={replay} view={encounterView({ elapsedSeconds: 0.6 })} />);
+    expect(best(container)).toBe(expected);
+  }
+});

@@ -1,4 +1,4 @@
-import type { ChangeEvent, CSSProperties, RefObject } from "react";
+import type { CSSProperties, RefObject } from "react";
 import type { EncounterConfig } from "../../game/config/encounter";
 import type { DrillSelection } from "../../game/models";
 import type { HistorySnapshot } from "../../storage/attempts";
@@ -27,13 +27,12 @@ type Props = Readonly<{
   historySnapshot: HistorySnapshot;
   earnedMedals: readonly EarnedMedal[];
   rulesVersion: string;
-  replayError: string | null;
   startButton: RefObject<HTMLButtonElement | null>;
   onSelectEncounter: (id: string) => void;
   onDrillChange: (drill: DrillSelection | null) => void;
   onPreviewPhase: (index: number | null) => void;
   onStart: () => void;
-  onReplayChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  onOpenReplays: () => void;
 }>;
 
 /** The title and boss-select screen shown before an attempt. */
@@ -84,15 +83,9 @@ export function HomeScreen(props: Props) {
               onPreviewPhase={props.onPreviewPhase}
             />
           </div>
-          <label className={styles.loadReplay}>
-            Load replay
-            <input
-              type="file"
-              accept=".json,application/json"
-              onChange={props.onReplayChange}
-            />
-          </label>
-          {props.replayError && <p role="alert">{props.replayError}</p>}
+          <button className={styles.replays} type="button" onClick={props.onOpenReplays}>
+            Replays
+          </button>
           <DiscordCard />
         </div>
         <div className={styles.stage}>

@@ -1,0 +1,270 @@
+import { IDBFactory } from "fake-indexeddb";
+import { describe, expect, it } from "vitest";
+import { ENCOUNTER_CONFIGS } from "../game/config/encounter";
+import type { ReplayFile } from "../game/replay/replay";
+import {
+  isBetterRun,
+  REPLAY_DB_NAME,
+  REPLAY_NAME_MAX_LENGTH,
+  ReplayLibrary,
+  type ReplayEntry,
+} from "./replays";
+
+const ENCOUNTER = Object.keys(ENCOUNTER_CONFIGS)[0] as string;
+
+function file(extra: Record<string, unknown> = {}): ReplayFile {
+  const base: ReplayFile = {
+    formatVersion: 1,
+    rulesVersion: "v1",
+    encounterId: ENCOUNTER,
+    seed: 7,
+    fixedStepSeconds: 0.01,
+    durationSteps: 100,
+    hitsTaken: 2,
+    inputs: [],
+  };
+  return Object.assign(base, extra);
+}
+
+function entry(extra: Partial<ReplayEntry> = {}): ReplayEntry {
+  return {
+    id: `best:${ENCOUNTER}`,
+    kind: "best",
+    name: "n",
+    savedAtIso: "2026-01-01T00:00:00.000Z",
+    encounterId: ENCOUNTER,
+    rulesVersion: "v1",
+    seed: 7,
+    durationSteps: 100,
+    fixedStepSeconds: 0.01,
+    hitsTaken: 2,
+    outcome: "death",
+    ...extra,
+  };
+}
+
+function library(factory = new IDBFactory(), start = 0) {
+  let ticks = 0;
+  let ids = 0;
+  return new ReplayLibrary(
+    () => factory,
+    () => new Date(Date.UTC(2026, 0, 1) + start + ticks++ * 1000),
+    () => `id${++ids}`,
+  );
+}
+
+describe("isBetterRun", () => {
+  it("accepts a first run and a run on newer rules", () => {
+    expect(isBetterRun(file(), undefined)).toBe(true);
+    expect(
+      isBetterRun(file({ outcome: "death", durationSteps: 1 }), entry({ rulesVersion: "v0", outcome: "cleared" })),
+    ).toBe(true);
+  });
+
+  it("ranks cleared above not cleared in both directions", () => {
+    expect(isBetterRun(file({ outcome: "cleared" }), entry({ outcome: "death" }))).toBe(true);
+    expect(isBetterRun(file({ outcome: "cleared" }), entry({ outcome: null }))).toBe(true);
+    expect(isBetterRun(file({ outcome: "death", durationSteps: 999 }), entry({ outcome: "cleared" }))).toBe(false);
+    expect(isBetterRun(file(), entry({ outcome: "cleared" }))).toBe(false);
+  });
+
+  it("prefers longer survival when neither cleared", () => {
+    expect(isBetterRun(file({ outcome: "death", durationSteps: 101 }), entry())).toBe(true);
+    expect(isBetterRun(file({ outcome: "death", durationSteps: 99 }), entry())).toBe(false);
+    expect(isBetterRun(file({ outcome: "death" }), entry())).toBe(false);
+    expect(isBetterRun(file({ outcome: "junk", durationSteps: 101 }), entry({ outcome: null }))).toBe(true);
+  });
+
+  it("prefers fewer hits, then fewer steps, when both cleared", () => {
+    const best = entry({ outcome: "cleared" });
+    const cleared = { outcome: "cleared" };
+    expect(isBetterRun(file({ ...cleared, hitsTaken: 1, durationSteps: 500 }), best)).toBe(true);
+    expect(isBetterRun(file({ ...cleared, hitsTaken: 3, durationSteps: 1 }), best)).toBe(false);
+    expect(isBetterRun(file({ ...cleared, durationSteps: 99 }), best)).toBe(true);
+    expect(isBetterRun(file({ ...cleared, durationSteps: 101 }), best)).toBe(false);
+    expect(isBetterRun(file(cleared), best)).toBe(false);
+  });
+});
+
+describe("ReplayLibrary", () => {
+  it("round-trips a file and lists entries newest first", async () => {
+    const lib = library();
+    const a = await lib.save(file({ seed: 1 }), "first");
+    const b = await lib.save(file({ seed: 2, outcome: "cleared" }), "second");
+    expect(a?.id).toBe("saved:id1");
+    expect(b).toMatchObject({
+      id: "saved:id2",
+      kind: "saved",
+      name: "second",
+      encounterId: ENCOUNTER,
+      rulesVersion: "v1",
+      seed: 2,
+      durationSteps: 100,
+      fixedStepSeconds: 0.01,
+      hitsTaken: 2,
+      outcome: "cleared",
+    });
+    expect(a?.outcome).toBeNull();
+    expect((await lib.list()).map((e) => e.name)).toEqual(["second", "first"]);
+    expect(await lib.load("saved:id1")).toEqual(file({ seed: 1 }));
+    expect(lib.warning).toBeNull();
+  });
+
+  it("narrows outcome to death, cleared or null", async () => {
+    const lib = library();
+    const outcomes = [];
+    for (const outcome of ["death", "cleared", 5, undefined]) {
+      outcomes.push((await lib.save(file({ outcome }), "x"))?.outcome);
+    }
+    expect(outcomes).toEqual(["death", "cleared", null, null]);
+  });
+
+  it("uses a random uuid and the current time by default", async () => {
+    const lib = new ReplayLibrary(() => new IDBFactory());
+    const saved = await lib.save(file(), "x");
+    expect(saved?.id).toMatch(/^saved:[0-9a-f-]{36}$/);
+    expect(Date.now() - Date.parse(saved?.savedAtIso ?? "")).toBeLessThan(5000);
+  });
+
+  it("offerBest keeps one best per encounter and leaves saved entries", async () => {
+    const lib = library();
+    await lib.save(file(), "saved");
+    const first = await lib.offerBest(file({ outcome: "death" }), "best");
+    expect(first).toMatchObject({ id: `best:${ENCOUNTER}`, kind: "best" });
+    expect(await lib.offerBest(file({ outcome: "death" }), "tie")).toBeNull();
+    const better = await lib.offerBest(file({ outcome: "death", durationSteps: 200 }), "better");
+    expect(better?.name).toBe("better");
+    await lib.offerBest(file({ encounterId: "other" }), "other best");
+    const list = await lib.list();
+    expect(list.map((e) => e.id).sort()).toEqual(
+      ["best:other", `best:${ENCOUNTER}`, "saved:id1"].sort(),
+    );
+    expect((await lib.load(`best:${ENCOUNTER}`))?.durationSteps).toBe(200);
+  });
+
+  it("rename trims, truncates, validates and ignores unknown ids", async () => {
+    const lib = library();
+    const saved = await lib.save(file(), "old");
+    await lib.rename("saved:id1", "  new  ");
+    expect((await lib.list())[0]?.name).toBe("new");
+    await lib.rename("saved:id1", "x".repeat(REPLAY_NAME_MAX_LENGTH + 5));
+    expect((await lib.list())[0]?.name).toBe("x".repeat(REPLAY_NAME_MAX_LENGTH));
+    await expect(lib.rename("saved:id1", "   ")).rejects.toThrow(RangeError);
+    await expect(lib.save(file(), " ")).rejects.toThrow(RangeError);
+    await expect(lib.offerBest(file(), "")).rejects.toThrow(RangeError);
+    await lib.rename("missing", "name");
+    expect(await lib.list()).toHaveLength(1);
+    expect(await lib.load(saved?.id ?? "")).toEqual(file());
+    expect(lib.warning).toBeNull();
+  });
+
+  it("remove deletes entry and file, and ignores unknown ids", async () => {
+    const lib = library();
+    await lib.save(file(), "a");
+    await lib.remove("missing");
+    expect(await lib.list()).toHaveLength(1);
+    await lib.remove("saved:id1");
+    expect(await lib.list()).toEqual([]);
+    expect(await lib.load("saved:id1")).toBeNull();
+  });
+
+  it("load returns null for a corrupt or missing file", async () => {
+    const factory = new IDBFactory();
+    const lib = library(factory);
+    await lib.save(file(), "a");
+    const db = await new Promise<IDBDatabase>((resolve) => {
+      const open = factory.open(REPLAY_DB_NAME, 1);
+      open.onsuccess = () => resolve(open.result);
+    });
+    const tx = db.transaction("files", "readwrite");
+    tx.objectStore("files").put({ formatVersion: 2 }, "saved:id1");
+    await new Promise((resolve) => (tx.oncomplete = resolve));
+    expect(await lib.load("saved:id1")).toBeNull();
+    expect(await lib.load("nope")).toBeNull();
+  });
+
+  it("a second library over the same factory sees stored replays", async () => {
+    const factory = new IDBFactory();
+    await library(factory).save(file(), "kept");
+    const again = library(factory);
+    expect((await again.list()).map((e) => e.name)).toEqual(["kept"]);
+    expect(await again.load("saved:id1")).toEqual(file());
+  });
+
+  it("sets a warning and resolves empty when a write fails, leaving nothing behind", async () => {
+    const lib = library();
+    const bad = file({ inputs: [() => 1] });
+    expect(await lib.save(bad, "bad")).toBeNull();
+    expect(lib.warning).toBe("Replay could not be saved. Download it to keep it.");
+    expect(await lib.offerBest(bad, "bad")).toBeNull();
+    expect(await lib.list()).toEqual([]);
+  });
+
+  it("a failing rename or remove sets a warning instead of throwing", async () => {
+    const lib = library();
+    await lib.save(file(), "a");
+    await lib.rename("saved:id1", "b");
+    expect(lib.warning).toBeNull();
+    const broken = new ReplayLibrary(() => {
+      const f = new IDBFactory();
+      const open = f.open.bind(f);
+      f.open = (name, version) => {
+        const r = open(name, version);
+        r.addEventListener("success", () => {
+          r.result.transaction = () => {
+            throw new Error("boom");
+          };
+        });
+        return r;
+      };
+      return f;
+    });
+    await broken.remove("x");
+    expect(broken.warning).toBe("Replay library could not be updated.");
+    expect(await broken.list()).toEqual([]);
+  });
+
+  describe("when the database is unavailable", () => {
+    async function expectEmpty(lib: ReplayLibrary) {
+      expect(await lib.list()).toEqual([]);
+      expect(await lib.load("a")).toBeNull();
+      expect(await lib.save(file(), "x")).toBeNull();
+      expect(await lib.offerBest(file(), "x")).toBeNull();
+      await lib.rename("a", "b");
+      await lib.remove("a");
+      expect(lib.warning).toBe("Saved replays are unavailable in this browser session.");
+    }
+
+    it("handles a factory that throws", async () => {
+      await expectEmpty(
+        new ReplayLibrary(() => {
+          throw new Error("no idb");
+        }),
+      );
+    });
+
+    it("handles an open error", async () => {
+      const factory = new IDBFactory();
+      const open = factory.open("dodge-hell-training.replays", 2);
+      await new Promise((resolve) => (open.onsuccess = resolve));
+      open.result.close();
+      await expectEmpty(new ReplayLibrary(() => factory)); // version 1 < stored 2
+    });
+
+    it("handles a blocked open", async () => {
+      await expectEmpty(
+        new ReplayLibrary(
+          () =>
+            ({
+              open: () => {
+                const request: Partial<IDBOpenDBRequest> = {};
+                const blocked: unknown = new Event("blocked");
+                setTimeout(() => request.onblocked?.call(request as IDBOpenDBRequest, blocked as IDBVersionChangeEvent));
+                return request;
+              },
+            }) as unknown as IDBFactory,
+        ),
+      );
+    });
+  });
+});

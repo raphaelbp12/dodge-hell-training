@@ -29,9 +29,12 @@ const FALLBACK_ACCENT = "#F2A91E";
 /** The default encounter leads the row, since it is the one selected on load; the rest keep their order. */
 const isDefault = (entry: { id: string }) => Number(entry.id === DEFAULT_ENCOUNTER_ID);
 
+/** The encounters as Home lists them: the default first. */
+export const encountersDefaultFirst = (): typeof ENCOUNTER_LIST =>
+  [...ENCOUNTER_LIST].sort((a, b) => isDefault(b) - isDefault(a));
+
 export function bossCardsOf(records: readonly AttemptRecord[]): BossCard[] {
-  const ordered = [...ENCOUNTER_LIST].sort((a, b) => isDefault(b) - isDefault(a));
-  return ordered.map(({ id, displayName }) => {
+  return encountersDefaultFirst().map(({ id, displayName }) => {
     const config = encounterConfigOf(id);
     return {
       id,
