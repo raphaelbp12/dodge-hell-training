@@ -265,6 +265,8 @@ export type EnemyState = {
   /** Index into the archetype's `phases`, monotonic outside drill mode (K09). */
   phaseIndex: number;
   phaseEnteredAtSeconds: number;
+  /** DC-V59-26: the survive clock's tick count when the phase was entered. */
+  phaseEnteredAtClockTicks: number;
   /** Index into the active phase's `subPhases`; 0 and unused for a phase with none. */
   subPhaseIndex: number;
   subPhaseEnteredAtSeconds: number;

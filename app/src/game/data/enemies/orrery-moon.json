@@ -1,0 +1,86 @@
+{
+  "comment": "Plan V59 DC-V59-27: a Moon of the Eclipse. Unkillable, harmless, non-blocking; two of them orbit clockwise at radius 10.5, 18 deg/s, on opposite sides, outside the cage ring where the player cannot reach. Every 0.4 s each decides, with a chance of one half, to throw one star 0.1 s later toward the arena centre, anywhere inside a 60 degree cone, at one of three speeds: one star every 0.8 s on average. The cadence is the probabilistic one because only it draws a speed choice. From 36.2 s a second, identical attack decides between the decisions of the first, so the rate doubles.",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 1.2,
+    "heightTiles": 1.2
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "sole",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 3,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 10.5,
+        "degreesPerSecond": 18,
+        "direction": "cw",
+        "approachSpeedTilesPerSecond": 3,
+        "initialPhaseDegrees": 0
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "moon-stars",
+          "projectile": "orrery-moonstar",
+          "speedChoicesTilesPerSecond": [
+            2,
+            2.6,
+            3.2
+          ],
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "scatter",
+            "shots": 1,
+            "coneDegrees": 60,
+            "aim": "arena-center",
+            "emitterRadiusTiles": 0.6
+          },
+          "cadence": {
+            "kind": "probabilistic",
+            "initialDelaySeconds": 0,
+            "attemptEverySeconds": 0.4,
+            "successChance": 0.5,
+            "shotDelaySeconds": 0.1
+          }
+        },
+        {
+          "id": "moon-stars-late",
+          "projectile": "orrery-moonstar",
+          "speedChoicesTilesPerSecond": [
+            2,
+            2.6,
+            3.2
+          ],
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "scatter",
+            "shots": 1,
+            "coneDegrees": 60,
+            "aim": "arena-center",
+            "emitterRadiusTiles": 0.6
+          },
+          "cadence": {
+            "kind": "probabilistic",
+            "initialDelaySeconds": 36.2,
+            "attemptEverySeconds": 0.4,
+            "successChance": 0.5,
+            "shotDelaySeconds": 0.1
+          }
+        }
+      ]
+    }
+  ]
+}

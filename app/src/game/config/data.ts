@@ -27,6 +27,9 @@ import orreryCageInnerData from "../data/enemies/orrery-cage-post-inner.json";
 import orreryCageOuterData from "../data/enemies/orrery-cage-post-outer.json";
 import orreryCoreData from "../data/enemies/orrery-core.json";
 import orreryLampData from "../data/enemies/orrery-lamp.json";
+import orreryLaneFarData from "../data/enemies/orrery-lane-post-far.json";
+import orreryLaneNearData from "../data/enemies/orrery-lane-post-near.json";
+import orreryMoonData from "../data/enemies/orrery-moon.json";
 import orreryRimPostData from "../data/enemies/orrery-rim-post.json";
 import orrerySkyData from "../data/enemies/orrery-sky.json";
 import orreryStarData from "../data/enemies/orrery-star.json";
@@ -201,6 +204,9 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "orrery-rim-post": orreryRimPostData,
   "orrery-sky": orrerySkyData,
   "orrery-star": orreryStarData,
+  "orrery-lane-post-near": orreryLaneNearData,
+  "orrery-lane-post-far": orreryLaneFarData,
+  "orrery-moon": orreryMoonData,
   "leucoryx-cylinder": leucoryxCylinderData,
   "leucoryx-gun": leucoryxGunData,
   "leucoryx-portal": leucoryxPortalData,

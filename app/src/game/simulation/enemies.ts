@@ -44,6 +44,8 @@ export type CreateEnemyOptions = Readonly<{
   initialAttackDelaySeconds?: number;
   /** Replaces the orbit initial phase, in degrees, of this instance. */
   orbitPhaseDegrees?: number;
+  /** The survive clock's tick count at spawn; absent at the start of an attempt. */
+  spawnedAtClockTicks?: number;
 }>;
 
 export function createEnemy(
@@ -98,6 +100,7 @@ export function createEnemy(
     invulnerableUntilSeconds: spawnedAtSeconds + invulnerableOnEnterSeconds,
     phaseIndex,
     phaseEnteredAtSeconds: spawnedAtSeconds,
+    phaseEnteredAtClockTicks: options.spawnedAtClockTicks ?? 0,
     subPhaseIndex: 0,
     subPhaseEnteredAtSeconds: spawnedAtSeconds,
     spawnedByEnemyId: options.spawnedByEnemyId ?? null,

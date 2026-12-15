@@ -21,7 +21,7 @@ What Orrery took from the reference is the kind of mechanic and the damage level
 
 Units used for the fan game below: it runs 60 steps per second, and 8 pixels are taken as one tile. That scale is an assumption, so every fan-game distance and speed below carries it.
 
-The other two modes of the fan game (Procession and Finale) were decoded but not analysed.
+The fan game's mode Finale and the wiki's account of the last phase are compared with Orrery's second phase in "Eclipse And The Last Phase" below. The mode Procession was decoded but not analysed.
 
 ## Part By Part
 
@@ -31,7 +31,7 @@ The other two modes of the fan game (Procession and Finale) were decoded but not
 
 | | Reference | Orrery |
 | --- | --- | --- |
-| Goal | Fan game: survive 60 s. | Survive 90 s on the survive clock, in its own normal fight and in no playlist (DC-V59-25). |
+| Goal | Fan game: survive 60 s. | Survive 150 s on the survive clock, 90 s of Clockwork and 60 s of Eclipse, in its own normal fight and in no playlist (DC-V59-25, DC-V59-27). |
 | Zone radius | Fan game: 3 tiles from the lantern, centre to centre. | 2.5 tiles from the Lamp (`surviveZone.radiusTiles`). |
 | Charge | Fan game: rises one step per step inside, falls one per step outside, cap 4.5 s. Above 1.5 s the lantern shows a half-lit sprite; above 3 s the clock runs at double speed. | Same rise and fall. Cap 3 s, double speed from 2 s. No half-lit stage. |
 | Zone carrier | Fan game: the lantern travels a straight line across the arena at about 1.9 tiles/s and turns back at each end (a span of 16 tiles). | The Lamp orbits the centre at radius 4, 12 degrees per second, counter-clockwise (DC-V59-8). |
@@ -103,6 +103,85 @@ Engine: a random volley origin does not exist. `volleyOrigins` cycles in order. 
 | Name and look | Theirs. | Original: a night-sky clockwork, with a floor dial, Sun, Lamp and Wanderer. |
 
 Engine: a movement that changes by a timed cycle (drift, stop, circle) needs either phases that repeat or a new movement kind. This was not checked against the phase system.
+
+## Eclipse And The Last Phase
+
+Added 2026-12-15 with Orrery's second phase, Eclipse (plan V59, DC-V59-26 to DC-V59-29). The owner asked for a phase similar to the reference's last one. Eclipse takes its ideas (a boss that stays put and fires a spiral, a fence, shooters outside it, announced bursts, a climax) and none of its layout, counts or timings, for the three reasons at the top of this file. Each table has three columns because the two sources disagree with each other as much as Eclipse disagrees with either.
+
+- **Actual game** means the RealmEye page's description of the boss's last phase, read 2026-12-15. It gives values per shot and the order of events, and no timings, counts, positions or sizes.
+- **Fan game** means the mode Finale of "Umi Simulator", decoded 2026-12-15, with the same assumed scale of 8 pixels to a tile.
+- **Eclipse** means the shipped data: `app/src/game/data/enemies/orrery-core.json` (phase `phase-2-eclipse`), `orrery-moon.json`, the two `orrery-lane-post-*.json` files and `projectiles.json`.
+
+### Length, Stages And Place In The Fight
+
+| | Actual game | Fan game | Eclipse |
+| --- | --- | --- | --- |
+| Place | The last phase of a longer fight. | A mode of its own, started from a menu. | The second phase of one fight, after 90 s of Clockwork. A drill can start it alone. |
+| Length | Not given. | Survive 60 s. | 60 s of the survive clock, counted from the phase's entry (`exitAfterClockSeconds`), so a lit zone shortens it to as little as 30 s. The fight's goal is 150 s. |
+| Stages | Four, each more intense; the last raises every fire rate. No times. | Changes at 12 s and at 30 s. | Marks at 12, 24 and 36 s after a 3 s telegraph, in real seconds. A player who stays by the Lamp ends the phase before the last mark. |
+| Boss | Not recorded here. | Stays at the centre. | The Sun stays at the centre, as in Clockwork. |
+
+### Zone And Its Carrier
+
+| | Actual game | Fan game | Eclipse |
+| --- | --- | --- | --- |
+| Carrier's path | The lantern circles counter-clockwise. No radius or speed. | The lantern drifts 4.5 tiles in a random direction, then orbits counter-clockwise at 24 degrees per second. | The Lamp orbits counter-clockwise at radius 4, 12 degrees per second, from a fixed start at (0, 4). |
+| Zone | How it works is not given. | 3 tiles; the clock doubles after 3 s inside. | 2.5 tiles; the clock doubles from 2 s of charge. Unchanged from Clockwork. |
+
+Engine: a drift followed by an orbit is two movements in a row, which no single movement kind gives. A random start direction also needs a seeded draw at spawn. Not built.
+
+### The Spiral From The Boss
+
+| | Actual game | Fan game | Eclipse |
+| --- | --- | --- | --- |
+| Pattern | A slow clockwise spiral. Shots per volley and cadence are not given. | 5 shots every 0.5 s, each volley turned 20 degrees. From 12 s: 6 shots, turning the other way. | 5 embers every 0.5 s, each volley turned 10 degrees clockwise. From 36 s a second spiral joins, half an arm off and turning the other way; the first one never reverses. |
+| Shot | 50 damage and Curse for 2.4 s, at 1.3 or 1.5 tiles/s, curving at 65 degrees per second to either side. | Not recorded in this comparison. | `orrery-ember`: 50 damage and `cursed` for 3 s, 2.2 tiles/s, straight, 7 tiles. |
+
+Engine: data only for the counts and the turn. A curving shot exists (`turning`); whether one attack can alternate the side each shot curves to was not checked.
+
+### The Fence
+
+| | Actual game | Fan game | Eclipse |
+| --- | --- | --- | --- |
+| Shape | Not described on the page. | A diamond: 16 straight shots every 0.5 s from four points above and below the centre, 9 to 13.5 tiles out. | A diamond of four straight lanes a side, fired by 16 hidden posts standing on the inner cage ring (9.75 tiles). Lanes run at 6.894, 7.601, 8.309 and 9.016 tiles from the centre and alternate direction. The inner cage ring of Clockwork stays around it. |
+| Density | - | One volley every 0.5 s. | One bullet per post every 0.25 s at 4 tiles/s. Lanes are 0.707 tiles apart, less than the player's width plus a bullet's, so the diamond cannot be crossed. |
+| Damage | - | Not recorded in this comparison. | 100, as the cage. |
+
+Engine: data only.
+
+### Shooters Outside The Fence
+
+| | Actual game | Fan game | Eclipse |
+| --- | --- | --- | --- |
+| Who | Spirits on the border. Their number, places and cadence are not given. | Two turrets orbiting at radius 12, clockwise at 24 degrees per second. | Two Moons orbiting at radius 10.5, opposite each other, clockwise at 18 degrees per second. |
+| Fire | Star shots inward. | One mine a second toward the centre, up to 30 degrees to either side. | Every 0.4 s each Moon decides, with a chance of one half, to throw one star toward the centre, anywhere in a 60 degree cone: one every 0.8 s on average. A second, identical attack from 36 s doubles that. |
+| Shot | 30 damage and Exposed for 3 s, at 1.7, 2 or 2.3 tiles/s. | Not recorded in this comparison. | `orrery-moonstar`: 40 damage and `exposed` for 4 s, at 2, 2.6 or 3.2 tiles/s, 20 tiles. |
+
+Engine: data only. The random timing is a side effect of the engine, not a choice: only the probabilistic cadence draws one of several speeds.
+
+### Announced Bursts
+
+| | Actual game | Fan game | Eclipse |
+| --- | --- | --- | --- |
+| Where and when | Explosions, each preceded by a warning sign. No places or times. | From 12 s a burst every 3 s, alternating left and right with top and bottom, 8 tiles out. | From 12 s a flare every 3 s, 5 tiles east and west of the Sun, then south and north. |
+| Warning | A warning sign. Its length is not given. | Not recorded in this comparison. | A red spot on the floor for 1.5 s, growing more opaque, with a ring closing on it (`warningSeconds`, DC-V59-29). |
+| The burst | A double ring of spear shots, 50 damage, that slow to a stop after 6.3 and 3.4 tiles. A third, faster ring joins later. | From 30 s the bursts come with curse rings. | Two rings of eight, 50 damage, that do the opposite: they hang at 0.3 tiles/s for 0.8 s and then speed up, to 4.5 and 6 tiles. From 24 s eight `orrery-comet` (60 damage and `exposed` for 4 s) join each flare. |
+
+Engine: a shot that slows to a stop cannot be authored. The `accelerating` kind needs a final speed above zero, and whether it accepts a falling speed at all was not checked. The warning is data only on an attack with fixed origins and one fixed cooldown; a random origin (the fan game's mine field in Rage) could not be announced without storing the drawn position first.
+
+### Display
+
+| | Actual game | Fan game | Eclipse |
+| --- | --- | --- | --- |
+| Phase progress | Not recorded here. | A row of about 30 small bars under the phase's name, in the top left corner (the owner's screenshot, 2026-12-15). | The same idea, by the owner's request (DC-V59-28): the phase's name, 30 bars, "Phase n of m" and the clock seconds left, in the top left corner of the playfield. The centred survive bar stays for the whole goal. |
+| Colours | Theirs. | Theirs. | Orrery's own: gold is plain damage, blue is `exposed`, purple is `cursed`. No new art was made for Eclipse. |
+
+### What To Change To Move Toward Either Source
+
+1. Take every missing number from footage first: stage times, shots per volley, cadences, the spirits' places, the warning's length and the arena. The page gives none of them, and the fan game's are one fan's choice.
+2. Data only: the spiral's counts and turn, the shooters' orbit and rate, the flare's places and period, damage and condition lengths.
+3. Engine work, each in its own phase with tests: a shot that slows to a stop, a carrier that drifts and then orbits, and a volley that alternates its curve.
+4. Keep the stage marks in real seconds or move them to clock seconds on purpose: today a fast player skips the climax, which neither source is known to allow.
 
 ## If Permission Arrives
 

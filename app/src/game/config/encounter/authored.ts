@@ -112,6 +112,7 @@ function phaseSpecFromAuthored(phase: AuthoredPhase): PhaseSpec {
     id: phase.id,
     enterAtHpFraction: phase.enterAtHpFraction,
     exitAfterSeconds: phase.exitAfterSeconds,
+    ...(phase.exitAfterClockSeconds === undefined ? {} : { exitAfterClockSeconds: phase.exitAfterClockSeconds }),
     telegraphSeconds: phase.telegraphSeconds,
     invulnerableOnEnterSeconds: phase.invulnerableOnEnterSeconds,
     telegraphColor: phase.telegraphColor,

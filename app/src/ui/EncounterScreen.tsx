@@ -29,6 +29,7 @@ import { SessionRail } from "./SessionRail";
 import { ReplayTransport } from "./replays/ReplayTransport";
 import { formatSeconds } from "./format";
 import { BossBar } from "./hud/BossBar";
+import { PhaseCounter } from "./hud/PhaseCounter";
 import { PlayerVitals } from "./hud/PlayerVitals";
 import type { LadderPhase } from "./PhaseLadder";
 import { liteEffects } from "../game/phaser/fx/quality";
@@ -150,6 +151,7 @@ export function EncounterScreen({
     phaseProgress: 0,
     phaseEndsAtFraction: null,
     phaseTimedSeconds: null,
+    phaseClockSeconds: null,
     subPhaseId: null,
     conditions: [],
   });
@@ -344,6 +346,7 @@ export function EncounterScreen({
               ) : (
                 <SurviveBar displayName={displayName} surviveSeconds={surviveSeconds} view={view} />
               )}
+              <PhaseCounter view={view} />
               {/* In a run a second clock counting up competes with the goal. */}
               <PlayerVitals view={view} showStreak={!challenge} />
             </>

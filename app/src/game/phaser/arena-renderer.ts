@@ -11,6 +11,8 @@ import { drawGroundHazard } from "./ground-hazard";
 import { newParticleField, prefersReducedMotion } from "./survive-zone-particles";
 import { drawSurviveZone } from "./survive-zone-ring";
 import { drawHazards, drawRectangleGround } from "./arena-ground";
+import { drawVolleyWarnings } from "./volley-warning";
+import { volleyWarningsOf } from "../simulation/volley-warnings";
 import {
   createAppearanceTextures,
   destroyAppearanceTextures,
@@ -353,6 +355,7 @@ export class ArenaRenderer {
     };
     // Ground markings first, so every body is drawn over them.
     drawSurviveZone(this.bodies, state, zoom, this.zoneField, this.reducedMotion, this.cameraRotation);
+    drawVolleyWarnings(this.bodies, volleyWarningsOf(state), this.reducedMotion);
     for (const enemy of enemies)
       if (archetypeOf(state.config, enemy.archetypeId).drawAs === "ground-hazard")
         drawGroundHazard(this.bodies, state, enemy, zoom);
