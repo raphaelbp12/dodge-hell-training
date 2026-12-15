@@ -4,7 +4,7 @@ import { createSimulation } from "../simulation/simulation";
 import { decorColours } from "./fx/decor/palette";
 import { pixelsPerTile } from "./presentation";
 import { newParticleField } from "./survive-zone-particles";
-import { GLOW_RADII_TILES, drawSurviveZone, playerGlowAlpha, surviveView, zoneLook } from "./survive-zone-ring";
+import { GLOW_RADII_TILES, drawSurviveZone, iconPolygons,playerGlowAlpha, surviveView, zoneLook } from "./survive-zone-ring";
 
 // DC-V59-24: the zone is a translucent greenish disk with a thin edge of the same green, on the floor under bodies.
 const ZOOM = 2;
@@ -101,4 +101,21 @@ test("surviveView reports the clock and the charge fraction, null without a zone
   state.surviveZoneChargeSteps = STEPS_PER_SECOND * 5;
   expect(surviveView(state).surviveZone).toEqual({ chargeFraction: 1, lit: true });
   expect(surviveView(createSimulation(BASE, 1)).surviveZone).toBeNull();
+});
+
+// The camera turns the world by r on screen; a drawn offset d appears at R(r)d, so cancelling it needs R(-r)d (uprightRotation).
+test.each([0, Math.PI / 2, 1, -2.5])("an icon's drawn shape cancels camera rotation %f", (rotation) => {
+  const drawn = iconPolygons("plus", rotation).flat();
+  const reference = iconPolygons("plus", 0).flat();
+  drawn.forEach(({ x, y }, i) => {
+    expect(x * Math.cos(rotation) - y * Math.sin(rotation)).toBeCloseTo(reference[i]!.x, 10);
+    expect(x * Math.sin(rotation) + y * Math.cos(rotation)).toBeCloseTo(reference[i]!.y, 10);
+  });
+});
+
+test("with no camera rotation the hourglass keeps its two triangles, apex at the centre", () => {
+  const [top, bottom] = iconPolygons("hourglass", 0);
+  expect(top![2]).toEqual({ x: 0, y: 0 });
+  expect(top![0]!.y).toBeLessThan(0);
+  expect(bottom![0]!.y).toBeGreaterThan(0);
 });

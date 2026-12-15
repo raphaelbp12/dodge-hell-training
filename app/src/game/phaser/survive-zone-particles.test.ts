@@ -89,3 +89,13 @@ test("no zone enemy, no particle", () => {
   stepParticles(field, 5, { centres: [], radiusTiles: 2.5, lit: true }, false, sequence());
   expect(field.particles).toHaveLength(0);
 });
+
+// Camera convention (camera-upright.ts uprightPlacement): screen offset (0,-1) is world (-sin r, -cos r) for camera rotation r.
+test.each([0, Math.PI / 2, 1, -2.5])("an icon rises toward screen-up under camera rotation %f", (rotation) => {
+  const field = newParticleField();
+  field.particles.push({ x: 0, y: 0, ageSeconds: 0, kind: "plus" });
+  stepParticles(field, 0.5, { centres: [], radiusTiles: 1, lit: false }, false, sequence(), rotation);
+  const rise = RISE_TILES_PER_SECOND * 0.5;
+  expect(field.particles[0]!.x).toBeCloseTo(-Math.sin(rotation) * rise, 10);
+  expect(field.particles[0]!.y).toBeCloseTo(-Math.cos(rotation) * rise, 10);
+});

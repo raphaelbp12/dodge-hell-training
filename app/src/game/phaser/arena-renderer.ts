@@ -392,7 +392,7 @@ export class ArenaRenderer {
       graphics.fillStyle(color).fillPoints(points, true);
     };
     // Ground markings first, so every body is drawn over them.
-    drawSurviveZone(this.bodies, state, zoom, this.zoneField, this.reducedMotion);
+    drawSurviveZone(this.bodies, state, zoom, this.zoneField, this.reducedMotion, this.cameraRotation);
     for (const enemy of enemies)
       if (archetypeOf(state.config, enemy.archetypeId).drawAs === "ground-hazard")
         drawGroundHazard(this.bodies, state, enemy, zoom);

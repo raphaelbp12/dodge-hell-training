@@ -32,6 +32,7 @@ export function stepParticles(
   zone: { centres: readonly Vector2[]; radiusTiles: number; lit: boolean },
   reducedMotion: boolean,
   random: () => number,
+  cameraRotation = 0,
 ): void {
   if (reducedMotion) {
     field.particles.length = 0;
@@ -40,7 +41,9 @@ export function stepParticles(
   }
   for (const particle of field.particles) {
     particle.ageSeconds += dtSeconds;
-    particle.y -= RISE_TILES_PER_SECOND * dtSeconds;
+    // Screen-up is world (-sin r, -cos r) under camera rotation r (uprightPlacement in camera-upright.ts).
+    particle.x -= Math.sin(cameraRotation) * RISE_TILES_PER_SECOND * dtSeconds;
+    particle.y -= Math.cos(cameraRotation) * RISE_TILES_PER_SECOND * dtSeconds;
   }
   field.particles = field.particles.filter((particle) => particle.ageSeconds < PARTICLE_LIFETIME_SECONDS);
   if (zone.centres.length === 0) {

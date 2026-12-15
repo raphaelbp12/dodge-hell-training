@@ -66,6 +66,10 @@ Status: pending. Dependencies: 167.1.
 14. Difficulties fingerprint is now per encounter (DC-V59-23): `difficulties.test.ts` problem function and cases reworked, `difficulties-fingerprint.json` holds one hash per encounter, `difficultiesVersion` back to 1, phase 165 and quality-gates text corrected; the six older blocks are identical to `origin/main`.
 13. Mutation findings: tests added for `validate-attack.ts`, `attempts.ts`, `encounter-data.ts:197`, `projectiles.ts:33` and `:70`, `authored.ts:428` and the HUD `x2`; judged equivalent: `projectile.ts:309`, `projectiles.ts:26` and `:53`.
 
+## Review round 3
+
+- `orrery.spec.ts` no longer copies `"orrery-circle"` or `11.5` (the arena entry is looked up by the encounter's `arenaId`); zone icons now rise toward screen-up and are drawn upright under any camera rotation (`survive-zone-particles.ts`, `survive-zone-ring.ts`, tests added).
+
 ## Review round 2
 
 - A. `survive-zone.ts` added to the `simulation-main` shard in `stryker.config.mjs`; `mutation-shards.test.mjs` expects it.

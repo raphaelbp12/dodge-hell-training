@@ -58,6 +58,7 @@ export function drawSurviveZone(
   zoom: number,
   field: ParticleField,
   reducedMotion: boolean,
+  cameraRotation = 0,
 ): void {
   const zone = config.surviveZone;
   if (zone === undefined) return;
@@ -75,21 +76,34 @@ export function drawSurviveZone(
   const frameSeconds = Number.isNaN(field.lastElapsedSeconds) ? 0 : elapsedSeconds - field.lastElapsedSeconds;
   field.lastElapsedSeconds = elapsedSeconds;
   // Visual randomness only: the simulation's seeded generator is never read here.
-  stepParticles(field, Math.min(Math.max(frameSeconds, 0), MAX_FRAME_SECONDS), { centres, radiusTiles: zone.radiusTiles, lit }, reducedMotion, Math.random);
-  for (const particle of field.particles) drawIcon(graphics, particle);
+  stepParticles(field, Math.min(Math.max(frameSeconds, 0), MAX_FRAME_SECONDS), { centres, radiusTiles: zone.radiusTiles, lit }, reducedMotion, Math.random, cameraRotation);
+  for (const particle of field.particles) drawIcon(graphics, particle, cameraRotation);
   const glow = playerGlowAlpha(lit, elapsedSeconds, reducedMotion);
   if (glow > 0)
     for (const radius of GLOW_RADII_TILES)
       graphics.fillStyle(decorColours.zoneGlow, 1 - (1 - glow) ** (1 / GLOW_RADII_TILES.length)).fillCircle(player.positionTiles.x * pixelsPerTile, player.positionTiles.y * pixelsPerTile, radius * pixelsPerTile);
 }
 
-function drawIcon(graphics: Phaser.GameObjects.Graphics, { x, y, ageSeconds, kind }: Particle): void {
-  const [px, py, half] = [x * pixelsPerTile, y * pixelsPerTile, ICON_HALF_TILES * pixelsPerTile];
+/** An icon's polygons as tile offsets from its centre, turned by the inverse of the camera rotation so it stands upright on screen. */
+export function iconPolygons(kind: Particle["kind"], cameraRotation: number): { x: number; y: number }[][] {
+  const [h, w] = [ICON_HALF_TILES, PLUS_WIDTH_TILES / 2];
+  const shapes: { x: number; y: number }[][] =
+    kind === "plus"
+      ? [
+          [{ x: -h, y: -w }, { x: h, y: -w }, { x: h, y: w }, { x: -h, y: w }],
+          [{ x: -w, y: -h }, { x: w, y: -h }, { x: w, y: h }, { x: -w, y: h }],
+        ]
+      : [
+          [{ x: -h, y: -h }, { x: h, y: -h }, { x: 0, y: 0 }],
+          [{ x: -h, y: h }, { x: h, y: h }, { x: 0, y: 0 }],
+        ];
+  const [cos, sin] = [Math.cos(cameraRotation), Math.sin(cameraRotation)];
+  return shapes.map((shape) => shape.map(({ x, y }) => ({ x: x * cos + y * sin, y: -x * sin + y * cos })));
+}
+
+function drawIcon(graphics: Phaser.GameObjects.Graphics, { x, y, ageSeconds, kind }: Particle, cameraRotation: number): void {
   graphics.fillStyle(decorColours.zoneGlow, particleAlpha(ageSeconds));
-  if (kind === "plus") {
-    const width = PLUS_WIDTH_TILES * pixelsPerTile;
-    graphics.fillRect(px - half, py - width / 2, half * 2, width).fillRect(px - width / 2, py - half, width, half * 2);
-  } else {
-    graphics.fillTriangle(px - half, py - half, px + half, py - half, px, py).fillTriangle(px - half, py + half, px + half, py + half, px, py);
-  }
+  for (const polygon of iconPolygons(kind, cameraRotation))
+    // Phaser reads only x and y, so plain points stand in for its Vector2 here (the module imports Phaser as a type only).
+    graphics.fillPoints(polygon.map((p) => ({ x: (x + p.x) * pixelsPerTile, y: (y + p.y) * pixelsPerTile })) as Phaser.Math.Vector2[], true);
 }

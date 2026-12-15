@@ -48,12 +48,10 @@ test("Orrery starts from Training with its name and its zone enemy", async ({ pa
   expect(opening.player.positionTiles).toEqual(orrery.playerSpawnTiles);
   // The running game's own arena shape, read from its simulation config, equals the authored `orrery-circle` entry.
   const running = (opening as unknown as { config: { arena: { shape: { kind: string; centerTiles: unknown; radiusTiles: number } } } }).config.arena.shape;
-  expect(orrery.arenaId).toBe("orrery-circle");
-  const { kind, centerTiles, radiusTiles } = arenaData.arenas["orrery-circle"];
+  const { kind, centerTiles, radiusTiles } = arenaData.arenas[orrery.arenaId as "orrery-circle"];
   expect(running.kind).toBe(kind);
   expect(running.centerTiles).toEqual(centerTiles);
   expect(running.radiusTiles).toBe(radiusTiles);
-  expect(radiusTiles).toBe(11.5);
 });
 
 test("in a Challenge run the Lamp doubles the survive clock and the fight clears early", async ({ page }) => {
