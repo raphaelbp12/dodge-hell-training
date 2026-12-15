@@ -52,6 +52,7 @@ export function spawnEnemy(state: SimulationState): EnemyState | null {
     state.nextEnemyId++,
     state.elapsedSeconds,
     resolveSpawnPosition(state, spawns, arena),
+    { spawnedAtClockTicks: state.surviveClockTicks },
   );
   state.enemies.push(enemy);
   resolveEntrySpawns(state, enemy, archetypeOf(state.config, spawns.archetypeId));
@@ -135,7 +136,11 @@ export function updateSpawnWaves(state: SimulationState): void {
             state.nextEnemyId++,
             state.elapsedSeconds,
             { x: centerTiles.x + offset.x, y: centerTiles.y + offset.y },
-            { spawnedByEnemyId: owner.id, ownerPositionTiles: owner.positionTiles },
+            {
+              spawnedByEnemyId: owner.id,
+              ownerPositionTiles: owner.positionTiles,
+              spawnedAtClockTicks: state.surviveClockTicks,
+            },
           );
           state.enemies.push(minion);
           resolveEntrySpawns(state, minion, archetypeOf(state.config, wave.archetypeId));

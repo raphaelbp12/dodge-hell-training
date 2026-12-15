@@ -338,6 +338,11 @@ function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
   validateTelegraphSpec(phase);
   if (phase.exitAfterSeconds !== null)
     assertPositive(phase.exitAfterSeconds, "exitAfterSeconds");
+  if (phase.exitAfterClockSeconds !== undefined) {
+    assertPositive(phase.exitAfterClockSeconds, "exitAfterClockSeconds");
+    if (phase.exitAfterSeconds !== null)
+      throw new RangeError("exitAfterClockSeconds must be absent on a phase with exitAfterSeconds");
+  }
   if (!TELEGRAPH_COLOR_NAMES.includes(phase.telegraphColor))
     throw new RangeError(`Unknown telegraph colour: ${phase.telegraphColor}`);
   if (phase.subPhases !== null) {
@@ -373,7 +378,7 @@ function validatePhases(
     const repeatsAfterScriptedDuration =
       previousPhase !== null &&
       phase.enterAtHpFraction === previousPhase.enterAtHpFraction &&
-      previousPhase.exitAfterSeconds !== null;
+      (previousPhase.exitAfterSeconds !== null || previousPhase.exitAfterClockSeconds !== undefined);
     if (
       previousPhase !== null &&
       phase.enterAtHpFraction >= previousPhase.enterAtHpFraction &&

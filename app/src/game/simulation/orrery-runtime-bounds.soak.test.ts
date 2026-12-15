@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vitest";
 import { encounterConfigOf, liveShardBoundForEncounter } from "../config/encounter";
-import { PALADIN_STATS } from "../config/stats";
 import type { SimulationInput } from "../models";
 import { advanceSimulation, createSimulation } from "./simulation";
 
@@ -23,16 +22,19 @@ const STRAFE: readonly SimulationInput[] = [
 describe("Orrery runtime bounds", () => {
   test("five simulated minutes stay inside the derived shard and minion bounds", () => {
     const base = encounterConfigOf("orrery");
-    // The survive goal would end the run at 90 s; the bounds are about the longest-lived state.
+    // The survive goal would end the run at 150 s; the bounds are about the longest-lived state. Without it the
+    // run is 90 s of Clockwork and then Eclipse to the end.
     const config = { ...base, surviveSeconds: undefined };
     const step = config.simulation.fixedStepSeconds;
     const shardBound = liveShardBoundForEncounter(config);
     const state = createSimulation(config, 17);
+    // The player cannot die, so the attempt lasts the whole run. Refilling the health each step is not enough:
+    // a Cursed and Exposed player standing on an Eclipse flare as it bursts loses it all in one step. A bullet
+    // is never removed by a hit, so the shard counts are the same.
+    state.debugSettings = { ...state.debugSettings, godMode: true };
     let peakShards = 0;
     let peakMinions = 0;
     for (let i = 0; i < 300 * 60; i++) {
-      // The player is kept alive so the attempt lasts the whole run; hits still land and count.
-      state.player.healthHp = PALADIN_STATS.healthHp;
       advanceSimulation(state, step, STRAFE[Math.floor(i / STRAFE_PERIOD_STEPS) % STRAFE.length]);
       peakShards = Math.max(peakShards, state.shards.length);
       peakMinions = Math.max(peakMinions, state.enemies.filter((enemy) => enemy.spawnedByEnemyId !== null).length);

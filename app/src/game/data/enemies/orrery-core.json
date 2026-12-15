@@ -1,5 +1,5 @@
 {
-  "comment": "Plan V59 Value Sheet: the Sun, an unkillable core with no health block at the arena centre. On entry it spawns the Lamp, the Wanderer, 6 inner and 6 outer cage posts, 12 rim posts and the sky at exact offsets (the core is at the origin, so an offset is an arena position). Offsets are rounded to four decimals from the sheet's radii and bearings; a heading is a bearing plus or minus 90 (cage) or plus 180 (rim), 0 east and 90 south. Its pinwheel is three clockwise arms firing bursts of four shots.",
+  "comment": "Plan V59 Value Sheet: the Sun, an unkillable core with no health block at the arena centre. On entry it spawns the Lamp, the Wanderer, 6 inner and 6 outer cage posts, 12 rim posts and the sky at exact offsets (the core is at the origin, so an offset is an arena position). Offsets are rounded to four decimals from the sheet's radii and bearings; a heading is a bearing plus or minus 90 (cage) or plus 180 (rim), 0 east and 90 south. Its pinwheel is three clockwise arms firing bursts of four shots. DC-V59-26/27: that first phase, Clockwork, ends when the survive clock has advanced 90 s, and everything it spawned leaves with it. The second phase, Eclipse, lasts 60 s of the clock. It spawns the Lamp again, the inner cage ring, 16 lane posts that draw a diamond of four lanes a side inside that ring (lane n runs at (9.75 + n) / sqrt(2) tiles from the centre, alternating direction) and two Moons. Its attacks start 3 s after entry: a five-arm ember spiral turning 10 degrees a volley; from 12 s, flares that bloom for 0.8 s and then burst, every 3 s, alternately 5 tiles east and west of the centre and 5 tiles south and north; from 24 s a ring of comets with each flare; from 36 s a second ember spiral turning the other way.",
   "spawnTiles": {
     "x": 0,
     "y": 0
@@ -16,9 +16,10 @@
   "blocksPlayer": false,
   "phases": [
     {
-      "id": "sole",
+      "id": "phase-1-clockwork",
       "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 90,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
@@ -50,7 +51,7 @@
         {
           "archetype": "orrery-lamp",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "offsets-from-owner",
@@ -68,7 +69,7 @@
         {
           "archetype": "orrery-wanderer",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "offsets-from-owner",
@@ -86,7 +87,7 @@
         {
           "archetype": "orrery-cage-post-inner",
           "count": 6,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "offsets-from-owner",
@@ -139,7 +140,7 @@
         {
           "archetype": "orrery-cage-post-outer",
           "count": 6,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "offsets-from-owner",
@@ -192,7 +193,7 @@
         {
           "archetype": "orrery-rim-post",
           "count": 12,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "offsets-from-owner",
@@ -287,7 +288,7 @@
         {
           "archetype": "orrery-sky",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "offsets-from-owner",
@@ -298,6 +299,487 @@
                   "y": 0
                 },
                 "headingDegrees": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-2-eclipse",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 60,
+      "telegraphSeconds": 3,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "corona",
+          "projectile": "orrery-ember",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 1,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "perBurstAdvanceDegrees": 10
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.5,
+            "initialDelaySeconds": 0
+          }
+        },
+        {
+          "id": "corona-late",
+          "projectile": "orrery-ember",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 1,
+            "initialPhaseDegrees": 36,
+            "clockwiseDegreesPerSecond": 0,
+            "perBurstAdvanceDegrees": -10
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.5,
+            "initialDelaySeconds": 36.25
+          }
+        },
+        {
+          "id": "flare-slow-a",
+          "projectile": "orrery-flare-slow",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 8,
+            "emitterRadiusTiles": 0.4,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 12
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 5
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "warningSeconds": 1.5
+          }
+        },
+        {
+          "id": "flare-slow-b",
+          "projectile": "orrery-flare-slow",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 8,
+            "emitterRadiusTiles": 0.4,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 12
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -5,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": -5
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "warningSeconds": 1.5
+          }
+        },
+        {
+          "id": "flare-fast-a",
+          "projectile": "orrery-flare-fast",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 8,
+            "emitterRadiusTiles": 0.4,
+            "initialPhaseDegrees": 22.5,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 12
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 5
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "flare-fast-b",
+          "projectile": "orrery-flare-fast",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 8,
+            "emitterRadiusTiles": 0.4,
+            "initialPhaseDegrees": 22.5,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 12
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -5,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": -5
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "flare-comet-a",
+          "projectile": "orrery-comet",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 8,
+            "emitterRadiusTiles": 0.4,
+            "initialPhaseDegrees": 11.25,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 24
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 5
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "flare-comet-b",
+          "projectile": "orrery-comet",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 8,
+            "emitterRadiusTiles": 0.4,
+            "initialPhaseDegrees": 11.25,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 24
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -5,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": -5
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "orrery-lamp",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 4
+                },
+                "headingDegrees": 0
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "orrery-cage-post-inner",
+          "count": 6,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 9.75,
+                  "y": 0
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 4.875,
+                  "y": 8.4437
+                },
+                "headingDegrees": 150
+              },
+              {
+                "offsetTiles": {
+                  "x": -4.875,
+                  "y": 8.4437
+                },
+                "headingDegrees": -150
+              },
+              {
+                "offsetTiles": {
+                  "x": -9.75,
+                  "y": 0
+                },
+                "headingDegrees": -90
+              },
+              {
+                "offsetTiles": {
+                  "x": -4.875,
+                  "y": -8.4437
+                },
+                "headingDegrees": -30
+              },
+              {
+                "offsetTiles": {
+                  "x": 4.875,
+                  "y": -8.4437
+                },
+                "headingDegrees": 30
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "orrery-lane-post-near",
+          "count": 8,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": -9.75
+                },
+                "headingDegrees": 45
+              },
+              {
+                "offsetTiles": {
+                  "x": 9.75,
+                  "y": 0
+                },
+                "headingDegrees": 135
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 9.75
+                },
+                "headingDegrees": -135
+              },
+              {
+                "offsetTiles": {
+                  "x": -9.75,
+                  "y": 0
+                },
+                "headingDegrees": -45
+              },
+              {
+                "offsetTiles": {
+                  "x": 9.6925,
+                  "y": -1.0575
+                },
+                "headingDegrees": -135
+              },
+              {
+                "offsetTiles": {
+                  "x": 1.0575,
+                  "y": 9.6925
+                },
+                "headingDegrees": -45
+              },
+              {
+                "offsetTiles": {
+                  "x": -9.6925,
+                  "y": 1.0575
+                },
+                "headingDegrees": 45
+              },
+              {
+                "offsetTiles": {
+                  "x": -1.0575,
+                  "y": -9.6925
+                },
+                "headingDegrees": 135
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "orrery-lane-post-far",
+          "count": 8,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 2.2673,
+                  "y": -9.4827
+                },
+                "headingDegrees": 45
+              },
+              {
+                "offsetTiles": {
+                  "x": 9.4827,
+                  "y": 2.2673
+                },
+                "headingDegrees": 135
+              },
+              {
+                "offsetTiles": {
+                  "x": -2.2673,
+                  "y": 9.4827
+                },
+                "headingDegrees": -135
+              },
+              {
+                "offsetTiles": {
+                  "x": -9.4827,
+                  "y": -2.2673
+                },
+                "headingDegrees": -45
+              },
+              {
+                "offsetTiles": {
+                  "x": 9,
+                  "y": -3.75
+                },
+                "headingDegrees": -135
+              },
+              {
+                "offsetTiles": {
+                  "x": 3.75,
+                  "y": 9
+                },
+                "headingDegrees": -45
+              },
+              {
+                "offsetTiles": {
+                  "x": -9,
+                  "y": 3.75
+                },
+                "headingDegrees": 45
+              },
+              {
+                "offsetTiles": {
+                  "x": -3.75,
+                  "y": -9
+                },
+                "headingDegrees": 135
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "orrery-moon",
+          "count": 2,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 10.5,
+                  "y": 0
+                },
+                "headingDegrees": 0,
+                "orbitPhaseDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -10.5,
+                  "y": 0
+                },
+                "headingDegrees": 0,
+                "orbitPhaseDegrees": 180
               }
             ]
           }

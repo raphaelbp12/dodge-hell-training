@@ -1,0 +1,86 @@
+/* DC-V59-28: top left corner of the playfield. Its width shrinks so it never reaches the centred bar. */
+.counter {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  width: min(280px, calc((100% - 620px) / 2 - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  pointer-events: none;
+  opacity: 0.92;
+  z-index: 1;
+  text-shadow:
+    0 2px 0 var(--night),
+    0 0 12px color-mix(in srgb, var(--night) 90%, transparent);
+}
+.name {
+  font: 700 22px / 1 var(--display);
+  color: var(--wax);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.segments {
+  display: grid;
+  grid-template-columns: repeat(30, 1fr);
+  gap: 2px;
+  height: 12px;
+  padding: 2px 4px;
+  background: color-mix(in srgb, var(--night) 80%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--honey) 35%, var(--night));
+}
+.segments span {
+  transform: skewX(-16deg);
+  background: color-mix(in srgb, var(--honey) 16%, var(--night));
+}
+.segments span[data-state="done"] {
+  background: linear-gradient(180deg, var(--honey), color-mix(in srgb, var(--honey) 60%, var(--night)));
+}
+.segments span[data-state="head"] {
+  background: color-mix(in srgb, var(--wax) 55%, var(--night));
+  animation: head 900ms ease-in-out infinite alternate;
+}
+.counter[data-lit] .segments {
+  box-shadow:
+    0 0 0 1px var(--honey),
+    0 0 10px color-mix(in srgb, var(--honey) 55%, transparent);
+}
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--wax);
+}
+.caption span:last-child {
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--honey);
+}
+.caption b {
+  margin-right: 6px;
+}
+@keyframes head {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .segments span[data-state="head"] {
+    animation: none;
+  }
+}
+/* A narrow playfield has no free corner beside the centred bar: the counter moves under it. */
+@media (max-width: 1180px) {
+  .counter {
+    top: 86px;
+    width: min(280px, calc(100% - 28px));
+  }
+}
