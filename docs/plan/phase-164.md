@@ -1,0 +1,55 @@
+# Phase 164: Survive Clock And Zone
+
+> Part of [plan V59](../plan-v59.md). [The implementation plan](../../implementation-plan.md) is the authority for how to work; plan V59 is the authority for what this phase builds. Decisions cited as `DC-V59-n` are in that file.
+
+### Step 164.1 - Survive Clock And Zone In The Simulation
+
+Status: pending. Dependencies: none.
+
+**Implementation prompt**
+
+Give the simulation a survive clock that is separate from simulation time, and an optional zone that speeds it (DC-V59-13 to DC-V59-15).
+
+- Add `surviveZone` to the authored encounter entry (`app/src/game/config/validate/encounter-data.ts`), to `EncounterConfig` (`app/src/game/config/encounter/types.ts`) and to the authored-to-runtime copy (`app/src/game/config/encounter/authored.ts`), with the shape in plan V59's "Target Data Shapes". Validate: `archetype` names an archetype the encounter can spawn; `radiusTiles` positive; `chargeSeconds` positive; `maxChargeSeconds` at least `chargeSeconds`; `clockMultiplier` an integer of at least 2.
+- Add `surviveClockTicks` and `surviveZoneChargeSteps` to `SimulationState` (`app/src/game/simulation/state.ts`), both 0 in `createSimulation`. They are top-level numbers, so `cloneSimulation` copies them without change; add a test that proves it.
+- In `advanceSimulation` (`app/src/game/simulation/simulation.ts`), once per fixed step and after movement: the player is inside the zone when the distance from the player's position to the position of the nearest live enemy of the zone's archetype is at most `radiusTiles`. Inside adds one to `surviveZoneChargeSteps`, outside subtracts one, clamped to zero and to `maxChargeSeconds` converted to steps. The zone is lit when the charge is at least `chargeSeconds` converted to steps. Then add `clockMultiplier` to `surviveClockTicks` when lit, and 1 otherwise. An encounter without a zone always adds 1.
+- Replace the clear check's `state.elapsedSeconds` with `state.surviveClockTicks * fixedStepSeconds`. Leave `ticksElapsed` and `elapsedSeconds` untouched: every cadence, phase timer and enemy age keeps reading them.
+
+The rules fingerprint already hashes the encounter entry, so a `surviveZone` on a shipped encounter will change that encounter's hash. No shipped encounter gets one in this step.
+
+**Focused checks:** write the failing tests first, beside `app/src/game/simulation/survive-goal.test.ts`. Cover: without a zone, every shipped survive encounter clears on the same step as before this change; with a zone, the charge rises inside and falls outside by one step per step and stays within its clamps; the lit threshold; the clock adding the multiplier only while lit; the exact clearing step for a player who never enters, one who stays inside from the start, and one who leaves after lighting it; the boundary distance counting as inside; no live enemy of the archetype meaning outside; each validation rule; a death on the clearing step still winning; determinism of a re-run with the same seed and inputs. Run those files and `npx tsc -b`.
+
+**Acceptance:** an encounter with a `surviveZone` clears early by exactly the steps the lit zone added; an encounter without one is behaviour-identical and its fingerprint is unchanged; `npm run bench` against `main` passes the benchmark gate.
+
+### Step 164.2 - Survive Clock In The HUD, Results And History
+
+Status: pending. Dependencies: 164.1.
+
+**Implementation prompt**
+
+Make every place that compares or shows a time against `surviveSeconds` read the survive clock (DC-V59-16).
+
+- Publish `surviveClockSeconds` and the zone's state (charge as a fraction of `chargeSeconds`, clamped to 1, and whether it is lit; `null` without a zone) on the encounter view built in `app/src/game/phaser/encounter.ts`, with matching defaults in `app/src/test/encounter-view.ts` and `app/src/ui/EncounterScreen.tsx`.
+- `app/src/ui/challenge/ChallengeHud.tsx`: the remaining time and both bars use the survive clock. While the zone is lit, show `x2` beside the remaining time.
+- `AttemptResult` (`app/src/game/session/session.ts`) gains `surviveClockSeconds`. `app/src/ui/ResultsPanel.tsx` and `app/src/ui/SessionRail.tsx` show it against the goal.
+- `app/src/storage/attempts.ts`, `app/src/ui/historyModel.ts` and `app/src/ui/achievements/medals.ts`: the stored attempt gains an optional `surviveClockSeconds`; a best survive time or a medal threshold reads it and falls back to `elapsedSeconds` when it is absent.
+
+Elapsed real time stays what replays, the time counter and every other display use. Do not change the replay format.
+
+**Focused checks:** failing tests first for: the HUD's remaining time following the clock and not elapsed time while a zone is lit; `x2` shown only while lit; a cleared zone run reported as reaching the goal although its elapsed time is shorter; an old stored attempt without the field still ranked and medalled by its elapsed time. Run the changed UI and storage test files and `npx tsc -b`.
+
+**Acceptance:** in a zone encounter the HUD, results and history agree with the simulation's clear; nothing changes for a stored attempt or an encounter without a zone.
+
+### Step 164.3 - Draw The Zone
+
+Status: pending. Dependencies: 164.1.
+
+**Implementation prompt**
+
+Draw a `surviveZone` on the floor in `app/src/game/phaser/` beside the existing enemy decoration: a thin ring of `radiusTiles` centred on each live enemy of the zone's archetype. Its opacity follows the charge fraction, and it switches to the lit colour while the clock runs double. It is a guide, not a hazard: draw it under enemies and projectiles, with no fill that could read as a damaging area. Under reduced motion it changes state without animation.
+
+Use colours from the existing decoration palette; plan V59's phase 166 adds the Orrery colours later.
+
+**Focused checks:** a failing test first that the renderer draws one ring per zone enemy at the authored radius and none without a zone, and that the lit state changes its colour. Run the changed renderer test file and `npx tsc -b`.
+
+**Acceptance:** a zone is visible, follows its enemy, and shows its charge and lit state; an encounter without a zone draws nothing new.
