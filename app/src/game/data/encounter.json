@@ -205,15 +205,15 @@
       }
     },
     "leucoryx": {
-      "rulesVersion": "leucoryx-paladin-v4",
+      "rulesVersion": "leucoryx-paladin-v5",
       "displayName": "O3: Leucoryx counter",
       "primaryArchetype": "leucoryx-cylinder",
       "arenaId": "leucoryx-rectangle",
-      "playerSpawnTiles": { "x": -2, "y": -0.4375 },
-      "maxConcurrentMinions": 236,
+      "playerSpawnTiles": { "x": -3, "y": -0.4375 },
+      "maxConcurrentMinions": 245,
       "surviveSeconds": 60,
       "spawns": {
-        "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v4): one cylinder at arena offset (0, -10.5) at t=0, never repeated; it spawns 16 guns and 25 hidden tank columns on entry (41 minions) and up to 195 live portal hazards, cap 236. Nothing in Leucoryx can be damaged; the attempt is a survive encounter cleared at 60 s of the survive clock, while its portal waves, tank rows and guns repeat seamlessly with no time-based wave cap (owner request 2026-12-15). The player spawns at (-2, -0.4375) on the x = -2 portal column so the phase-2 portal circle reaches the spawn point (owner-reported spawn gap fixed 2026-12-15). It follows Orrery's own-goal precedent (DC-V59-25) and is not in the Challenge playlists.",
+        "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v5): one cylinder at arena offset (0, -10.5) at t=0, never repeated; it spawns 16 guns and 25 hidden tank columns on entry (41 minions) and up to 204 live portal hazards, cap 245. Nothing in Leucoryx can be damaged; the attempt is a survive encounter cleared at 60 s of the survive clock, while its portal waves, tank rows and guns repeat seamlessly with no time-based wave cap (owner request 2026-12-15). The source player spawn (-3, -0.4375) is kept; portal waves alternate two shifted stripe row lists across 12 evenly spaced columns (x = -11..11 step 2, so no edge column is clamped): list A rows y = -15,-9,-3,3,9,15 (72 portals, 6 rows) and list B rows y = -12,-6,0,6,12 (60 portals, 5 rows), so the rows read as alternating stripes with a gap between them (owner request 2026-12-15: shirt-stripe rows in two offset alternating lists, spread evenly and not pushed by the arena edges). It follows Orrery's own-goal precedent (DC-V59-25) and is not in the Challenge playlists.",
         "archetype": "leucoryx-cylinder",
         "firstSpawnSeconds": 0,
         "everySeconds": null,

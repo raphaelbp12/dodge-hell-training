@@ -13,16 +13,14 @@ import { IDLE_INPUT as idle } from "./test-support";
 const shipped = encounterConfigOf("leucoryx");
 const config = { ...shipped, surviveSeconds: undefined };
 const STEP = config.simulation.fixedStepSeconds;
-const PORTAL_PATTERNS = (() => {
-  const pattern = (phase: number) => {
-    const positions: { x: number; y: number }[] = [];
-    for (let j = -1; j <= 3; j++)
-      for (let i = -6; i <= 6; i++)
-        positions.push({ x: 2 * i, y: -10.5 + 6 * j + 2 * phase });
-    return positions;
-  };
-  return [0, 1, 2].map(pattern);
-})();
+const PORTAL_COLUMNS = [-11, -9, -7, -5, -3, -1, 1, 3, 5, 7, 9, 11];
+const PORTAL_ROW_LISTS = [
+  [-15, -9, -3, 3, 9, 15],
+  [-12, -6, 0, 6, 12],
+] as const;
+const PORTAL_PATTERNS = PORTAL_ROW_LISTS.map((rows) =>
+  rows.flatMap((y) => PORTAL_COLUMNS.map((x) => ({ x, y }))),
+);
 
 test("waves, tanks and guns persist and cycle seamlessly for 10 simulated minutes", () => {
   const state = createSimulation(config, 13);
@@ -39,11 +37,12 @@ test("waves, tanks and guns persist and cycle seamlessly for 10 simulated minute
         portal.archetypeId === "leucoryx-portal" &&
         portal.spawnedAtSeconds === state.elapsedSeconds,
     );
-    expect(fresh, `second ${second}`).toHaveLength(65);
+    const expectedPattern = PORTAL_PATTERNS[(second - 1) % PORTAL_PATTERNS.length]!;
+    expect(fresh, `second ${second}`).toHaveLength(expectedPattern.length);
     expect(
       fresh.map((portal) => portal.positionTiles),
       `second ${second}`,
-    ).toEqual(PORTAL_PATTERNS[(second - 1) % 3]);
+    ).toEqual(expectedPattern);
     expect(state.enemies.filter((enemy) => enemy.archetypeId === "leucoryx-gun"), `second ${second}`).toHaveLength(16);
     expect(
       state.enemies.filter((enemy) => enemy.archetypeId === "leucoryx-tank-column"),
