@@ -102,7 +102,19 @@ test("in the normal fight the Lamp doubles the survive clock and the fight clear
   );
   expect(second.enemyPhaseIds[0]).toBe(phases[1].id);
   expect(second.result).toBeNull();
-  await expect(page.getByText(`Phase 2 of ${phases.length}`)).toBeVisible();
+  // The HUD is published on its own interval, so it can trail the simulation by a frame, and the clock is paused:
+  // step until the counter shows the phase. One or two frames; the bound is 20.
+  const counter = page.getByText(`Phase 2 of ${phases.length}`);
+  const shown = await stepUntil(
+    page,
+    async () => {
+      await standOnLamp(page);
+      return counter.count();
+    },
+    (count) => count > 0,
+    20,
+  );
+  expect(shown).toBe(1);
   await setSurviveClock(page, goal - SECONDS_BEFORE);
   const ended = await stepUntil(
     page,
