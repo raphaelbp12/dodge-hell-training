@@ -360,7 +360,7 @@ test("an accelerating shard reaches the same position whether one update or many
   for (let i = 0; i < 60; i++) advanceShard(acceleratingContext, stepped, 1 / 60, far, far);
   expect(stepped.positionTiles.x).toBeCloseTo(once.positionTiles.x, 9);
   expect(stepped.positionTiles.y).toBeCloseTo(once.positionTiles.y, 9);
-  expect(once.positionTiles.x).toBeCloseTo(1 + Math.cos(0.5) * 4.5 * 1 - Math.cos(0.5) * 0, 9);
+  expect(once.positionTiles.x).toBeCloseTo(1 + Math.cos(0.5) * 4.5 * 1, 9);
 });
 
 test("an accelerating shard hits a player the straight chord crosses during the ramp", () => {

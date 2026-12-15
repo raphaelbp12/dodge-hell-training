@@ -20,6 +20,14 @@ Prove the shipped encounter at its limits and in the browser.
 
 **Acceptance:** the bounds hold at every difficulty, the benchmark gate passes, the new browser spec passes ten repeats and under CPU load, and the bot's result is recorded.
 
+**Execution and verification**
+
+- Soak: `app/src/game/simulation/orrery-runtime-bounds.soak.test.ts` (`npm run test:soak:sim` project), 300 simulated seconds per difficulty with the survive goal removed, strafing player kept alive. Passed, 3 tests. Derived bound (`liveShardBoundForEncounter`) against observed peak shards: easy 151692 / 223, normal 156192 / 261, hard 162044 / 327. Minions: derived `maxConcurrentMinions` 44, observed peak 43 at all three.
+- Benchmark: gate PASS against `origin/main` 489f852, threshold 20 percent; advance-shard-x1000 10.2566 ms base and 10.2548 ms head; minion-encounter 3.2088 and 3.1707; queen-densest-phase 11.8394 and 11.5300; swept-overlap-x1000 41.3927 and 41.3084; run by the verifier agent.
+- Browser: `app/tests/orrery.spec.ts` (2 tests, paused clock, values read from `encounter.json`, `difficulties.json` and the Easy playlist, `test.setTimeout`). The Challenge test reaches fight 6 by setting the live phase to `cleared` through the `trackedGames` seam for each earlier fight, then stands on the Lamp. Passed: 20 of 20 with `--repeat-each=10 --workers=4`; passed under one busy loop per core (16 loops), 1.5 min. The final type-only edit to the `orreryEasy` constant was checked with `npx tsc -b` and oxlint, not rerun in the browser.
+- Count: no existing browser spec hard-codes six fights or the old order (they read the playlist files), so none changed.
+- Bot (`BOT_MAX_SECONDS=60 BOT_ENCOUNTER=orrery`, seed 1, bot unchanged): easy cleared at 30.0 s with 0 hits, normal at 45.0 s with 0 hits, hard at 60.0 s with 0 hits, 775 HP left. Information for tuning only (DC-V59-22).
+
 ### Step 167.2 - Documentation Handoff
 
 Status: pending. Dependencies: 167.1.
@@ -34,3 +42,9 @@ Status: pending. Dependencies: 167.1.
 **Focused checks:** none beyond reading the two documents against the shipped data.
 
 **Acceptance:** the documentation matches the shipped data and the description names the new encounter and its zone.
+
+**Execution and verification**
+
+- `docs/itch-io/description.html`: the Challenge line names seven fights with Orrery between Shatters: Patience and O3: Celestial, plus one sentence on the Lamp doubling the survive clock.
+- `docs/mechanics.md`: new "The Orrery Encounter (Plan V59)" section before Patience, with the shipped values read from `encounter.json`, the enemy files and `projectiles.json`, the `accelerating` motion, the survive clock and zone rules, and the statement that every value is trainer-authored with no ROTMG fidelity claim.
+- `docs/deferred-work.md`: unchanged. Owner: paste the updated description into the itch.io page after merge; the values are a first build awaiting their play test.

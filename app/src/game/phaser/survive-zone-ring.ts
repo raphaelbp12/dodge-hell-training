@@ -1,11 +1,34 @@
 import type Phaser from "phaser";
-import type { SimulationState } from "../simulation/simulation";
+import type { SimulationState } from "../simulation/state";
 import { decorColours } from "./fx/decor/palette";
 import { pixelsPerTile } from "./presentation";
 
 const LINE_WIDTH_CSS_PIXELS = 1.5;
 const MIN_ALPHA = 0.2;
 const MAX_ALPHA = 0.8;
+
+/** Plan V59 DC-V59-16: the survive clock and the zone's state, as the HUD shows them. */
+export type SurviveView = {
+  /** The clock the survive goal reads; `elapsedSeconds` runs at real speed. */
+  surviveClockSeconds: number;
+  /** The zone's charge as a fraction of its lit threshold (at most 1) and whether it is lit; `null` without a zone. */
+  surviveZone: { chargeFraction: number; lit: boolean } | null;
+};
+
+export function surviveView(state: SimulationState): SurviveView {
+  const { fixedStepSeconds } = state.config.simulation;
+  const zone = state.config.surviveZone;
+  return {
+    surviveClockSeconds: state.surviveClockTicks * fixedStepSeconds,
+    surviveZone:
+      zone === undefined
+        ? null
+        : {
+            chargeFraction: Math.min(1, (state.surviveZoneChargeSteps * fixedStepSeconds) / zone.chargeSeconds),
+            lit: state.surviveZoneChargeSteps * fixedStepSeconds >= zone.chargeSeconds - fixedStepSeconds / 2,
+          },
+  };
+}
 
 /**
  * Plan V59 step 164.3: a thin guide ring of the zone's radius on each live enemy of its archetype. Opacity follows

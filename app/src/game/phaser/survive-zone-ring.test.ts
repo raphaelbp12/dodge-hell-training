@@ -3,7 +3,7 @@ import { encounterConfigOf } from "../config/encounter";
 import { createSimulation } from "../simulation/simulation";
 import { decorColours } from "./fx/decor/palette";
 import { pixelsPerTile } from "./presentation";
-import { drawSurviveZone } from "./survive-zone-ring";
+import { drawSurviveZone, surviveView } from "./survive-zone-ring";
 
 // Plan V59 step 164.3: the zone is a thin guide ring on each zone enemy, never a fill.
 const ZOOM = 2;
@@ -49,4 +49,15 @@ test("opacity follows the charge and the lit state changes the colour", () => {
   expect(colourLit).not.toBe(colourHalf);
   expect(colourEmpty).toBe(decorColours.brass);
   expect(colourLit).toBe(decorColours.paleGold);
+});
+
+test("surviveView reports the clock and the charge fraction, null without a zone", () => {
+  const stepsPerSecond = 1 / BASE.simulation.fixedStepSeconds;
+  const state = createSimulation({ ...BASE, surviveZone: ZONE }, 1);
+  state.surviveClockTicks = stepsPerSecond * 3;
+  state.surviveZoneChargeSteps = stepsPerSecond / 2;
+  expect(surviveView(state)).toEqual({ surviveClockSeconds: 3, surviveZone: { chargeFraction: 0.5, lit: false } });
+  state.surviveZoneChargeSteps = stepsPerSecond * 5;
+  expect(surviveView(state).surviveZone).toEqual({ chargeFraction: 1, lit: true });
+  expect(surviveView(createSimulation(BASE, 1)).surviveZone).toBeNull();
 });

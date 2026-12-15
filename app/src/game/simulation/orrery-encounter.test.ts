@@ -294,7 +294,7 @@ describe("the stars", () => {
     for (let age = 1; age <= 300; age++) {
       state.player.positionTiles = { ...lone.positionTiles };
       const result = tick(state);
-      for (const hit of result.acceptedHits) hits.push(age + 0 * hit.damageHp);
+      hits.push(...result.acceptedHits.map(() => age));
       if (age < 90) expect(state.player.healthHp).toBe(before);
     }
     expect(hits).toHaveLength(1);

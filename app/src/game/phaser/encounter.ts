@@ -19,15 +19,10 @@ import { hasCondition } from "../simulation/conditions";
 import { forceNextSubPhase } from "../simulation/phases";
 import type { CreateSimulationOptions } from "../simulation/simulation";
 import { arbitrarySeed } from "../simulation/random";
-import type {
-  AcceptedHit,
-  DrillSelection,
-  SimulationEvent,
-  Vector2,
-} from "../models";
+import type { AcceptedHit, DrillSelection, SimulationEvent, Vector2 } from "../models";
 import { SessionController, type AttemptResult } from "../session/session";
 import type { DetonationEvent } from "../simulation/simulation";
-import type { SimulationState } from "../simulation/state";
+import { surviveView, type SurviveView } from "./survive-zone-ring";
 import { HitAudio } from "./hit-audio";
 import {
   DamageNumberField,
@@ -75,29 +70,9 @@ import {
 import { WEAPON_HIT_ZONE_WIDTH_TILES } from "../config/data";
 import { EncounterFx } from "./fx/encounter-fx";
 
-/** Plan V59 DC-V59-16: the survive clock and the zone's state, as the HUD shows them. */
-function surviveView(state: SimulationState): Pick<EncounterView, "surviveClockSeconds" | "surviveZone"> {
-  const { fixedStepSeconds } = state.config.simulation;
-  const zone = state.config.surviveZone;
-  return {
-    surviveClockSeconds: state.surviveClockTicks * fixedStepSeconds,
-    surviveZone:
-      zone === undefined
-        ? null
-        : {
-            chargeFraction: Math.min(1, (state.surviveZoneChargeSteps * fixedStepSeconds) / zone.chargeSeconds),
-            lit: state.surviveZoneChargeSteps * fixedStepSeconds >= zone.chargeSeconds - fixedStepSeconds / 2,
-          },
-  };
-}
-
 export type EncounterView = {
   healthHp: number;
   elapsedSeconds: number;
-  /** Plan V59: the clock the survive goal reads; `elapsedSeconds` runs at real speed. */
-  surviveClockSeconds: number;
-  /** The zone's charge as a fraction of its lit threshold (at most 1) and whether it is lit; `null` without a zone. */
-  surviveZone: { chargeFraction: number; lit: boolean } | null;
   hitsTaken: number;
   status: "running" | "countdown" | "paused" | "ended";
   countdownRemainingSeconds: number;
@@ -122,7 +97,7 @@ export type EncounterView = {
   conditions: readonly VisibleCondition[];
   /** The replay's timeline state; null or absent for a live attempt. */
   playback?: PlaybackView | null;
-};
+} & SurviveView;
 
 export type EncounterHandle = {
   destroy(): void;

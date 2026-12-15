@@ -1,21 +1,12 @@
 import Phaser from "phaser";
 import { uprightOrientation } from "./camera-upright";
-import {
-  archetypeOf,
-  bombOf,
-  projectileOf,
-  type EncounterConfig,
-  type ProjectileAppearanceSpec,
-} from "../config/encounter";
+import { archetypeOf, bombOf, projectileOf, type EncounterConfig, type ProjectileAppearanceSpec } from "../config/encounter";
 import { transformBodyVertices } from "../simulation/geometry";
 import { currentPhaseOf } from "../simulation/phases";
 import type { DetonationEvent, SimulationState } from "../simulation/simulation";
 import type { ShardState, Vector2 } from "../models";
 import { bombExplosionFrameIndex } from "./appearance-pixels";
-import {
-  octagonStaircaseRows,
-  staircaseRowBoundsPixels,
-} from "./arena-staircase";
+import { octagonStaircaseRows, staircaseRowBoundsPixels } from "./arena-staircase";
 import { drawGroundHazard } from "./ground-hazard";
 import { drawSurviveZone } from "./survive-zone-ring";
 import { hazardOutlinesOf } from "./terrain-art";
