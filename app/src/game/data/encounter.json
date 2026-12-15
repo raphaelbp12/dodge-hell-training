@@ -205,15 +205,15 @@
       }
     },
     "leucoryx": {
-      "rulesVersion": "leucoryx-paladin-v6",
+      "rulesVersion": "leucoryx-paladin-v7",
       "displayName": "O3: Leucoryx counter",
       "primaryArchetype": "leucoryx-cylinder",
       "arenaId": "leucoryx-rectangle",
       "playerSpawnTiles": { "x": -3, "y": -0.4375 },
-      "maxConcurrentMinions": 236,
+      "maxConcurrentMinions": 449,
       "surviveSeconds": 60,
       "spawns": {
-        "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v6): one cylinder at arena offset (0, -10.5) at t=0, never repeated; it spawns 16 guns and 25 hidden tank columns on entry (41 minions) and up to 195 live portal hazards (three overlapping 65-portal waves), cap 236. Nothing in Leucoryx can be damaged; the attempt is a survive encounter cleared at 60 s of the survive clock, while its portal waves, tank rows and guns repeat seamlessly with no time-based wave cap (owner request 2026-12-15). The source player spawn (-3, -0.4375) is kept; portal waves follow the source's three phase patterns (13 columns x = -12..12 step 2, rows y = -16.5 + 6j + 2*phase), so each wave's rows of 2 x 2-tile portals sit 2 tiles south of the previous wave's and the rows sweep down the arena (owner correction 2026-12-15, replacing the v5 two-list stripes, which left a permanent safe lane between rows). It follows Orrery's own-goal precedent (DC-V59-25) and is not in the Challenge playlists.",
+        "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v7): one cylinder at arena offset (0, -10.5) at t=0, never repeated; it spawns 16 guns and 25 hidden tank columns on entry (41 minions) and up to 408 live portal hazards (three overlapping 136-portal waves), cap 449. Nothing in Leucoryx can be damaged; the attempt is a survive encounter cleared at 60 s of the survive clock, while its portal waves, tank rows and guns repeat seamlessly with no time-based wave cap (owner request 2026-12-15). The source player spawn (-3, -0.4375) is kept; portal waves cycle three phase patterns over a 17 x 24 grid of circular portals (1.461 tiles drawn) (columns x = -11.76 + 1.47i, rows y = -17.25 + 1.5k, phase k mod 3), so each wave's rows sit 1.5 tiles south of the previous wave's and the rows sweep down the whole arena; no two portals overlap and no standing spot escapes (owner requirements 2026-12-15, replacing the v6 2-tile squares, which overlapped at the walls and never struck below y = 12.5). It follows Orrery's own-goal precedent (DC-V59-25) and is not in the Challenge playlists.",
         "archetype": "leucoryx-cylinder",
         "firstSpawnSeconds": 0,
         "everySeconds": null,

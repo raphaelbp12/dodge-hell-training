@@ -13,7 +13,7 @@ import { advanceSimulation, createSimulation } from "./simulation";
 import { IDLE_INPUT as idle, advanceIdle, startGodMode } from "./test-support";
 
 // The real shipped Leucoryx counter data through the fixed-step simulation.
-// Expected values come from docs/leucoryx-encounter.md v6; "step n" is the n-th
+// Expected values come from docs/leucoryx-encounter.md v7; "step n" is the n-th
 // fixed update, at elapsed n/60 s. Headings: 0 east, 90 south, y points south.
 
 const CONFIG = encounterConfigOf("leucoryx");
@@ -92,13 +92,11 @@ const TANK_COLUMNS = (template: readonly number[]) =>
   template.flatMap((bit, index) => (bit === 1 ? [{ x: index - 12, y: CYLINDER_HOME.y }] : []));
 
 // Sheet section 5: x = 2i for i = -6..6, y = -10.5 + 6j + 2*phase for j = -1..3.
-const portalPattern = (phase: number) => {
-  const positions: Vec[] = [];
-  for (let j = -1; j <= 3; j++)
-    for (let i = -6; i <= 6; i++)
-      positions.push({ x: 2 * i, y: CYLINDER_HOME.y + 6 * j + 2 * phase });
-  return positions;
-};
+// Sheet section 5 (v7): 17 columns x = -11.76 + 1.47i, rows y = -17.25 + 1.5k, phase k mod 3.
+const portalPattern = (phase: number): Vec[] =>
+  Array.from({ length: 24 }, (_, k) => -17.25 + 1.5 * k)
+    .filter((_, k) => k % 3 === phase)
+    .flatMap((y) => Array.from({ length: 17 }, (_, i) => ({ x: Number((-11.76 + 1.47 * i).toFixed(2)) + 0, y })));
 const PORTAL_PATTERNS = [0, 1, 2].map(portalPattern);
 
 type Fresh = { step: number; shard: ShardState };
@@ -138,7 +136,7 @@ test("the opening at time zero is the cylinder, 16 guns and 25 tank columns in t
     halfWidthTiles: 12.5,
     halfHeightTiles: 18,
   });
-  expect(CONFIG.maxConcurrentMinions).toBe(236);
+  expect(CONFIG.maxConcurrentMinions).toBe(449);
   const state = start(1);
   expect(state.player.positionTiles).toEqual({ x: -3, y: -0.4375 });
   expect(state.enemies.map((e) => e.archetypeId)).toEqual([
@@ -175,25 +173,24 @@ test("the opening at time zero is the cylinder, 16 guns and 25 tank columns in t
   expect(state.enemies.every((enemy) => enemy.healthHp === null)).toBe(true);
 });
 
-test("the phase-2 portal wave reaches the source player spawn between the x = -4 and x = -2 squares", () => {
+test("the phase-2 portal wave reaches the source player spawn from the (-2.94, -0.75) circle", () => {
   const state = start(3, false, WAVES_ONLY);
   tick(state, 180);
-  const portals = of(state, "leucoryx-portal").filter(
-    (candidate) => candidate.positionTiles.y === -0.5 && [-4, -2].includes(candidate.positionTiles.x),
+  const portal = of(state, "leucoryx-portal").find(
+    (candidate) => candidate.positionTiles.x === -2.94 && candidate.positionTiles.y === -0.75,
   );
-  expect(portals).toHaveLength(2);
+  expect(portal).toBeDefined();
   expect(state.player.positionTiles).toEqual({ x: -3, y: -0.4375 });
   const hits: number[] = [];
   for (let age = 1; age <= 140; age++) {
     const result = advanceSimulation(state, STEP, idle);
-    for (const hit of result.acceptedHits)
-      if (portals.some((portal) => hit.shardId === -portal.id)) hits.push(age);
+    for (const hit of result.acceptedHits) hits.push(hit.shardId === -portal!.id ? age : -age);
   }
-  // The spawn straddles the seam of two squares, so both strike it once.
-  expect(hits).toEqual([85, 85]);
+  // Only that circle touches the spawn: its neighbours and the other phases' rows clear it.
+  expect(hits).toEqual([85]);
 }, 60_000);
 
-test("no standing spot inside the swept rows escapes the portals (v5 left a safe lane between rows)", () => {
+test("no standing spot in the arena escapes the portals (v5 left a lane between rows, v6 the bottom band)", () => {
   // One full three-wave sweep strikes every row between t = 2.4 s and 4.6 s.
   const spots: Vec[] = [
     { x: -3, y: -1.5 },
@@ -201,7 +198,13 @@ test("no standing spot inside the swept rows escapes the portals (v5 left a safe
     { x: 0, y: 4.5 },
     { x: 12.2, y: 0 },
     { x: -12.2, y: -1.5 },
-    ...Array.from({ length: 30 }, (_, index) => ({ x: 0.5, y: -17 + index })),
+    // Bottom band, corners, and the hole between four circles (two columns, two rows).
+    { x: 0, y: 15 },
+    { x: 12.2, y: 17.6 },
+    { x: -12.2, y: -17.6 },
+    { x: 0.735, y: 0 },
+    { x: 12.2, y: 0.75 },
+    ...Array.from({ length: 35 }, (_, index) => ({ x: 0.5, y: -17 + index })),
   ];
   for (const spot of spots) {
     const state = start(1, false, WAVES_ONLY);
@@ -218,7 +221,7 @@ test("no standing spot inside the swept rows escapes the portals (v5 left a safe
   }
 }, 120_000);
 
-test("portal waves arrive at steps 60..3600, cycle the three exact patterns, cap at 195, and clear the idle player at step 3600", () => {
+test("portal waves arrive at steps 60..3600, cycle the three exact patterns, cap at 408, and clear the idle player at step 3600", () => {
   const state = start(7);
   const initialSeed = state.randomSeed;
   const cylinderId = of(state, "leucoryx-cylinder")[0].id;
@@ -245,13 +248,13 @@ test("portal waves arrive at steps 60..3600, cycle the three exact patterns, cap
     Array.from({ length: 60 }, (_, index) => 60 * (index + 1)),
   );
   waves.forEach((wave, index) => {
-    expect(wave.portals, `wave ${index + 1}`).toHaveLength(65);
+    expect(wave.portals, `wave ${index + 1}`).toHaveLength(136);
     expect(wave.portals.map((portal) => portal.positionTiles), `wave ${index + 1}`).toEqual(
       PORTAL_PATTERNS[index % 3],
     );
     for (const portal of wave.portals) expect(portal.spawnedByEnemyId).toBe(cylinderId);
   });
-  expect(peakPortals).toBe(195);
+  expect(peakPortals).toBe(408);
   expect(peakMinions).toBe(CONFIG.maxConcurrentMinions);
   expect(state.phase).toBe("cleared");
   expect(state.ticksElapsed).toBe(3600);
@@ -262,13 +265,13 @@ test("portal waves arrive at steps 60..3600, cycle the three exact patterns, cap
 test("portals stay harmless for 85 steps, damage for 10 at 232.5 HP at most once, fade and vanish at 132 steps", () => {
   const portalArchetype = CONFIG.archetypes["leucoryx-portal"];
   const state = start(3, false, WAVES_ONLY);
-  // The third wave (step 180, phase 2) has a portal at (0, -6.5) clear of the walls and other portals.
+  // The third wave (step 180, phase 2) has a portal at (0, -5.25) clear of the walls and other portals.
   tick(state, 180);
   const portals = of(state, "leucoryx-portal");
   const portal = portals.find(
-    (candidate) => candidate.positionTiles.x === 0 && candidate.positionTiles.y === -6.5,
+    (candidate) => candidate.positionTiles.x === 0 && candidate.positionTiles.y === -5.25,
   );
-  if (portal === undefined) throw new Error("wave 3 portal at (0, -6.5) expected");
+  if (portal === undefined) throw new Error("wave 3 portal at (0, -5.25) expected");
   const spot = { ...portal.positionTiles };
   state.player.positionTiles = spot;
   const loss = calculateDamageHp(232.5, DEFENSE);
@@ -392,7 +395,7 @@ test("waves, tanks and guns persist and cycle seamlessly past the 60-second clea
     const fresh = of(state, "leucoryx-portal").filter(
       (portal) => portal.spawnedAtSeconds === state.elapsedSeconds,
     );
-    expect(fresh, `second ${second}`).toHaveLength(65);
+    expect(fresh, `second ${second}`).toHaveLength(136);
     expect(
       fresh.map((portal) => portal.positionTiles),
       `second ${second}`,

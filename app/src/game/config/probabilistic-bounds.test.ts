@@ -99,14 +99,14 @@ describe("existing encounter bounds", () => {
     // Phase 151 repair: the prism's wiki ranges (3 s instead of 5 s) lowered its own bound from 312 to 192, and so every figure below.
     // Phase 165: the eight Orrery archetypes and five projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Plan V59 DC-V59-27: the three Eclipse archetypes and six projectiles join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
-    // Leucoryx: the four Leucoryx archetypes and two projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed. Its three sweeping 65-portal row patterns (live cap 195, v6) set leucoryx's own figures.
+    // Leucoryx: the four Leucoryx archetypes and two projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed. Its three sweeping 136-portal row patterns (live cap 408, v7) set leucoryx's own figures.
     loom: [74530, 4322740],
     miasma: [193800, 11240400],
     patience: [452880, 26267040],
     "killer-bee-queen": [14862, 861996],
     celestial: [129144, 7490352],
     orrery: [160294, 9297052],
-    leucoryx: [890664, 51658512],
+    leucoryx: [1694526, 98282508],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

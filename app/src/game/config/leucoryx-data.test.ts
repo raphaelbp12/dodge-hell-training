@@ -12,7 +12,7 @@ import difficultiesData from "../data/difficulties.json";
 import encounterData from "../data/encounter.json";
 import fingerprint from "./rules-fingerprint.json";
 
-// Every value comes from docs/leucoryx-encounter.md v6. Seconds are steps / 60 (sheet section 1).
+// Every value comes from docs/leucoryx-encounter.md v7. Seconds are steps / 60 (sheet section 1).
 // Raw pixel positions use the playable floor rectangle x 832..2432, y 384..2688, centre (1632, 1536), 64 px per tile.
 const sec = (steps: number) => steps / 60;
 const tiles = (rawX: number, rawY: number) => ({
@@ -70,25 +70,23 @@ const columnTemplates = (index: number) =>
     template[index] === 1 ? [templateIndex] : [],
   );
 
-// Sheet section 5: row-major j = -1..3 outer, i = -6..6 inner.
-const portalPattern = (phase: number) => {
-  const positions: { x: number; y: number }[] = [];
-  for (let j = -1; j <= 3; j++)
-    for (let i = -6; i <= 6; i++)
-      positions.push({ x: 2 * i, y: CYLINDER_HOME.y + 6 * j + 2 * phase });
-  return positions;
-};
+// Sheet section 5 (v7): a 17 x 24 grid, columns x = -11.76 + 1.47i (two decimals as authored;
+// `+ 0` turns -0 into 0), rows y = -17.25 + 1.5k; phase p takes rows k mod 3 = p, row-major.
+const PORTAL_COLUMNS = Array.from({ length: 17 }, (_, i) => Number((-11.76 + 1.47 * i).toFixed(2)) + 0);
+const PORTAL_ROWS = Array.from({ length: 24 }, (_, k) => -17.25 + 1.5 * k);
+const portalPattern = (phase: number) =>
+  PORTAL_ROWS.filter((_, k) => k % 3 === phase).flatMap((y) => PORTAL_COLUMNS.map((x) => ({ x, y })));
 const PORTAL_PATTERNS = [0, 1, 2].map(portalPattern);
 
 test("identity, arena, player, capacity and session match sheet section 2", () => {
   const entry = encounterData.encounters.leucoryx;
-  expect(entry.rulesVersion).toBe("leucoryx-paladin-v6");
+  expect(entry.rulesVersion).toBe("leucoryx-paladin-v7");
   expect(entry.displayName).toBe("O3: Leucoryx counter");
   expect(entry.primaryArchetype).toBe("leucoryx-cylinder");
   expect(entry.arenaId).toBe("leucoryx-rectangle");
   expect(entry.playerSpawnTiles).toEqual({ x: -3, y: -0.4375 });
   expect(entry.playerSpawnTiles).toEqual(tiles(1440, 1508));
-  expect(entry.maxConcurrentMinions).toBe(236);
+  expect(entry.maxConcurrentMinions).toBe(449);
   expect(entry.surviveSeconds).toBe(60);
   expect(entry.session).toEqual({
     startCountdownSeconds: 3,
@@ -126,8 +124,8 @@ test("identity, arena, player, capacity and session match sheet section 2", () =
   // The playable floor is 25 x 36 tiles, not the 50 x 50-tile source room.
   expect(12.5 * 2).toBe(25);
   expect(18 * 2).toBe(36);
-  expect(CONFIG.rulesVersion).toBe("leucoryx-paladin-v6");
-  expect(CONFIG.maxConcurrentMinions).toBe(236);
+  expect(CONFIG.rulesVersion).toBe("leucoryx-paladin-v7");
+  expect(CONFIG.maxConcurrentMinions).toBe(449);
   expect(CONFIG.surviveSeconds).toBe(60);
   expect(CONFIG.player.spawnTiles).toEqual({ x: -3, y: -0.4375 });
   expect(CONFIG.arena.shape).toMatchObject({
@@ -137,7 +135,7 @@ test("identity, arena, player, capacity and session match sheet section 2", () =
     halfHeightTiles: 18,
   });
   expect(CONFIG.arena.hazards).toEqual([]);
-  expect(fingerprint.leucoryx.rulesVersion).toBe("leucoryx-paladin-v6");
+  expect(fingerprint.leucoryx.rulesVersion).toBe("leucoryx-paladin-v7");
   // Authored because the validator requires one, but not in any Challenge playlist.
   expect(
     (difficultiesData.encounters as Record<string, unknown>).leucoryx,
@@ -202,7 +200,7 @@ test("the four unkillable, harmless, non-blocking archetypes match sheet section
   expect(COLUMN.drawAs).toBe("hidden");
   expect(COLUMN.despawnAfterSeconds).toBeUndefined();
   expect(COLUMN.phases[0].movement).toEqual({ kind: "stationary" });
-  expect(PORTAL.body).toEqual({ shape: "rectangle", widthTiles: 2, heightTiles: 2 });
+  expect(PORTAL.body).toEqual({ shape: "beveled-octagon", widthTiles: 1.35, heightTiles: 1.35 });
   expect(PORTAL.drawAs).toBe("ground-hazard");
   expect(PORTAL.contactCooldownSeconds).toBe(0.5);
   expect(PORTAL.despawnAfterSeconds).toBeCloseTo(sec(132), 12);
@@ -258,52 +256,49 @@ test("the cylinder spawns 16 guns at the exact arena offsets and headings, then 
   }
 });
 
-test("the cylinder's single spawn wave cycles three 65-position portal patterns endlessly at 1 s intervals", () => {
+test("the cylinder's single spawn wave cycles three 136-position sweeping row patterns endlessly at 1 s intervals", () => {
   expect(CYLINDER.spawnWaves).toHaveLength(1);
   const [wave] = CYLINDER.spawnWaves ?? [];
   expect(wave).toMatchObject({
     archetype: "leucoryx-portal",
     firstSpawnSeconds: 1,
     everySeconds: 1,
-    maxConcurrent: 195,
+    maxConcurrent: 408,
     patternSelection: "cycle",
   });
   expect(wave).not.toHaveProperty("maxWaves");
   expect(wave.patterns).toEqual(PORTAL_PATTERNS);
-  expect(wave.patterns.map((pattern) => pattern.length)).toEqual([65, 65, 65]);
-  for (const [phase, pattern] of PORTAL_PATTERNS.entries()) {
-    expect(pattern).toHaveLength(65);
-    expect(pattern.map((point) => point.x).slice(0, 13)).toEqual(
-      [-12, -10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12],
-    );
-    expect([...new Set(pattern.map((point) => point.y))]).toEqual(
-      [-1, 0, 1, 2, 3].map((j) => CYLINDER_HOME.y + 6 * j + 2 * phase),
-    );
-  }
-  // Each wave's rows sit 2 tiles south of the previous wave's: the rows sweep south.
+  expect(wave.patterns.map((pattern) => pattern.length)).toEqual([136, 136, 136]);
+  expect(PORTAL_COLUMNS.slice(0, 3)).toEqual([-11.76, -10.29, -8.82]);
+  expect(PORTAL_COLUMNS[8]).toBe(0);
+  // Each wave's rows sit 1.5 tiles south of the previous wave's: the rows sweep south.
   for (const phase of [1, 2])
     expect(PORTAL_PATTERNS[phase].map((point) => point.y)).toEqual(
-      PORTAL_PATTERNS[phase - 1].map((point) => point.y + 2),
+      PORTAL_PATTERNS[phase - 1].map((point) => point.y + 1.5),
     );
-  // The three phases' rows and the 13 columns sit one 2-tile body apart, so together they
-  // cover y -17.5..12.5 wall to wall with no lane a player can stand in forever (v5 had one).
-  const rows = [...new Set(PORTAL_PATTERNS.flat().map((point) => point.y))].sort((a, b) => a - b);
-  expect(rows).toEqual(Array.from({ length: 15 }, (_, index) => -16.5 + 2 * index));
-  expect(PORTAL.body.widthTiles).toBe(2);
-  expect(PORTAL.body.heightTiles).toBe(2);
+  // Circular portals that never overlap, drawn or hit-tested, and stay inside the walls
+  // unclamped: the 1.35-tile beveled octagon fits the 1.47 x 1.5 pitch, and so does the
+  // equal-area circle it is drawn as (the outline's area is 0.92 of its box).
+  const width = PORTAL.body.widthTiles;
+  expect(PORTAL.body).toEqual({ shape: "beveled-octagon", widthTiles: 1.35, heightTiles: 1.35 });
+  const drawnDiameter = 2 * Math.sqrt((0.92 * width ** 2) / Math.PI);
+  expect(drawnDiameter).toBeLessThan(1.47);
+  expect(width).toBeLessThan(1.47);
+  expect(Math.max(...PORTAL_COLUMNS) + width / 2).toBeLessThan(12.5);
+  expect(Math.max(...PORTAL_ROWS) + width / 2).toBeLessThan(18);
   const runtime = CONFIG.archetypes["leucoryx-cylinder"].spawnWaves?.[0];
   expect(runtime).toMatchObject({
     archetypeId: "leucoryx-portal",
     firstSpawnSeconds: 1,
     everySeconds: 1,
-    maxConcurrent: 195,
+    maxConcurrent: 408,
     patternSelection: "cycle",
   });
   expect(runtime).not.toHaveProperty("maxWaves");
   expect(runtime?.patterns).toEqual(PORTAL_PATTERNS);
-  // 65 portals per wave, at most three waves live at once: 195 portals.
-  expect(3 * 65).toBe(195);
-  expect(16 + 25 + 195).toBe(236);
+  // 136 portals per wave, at most three waves live at once: 408 portals.
+  expect(3 * 136).toBe(408);
+  expect(16 + 25 + 408).toBe(449);
 });
 
 const attackDelays = (attacks: readonly AuthoredAttack[]) =>
@@ -397,12 +392,8 @@ test("the portal is idle 85 steps, damaging 10 at 232.5 HP, fading 37, then desp
   expect(PORTAL.contactCooldownSeconds).toBe(0.5);
   expect(PORTAL.despawnAfterSeconds).toBeCloseTo(sec(132), 12);
   expect(PORTAL.drawAs).toBe("ground-hazard");
-  // The source damaging mask is 128 x 128 px: a 2-tile square, as wide as the column pitch.
-  expect(PORTAL.body).toEqual({
-    shape: "rectangle",
-    widthTiles: 128 / 64,
-    heightTiles: 128 / 64,
-  });
+  // Circular by owner requirement: drawn as the equal-area circle, sized to the 1.47-tile pitch.
+  expect(PORTAL.body).toEqual({ shape: "beveled-octagon", widthTiles: 1.35, heightTiles: 1.35 });
   expect(PORTAL.phases.map((phase) => [phase.id, phase.contactDamageHp])).toEqual([
     ["idle", undefined],
     ["damaging", 232.5],
@@ -438,7 +429,7 @@ test("the two projectiles match sheet section 7 and have authored appearances", 
   };
   for (const [id, value] of Object.entries(expected)) {
     expect(AUTHORED_PROJECTILES[id], id).toMatchObject({
-      source: "docs/leucoryx-encounter.md v6",
+      source: "docs/leucoryx-encounter.md v7",
       damageHp: value.damageHp,
       speedTilesPerSecond: value.speedTilesPerSecond,
       expiration: "lifetime-only",
@@ -451,7 +442,7 @@ test("the two projectiles match sheet section 7 and have authored appearances", 
     const appearance = AUTHORED_APPEARANCES.appearances[id];
     expect(appearance, id).toBeDefined();
     expect(appearance.templateId in AUTHORED_APPEARANCES.templates, id).toBe(true);
-    expect(appearance.source, id).toContain("docs/leucoryx-encounter.md v6");
+    expect(appearance.source, id).toContain("docs/leucoryx-encounter.md v7");
   }
   expect(AUTHORED_PROJECTILES["leucoryx-tank"].damageHp).toBeCloseTo((5 * 775) / 20, 12);
   expect(AUTHORED_PROJECTILES["leucoryx-gun-bullet"].damageHp).toBeCloseTo((2 * 775) / 20, 12);

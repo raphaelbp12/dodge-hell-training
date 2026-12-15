@@ -512,13 +512,13 @@
       "template": "leucoryx-tank",
       "pixelsPerTile": 4,
       "palette": { "A": "#7A5A2E", "B": "#E8C98A" },
-      "source": "docs/leucoryx-encounter.md v6, authored placeholder"
+      "source": "docs/leucoryx-encounter.md v7, authored placeholder"
     },
     "leucoryx-gun-bullet": {
       "template": "leucoryx-gun-shot",
       "pixelsPerTile": 5,
       "palette": { "A": "#5B7A8C", "B": "#9CC8D8", "C": "#F2F7FA" },
-      "source": "docs/leucoryx-encounter.md v6, authored placeholder"
+      "source": "docs/leucoryx-encounter.md v7, authored placeholder"
     }
   }
 }

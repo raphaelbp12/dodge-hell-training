@@ -32,7 +32,7 @@ export const decorColours = {
   zoneGlow: 0xb7e7c5,
   moonBlue: 0x9bbbea,
   nightBlue: 0x3f5a96,
-  // Leucoryx counter (docs/leucoryx-encounter.md v6): authored steel colour placeholder.
+  // Leucoryx counter (docs/leucoryx-encounter.md v7): authored steel colour placeholder.
   leucoryxSteel: 0x6f9aa8,
 } as const;
 
