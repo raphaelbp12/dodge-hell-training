@@ -29,6 +29,15 @@ export type ProjectileMotion =
       rangeTiles: number;
       amplitudeTiles: number;
       frequencyHz: number;
+    }>
+  | Readonly<{
+      kind: "accelerating";
+      rangeTiles: number;
+      /** Age at which the speed starts to change. */
+      delaySeconds: number;
+      accelerationTilesPerSecondSquared: number;
+      /** Positive and different from the bullet's initial `speedTilesPerSecond`. */
+      finalSpeedTilesPerSecond: number;
     }>;
 
 export type ProjectileBombSpec = Readonly<{

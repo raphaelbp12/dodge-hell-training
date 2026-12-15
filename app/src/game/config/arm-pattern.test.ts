@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { validateAttack } from "./data";
-import { encounterConfigOf } from "./encounter";
+import { encounterConfigOf, type BulletSpec } from "./encounter";
 
 const queen = encounterConfigOf("killer-bee-queen");
 
@@ -144,4 +144,28 @@ test("a composite multiplies the worst-case live-shard bound by its shots per ar
     },
   });
   expect(composite).toBe(plain * 6);
+});
+
+test("the live-shard bound of an accelerating bullet uses its closed-form lifetime", async () => {
+  const { attackShardBound } = await import("./encounter");
+  const base = queen.archetypes[queen.primaryArchetypeId].phases.flatMap((phase) => phase.attacks).find(
+    (attack) => attack.cadence !== undefined && attack.cadence.kind !== "probabilistic",
+  )!;
+  const original = queen.projectiles[base.projectileId] as BulletSpec;
+  const withMotion = (speedTilesPerSecond: number, motion: BulletSpec["motion"]) =>
+    attackShardBound(
+      { ...queen, projectiles: { ...queen.projectiles, [base.projectileId]: { ...original, speedTilesPerSecond, motion } } },
+      base,
+    );
+  const accelerating = withMotion(1, {
+    kind: "accelerating",
+    rangeTiles: 20,
+    delaySeconds: 0,
+    accelerationTilesPerSecondSquared: 100,
+    finalSpeedTilesPerSecond: 100,
+  });
+  const fast = withMotion(100, { kind: "linear", rangeTiles: 20 });
+  const slow = withMotion(1, { kind: "linear", rangeTiles: 20 });
+  expect(accelerating).toBe(fast);
+  expect(accelerating).toBeLessThan(slow);
 });

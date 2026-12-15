@@ -13,6 +13,64 @@ export type ShardCollisionContext = Readonly<{
   collisionBoundingRadiusTiles: number;
 }>;
 
+type AcceleratingMotion = Extract<BulletSpec["motion"], { kind: "accelerating" }>;
+
+/** Distance an `accelerating` shard has travelled at `ageSeconds` (plan V59 Target Data Shapes). */
+export function acceleratingDistanceAtAge(
+  motion: AcceleratingMotion,
+  initialSpeedTilesPerSecond: number,
+  ageSeconds: number,
+): number {
+  const v0 = initialSpeedTilesPerSecond;
+  const { delaySeconds, accelerationTilesPerSecondSquared: a } = motion;
+  if (ageSeconds <= delaySeconds) return v0 * ageSeconds;
+  const vf = motion.finalSpeedTilesPerSecond;
+  const sign = Math.sign(vf - v0);
+  const rampSeconds = Math.abs(vf - v0) / a;
+  const sinceDelay = ageSeconds - delaySeconds;
+  if (sinceDelay <= rampSeconds)
+    return v0 * ageSeconds + (sign * a * sinceDelay * sinceDelay) / 2;
+  return v0 * delaySeconds + ((v0 + vf) * rampSeconds) / 2 + vf * (sinceDelay - rampSeconds);
+}
+
+/** The age at which an `accelerating` shard has travelled its range. */
+export function acceleratingLifetimeSeconds(
+  motion: AcceleratingMotion,
+  initialSpeedTilesPerSecond: number,
+): number {
+  const v0 = initialSpeedTilesPerSecond;
+  const { delaySeconds, accelerationTilesPerSecondSquared: a, rangeTiles } = motion;
+  const vf = motion.finalSpeedTilesPerSecond;
+  const delayEndTiles = v0 * delaySeconds;
+  if (rangeTiles <= delayEndTiles) return rangeTiles / v0;
+  const sign = Math.sign(vf - v0);
+  const rampSeconds = Math.abs(vf - v0) / a;
+  const rampEndTiles = delayEndTiles + ((v0 + vf) * rampSeconds) / 2;
+  if (rangeTiles <= rampEndTiles) {
+    const rampTiles = rangeTiles - delayEndTiles;
+    return (
+      delaySeconds +
+      (Math.sqrt(v0 * v0 + 2 * sign * a * rampTiles) - v0) / (sign * a)
+    );
+  }
+  return delaySeconds + rampSeconds + (rangeTiles - rampEndTiles) / vf;
+}
+
+/** Position of an `accelerating` shard: a straight line along its spawn heading. */
+export function acceleratingShardPositionAtAge(
+  motion: AcceleratingMotion,
+  initialSpeedTilesPerSecond: number,
+  spawnPositionTiles: Vector2,
+  spawnOrientationRadians: number,
+  ageSeconds: number,
+): Vector2 {
+  const distance = acceleratingDistanceAtAge(motion, initialSpeedTilesPerSecond, ageSeconds);
+  return {
+    x: spawnPositionTiles.x + Math.cos(spawnOrientationRadians) * distance,
+    y: spawnPositionTiles.y + Math.sin(spawnOrientationRadians) * distance,
+  };
+}
+
 /**
  * Resolves a shard's lifetime and reversal age from its projectile's motion
  * kind. `linear`'s range is published speed times lifetime (ROTMG's rule for
@@ -31,6 +89,12 @@ export function resolveShardLifetime(
     return {
       lifetimeSeconds: motion.lifetimeSeconds,
       reversalAgeSeconds: motion.reversalAgeSeconds,
+    };
+  }
+  if (motion.kind === "accelerating") {
+    return {
+      lifetimeSeconds: acceleratingLifetimeSeconds(motion, speedTilesPerSecond),
+      reversalAgeSeconds: Infinity,
     };
   }
   return {
@@ -266,6 +330,14 @@ function moveShard(
       projectile.speedTilesPerSecond,
       shard.spawnOrientationRadians,
       ageAtSegmentEndSeconds,
+    );
+  } else if (projectile.motion.kind === "accelerating") {
+    shard.positionTiles = acceleratingShardPositionAtAge(
+      projectile.motion,
+      projectile.speedTilesPerSecond,
+      shard.spawnPositionTiles,
+      shard.spawnOrientationRadians,
+      shard.ageSeconds + elapsedSeconds,
     );
   } else {
     shard.positionTiles = {

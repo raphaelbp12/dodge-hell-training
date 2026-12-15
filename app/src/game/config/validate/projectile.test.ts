@@ -217,3 +217,45 @@ test("validateProjectile requires a body, an appearance or both", () => {
     ),
   ).toThrow(/defined appearance/);
 });
+
+const VALID_ACCELERATING_PROJECTILE = {
+  ...VALID_PROJECTILE,
+  speedTilesPerSecond: 4,
+  motion: {
+    kind: "accelerating",
+    rangeTiles: 16,
+    delaySeconds: 0.6,
+    accelerationTilesPerSecondSquared: 5,
+    finalSpeedTilesPerSecond: 8,
+  },
+};
+
+test("validateProjectile accepts an accelerating entry", () => {
+  expect(
+    (validateProjectile(VALID_ACCELERATING_PROJECTILE, "acc", TEST_STEP_SECONDS) as { motion: unknown }).motion,
+  ).toEqual(VALID_ACCELERATING_PROJECTILE.motion);
+  expect(() =>
+    validateProjectile(
+      { ...VALID_ACCELERATING_PROJECTILE, motion: { ...VALID_ACCELERATING_PROJECTILE.motion, delaySeconds: 0 } },
+      "acc",
+      TEST_STEP_SECONDS,
+    ),
+  ).not.toThrow();
+});
+
+test.each([
+  ["rangeTiles", 0],
+  ["delaySeconds", -0.1],
+  ["accelerationTilesPerSecondSquared", 0],
+  ["finalSpeedTilesPerSecond", 0],
+  ["finalSpeedTilesPerSecond", 4],
+  ["lifetimeSeconds", 3],
+])("validateProjectile rejects an accelerating %s of %s", (field, value) => {
+  expect(() =>
+    validateProjectile(
+      { ...VALID_ACCELERATING_PROJECTILE, motion: { ...VALID_ACCELERATING_PROJECTILE.motion, [field]: value } },
+      "acc",
+      TEST_STEP_SECONDS,
+    ),
+  ).toThrow(RangeError);
+});

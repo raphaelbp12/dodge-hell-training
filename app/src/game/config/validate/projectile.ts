@@ -30,6 +30,15 @@ export type AuthoredProjectileMotion =
       rangeTiles: number;
       amplitudeTiles: number;
       frequencyHz: number;
+    }>
+  | Readonly<{
+      kind: "accelerating";
+      rangeTiles: number;
+      /** Age at which the speed starts to change. */
+      delaySeconds: number;
+      accelerationTilesPerSecondSquared: number;
+      /** Positive and different from the bullet's initial `speedTilesPerSecond`. */
+      finalSpeedTilesPerSecond: number;
     }>;
 
 /**
@@ -156,7 +165,7 @@ export type AuthoredBomb = AuthoredProjectileCommon &
 
 export type AuthoredProjectile = AuthoredBullet | AuthoredBomb;
 
-const rangeDerivedKinds = ["linear", "turning", "wavy"] as const;
+const rangeDerivedKinds = ["linear", "turning", "wavy", "accelerating"] as const;
 
 function validateProjectileMotion(
   value: unknown,
@@ -198,6 +207,23 @@ function validateProjectileMotion(
         reject(`${path}.turnRateDegreesPerSecond`, "must be nonzero");
       return Object.freeze({ kind: "turning", rangeTiles, turnRateDegreesPerSecond });
     }
+    if (kindLabel === "accelerating") {
+      const delaySeconds = finiteNumber(motion.delaySeconds, `${path}.delaySeconds`);
+      if (delaySeconds < 0) reject(`${path}.delaySeconds`, "must be zero or more");
+      return Object.freeze({
+        kind: "accelerating",
+        rangeTiles,
+        delaySeconds,
+        accelerationTilesPerSecondSquared: positiveNumber(
+          motion.accelerationTilesPerSecondSquared,
+          `${path}.accelerationTilesPerSecondSquared`,
+        ),
+        finalSpeedTilesPerSecond: positiveNumber(
+          motion.finalSpeedTilesPerSecond,
+          `${path}.finalSpeedTilesPerSecond`,
+        ),
+      });
+    }
     const amplitudeTiles = positiveNumber(
       motion.amplitudeTiles,
       `${path}.amplitudeTiles`,
@@ -207,7 +233,7 @@ function validateProjectileMotion(
   }
   reject(
     `${path}.kind`,
-    'must be "boomerang", "linear", "turning" or "wavy"',
+    'must be "boomerang", "linear", "turning", "wavy" or "accelerating"',
   );
 }
 
@@ -279,6 +305,14 @@ export function validateProjectile(
     projectile.speedTilesPerSecond,
     `${path}.speedTilesPerSecond`,
   );
+  if (
+    motion.kind === "accelerating" &&
+    motion.finalSpeedTilesPerSecond === speedTilesPerSecond
+  )
+    reject(
+      `${path}.motion.finalSpeedTilesPerSecond`,
+      "must differ from speedTilesPerSecond",
+    );
   if (motion.kind === "turning") {
     const deviationTiles = turningDeviationTiles(
       speedTilesPerSecond,
