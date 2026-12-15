@@ -3,61 +3,102 @@ import { encounterConfigOf } from "../config/encounter";
 import { createSimulation } from "../simulation/simulation";
 import { decorColours } from "./fx/decor/palette";
 import { pixelsPerTile } from "./presentation";
-import { drawSurviveZone, surviveView } from "./survive-zone-ring";
+import { newParticleField } from "./survive-zone-particles";
+import { GLOW_RADII_TILES, drawSurviveZone, playerGlowAlpha, surviveView, zoneLook } from "./survive-zone-ring";
 
-// Plan V59 step 164.3: the zone is a thin guide ring on each zone enemy, never a fill.
+// DC-V59-24: the zone is a translucent greenish disk with a thin edge of the same green, on the floor under bodies.
 const ZOOM = 2;
 const BASE = encounterConfigOf("loom");
 const ZONE = { archetype: BASE.primaryArchetypeId, radiusTiles: 2.5, chargeSeconds: 1, maxChargeSeconds: 2, clockMultiplier: 2 };
+const STEPS_PER_SECOND = 1 / BASE.simulation.fixedStepSeconds;
 
-function draw(zone: typeof ZONE | undefined, chargeSteps: number) {
+type Call = { method: string; args: number[] };
+
+function draw(zone: typeof ZONE | undefined, chargeSteps: number, reducedMotion = false) {
   const state = createSimulation({ ...BASE, ...(zone ? { surviveZone: zone } : {}) }, 1);
   state.surviveZoneChargeSteps = chargeSteps;
-  const calls: { method: string; args: number[] }[] = [];
+  const calls: Call[] = [];
   const graphics: object = new Proxy({}, {
     get: (_target, method: string) => (...args: number[]) => {
       calls.push({ method, args });
       return graphics;
     },
   });
-  drawSurviveZone(graphics as never, state, ZOOM);
+  drawSurviveZone(graphics as never, state, ZOOM, newParticleField(), reducedMotion);
   return { calls, state };
 }
 
-test("draws one ring of the authored radius per zone enemy, with no fill", () => {
-  const { calls, state } = draw(ZONE, 0);
-  const rings = calls.filter((c) => c.method === "strokeCircle");
+const diskOf = (calls: Call[], state: ReturnType<typeof draw>["state"]) => {
   const enemy = state.enemies.find((e) => e.archetypeId === ZONE.archetype)!;
-  expect(rings).toHaveLength(state.enemies.filter((e) => e.archetypeId === ZONE.archetype).length);
-  expect(rings[0].args).toEqual([enemy.positionTiles.x * pixelsPerTile, enemy.positionTiles.y * pixelsPerTile, ZONE.radiusTiles * pixelsPerTile]);
-  expect(calls.some((c) => c.method.startsWith("fill"))).toBe(false);
+  const at = [enemy.positionTiles.x * pixelsPerTile, enemy.positionTiles.y * pixelsPerTile, ZONE.radiusTiles * pixelsPerTile];
+  const index = calls.findIndex((c) => c.method === "fillCircle" && c.args.join() === at.join());
+  return { index, fill: calls[index - 1]!, edge: calls.find((c) => c.method === "strokeCircle")!, at };
+};
+
+test("fills a disk of the authored radius under each zone enemy and strokes its edge in the same green", () => {
+  const { calls, state } = draw(ZONE, 0);
+  const { index, fill, edge, at } = diskOf(calls, state);
+  expect(index).toBeGreaterThan(0);
+  expect(fill.method).toBe("fillStyle");
+  expect(fill.args[0]).toBe(decorColours.zoneGreen);
+  expect(edge.args).toEqual(at);
+  const line = calls.find((c) => c.method === "lineStyle")!;
+  expect(line.args[1]).toBe(decorColours.zoneGreen);
+  expect(line.args[0]).toBeLessThan(2);
 });
 
 test("draws nothing without a zone", () => {
   expect(draw(undefined, 0).calls).toEqual([]);
 });
 
-test("opacity follows the charge and the lit state changes the colour", () => {
-  const stepsPerSecond = 1 / BASE.simulation.fixedStepSeconds;
-  const line = (steps: number) => draw(ZONE, steps).calls.find((c) => c.method === "lineStyle")!.args;
-  const [, colourEmpty, alphaEmpty] = line(0);
-  const [, colourHalf, alphaHalf] = line(stepsPerSecond / 2);
-  const [, colourLit, alphaLit] = line(stepsPerSecond);
-  expect(alphaHalf).toBeGreaterThan(alphaEmpty);
-  expect(alphaLit).toBeGreaterThan(alphaHalf);
-  expect(colourEmpty).toBe(colourHalf);
-  expect(colourLit).not.toBe(colourHalf);
-  expect(colourEmpty).toBe(decorColours.brass);
-  expect(colourLit).toBe(decorColours.paleGold);
+test("the fill and the edge grow with the charge and peak when lit, with a fill that stays readable", () => {
+  const idle = zoneLook(0, false);
+  const half = zoneLook(0.5, false);
+  const full = zoneLook(1, false);
+  const lit = zoneLook(1, true);
+  expect(half.fillAlpha).toBeGreaterThan(idle.fillAlpha);
+  expect(half.edgeAlpha).toBeGreaterThan(idle.edgeAlpha);
+  expect(lit.fillAlpha).toBeGreaterThan(full.fillAlpha);
+  expect(lit.edgeAlpha).toBeGreaterThan(full.edgeAlpha);
+  expect(idle.fillAlpha).toBeGreaterThan(0);
+  expect(lit.fillAlpha).toBeLessThanOrEqual(0.25);
+  const fillAlphaDrawn = (steps: number) => {
+    const { calls, state } = draw(ZONE, steps);
+    return diskOf(calls, state).fill.args[1];
+  };
+  expect(fillAlphaDrawn(0)).toBe(idle.fillAlpha);
+  expect(fillAlphaDrawn(STEPS_PER_SECOND * 5)).toBe(lit.fillAlpha);
+});
+
+test("the player glows only while the zone is lit, steadily under reduced motion", () => {
+  const glowAt = (steps: number, reduced = false) => {
+    const { calls, state } = draw(ZONE, steps, reduced);
+    const { x, y } = state.player.positionTiles;
+    return calls.filter((c) => c.method === "fillCircle" && c.args[0] === x * pixelsPerTile && c.args[1] === y * pixelsPerTile);
+  };
+  expect(glowAt(0)).toHaveLength(0);
+  expect(glowAt(STEPS_PER_SECOND / 2)).toHaveLength(0);
+  expect(glowAt(STEPS_PER_SECOND * 5).length).toBeGreaterThan(0);
+  expect(playerGlowAlpha(false, 1, false)).toBe(0);
+  // Centre opacity 0.35 to 0.5 so it reads against the disk; radius 0.9 to 1.1 tiles; a lighter tint than the disk.
+  for (const seconds of [0, 0.5, 1, 2.1]) {
+    expect(playerGlowAlpha(true, seconds, false)).toBeGreaterThanOrEqual(0.35);
+    expect(playerGlowAlpha(true, seconds, false)).toBeLessThanOrEqual(0.5);
+  }
+  expect(Math.max(...GLOW_RADII_TILES)).toBeGreaterThanOrEqual(0.9);
+  expect(Math.max(...GLOW_RADII_TILES)).toBeLessThanOrEqual(1.1);
+  expect(decorColours.zoneGlow).not.toBe(decorColours.zoneGreen);
+  expect(decorColours.zoneGlow & 0xff).toBeGreaterThan(decorColours.zoneGreen & 0xff);
+  expect(playerGlowAlpha(true, 0, true)).toBe(playerGlowAlpha(true, 2.1, true));
+  expect(playerGlowAlpha(true, 0, false)).not.toBe(playerGlowAlpha(true, 0.5, false));
 });
 
 test("surviveView reports the clock and the charge fraction, null without a zone", () => {
-  const stepsPerSecond = 1 / BASE.simulation.fixedStepSeconds;
   const state = createSimulation({ ...BASE, surviveZone: ZONE }, 1);
-  state.surviveClockTicks = stepsPerSecond * 3;
-  state.surviveZoneChargeSteps = stepsPerSecond / 2;
+  state.surviveClockTicks = STEPS_PER_SECOND * 3;
+  state.surviveZoneChargeSteps = STEPS_PER_SECOND / 2;
   expect(surviveView(state)).toEqual({ surviveClockSeconds: 3, surviveZone: { chargeFraction: 0.5, lit: false } });
-  state.surviveZoneChargeSteps = stepsPerSecond * 5;
+  state.surviveZoneChargeSteps = STEPS_PER_SECOND * 5;
   expect(surviveView(state).surviveZone).toEqual({ chargeFraction: 1, lit: true });
   expect(surviveView(createSimulation(BASE, 1)).surviveZone).toBeNull();
 });

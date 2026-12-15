@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import arenaData from "../src/game/data/arena.json" with { type: "json" };
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
 import difficultyData from "../src/game/data/difficulties.json" with { type: "json" };
 import easyPlaylist from "../src/game/data/playlists/easy.json" with { type: "json" };
@@ -45,7 +46,14 @@ test("Orrery starts from Training with its name and its zone enemy", async ({ pa
   expect(opening.enemies.filter((enemy) => enemy.archetypeId === orrery.primaryArchetype)).toHaveLength(1);
   expect(opening.enemies.filter((enemy) => enemy.archetypeId === zone.archetype).length).toBeGreaterThan(0);
   expect(opening.player.positionTiles).toEqual(orrery.playerSpawnTiles);
-  expect(orrery.arenaId).toBe(encounterData.encounters.orrery.arenaId);
+  // The running game's own arena shape, read from its simulation config, equals the authored `orrery-circle` entry.
+  const running = (opening as unknown as { config: { arena: { shape: { kind: string; centerTiles: unknown; radiusTiles: number } } } }).config.arena.shape;
+  expect(orrery.arenaId).toBe("orrery-circle");
+  const { kind, centerTiles, radiusTiles } = arenaData.arenas["orrery-circle"];
+  expect(running.kind).toBe(kind);
+  expect(running.centerTiles).toEqual(centerTiles);
+  expect(running.radiusTiles).toBe(radiusTiles);
+  expect(radiusTiles).toBe(11.5);
 });
 
 test("in a Challenge run the Lamp doubles the survive clock and the fight clears early", async ({ page }) => {

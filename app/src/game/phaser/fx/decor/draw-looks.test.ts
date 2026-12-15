@@ -41,10 +41,20 @@ it.each(KINDS)("the %s under-body layer draws something", (kind) => {
   expect(seen.shapes).toBeGreaterThan(0);
 });
 
-it.each(["sun", "planet", "lamp"] as const)("the %s draws markings over its body", (kind) => {
+it.each(["sun", "planet"] as const)("the %s draws markings over its body", (kind) => {
   const { pen, seen } = recordingPen();
   drawingOf(kind).over(pen, context(1));
   expect(seen.shapes).toBeGreaterThan(1);
+});
+
+// DC-V59-24: the Lamp is one solid circle with no stacked-disc halo.
+it("the Lamp's body is one solid circle and its under layer is only the shadow", () => {
+  const over = recordingPen();
+  drawingOf("lamp").over(over.pen, context(1));
+  expect(over.seen.shapes).toBe(1);
+  const under = recordingPen();
+  drawingOf("lamp").under(under.pen, context(1));
+  expect(under.seen.shapes).toBe(1);
 });
 
 it("the Sun's arcs turn clockwise", () => {
@@ -56,13 +66,6 @@ it("the Sun's arcs turn clockwise", () => {
   };
   // Screen y points down, so a clockwise turn increases the angle.
   expect(first(1)).toBeGreaterThan(first(0));
-});
-
-it("the Lamp's halo is a soft glow of translucent circles with no hard edge", () => {
-  const alphas: number[] = [];
-  const pen = { circle: (_u: number, _v: number, _r: number, _c: number, alpha = 1) => (alphas.push(alpha), pen), ellipse: () => pen };
-  drawingOf("lamp").under(pen as unknown as Pen, context(1));
-  expect(alphas.filter((alpha) => alpha <= 0.25).length).toBeGreaterThanOrEqual(3);
 });
 
 it("an unknown archetype gets no markings over its body", () => {

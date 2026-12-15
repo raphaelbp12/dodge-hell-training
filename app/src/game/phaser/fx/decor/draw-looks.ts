@@ -192,13 +192,9 @@ const DRAWINGS: Readonly<Record<Exclude<LookKind, "none">, LookDrawing>> = {
     },
   },
   lamp: {
-    under: (pen, ctx) => {
-      shadow(pen);
-      // A soft halo: stacked translucent discs, so it has no single edge.
-      const breath = 0.05 * Math.sin(ctx.t * 1.5 + ctx.seed);
-      for (const radius of [1.7, 1.4, 1.1]) pen.circle(0, 0, radius + breath, ctx.accent, a.aura);
-    },
-    over: (pen, ctx) => void pen.circle(0, 0, 0.7, c.brass).circle(0, 0, 0.52, ctx.accent),
+    under: shadow,
+    // DC-V59-24: one solid circle; the zone itself is drawn on the floor by survive-zone-ring.ts.
+    over: (pen, ctx) => void pen.circle(0, 0, 0.7, ctx.accent),
   },
   generic: { under: shadow, over: nothing },
 };

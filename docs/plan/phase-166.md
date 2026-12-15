@@ -39,8 +39,8 @@ Status: pending. Dependencies: 165.2.
 
 Give the three visible bodies their looks and the encounter its home card.
 
-- `app/src/game/phaser/fx/decor/looks.ts` and `draw-looks.ts`: add the look kinds `sun`, `planet` and `lamp` of the "Look" table and map `orrery-core`, `orrery-wanderer` and `orrery-lamp` to them. Everything a look draws stays inside the enemy's hull, except the Lamp's soft halo, which is a glow with no edge. Add any new colour to `app/src/game/phaser/fx/decor/palette.ts`. Update `draw-looks.test.ts` for the new kinds.
-- The zone ring of step 164.3 uses the Orrery colours: brass while charging, pale gold while lit.
+- `app/src/game/phaser/fx/decor/looks.ts` and `draw-looks.ts`: add the look kinds `sun`, `planet` and `lamp` of the "Look" table and map `orrery-core`, `orrery-wanderer` and `orrery-lamp` to them. Everything a look draws stays inside the enemy's hull, and the Lamp is one solid circle with no halo (DC-V59-24). Add any new colour to `app/src/game/phaser/fx/decor/palette.ts`. Update `draw-looks.test.ts` for the new kinds.
+- The zone of step 164.3 uses `zoneGreen` (DC-V59-24): a translucent disk and edge, rising icons and a lit player glow.
 - `app/src/ui/home/bossCards.ts`: add `BOSS_ACCENTS.orrery`.
 - `app/src/ui/home/bossEmblems.ts`: add the emblem, two concentric orbit circles with a small dot on each, as SVG paths in the box the other emblems use.
 

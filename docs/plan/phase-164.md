@@ -58,11 +58,11 @@ Status: pending. Dependencies: 164.1.
 
 **Implementation prompt**
 
-Draw a `surviveZone` on the floor in `app/src/game/phaser/` beside the existing enemy decoration: a thin ring of `radiusTiles` centred on each live enemy of the zone's archetype. Its opacity follows the charge fraction, and it switches to the lit colour while the clock runs double. It is a guide, not a hazard: draw it under enemies and projectiles, with no fill that could read as a damaging area. Under reduced motion it changes state without animation.
+Draw a `surviveZone` on the floor in `app/src/game/phaser/` beside the existing enemy decoration: a translucent greenish disk of `radiusTiles` centred on each live enemy of the zone's archetype, with a thin edge in the same green (DC-V59-24). Edge and fill grow with the charge fraction and are strongest when lit (fill at most about 0.25 opacity so bullets stay readable). Draw it on the floor under enemies and projectiles. Small "+" and hourglass icons (a pool of at most 10, Graphics shapes, visual randomness only) rise inside it and fade, faster when lit; while lit the player has a soft green glow under its sprite. Under reduced motion: the disk and a steady glow, no icons, no pulsing.
 
-Use colours from the existing decoration palette; plan V59's phase 166 adds the Orrery colours later.
+The green is `zoneGreen` in `app/src/game/phaser/fx/decor/palette.ts`.
 
-**Focused checks:** a failing test first that the renderer draws one ring per zone enemy at the authored radius and none without a zone, and that the lit state changes its colour. Run the changed renderer test file and `npx tsc -b`.
+**Focused checks:** a failing test first that the renderer fills one disk per zone enemy at the authored radius and draws none without a zone, that its opacity grows with the charge and peaks when lit, that the particle pool is bounded and fades, and that the player glow shows only when lit. Run the changed renderer test file and `npx tsc -b`.
 
 **Acceptance:** a zone is visible, follows its enemy, and shows its charge and lit state; an encounter without a zone draws nothing new.
 

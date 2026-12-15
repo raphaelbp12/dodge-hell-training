@@ -65,3 +65,12 @@ Status: pending. Dependencies: 167.1.
 12. Investigated only: the five older encounters' derived bounds rose because `liveShardBoundForEncounter` sums every non-primary archetype of the shared catalogue, which now includes Orrery's eight.
 14. Difficulties fingerprint is now per encounter (DC-V59-23): `difficulties.test.ts` problem function and cases reworked, `difficulties-fingerprint.json` holds one hash per encounter, `difficultiesVersion` back to 1, phase 165 and quality-gates text corrected; the six older blocks are identical to `origin/main`.
 13. Mutation findings: tests added for `validate-attack.ts`, `attempts.ts`, `encounter-data.ts:197`, `projectiles.ts:33` and `:70`, `authored.ts:428` and the HUD `x2`; judged equivalent: `projectile.ts:309`, `projectiles.ts:26` and `:53`.
+
+## Review round 2
+
+- A. `survive-zone.ts` added to the `simulation-main` shard in `stryker.config.mjs`; `mutation-shards.test.mjs` expects it.
+- B. `orrery.spec.ts` now compares the running game's arena shape with the `orrery-circle` entry of `arena.json` (kind, centre, radius 11.5).
+- C. New `validate-zone.test.ts` (phase spawn, sub-phase spawn, chain, cycle, no phases or unknown id, unreachable) and `authored-zone.test.ts` (no `surviveZone` key without a zone, Orrery's five fields); `bounds.ts:25` branch removed because it equalled `resolveShardLifetime` (equivalent mutant).
+- D. DC-V59-24 implemented: green disk, edge, rising icons (`survive-zone-particles.ts`), lit player glow, one-circle Lamp, `zoneGreen 0x6fd08c`; plan, phase 164 and phase 166 wording updated.
+- E. `orrery.spec.ts` passed 6 of 6 with `--repeat-each=3`; screenshots in `app/orrery-shots.local/` (temporary spec deleted).
+- D follow-up. The first shot showed no icons because the Playwright config forces `prefers-reduced-motion` (icons are off by design) and the first sizes were too faint; icons are now 0.35 tiles, alpha 0.9, lighter `zoneGlow 0xb7e7c5`, and the player glow reads at 0.42 centre opacity over 1 tile. Shots retaken with motion enabled, plus `inside-lit-zone-zoom.png`.
