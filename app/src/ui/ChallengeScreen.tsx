@@ -200,8 +200,6 @@ export function ChallengeScreen({
       displayName={encounterName(entry.encounterId)}
       drill={resolved.drill}
       onDrillChange={noop}
-      debugOpen={false}
-      onDebugOpenChange={noop}
       sessionTools={sessionTools}
       challenge={session}
     />

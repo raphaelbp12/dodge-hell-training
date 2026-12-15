@@ -171,6 +171,41 @@ export type Inspection = {
   };
 };
 
+type Scene = { session: { simulation: { debugSettings: unknown } } };
+type TrackedWindow = { trackedGames?: { scene: { scenes: Scene[] } }[] };
+
+/**
+ * The app has no debug panel (#108), so a spec that must outlive a fight gives the running scene god mode.
+ * Phaser keeps no game registry and is not a window global, so this test seam re-imports the Phaser module
+ * URL the served adapter imports (the same instance) and records each game as it boots.
+ * No app code reads it. Call it once per page load, before the first Start.
+ */
+export async function trackGames(page: Page) {
+  await page.evaluate(async () => {
+    const source = await (await fetch(new URL("src/game/phaser/encounter.ts", document.baseURI))).text();
+    const path = /\/[\w./-]*node_modules\/\.vite\/deps\/phaser\.js\?v=\w+/.exec(source)?.[0];
+    if (!path) throw new Error("Phaser module URL not found");
+    const phaser = (await import(/* @vite-ignore */ new URL(path, document.baseURI).href)).default;
+    const boot = phaser.Game.prototype.boot;
+    const games: NonNullable<TrackedWindow["trackedGames"]> = [];
+    (window as TrackedWindow).trackedGames = games;
+    phaser.Game.prototype.boot = function (this: (typeof games)[number]) {
+      games.push(this);
+      return boot.call(this);
+    };
+  });
+}
+
+/** Turns on god mode in the newest tracked game; needs `trackGames` first. */
+export async function enableGodMode(page: Page) {
+  await page.evaluate(async () => {
+    const debug = await import(/* @vite-ignore */ new URL("src/game/config/debug.ts", document.baseURI).href);
+    const games = (window as TrackedWindow).trackedGames!;
+    // Only the simulation's flag changes: `setDebugSettings` would swap in the debug configuration and drop the survive goal.
+    games.at(-1)!.scene.scenes[0].session.simulation.debugSettings = { ...debug.DEFAULT_DEBUG_SETTINGS, godMode: true };
+  });
+}
+
 export async function inspect(page: Page): Promise<Inspection> {
   return page.evaluate(async () => {
     const modulePath = new URL("src/game/phaser/encounter.ts", document.baseURI)

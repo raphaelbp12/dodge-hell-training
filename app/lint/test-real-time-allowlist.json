@@ -1,7 +1,6 @@
 {
   "tests/controls.spec.ts::captures only unmodified gameplay keys while focused and removes capture on close": "predates the rule (2026-12): free-running clock not yet justified; migrate to the paused clock or state why real time is required",
   "tests/controls.spec.ts::launches one Phaser canvas and cleans it up across repeated mounts": "predates the rule (2026-12): free-running clock not yet justified; migrate to the paused clock or state why real time is required",
-  "tests/controls.spec.ts::live enemy debug sliders, god mode and safe Retry work at ${width}px": "predates the rule (2026-12): free-running clock not yet justified; migrate to the paused clock or state why real time is required",
   "tests/controls.spec.ts::resize preserves zoom, movement speed, camera center and the simulation attack clock": "predates the rule (2026-12): free-running clock not yet justified; migrate to the paused clock or state why real time is required",
   "tests/controls.spec.ts::selected values are the scored defaults without opening Debug": "predates the rule (2026-12): free-running clock not yet justified; migrate to the paused clock or state why real time is required",
   "tests/controls.spec.ts::WASD uses world speed and camera stays centered at the arena edge through zoom": "predates the rule (2026-12): free-running clock not yet justified; migrate to the paused clock or state why real time is required",

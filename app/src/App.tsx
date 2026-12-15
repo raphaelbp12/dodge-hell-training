@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { EncounterHandle } from "./game/phaser/encounter";
 import {
-  DEBUG_TUNABLE_ENCOUNTER_ID,
   DEFAULT_ENCOUNTER_ID,
   ENCOUNTER_LIST,
   encounterConfigOf,
@@ -16,8 +15,7 @@ import { ChallengeScreen } from "./ui/ChallengeScreen";
 import { parseDrillFromLocation } from "./game/config/drill";
 import type { DrillSelection } from "./game/models";
 import { DiscordLink } from "./ui/DiscordLink";
-import { DEFAULT_DEBUG_SETTINGS, type DebugSettings } from "./game/config/debug";
-import { DebugPanel } from "./ui/DebugPanel";
+import { DEFAULT_DEBUG_SETTINGS } from "./game/config/debug";
 import { ControlsDialog } from "./ui/ControlsDialog";
 import { selectedRulesVersion } from "./ui/historyModel";
 import { EncounterScreen } from "./ui/EncounterScreen";
@@ -85,8 +83,6 @@ export default function App() {
     ENCOUNTER_LIST.find((entry) => entry.id === selectedEncounterId) ??
     ENCOUNTER_LIST[0];
   const selectedConfig = encounterConfigOf(selectedEncounterId);
-  // A replay holds no debug flags, so it shows no debug tools.
-  const isDebugTunable = selectedEncounterId === DEBUG_TUNABLE_ENCOUNTER_ID && replayFile === null;
   const [drill, setDrill] = useState<DrillSelection | null>(() =>
     parseDrillFromLocation(
       encounterConfigOf(selectedEncounterId),
@@ -99,11 +95,6 @@ export default function App() {
   const [homeControlsOpen, setHomeControlsOpen] = useState(false);
   const [muted, setMuted] = useState(false);
   const [music, setMusic] = useState(true);
-  const [debugOpen, setDebugOpen] = useState(false);
-  const [debugSettings, setDebugSettings] = useState<DebugSettings>(
-    DEFAULT_DEBUG_SETTINGS,
-  );
-  const debugButton = useRef<HTMLButtonElement>(null);
   const startButton = useRef<HTMLButtonElement>(null);
   const encounterHandle = useRef<EncounterHandle | null>(null);
   const [zoomStorage] = useState(
@@ -115,7 +106,7 @@ export default function App() {
     if (!launched) startButton.current?.focus();
   }, [launched]);
   const rulesVersion = selectedRulesVersion(selectedConfig, drill);
-  // The Mute checkbox and Debug button live in the Home header and, once an
+  // The Mute and Music checkboxes live in the Home header and, once an
   // attempt starts, in the session rail; one fragment keeps handlers identical.
   const audioControls = (
     <>
@@ -139,23 +130,6 @@ export default function App() {
       </label>
     </>
   );
-  const sessionTools = (
-    <>
-      {audioControls}
-      {isDebugTunable && (
-        <button
-          ref={debugButton}
-          type="button"
-          data-debug-tools
-          aria-expanded={debugOpen}
-          aria-controls="debug-tools"
-          onClick={() => setDebugOpen((open) => !open)}
-        >
-          Debug
-        </button>
-      )}
-    </>
-  );
   const watch = (file: ReplayFile) => {
     setFromReplays(screen === "replays");
     setSelectedEncounterId(file.encounterId);
@@ -164,7 +138,6 @@ export default function App() {
     setReplayFile(file);
     setReplayKey((key) => key + 1);
     setLaunched(true);
-    setDebugOpen(false);
   };
   const training = mode === "training";
   // A fight takes the whole window in either mode: no page header, no page scroll.
@@ -195,7 +168,7 @@ export default function App() {
               Controls
             </button>
             <DiscordLink />
-            {training ? sessionTools : audioControls}
+            {audioControls}
           </div>
         </header>
       )}
@@ -234,7 +207,7 @@ export default function App() {
               zoomStorage={zoomStorage}
               muted={muted}
               music={music}
-              debugSettings={debugSettings}
+              debugSettings={DEFAULT_DEBUG_SETTINGS}
               replayFile={replayFile}
               onHome={() => {
                 setLaunched(false);
@@ -251,9 +224,7 @@ export default function App() {
               displayName={selectedEncounter.displayName}
               drill={drill}
               onDrillChange={setDrill}
-              debugOpen={debugOpen}
-              onDebugOpenChange={setDebugOpen}
-              sessionTools={sessionTools}
+              sessionTools={audioControls}
             />
           ) : screen === "replays" ? (
             <ReplaysScreen
@@ -283,7 +254,6 @@ export default function App() {
                 onPreviewPhase={setPreviewPhase}
                 onStart={() => {
                   setLaunched(true);
-                  setDebugOpen(false);
                   setPreviewPhase(null);
                 }}
                 onOpenReplays={() => setScreen("replays")}
@@ -296,17 +266,6 @@ export default function App() {
             </>
           )}
         </div>
-        {isDebugTunable && debugOpen && (
-          <DebugPanel
-            settings={debugSettings}
-            onChange={setDebugSettings}
-            onClose={() => {
-              setDebugOpen(false);
-              debugButton.current?.focus();
-            }}
-            encounterHandle={encounterHandle}
-          />
-        )}
       </div>
       <MedalToast id={medals.toast} onDone={medals.dismiss} />
     </main>

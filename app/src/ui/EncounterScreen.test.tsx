@@ -85,8 +85,6 @@ function mount(overrides: Partial<Props> = {}) {
     displayName: "Killer Bee Queen",
     drill: null,
     onDrillChange: vi.fn(),
-    debugOpen: false,
-    onDebugOpenChange: vi.fn(),
     sessionTools: <span>tools</span>,
     ...overrides,
   };
