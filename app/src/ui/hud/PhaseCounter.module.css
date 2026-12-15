@@ -77,8 +77,12 @@
     animation: none;
   }
 }
-/* A narrow playfield has no free corner beside the centred bar: the counter moves under it. */
-@media (max-width: 1180px) {
+/*
+ * A narrow playfield has no free corner beside the centred bar: the counter moves under it. The query reads the
+ * playfield, not the window, because the rail takes 264 px of a wide window. At 1060 px the corner is
+ * (1060 - 620) / 2 - 24 = 196 px wide, room for the caption's about 180 px.
+ */
+@container (max-width: 1060px) {
   .counter {
     top: 86px;
     width: min(280px, calc(100% - 28px));

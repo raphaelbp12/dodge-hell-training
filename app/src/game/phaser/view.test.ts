@@ -22,6 +22,7 @@ test("phaseViewOf follows the primary enemy's phase and the active drill", () =>
     phaseEndsAtFraction: 0.6,
     phaseTimedSeconds: null,
     phaseClockSeconds: null,
+    surviveClockMultiplier: 1,
     subPhaseId: null,
   });
 });
@@ -41,6 +42,7 @@ test("phaseViewOf reports phase 1 when the primary enemy is absent", () => {
     phaseEndsAtFraction: null,
     phaseTimedSeconds: null,
     phaseClockSeconds: null,
+    surviveClockMultiplier: 1,
     subPhaseId: null,
   });
 });

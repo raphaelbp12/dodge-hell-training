@@ -232,6 +232,7 @@ const runningView: EncounterView = {
   phaseEndsAtFraction: null,
   phaseTimedSeconds: null,
   phaseClockSeconds: null,
+  surviveClockMultiplier: 1,
   subPhaseId: null,
   conditions: [],
 };

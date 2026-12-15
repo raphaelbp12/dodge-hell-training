@@ -191,6 +191,8 @@ kbd {
   min-width: 0;
   min-height: 320px;
   overflow: hidden;
+  /* The phase counter places itself by the playfield's width, which the rail beside it narrows. */
+  container-type: inline-size;
 }
 .arena {
   position: absolute;

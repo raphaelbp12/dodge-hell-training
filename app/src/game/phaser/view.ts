@@ -3,6 +3,7 @@ import { phaseLabel } from "../config/drill";
 import { clampUnit } from "../math";
 import type { DrillSelection } from "../models";
 import { currentPhaseOf } from "../simulation/phases";
+import { surviveClockStepTicks } from "../simulation/survive-zone";
 import type { SimulationState } from "../simulation/simulation";
 
 /** The live panel's phase fields, pure and importable without Phaser. */
@@ -19,8 +20,13 @@ export type PhaseView = Readonly<{
   phaseEndsAtFraction: number | null;
   /** Authored seconds for a timed phase, or null. */
   phaseTimedSeconds: number | null;
-  /** DC-V59-26: authored survive-clock seconds for a phase that ends on the clock, or null. */
+  /**
+   * DC-V59-26: authored survive-clock seconds for a phase that ends on the clock, or null. Also null for a final
+   * phase whose clock exit ends nothing: no drill to loop and no survive goal (Training).
+   */
   phaseClockSeconds: number | null;
+  /** The ticks the survive clock adds per step: the zone's multiplier while lit and a goal exists, else 1. */
+  surviveClockMultiplier: number;
   subPhaseId: string | null;
 }>;
 
@@ -87,7 +93,11 @@ export function phaseViewOf(state: SimulationState): PhaseView {
         ? null
         : nextPhase.enterAtHpFraction,
     phaseTimedSeconds: phase.exitAfterSeconds,
-    phaseClockSeconds: phase.exitAfterClockSeconds ?? null,
+    phaseClockSeconds:
+      !nextPhase && state.drill === null && state.config.surviveSeconds === undefined
+        ? null
+        : (phase.exitAfterClockSeconds ?? null),
+    surviveClockMultiplier: surviveClockStepTicks(state.config, state.surviveZoneChargeSteps),
     subPhaseId: primary
       ? (phase.subPhases?.[primary.subPhaseIndex]?.id ?? null)
       : null,
