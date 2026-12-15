@@ -23,7 +23,8 @@ import {
   setDebugSettings,
 } from "../simulation/simulation";
 import { ReplayPlayback } from "../replay/playback";
-import { ReplayRecorder, type ReplayFile } from "../replay/replay";
+import { ReplayRecorder, replaySetupOf, type ReplayFile } from "../replay/replay";
+import type { PlaylistEntry } from "../config/playlists";
 import { arbitrarySeed } from "../simulation/random";
 import {
   DEFAULT_DEBUG_SETTINGS,
@@ -88,6 +89,7 @@ export class SessionController {
   private nextSeed: () => number;
   /** Drill mode (step 22.5): a single phase to start in and optionally loop. */
   private drillOptions: CreateSimulationOptions;
+  private readonly challengeEntry: PlaylistEntry | undefined;
 
   constructor(
     nextSeed: () => number = arbitrarySeed,
@@ -95,11 +97,15 @@ export class SessionController {
     config: EncounterConfig = ENCOUNTER_CONFIG,
     /** Plays this file back: its encounter and seed replace the other arguments (D-46-4). */
     replay?: ReplayFile,
+    /** A Challenge fight: the entry `config` and the drill were resolved from, which its recording names. */
+    challengeEntry?: PlaylistEntry,
   ) {
     this.nextSeed = replay ? () => replay.seed : nextSeed;
     this.drillOptions = drillOptions;
-    this.config = replay ? ENCOUNTER_CONFIGS[replay.encounterId] : config;
-    this.playback = replay ? new ReplayPlayback(replay) : null;
+    this.challengeEntry = challengeEntry;
+    const setup = replay && replaySetupOf(replay);
+    this.config = setup ? setup.config : config;
+    this.playback = replay ? new ReplayPlayback(replay, setup) : null;
     this.isReplay = replay !== undefined;
     this.countdownRoundingToleranceSeconds =
       this.config.session.startCountdownSeconds * Number.EPSILON * 32;
@@ -273,15 +279,19 @@ export class SessionController {
 
   /**
    * A drill or a config outside the shipped encounters cannot be replayed from
-   * a seed and the file's fields alone, so it records nothing.
+   * a seed and the file's fields alone, so it records nothing. A Challenge
+   * fight is the exception: its entry names the difficulty and the drill.
    */
   private buildRecording(): ReplayFile | null {
-    const encounterId = Object.keys(ENCOUNTER_CONFIGS).find(
-      (id) => ENCOUNTER_CONFIGS[id] === this.config,
-    );
+    const entry = this.challengeEntry;
+    const encounterId =
+      entry?.encounterId ??
+      Object.keys(ENCOUNTER_CONFIGS).find(
+        (id) => ENCOUNTER_CONFIGS[id] === this.config,
+      );
     const { drill, startPhaseIndex } = this.drillOptions;
-    if (encounterId === undefined || drill || startPhaseIndex !== undefined)
-      return null;
+    if (encounterId === undefined) return null;
+    if (!entry && (drill || startPhaseIndex !== undefined)) return null;
     // A replay ignores debug flags, so a debug attempt cannot be reproduced.
     if (this.simulation.rulesVersion === DEBUG_RULES_VERSION) return null;
     return {
@@ -293,6 +303,14 @@ export class SessionController {
       durationSteps: this.simulation.ticksElapsed,
       hitsTaken: this.simulation.hitsTaken,
       outcome: this.simulation.phase === "cleared" ? "cleared" : "death",
+      ...(entry && {
+        challenge: {
+          difficulty: entry.difficulty,
+          ...(entry.drillPhaseIndices && {
+            drillPhaseIndices: entry.drillPhaseIndices,
+          }),
+        },
+      }),
       inputs: this.recorder.inputs.slice(),
     };
   }

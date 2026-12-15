@@ -1,9 +1,11 @@
 import { IDBFactory } from "fake-indexeddb";
 import { describe, expect, it } from "vitest";
 import { ENCOUNTER_CONFIGS } from "../game/config/encounter";
-import type { ReplayFile } from "../game/replay/replay";
+import type { ChallengeReplayFile, ReplayFile } from "../game/replay/replay";
 import {
+  isBetterChallengeRun,
   isBetterRun,
+  replayFactsOf,
   REPLAY_DB_NAME,
   REPLAY_NAME_MAX_LENGTH,
   ReplayLibrary,
@@ -52,6 +54,97 @@ function library(factory = new IDBFactory(), start = 0) {
     () => `id${++ids}`,
   );
 }
+
+function run(fights: ReplayFile[], extra: Record<string, unknown> = {}): ChallengeReplayFile {
+  return { formatVersion: 2, playlistId: "easy", rulesVersion: "p1", fights, ...extra };
+}
+const cleared = (extra: Record<string, unknown> = {}) => file({ outcome: "cleared", ...extra });
+const death = (extra: Record<string, unknown> = {}) => file({ outcome: "death", ...extra });
+
+describe("replayFactsOf", () => {
+  it("reads a fight's own facts, with an unknown outcome as null", () => {
+    expect(replayFactsOf(file({ outcome: "junk" }))).toEqual({
+      encounterId: ENCOUNTER,
+      rulesVersion: "v1",
+      seed: 7,
+      durationSteps: 100,
+      fixedStepSeconds: 0.01,
+      hitsTaken: 2,
+      outcome: null,
+    });
+  });
+
+  it("totals a run's time and hits and describes its last fight", () => {
+    const facts = replayFactsOf(
+      run([
+        cleared({ seed: 1, hitsTaken: 1 }),
+        cleared({ seed: 2, fixedStepSeconds: 0.02, durationSteps: 50, hitsTaken: 0 }),
+        death({ encounterId: "last", seed: 3, durationSteps: 30, hitsTaken: 4 }),
+      ]),
+    );
+    expect(facts).toEqual({
+      encounterId: "last",
+      rulesVersion: "p1",
+      seed: 1,
+      // 1 s + 1 s + 0.3 s, in the first fight's 0.01 s steps.
+      durationSteps: 230,
+      fixedStepSeconds: 0.01,
+      hitsTaken: 5,
+      outcome: "death",
+      run: { playlistId: "easy", fightsCleared: 2, lastFightSteps: 30 },
+    });
+  });
+});
+
+describe("isBetterChallengeRun", () => {
+  const offer = (fights: ReplayFile[], extra?: Record<string, unknown>) => replayFactsOf(run(fights, extra));
+  const best = (fights: ReplayFile[], extra?: Record<string, unknown>): ReplayEntry => ({
+    ...entry({ id: "challenge:easy", kind: "challenge" }),
+    ...offer(fights, extra),
+  });
+
+  it("accepts a first run, a run over an entry that is not a run, and a run on other rules", () => {
+    expect(isBetterChallengeRun(offer([death()]), undefined)).toBe(true);
+    expect(isBetterChallengeRun(offer([death()]), entry())).toBe(true);
+    expect(
+      isBetterChallengeRun(offer([death()]), best([cleared(), cleared()], { rulesVersion: "p0" })),
+    ).toBe(true);
+  });
+
+  it("never accepts a single fight", () => {
+    expect(isBetterChallengeRun(replayFactsOf(cleared()), undefined)).toBe(false);
+  });
+
+  it("ranks more fights cleared first, in both directions", () => {
+    const short = [death({ hitsTaken: 0, durationSteps: 999 })];
+    const long = [cleared(), death({ hitsTaken: 9, durationSteps: 1 })];
+    expect(isBetterChallengeRun(offer(long), best(short))).toBe(true);
+    expect(isBetterChallengeRun(offer(short), best(long))).toBe(false);
+  });
+
+  it("then prefers fewer hits in total", () => {
+    const clean = [cleared({ hitsTaken: 1 }), death({ hitsTaken: 1, durationSteps: 1 })];
+    const messy = [cleared({ hitsTaken: 2 }), death({ hitsTaken: 1, durationSteps: 500 })];
+    expect(isBetterChallengeRun(offer(clean), best(messy))).toBe(true);
+    expect(isBetterChallengeRun(offer(messy), best(clean))).toBe(false);
+  });
+
+  it("then prefers the longer last fight of a failed run, whatever the totals", () => {
+    const stored = best([cleared({ durationSteps: 500 }), death()]);
+    // A longer run in total with the longer last fight wins; a shorter one with the shorter last fight loses.
+    expect(isBetterChallengeRun(offer([cleared({ durationSteps: 900 }), death({ durationSteps: 101 })]), stored)).toBe(true);
+    expect(isBetterChallengeRun(offer([cleared({ durationSteps: 10 }), death({ durationSteps: 99 })]), stored)).toBe(false);
+    expect(isBetterChallengeRun(offer([cleared({ durationSteps: 500 }), death()]), stored)).toBe(false);
+  });
+
+  it("then prefers the shorter total of a completed run, whatever the last fight", () => {
+    const stored = best([cleared(), cleared()]);
+    // A shorter run in total with the shorter last fight wins; a longer one with the longer last fight loses.
+    expect(isBetterChallengeRun(offer([cleared({ durationSteps: 120 }), cleared({ durationSteps: 50 })]), stored)).toBe(true);
+    expect(isBetterChallengeRun(offer([cleared({ durationSteps: 60 }), cleared({ durationSteps: 150 })]), stored)).toBe(false);
+    expect(isBetterChallengeRun(offer([cleared(), cleared()]), stored)).toBe(false);
+  });
+});
 
 describe("isBetterRun", () => {
   it("accepts a first run and a run on newer rules", () => {
@@ -139,7 +232,36 @@ describe("ReplayLibrary", () => {
     expect(list.map((e) => e.id).sort()).toEqual(
       ["best:other", `best:${ENCOUNTER}`, "saved:id1"].sort(),
     );
-    expect((await lib.load(`best:${ENCOUNTER}`))?.durationSteps).toBe(200);
+    expect(((await lib.load(`best:${ENCOUNTER}`)) as ReplayFile | null)?.durationSteps).toBe(200);
+  });
+
+  it("offerBest keeps one best run per playlist, beside the Training bests", async () => {
+    const lib = library();
+    await lib.offerBest(death(), "training");
+    const first = await lib.offerBest(run([death()]), "Easy");
+    expect(first).toMatchObject({
+      id: "challenge:easy",
+      kind: "challenge",
+      name: "Easy",
+      run: { playlistId: "easy", fightsCleared: 0, lastFightSteps: 100 },
+    });
+    expect(await lib.offerBest(run([death()]), "tie")).toBeNull();
+    const better = run([cleared(), death()]);
+    expect((await lib.offerBest(better, "better"))?.name).toBe("better");
+    await lib.offerBest(run([death()], { playlistId: "hard" }), "Hard");
+    expect((await lib.list()).map((e) => e.id).sort()).toEqual(
+      [`best:${ENCOUNTER}`, "challenge:easy", "challenge:hard"].sort(),
+    );
+    expect(await lib.load("challenge:easy")).toEqual(better);
+  });
+
+  it("saves and loads a run like a fight, and reads a run with a broken fight as missing", async () => {
+    const lib = library();
+    const saved = await lib.save(run([cleared(), death()]), "mine");
+    expect(saved).toMatchObject({ id: "saved:id1", kind: "saved", name: "mine", run: { fightsCleared: 1 } });
+    expect(await lib.load("saved:id1")).toEqual(run([cleared(), death()]));
+    await lib.save(run([file({ hitsTaken: -1 })]), "broken");
+    expect(await lib.load("saved:id2")).toBeNull();
   });
 
   it("rename trims, truncates, validates and ignores unknown ids", async () => {

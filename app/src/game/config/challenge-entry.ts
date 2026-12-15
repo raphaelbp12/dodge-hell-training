@@ -1,9 +1,9 @@
 import type { DrillSelection } from "../models";
 import { DIFFICULTIES, difficultySpecOf, type Difficulty } from "./difficulties";
 import { applyDifficulty } from "./difficulty-transform";
-import { normalizeDrillSelection } from "./drill";
+import { drillRulesVersion, normalizeDrillSelection } from "./drill";
 import { encounterConfigOf, primaryArchetype, type EncounterConfig } from "./encounter";
-import type { PlaylistEntry } from "./playlists";
+import type { Playlist, PlaylistEntry } from "./playlists";
 
 /** What a session needs to run one playlist entry. */
 export type ChallengeEntryConfig = Readonly<{
@@ -45,4 +45,17 @@ export function resolveChallengeEntry(entry: PlaylistEntry): ChallengeEntryConfi
       )
     : null;
   return { config, drill };
+}
+
+/**
+ * Every entry's encounter and attempt identity, in order. Two runs of a playlist compare as better
+ * or worse only on the same value: any change to a fight makes the stored best run unplayable.
+ */
+export function playlistRulesVersion(playlist: Playlist): string {
+  return playlist.entries
+    .map((entry) => {
+      const { config, drill } = resolveChallengeEntry(entry);
+      return `${entry.encounterId}:${drillRulesVersion(config.rulesVersion, drill)}`;
+    })
+    .join("|");
 }

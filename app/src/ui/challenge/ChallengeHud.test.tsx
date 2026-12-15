@@ -8,6 +8,7 @@ import { challengeGoalOf, healthGoalProgress } from "./goal";
 const noop = () => undefined;
 const session = (overrides: Partial<ChallengeSession> = {}): ChallengeSession => ({
   entryLine: "Fight 2 of 4, Easy",
+  entry: { encounterId: "loom", difficulty: "easy" },
   goal: challengeGoalOf({ encounterId: "loom", difficulty: "easy" }),
   next: null,
   runStatus: "playing",

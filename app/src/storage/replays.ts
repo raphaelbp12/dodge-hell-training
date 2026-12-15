@@ -1,5 +1,9 @@
-import type { ReplayFile } from "../game/replay/replay";
-import { validateReplayFile } from "../game/replay/replay";
+import {
+  isChallengeReplay,
+  validateAnyReplayFile,
+  type AnyReplayFile,
+  type ReplayFile,
+} from "../game/replay/replay";
 
 export const REPLAY_DB_NAME = "dodge-hell-training.replays";
 export const REPLAY_DB_VERSION = 1;
@@ -12,26 +16,98 @@ const CHANGE_WARNING = "Replay library could not be updated.";
 
 type Outcome = "death" | "cleared" | null;
 
-export type ReplayEntry = Readonly<{
-  /** `best:<encounterId>` for a best run, `saved:<unique id>` for a saved one. */
-  id: string;
-  kind: "best" | "saved";
-  /** User-facing name; the caller supplies it. */
-  name: string;
-  savedAtIso: string;
+/** What a list shows of a recording without loading its inputs. */
+export type ReplayFacts = Readonly<{
+  /** For a Challenge run, the encounter of the fight it ended in. */
   encounterId: string;
   rulesVersion: string;
   seed: number;
   durationSteps: number;
   fixedStepSeconds: number;
   hitsTaken: number;
-  /** null for a file recorded before the field existed. */
+  /** null for a file recorded before the field existed. For a Challenge run, how its last fight ended. */
   outcome: Outcome;
+  /** Set for a whole Challenge run; the duration and the hits above are then the run's totals. */
+  run?: Readonly<{
+    playlistId: string;
+    fightsCleared: number;
+    lastFightSteps: number;
+  }>;
 }>;
+
+export type ReplayEntry = ReplayFacts &
+  Readonly<{
+    /**
+     * `best:<encounterId>` for a Training best run, `challenge:<playlistId>` for a
+     * Challenge best run, `saved:<unique id>` for a saved one.
+     */
+    id: string;
+    kind: "best" | "challenge" | "saved";
+    /** User-facing name; the caller supplies it. */
+    name: string;
+    savedAtIso: string;
+  }>;
 
 function outcomeOf(file: ReplayFile): Outcome {
   const { outcome } = file;
   return outcome === "death" || outcome === "cleared" ? outcome : null;
+}
+
+export function replayFactsOf(file: AnyReplayFile): ReplayFacts {
+  if (!isChallengeReplay(file))
+    return {
+      encounterId: file.encounterId,
+      rulesVersion: file.rulesVersion,
+      seed: file.seed,
+      durationSteps: file.durationSteps,
+      fixedStepSeconds: file.fixedStepSeconds,
+      hitsTaken: file.hitsTaken,
+      outcome: outcomeOf(file),
+    };
+  const { fights } = file;
+  const first = fights[0];
+  const last = fights[fights.length - 1];
+  const seconds = fights.reduce(
+    (sum, fight) => sum + fight.durationSteps * fight.fixedStepSeconds,
+    0,
+  );
+  return {
+    encounterId: last.encounterId,
+    rulesVersion: file.rulesVersion,
+    seed: first.seed,
+    // Fights may differ in step length, so the total is restated in the first fight's steps.
+    durationSteps: Math.round(seconds / first.fixedStepSeconds),
+    fixedStepSeconds: first.fixedStepSeconds,
+    hitsTaken: fights.reduce((sum, fight) => sum + fight.hitsTaken, 0),
+    outcome: outcomeOf(last),
+    run: {
+      playlistId: file.playlistId,
+      fightsCleared: fights.filter((fight) => fight.outcome === "cleared").length,
+      lastFightSteps: last.durationSteps,
+    },
+  };
+}
+
+/**
+ * Whether a Challenge run should replace the stored best run of its playlist:
+ * more fights cleared, then fewer hits, then the shorter time for a completed
+ * run and the longer last fight for one that ended in a death.
+ */
+export function isBetterChallengeRun(
+  candidate: ReplayFacts,
+  best: ReplayEntry | undefined,
+): boolean {
+  const run = candidate.run;
+  if (!run) return false;
+  // A best run on other rules cannot be played back, so the fresh run replaces it.
+  if (!best?.run || best.rulesVersion !== candidate.rulesVersion) return true;
+  if (run.fightsCleared !== best.run.fightsCleared)
+    return run.fightsCleared > best.run.fightsCleared;
+  if (candidate.hitsTaken !== best.hitsTaken)
+    return candidate.hitsTaken < best.hitsTaken;
+  return candidate.outcome === "cleared"
+    ? candidate.durationSteps < best.durationSteps
+    : run.lastFightSteps > best.run.lastFightSteps;
 }
 
 /** Whether `candidate` should replace the stored best run of its encounter. */
@@ -100,20 +176,20 @@ export class ReplayLibrary {
     });
   }
 
-  async load(id: string): Promise<ReplayFile | null> {
+  async load(id: string): Promise<AnyReplayFile | null> {
     return this.run(null, CHANGE_WARNING, async (db) => {
       const value: unknown = await request(
         db.transaction(FILES).objectStore(FILES).get(id),
       );
       try {
-        return validateReplayFile(value);
+        return validateAnyReplayFile(value);
       } catch {
         return null;
       }
     });
   }
 
-  async save(file: ReplayFile, name: string): Promise<ReplayEntry | null> {
+  async save(file: AnyReplayFile, name: string): Promise<ReplayEntry | null> {
     const clean = cleanName(name);
     return this.run(null, SAVE_WARNING, async (db) => {
       const tx = db.transaction([ENTRIES, FILES], "readwrite");
@@ -123,9 +199,11 @@ export class ReplayLibrary {
     });
   }
 
-  async offerBest(file: ReplayFile, name: string): Promise<ReplayEntry | null> {
+  /** Stores `file` when it beats the best run of its encounter, or of its playlist for a Challenge run. */
+  async offerBest(file: AnyReplayFile, name: string): Promise<ReplayEntry | null> {
     const clean = cleanName(name);
-    const id = `best:${file.encounterId}`;
+    const run = isChallengeReplay(file);
+    const id = run ? `challenge:${file.playlistId}` : `best:${file.encounterId}`;
     return this.run(null, SAVE_WARNING, async (db) => {
       // One readwrite transaction: overlapping offers run one after the other,
       // so each compares against the latest stored best.
@@ -135,8 +213,11 @@ export class ReplayLibrary {
       const best = await request<ReplayEntry | undefined>(
         tx.objectStore(ENTRIES).get(id),
       );
-      const entry = isBetterRun(file, best)
-        ? this.write(tx, file, clean, id, "best")
+      const better = run
+        ? isBetterChallengeRun(replayFactsOf(file), best)
+        : isBetterRun(file, best);
+      const entry = better
+        ? this.write(tx, file, clean, id, run ? "challenge" : "best")
         : null;
       await done;
       return entry;
@@ -166,7 +247,7 @@ export class ReplayLibrary {
   /** Puts entry and file into `tx` so neither exists alone; aborts `tx` if a put throws. */
   private write(
     tx: IDBTransaction,
-    file: ReplayFile,
+    file: AnyReplayFile,
     name: string,
     id: string,
     kind: ReplayEntry["kind"],
@@ -176,13 +257,7 @@ export class ReplayLibrary {
       kind,
       name,
       savedAtIso: this.now().toISOString(),
-      encounterId: file.encounterId,
-      rulesVersion: file.rulesVersion,
-      seed: file.seed,
-      durationSteps: file.durationSteps,
-      fixedStepSeconds: file.fixedStepSeconds,
-      hitsTaken: file.hitsTaken,
-      outcome: outcomeOf(file),
+      ...replayFactsOf(file),
     };
     try {
       tx.objectStore(ENTRIES).put(entry);

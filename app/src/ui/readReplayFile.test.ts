@@ -36,3 +36,8 @@ test("reports the validator's message for JSON that is not a replay", async () =
     error: expect.stringContaining("Unknown encounter: no-such-boss"),
   });
 });
+
+test("accepts a Challenge run file", async () => {
+  const run = { formatVersion: 2, playlistId: "easy", rulesVersion: "rules-test", fights: [valid, { ...valid, seed: 8 }] };
+  expect(await readReplayFile(fileOf(JSON.stringify(run)))).toEqual({ replay: run });
+});

@@ -210,6 +210,7 @@ test("the Discord card follows the actions and precedes the history, on a Traini
     panel: {
       challenge: {
         entryLine: "Fight 1 of 6, Easy",
+        entry: { encounterId: "loom", difficulty: "easy" },
         goal: { title: "Survive 30 s", hint: "Stay alive", detail: null, surviveSeconds: 30, health: null },
         next: null,
         runStatus: "failed",

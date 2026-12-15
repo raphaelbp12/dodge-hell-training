@@ -2,10 +2,10 @@ import { describe, expect, test } from "vitest";
 import { advanceSimulation, createSimulation } from "../simulation/simulation";
 import { IDLE_INPUT, STEP_SECONDS } from "../simulation/test-support";
 import { DIFFICULTIES, DIFFICULTY_IDS, difficultySpecOf, isDefeatEncounter } from "./difficulties";
-import { challengeRulesVersion, resolveChallengeEntry } from "./challenge-entry";
+import { challengeRulesVersion, playlistRulesVersion, resolveChallengeEntry } from "./challenge-entry";
 import { drillRulesVersion } from "./drill";
 import { ENCOUNTER_CONFIGS, encounterConfigOf, primaryArchetype } from "./encounter";
-import { PLAYLISTS } from "./playlists";
+import { PLAYLISTS, type Playlist } from "./playlists";
 
 const SEED = 20261212;
 const survive = { encounterId: "loom", difficulty: "hard" } as const;
@@ -96,6 +96,26 @@ describe("resolveChallengeEntry", () => {
       for (const difficulty of DIFFICULTY_IDS)
         versions.add(resolveChallengeEntry({ encounterId: id, difficulty }).config.rulesVersion);
     expect(versions.size).toBe(Object.keys(DIFFICULTIES.encounters).length * DIFFICULTY_IDS.length);
+  });
+});
+
+describe("playlistRulesVersion", () => {
+  test("joins each entry's encounter and the version its attempt runs on, in order", () => {
+    const { config, drill } = resolveChallengeEntry(queen);
+    const queenVersion = createSimulation(config, SEED, { drill }).rulesVersion;
+    const loomVersion = resolveChallengeEntry(survive).config.rulesVersion;
+    expect(playlistRulesVersion({ id: "p", displayName: "P", entries: [queen, survive] })).toBe(
+      `killer-bee-queen:${queenVersion}|loom:${loomVersion}`,
+    );
+  });
+
+  test("changes with the order, the difficulty and the drill of any entry", () => {
+    const of = (entries: Playlist["entries"]) => playlistRulesVersion({ id: "p", displayName: "P", entries });
+    const base = of([queen, survive]);
+    expect(of([survive, queen])).not.toBe(base);
+    expect(of([queen, { ...survive, difficulty: "easy" }])).not.toBe(base);
+    expect(of([{ ...queen, drillPhaseIndices: [1] }, survive])).not.toBe(base);
+    expect(of([queen])).not.toBe(base);
   });
 });
 

@@ -7,6 +7,7 @@ import { RunOutcome } from "./RunOutcome";
 
 const session = (overrides: Partial<ChallengeSession> = {}): ChallengeSession => ({
   entryLine: "Fight 2 of 4, Easy",
+  entry: { encounterId: "loom", difficulty: "easy" },
   goal: challengeGoalOf({ encounterId: "loom", difficulty: "easy" }),
   next: { name: "Miasma", goal: "Survive 30 s" },
   runStatus: "entry-cleared",

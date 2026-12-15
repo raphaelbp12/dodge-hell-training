@@ -2,12 +2,14 @@ import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from "vitest";
-import { resolveChallengeEntry } from "../game/config/challenge-entry";
+import { playlistRulesVersion, resolveChallengeEntry } from "../game/config/challenge-entry";
 import { encounterConfigOf } from "../game/config/encounter";
 import { ENCOUNTER_CONFIG } from "../game/config/encounter/build";
 import { PLAYLISTS } from "../game/config/playlists";
 import { createEncounter, type EncounterHandle, type EncounterView } from "../game/phaser/encounter";
 import { createPhasePreview } from "../game/phaser/phase-preview";
+import type { ReplayFile } from "../game/replay/replay";
+import type { ReplayLibrary } from "../storage/replays";
 import { AttemptHistory, HISTORY_STORAGE_KEY } from "../storage/attempts";
 import { ChallengeBestStore, CHALLENGE_STORAGE_KEY } from "../storage/challenge";
 import { encounterView } from "../test/encounter-view";
@@ -494,4 +496,99 @@ test("leaving to the playlist screen abandons the run and stores nothing about i
   expect(screen.getByRole("button", { name: "Start run" })).toBeVisible();
   expect(handle.destroy).toHaveBeenCalled();
   expect(storage.has(CHALLENGE_STORAGE_KEY)).toBe(false);
+});
+
+/** A fight's recording, told apart by its seed. */
+const recording = (seed: number): ReplayFile => ({
+  formatVersion: 1,
+  rulesVersion: "x",
+  encounterId: "loom",
+  seed,
+  fixedStepSeconds: 0.5,
+  durationSteps: 20,
+  hitsTaken: 1,
+  inputs: [],
+  outcome: "death",
+});
+const finishRecorded = (outcome: "cleared" | "death", rec: ReplayFile | undefined) =>
+  act(() =>
+    options.onResult!(
+      { attemptId: created.length, rulesVersion: "x", elapsedSeconds: 12, hitsTaken: 1, outcome },
+      rec as never,
+    ),
+  );
+const libraryDouble = () => {
+  const offerBest = vi.fn();
+  return { offerBest, library: { offerBest } as unknown as ReplayLibrary };
+};
+const clearNext = async (user: ReturnType<typeof userEvent.setup>, rec: ReplayFile | undefined) => {
+  publish(survivedView());
+  finishRecorded("cleared", rec);
+  publish(endedView("cleared"));
+  await user.click(screen.getByRole("button", { name: "Next" }));
+};
+
+test("a run that ends in a death offers its recorded fights, in order, as the difficulty's run", async () => {
+  const user = userEvent.setup();
+  const { offerBest, library } = libraryDouble();
+  mount({ library });
+  await startRunOf(user, "Normal");
+  await clearNext(user, recording(1));
+  await clearNext(user, recording(2));
+  publish(survivedView());
+  expect(offerBest).not.toHaveBeenCalled();
+  finishRecorded("death", recording(3));
+  expect(offerBest).toHaveBeenCalledTimes(1);
+  const normal = playlist("normal");
+  expect(offerBest).toHaveBeenCalledWith(
+    {
+      formatVersion: 2,
+      playlistId: "normal",
+      rulesVersion: playlistRulesVersion(normal),
+      fights: [recording(1), recording(2), recording(3)],
+    },
+    normal.displayName,
+  );
+});
+
+test("a completed run offers every fight's recording", async () => {
+  const user = userEvent.setup();
+  const { offerBest, library } = libraryDouble();
+  mount({ library });
+  await startRunOf(user, "Easy");
+  const count = playlist("easy").entries.length;
+  for (let i = 1; i < count; i += 1) await clearNext(user, recording(i));
+  publish(survivedView());
+  finishRecorded("cleared", recording(count));
+  expect(offerBest).toHaveBeenCalledTimes(1);
+  const [file, name] = offerBest.mock.calls[0];
+  expect(file).toMatchObject({ formatVersion: 2, playlistId: "easy" });
+  expect(file.fights.map((fight: ReplayFile) => fight.seed)).toEqual(Array.from({ length: count }, (_, i) => i + 1));
+  expect(name).toBe(playlist("easy").displayName);
+});
+
+test("a run with an unrecorded fight offers nothing", async () => {
+  const user = userEvent.setup();
+  const { offerBest, library } = libraryDouble();
+  mount({ library });
+  await startRunOf(user, "Normal");
+  await clearNext(user, undefined);
+  publish(survivedView());
+  finishRecorded("death", recording(2));
+  expect(offerBest).not.toHaveBeenCalled();
+});
+
+test("a new run after a finished one collects from empty", async () => {
+  const user = userEvent.setup();
+  const { offerBest, library } = libraryDouble();
+  mount({ library });
+  await startRunOf(user, "Normal");
+  publish(survivedView());
+  finishRecorded("death", recording(1));
+  publish(endedView("death"));
+  await user.click(screen.getByRole("button", { name: "New run" }));
+  publish(survivedView());
+  finishRecorded("death", recording(9));
+  expect(offerBest).toHaveBeenCalledTimes(2);
+  expect(offerBest.mock.calls[1][0].fights).toEqual([recording(9)]);
 });

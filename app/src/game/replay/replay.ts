@@ -1,4 +1,7 @@
-import { ENCOUNTER_CONFIGS } from "../config/encounter";
+import { resolveChallengeEntry, type ChallengeEntryConfig } from "../config/challenge-entry";
+import { DIFFICULTY_IDS, isDefeatEncounter, type Difficulty } from "../config/difficulties";
+import { normalizeDrillSelection } from "../config/drill";
+import { ENCOUNTER_CONFIGS, primaryArchetype } from "../config/encounter";
 import type { SimulationInput } from "../models";
 
 /** The replay file (plan V46, D-46-5): minimal, versioned so it can grow. */
@@ -13,8 +16,35 @@ export type ReplayFile = Readonly<{
   hitsTaken: number;
   /** How the recorded attempt ended; absent in files written before it existed. */
   outcome?: "death" | "cleared";
+  /** A Challenge fight: the playlist entry's difficulty and one-shot drill. Absent for a Training attempt. */
+  challenge?: Readonly<{
+    difficulty: Difficulty;
+    drillPhaseIndices?: readonly number[];
+  }>;
   inputs: readonly ReplayInput[];
 }>;
+
+/** A whole Challenge run: its fights in the order played (docs/replays.md). */
+export type ChallengeReplayFile = Readonly<{
+  formatVersion: 2;
+  playlistId: string;
+  /** `playlistRulesVersion` of the playlist when the run was played. */
+  rulesVersion: string;
+  fights: readonly ReplayFile[];
+}>;
+
+export type AnyReplayFile = ReplayFile | ChallengeReplayFile;
+
+export const isChallengeReplay = (
+  file: AnyReplayFile,
+): file is ChallengeReplayFile => file.formatVersion === 2;
+
+/** The configuration and drill a recording was played on. */
+export function replaySetupOf(file: ReplayFile): ChallengeEntryConfig {
+  return file.challenge
+    ? resolveChallengeEntry({ encounterId: file.encounterId, ...file.challenge })
+    : { config: ENCOUNTER_CONFIGS[file.encounterId], drill: null };
+}
 
 export type ReplayInput = Readonly<{
   /** Fixed-step index where this input starts. */
@@ -122,6 +152,52 @@ function validateInput(value: unknown, path: string): SimulationInput {
   return record as SimulationInput;
 }
 
+function validateChallenge(value: unknown, encounterId: string): void {
+  const challenge = asRecord(value, "challenge");
+  if (!(DIFFICULTY_IDS as readonly unknown[]).includes(challenge.difficulty))
+    reject("challenge.difficulty", "must be easy, normal or hard");
+  if (challenge.drillPhaseIndices === undefined) return;
+  const config = ENCOUNTER_CONFIGS[encounterId];
+  let drill = null;
+  try {
+    // A playlist allows a drill only on a defeat encounter, so a file may not bring one elsewhere.
+    if (isDefeatEncounter(config))
+      drill = normalizeDrillSelection(
+        { phaseIndices: challenge.drillPhaseIndices as number[], loop: false },
+        primaryArchetype(config).phases.length,
+      );
+  } catch {
+    // Reported below.
+  }
+  if (!drill)
+    reject("challenge.drillPhaseIndices", "must be a phase drill of this encounter");
+}
+
+const text = (value: unknown, path: string): void => {
+  if (typeof value !== "string" || value === "")
+    reject(path, "must be a non-empty string");
+};
+
+/** A Training attempt (format version 1) or a whole Challenge run (format version 2). */
+export function validateAnyReplayFile(value: unknown): AnyReplayFile {
+  const file = asRecord(value, "file");
+  if (file.formatVersion !== 2) return validateReplayFile(value);
+  text(file.playlistId, "playlistId");
+  text(file.rulesVersion, "rulesVersion");
+  const { fights } = file;
+  if (!Array.isArray(fights) || fights.length === 0)
+    return reject("fights", "must be a nonempty list");
+  fights.forEach((fight: unknown, index: number) => {
+    try {
+      validateReplayFile(fight);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "";
+      reject(`fights[${index}]:`, message.replace("Invalid replay file: ", ""));
+    }
+  });
+  return file as unknown as ChallengeReplayFile;
+}
+
 /** Returns the parsed file or throws a `RangeError` with a readable message. */
 export function validateReplayFile(
   value: unknown,
@@ -129,8 +205,7 @@ export function validateReplayFile(
 ): ReplayFile {
   const file = asRecord(value, "file");
   if (file.formatVersion !== 1) reject("formatVersion", "must be 1");
-  if (typeof file.rulesVersion !== "string" || file.rulesVersion === "")
-    reject("rulesVersion", "must be a non-empty string");
+  text(file.rulesVersion, "rulesVersion");
   if (typeof file.encounterId !== "string")
     reject("encounterId", "must be a string");
   if (!knownEncounterIds.includes(file.encounterId as string))
@@ -147,6 +222,8 @@ export function validateReplayFile(
     file.outcome !== "cleared"
   )
     reject("outcome", 'must be "death" or "cleared"');
+  if (file.challenge !== undefined)
+    validateChallenge(file.challenge, file.encounterId as string);
   if (!Array.isArray(file.inputs)) return reject("inputs", "must be a list");
   let previousStep = -1;
   file.inputs.forEach((entry: unknown, index: number) => {

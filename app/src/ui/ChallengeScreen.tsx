@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
-import { resolveChallengeEntry } from "../game/config/challenge-entry";
+import { playlistRulesVersion, resolveChallengeEntry } from "../game/config/challenge-entry";
+import type { ReplayFile } from "../game/replay/replay";
+import type { ReplayLibrary } from "../storage/replays";
 import { encounterConfigOf } from "../game/config/encounter";
 import {
   applyAttemptResult,
@@ -64,6 +66,7 @@ export function ChallengeScreen({
   historySnapshot,
   onHistoryChange,
   bests,
+  library,
   sessionTools,
   onRunChange = noop,
   startButton,
@@ -77,6 +80,8 @@ export function ChallengeScreen({
   historySnapshot: HistorySnapshot;
   onHistoryChange: (snapshot: HistorySnapshot) => void;
   bests: ChallengeBestStore;
+  /** Where a finished run's recording may become its difficulty's best run. */
+  library?: ReplayLibrary;
   sessionTools: ReactNode;
   /** The encounter being played, or null with no run on: the page gives a fight the whole window and its accent. */
   onRunChange?: (encounterId: string | null) => void;
@@ -125,6 +130,8 @@ export function ChallengeScreen({
   }, [listed, startButton]);
   const [serial, setSerial] = useState(0);
   const runRef = useRef(run);
+  /** The recordings of this run's fights so far, for its replay; null once a fight went unrecorded. */
+  const fights = useRef<readonly ReplayFile[] | null>([]);
   const encounterHandle = useRef<EncounterHandle | null>(null);
   const entry = run?.playlist.entries[run.entryIndex];
   const resolved = useMemo(
@@ -138,6 +145,7 @@ export function ChallengeScreen({
     onRunChange(next ? next.playlist.entries[next.entryIndex].encounterId : null);
   };
   const newRun = (playlist: Playlist) => {
+    fights.current = [];
     setSerial((value) => value + 1);
     update(startRun(playlist));
   };
@@ -252,12 +260,26 @@ export function ChallengeScreen({
     runStatus: run.status,
     entryNumber: run.entryIndex + 1,
     entryCount: run.playlist.entries.length,
-    onOutcome: (outcome) => {
+    entry,
+    onOutcome: (outcome, recording) => {
       const current = runRef.current;
-      if (!current) return;
+      if (current?.status !== "playing") return;
       const next = applyAttemptResult(current, outcome);
-      if (next.status === "failed" || next.status === "complete")
+      // One unrecorded fight leaves the run without a replay.
+      fights.current = fights.current && recording ? [...fights.current, recording] : null;
+      if (next.status === "failed" || next.status === "complete") {
         bests.record(next.playlist.id, entriesCleared(next), next.status === "complete");
+        if (fights.current)
+          void library?.offerBest(
+            {
+              formatVersion: 2,
+              playlistId: next.playlist.id,
+              rulesVersion: playlistRulesVersion(next.playlist),
+              fights: fights.current,
+            },
+            next.playlist.displayName,
+          );
+      }
       update(next);
     },
     onNext: () => update(nextEntry(run)),

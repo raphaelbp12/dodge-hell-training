@@ -39,3 +39,9 @@ test("downloads through a temporary anchor and revokes the object URL", () => {
   expect(document.querySelector("a[download]")).toBeNull();
   vi.useRealTimers();
 });
+
+test("names a Challenge run after its playlist and first fight's seed", () => {
+  expect(replayFileName({ formatVersion: 2, playlistId: "easy", rulesVersion: "r", fights: [file, { ...file, seed: 9 }] })).toBe(
+    "replay-challenge-easy-7.json",
+  );
+});

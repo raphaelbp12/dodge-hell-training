@@ -1,7 +1,7 @@
-import { validateReplayFile, type ReplayFile } from "../game/replay/replay";
+import { validateAnyReplayFile, type AnyReplayFile } from "../game/replay/replay";
 
 export type ReplayRead =
-  Readonly<{ replay: ReplayFile }> | Readonly<{ error: string }>;
+  Readonly<{ replay: AnyReplayFile }> | Readonly<{ error: string }>;
 
 /** Reads and validates a picked file; the error is the validator's readable message. */
 export async function readReplayFile(file: File): Promise<ReplayRead> {
@@ -12,7 +12,7 @@ export async function readReplayFile(file: File): Promise<ReplayRead> {
     return { error: "Invalid replay file: not valid JSON" };
   }
   try {
-    return { replay: validateReplayFile(parsed) };
+    return { replay: validateAnyReplayFile(parsed) };
   } catch (error) {
     return {
       error: error instanceof Error ? error.message : "Invalid replay file",

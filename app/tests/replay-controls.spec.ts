@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
+import easyPlaylist from "../src/game/data/playlists/easy.json" with { type: "json" };
 import {
   idleReplayFile,
   installControlledClock,
@@ -9,11 +10,9 @@ import {
   launch,
   openReplays,
   savedAttempts,
-  sourceCall,
   stepFrames,
   stepUntil,
   watchLoadedReplay,
-  NORTH_SEED,
   controlledFrameMilliseconds,
   ONE_STEP_MILLISECONDS,
 } from "./helpers.ts";
@@ -248,7 +247,8 @@ test("a finished Training attempt saves, replays identically, persists and delet
     250, // measured: 34-48 frames for this seeded death
   );
   const attempt = await inspect(page);
-  const nickname = (await sourceCall(page, "src/ui/replays/replayNames.ts", "replayNickname", NORTH_SEED)) as string;
+  // A saved replay is named after the encounter it recorded.
+  const nickname = encounterData.encounters["crystal-worm"].displayName;
   await expect(page.getByText("Best run saved to Replays")).toBeVisible();
   await button(page, "Save replay").click();
   await expect(page.getByRole("button", { name: `Saved as ${nickname}` })).toBeDisabled();
@@ -266,8 +266,8 @@ test("a finished Training attempt saves, replays identically, persists and delet
   const encounter = encounterData.encounters["crystal-worm"].displayName;
   const listed = async () => {
     await button(page, "Replays").click();
-    const best = page.getByRole("region", { name: "Best runs" });
-    const saved = page.getByRole("region", { name: "Saved replays" });
+    const best = page.getByRole("region", { name: "Your best trainings" });
+    const saved = page.getByRole("region", { name: "Your saved replays" });
     return { best, saved };
   };
   let { best, saved } = await listed();
@@ -295,13 +295,37 @@ test("a finished Training attempt saves, replays identically, persists and delet
   await expect(best.getByRole("button", { name: /^Watch / })).toHaveCount(1);
 });
 
-test("the Replays screen lists the bundled replays and Watch Bot Loom plays the Loom", async ({ page }) => {
+test("a loaded Challenge run plays fight by fight: the title counts the fights and Next fight moves on", async ({
+  page,
+}) => {
+  test.setTimeout(120_000); // one load, about 10 frames and 10 round trips
+  // One idle second of each of the Easy playlist's first two entries.
+  const fights = easyPlaylist.entries.slice(0, 2).map(({ encounterId, ...challenge }) =>
+    idleReplayFile({ encounterId, durationSteps: encounterData.simulation.fixedStepHz, challenge }),
+  );
+  await watchLoadedReplay(page, { formatVersion: 2, playlistId: easyPlaylist.id, rulesVersion: "any", fights });
+  const shell = page.locator("main[data-encounter]");
+  const ended = page.getByRole("region", { name: "Replay ended" });
+  await expect(shell).toHaveAttribute("data-encounter", fights[0].encounterId);
+  await expect(page.getByText("fight 1 of 2").first()).toBeVisible();
+  await stepUntil(page, () => playbackOf(page), (view) => view.atEnd, 40);
+  await ended.getByRole("button", { name: "Next fight" }).click();
+  await expect(shell).toHaveAttribute("data-encounter", fights[1].encounterId);
+  await expect(page.getByText("fight 2 of 2").first()).toBeVisible();
+  await stepUntil(page, () => playbackOf(page), (view) => view.atEnd, 40);
+  await expect(ended.getByRole("button", { name: "Watch again" })).toBeVisible();
+  await expect(ended.getByRole("button", { name: "Next fight" })).toHaveCount(0);
+});
+
+test("the Replays screen lists the bundled bot runs and Watch Loom plays the Loom", async ({ page }) => {
   test.setTimeout(90_000);
   await openReplays(page);
-  const house = page.getByRole("region", { name: "House replays" });
-  for (const name of ["Bot Crystal Worm", "Bot Loom", "Bot Patience"])
-    await expect(house.getByRole("button", { name: `Watch ${name}` })).toBeVisible();
-  await house.getByRole("button", { name: "Watch Bot Loom" }).click();
+  const bots = page.getByRole("region", { name: "Bot runs" });
+  const displayNameOf = (id: string) => (encounterData.encounters as Record<string, { displayName: string }>)[id].displayName;
+  // A bundled card is titled by the encounter its file recorded.
+  for (const id of ["crystal-worm", "loom", "patience"])
+    await expect(bots.getByRole("button", { name: `Watch ${displayNameOf(id)}` })).toBeVisible();
+  await bots.getByRole("button", { name: `Watch ${displayNameOf(loomFile.encounterId)}` }).click();
   await expect(page.getByRole("group", { name: "Replay controls" })).toBeVisible();
   expect(Object.keys(encounterData.encounters)).toContain(loomFile.encounterId);
   await expect(page.locator("main[data-encounter]")).toHaveAttribute("data-encounter", loomFile.encounterId);
