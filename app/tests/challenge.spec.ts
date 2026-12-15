@@ -11,6 +11,7 @@ import {
   installControlledClock,
   openChallenge,
   seededUrl,
+  sourceExport,
   startRun,
   stepUntil,
   WORM_RULES_VERSION,
@@ -82,6 +83,40 @@ test("the bare URL opens Challenge with Start run focused, and Enter starts figh
   await finishCountdown(page, false);
   await expect(page.getByLabel("Challenge entry")).toHaveText(entryLine(0, easy));
   await expect(page.locator("[data-phase-preview]")).toHaveCount(0);
+});
+
+test("the landing preview releases its WebGL context each time it switches boss", async ({ page }) => {
+  // Phaser's destroy leaves the context alive and a browser keeps only about 16 (review of PR 166).
+  type Tracked = { webglContexts: Set<WebGLRenderingContext> };
+  await page.addInitScript(() => {
+    const contexts = new Set<WebGLRenderingContext>();
+    (window as unknown as Tracked).webglContexts = contexts;
+    const getContext = HTMLCanvasElement.prototype.getContext as (...args: unknown[]) => unknown;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, ...args: unknown[]) {
+      const context = getContext.apply(this, args);
+      if (context && String(args[0]).includes("webgl")) contexts.add(context as WebGLRenderingContext);
+      return context;
+    } as typeof HTMLCanvasElement.prototype.getContext;
+  });
+  // The suite runs with reduced motion, which shows no live preview.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await installControlledClock(page);
+  await openChallenge(page);
+  const counts = () =>
+    page.evaluate(() => {
+      const contexts = [...(window as unknown as Tracked).webglContexts];
+      return { created: contexts.length, live: contexts.filter((context) => !context.isContextLost()).length };
+    });
+  await expect(page.locator("[data-phase-preview] canvas")).toHaveCount(1);
+  const first = await counts();
+  expect(first.live).toBeGreaterThan(0);
+  const milliseconds = Number(await sourceExport(page, "src/ui/ChallengeScreen.tsx", "SHOWCASE_SECONDS")) * 1000;
+  for (let switches = 1; switches <= 4; switches++) {
+    // Fires the showcase interval once; the next preview then asks for its own context.
+    await page.clock.fastForward(milliseconds);
+    await expect.poll(async () => (await counts()).created).toBeGreaterThanOrEqual(first.created + switches);
+  }
+  expect((await counts()).live).toBeLessThanOrEqual(first.live);
 });
 
 test("the navbar reaches Training and Replays and back to Challenge", async ({ page }) => {

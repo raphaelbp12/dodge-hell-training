@@ -96,6 +96,7 @@ export default function App() {
   const [muted, setMuted] = useState(false);
   const [music, setMusic] = useState(true);
   const startButton = useRef<HTMLButtonElement>(null);
+  const shell = useRef<HTMLElement>(null);
   const encounterHandle = useRef<EncounterHandle | null>(null);
   const [zoomStorage] = useState(
     () => new ZoomPreference(() => window.localStorage),
@@ -144,6 +145,7 @@ export default function App() {
   };
   return (
     <main
+      ref={shell}
       className={`${styles.shell} ${inFight ? styles.session : ""}`}
       data-encounter={runEncounterId ?? selectedEncounterId}
     >
@@ -157,7 +159,11 @@ export default function App() {
                 type="button"
                 data-page={id}
                 aria-current={page === id ? "page" : undefined}
-                onClick={() => setPage(id)}
+                onClick={() => {
+                  setPage(id);
+                  // <main> is the one scroll container and outlives the page.
+                  if (shell.current) shell.current.scrollTop = 0;
+                }}
               >
                 {label}
               </button>

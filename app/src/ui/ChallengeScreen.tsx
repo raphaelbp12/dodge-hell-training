@@ -37,7 +37,7 @@ const fightsInARow = (playlists: readonly Playlist[]) =>
 
 /** The landing's live preview alternates between these two fights. */
 const SHOWCASE_ENCOUNTER_IDS = ["celestial", "patience"];
-const SHOWCASE_SECONDS = 25;
+export const SHOWCASE_SECONDS = 25;
 
 /** Each level's colour: its picker button, and the whole landing while it is selected. */
 const LEVEL_ACCENTS: Readonly<Record<string, string>> = {

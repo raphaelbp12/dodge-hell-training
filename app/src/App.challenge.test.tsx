@@ -98,6 +98,15 @@ test("the tabs switch pages by keyboard without moving focus or touching the URL
   expect(window.location.search).toBe("");
 });
 
+test("a tab opens its page at the top, whatever the scroll of the page before", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  const shell = screen.getByRole("main");
+  shell.scrollTop = 400;
+  await user.click(tab("Training"));
+  expect(shell.scrollTop).toBe(0);
+});
+
 test("Start run plays the selected difficulty; quitting returns to the landing with it selected", async () => {
   const user = userEvent.setup();
   render(<App />);
