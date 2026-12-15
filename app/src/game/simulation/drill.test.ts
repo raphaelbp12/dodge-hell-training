@@ -100,6 +100,14 @@ test("an explicit drill normalizes and starts the primary in its first phase", (
   expect(state.rulesVersion).toBe(`${config.rulesVersion}-drill-p1-3`);
 });
 
+test("starting a drill on phase 0 resolves the phase's minions only once", () => {
+  const config = minionConfig();
+  const state = createSimulation(config, TEST_SEED, {
+    drill: { phaseIndices: [0], loop: true },
+  });
+  expect(state.enemies.filter((enemy) => enemy.spawnedByEnemyId !== null)).toHaveLength(1);
+});
+
 test("the legacy startPhaseIndex and loopPhase aliases still start and loop", () => {
   const config = drillConfig();
   const looped = createSimulation(config, TEST_SEED, {

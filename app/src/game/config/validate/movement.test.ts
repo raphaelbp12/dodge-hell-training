@@ -5,7 +5,7 @@ import { rejection } from "./test-support";
 test.each([
   [{ kind: "move-to-point", target: "player", speedTilesPerSecond: 1 }, "m.target", 'must be "arena-center"'],
   [{ kind: "orbit", radiusTiles: 8, degreesPerSecond: 20, direction: "up", approachSpeedTilesPerSecond: 3 }, "m.direction", 'must be "cw" or "ccw"'],
-  [{ kind: "teleport" }, "m.kind", 'must be "chase", "stationary", "move-to-point", "orbit" or "wander"'],
+  [{ kind: "teleport" }, "m.kind", 'must be "chase", "stationary", "move-to-point", "orbit", "wander", "square-orbit", "square-loop", "chase-return-cycle" or "drift-rest-orbit-cycle"'],
 ] as const)("validateMovement rejects %o at %s", (movement, path, reason) => {
   expect(() => validateMovement(movement, "m")).toThrow(rejection(path, reason));
 });
@@ -44,6 +44,44 @@ test("validateMovement keeps each kind's authored values", () => {
 });
 
 const orbitBase = { kind: "orbit", radiusTiles: 16, degreesPerSecond: 34.6154, direction: "cw", approachSpeedTilesPerSecond: 3 };
+
+test("validateMovement accepts a drift-rest-orbit cycle and keeps its authored values", () => {
+  const cycle = {
+    kind: "drift-rest-orbit-cycle",
+    driftSpeedTilesPerSecond: 1.5,
+    driftSeconds: 3,
+    restSeconds: 2,
+    orbitSeconds: 4,
+    orbitDegreesPerSecond: 27,
+    direction: "ccw",
+    orbitRadiusTiles: 4.5,
+  };
+  expect(validateMovement(cycle, "m")).toEqual(cycle);
+  expect(validateMovement({ ...cycle, restSeconds: 0 }, "m")).toEqual({ ...cycle, restSeconds: 0 });
+});
+
+test.each([
+  ["driftSpeedTilesPerSecond", 0],
+  ["driftSeconds", 0],
+  ["restSeconds", -1],
+  ["orbitSeconds", 0],
+  ["orbitDegreesPerSecond", 0],
+  ["orbitRadiusTiles", 0],
+  ["direction", "sideways"],
+])("validateMovement rejects a drift-rest-orbit cycle with %s = %s", (field, value) => {
+  const cycle = {
+    kind: "drift-rest-orbit-cycle",
+    driftSpeedTilesPerSecond: 1.5,
+    driftSeconds: 3,
+    restSeconds: 2,
+    orbitSeconds: 4,
+    orbitDegreesPerSecond: 27,
+    direction: "ccw",
+    orbitRadiusTiles: 4.5,
+    [field]: value,
+  };
+  expect(() => validateMovement(cycle, "m")).toThrow(`m.${field}`);
+});
 
 test("validateMovement keeps an orbit's start delay and initial phase", () => {
   const authored = { ...orbitBase, startAfterSeconds: 1.5, initialPhaseDegrees: 270 };

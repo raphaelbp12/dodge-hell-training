@@ -61,6 +61,18 @@ test("volley origins need finite positions, a nonnegative jitter and whole posit
   rejects(origins({ jitterSteps: 0 }), "jitterSteps");
   rejects(origins({ jitterSteps: 1.5 }), "jitterSteps must be a safe integer");
   expect(() => validateAttackSpec(base, origins({ jitterTiles: 0 }))).not.toThrow();
+  rejects(origins({ selection: "nearest" }), "must be");
+  rejects(origins({ companion: { chance: 0.5, stepChoices: [1] } }), "requires selection");
+  rejects(origins({ selection: "random", companion: { chance: 0, stepChoices: [1] } }), "chance");
+  rejects(origins({ selection: "random", companion: { chance: 1.5, stepChoices: [1] } }), "at most 1");
+  rejects(origins({ selection: "random", companion: { chance: 0.5, stepChoices: [] } }), "stepChoices");
+  rejects(origins({ selection: "random", companion: { chance: 0.5, stepChoices: [1.5] } }), "safe integer");
+  expect(() =>
+    validateAttackSpec(
+      base,
+      origins({ selection: "random", companion: { chance: 2 / 3, stepChoices: [1, 2, 3] } }),
+    ),
+  ).not.toThrow();
 });
 
 const withMovement = (movement: object): EncounterConfig => {

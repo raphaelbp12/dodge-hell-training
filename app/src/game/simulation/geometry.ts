@@ -1,6 +1,7 @@
 import { Matrix } from "@flatten-js/core";
 import { squareAsOctagon } from "../models";
 import type { Arena, ArenaShape, CircularArena, Vector2 } from "../models";
+import { constrainBodyToRectangle, convexBodyFitsRectangle, rectangleInradiusTiles } from "./rectangle-arena";
 
 type OctagonArena = Extract<ArenaShape, { kind: "octagon" }>;
 
@@ -387,6 +388,7 @@ export function arenaInradiusTiles(shape: ArenaShape): number {
     return shape.radiusTiles;
   }
   if (shape.kind === "square") return arenaInradiusTiles(squareAsOctagon(shape));
+  if (shape.kind === "rectangle") return rectangleInradiusTiles(shape);
   assertOctagon(shape);
   return Math.min(
     ...octagonHalfPlanes(shape).map((plane) => plane.offsetTiles),
@@ -427,13 +429,14 @@ export function convexBodyFitsOctagon(
   });
 }
 
-/** Dispatches containment on `shape.kind`; the only place outside the two
- * shape-specific fit checks that needs to know both kinds exist. */
+/** Dispatches containment on `shape.kind`; the only place outside the
+ * shape-specific fit checks that needs to know every kind exists. */
 export function convexBodyFitsArenaShape(
   worldVerticesTiles: readonly Vector2[],
   shape: ArenaShape,
 ): boolean {
   if (shape.kind === "circle") return convexBodyFitsCircle(worldVerticesTiles, shape);
+  if (shape.kind === "rectangle") { validatedAxes(worldVerticesTiles); return convexBodyFitsRectangle(worldVerticesTiles, shape); }
   return convexBodyFitsOctagon(
     worldVerticesTiles,
     shape.kind === "square" ? squareAsOctagon(shape) : shape,
@@ -756,19 +759,17 @@ export function constrainBodyToArena(
   arena: Arena,
 ): Vector2 {
   assertFiniteVector(candidatePositionTiles);
-  return arena.shape.kind === "circle"
-    ? constrainBodyToCircle(
-        orientedLocalVerticesTiles,
-        candidatePositionTiles,
-        arena.shape,
-      )
-    : constrainBodyToOctagon(
-        orientedLocalVerticesTiles,
-        candidatePositionTiles,
-        arena.shape.kind === "square"
-          ? squareAsOctagon(arena.shape)
-          : arena.shape,
-      );
+  if (arena.shape.kind === "circle")
+    return constrainBodyToCircle(orientedLocalVerticesTiles, candidatePositionTiles, arena.shape);
+  if (arena.shape.kind === "rectangle") {
+    validatedAxes(orientedLocalVerticesTiles);
+    return constrainBodyToRectangle(orientedLocalVerticesTiles, candidatePositionTiles, arena.shape);
+  }
+  return constrainBodyToOctagon(
+    orientedLocalVerticesTiles,
+    candidatePositionTiles,
+    arena.shape.kind === "square" ? squareAsOctagon(arena.shape) : arena.shape,
+  );
 }
 
 export function convexContactDistance(

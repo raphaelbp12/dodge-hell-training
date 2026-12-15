@@ -61,6 +61,12 @@ export const BOSS_EMBLEMS: Readonly<Record<string, readonly EmblemPath[]>> = {
     { d: circle(32, 20, 3.5), filled: true },
     { d: circle(54, 44, 3.5), filled: true },
   ],
+  "kitsune-umi": [
+    { d: circle(32, 36, 12), strokeWidth: 3.5 },
+    { d: "M32 24 V48", strokeWidth: 3 },
+    { d: "M16 22 C8 10 2 22 14 28 M48 22 C56 10 62 22 50 28", strokeWidth: 3 },
+    { d: circle(32, 36, 4), filled: true },
+  ],
 };
 
 export const FALLBACK_EMBLEM: readonly EmblemPath[] = [{ d: circle(32, 32, 20), filled: true }];

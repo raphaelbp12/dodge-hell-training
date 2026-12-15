@@ -196,6 +196,8 @@ export function movementSpeedTilesPerSecond(movement: MovementSpec): number {
       return movement.speedTilesPerSecond;
     case "chase-return-cycle":
       return movement.chaseSpeedTilesPerSecond;
+    case "drift-rest-orbit-cycle":
+      return movement.driftSpeedTilesPerSecond;
     case "orbit":
       return movement.approachSpeedTilesPerSecond;
     case "stationary":
@@ -253,6 +255,15 @@ function validateMovementSpec(movement: MovementSpec): void {
     assertPositive(movement.stopSeconds, "stopSeconds");
     assertPositive(movement.chaseSpeedTilesPerSecond, "chaseSpeedTilesPerSecond");
     assertPositive(movement.chaseWithinTiles, "chaseWithinTiles");
+  } else if (movement.kind === "drift-rest-orbit-cycle") {
+    assertPositive(movement.driftSpeedTilesPerSecond, "driftSpeedTilesPerSecond");
+    assertPositive(movement.driftSeconds, "driftSeconds");
+    assertNonnegative(movement.restSeconds, "restSeconds");
+    assertPositive(movement.orbitSeconds, "orbitSeconds");
+    assertPositive(movement.orbitDegreesPerSecond, "orbitDegreesPerSecond");
+    assertPositive(movement.orbitRadiusTiles, "orbitRadiusTiles");
+    if (movement.direction !== "cw" && movement.direction !== "ccw")
+      throw new RangeError('drift-rest-orbit-cycle direction must be "cw" or "ccw"');
   } else if (movement.kind !== "stationary") {
     throw new RangeError(
       `Unknown movement kind: ${(movement as { kind: string }).kind}`,

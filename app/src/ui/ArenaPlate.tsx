@@ -26,6 +26,14 @@ export function ArenaPlate({ arena }: { arena: EncounterConfig["arena"] }) {
       <g transform={`translate(${shape.centerTiles.x} ${shape.centerTiles.y})`}>
         {shape.kind === "circle" ? (
           <circle r={shape.radiusTiles} {...floorProps} />
+        ) : shape.kind === "rectangle" ? (
+          <rect
+            x={-shape.halfWidthTiles}
+            y={-shape.halfHeightTiles}
+            width={shape.halfWidthTiles * 2}
+            height={shape.halfHeightTiles * 2}
+            {...floorProps}
+          />
         ) : (
           <path d={shape.kind === "square" ? squareBoundaryPath(shape) : octagonBoundaryPath(shape)} {...floorProps} />
         )}

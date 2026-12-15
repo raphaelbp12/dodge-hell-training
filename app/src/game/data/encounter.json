@@ -203,6 +203,39 @@
         "retryCountdownSeconds": 0,
         "historyLimit": 100
       }
+    },
+    "kitsune-umi": {
+      "rulesVersion": "kitsune-umi-rage-paladin-v1",
+      "displayName": "Kitsune Umi",
+      "primaryArchetype": "umi-controller",
+      "arenaId": "umi-room",
+      "playerSpawnTiles": { "x": 0, "y": 3 },
+      "maxConcurrentMinions": 4,
+      "surviveSeconds": 60,
+      "permanentConditions": ["sick"],
+      "surviveZone": {
+        "archetype": "umi-lantern",
+        "radiusTiles": 3,
+        "chargeSeconds": 3,
+        "maxChargeSeconds": 4.5,
+        "clockMultiplier": 2
+      },
+      "spawns": {
+        "comment": "Umi Simulator Rage mode (room 1): the controller (objOtherShit2) sits 76, 80 px in the 160x176 px room, which is (-0.5, -1) tiles from the room centre; coordinates here are relative to the room centre, player spawn (80, 112) px is (0, 3). The controller spawns the boss, lantern and 16 cage posts (18 minions). The fight clears at 60 s of the survive clock, double speed while the lantern at (-0.5, -1) is lit.",
+        "archetype": "umi-controller",
+        "firstSpawnSeconds": 0,
+        "everySeconds": null,
+        "maxConcurrent": 1,
+        "placement": {
+          "rule": "arena-offset",
+          "offsetTiles": { "x": -0.5, "y": -1 }
+        }
+      },
+      "session": {
+        "startCountdownSeconds": 3,
+        "retryCountdownSeconds": 0,
+        "historyLimit": 100
+      }
     }
   }
 }

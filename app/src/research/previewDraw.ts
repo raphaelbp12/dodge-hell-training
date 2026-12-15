@@ -104,7 +104,16 @@ function drawArena(
       2 * Math.PI,
     );
   } else {
-    (arena.kind === "square" ? squareCornersTiles(arena) : octagonOutlineVertices(arena)).forEach((vertex, index) => {
+    (arena.kind === "square"
+      ? squareCornersTiles(arena)
+      : arena.kind === "rectangle"
+        ? [
+            { x: arena.centerTiles.x - arena.halfWidthTiles, y: arena.centerTiles.y - arena.halfHeightTiles },
+            { x: arena.centerTiles.x + arena.halfWidthTiles, y: arena.centerTiles.y - arena.halfHeightTiles },
+            { x: arena.centerTiles.x + arena.halfWidthTiles, y: arena.centerTiles.y + arena.halfHeightTiles },
+            { x: arena.centerTiles.x - arena.halfWidthTiles, y: arena.centerTiles.y + arena.halfHeightTiles },
+          ]
+        : octagonOutlineVertices(arena)).forEach((vertex, index) => {
       const point = tileToCanvas(vertex, view, arena, canvasPixels);
       if (index === 0) context.moveTo(point.x, point.y);
       else context.lineTo(point.x, point.y);

@@ -146,7 +146,11 @@ export function createSimulation(
   // The opening enemy is schedule index 0, created through the same routine as
   // every later spawn, so there is no special-cased initial enemy (G18).
   const enemy = spawnEnemy(state);
-  if (enemy && startPhaseIndex !== undefined)
+  // spawnEnemy already entered phase 0 (createEnemy anchors its clocks and
+  // resolveEntrySpawns resolves its minions); re-entering phase 0 for a drill
+  // starting there would resolve those spawns twice (two Umi bosses in the
+  // Training preview).
+  if (enemy && startPhaseIndex !== undefined && startPhaseIndex !== 0)
     enterDrillPhase(
       state,
       enemy,

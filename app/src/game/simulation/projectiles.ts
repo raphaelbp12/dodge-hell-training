@@ -14,6 +14,7 @@ export type ShardCollisionContext = Readonly<{
 }>;
 
 type AcceleratingMotion = Extract<BulletSpec["motion"], { kind: "accelerating" }>;
+type StepMotion = Extract<BulletSpec["motion"], { kind: "step" }>;
 
 /** Distance an `accelerating` shard has travelled at `ageSeconds` (plan V59 Target Data Shapes). */
 export function acceleratingDistanceAtAge(
@@ -71,6 +72,47 @@ export function acceleratingShardPositionAtAge(
   };
 }
 
+/** Distance a `step` shard has travelled at `ageSeconds`: initial speed until the switch, then the second speed. */
+export function stepDistanceAtAge(
+  motion: StepMotion,
+  initialSpeedTilesPerSecond: number,
+  ageSeconds: number,
+): number {
+  const { stepAfterSeconds: switchSeconds, speedAfterTilesPerSecond: afterSpeed } = motion;
+  if (ageSeconds <= switchSeconds) return initialSpeedTilesPerSecond * ageSeconds;
+  return (
+    initialSpeedTilesPerSecond * switchSeconds +
+    afterSpeed * (ageSeconds - switchSeconds)
+  );
+}
+
+/** The age at which a `step` shard has travelled its range. */
+export function stepLifetimeSeconds(
+  motion: StepMotion,
+  initialSpeedTilesPerSecond: number,
+): number {
+  const { stepAfterSeconds: switchSeconds, speedAfterTilesPerSecond: afterSpeed, rangeTiles } =
+    motion;
+  const beforeTiles = initialSpeedTilesPerSecond * switchSeconds;
+  if (rangeTiles <= beforeTiles) return rangeTiles / initialSpeedTilesPerSecond;
+  return switchSeconds + (rangeTiles - beforeTiles) / afterSpeed;
+}
+
+/** Position of a `step` shard: a straight line along its spawn heading. */
+export function stepShardPositionAtAge(
+  motion: StepMotion,
+  initialSpeedTilesPerSecond: number,
+  spawnPositionTiles: Vector2,
+  spawnOrientationRadians: number,
+  ageSeconds: number,
+): Vector2 {
+  const distance = stepDistanceAtAge(motion, initialSpeedTilesPerSecond, ageSeconds);
+  return {
+    x: spawnPositionTiles.x + Math.cos(spawnOrientationRadians) * distance,
+    y: spawnPositionTiles.y + Math.sin(spawnOrientationRadians) * distance,
+  };
+}
+
 /**
  * Resolves a shard's lifetime and reversal age from its projectile's motion
  * kind. `linear`'s range is published speed times lifetime (ROTMG's rule for
@@ -94,6 +136,18 @@ export function resolveShardLifetime(
   if (motion.kind === "accelerating") {
     return {
       lifetimeSeconds: acceleratingLifetimeSeconds(motion, speedTilesPerSecond),
+      reversalAgeSeconds: Infinity,
+    };
+  }
+  if (motion.kind === "step") {
+    return {
+      lifetimeSeconds: stepLifetimeSeconds(motion, speedTilesPerSecond),
+      reversalAgeSeconds: Infinity,
+    };
+  }
+  if (motion.kind === "staged") {
+    return {
+      lifetimeSeconds: motion.firstStageSeconds,
       reversalAgeSeconds: Infinity,
     };
   }
@@ -284,6 +338,8 @@ export function shardOverlapsPlayer(
   )
     return false;
   const projectile = projectileOf(context.config, shard.projectileId);
+  // A staged shard's first stage is harmless; it only starts colliding after transforming.
+  if (projectile.type === "bullet" && projectile.motion.kind === "staged") return false;
   return sweptConvexPartsOverlap(
     transformBodyParts(
       projectile.collisionPartsTiles,
@@ -316,6 +372,13 @@ function moveShard(
 ): boolean {
   const projectile = bulletOf(context.config, shard.projectileId);
   const shardStart = shard.positionTiles;
+  if (projectile.motion.kind === "staged") {
+    shard.positionTiles = {
+      x: shard.positionTiles.x + shard.velocityTilesPerSecond.x * elapsedSeconds,
+      y: shard.positionTiles.y + shard.velocityTilesPerSecond.y * elapsedSeconds,
+    };
+    return false;
+  }
   if (isCurvedMotion(projectile.motion)) {
     const ageAtSegmentEndSeconds = shard.ageSeconds + elapsedSeconds;
     shard.positionTiles = curvedShardPositionAtAge(
@@ -333,6 +396,14 @@ function moveShard(
     );
   } else if (projectile.motion.kind === "accelerating") {
     shard.positionTiles = acceleratingShardPositionAtAge(
+      projectile.motion,
+      projectile.speedTilesPerSecond,
+      shard.spawnPositionTiles,
+      shard.spawnOrientationRadians,
+      shard.ageSeconds + elapsedSeconds,
+    );
+  } else if (projectile.motion.kind === "step") {
+    shard.positionTiles = stepShardPositionAtAge(
       projectile.motion,
       projectile.speedTilesPerSecond,
       shard.spawnPositionTiles,
@@ -412,8 +483,39 @@ export function advanceShard(
   }
   moveSegment(targetAgeSeconds - shard.ageSeconds);
   shard.ageSeconds = targetAgeSeconds;
+  const current = bulletOf(context.config, shard.projectileId);
+  if (
+    current.motion.kind === "staged" &&
+    shard.ageSeconds >= shard.lifetimeSeconds
+  ) {
+    transformStagedShard(context, shard, current.motion.nextProjectileId);
+    return { alive: true, hitPlayer };
+  }
   return {
     alive: shard.ageSeconds < shard.lifetimeSeconds,
     hitPlayer,
+  };
+}
+
+/** Replaces a finished staged shard in place with its second-stage projectile. */
+function transformStagedShard(
+  context: ShardCollisionContext,
+  shard: ShardState,
+  nextProjectileId: string,
+): void {
+  const next = bulletOf(context.config, nextProjectileId);
+  const { lifetimeSeconds, reversalAgeSeconds } = resolveShardLifetime(next);
+  shard.projectileId = next.id;
+  shard.damageHp = next.damageHp;
+  shard.ageSeconds = 0;
+  shard.lifetimeSeconds = lifetimeSeconds;
+  shard.reversalAgeSeconds = reversalAgeSeconds;
+  shard.hasReversed = false;
+  shard.hasHitPlayer = false;
+  shard.spawnPositionTiles = { ...shard.positionTiles };
+  shard.spawnOrientationRadians = shard.orientationRadians;
+  shard.velocityTilesPerSecond = {
+    x: Math.cos(shard.orientationRadians) * next.speedTilesPerSecond,
+    y: Math.sin(shard.orientationRadians) * next.speedTilesPerSecond,
   };
 }

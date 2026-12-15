@@ -219,6 +219,7 @@ export function enterSubPhase(
   const phaseContinues = enemy.phaseEnteredAtSeconds < elapsedSeconds;
   enemy.subPhaseIndex = subPhaseIndex;
   enemy.subPhaseEnteredAtSeconds = elapsedSeconds;
+  enemy.movementDriftBearingRadians = undefined;
   enemy.invulnerableUntilSeconds =
     elapsedSeconds + subPhase.invulnerableOnEnterSeconds;
   const epochSeconds = elapsedSeconds + subPhase.telegraphSeconds;
@@ -266,6 +267,7 @@ export function enterPhase(
   enemy.movementPhaseRadians = 0;
   enemy.wanderTargetTiles = null;
   enemy.wanderRetargetAtSeconds = elapsedSeconds;
+  enemy.movementDriftBearingRadians = undefined;
   if (phase.subPhases && phase.subPhases.length > 0) {
     enterSubPhase(state, enemy, archetype, index, 0);
   } else {

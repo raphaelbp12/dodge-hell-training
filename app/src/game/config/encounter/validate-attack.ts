@@ -53,6 +53,10 @@ function validateProjectileSpec(projectile: ProjectileSpec): void {
 function validateBulletMotion(projectile: BulletSpec): void {
   const { motion } = projectile;
   assertNonnegative(projectile.speedTilesPerSecond, "shardSpeedTilesPerSecond");
+  if (motion.kind === "staged") {
+    assertPositive(motion.firstStageSeconds, "firstStageSeconds");
+    return;
+  }
   if (motion.kind === "boomerang") {
     assertPositive(motion.reversalAgeSeconds, "reversalAgeSeconds");
     assertPositive(motion.lifetimeSeconds, "lifetimeSeconds");
@@ -71,6 +75,9 @@ function validateBulletMotion(projectile: BulletSpec): void {
       assertPositive(motion.finalSpeedTilesPerSecond, "finalSpeedTilesPerSecond");
       if (motion.finalSpeedTilesPerSecond === projectile.speedTilesPerSecond)
         throw new RangeError("An accelerating shard's final speed must differ from its initial speed");
+    } else if (motion.kind === "step") {
+      assertPositive(motion.stepAfterSeconds, "stepAfterSeconds");
+      assertPositive(motion.speedAfterTilesPerSecond, "speedAfterTilesPerSecond");
     }
   }
 }
@@ -116,6 +123,16 @@ function validateRingPatternOptions(pattern: RingPattern): void {
     !Number.isFinite(pattern.perBurstAdvanceDegrees)
   )
     throw new RangeError("perBurstAdvanceDegrees must be finite");
+  if (
+    pattern.perVolleyAdvanceDegrees !== undefined &&
+    !Number.isFinite(pattern.perVolleyAdvanceDegrees)
+  )
+    throw new RangeError("perVolleyAdvanceDegrees must be finite");
+  if (
+    pattern.shotHeadingOffsetDegrees !== undefined &&
+    !Number.isFinite(pattern.shotHeadingOffsetDegrees)
+  )
+    throw new RangeError("shotHeadingOffsetDegrees must be finite");
 
   if (pattern.gapSectorsDegrees !== undefined) {
     if (!Array.isArray(pattern.gapSectorsDegrees))
@@ -168,6 +185,14 @@ export function validateAttackSpec(
 ): void {
   const attackProjectile = projectileOf(config, attack.projectileId);
   validateProjectileSpec(attackProjectile);
+  if (attackProjectile.type === "bullet" && attackProjectile.motion.kind === "staged") {
+    const next = projectileOf(config, attackProjectile.motion.nextProjectileId);
+    if (next.type !== "bullet")
+      throw new RangeError("A staged shard's next projectile must be a bullet");
+    if (next.motion.kind === "staged")
+      throw new RangeError("A staged shard must not chain into another staged shard");
+    validateProjectileSpec(next);
+  }
   validateProjectileVariants(config, attack);
   const { pattern, cadence } = attack;
   if (attack.target !== undefined) {
@@ -207,12 +232,28 @@ export function validateAttackSpec(
   }
   validatePatternShape(pattern);
   if (attack.volleyOrigins !== undefined) {
-    const { positionsTiles, jitterTiles, jitterSteps } = attack.volleyOrigins;
+    const { positionsTiles, jitterTiles, jitterSteps, selection, companion } =
+      attack.volleyOrigins;
     if (positionsTiles.length === 0)
       throw new RangeError("volleyOrigins must list at least one position");
     for (const point of positionsTiles) validatePoint(point);
     assertNonnegative(jitterTiles, "jitterTiles");
     assertPositiveSafeInteger(jitterSteps, "jitterSteps");
+    if (selection !== undefined && selection !== "cycle" && selection !== "random")
+      throw new RangeError('volleyOrigins selection must be "cycle" or "random"');
+    if (companion !== undefined) {
+      if (selection !== "random")
+        throw new RangeError('volleyOrigins companion requires selection "random"');
+      assertPositive(companion.chance, "volleyOrigins companion chance");
+      if (companion.chance > 1)
+        throw new RangeError("volleyOrigins companion chance must be at most 1");
+      if (companion.stepChoices.length === 0)
+        throw new RangeError("volleyOrigins companion stepChoices must not be empty");
+      for (const step of companion.stepChoices) {
+        if (!Number.isSafeInteger(step))
+          throw new RangeError("volleyOrigins companion steps must be safe integers");
+      }
+    }
   }
 }
 

@@ -20,6 +20,13 @@ export const PREVIEW_ZOOM_STEPS: readonly PreviewZoom[] = [1, 2, 4];
 
 /** The arena's axis-aligned bounding box. */
 export function arenaBoundsTiles(shape: ArenaShape): TileBounds {
+  if (shape.kind === "rectangle")
+    return {
+      minX: shape.centerTiles.x - shape.halfWidthTiles,
+      maxX: shape.centerTiles.x + shape.halfWidthTiles,
+      minY: shape.centerTiles.y - shape.halfHeightTiles,
+      maxY: shape.centerTiles.y + shape.halfHeightTiles,
+    };
   const halfTiles =
     shape.kind === "circle"
       ? shape.radiusTiles

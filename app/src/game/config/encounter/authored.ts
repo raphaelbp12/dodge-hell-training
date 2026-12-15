@@ -307,6 +307,12 @@ function appearanceFromAuthored(
       template.heightPixels,
     ),
     source: authored.source,
+    ...(authored.rotationOffsetDegrees === undefined
+      ? {}
+      : { rotationOffsetDegrees: authored.rotationOffsetDegrees }),
+    ...(authored.rotatesWithHeading === undefined
+      ? {}
+      : { rotatesWithHeading: authored.rotatesWithHeading }),
   });
 }
 

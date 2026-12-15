@@ -32,6 +32,8 @@ export type AuthoredRingPattern = Readonly<{
   initialPhaseDegrees: number;
   clockwiseDegreesPerSecond: number;
   perBurstAdvanceDegrees?: number;
+  perVolleyAdvanceDegrees?: number;
+  shotHeadingOffsetDegrees?: number;
   gapSectorsDegrees?: readonly (readonly [number, number])[];
   armSpreadDegreesPerSecond?: number;
   maxArmSpreadDegrees?: number;
@@ -176,12 +178,16 @@ function validateRingOptions(
 ): Pick<
   AuthoredRingPattern,
   | "perBurstAdvanceDegrees"
+  | "perVolleyAdvanceDegrees"
+  | "shotHeadingOffsetDegrees"
   | "gapSectorsDegrees"
   | "armSpreadDegreesPerSecond"
   | "maxArmSpreadDegrees"
 > {
   const options: {
     perBurstAdvanceDegrees?: number;
+    perVolleyAdvanceDegrees?: number;
+    shotHeadingOffsetDegrees?: number;
     gapSectorsDegrees?: readonly (readonly [number, number])[];
     armSpreadDegreesPerSecond?: number;
     maxArmSpreadDegrees?: number;
@@ -191,6 +197,16 @@ function validateRingOptions(
     options.perBurstAdvanceDegrees = finiteNumber(
       pattern.perBurstAdvanceDegrees,
       `${path}.perBurstAdvanceDegrees`,
+    );
+  if ("perVolleyAdvanceDegrees" in pattern)
+    options.perVolleyAdvanceDegrees = finiteNumber(
+      pattern.perVolleyAdvanceDegrees,
+      `${path}.perVolleyAdvanceDegrees`,
+    );
+  if ("shotHeadingOffsetDegrees" in pattern)
+    options.shotHeadingOffsetDegrees = finiteNumber(
+      pattern.shotHeadingOffsetDegrees,
+      `${path}.shotHeadingOffsetDegrees`,
     );
 
   if ("gapSectorsDegrees" in pattern) {
@@ -341,6 +357,8 @@ function validateArmPattern(value: unknown, path: string): ArmPattern {
         "clockwiseDegreesPerSecond",
         "initialPhaseDegrees",
         "perBurstAdvanceDegrees",
+        "perVolleyAdvanceDegrees",
+        "shotHeadingOffsetDegrees",
         "gapSectorsDegrees",
         "armSpreadDegreesPerSecond",
         "maxArmSpreadDegrees",

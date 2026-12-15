@@ -14,6 +14,7 @@ import {
   curvedShardOrientationAtAge,
   curvedShardPositionAtAge,
   resolveShardLifetime,
+  stepDistanceAtAge,
 } from "../game/simulation/projectiles";
 import { assertSeed, nextSeed, unitFromSeed } from "../game/simulation/random";
 
@@ -115,10 +116,12 @@ export function poseAtAge(
   const travelledTiles =
     motion.kind === "accelerating"
       ? acceleratingDistanceAtAge(motion, speed, ageSeconds)
-      : speed *
-    (ageSeconds < reversalAgeSeconds
-      ? ageSeconds
-      : 2 * reversalAgeSeconds - ageSeconds);
+      : motion.kind === "step"
+        ? stepDistanceAtAge(motion, speed, ageSeconds)
+        : speed *
+          (ageSeconds < reversalAgeSeconds
+            ? ageSeconds
+            : 2 * reversalAgeSeconds - ageSeconds);
   return {
     positionTiles: {
       x: spawnTiles.x + Math.cos(bearingRadians) * travelledTiles,

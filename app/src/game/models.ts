@@ -65,7 +65,13 @@ export type ArenaShape =
       /** The 45-degree corner faces, as |x| + |y| measured from centre (W03). */
       cornerSumTiles: number;
     }>
-  | Readonly<{ kind: "square"; centerTiles: Vector2; halfWidthTiles: number }>;
+  | Readonly<{ kind: "square"; centerTiles: Vector2; halfWidthTiles: number }>
+  | Readonly<{
+      kind: "rectangle";
+      centerTiles: Vector2;
+      halfWidthTiles: number;
+      halfHeightTiles: number;
+    }>;
 
 const squareOctagons = new WeakMap<
   Extract<ArenaShape, { kind: "square" }>,
@@ -201,6 +207,9 @@ export type AttackClockState = {
   rotationPhaseAtEpoch: number;
   ringPhaseRadians: number;
   volleysFired: number;
+  /** Cached random volley-origin indices for the burst group that most recently drew them. */
+  volleyOriginGroupIndex?: number;
+  volleyOriginIndices?: readonly number[];
   /**
    * Plan V23 Q03: only on a marked attack. Its volleys count from the
    * segment's entry, and every volley up to `throughOffsetSeconds` has fired.
@@ -236,6 +245,8 @@ export type EnemyState = {
   wanderTargetTiles: Vector2 | null;
   /** Only meaningful for the wander kind. */
   wanderRetargetAtSeconds: number;
+  /** Drawn once for a `drift-rest-orbit-cycle` enemy: the bearing of its opening straight drift. */
+  movementDriftBearingRadians?: number;
   /** `null` for an archetype with no `health` block, e.g. the Crystal Worm. */
   healthHp: number | null;
   maxHealthHp: number | null;

@@ -21,6 +21,17 @@ test("an octagon's extent covers its corners and its path is closed", () => {
   expect(path.endsWith("Z")).toBe(true);
 });
 
+test("a rectangle's extent covers its longer side plus the half-tile pad", () => {
+  expect(
+    arenaExtentTiles({
+      kind: "rectangle",
+      centerTiles: { x: 0, y: 0 },
+      halfWidthTiles: 10,
+      halfHeightTiles: 11,
+    }),
+  ).toBe(11.5);
+});
+
 test("a square's path is the plain 24 x 24 tile square with no extra rows", () => {
   const path = squareBoundaryPath({
     kind: "square",

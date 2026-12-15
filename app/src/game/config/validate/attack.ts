@@ -2,6 +2,7 @@ import { validateAttackPattern } from "./pattern";
 import type { AuthoredAttackPattern } from "./pattern";
 import type { Vector2 } from "../../models";
 import {
+  finiteNumber,
   frozenList,
   nonnegativeNumber,
   oneOf,
@@ -67,6 +68,7 @@ const validTuningSources = [
   "video-observation",
   "footage-measured",
   "encounter-sheet",
+  "fan-game-extracted",
 ] as const;
 
 /**
@@ -88,6 +90,10 @@ export type AuthoredVolleyOrigins = Readonly<{
   positionsTiles: readonly Vector2[];
   jitterTiles: number;
   jitterSteps: number;
+  /** "cycle" (default) advances through positions in authored order; "random" draws one per burst group. */
+  selection?: "cycle" | "random";
+  /** With random selection, may add a second origin a fixed number of positions further round. */
+  companion?: Readonly<{ chance: number; stepChoices: readonly number[] }>;
 }>;
 
 type AuthoredAttackBase = Readonly<{
@@ -266,7 +272,7 @@ export function validateAttack(
     attack.tuningSource,
     `${path}.tuningSource`,
     validTuningSources,
-    'must be "approved-v3", "wiki-prose", "trainer-authored", "video-observation", "footage-measured" or "encounter-sheet"',
+    'must be "approved-v3", "wiki-prose", "trainer-authored", "video-observation", "footage-measured", "encounter-sheet" or "fan-game-extracted"',
   );
   return Object.freeze({
     id,
@@ -283,6 +289,29 @@ export function validateAttack(
 
 function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrigins {
   const origins = record(value, path);
+  const selection = origins.selection;
+  if (selection !== undefined && selection !== "cycle" && selection !== "random")
+    reject(`${path}.selection`, 'must be "cycle" or "random"');
+  let companion: AuthoredVolleyOrigins["companion"];
+  if ("companion" in origins) {
+    const companionRecord = record(origins.companion, `${path}.companion`);
+    if (selection !== "random")
+      reject(`${path}.companion`, 'requires selection "random"');
+    const chance = positiveNumber(companionRecord.chance, `${path}.companion.chance`);
+    if (chance > 1) reject(`${path}.companion.chance`, "must be at most 1");
+    const steps = frozenList(
+      companionRecord.stepChoices,
+      `${path}.companion.stepChoices`,
+      "must be a nonempty array of whole steps",
+      "must be a nonempty array of whole steps",
+      (entry, stepPath) => {
+        const step = finiteNumber(entry, stepPath);
+        if (!Number.isSafeInteger(step)) reject(stepPath, "must be a safe integer");
+        return step;
+      },
+    );
+    companion = Object.freeze({ chance, stepChoices: steps });
+  }
   return Object.freeze({
     positionsTiles: frozenList(
       origins.positionsTiles,
@@ -293,6 +322,8 @@ function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrig
     ),
     jitterTiles: nonnegativeNumber(origins.jitterTiles, `${path}.jitterTiles`),
     jitterSteps: safeCount(origins.jitterSteps, `${path}.jitterSteps`),
+    ...(selection === undefined ? {} : { selection }),
+    ...(companion === undefined ? {} : { companion }),
   });
 }
 

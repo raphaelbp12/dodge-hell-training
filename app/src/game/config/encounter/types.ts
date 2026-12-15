@@ -38,6 +38,19 @@ export type ProjectileMotion =
       accelerationTilesPerSecondSquared: number;
       /** Positive and different from the bullet's initial `speedTilesPerSecond`. */
       finalSpeedTilesPerSecond: number;
+    }>
+  | Readonly<{
+      kind: "step";
+      rangeTiles: number;
+      /** Age at which the speed switches from `speedTilesPerSecond` to `speedAfterTilesPerSecond`. */
+      stepAfterSeconds: number;
+      speedAfterTilesPerSecond: number;
+    }>
+  | Readonly<{
+      kind: "staged";
+      /** Harmless first-stage travel time before the shard becomes `nextProjectileId`. */
+      firstStageSeconds: number;
+      nextProjectileId: string;
     }>;
 
 export type ProjectileBombSpec = Readonly<{
@@ -59,6 +72,10 @@ export type ProjectileAppearanceSpec = Readonly<{
   /** Compound collision rectangles derived from the opaque pixel runs. */
   partsTiles: readonly (readonly Vector2[])[];
   source: string;
+  /** Clockwise rotation added to the drawn shard heading, degrees. */
+  rotationOffsetDegrees?: number;
+  /** False keeps the sprite at a fixed upright rotation instead of turning with its heading; default true. */
+  rotatesWithHeading?: boolean;
   bomb?: ProjectileBombSpec;
 }>;
 
@@ -119,6 +136,10 @@ export type RingPattern = Readonly<{
   initialPhaseRadians: number;
   clockwiseDegreesPerSecond: number;
   perBurstAdvanceDegrees?: number;
+  /** Advances the ring once for every volley fired by its clock, not per burst group. */
+  perVolleyAdvanceDegrees?: number;
+  /** Rotates each fired shard's heading away from its outward spawn bearing (e.g. +90 for a clockwise tangent). */
+  shotHeadingOffsetDegrees?: number;
   gapSectorsDegrees?: readonly (readonly [number, number])[];
   armSpreadDegreesPerSecond?: number;
   maxArmSpreadDegrees?: number;
@@ -236,6 +257,16 @@ export type MovementSpec =
       stopSeconds: number;
       chaseSpeedTilesPerSecond: number;
       chaseWithinTiles: number;
+    }>
+  | Readonly<{
+      kind: "drift-rest-orbit-cycle";
+      driftSpeedTilesPerSecond: number;
+      driftSeconds: number;
+      restSeconds: number;
+      orbitSeconds: number;
+      orbitDegreesPerSecond: number;
+      direction: "cw" | "ccw";
+      orbitRadiusTiles: number;
     }>;
 
 export type Progression = Readonly<{ kind: "none" }>;

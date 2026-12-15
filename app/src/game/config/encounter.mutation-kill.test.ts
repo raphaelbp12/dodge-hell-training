@@ -933,10 +933,7 @@ describe("bounds and resolvers", () => {
   });
   test("attackShardBound arithmetic", () => {
     const b = bulletOf(base, bulletId);
-    const life =
-      b.motion.kind === "boomerang"
-        ? b.motion.lifetimeSeconds
-        : b.motion.rangeTiles / b.speedTilesPerSecond;
+    const life = b.motion.kind === "boomerang" ? b.motion.lifetimeSeconds : b.motion.kind === "staged" ? b.motion.firstStageSeconds : b.motion.rangeTiles / b.speedTilesPerSecond;
     const a = ringAttack(
       { arms: 3 },
       {

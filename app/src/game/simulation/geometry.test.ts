@@ -1204,7 +1204,6 @@ test("Crystal Worm's circle containment is unchanged by the octagon branch, acro
     expect(constrained.y).toBeCloseTo((bearing.y / length) * limitTiles, 9);
   }
 });
-
 test("the glaive's visible X is the hitbox: arms hit, empty quadrants miss", () => {
   const glaive = projectileOf(
     encounterConfigOf("killer-bee-queen"),
