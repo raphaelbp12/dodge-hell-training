@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { EncounterHandle } from "./game/phaser/encounter";
 import {
   DEFAULT_ENCOUNTER_ID,
@@ -20,7 +20,12 @@ import { selectedRulesVersion } from "./ui/historyModel";
 import { EncounterScreen } from "./ui/EncounterScreen";
 import { ReplayLibrary } from "./storage/replays";
 import { ReplaysScreen } from "./ui/replays/ReplaysScreen";
-import type { ReplayFile } from "./game/replay/replay";
+import {
+  isChallengeReplay,
+  replaySetupOf,
+  type AnyReplayFile,
+  type ReplayFile,
+} from "./game/replay/replay";
 import { HomeScreen } from "./ui/home/HomeScreen";
 import { TitleLogo } from "./ui/home/TitleLogo";
 import { MedalToast } from "./ui/achievements/MedalToast";
@@ -68,7 +73,16 @@ export default function App() {
   /** A Training fight or a replay is on screen. */
   const [launched, setLaunched] = useState(false);
   /** The file being played back; null for a live attempt (D-46-6). */
-  const [replayFile, setReplayFile] = useState<ReplayFile | null>(null);
+  /** The fights being played back: one for a Training replay, every fight of the run for a Challenge replay. */
+  const [replay, setReplay] = useState<{
+    fights: readonly ReplayFile[];
+    index: number;
+  } | null>(null);
+  const replayFile = replay ? replay.fights[replay.index] : null;
+  const replaySetup = useMemo(
+    () => (replayFile ? replaySetupOf(replayFile) : null),
+    [replayFile],
+  );
   const [library] = useState(() => new ReplayLibrary(() => window.indexedDB));
   /** Changes whenever a replay starts, so a fight already on screen is rebuilt for it. */
   const [replayKey, setReplayKey] = useState(0);
@@ -135,14 +149,20 @@ export default function App() {
     </>
   );
   // The page stays as it is while the replay plays, so Stop returns to Replays or to Training.
-  const watch = (file: ReplayFile) => {
-    setSelectedEncounterId(file.encounterId);
+  const play = (fights: readonly ReplayFile[], index: number) => {
+    setSelectedEncounterId(fights[index].encounterId);
     setDrill(null);
     setPreviewPhase(null);
-    setReplayFile(file);
+    setReplay({ fights, index });
     setReplayKey((key) => key + 1);
     setLaunched(true);
   };
+  const watch = (file: AnyReplayFile) =>
+    play(isChallengeReplay(file) ? file.fights : [file], 0);
+  const encounterTitle =
+    replay && replay.fights.length > 1
+      ? `${selectedEncounter.displayName} - fight ${replay.index + 1} of ${replay.fights.length}`
+      : selectedEncounter.displayName;
   return (
     <main
       ref={shell}
@@ -196,18 +216,23 @@ export default function App() {
               music={music}
               debugSettings={DEFAULT_DEBUG_SETTINGS}
               replayFile={replayFile}
+              onNextReplay={
+                replay && replay.index + 1 < replay.fights.length
+                  ? () => play(replay.fights, replay.index + 1)
+                  : undefined
+              }
               onHome={() => {
                 setLaunched(false);
-                setReplayFile(null);
+                setReplay(null);
                 setDrill(null);
               }}
               history={history}
               historySnapshot={historySnapshot}
               onHistoryChange={onHistoryChange}
               encounterHandle={encounterHandle}
-              config={selectedConfig}
-              displayName={selectedEncounter.displayName}
-              drill={drill}
+              config={replaySetup?.config ?? selectedConfig}
+              displayName={encounterTitle}
+              drill={replaySetup ? replaySetup.drill : drill}
               onDrillChange={setDrill}
               sessionTools={audioControls}
             />
@@ -222,6 +247,7 @@ export default function App() {
               historySnapshot={historySnapshot}
               onHistoryChange={onHistoryChange}
               bests={bests}
+              library={library}
               sessionTools={audioControls}
               startButton={startButton}
               onRunChange={setRunEncounterId}

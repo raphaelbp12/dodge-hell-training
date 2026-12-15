@@ -9,6 +9,8 @@ import type { PlaybackView } from "../game/replay/playback";
 import type { ReplayFile } from "../game/replay/replay";
 import { AttemptHistory, HISTORY_STORAGE_KEY } from "../storage/attempts";
 import { encounterView } from "../test/encounter-view";
+import type { ChallengeSession } from "./challengeSession";
+import { challengeGoalOf } from "./challenge/goal";
 import { EncounterScreen } from "./EncounterScreen";
 
 // There is no prop seam for the Phaser runtime, so the module that creates it is faked.
@@ -365,4 +367,67 @@ test("a debug attempt after a saved best run clears the best-run line", async ()
   expect(screen.getByText("Best run saved to Replays")).toBeVisible();
   act(() => options.onResult?.({ ...ok, attemptId: 2, rulesVersion: DEBUG_RULES_VERSION }));
   expect(screen.queryByText("Best run saved to Replays")).not.toBeInTheDocument();
+});
+
+const challengeSession = (): ChallengeSession => ({
+  entryLine: "Fight 1 of 6, Easy",
+  entry: { encounterId: "killer-bee-queen", difficulty: "easy" },
+  goal: challengeGoalOf({ encounterId: "killer-bee-queen", difficulty: "easy" }),
+  next: null,
+  runStatus: "playing",
+  entryNumber: 1,
+  entryCount: 6,
+  onOutcome: vi.fn(),
+  onNext: vi.fn(),
+  onNewRun: vi.fn(),
+  onPlaylists: vi.fn(),
+});
+const endedAtEnd = () =>
+  publish(encounterView({ status: "running", result: null, playback: { ...playback, atEnd: true, step: 300 } }));
+
+test("Next fight shows on an ended replay only when onNextReplay is given, before Watch again, and calls it", async () => {
+  const first = mount({ replayFile });
+  endedAtEnd();
+  expect(screen.queryByRole("button", { name: "Next fight" })).toBeNull();
+  first.unmount();
+  const onNextReplay = vi.fn();
+  mount({ replayFile, onNextReplay });
+  endedAtEnd();
+  const ended = screen.getByRole("region", { name: "Replay ended" });
+  const names = Array.from(ended.querySelectorAll("button")).map((b) => b.textContent);
+  expect(names.indexOf("Next fight")).toBeGreaterThanOrEqual(0);
+  expect(names.indexOf("Next fight")).toBeLessThan(names.indexOf("Watch again"));
+  await userEvent.click(screen.getByRole("button", { name: "Next fight" }));
+  expect(onNextReplay).toHaveBeenCalledTimes(1);
+});
+
+test("createEncounter receives the challenge entry, and none in Training", () => {
+  const challenge = challengeSession();
+  const first = mount({ challenge });
+  expect(options.challengeEntry).toEqual(challenge.entry);
+  first.unmount();
+  mount();
+  expect(options.challengeEntry).toBeUndefined();
+});
+
+test("a challenge fight's outcome reaches the session with its recording, or null without one", () => {
+  const challenge = challengeSession();
+  mount({ challenge });
+  const result = { attemptId: 1, rulesVersion: config.rulesVersion, elapsedSeconds: 5, hitsTaken: 0, outcome: "death" as const };
+  act(() => options.onResult?.(result, replayFile));
+  expect(challenge.onOutcome).toHaveBeenLastCalledWith("death", replayFile);
+  act(() => options.onResult?.({ ...result, attemptId: 2 }));
+  expect(challenge.onOutcome).toHaveBeenLastCalledWith("death", null);
+});
+
+test("the best run is offered, and Save replay saves, under the display name", async () => {
+  const entry = { name: "Killer Bee Queen" };
+  const library = { offerBest: vi.fn().mockResolvedValue(entry), save: vi.fn().mockResolvedValue(entry), warning: null };
+  mount({ library: library as unknown as Props["library"] });
+  const ok = { attemptId: 1, rulesVersion: config.rulesVersion, elapsedSeconds: 5, hitsTaken: 0, outcome: "death" as const };
+  await act(async () => options.onResult?.(ok, replayFile));
+  expect(library.offerBest).toHaveBeenCalledWith(replayFile, "Killer Bee Queen");
+  publish(encounterView({ status: "ended", result: ok, elapsedSeconds: 5, hitsTaken: 0 }));
+  await userEvent.click(screen.getByRole("button", { name: "Save replay" }));
+  expect(library.save).toHaveBeenCalledWith(replayFile, "Killer Bee Queen");
 });

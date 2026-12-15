@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { resolveChallengeEntry } from "../config/challenge-entry";
 import { ENCOUNTER_CONFIG } from "../config/encounter";
 import { createSimulation } from "../simulation/simulation";
 import type { DrillSelection, SimulationInput } from "../models";
@@ -457,6 +458,49 @@ test("playing a recording back reproduces the live run and writes no recording",
   });
   expect(playback.simulation.hitsTaken).toBe(live.simulation.hitsTaken);
   expect(playback.recording).toBeNull();
+});
+
+const challengeSession = (entry: Parameters<typeof resolveChallengeEntry>[0]) => {
+  const { config, drill } = resolveChallengeEntry(entry);
+  const session = new SessionController(() => seed, { drill }, config, undefined, entry);
+  session.start();
+  session.retry();
+  return { session, config };
+};
+
+test("a Challenge fight records its entry's encounter, difficulty and drill, and plays back alike", () => {
+  const entry = { encounterId: "killer-bee-queen", difficulty: "normal", drillPhaseIndices: [2] } as const;
+  const { session: live, config } = challengeSession(entry);
+  const script = [idle, east, east, idle, east, east, east, idle];
+  script.forEach((input) => live.advance(tick, input));
+  kill(live);
+  const recording = live.recording!;
+  expect(recording).toMatchObject({
+    encounterId: "killer-bee-queen",
+    rulesVersion: live.simulation.rulesVersion,
+    seed,
+    challenge: { difficulty: "normal", drillPhaseIndices: [2] },
+  });
+  expect(recording.rulesVersion).toContain("-challenge-normal-");
+  expect(recording.rulesVersion).toContain("-drill-p2-once");
+  expect(validateReplayFile(recording)).toBe(recording);
+
+  // The supplied encounter is ignored: the file's entry is resolved again.
+  const playback = replayOf(recording);
+  playback.start();
+  playback.advance(config.session.startCountdownSeconds, idle);
+  for (let step = 0; step < script.length; step++) playback.advance(tick, idle);
+  kill(playback);
+  expect(playback.simulation).toEqual(live.simulation);
+  expect(playback.simulation.config.rulesVersion).toBe(config.rulesVersion);
+});
+
+test("a Challenge fight without a drill records only its difficulty", () => {
+  const { session } = challengeSession({ encounterId: "loom", difficulty: "hard" });
+  session.advance(tick, east);
+  kill(session);
+  expect(session.recording).toMatchObject({ encounterId: "loom" });
+  expect(session.recording!.challenge).toStrictEqual({ difficulty: "hard" });
 });
 
 test("a replay takes its encounter and seed from the file, not the supplier", () => {

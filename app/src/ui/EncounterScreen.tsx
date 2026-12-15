@@ -24,7 +24,7 @@ import { ControlsDialog } from "./ControlsDialog";
 import { ResultsPanel } from "./ResultsPanel";
 import type { ReplayFile } from "../game/replay/replay";
 import type { ReplayLibrary } from "../storage/replays";
-import { replayNickname } from "./replays/replayNames";
+import { drillRulesVersion } from "../game/config/drill";
 import { SessionRail } from "./SessionRail";
 import { ReplayTransport } from "./replays/ReplayTransport";
 import { formatSeconds } from "./format";
@@ -80,6 +80,7 @@ export function EncounterScreen({
   challenge,
   library,
   onWatchReplay,
+  onNextReplay,
 }: {
   zoomPreference: RefObject<number>;
   /** Presentation-only overlays flag, kept in memory across Retry and Home (D-50-4). */
@@ -107,6 +108,8 @@ export function EncounterScreen({
   library?: ReplayLibrary;
   /** Training only: plays a recording on this screen's own runtime. */
   onWatchReplay?: (file: ReplayFile) => void;
+  /** Set while the replay of a Challenge run has a fight after this one. */
+  onNextReplay?: () => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
@@ -192,6 +195,7 @@ export function EncounterScreen({
         seed: readSeedFromLocation(),
         drill: { drill: initialDrill.current },
         replay: initialReplay.current ?? undefined,
+        challengeEntry: challengeRef.current?.entry,
         initialZoom: zoomPreference.current,
         initialOverlaysVisible: overlaysPreference.current,
         onOverlaysVisibleChange: (visible) => {
@@ -216,7 +220,7 @@ export function EncounterScreen({
           if (result.rulesVersion === DEBUG_RULES_VERSION) return;
           if (recording && library && !challengeRef.current) {
             void library
-              .offerBest(recording, replayNickname(recording.seed))
+              .offerBest(recording, displayName)
               .then((entry) => {
                 if (active && entry) setBestSaved(true);
               });
@@ -227,7 +231,7 @@ export function EncounterScreen({
           onHistoryChange(
             history.save({ id: `${runtimeId}:${attemptId}`, ...metrics }),
           );
-          challengeRef.current?.onOutcome(result.outcome);
+          challengeRef.current?.onOutcome(result.outcome, recording ?? null);
         },
         onRetryRequest: initialChallenge ? () => challengeRef.current?.onNewRun() : undefined,
       },
@@ -266,9 +270,12 @@ export function EncounterScreen({
     setPhaseOpen(false);
     runtime.current?.retry();
   };
+  // A Challenge fight's replay brings its drill, which is part of the version it was recorded on.
+  const currentRulesVersion = drillRulesVersion(config.rulesVersion, drill);
   const rulesVersionMismatch =
-    replayFile !== null && replayFile.rulesVersion !== config.rulesVersion;
-  const surviveSeconds = challenge?.goal.surviveSeconds ?? null;
+    replayFile !== null && replayFile.rulesVersion !== currentRulesVersion;
+  const surviveSeconds =
+    challenge?.goal.surviveSeconds ?? (replayFile && config.surviveSeconds) ?? null;
   const dangerous =
     view.status === "running" &&
     view.healthHp / PALADIN_STATS.healthHp < DANGER_HEALTH_FRACTION;
@@ -381,7 +388,7 @@ export function EncounterScreen({
           {replayFile && rulesVersionMismatch && (
             <p role="status" aria-label="Rules version notice">
               This replay was recorded on rules version {replayFile.rulesVersion};
-              this game is on {config.rulesVersion}. Playback continues.
+              this game is on {currentRulesVersion}. Playback continues.
             </p>
           )}
           {replayEnded && (
@@ -393,6 +400,11 @@ export function EncounterScreen({
                 {formatSeconds(view.elapsedSeconds, 1)}, {view.hitsTaken}{" "}
                 {view.hitsTaken === 1 ? "hit" : "hits"}
               </p>
+              {onNextReplay && (
+                <button type="button" onClick={onNextReplay}>
+                  Next fight
+                </button>
+              )}
               <button type="button" onClick={() => runtime.current?.retry()}>
                 Watch again
               </button>
@@ -414,7 +426,7 @@ export function EncounterScreen({
               onSaveReplay={
                 library
                   ? async (file) => {
-                      const entry = await library.save(file, replayNickname(file.seed));
+                      const entry = await library.save(file, displayName);
                       return entry
                         ? { saved: entry.name }
                         : { warning: library.warning ?? "The replay could not be saved." };

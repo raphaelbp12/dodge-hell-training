@@ -1,5 +1,4 @@
 import { cloneSimulation } from "../bot/bot";
-import { ENCOUNTER_CONFIGS } from "../config/encounter";
 import type {
   AcceptedHit,
   SimulationEvent,
@@ -11,7 +10,7 @@ import {
   type DetonationEvent,
   type SimulationState,
 } from "../simulation/simulation";
-import { ReplayPlayer, type ReplayFile } from "./replay";
+import { ReplayPlayer, replaySetupOf, type ReplayFile } from "./replay";
 
 export const PLAYBACK_SPEEDS = [0.25, 0.5, 1, 2, 4] as const;
 
@@ -78,17 +77,18 @@ export class ReplayPlayback {
   private lastScanPhaseIndex: number | undefined;
   private totalSteps: number;
 
-  constructor(file: ReplayFile) {
+  constructor(file: ReplayFile, setup = replaySetupOf(file)) {
     this.file = file;
     this.player = new ReplayPlayer(file);
-    const config = ENCOUNTER_CONFIGS[file.encounterId];
+    const { config, drill } = setup;
     this.fixedStepSeconds = config.simulation.fixedStepSeconds;
     this.checkpointSteps = Math.max(
       1,
       Math.round(CHECKPOINT_INTERVAL_SECONDS / this.fixedStepSeconds),
     );
-    this.state = createSimulation(config, file.seed);
-    this.scanState = createSimulation(config, file.seed);
+    // The same options a live session passes, so the two simulations start alike.
+    this.state = createSimulation(config, file.seed, { drill });
+    this.scanState = createSimulation(config, file.seed, { drill });
     this.lastScanPhaseIndex = primaryPhaseIndex(this.scanState);
     this.checkpoints.push(cloneSimulation(this.scanState));
     this.totalSteps = file.durationSteps;

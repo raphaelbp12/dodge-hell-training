@@ -1,9 +1,13 @@
 import { expect, test } from "vitest";
-import { DEFAULT_ENCOUNTER_ID } from "../config/encounter";
+import { resolveChallengeEntry } from "../config/challenge-entry";
+import { DEFAULT_ENCOUNTER_ID, ENCOUNTER_CONFIGS } from "../config/encounter";
 import type { SimulationInput } from "../models";
 import {
+  isChallengeReplay,
   ReplayPlayer,
   ReplayRecorder,
+  replaySetupOf,
+  validateAnyReplayFile,
   validateReplayFile,
   type ReplayFile,
 } from "./replay";
@@ -28,6 +32,80 @@ function validFile(overrides: Record<string, unknown> = {}): ReplayFile {
   };
   return { ...file, ...overrides };
 }
+
+const QUEEN = "killer-bee-queen";
+const queenDrill = { difficulty: "normal", drillPhaseIndices: [2] } as const;
+
+test("a Challenge fight's difficulty and drill are checked", () => {
+  const plain = validFile({ challenge: { difficulty: "hard" } });
+  expect(validateReplayFile(plain)).toBe(plain);
+  const drilled = validFile({ encounterId: QUEEN, challenge: queenDrill });
+  expect(validateReplayFile(drilled)).toBe(drilled);
+
+  expect(() => validateReplayFile(validFile({ challenge: "hard" }))).toThrow(
+    "Invalid replay file: challenge must be an object",
+  );
+  for (const challenge of [{}, { difficulty: "brutal" }])
+    expect(() => validateReplayFile(validFile({ challenge }))).toThrow(
+      "Invalid replay file: challenge.difficulty must be easy, normal or hard",
+    );
+  // Playback reads `challenge` as a playlist entry, so a file may not slip another field into it.
+  expect(() =>
+    validateReplayFile(validFile({ challenge: { difficulty: "easy", encounterId: "nope" } })),
+  ).toThrow("Invalid replay file: challenge.encounterId is not a known field");
+  // An encounter the difficulties do not cover cannot be resolved at playback.
+  expect(() =>
+    validateReplayFile(validFile({ encounterId: "ghost", challenge: { difficulty: "easy" } }), ["ghost"]),
+  ).toThrow("Invalid replay file: challenge has no difficulty for this encounter");
+  // An empty, out-of-range, fractional or non-list drill, and a drill on a survive encounter.
+  const badDrills: [string, unknown][] = [
+    [QUEEN, []],
+    [QUEEN, [99]],
+    [QUEEN, [0.5]],
+    [QUEEN, "2"],
+    ["loom", [0]],
+  ];
+  for (const [encounterId, drillPhaseIndices] of badDrills)
+    expect(() =>
+      validateReplayFile(validFile({ encounterId, challenge: { difficulty: "easy", drillPhaseIndices } })),
+    ).toThrow("Invalid replay file: challenge.drillPhaseIndices must be a phase drill of this encounter");
+});
+
+test("replaySetupOf gives the baseline for a Training file and the resolved entry for a Challenge fight", () => {
+  const training = replaySetupOf(validFile());
+  expect(training.config).toBe(ENCOUNTER_CONFIGS[DEFAULT_ENCOUNTER_ID]);
+  expect(training.drill).toBeNull();
+  const queen = resolveChallengeEntry({ encounterId: QUEEN, ...queenDrill });
+  expect(replaySetupOf(validFile({ encounterId: QUEEN, challenge: queenDrill }))).toEqual(queen);
+  // An unvalidated file cannot name another encounter inside `challenge`.
+  const hostile = { ...queenDrill, encounterId: "nope" };
+  expect(replaySetupOf(validFile({ encounterId: QUEEN, challenge: hostile }))).toEqual(queen);
+});
+
+test("a run file (format version 2) needs a playlist, a rules version and valid fights", () => {
+  const run = {
+    formatVersion: 2,
+    playlistId: "easy",
+    rulesVersion: "p1",
+    fights: [validFile(), validFile({ challenge: { difficulty: "easy" } })],
+  };
+  expect(validateAnyReplayFile(run)).toBe(run);
+  expect(isChallengeReplay(validateAnyReplayFile(run))).toBe(true);
+  const fight = validFile();
+  expect(validateAnyReplayFile(fight)).toBe(fight);
+  expect(isChallengeReplay(fight)).toBe(false);
+
+  const rejects = (overrides: Record<string, unknown>, message: string) =>
+    expect(() => validateAnyReplayFile({ ...run, ...overrides })).toThrow(`Invalid replay file: ${message}`);
+  rejects({ playlistId: "" }, "playlistId must be a non-empty string");
+  rejects({ playlistId: 3 }, "playlistId must be a non-empty string");
+  rejects({ rulesVersion: "" }, "rulesVersion must be a non-empty string");
+  rejects({ fights: [] }, "fights must be a nonempty list");
+  rejects({ fights: "x" }, "fights must be a nonempty list");
+  rejects({ fights: [validFile(), validFile({ seed: undefined })] }, "fights[1]: seed is missing");
+  rejects({ formatVersion: 3 }, "formatVersion must be 1");
+  expect(() => validateAnyReplayFile(null)).toThrow("Invalid replay file: file must be an object");
+});
 
 test("recorder stores one entry per input change and none for repeats", () => {
   const recorder = new ReplayRecorder();

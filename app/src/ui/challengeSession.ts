@@ -1,4 +1,6 @@
 import type { ChallengeRunStatus } from "../game/config/challenge-run";
+import type { PlaylistEntry } from "../game/config/playlists";
+import type { ReplayFile } from "../game/replay/replay";
 import type { ChallengeGoal } from "./challenge/goal";
 
 /**
@@ -16,7 +18,10 @@ export type ChallengeSession = Readonly<{
   /** One-based, for "Run over at fight 3 of 6". */
   entryNumber: number;
   entryCount: number;
-  onOutcome: (outcome: "cleared" | "death") => void;
+  /** The playlist entry being played; the fight's recording names its difficulty and drill. */
+  entry: PlaylistEntry;
+  /** `recording` is null when the attempt could not be recorded. */
+  onOutcome: (outcome: "cleared" | "death", recording: ReplayFile | null) => void;
   onNext: () => void;
   onNewRun: () => void;
   onPlaylists: () => void;

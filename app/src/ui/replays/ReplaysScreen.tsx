@@ -1,41 +1,45 @@
 import { useCallback, useEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
+import { playlistRulesVersion } from "../../game/config/challenge-entry";
 import { ENCOUNTER_LIST, encounterConfigOf } from "../../game/config/encounter";
-import type { ReplayFile } from "../../game/replay/replay";
-import { REPLAY_NAME_MAX_LENGTH, type ReplayEntry, type ReplayLibrary } from "../../storage/replays";
+import { PLAYLISTS, type Playlist } from "../../game/config/playlists";
+import type { AnyReplayFile } from "../../game/replay/replay";
+import {
+  REPLAY_NAME_MAX_LENGTH,
+  replayFactsOf,
+  type ReplayEntry,
+  type ReplayFacts,
+  type ReplayLibrary,
+} from "../../storage/replays";
 import { downloadReplay } from "../downloadReplay";
 import { formatSeconds } from "../format";
 import { readReplayFile } from "../readReplayFile";
 import { encountersDefaultFirst } from "../home/bossCards";
 import { PageFooter } from "../PageFooter";
-import { HOUSE_REPLAYS, type HouseReplay } from "./houseReplays";
-import { replayNickname } from "./replayNames";
+import { HOUSE_REPLAYS, isBotReplay, type HouseReplay } from "./houseReplays";
+import { replayNickname, replayTitle } from "./replayNames";
 import styles from "./Replays.module.css";
 
 type Props = Readonly<{
   library: ReplayLibrary;
-  onWatch: (file: ReplayFile) => void;
+  onWatch: (file: AnyReplayFile) => void;
   houseReplays?: readonly HouseReplay[];
 }>;
 
-type Facts = Readonly<{
-  encounterId: string;
-  rulesVersion: string;
-  durationSteps: number;
-  fixedStepSeconds: number;
-  hitsTaken: number;
-  outcome: "death" | "cleared" | null;
-  savedAtIso?: string;
-}>;
+type Facts = ReplayFacts & Readonly<{ savedAtIso?: string }>;
 
-type House = { file: ReplayFile } | { error: string } | null;
+type House = { file: AnyReplayFile } | { error: string } | null;
 
-const factsOf = (file: ReplayFile): Facts => ({
-  ...file,
-  outcome: file.outcome ?? null,
-});
 const seconds = (f: Facts) => f.durationSteps * f.fixedStepSeconds;
 const houseName = (id: string) =>
   id.replace(/-/g, " ").replace(/\b[a-z]/g, (c) => c.toUpperCase());
+
+/** A best run is named after what was played, and so is a saved replay that still has its old seed nickname. */
+const shownName = (entry: ReplayEntry) =>
+  entry.kind !== "saved" || entry.name === replayNickname(entry.seed) ? replayTitle(entry) : entry.name;
+
+const runRules: Record<string, string> = {};
+/** Resolving a playlist applies each fight's difficulty, so it is done once per playlist. */
+const currentRunRules = (playlist: Playlist) => (runRules[playlist.id] ??= playlistRulesVersion(playlist));
 
 function Card(props: {
   name: string;
@@ -45,20 +49,36 @@ function Card(props: {
   extra?: ReactNode;
 }) {
   const { facts } = props;
-  const known = ENCOUNTER_LIST.find((e) => e.id === facts.encounterId);
-  const outcome = facts.outcome === "cleared" ? "Cleared" : facts.outcome === "death" ? "Slain" : "Recording";
-  const older = known !== undefined && facts.rulesVersion !== encounterConfigOf(facts.encounterId).rulesVersion;
+  const { run } = facts;
+  const subject = replayTitle(facts);
+  const playlist = run && PLAYLISTS.find((p) => p.id === run.playlistId);
+  const completed = run
+    ? playlist !== undefined && run.fightsCleared >= playlist.entries.length
+    : facts.outcome === "cleared";
+  const outcome = run
+    ? completed
+      ? "Completed"
+      : `${run.fightsCleared}${playlist ? ` of ${playlist.entries.length}` : ""} fights cleared`
+    : completed
+      ? "Cleared"
+      : facts.outcome === "death"
+        ? "Slain"
+        : "Recording";
+  const older = run
+    ? playlist !== undefined && facts.rulesVersion !== currentRunRules(playlist)
+    : ENCOUNTER_LIST.some((e) => e.id === facts.encounterId) &&
+      facts.rulesVersion !== encounterConfigOf(facts.encounterId).rulesVersion;
   return (
     <div className={styles.card} data-outcome={facts.outcome ?? "unknown"}>
-      <span className={styles.reel} aria-hidden="true" />
+      <span className={styles.screen} aria-hidden="true" />
       <div className={styles.body}>
         <h4 className={styles.name}>{props.name}</h4>
         <p className={styles.meta}>
-          <span>{known?.displayName ?? facts.encounterId}</span>
+          {subject !== props.name && <span>{subject}</span>}
           <span>{outcome}</span>
           <span>{formatSeconds(seconds(facts), 1)}</span>
           <span>{facts.hitsTaken} {facts.hitsTaken === 1 ? "hit" : "hits"}</span>
-          {facts.outcome === "cleared" && facts.hitsTaken === 0 && (
+          {completed && facts.hitsTaken === 0 && (
             <span className={styles.badge}>Flawless</span>
           )}
           {facts.savedAtIso && <span>{new Date(facts.savedAtIso).toLocaleDateString()}</span>}
@@ -76,6 +96,17 @@ function Card(props: {
 
 const longestOf = (list: readonly Facts[]) => Math.max(1e-9, ...list.map(seconds));
 
+/** A shelf slot with no replay in it. */
+const placeholder = (name: string, text: string) => (
+  <div className={`${styles.card} ${styles.empty}`}>
+    <span className={styles.screen} aria-hidden="true" />
+    <div className={styles.body}>
+      <h4 className={styles.name}>{name}</h4>
+      <p className={styles.meta}>{text}</p>
+    </div>
+  </div>
+);
+
 export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }: Props) {
   const [entries, setEntries] = useState<readonly ReplayEntry[]>([]);
   const [warning, setWarning] = useState<string | null>(library.warning);
@@ -83,7 +114,7 @@ export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }
   const [renaming, setRenaming] = useState<{ id: string; text: string } | null>(null);
   const [confirming, setConfirming] = useState<string | null>(null);
   const [houses, setHouses] = useState<Record<string, House>>({});
-  const [loaded, setLoaded] = useState<ReplayFile | null>(null);
+  const [loaded, setLoaded] = useState<AnyReplayFile | null>(null);
   const [loadedSaved, setLoadedSaved] = useState<string | null>(null);
   const [savingLoaded, setSavingLoaded] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -125,7 +156,7 @@ export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }
     };
   }, []);
 
-  const fetchFile = async (id: string): Promise<ReplayFile | null> => {
+  const fetchFile = async (id: string): Promise<AnyReplayFile | null> => {
     const file = await library.load(id);
     if (!mounted.current) return null;
     if (!file) setNotice({ id, text: "This replay could not be read." });
@@ -159,14 +190,15 @@ export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }
 
   const knownEncounter = (id: string) => ENCOUNTER_LIST.some((e) => e.id === id);
 
-  /** Buttons for a stored entry; `removable` is true for best and saved runs. */
+  /** A stored entry with its buttons; `kind` names the shelf whose heading takes focus after a delete. */
   const libraryCard = (entry: ReplayEntry, longest: number, kind: string) => {
-    const label = (verb: string) => `${verb} ${entry.name}`;
+    const name = shownName(entry);
+    const label = (verb: string) => `${verb} ${name}`;
     const isRenaming = renaming?.id === entry.id;
     const mine = notice?.id === entry.id ? notice.text : null;
     return (
       <Card
-        name={entry.name}
+        name={name}
         facts={entry}
         longest={longest}
         extra={mine && <p role="alert" className={styles.alert}>{mine}</p>}
@@ -180,7 +212,7 @@ export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }
             }}
           >
             <input
-              aria-label={`New name for ${entry.name}`}
+              aria-label={`New name for ${name}`}
               value={renaming.text}
               maxLength={REPLAY_NAME_MAX_LENGTH}
               autoFocus
@@ -235,7 +267,7 @@ export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }
               <button
                 type="button"
                 aria-label={label("Rename")}
-                onClick={() => setRenaming({ id: entry.id, text: entry.name })}
+                onClick={() => setRenaming({ id: entry.id, text: name })}
               >
                 Rename
               </button>
@@ -249,15 +281,12 @@ export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }
     );
   };
 
+  const runs = entries.filter((e) => e.kind === "challenge");
   const bests = entries.filter((e) => e.kind === "best");
   const saved = entries.filter((e) => e.kind === "saved");
+  const runLongest = longestOf(runs);
   const bestLongest = longestOf(bests);
   const savedLongest = longestOf(saved);
-  const houseFacts = houseReplays.flatMap((h) => {
-    const state = houses[h.id];
-    return state && "file" in state ? [factsOf(state.file)] : [];
-  });
-  const houseLongest = longestOf(houseFacts);
 
   const loadPicked = async (file: File | undefined) => {
     if (!file) return;
@@ -281,6 +310,51 @@ export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }
     </h3>
   );
 
+  /** A shelf of files bundled with the app (`app/replays/`). */
+  const bundledShelf = (key: string, title: string, list: readonly HouseReplay[]) => {
+    const fileOf = (h: HouseReplay) => {
+      const state = houses[h.id];
+      return state && "file" in state ? state.file : null;
+    };
+    const longest = longestOf(list.flatMap((h) => fileOf(h) ?? []).map(replayFactsOf));
+    return (
+      <section aria-labelledby={`replays-${key}`}>
+        {heading(key, `replays-${key}`, title)}
+        {list.length === 0 && <p className={styles.note}>None selected yet.</p>}
+        <ul className={styles.list}>
+          {list.map((h) => {
+            const file = fileOf(h);
+            const state = houses[h.id];
+            if (!file)
+              return (
+                <li key={h.id}>
+                  {placeholder(houseName(h.id), state && "error" in state ? state.error : "Loading")}
+                </li>
+              );
+            const facts = replayFactsOf(file);
+            const name = replayTitle(facts);
+            return (
+              <li key={h.id}>
+                <Card name={name} facts={facts} longest={longest}>
+                  {knownEncounter(facts.encounterId) && (
+                    <button type="button" aria-label={`Watch ${name}`} onClick={() => onWatch(file)}>
+                      Watch
+                    </button>
+                  )}
+                  <button type="button" aria-label={`Download ${name}`} onClick={() => downloadReplay(file)}>
+                    Download
+                  </button>
+                </Card>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    );
+  };
+
+  const loadedFacts = loaded && replayFactsOf(loaded);
+
   return (
     <div className={styles.page}>
       <header className={styles.top}>
@@ -288,26 +362,38 @@ export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }
       </header>
       {warning && <p role="status" className={styles.warning}>{warning}</p>}
 
+      <section aria-labelledby="replays-challenge">
+        {heading("challenge", "replays-challenge", "Your best challenges")}
+        <ul className={styles.list}>
+          {PLAYLISTS.map(({ id, displayName }) => {
+            const entry = runs.find((e) => e.id === `challenge:${id}`);
+            return (
+              <li key={id}>
+                {entry
+                  ? libraryCard(entry, runLongest, "challenge")
+                  : placeholder(
+                      displayName,
+                      "The best run of this difficulty is saved here automatically when a Challenge run ends.",
+                    )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
       <section aria-labelledby="replays-best">
-        {heading("best", "replays-best", "Best runs")}
+        {heading("best", "replays-best", "Your best trainings")}
         <ul className={styles.list}>
           {encountersDefaultFirst().map(({ id, displayName }) => {
             const entry = bests.find((e) => e.id === `best:${id}`);
             return (
               <li key={id}>
-                {entry ? (
-                  libraryCard(entry, bestLongest, "best")
-                ) : (
-                  <div className={`${styles.card} ${styles.empty}`}>
-                    <span className={styles.reel} aria-hidden="true" />
-                    <div className={styles.body}>
-                      <h4 className={styles.name}>{displayName}</h4>
-                      <p className={styles.meta}>
-                        The best run of this encounter is saved here automatically when you finish a fight.
-                      </p>
-                    </div>
-                  </div>
-                )}
+                {entry
+                  ? libraryCard(entry, bestLongest, "best")
+                  : placeholder(
+                      displayName,
+                      "The best run of this encounter is saved here automatically when you finish a fight.",
+                    )}
               </li>
             );
           })}
@@ -315,7 +401,7 @@ export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }
       </section>
 
       <section aria-labelledby="replays-saved">
-        {heading("saved", "replays-saved", "Saved replays")}
+        {heading("saved", "replays-saved", "Your saved replays")}
         {saved.length === 0 ? (
           <p className={styles.note}>Nothing saved yet. Press "Save replay" after a fight.</p>
         ) : (
@@ -327,43 +413,12 @@ export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }
         )}
       </section>
 
-      <section aria-labelledby="replays-house">
-        {heading("house", "replays-house", "House replays")}
-        <ul className={styles.list}>
-          {houseReplays.map((h) => {
-            const state = houses[h.id] ?? null;
-            const name = houseName(h.id);
-            if (state && "file" in state) {
-              const file = state.file;
-              return (
-                <li key={h.id}>
-                  <Card name={name} facts={factsOf(file)} longest={houseLongest}>
-                    {knownEncounter(file.encounterId) && (
-                      <button type="button" aria-label={`Watch ${name}`} onClick={() => onWatch(file)}>
-                        Watch
-                      </button>
-                    )}
-                    <button type="button" aria-label={`Download ${name}`} onClick={() => downloadReplay(file)}>
-                      Download
-                    </button>
-                  </Card>
-                </li>
-              );
-            }
-            return (
-              <li key={h.id}>
-                <div className={`${styles.card} ${styles.empty}`}>
-                  <span className={styles.reel} aria-hidden="true" />
-                  <div className={styles.body}>
-                    <h4 className={styles.name}>{name}</h4>
-                    <p className={styles.meta}>{state ? state.error : "Loading"}</p>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      {bundledShelf("bots", "Bot runs", houseReplays.filter(isBotReplay))}
+      {bundledShelf(
+        "community",
+        "Selected community runs",
+        houseReplays.filter((h) => !isBotReplay(h)),
+      )}
 
       <section
         aria-labelledby="replays-file"
@@ -388,11 +443,11 @@ export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }
         </label>
         <p className={styles.note}>Or drop a replay file here.</p>
         {loadError && <p role="alert" className={styles.alert}>{loadError}</p>}
-        {loaded && (
+        {loaded && loadedFacts && (
           <ul className={styles.list}>
             <li>
-              <Card name={`Loaded: ${replayNickname(loaded.seed)}`} facts={factsOf(loaded)} longest={seconds(factsOf(loaded))}>
-                {knownEncounter(loaded.encounterId) && (
+              <Card name={`Loaded: ${replayTitle(loadedFacts)}`} facts={loadedFacts} longest={seconds(loadedFacts)}>
+                {knownEncounter(loadedFacts.encounterId) && (
                   <button type="button" onClick={() => onWatch(loaded)}>Watch loaded replay</button>
                 )}
                 {loadedSaved ? (
@@ -403,7 +458,7 @@ export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }
                     disabled={savingLoaded}
                     onClick={async () => {
                       setSavingLoaded(true);
-                      const stored = await library.save(loaded, replayNickname(loaded.seed));
+                      const stored = await library.save(loaded, replayTitle(loadedFacts));
                       if (!mounted.current) return;
                       setSavingLoaded(false);
                       if (stored) setLoadedSaved(stored.name);

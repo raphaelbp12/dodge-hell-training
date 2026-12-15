@@ -130,6 +130,7 @@ type EncounterOptions = {
   /** Drill mode (step 22.5): starts the primary enemy in one phase, optionally looping it. */
   drill?: CreateSimulationOptions;
   replay?: ConstructorParameters<typeof SessionController>[3];
+  challengeEntry?: ConstructorParameters<typeof SessionController>[4]; // a Challenge fight's playlist entry, so the attempt is recorded
   initialZoom?: number;
   initialMuted?: boolean;
   /** Presentation-only music flag; omitted means on. */
@@ -219,7 +220,7 @@ class EncounterScene extends Phaser.Scene {
       options.seed === undefined ? arbitrarySeed : () => options.seed!,
       options.drill ?? {},
       options.config ?? ENCOUNTER_CONFIG,
-      options.replay,
+      options.replay, options.challengeEntry, // the file to play back, or the Challenge entry to record
     );
     this.host = host;
     this.publish = publish;

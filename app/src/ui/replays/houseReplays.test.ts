@@ -1,7 +1,7 @@
 import { readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { HOUSE_REPLAYS, houseReplaysFrom } from "./houseReplays";
+import { HOUSE_REPLAYS, houseReplaysFrom, isBotReplay } from "./houseReplays";
 
 /** Documented in app/replays/README.md: each file is shipped to players. */
 const MAX_FILE_BYTES = 400 * 1024;
@@ -31,5 +31,14 @@ describe("real replays folder", () => {
     expect(files.length).toBe(HOUSE_REPLAYS.length);
     for (const f of files)
       expect(statSync(fileURLToPath(new URL(f, FOLDER))).size).toBeLessThanOrEqual(MAX_FILE_BYTES);
+  });
+});
+
+describe("isBotReplay", () => {
+  it("is true only for ids starting with bot-", () => {
+    const replay = (id: string) => ({ id, load: async () => Promise.reject(new Error("unused")) });
+    expect(isBotReplay(replay("bot-loom"))).toBe(true);
+    expect(isBotReplay(replay("loom-bot"))).toBe(false);
+    expect(isBotReplay(replay("someone"))).toBe(false);
   });
 });

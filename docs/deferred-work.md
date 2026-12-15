@@ -740,15 +740,17 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 
 **Fidelity gap this leaves.** In the trainer, phase 3's white bombs explode after 0.6 s at 1.8 tiles instead of about 1.6 s at about 4-5 tiles, and each bee arm is one shot instead of three. Not part of this item: measured bullet speeds are about 5% below the catalog for every family, with an unknown cause that may be the tool's scale or timing rather than the game; and the study's white-bomb mark at 357.567 s is about 5 frames before the footage shows the bomb. Neither is a confirmed data change.
 
-### D74 - Challenge Replays
+### D74 - Challenge Replay Controls In A Run
 
-**What.** Recording, downloading and loading a replay of an attempt played in Challenge mode, which needs the replay file to carry the playlist entry's difficulty and drill.
+**What.** "Watch replay", "Save replay" and "Download replay" on the results panel of a Challenge fight or of a finished run, and keeping the replay of a run that is not the best of its difficulty.
 
-**Why deferred.** Plan V54 (DC-V54-24) hides the replay controls in Challenge and leaves the replay format unchanged. The user said on 2026-12-11 that the replay will be changed later.
+**Promoted in part (2026-12-15).** The user asked for Challenge replays on 2026-12-15: every run is recorded, the best run of each difficulty is kept and listed on the Replays screen, and a run downloads and loads as one file. [The replays page](replays.md) records it. Only the controls inside a run remain deferred.
 
-**Blocked on.** The user's planned replay change, and a decision on the new format version and what it records for a challenge entry.
+**Why deferred.** Plan V54 (DC-V54-24) hides the replay controls in Challenge, and the 2026-12-15 request named only the best run of each difficulty and the Replays screen.
 
-**Fidelity gap this leaves.** None to ROTMG. A challenge attempt cannot be saved or replayed.
+**Blocked on.** A user decision on what the results panel of a run offers.
+
+**Fidelity gap this leaves.** None to ROTMG. A run that is not the best of its difficulty cannot be watched again.
 
 ### D75 - Difficulty Levers Beyond Fire Rate, Damage And Health
 
