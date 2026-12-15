@@ -92,6 +92,18 @@ Decisions taken by the agent under the delegation:
 - **DC-V59-28.** (Owner, 2026-12-15: "a similar phase progress counter ... in almost the same region of the screen ... the counter has many bars".) A phase that ends on the clock shows a counter in the top left corner of the playfield: the phase's name, a row of 30 bars that fill as its clock runs, "Phase n of m" and the clock seconds left, with `x2` and a glow while the zone is lit. It is decorative (`aria-hidden`); the rail keeps the accessible phase and time. The centred survive bar stays, for the whole goal. On a playfield too narrow for both, the counter moves under the centred bar.
 - **DC-V59-29.** (Owner, 2026-12-15: "anticipation ... the specific position before being spawned".) A volley fired from an authored arena position may be announced: `warningSeconds` on `volleyOrigins` marks the next origin on the floor that long before its volley, as a translucent red spot (the bomb telegraph's red) that grows more opaque, with a ring closing on it; reduced motion keeps the spot and drops the ring. It needs `jitterTiles` 0 and a cadence with one fixed cooldown, so the marked place and time are the volley's own. The warning is drawn from the attack clock and changes no simulation state. Eclipse's flares carry 1.5 s.
 
+- **DC-V59-30.** (Owner delegated the design, 2026-12-15: "add a third phase ... the way PR #172 added Eclipse", modelled on the fan game's mode Procession and the RealmEye page's matching phase, "Procession of Lively Spirits".) Orrery's fight has three phases and rules version `orrery-paladin-v3`: **Clockwork** (90 s of the clock), **Transit** (60 s) and **Eclipse** (60 s), in the fan game's order. The goal is `surviveSeconds: 210` (amends DC-V59-27). Eclipse's phase id becomes `phase-3-eclipse`, so its label reads "Phase 3 - Eclipse". Clockwork's minions leave when Transit begins and Transit's leave when Eclipse begins. In Training the full fight has no goal, so the clock adds one tick a step even while the zone is lit; Clockwork and Transit still end on their clock seconds there, and Eclipse does not end.
+- **DC-V59-31.** (Owner delegated the design, 2026-12-15.) Transit is an original phase built from the reference's ideas (the arena narrowed to a central band, walls with gaps marching along it from one end and later from both, a body that bursts at the band's edges), not a copy of its layout, counts or timings; nothing in it is a ROTMG fidelity claim. It reuses existing mechanics only: fixed volley origins (DC-V51-3), marked volleys with a period (plan V23), the orbit movement with a start delay, and the Lamp. Its parts, with times in real seconds after the phase's 3 s telegraph:
+  - **Curtains.** From 0 s, every second, a curtain falls from the line 11.1 tiles north of the Sun at 3 tiles/s across the whole arena. Its shots are `orrery-curtain` meteors: 60 damage and `cursed` for 3 s.
+  - **The band.** Inside the central band the curtain is eight cells 0.75 tiles apart (x = plus or minus 0.375, 1.125, 1.875, 2.625), fired by the Sun from fixed origins on the line. Two neighbouring cells are missing from every curtain: the gap. The cells pair into four slots, west to east A, B, C, D, and the gap moves A, C, D, B and repeats, so it jumps 3 or 1.5 tiles each second. The free width of a gap, between its neighbours' bullets, is 2 tiles; the player is 0.556 tiles wide.
+  - **The sides.** Outside the band, eleven lanes a side (x = plus or minus 3.375 to 10.875, 0.75 tiles apart) fire as the curtain's line reaches the rim, on that line, and expire on the rim opposite, so the curtain is one straight line across the arena and has no gap there. Two lanes are 0.5 tiles apart between their bullets, less than the player's width, so a player outside the band is struck by every curtain.
+  - **Rising curtains.** From 20.5 s a second curtain rises from 11.1 tiles south, half a second after each falling one, inside the band only, with its gap mirrored: D, B, A, C.
+  - **The Traveller.** A new body, dressed as the Wanderer, waits at the north of a circle of radius 3 round the Sun for the telegraph, then turns clockwise at 45 deg/s, so it reaches the north, east, south and west of its circle every 2 s; east and west are the band's edges. At each of those points it releases a ring of 12 `orrery-comet` (60 damage, `exposed` 4 s). From 40 s a ring of 12 `orrery-spark` (60 damage), half an arm off, joins each comet ring.
+  - **The Lamp** comes back at (0, 4) on its usual orbit (radius 4, counter-clockwise, 12 deg/s). Its zone always overlaps the band.
+  - The stage marks are real seconds, as in Eclipse: a player who stays by the Lamp ends the phase before the rising curtains have run long.
+  - No new appearance: gold is plain damage, blue is `exposed`, purple is `cursed`.
+- **DC-V59-32.** (Owner delegated the design, 2026-12-15.) What Transit leaves out, because it would need a mechanic that does not exist: a body that bounces off walls (the Traveller orbits instead, and its ring times match the extremes of its circle), a Lamp that moves up and down (the zone archetype keeps its orbit), random gaps (the gap order is fixed, so it can be learned) and a bullet that expires at the arena's rim (each side lane is its own projectile with its own range). None is added to the deferred register: none is a gap a player could notice.
+
 Approved by the owner earlier the same day and deliberately not built, because the encounter does not need them: orbiting bullets (DC-V59-9), two-stage bullets (DC-V59-10) and a random volley origin (DC-V59-11). None of them is a gap a player could notice, so none is added to the deferred register.
 
 ## Value Sheet
@@ -107,7 +119,7 @@ All values are trainer-authored. Bearings are in degrees with 0 pointing east an
 | Primary archetype | `orrery-core`, placed by `arena-center` |
 | `maxConcurrentMinions` | 44 (1 Wanderer, 1 Lamp, 12 cage posts, 12 rim posts, 1 sky spawner, 16 stars, 1 spare) |
 | `permanentConditions` | `["sick"]` |
-| `surviveSeconds` | 150, cleared when the survive clock reaches it: 90 s of Clockwork and 60 s of Eclipse (DC-V59-25, DC-V59-27) |
+| `surviveSeconds` | 210, cleared when the survive clock reaches it: 90 s of Clockwork, 60 s of Transit and 60 s of Eclipse (DC-V59-25, DC-V59-27, DC-V59-30) |
 | `surviveZone` | archetype `orrery-lamp`, `radiusTiles` 2.5, `chargeSeconds` 2, `maxChargeSeconds` 3, `clockMultiplier` 2 |
 | Session | countdown 3 s, retry countdown 0, history limit 100 |
 
@@ -160,6 +172,36 @@ Every projectile is a bullet with `armorPiercing: true`, `expiration: "lifetime-
 | `orrery-meteor` | 50 | cursed 4 s | 3.5 | `linear`, range 21 | rectangle 0.7 x 0.25 |
 
 A cage shot's range is one sixth of its ring's circumference and its turn rate is `speed / radius`, so it travels the ring from its post to the next post and expires there. The sign of each turn rate is whichever keeps the shot on its ring; the acceptance test of step 165.2 decides it, not this table.
+
+### Transit (DC-V59-30, DC-V59-31)
+
+Phase `phase-2-transit` of `orrery-core`: `exitAfterClockSeconds` 60, `telegraphSeconds` 3, stationary. Times below are after the telegraph. Marked volleys count from the phase's entry, not from the end of its telegraph (plan V23), so every mark offset in the data is 3 s more than the time shown here.
+
+| Part | Owner | Projectile | Pattern and origins | Timing |
+| ---- | ----- | ---------- | ------------------- | ------ |
+| `curtain-down` | core | `orrery-curtain` | spread, 1 shot, `aim: "fixed"` 90; 24 fixed origins on y = -11.1: four rows of six cells, each row missing slot A, C, D, then B | marks: six volleys at 0, 1, 2 and 3 s, period 4 s |
+| `curtain-up` | core | `orrery-curtain` | the same, `aim: "fixed"` 270, on y = 11.1, rows missing slot D, B, A, then C | marks: six volleys at 20.5, 21.5, 22.5 and 23.5 s, period 4 s |
+| `curtain-side-k`, k = 1 to 11 | core | `orrery-curtain-k` | spread, 1 shot, `aim: "fixed"` 90; origins (plus and minus x_k, -y_k) | marks: two volleys at d_k, period 1 s |
+| `transit-comets` | Traveller | `orrery-comet` | ring, 12 arms, emitter radius 0.75, phase 0, no rotation | every 2 s from 0 s |
+| `transit-sparks` | Traveller | `orrery-spark` | ring, 12 arms, emitter radius 0.75, phase 15, no rotation | every 2 s from 40 s |
+
+Cells of the band: x = plus or minus 0.375, 1.125, 1.875 and 2.625; slots A = (-2.625, -1.875), B = (-1.125, -0.375), C = (0.375, 1.125), D = (1.875, 2.625).
+
+Side lanes: x_k = 3.375 + 0.75 (k - 1). y_k is the point where the line meets a circle of radius 11.4, moved to the nearest 0.15 tiles so that the line, at 0.05 tiles a step, reaches it on a whole step: d_k = (11.1 - y_k) / 3 s, and the range of `orrery-curtain-k` is 2 y_k, so each shot ends on the rim opposite.
+
+| k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+| - | - | - | - | - | - | - | - | - | - | -- | -- |
+| x_k | 3.375 | 4.125 | 4.875 | 5.625 | 6.375 | 7.125 | 7.875 | 8.625 | 9.375 | 10.125 | 10.875 |
+| y_k | 10.95 | 10.65 | 10.35 | 9.9 | 9.45 | 8.85 | 8.25 | 7.5 | 6.45 | 5.25 | 3.45 |
+| d_k (s) | 0.05 | 0.15 | 0.25 | 0.4 | 0.55 | 0.75 | 0.95 | 1.2 | 1.55 | 1.95 | 2.55 |
+| range | 21.9 | 21.3 | 20.7 | 19.8 | 18.9 | 17.7 | 16.5 | 15 | 12.9 | 10.5 | 6.9 |
+
+Every curtain shot (`orrery-curtain` with range 22.2, and `orrery-curtain-1` to `-11`) is a bullet of 60 damage, `cursed` 3 s, 3 tiles/s, `linear`, rectangle 0.7 x 0.25, appearance `orrery-meteor`, armour piercing, `lifetime-only`, `once-per-shard`.
+
+| Archetype | Body | Placement | Movement | Drawn |
+| --------- | ---- | --------- | -------- | ----- |
+| `orrery-lamp` | as in Clockwork | (0, 4) | as in Clockwork | look `lamp` |
+| `orrery-traveller` (the Traveller) | beveled-octagon 1.5 x 1.5 | (0, -3), orbit phase 270 | orbit, radius 3, 45 deg/s, `cw`, `startAfterSeconds` 3, approach speed 3; `telegraphSeconds` 3 | look `planet` |
 
 ### Difficulties
 

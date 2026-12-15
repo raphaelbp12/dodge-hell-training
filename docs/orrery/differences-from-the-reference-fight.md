@@ -21,7 +21,7 @@ What Orrery took from the reference is the kind of mechanic and the damage level
 
 Units used for the fan game below: it runs 60 steps per second, and 8 pixels are taken as one tile. That scale is an assumption, so every fan-game distance and speed below carries it.
 
-The fan game's mode Finale and the wiki's account of the last phase are compared with Orrery's second phase in "Eclipse And The Last Phase" below. The mode Procession was decoded but not analysed.
+The fan game's mode Finale and the wiki's account of the last phase are compared with Orrery's last phase in "Eclipse And The Last Phase" below. The mode Procession and the wiki's "Procession of Lively Spirits" are compared with Orrery's middle phase in "Transit And The Procession" below.
 
 ## Part By Part
 
@@ -31,7 +31,7 @@ The fan game's mode Finale and the wiki's account of the last phase are compared
 
 | | Reference | Orrery |
 | --- | --- | --- |
-| Goal | Fan game: survive 60 s. | Survive 150 s on the survive clock, 90 s of Clockwork and 60 s of Eclipse, in its own normal fight and in no playlist (DC-V59-25, DC-V59-27). |
+| Goal | Fan game: survive 60 s. | Survive 210 s on the survive clock, 90 s of Clockwork, 60 s of Transit and 60 s of Eclipse, in its own normal fight and in no playlist (DC-V59-25, DC-V59-27, DC-V59-30). |
 | Zone radius | Fan game: 3 tiles from the lantern, centre to centre. | 2.5 tiles from the Lamp (`surviveZone.radiusTiles`). |
 | Charge | Fan game: rises one step per step inside, falls one per step outside, cap 4.5 s. Above 1.5 s the lantern shows a half-lit sprite; above 3 s the clock runs at double speed. | Same rise and fall. Cap 3 s, double speed from 2 s. No half-lit stage. |
 | Zone carrier | Fan game: the lantern travels a straight line across the arena at about 1.9 tiles/s and turns back at each end (a span of 16 tiles). | The Lamp orbits the centre at radius 4, 12 degrees per second, counter-clockwise (DC-V59-8). |
@@ -106,7 +106,7 @@ Engine: a movement that changes by a timed cycle (drift, stop, circle) needs eit
 
 ## Eclipse And The Last Phase
 
-Added 2026-12-15 with Orrery's second phase, Eclipse (plan V59, DC-V59-26 to DC-V59-29). The owner asked for a phase similar to the reference's last one. Eclipse takes its ideas (a boss that stays put and fires a spiral, a fence, shooters outside it, announced bursts, a climax) and none of its layout, counts or timings, for the three reasons at the top of this file. Each table has three columns because the two sources disagree with each other as much as Eclipse disagrees with either.
+Added 2026-12-15 with Orrery's last phase, Eclipse (plan V59, DC-V59-26 to DC-V59-29). The owner asked for a phase similar to the reference's last one. Eclipse takes its ideas (a boss that stays put and fires a spiral, a fence, shooters outside it, announced bursts, a climax) and none of its layout, counts or timings, for the three reasons at the top of this file. Each table has three columns because the two sources disagree with each other as much as Eclipse disagrees with either.
 
 - **Actual game** means the RealmEye page's description of the boss's last phase, read 2026-12-15. It gives values per shot and the order of events, and no timings, counts, positions or sizes.
 - **Fan game** means the mode Finale of "Umi Simulator", decoded 2026-12-15, with the same assumed scale of 8 pixels to a tile.
@@ -116,8 +116,8 @@ Added 2026-12-15 with Orrery's second phase, Eclipse (plan V59, DC-V59-26 to DC-
 
 | | Actual game | Fan game | Eclipse |
 | --- | --- | --- | --- |
-| Place | The last phase of a longer fight. | A mode of its own, started from a menu. | The second phase of one fight, after 90 s of Clockwork. A drill can start it alone. |
-| Length | Not given. | Survive 60 s. | 60 s of the survive clock, counted from the phase's entry (`exitAfterClockSeconds`), so a lit zone shortens it to as little as 30 s. The fight's goal is 150 s. |
+| Place | The last phase of a longer fight. | A mode of its own, started from a menu. | The last of three phases, after 90 s of Clockwork and 60 s of Transit (DC-V59-30; it was the second of two when it was added). A drill can start it alone. |
+| Length | Not given. | Survive 60 s. | 60 s of the survive clock, counted from the phase's entry (`exitAfterClockSeconds`), so a lit zone shortens it to as little as 30 s. The fight's goal is 210 s. |
 | Stages | Four, each more intense; the last raises every fire rate. No times. | Changes at 12 s and at 30 s. | Marks at 12, 24 and 36 s after a 3 s telegraph, in real seconds. A player who stays by the Lamp ends the phase before the last mark. |
 | Boss | Not recorded here. | Stays at the centre. | The Sun stays at the centre, as in Clockwork. |
 
@@ -182,6 +182,62 @@ Engine: a shot that slows to a stop cannot be authored. The `accelerating` kind 
 2. Data only: the spiral's counts and turn, the shooters' orbit and rate, the flare's places and period, damage and condition lengths.
 3. Engine work, each in its own phase with tests: a shot that slows to a stop, a carrier that drifts and then orbits, and a volley that alternates its curve.
 4. Keep the stage marks in real seconds or move them to clock seconds on purpose: today a fast player skips the climax, which neither source is known to allow.
+
+## Transit And The Procession
+
+Added 2026-12-15 with Orrery's middle phase, Transit (plan V59, DC-V59-30 to DC-V59-32). The owner delegated the design and asked for a phase modelled on the fan game's mode Procession, read alongside the RealmEye page's description of the matching phase. Transit takes the ideas (the arena narrowed to a central band, walls with gaps marching along it, first from one end and then from both, and a body that bursts each time it reaches the band's edge) and none of the layout, counts or timings, for the three reasons at the top of this file.
+
+- **Actual game** means the RealmEye page's section "Procession of Lively Spirits", one of the boss's three danmaku phases, read 2026-12-15 through the owner's browser. Its order of events: the boss seals the left and right of the arena with walls of flame, leaving one column in the middle; a rain of rainbow shots flies down the column; the boss bounces round the arena and releases an expanding ring of fire waves each time it touches a flame wall or the top or bottom; the lantern moves up and down the arena's vertical axis. In the boss's harder form the rainbow shots come from the top and the bottom and form walls with gaps. Per shot it lists 60 damage and Curse for 2.4 s at 2 and at 3.5 tiles/s; 60 damage and Exposed for 4 s, accelerating from 0 to 4 tiles/s; 50 damage and Exposed for 4 s, accelerating from 0 to 3.5 tiles/s; and 80 damage at 3.5 tiles/s. It gives no timings, counts, positions or sizes.
+- **Fan game** means the mode Procession of "Umi Simulator", decoded 2026-12-15, with the same assumed scale of 8 pixels to a tile.
+- **Transit** means the shipped data: phase `phase-2-transit` of `app/src/game/data/enemies/orrery-core.json`, `orrery-traveller.json` and the `orrery-curtain` projectiles in `projectiles.json`.
+
+### Length And Place In The Fight
+
+| | Actual game | Fan game | Transit |
+| --- | --- | --- | --- |
+| Place | One of three danmaku phases, drawn in a random order between damage phases. | A mode of its own, the second in the menu (Rage, Procession, Finale). | The second of three phases, after 90 s of Clockwork and before Eclipse. A drill can start it alone. |
+| Length | Not given; standing by the lantern shortens it. | Survive 60 s. | 60 s of the survive clock from the phase's entry, so a lit zone shortens it to as little as 30 s. |
+| Stages | Two forms: the harder one adds shots from the bottom. | One stage. | Marks at 20.5 s (rising curtains) and 40 s (sparks join the rings), in real seconds after a 3 s telegraph. |
+
+### The Walls And The Column
+
+| | Actual game | Fan game | Transit |
+| --- | --- | --- | --- |
+| Walls | Walls of flame seal the left and right, leaving one column. | Three columns of shots a side, 2 tiles apart, rising at about 3.75 tiles/s, plus a second set offset by 1 tile, a volley a second; 100 damage. The lane between them is 9 tiles wide. | No separate walls: every curtain spans the whole arena, and outside the central band (about 6 tiles wide) it has no gap, so the sides cannot be held. |
+| Shots down the column | Rainbow shots fly down the column. | Every second three shots fall from the top at 2.25 tiles/s, 1 to 4 cells apart at random, and a second, smaller set at 3.75 tiles/s; 60 damage and Curse for 3 s, their colour cycling. | Every second a curtain falls at 3 tiles/s: eight cells 0.75 tiles apart in the band with a gap of two cells, which moves through four fixed slots (A, C, D, B). 60 damage and `cursed` for 3 s. |
+| From both ends | The harder form: walls with gaps from the top and the bottom. | Not in the mode. | From 20.5 s a curtain also rises from the south, half a second after each falling one, inside the band only, its gap order mirrored. |
+
+Engine: data only for everything Transit does. A wall that ends at the arena's rim needs one projectile per distance from the centre line, because a bullet's range is per projectile: the eleven side lanes are eleven projectiles. A bullet that expires on leaving the arena would make that one projectile; it does not exist. Random gaps would need a seeded draw per curtain that still guarantees one gap; a fixed order was chosen so the pattern can be learned.
+
+### The Moving Body
+
+| | Actual game | Fan game | Transit |
+| --- | --- | --- | --- |
+| Path | Bounces round the arena. | Starts down and to the right at 7.5 tiles/s inside a band 8 tiles wide, reflecting off its sides and top; after seven bounces it turns sideways. | The Traveller, a body dressed as the Wanderer, orbits the Sun clockwise at radius 3, 45 degrees per second, from the north. The Sun itself stays put. |
+| Burst | An expanding ring of fire waves at each touch of a wall, the top or the bottom. | At each bounce a ring of 12 at 4.5 tiles/s and a ring of 4 at 2.25 tiles/s, both starting at a fifth of their speed for 0.5 s; 60 damage and Exposed for 3 s. | At the north, east, south and west of its circle, every 2 s, a ring of 12 `orrery-comet` (60 damage and `exposed` for 4 s, slow for 0.6 s and then accelerating). East and west are the band's edges. From 40 s a ring of 12 gold sparks joins each one. |
+
+Engine: a body that bounces off walls is not a movement kind. The orbit with ring times on its four extremes stands in for it.
+
+### Zone And Its Carrier
+
+| | Actual game | Fan game | Transit |
+| --- | --- | --- | --- |
+| Carrier's path | The lantern moves up and down the arena's vertical axis. | Not recorded in this comparison. | The Lamp on its usual orbit, radius 4, counter-clockwise at 12 degrees per second, from (0, 4). Its 2.5-tile zone always overlaps the band. |
+
+Engine: a back-and-forth path is not a movement kind (see "Clock And Zone" above). The zone belongs to the `orrery-lamp` archetype, so a second Lamp with another path would also need the zone to name more than one archetype.
+
+### Display
+
+| | Actual game | Fan game | Transit |
+| --- | --- | --- | --- |
+| Phase progress | Not recorded here. | The same bar row as Finale. | The counter of DC-V59-28: "Transit", 30 bars, "Phase 2 of 3" and the clock seconds left. |
+| Colours | Rainbow shots. | Cycling colours. | Orrery's own: purple curtains are `cursed`, blue comets are `exposed`, gold sparks are plain damage. No new art was made for Transit. |
+
+### What To Change To Move Toward Either Source
+
+1. Take every missing number from footage: the column's width, the rain's density and speed, the boss's speed and the lantern's path. The page gives none of them.
+2. Data only: the curtain's speed and period, the gap order, the ring's counts and the stage time.
+3. Engine work, each in its own phase with tests: a movement that bounces off authored walls and fires on each bounce, a back-and-forth path for the zone's carrier, a seeded gap per curtain, and a bullet that expires at the arena's rim.
 
 ## If Permission Arrives
 
