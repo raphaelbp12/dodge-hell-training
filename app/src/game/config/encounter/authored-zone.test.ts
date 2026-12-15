@@ -13,7 +13,7 @@ test("an encounter without a zone has no surviveZone key at all", async () => {
 
 test("an encounter without a zone or permanent conditions has no key beyond the others'", async () => {
   const encounterConfigOf = await load();
-  const optional = ["surviveZone", "permanentConditions"];
+  const optional = ["surviveZone", "permanentConditions", "surviveSeconds"];
   expect(Object.keys(encounterConfigOf("loom")).sort()).toEqual(
     Object.keys(encounterConfigOf("orrery")).filter((key) => !optional.includes(key)).sort(),
   );

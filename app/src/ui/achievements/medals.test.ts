@@ -104,6 +104,14 @@ test("Seven Crowns counts a full Challenge clear at any difficulty, but not a dr
   expect(earnedMedals(othersInChallenge)).toEqual(["first-attempt"]);
 });
 
+test("DC-V59-25: a full Orrery clear counts for Seven Crowns and a drill of it counts for nothing", () => {
+  const orrery = encounterConfigOf("orrery").rulesVersion;
+  const others = versions.filter((v) => v !== orrery).map((v) => record({ rulesVersion: v, outcome: "cleared" }));
+  expect(others).toHaveLength(6);
+  expect(earnedMedals([...others, record({ rulesVersion: orrery, outcome: "cleared" })])).toContain("clear-every-boss");
+  expect(earnedMedals([...others, record({ rulesVersion: `${orrery}-drill-p0`, outcome: "cleared" })])).not.toContain("clear-every-boss");
+});
+
 test("plan V59 step 164.2: a medal threshold reads the survive clock and falls back to elapsed time", () => {
   expect(earnedMedals([record({ elapsedSeconds: 40, surviveClockSeconds: 60 })])).toContain("survive-60");
   expect(earnedMedals([record({ elapsedSeconds: 60 })])).toContain("survive-60");

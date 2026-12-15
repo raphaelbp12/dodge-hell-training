@@ -1,7 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { resolveChallengeEntry } from "../config/challenge-entry";
-import { liveShardBoundForEncounter } from "../config/encounter";
-import type { Difficulty } from "../config/difficulties";
+import { encounterConfigOf, liveShardBoundForEncounter } from "../config/encounter";
 import { PALADIN_STATS } from "../config/stats";
 import type { SimulationInput } from "../models";
 import { advanceSimulation, createSimulation } from "./simulation";
@@ -22,10 +20,10 @@ const STRAFE: readonly SimulationInput[] = [
   { north: true, south: false, east: false, west: false },
 ];
 
-describe.each(["easy", "normal", "hard"] as const)("Orrery runtime bounds at %s", (difficulty: Difficulty) => {
+describe("Orrery runtime bounds", () => {
   test("five simulated minutes stay inside the derived shard and minion bounds", () => {
-    const base = resolveChallengeEntry({ encounterId: "orrery", difficulty }).config;
-    // The survive goal would end the run at 30 to 60 s; the bounds are about the longest-lived state.
+    const base = encounterConfigOf("orrery");
+    // The survive goal would end the run at 90 s; the bounds are about the longest-lived state.
     const config = { ...base, surviveSeconds: undefined };
     const step = config.simulation.fixedStepSeconds;
     const shardBound = liveShardBoundForEncounter(config);
@@ -41,7 +39,7 @@ describe.each(["easy", "normal", "hard"] as const)("Orrery runtime bounds at %s"
       expect(state.phase).toBe("playing");
       if (state.shards.length > shardBound || peakMinions > config.maxConcurrentMinions) break;
     }
-    console.log(`orrery ${difficulty}: peak shards ${peakShards}/${shardBound}, minions ${peakMinions}/${config.maxConcurrentMinions}`);
+    console.log(`orrery: peak shards ${peakShards}/${shardBound}, minions ${peakMinions}/${config.maxConcurrentMinions}`);
     expect(peakShards).toBeLessThanOrEqual(shardBound);
     expect(peakMinions).toBeLessThanOrEqual(config.maxConcurrentMinions);
   }, 300_000);

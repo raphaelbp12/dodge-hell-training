@@ -31,7 +31,7 @@ The other two modes of the fan game (Procession and Finale) were decoded but not
 
 | | Reference | Orrery |
 | --- | --- | --- |
-| Goal | Fan game: survive 60 s. | 30, 45 or 60 s by difficulty (DC-V59-19). |
+| Goal | Fan game: survive 60 s. | Survive 90 s on the survive clock, in its own normal fight and in no playlist (DC-V59-25). |
 | Zone radius | Fan game: 3 tiles from the lantern, centre to centre. | 2.5 tiles from the Lamp (`surviveZone.radiusTiles`). |
 | Charge | Fan game: rises one step per step inside, falls one per step outside, cap 4.5 s. Above 1.5 s the lantern shows a half-lit sprite; above 3 s the clock runs at double speed. | Same rise and fall. Cap 3 s, double speed from 2 s. No half-lit stage. |
 | Zone carrier | Fan game: the lantern travels a straight line across the arena at about 1.9 tiles/s and turns back at each end (a span of 16 tiles). | The Lamp orbits the centre at radius 4, 12 degrees per second, counter-clockwise (DC-V59-8). |

@@ -1,8 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { resolveChallengeEntry } from "../config/challenge-entry";
 import skyData from "../data/enemies/orrery-sky.json";
 import { encounterConfigOf, projectileOf, type BulletSpec, type EncounterConfig } from "../config/encounter";
-import type { Difficulty } from "../config/difficulties";
 import type { ShardState } from "../models";
 import { hasCondition } from "./conditions";
 import { acceleratingDistanceAtAge, createShard, curvedShardPositionAtAge } from "./projectiles";
@@ -227,7 +225,8 @@ test("comet volleys: 14 comets at step 150 and every 150, each rotated 9 degrees
 
 describe("the rim posts", () => {
   test("a decision every 180 steps from step 360, a success fires five shots 30 steps later toward the centre, about one in ten", () => {
-    const state = start(SEED, true, onlyAttacking("orrery-rim-post"));
+    // 18000 steps is 300 s: the 90 s goal (DC-V59-25) would end the run, so it is removed here.
+    const state = start(SEED, true, { ...onlyAttacking("orrery-rim-post"), surviveSeconds: undefined });
     const total = 18000;
     const fresh = newShards(state, total, "orrery-meteor");
     expect(fresh.length % 5).toBe(0);
@@ -323,9 +322,15 @@ test.each([
   for (const key of ["exposed", "cursed"] as const) expect(hasCondition(state.player, key)).toBe(key === condition);
 });
 
-describe.each(["easy", "normal", "hard"] as const)("survive clock at %s", (difficulty: Difficulty) => {
-  const { config } = resolveChallengeEntry({ encounterId: "orrery", difficulty });
+// Owner decision DC-V59-25: Orrery's own goal, carried by the baseline entry; no difficulty levels.
+describe("survive clock in the normal fight", () => {
+  const config = CONFIG;
   const goal = Math.round((config.surviveSeconds ?? 0) / STEP);
+
+  test("the baseline entry carries a 90 s goal", () => {
+    expect(config.surviveSeconds).toBe(90);
+    expect(goal).toBe(5400);
+  });
 
   test("a player outside the zone clears on the step of the survive seconds", () => {
     const state = start(SEED, true, config);

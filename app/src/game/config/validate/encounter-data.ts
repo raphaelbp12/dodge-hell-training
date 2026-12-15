@@ -39,6 +39,8 @@ export type AuthoredEncounterEntry = Readonly<{
   permanentConditions?: readonly ConditionKey[];
   /** Plan V59: speeds the survive clock near a designated enemy. */
   surviveZone?: SurviveZone;
+  /** DC-V59-25: the normal fight is cleared when the survive clock reaches it; absent means endless. */
+  surviveSeconds?: number;
   spawns: AuthoredSpawns;
   session: Readonly<{
     startCountdownSeconds: number;
@@ -224,6 +226,7 @@ function validateEncounterEntry(
     ...optionalField(data, "playerSpawnTiles", path, readPoint),
     ...optionalField(data, "permanentConditions", path, validatePermanentConditions),
     ...optionalField(data, "surviveZone", path, validateSurviveZone),
+    ...optionalField(data, "surviveSeconds", path, positiveNumber),
     spawns: validateSpawns(data.spawns, `${path}.spawns`),
     session: Object.freeze({
       startCountdownSeconds: nonnegativeNumber(

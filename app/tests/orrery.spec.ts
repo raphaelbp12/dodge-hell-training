@@ -1,35 +1,20 @@
 import { expect, test, type Page } from "@playwright/test";
 import arenaData from "../src/game/data/arena.json" with { type: "json" };
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
-import difficultyData from "../src/game/data/difficulties.json" with { type: "json" };
-import easyPlaylist from "../src/game/data/playlists/easy.json" with { type: "json" };
-import {
-  enableGodMode,
-  finishCountdown,
-  inspect,
-  installControlledClock,
-  openChallenge,
-  startFromHome,
-  startRun,
-  stepUntil,
-} from "./helpers.ts";
+import { enableGodMode, finishCountdown, inspect, installControlledClock, seededUrl, startFromHome, stepUntil, trackGames } from "./helpers.ts";
 
 const orrery = encounterData.encounters.orrery;
 const zone = orrery.surviveZone;
-const orreryIndex = easyPlaylist.entries.findIndex((entry) => entry.encounterId === "orrery");
-const orreryEasy = difficultyData.encounters.orrery.easy;
+const goal = orrery.surviveSeconds;
 
 test.beforeEach(async ({ page }) => installControlledClock(page));
 
 /** Test seam on the running scene, as `enableGodMode` uses it: the live simulation state. */
-async function editSimulation(page: Page, edit: "skip" | { x: number; y: number }) {
+async function editSimulation(page: Page, position: { x: number; y: number }) {
   await page.evaluate((change) => {
     const games = (window as unknown as { trackedGames: { scene: { scenes: { session: { simulation: any } }[] } }[] }).trackedGames;
-    const state = games.at(-1)!.scene.scenes[0].session.simulation;
-    // A survive goal and a defeat or drill goal both end in the cleared phase, which the next step turns into a result.
-    if (change === "skip") state.phase = "cleared";
-    else state.player.positionTiles = change;
-  }, edit);
+    games.at(-1)!.scene.scenes[0].session.simulation.player.positionTiles = change;
+  }, position);
 }
 
 /** Standing on the zone's enemy keeps the player inside its radius, whatever the enemy's own motion. */
@@ -54,26 +39,19 @@ test("Orrery starts from Training with its name and its zone enemy", async ({ pa
   expect(running.radiusTiles).toBe(radiusTiles);
 });
 
-test("in a Challenge run the Lamp doubles the survive clock and the fight clears early", async ({ page }) => {
-  // About 5 skipped fights, then a 16 s fight in 250 ms frames with one page round trip per frame; CPU-starved runners are far slower.
+test("in the normal fight the Lamp doubles the survive clock and the fight clears at the goal", async ({ page }) => {
+  // About 50 s of fight in 250 ms frames with one or two page round trips per frame; CPU-starved runners are far slower.
   test.setTimeout(600_000);
-  await openChallenge(page);
-  await startRun(page, easyPlaylist.displayName);
+  await page.goto(seededUrl());
+  await trackGames(page);
+  await page.getByRole("radio", { name: orrery.displayName }).check();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
   await finishCountdown(page, false);
-  for (let index = 0; index < orreryIndex; index++) {
-    await enableGodMode(page);
-    await editSimulation(page, "skip");
-    // One frame past the skip ends the fight; five frames is slack for the 60 Hz step loop.
-    const skipped = await stepUntil(page, () => inspect(page), (view) => view.result !== null, 5);
-    expect(skipped.result?.outcome).toBe("cleared");
-    await page.getByRole("button", { name: "Next", exact: true }).click();
-    await finishCountdown(page, false);
-  }
-  await expect(page.getByLabel("Challenge entry")).toHaveText(
-    `Fight ${orreryIndex + 1} of ${easyPlaylist.entries.length}, Easy`,
-  );
   await enableGodMode(page);
-  const remaining = page.getByLabel("Time remaining");
+  const remaining = page.getByText(/^Survive \d/);
+  await expect(remaining).toBeVisible();
+  // Just after the countdown the clock has barely moved from the goal.
+  expect(Number.parseFloat(/Survive\s*([\d.]+)/.exec((await remaining.textContent())!)![1])).toBeGreaterThan(goal - 5);
   await expect(remaining).not.toContainText("x2");
   // Charge: stand on the Lamp for the charge time; about 2 s is 8 frames of 250 ms, the bound is five times that.
   const frames = Math.ceil((zone.chargeSeconds + 1) / 0.25) * 5;
@@ -86,23 +64,28 @@ test("in a Challenge run the Lamp doubles the survive clock and the fight clears
   }
   expect(lit).toBe(true);
   // Lit: the displayed time falls at the zone's multiplier times the elapsed time.
-  const seconds = async () => Number.parseFloat((await remaining.textContent())!);
+  const seconds = async () => Number.parseFloat(/Survive\s*([\d.]+)/.exec((await remaining.textContent())!)![1]);
   const before = { shown: await seconds(), elapsed: (await inspect(page)).elapsedSeconds };
   await standOnLamp(page);
   await page.clock.runFor(1000);
   const view = await inspect(page);
   const dropped = before.shown - (await seconds());
   expect(dropped / (view.elapsedSeconds - before.elapsed)).toBeCloseTo(zone.clockMultiplier, 0);
-  // Keep standing there: the goal is reached before the elapsed time is, 70 frames of 250 ms against a 30 s goal.
+  // Keep standing there: the goal is reached before the elapsed time is; the bound is the unsped goal in frames of 250 ms.
   const ended = await stepUntil(
     page,
     async () => {
-      await standOnLamp(page);
-      return inspect(page);
+      // Read first: once the fight is cleared there is no Lamp left to stand on.
+      const value = await inspect(page);
+      if (value.result === null) await standOnLamp(page);
+      return value;
     },
     (value) => value.result !== null,
-    Math.ceil(orreryEasy.surviveSeconds / 0.25),
+    Math.ceil(goal / 0.25),
   );
   expect(ended.result?.outcome).toBe("cleared");
-  expect(ended.result!.elapsedSeconds).toBeLessThan(orreryEasy.surviveSeconds);
+  expect(ended.result!.elapsedSeconds).toBeLessThan(goal);
+  // The clock ends on the goal, to within the one step that crosses it.
+  expect(ended.result!.surviveClockSeconds!).toBeGreaterThanOrEqual(goal);
+  expect(ended.result!.surviveClockSeconds!).toBeLessThan(goal + 1);
 });

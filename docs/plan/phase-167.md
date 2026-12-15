@@ -79,3 +79,14 @@ Status: pending. Dependencies: 167.1.
 - D. DC-V59-24 implemented: green disk, edge, rising icons (`survive-zone-particles.ts`), lit player glow, one-circle Lamp, `zoneGreen 0x6fd08c`; plan, phase 164 and phase 166 wording updated.
 - E. `orrery.spec.ts` passed 6 of 6 with `--repeat-each=3`; screenshots in `app/orrery-shots.local/` (temporary spec deleted).
 - D follow-up. The first shot showed no icons because the Playwright config forces `prefers-reduced-motion` (icons are off by design) and the first sizes were too faint; icons are now 0.35 tiles, alpha 0.9, lighter `zoneGlow 0xb7e7c5`, and the player glow reads at 0.42 centre opacity over 1 tile. Shots retaken with motion enabled, plus `inside-lit-zone-zoom.png`.
+
+## Owner change: own goal
+
+DC-V59-25 (2026-12-15). No status in this phase changed.
+
+- Orrery left all three playlists (restored to `origin/main`); Challenge runs six fights again.
+- `surviveSeconds` is now an optional field of the authored encounter entry (validator and `authored.ts`); Orrery's entry carries 90. Its `rules-fingerprint.json` entry was refreshed; the rules version `orrery-paladin-v1` is unchanged.
+- The normal fight clears when the survive clock reaches 90 s; the survive bar and `x2` show in it, not only in replays. Seven Crowns still counts a full Orrery clear; a drill counts for nothing, as for every encounter.
+- `difficulties.json` keeps an unused `orrery` block, because the validator requires every encounter to have one.
+- Tests changed: `orrery-encounter`, `orrery-runtime-bounds.soak`, `survive-zone`, `playlists`, `medals`, `EncounterScreen`, `authored-zone`, and `orrery.spec.ts` (normal-fight test). Playlist-count assertions in `ChallengeScreen.test.tsx` and `App.challenge.test.tsx` returned to six.
+- Docs: `docs/itch-io/description.html` (paste it into the itch.io page after merge), `docs/mechanics.md`, `docs/orrery/differences-from-the-reference-fight.md`.

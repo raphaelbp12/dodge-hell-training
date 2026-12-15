@@ -68,13 +68,14 @@ Decisions taken by the agent under the delegation:
 - **DC-V59-14.** `clockMultiplier` is an integer of at least 2. Simulation time, and every cadence, phase timer and enemy age that reads it, never changes speed.
 - **DC-V59-15.** Zone membership is measured centre to centre: the player is inside when the distance from the player's position to the nearest live enemy of the zone's archetype is at most `radiusTiles`. Charge is an integer step count that rises by one per step inside, falls by one per step outside, and is clamped to `[0, maxChargeSeconds]`. The zone is lit when the charge is at least `chargeSeconds`.
 - **DC-V59-16.** Wherever a time is compared with or shown against `surviveSeconds` (the Challenge HUD, the rail goal, the results panel, medals, best survive time), the value is the survive clock. Elapsed real time stays what replays, attempt length and every other display use. A stored attempt without the new field reads its elapsed time, which is the same number for every encounter that existed before this plan.
-- **DC-V59-17.** In Training the encounter is endless, as every survive encounter is. The zone still charges and lights there, but there is no clock to speed.
+- **DC-V59-17.** In Training the encounter is endless, as every survive encounter is. The zone still charges and lights there, but there is no clock to speed. (Amended by DC-V59-25: Orrery's normal fight is no longer endless.)
 - **DC-V59-18.** The player has `sick` for the whole attempt (`permanentConditions: ["sick"]`), so there is no regeneration. This is what makes 100/60/50/40 against 775 HP challenging.
-- **DC-V59-19.** Difficulties use the standing values of every survive encounter: 30, 45 and 60 seconds with multipliers 0.75, 1 and 1.25.
-- **DC-V59-20.** Orrery is the sixth of seven playlist entries, after Shatters: Patience and before O3: Celestial, in all three playlists.
+- **DC-V59-19.** (Superseded by DC-V59-25.) Difficulties use the standing values of every survive encounter: 30, 45 and 60 seconds with multipliers 0.75, 1 and 1.25.
+- **DC-V59-20.** (Superseded by DC-V59-25.) Orrery is the sixth of seven playlist entries, after Shatters: Patience and before O3: Celestial, in all three playlists.
 - **DC-V59-21.** The star hazard applies no condition. Contact conditions are not gated by phase, so a condition on it would also apply while it is still harmless.
 - **DC-V59-22.** No house replay, bot profile or landing-page showcase is added. The bot does not know about the zone.
 - **DC-V59-24.** (Owner, 2026-12-15.) The look of the zone replaces the brass ring and the Lamp's three-disc halo: the Lamp is one solid circle; the zone is a translucent greenish disk at the full zone radius with a thin edge in the same green (faint idle, stronger with the charge, strongest lit, fill never above about 0.25), drawn on the floor under bodies and bullets; a pool of at most 10 small "+" and hourglass icons rises from random points inside it and fades, slower idle and faster lit; while lit the player has a soft green glow under its sprite; Training matches Challenge; reduced motion keeps the disk and a steady glow with no icons and no pulsing. The green is `zoneGreen 0x6fd08c` in `fx/decor/palette.ts`. Art direction still applies: abstract, sober, nothing sharp.
+- **DC-V59-25.** (Owner, 2026-12-15.) Orrery is not part of Challenge: it leaves all three playlists, which return to their six entries and order. Orrery carries its own goal: its normal fight (the one started from its home card) is cleared when the survive clock reaches 90 seconds, authored as `surviveSeconds: 90` on its encounter entry. The zone speeds that clock exactly as before wherever a survive goal is set. There are no difficulty levels for it. This supersedes DC-V59-19 and DC-V59-20 and amends DC-V59-17. `difficulties.json` keeps an `orrery` block because the validator requires every encounter to have one; nothing reads it.
 - **DC-V59-23.** (Owner, 2026-12-15.) The difficulties fingerprint is recorded per encounter, so adding an encounter needs no `difficultiesVersion` bump and existing Challenge records keep counting; changing an existing encounter's values still needs a bump. `difficultiesVersion` stays 1.
 
 Approved by the owner earlier the same day and deliberately not built, because the encounter does not need them: orbiting bullets (DC-V59-9), two-stage bullets (DC-V59-10) and a random volley origin (DC-V59-11). None of them is a gap a player could notice, so none is added to the deferred register.
@@ -92,6 +93,7 @@ All values are trainer-authored. Bearings are in degrees with 0 pointing east an
 | Primary archetype | `orrery-core`, placed by `arena-center` |
 | `maxConcurrentMinions` | 44 (1 Wanderer, 1 Lamp, 12 cage posts, 12 rim posts, 1 sky spawner, 16 stars, 1 spare) |
 | `permanentConditions` | `["sick"]` |
+| `surviveSeconds` | 90, cleared when the survive clock reaches it (DC-V59-25) |
 | `surviveZone` | archetype `orrery-lamp`, `radiusTiles` 2.5, `chargeSeconds` 2, `maxChargeSeconds` 3, `clockMultiplier` 2 |
 | Session | countdown 3 s, retry countdown 0, history limit 100 |
 
@@ -146,6 +148,8 @@ Every projectile is a bullet with `armorPiercing: true`, `expiration: "lifetime-
 A cage shot's range is one sixth of its ring's circumference and its turn rate is `speed / radius`, so it travels the ring from its post to the next post and expires there. The sign of each turn rate is whichever keeps the shot on its ring; the acceptance test of step 165.2 decides it, not this table.
 
 ### Difficulties
+
+Superseded by DC-V59-25: Orrery is in no playlist and has no difficulty levels; its goal is the 90 s `surviveSeconds` above. The rows below are the unused block that `difficulties.json` still holds.
 
 | Difficulty | Fire rate | Damage | Health | Survive seconds |
 | ---------- | --------- | ------ | ------ | --------------- |
@@ -240,7 +244,7 @@ Gates:
 | ----- | ----- | ------ | ------------ |
 | 163 | Accelerating Bullets | pending | none |
 | 164 | Survive Clock And Zone | pending | none |
-| 165 | Orrery Data | pending | 163, 164 |
+| 165 | Orrery Data (own 90 s goal, no playlist: DC-V59-25) | pending | 163, 164 |
 | 166 | Orrery Look | pending | 165 |
 | 167 | Orrery Acceptance And Handoff | pending | 166 |
 
@@ -263,7 +267,7 @@ Status: pending. Dependencies: none. [Phase 164](plan/phase-164.md).
 Status: pending. Dependencies: 163, 164. [Phase 165](plan/phase-165.md).
 
 - 165.1 Projectiles, Arena And Enemies - pending. Dependencies: 163.1.
-- 165.2 Encounter Entry, Difficulties, Playlists And The Fight Test - pending. Dependencies: 165.1, 164.1.
+- 165.2 Encounter Entry, Difficulties, Playlists And The Fight Test (playlists and difficulty levels dropped by DC-V59-25; the entry carries a 90 s goal) - pending. Dependencies: 165.1, 164.1.
 
 ## Phase 166: Orrery Look
 

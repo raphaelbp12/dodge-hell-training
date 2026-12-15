@@ -426,6 +426,7 @@ function buildStaticEncounterConfig(
       ? {}
       : { permanentConditions: entry.permanentConditions }),
     ...(entry.surviveZone === undefined ? {} : { surviveZone: entry.surviveZone }),
+    ...(entry.surviveSeconds === undefined ? {} : { surviveSeconds: entry.surviveSeconds }),
     spawns: {
       archetypeId: entry.spawns.archetype,
       firstSpawnSeconds: entry.spawns.firstSpawnSeconds,

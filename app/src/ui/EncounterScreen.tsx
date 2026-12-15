@@ -277,7 +277,7 @@ export function EncounterScreen({
   const rulesVersionMismatch =
     replayFile !== null && replayFile.rulesVersion !== currentRulesVersion;
   const surviveSeconds =
-    challenge?.goal.surviveSeconds ?? (replayFile && config.surviveSeconds) ?? null;
+    challenge?.goal.surviveSeconds ?? config.surviveSeconds ?? null;
   const dangerous =
     view.status === "running" &&
     view.healthHp / PALADIN_STATS.healthHp < DANGER_HEALTH_FRACTION;

@@ -117,6 +117,23 @@ test("renders each published view in the HUD", () => {
   expect(screen.queryByText("to move")).not.toBeInTheDocument();
 });
 
+test("a normal fight with a survive goal shows the survive clock against it and x2 while the zone is lit", () => {
+  const orrery = encounterConfigOf("orrery");
+  mount({ config: orrery, displayName: "Orrery" });
+  const goal = orrery.surviveSeconds!;
+  publish(encounterView({ status: "running", surviveClockSeconds: 30, surviveZone: { chargeFraction: 1, lit: false } }));
+  expect(screen.getByText(`${(goal - 30).toFixed(1)} s`)).toBeInTheDocument();
+  expect(screen.queryByText(/x2/)).not.toBeInTheDocument();
+  publish(encounterView({ status: "running", surviveClockSeconds: 30, surviveZone: { chargeFraction: 1, lit: true } }));
+  expect(screen.getByText(/x2/)).toBeInTheDocument();
+});
+
+test("a normal fight without a survive goal shows no survive clock", () => {
+  mount();
+  publish(encounterView({ status: "running", surviveClockSeconds: 30 }));
+  expect(screen.queryByText(/Survive/)).not.toBeInTheDocument();
+});
+
 test("a paused view shows the paused overlay", () => {
   mount();
   publish(encounterView({ status: "paused" }));
