@@ -60,3 +60,32 @@ test("after the strike only a fading ring is left", () => {
   expect(late.lineStyle[2]).toBeLessThan(early.lineStyle[2]);
   expect(late.lineStyle[2]).toBeGreaterThan(0);
 });
+
+test("a rectangle hitbox is drawn as its own rectangle: a Leucoryx portal is a 2-tile square", () => {
+  const state = createSimulation(encounterConfigOf("leucoryx"), 1);
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  // The first wave fires at step 60; its portals strike for 10 steps from about age 85.
+  const drawAt = (step: number) => {
+    while (Math.round(state.elapsedSeconds * 60) < step)
+      advanceSimulation(state, state.config.simulation.fixedStepSeconds, idle);
+    const portal = state.enemies.find((enemy) => enemy.archetypeId === "leucoryx-portal")!;
+    const calls: Record<string, number[]> = {};
+    const graphics: object = new Proxy({}, {
+      get: (_target, method: string) => (...args: number[]) => {
+        calls[method] = args;
+        return graphics;
+      },
+    });
+    drawGroundHazard(graphics as never, state, portal, ZOOM);
+    const side = 2 * pixelsPerTile;
+    const corner = [portal.positionTiles.x * pixelsPerTile - side / 2, portal.positionTiles.y * pixelsPerTile - side / 2];
+    expect(calls.strokeRect).toEqual([...corner, side, side]);
+    expect(calls.strokeCircle).toBeUndefined();
+    return { calls, corner, side };
+  };
+  const warning = drawAt(60 + 42);
+  expect(warning.calls.fillRect[2] / warning.side).toBeCloseTo(0.5, 1);
+  const strike = drawAt(60 + 90);
+  expect(strike.calls.fillStyle).toEqual([amber, strikeAlpha]);
+  expect(strike.calls.fillRect).toEqual([...strike.corner, strike.side, strike.side]);
+});

@@ -1,14 +1,14 @@
 {
-  "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v5), sections 5 and 8: an unkillable, non-blocking ground-hazard portal spawned by the cylinder's endlessly repeating waves. Just Dodge provenance; all values are from the value sheet and are not ROTMG fidelity claims. Idle/harmless for 85 steps (1.4166666666666667 s), damaging (232.5 HP contact) for 10 steps (0.16666666666666666 s), fading for 37 steps (0.6166666666666666 s), then removed at age 132 steps (2.2 s). The contact cooldown of 0.5 s exceeds the damaging window, so a portal hits at most once. The body is the authored 1.5 x 1.5-tile beveled-octagon placeholder drawn as an equal-area circle by the shared ground-hazard renderer.",
+  "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v6), sections 5 and 8: an unkillable, non-blocking ground-hazard portal spawned by the cylinder's endlessly repeating waves. Just Dodge provenance; all values are from the value sheet and are not ROTMG fidelity claims. Idle/harmless for 85 steps (1.4166666666666667 s), damaging (232.5 HP contact) for 10 steps (0.16666666666666666 s), fading for 37 steps (0.6166666666666666 s), then removed at age 132 steps (2.2 s). The contact cooldown of 0.5 s exceeds the damaging window, so a portal hits at most once. The body is the source's damaging collision mask, a 128 x 128-px (2 x 2-tile) rectangle centred on the portal, so the 2-tile-spaced portals of a row form one solid band; the shared ground-hazard renderer draws a rectangle body as that rectangle.",
   "drawAs": "ground-hazard",
   "spawnTiles": {
     "x": 0,
     "y": 0
   },
   "body": {
-    "shape": "beveled-octagon",
-    "widthTiles": 1.5,
-    "heightTiles": 1.5
+    "shape": "rectangle",
+    "widthTiles": 2,
+    "heightTiles": 2
   },
   "contactDamageHp": 0,
   "contactConditions": [],
