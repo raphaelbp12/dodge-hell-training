@@ -195,6 +195,8 @@ export const MUTATION_SHARDS = {
       "src/game/simulation/marks.ts",
       // Plan V45 phase 135: the stepped cooldown ramp, a rules module.
       "src/game/simulation/step-ramp.ts",
+      // Plan V59 DC-V59-29: the read-only query for announced volley origins.
+      "src/game/simulation/volley-warnings.ts",
     ],
     break: 89,
   },

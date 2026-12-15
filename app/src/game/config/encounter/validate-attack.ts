@@ -213,6 +213,20 @@ export function validateAttackSpec(
     for (const point of positionsTiles) validatePoint(point);
     assertNonnegative(jitterTiles, "jitterTiles");
     assertPositiveSafeInteger(jitterSteps, "jitterSteps");
+    const { warningSeconds } = attack.volleyOrigins;
+    if (warningSeconds !== undefined) {
+      // DC-V59-29: the marked place and time must be the volley's own.
+      assertPositive(warningSeconds, "warningSeconds");
+      if (jitterTiles !== 0) throw new RangeError("warningSeconds needs jitterTiles 0");
+      if (
+        cadence === undefined ||
+        cadence.kind === "probabilistic" ||
+        cadence.cooldownChoicesSeconds !== undefined ||
+        cadence.cooldownRamp !== undefined ||
+        cadence.cooldownStepRamp !== undefined
+      )
+        throw new RangeError("warningSeconds needs a cadence with one fixed cooldown");
+    }
   }
 }
 

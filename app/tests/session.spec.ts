@@ -146,6 +146,7 @@ test("held R restarts once, burst retry fully resets, and Escape resumes without
     invulnerableUntilSeconds: 0,
     phaseIndex: 0,
     phaseEnteredAtSeconds: 0,
+    phaseEnteredAtClockTicks: 0,
     subPhaseIndex: 0,
     subPhaseEnteredAtSeconds: 0,
     spawnedByEnemyId: null,

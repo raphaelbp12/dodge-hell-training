@@ -466,8 +466,10 @@ test("no other encounter's random stream, opening or rules fingerprint changes",
     const config = encounterConfigOf(id);
     const state = start(4, true, config);
     tick(state, 600);
+    // DC-V59-26 added `phaseEnteredAtClockTicks` to every enemy; the goldens predate it, so it is left out of the hash.
+    const enemies = state.enemies.map(({ phaseEnteredAtClockTicks: _clockTicks, ...rest }) => rest);
     const hash = createHash("sha256")
-      .update(JSON.stringify({ e: state.enemies, s: state.shards, r: state.randomSeed, t: state.ticksElapsed }))
+      .update(JSON.stringify({ e: enemies, s: state.shards, r: state.randomSeed, t: state.ticksElapsed }))
       .digest("hex");
     expect(hash, id).toBe(OTHER_ENCOUNTER_GOLDEN[id]);
     if (id !== "killer-bee-queen") expect(fingerprint[id].sha256, id).toBe(OTHER_FINGERPRINTS[id as keyof typeof OTHER_FINGERPRINTS]);
