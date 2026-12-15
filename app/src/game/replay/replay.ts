@@ -1,7 +1,6 @@
 import { resolveChallengeEntry, type ChallengeEntryConfig } from "../config/challenge-entry";
 import { DIFFICULTY_IDS, isDefeatEncounter, type Difficulty } from "../config/difficulties";
-import { normalizeDrillSelection } from "../config/drill";
-import { ENCOUNTER_CONFIGS, primaryArchetype } from "../config/encounter";
+import { ENCOUNTER_CONFIGS } from "../config/encounter";
 import type { SimulationInput } from "../models";
 
 /** The replay file (plan V46, D-46-5): minimal, versioned so it can grow. */
@@ -41,8 +40,9 @@ export const isChallengeReplay = (
 
 /** The configuration and drill a recording was played on. */
 export function replaySetupOf(file: ReplayFile): ChallengeEntryConfig {
+  // The file's own encounter comes last, so nothing inside `challenge` can replace it.
   return file.challenge
-    ? resolveChallengeEntry({ encounterId: file.encounterId, ...file.challenge })
+    ? resolveChallengeEntry({ ...file.challenge, encounterId: file.encounterId })
     : { config: ENCOUNTER_CONFIGS[file.encounterId], drill: null };
 }
 
@@ -152,25 +152,33 @@ function validateInput(value: unknown, path: string): SimulationInput {
   return record as SimulationInput;
 }
 
+const CHALLENGE_KEYS = ["difficulty", "drillPhaseIndices"];
+
 function validateChallenge(value: unknown, encounterId: string): void {
   const challenge = asRecord(value, "challenge");
+  // Playback reads this object as a playlist entry, so it may hold nothing else.
+  for (const key of Object.keys(challenge))
+    if (!CHALLENGE_KEYS.includes(key))
+      reject(`challenge.${key}`, "is not a known field");
   if (!(DIFFICULTY_IDS as readonly unknown[]).includes(challenge.difficulty))
     reject("challenge.difficulty", "must be easy, normal or hard");
-  if (challenge.drillPhaseIndices === undefined) return;
-  const config = ENCOUNTER_CONFIGS[encounterId];
+  // Resolved the way playback resolves it, so a file that passes cannot throw there.
   let drill = null;
+  let resolved = false;
   try {
-    // A playlist allows a drill only on a defeat encounter, so a file may not bring one elsewhere.
-    if (isDefeatEncounter(config))
-      drill = normalizeDrillSelection(
-        { phaseIndices: challenge.drillPhaseIndices as number[], loop: false },
-        primaryArchetype(config).phases.length,
-      );
+    const entry = { ...challenge, encounterId } as Parameters<typeof resolveChallengeEntry>[0];
+    drill = resolveChallengeEntry(entry).drill;
+    resolved = true;
   } catch {
     // Reported below.
   }
-  if (!drill)
+  // A playlist allows a drill only on a defeat encounter, so a file may not bring one elsewhere.
+  if (
+    challenge.drillPhaseIndices !== undefined &&
+    !(drill && isDefeatEncounter(ENCOUNTER_CONFIGS[encounterId]))
+  )
     reject("challenge.drillPhaseIndices", "must be a phase drill of this encounter");
+  if (!resolved) reject("challenge", "has no difficulty for this encounter");
 }
 
 const text = (value: unknown, path: string): void => {

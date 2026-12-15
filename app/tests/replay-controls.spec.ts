@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
 import easyPlaylist from "../src/game/data/playlists/easy.json" with { type: "json" };
 import {
+  finishCountdown,
   idleReplayFile,
   installControlledClock,
   inspect,
@@ -312,6 +313,8 @@ test("a loaded Challenge run plays fight by fight: the title counts the fights a
   await ended.getByRole("button", { name: "Next fight" }).click();
   await expect(shell).toHaveAttribute("data-encounter", fights[1].encounterId);
   await expect(page.getByText("fight 2 of 2").first()).toBeVisible();
+  // Next fight builds a new runtime; its scene must be running before it is inspected.
+  await finishCountdown(page, false);
   await stepUntil(page, () => playbackOf(page), (view) => view.atEnd, 40);
   await expect(ended.getByRole("button", { name: "Watch again" })).toBeVisible();
   await expect(ended.getByRole("button", { name: "Next fight" })).toHaveCount(0);

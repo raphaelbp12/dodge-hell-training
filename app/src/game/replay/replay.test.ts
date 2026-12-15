@@ -49,6 +49,14 @@ test("a Challenge fight's difficulty and drill are checked", () => {
     expect(() => validateReplayFile(validFile({ challenge }))).toThrow(
       "Invalid replay file: challenge.difficulty must be easy, normal or hard",
     );
+  // Playback reads `challenge` as a playlist entry, so a file may not slip another field into it.
+  expect(() =>
+    validateReplayFile(validFile({ challenge: { difficulty: "easy", encounterId: "nope" } })),
+  ).toThrow("Invalid replay file: challenge.encounterId is not a known field");
+  // An encounter the difficulties do not cover cannot be resolved at playback.
+  expect(() =>
+    validateReplayFile(validFile({ encounterId: "ghost", challenge: { difficulty: "easy" } }), ["ghost"]),
+  ).toThrow("Invalid replay file: challenge has no difficulty for this encounter");
   // An empty, out-of-range, fractional or non-list drill, and a drill on a survive encounter.
   const badDrills: [string, unknown][] = [
     [QUEEN, []],
@@ -67,9 +75,11 @@ test("replaySetupOf gives the baseline for a Training file and the resolved entr
   const training = replaySetupOf(validFile());
   expect(training.config).toBe(ENCOUNTER_CONFIGS[DEFAULT_ENCOUNTER_ID]);
   expect(training.drill).toBeNull();
-  expect(replaySetupOf(validFile({ encounterId: QUEEN, challenge: queenDrill }))).toEqual(
-    resolveChallengeEntry({ encounterId: QUEEN, ...queenDrill }),
-  );
+  const queen = resolveChallengeEntry({ encounterId: QUEEN, ...queenDrill });
+  expect(replaySetupOf(validFile({ encounterId: QUEEN, challenge: queenDrill }))).toEqual(queen);
+  // An unvalidated file cannot name another encounter inside `challenge`.
+  const hostile = { ...queenDrill, encounterId: "nope" };
+  expect(replaySetupOf(validFile({ encounterId: QUEEN, challenge: hostile }))).toEqual(queen);
 });
 
 test("a run file (format version 2) needs a playlist, a rules version and valid fights", () => {
