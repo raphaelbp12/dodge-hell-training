@@ -12,6 +12,9 @@ export type LookKind =
   | "shade"
   | "loom"
   | "turret"
+  | "sun"
+  | "planet"
+  | "lamp"
   | "generic"
   | "none";
 
@@ -48,6 +51,16 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   // `drawAs` ground marking and hidden spawner: the renderer draws no body.
   "celestial-portal": { kind: "none", accent: c.ink },
   "celestial-spawner": { kind: "none", accent: c.ink },
+  // Plan V59 "Look": the Sun, the Lamp and the Wanderer.
+  "orrery-core": { kind: "sun", accent: c.brass },
+  "orrery-lamp": { kind: "lamp", accent: c.paleGold },
+  "orrery-wanderer": { kind: "planet", accent: c.moonBlue },
+  // Point-sized posts, a hidden spawner and a ground-hazard star: nothing to dress.
+  "orrery-cage-post-inner": { kind: "none", accent: c.ink },
+  "orrery-cage-post-outer": { kind: "none", accent: c.ink },
+  "orrery-rim-post": { kind: "none", accent: c.ink },
+  "orrery-sky": { kind: "none", accent: c.ink },
+  "orrery-star": { kind: "none", accent: c.ink },
 };
 
 /** A shadow only, so an archetype added later is still grounded. */

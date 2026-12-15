@@ -71,6 +71,10 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
       "exalted-big-bash": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "exalted-big-spear": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "big-blast": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "orrery-cage": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "orrery-spark": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "orrery-comet": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "orrery-meteor": { widthPixels: 1, heightPixels: 1, rows: ["."] },
     },
     appearances: Object.fromEntries(
       [
@@ -96,6 +100,11 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
         "red-bomb",
         "white-bomb",
         "blue-bomb",
+        "orrery-cage-inner",
+        "orrery-cage-outer",
+        "orrery-spark",
+        "orrery-comet",
+        "orrery-meteor",
       ].map((id) => [
         id,
         {

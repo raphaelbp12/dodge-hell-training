@@ -9,6 +9,7 @@ import type {
   ProjectileSpec,
 } from "./types";
 import { primaryArchetype, projectileOf } from "./lookup";
+import { resolveShardLifetime } from "../../simulation/projectiles";
 
 /**
  * Worst-case live shards for one enemy of this archetype: every shard emitted
@@ -19,9 +20,8 @@ import { primaryArchetype, projectileOf } from "./lookup";
 /** A projectile's lifetime, however its motion kind derives it. */
 function lifetimeSecondsOf(projectile: ProjectileSpec): number {
   if (projectile.type === "bomb") return projectile.travelSeconds;
-  const { motion } = projectile;
-  if (motion.kind === "boomerang") return motion.lifetimeSeconds;
-  return motion.rangeTiles / projectile.speedTilesPerSecond;
+  // `resolveShardLifetime` already derives each motion kind's lifetime (range over speed, boomerang, accelerating).
+  return resolveShardLifetime(projectile).lifetimeSeconds;
 }
 
 /**

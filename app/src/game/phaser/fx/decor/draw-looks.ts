@@ -157,6 +157,45 @@ const DRAWINGS: Readonly<Record<Exclude<LookKind, "none">, LookDrawing>> = {
       pen.circle(0, 0, 0.85, c.ink).circle(0, 0, 0.62, ctx.accent).circle(0, 0, 0.2, c.ink);
     },
   },
+  sun: {
+    under: shadow,
+    over: (pen, ctx) => {
+      pen.circle(0, 0, 0.9, ctx.accent).circle(0, 0, 0.6, c.paleGold);
+      // Three short arcs turn clockwise (screen y points down), all inside the hull.
+      for (let i = 0; i < 3; i++) {
+        const start = ctx.t * 0.5 + (i * Math.PI * 2) / 3;
+        for (let s = 0; s < 3; s++) {
+          const from = start + s * 0.3;
+          const to = from + 0.3;
+          pen.line(Math.cos(from) * 0.75, Math.sin(from) * 0.75, Math.cos(to) * 0.75, Math.sin(to) * 0.75, 0.06, c.brass);
+        }
+      }
+    },
+  },
+  planet: {
+    under: shadow,
+    over: (pen, ctx) => {
+      pen.circle(0, 0, 0.85, ctx.accent);
+      // Two darker bands across the disc, then one thin tilted ring, all inside the hull.
+      pen.quad(-0.8, -0.32, 0.8, -0.32, 0.8, -0.18, -0.8, -0.18, c.nightBlue, 0.6);
+      pen.quad(-0.78, 0.2, 0.78, 0.2, 0.78, 0.36, -0.78, 0.36, c.nightBlue, 0.6);
+      const tilt = -0.4;
+      for (let i = 0; i < 16; i++) {
+        const [a, b] = [(i / 16) * Math.PI * 2, ((i + 1) / 16) * Math.PI * 2];
+        const at = (angle: number) => [
+          Math.cos(angle) * 0.8 * Math.cos(tilt) - Math.sin(angle) * 0.25 * Math.sin(tilt),
+          Math.cos(angle) * 0.8 * Math.sin(tilt) + Math.sin(angle) * 0.25 * Math.cos(tilt),
+        ] as const;
+        const [from, to] = [at(a), at(b)];
+        pen.line(from[0], from[1], to[0], to[1], 0.05, c.paleGold, 0.8);
+      }
+    },
+  },
+  lamp: {
+    under: shadow,
+    // DC-V59-24: one solid circle; the zone itself is drawn on the floor by survive-zone-ring.ts.
+    over: (pen, ctx) => void pen.circle(0, 0, 0.7, ctx.accent),
+  },
   generic: { under: shadow, over: nothing },
 };
 

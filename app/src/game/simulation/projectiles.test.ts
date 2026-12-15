@@ -1,5 +1,8 @@
 import { expect, test } from "vitest";
 import {
+  acceleratingDistanceAtAge,
+  acceleratingLifetimeSeconds,
+  acceleratingShardPositionAtAge,
   advanceShard,
   createShard,
   curvedShardOrientationAtAge,
@@ -292,4 +295,88 @@ test("a boomerang reversing mid-step still hits a player crossing its path durin
   const result = advanceShard(context, shard, 0.2, { x: 12, y: 10 }, { x: 12, y: -10 });
   expect(result.hitPlayer).toBe(true);
   expect(shard.hasReversed).toBe(true);
+});
+
+// Plan V59 DC-V59-12: initial speed 4, delay 0.5 s, 4 tiles/s^2, final speed 8
+// (ramp 1 s); and the same rates mirrored for a bullet that slows 8 -> 4.
+type AcceleratingMotion = Extract<BulletSpec["motion"], { kind: "accelerating" }>;
+const SPEEDS_UP: AcceleratingMotion = {
+  kind: "accelerating",
+  rangeTiles: 20,
+  delaySeconds: 0.5,
+  accelerationTilesPerSecondSquared: 4,
+  finalSpeedTilesPerSecond: 8,
+};
+const SLOWS_DOWN: AcceleratingMotion = { ...SPEEDS_UP, finalSpeedTilesPerSecond: 4 };
+
+test.each([
+  [SPEEDS_UP, 4, 0.25, 1],
+  [SPEEDS_UP, 4, 1, 4.5],
+  [SPEEDS_UP, 4, 1.5, 8],
+  [SPEEDS_UP, 4, 3, 20],
+  [SLOWS_DOWN, 8, 0.25, 2],
+  [SLOWS_DOWN, 8, 1, 7.5],
+  [SLOWS_DOWN, 8, 1.5, 10],
+  [SLOWS_DOWN, 8, 3, 16],
+  // A 2 s ramp (4 -> 8 at 2 tiles/s^2): 2 + (4 + 8) * 2 / 2 + 8 * 1.5 = 26.
+  [{ ...SPEEDS_UP, accelerationTilesPerSecondSquared: 2 }, 4, 4, 26],
+])("accelerating distance %# is the plan's formula", (motion, v0, age, expected) => {
+  expect(acceleratingDistanceAtAge(motion, v0, age)).toBeCloseTo(expected, 9);
+});
+
+test("an accelerating shard moves along its spawn heading, y included", () => {
+  const at = acceleratingShardPositionAtAge(SPEEDS_UP, 4, { x: 1, y: 2 }, Math.PI / 2, 1);
+  expect(at.x).toBeCloseTo(1, 9);
+  expect(at.y).toBeCloseTo(6.5, 9);
+});
+
+test.each([
+  [SPEEDS_UP, 4, 1, 0.25],
+  [SPEEDS_UP, 4, 4.5, 1],
+  [SPEEDS_UP, 4, 20, 3],
+  [SLOWS_DOWN, 8, 7.5, 1],
+  [SLOWS_DOWN, 8, 16, 3],
+  // The 2 s ramp ends at 2 + 12 tiles; the last 12 tiles take 1.5 s at 8: 0.5 + 2 + 1.5 = 4 (a ramp that is not 1 s).
+  [{ ...SPEEDS_UP, accelerationTilesPerSecondSquared: 2 }, 4, 26, 4],
+])("accelerating lifetime %# ends where the distance equals the range", (motion, v0, range, expected) => {
+  expect(acceleratingLifetimeSeconds({ ...motion, rangeTiles: range }, v0)).toBeCloseTo(expected, 9);
+});
+
+const ACCELERATING_PROJECTILE: BulletSpec = {
+  ...BOOMERANG_PROJECTILE,
+  id: "test-accelerating",
+  speedTilesPerSecond: 4,
+  motion: SPEEDS_UP,
+};
+const acceleratingContext: ShardCollisionContext = {
+  ...curvedContext,
+  config: {
+    ...curvedContext.config,
+    projectiles: {
+      ...curvedContext.config.projectiles,
+      [ACCELERATING_PROJECTILE.id]: ACCELERATING_PROJECTILE,
+    },
+  },
+};
+
+test("an accelerating shard is created with the closed-form lifetime", () => {
+  const shard = createShard(ACCELERATING_PROJECTILE, 1, { x: 0, y: 0 }, 0);
+  expect(shard.lifetimeSeconds).toBeCloseTo(3, 9);
+});
+
+test("an accelerating shard reaches the same position whether one update or many run", () => {
+  const once = createShard(ACCELERATING_PROJECTILE, 1, { x: 1, y: 2 }, 0.5);
+  advanceShard(acceleratingContext, once, 1, far, far);
+  const stepped = createShard(ACCELERATING_PROJECTILE, 1, { x: 1, y: 2 }, 0.5);
+  for (let i = 0; i < 60; i++) advanceShard(acceleratingContext, stepped, 1 / 60, far, far);
+  expect(stepped.positionTiles.x).toBeCloseTo(once.positionTiles.x, 9);
+  expect(stepped.positionTiles.y).toBeCloseTo(once.positionTiles.y, 9);
+  expect(once.positionTiles.x).toBeCloseTo(1 + Math.cos(0.5) * 4.5 * 1, 9);
+});
+
+test("an accelerating shard hits a player the straight chord crosses during the ramp", () => {
+  const shard = createShard(ACCELERATING_PROJECTILE, 1, { x: 0, y: 0 }, 0);
+  // Distance 4.5 at age 1; the player stands at 3.
+  const result = advanceShard(acceleratingContext, shard, 1, { x: 3, y: 0 }, { x: 3, y: 0 });
+  expect(result.hitPlayer).toBe(true);
 });

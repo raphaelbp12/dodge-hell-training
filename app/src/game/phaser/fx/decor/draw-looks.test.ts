@@ -22,7 +22,7 @@ function recordingPen() {
 }
 
 const KINDS: Exclude<LookKind, "none">[] = [
-  "queen", "bee", "nest", "crystal", "portal", "cube", "king", "shade", "loom", "turret", "generic",
+  "queen", "bee", "nest", "crystal", "portal", "cube", "king", "shade", "loom", "turret", "generic", "sun", "planet", "lamp",
 ];
 const context = (t: number): DecorContext => ({ t, lookX: 0.6, lookY: -0.8, accent: 0x123456, seed: 3 });
 
@@ -39,6 +39,33 @@ it.each(KINDS)("the %s under-body layer draws something", (kind) => {
   const { pen, seen } = recordingPen();
   drawingOf(kind).under(pen, context(1));
   expect(seen.shapes).toBeGreaterThan(0);
+});
+
+it.each(["sun", "planet"] as const)("the %s draws markings over its body", (kind) => {
+  const { pen, seen } = recordingPen();
+  drawingOf(kind).over(pen, context(1));
+  expect(seen.shapes).toBeGreaterThan(1);
+});
+
+// DC-V59-24: the Lamp is one solid circle with no stacked-disc halo.
+it("the Lamp's body is one solid circle and its under layer is only the shadow", () => {
+  const over = recordingPen();
+  drawingOf("lamp").over(over.pen, context(1));
+  expect(over.seen.shapes).toBe(1);
+  const under = recordingPen();
+  drawingOf("lamp").under(under.pen, context(1));
+  expect(under.seen.shapes).toBe(1);
+});
+
+it("the Sun's arcs turn clockwise", () => {
+  const first = (t: number) => {
+    const points: number[][] = [];
+    const pen = { circle: () => pen, line: (...p: number[]) => (points.push(p), pen) };
+    drawingOf("sun").over(pen as unknown as Pen, context(t));
+    return Math.atan2(points[0]![1]!, points[0]![0]!);
+  };
+  // Screen y points down, so a clockwise turn increases the angle.
+  expect(first(1)).toBeGreaterThan(first(0));
 });
 
 it("an unknown archetype gets no markings over its body", () => {

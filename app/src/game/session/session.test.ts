@@ -82,6 +82,23 @@ function kill(session: SessionController) {
   return session.advance(tick, idle);
 }
 
+test("a result carries surviveClockSeconds only for an encounter with a survive zone (DC-V59-16)", () => {
+  const zoned = {
+    ...ENCOUNTER_CONFIG,
+    surviveZone: {
+      archetype: ENCOUNTER_CONFIG.primaryArchetypeId,
+      radiusTiles: 2.5,
+      chargeSeconds: 1,
+      maxChargeSeconds: 2,
+      clockMultiplier: 2,
+    },
+  };
+  const session = new SessionController(() => seed, {}, zoned);
+  session.start();
+  session.retry();
+  expect(kill(session)).toHaveProperty("surviveClockSeconds", tick);
+});
+
 test("debug eligibility stays tainted until retry and result-screen settings apply to the next attempt", () => {
   const session = running();
   session.setDebugSettings({
@@ -208,6 +225,7 @@ test("death returns one immutable result and retry cannot emit it again", () => 
     hitsTaken: 1,
     outcome: "death",
   });
+  expect(result).not.toHaveProperty("surviveClockSeconds");
   expect(Object.isFrozen(result)).toBe(true);
   expect(session.result).toBe(result);
   expect(session.advance(100, east)).toBeNull();

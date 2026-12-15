@@ -178,6 +178,8 @@ export const MUTATION_SHARDS = {
       "src/game/simulation/movement.ts",
       "src/game/simulation/combat.ts",
       "src/game/simulation/attacks.ts",
+      // Plan V59: the survive zone's charge and lit rules.
+      "src/game/simulation/survive-zone.ts",
     ],
     break: 91,
   },

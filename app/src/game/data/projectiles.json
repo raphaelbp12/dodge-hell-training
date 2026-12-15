@@ -727,6 +727,72 @@
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 20 }
+    },
+    "orrery-cage-inner": {
+      "source": "trainer-authored, plan V59",
+      "damageHp": 100,
+      "speedTilesPerSecond": 4,
+      "armorPiercing": true,
+      "conditions": [],
+      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "appearance": "orrery-cage-inner",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "turning", "rangeTiles": 10.2102, "turnRateDegreesPerSecond": 23.5059 }
+    },
+    "orrery-cage-outer": {
+      "source": "trainer-authored, plan V59",
+      "damageHp": 100,
+      "speedTilesPerSecond": 4,
+      "armorPiercing": true,
+      "conditions": [],
+      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "appearance": "orrery-cage-outer",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "turning", "rangeTiles": 11.2574, "turnRateDegreesPerSecond": -21.3194 }
+    },
+    "orrery-spark": {
+      "source": "trainer-authored, plan V59",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3.5,
+      "armorPiercing": true,
+      "conditions": [],
+      "body": { "shape": "shard-hexagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "appearance": "orrery-spark",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 9.5 }
+    },
+    "orrery-comet": {
+      "source": "trainer-authored, plan V59",
+      "damageHp": 60,
+      "speedTilesPerSecond": 0.8,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 4 }],
+      "body": { "shape": "shard-hexagon", "widthTiles": 0.5, "heightTiles": 0.5 },
+      "appearance": "orrery-comet",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "accelerating",
+        "rangeTiles": 16,
+        "delaySeconds": 0.6,
+        "accelerationTilesPerSecondSquared": 5,
+        "finalSpeedTilesPerSecond": 4.2
+      }
+    },
+    "orrery-meteor": {
+      "source": "trainer-authored, plan V59",
+      "damageHp": 50,
+      "speedTilesPerSecond": 3.5,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 4 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 21 }
     }
   }
 }

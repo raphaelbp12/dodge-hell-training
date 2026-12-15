@@ -19,6 +19,13 @@ describe("shipped playlists", () => {
     expect(PLAYLISTS.map((playlist) => playlist.displayName)).toEqual(["Easy", "Normal", "Hard"]);
   });
 
+  test("no playlist has Orrery: it carries its own goal (DC-V59-25)", () => {
+    for (const playlist of PLAYLISTS) {
+      expect(playlist.entries).toHaveLength(6);
+      expect(playlist.entries.map((entry) => entry.encounterId)).not.toContain("orrery");
+    }
+  });
+
   test.each(DIFFICULTY_IDS)("%s lists the six entries in order at its own difficulty", (id) => {
     const playlist = playlistOf(id);
     expect(playlist.entries.map((entry) => entry.encounterId)).toEqual(ENTRY_ORDER);

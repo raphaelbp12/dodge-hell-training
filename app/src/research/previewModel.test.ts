@@ -6,7 +6,9 @@ import {
 } from "../game/config/encounter";
 import { resolveBearings } from "../game/simulation/patterns";
 import { nextSeed, unitFromSeed } from "../game/simulation/random";
-import { emitterTilesOf, initialHeadingSliderDegrees, scatterDrawsFor } from "./previewModel";
+import { acceleratingDistanceAtAge } from "../game/simulation/projectiles";
+import type { BulletSpec } from "../game/config/encounter";
+import { emitterTilesOf, poseAtAge, initialHeadingSliderDegrees, scatterDrawsFor } from "./previewModel";
 
 const ENCOUNTER_CONFIG = ENCOUNTER_CONFIGS["killer-bee-queen"]!;
 const PRIMARY = primaryArchetype(ENCOUNTER_CONFIG);
@@ -86,5 +88,29 @@ describe("initialHeadingSliderDegrees (N20)", () => {
     expect(initialHeadingSliderDegrees(withHeading(90))).toBe(90);
     expect(initialHeadingSliderDegrees(withHeading(-90))).toBe(270);
     expect(initialHeadingSliderDegrees(withHeading(450))).toBe(90);
+  });
+});
+
+describe("poseAtAge on an accelerating bullet", () => {
+  const motion = {
+    kind: "accelerating",
+    rangeTiles: 20,
+    delaySeconds: 0.5,
+    accelerationTilesPerSecondSquared: 4,
+    finalSpeedTilesPerSecond: 8,
+  } as const;
+  const template = Object.values(ENCOUNTER_CONFIG.projectiles).find(
+    (projectile) => projectile.type === "bullet",
+  ) as BulletSpec;
+  const projectile: BulletSpec = { ...template, speedTilesPerSecond: 4, motion };
+
+  test.each([0.25, 1, 2])("matches the simulation distance at age %s", (age) => {
+    const pose = poseAtAge(projectile, { x: 1, y: 2 }, Math.PI / 2, age)!;
+    expect(pose.positionTiles.x).toBeCloseTo(1, 9);
+    expect(pose.positionTiles.y).toBeCloseTo(2 + acceleratingDistanceAtAge(motion, 4, age), 9);
+  });
+
+  test("ends at the closed-form lifetime", () => {
+    expect(poseAtAge(projectile, { x: 0, y: 0 }, 0, 3)).toBeNull();
   });
 });

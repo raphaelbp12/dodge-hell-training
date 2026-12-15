@@ -1,7 +1,7 @@
 import { drillRulesVersion } from "../game/config/drill";
 import type { EncounterConfig } from "../game/config/encounter";
 import type { DrillSelection } from "../game/models";
-import { retainedBestSeconds, type AttemptRecord } from "../storage/attempts";
+import { retainedBestSeconds, surviveSecondsOf, type AttemptRecord } from "../storage/attempts";
 
 const DRILL_SUFFIX = /^-drill-p(\d+(?:-\d+)*)(-once)?$/;
 export const SPARKLINE_ATTEMPTS = 20;
@@ -68,7 +68,7 @@ export function sparklineSeconds(
   return records
     .filter((record) => record.rulesVersion === rulesVersion)
     .slice(0, SPARKLINE_ATTEMPTS)
-    .map((record) => record.elapsedSeconds)
+    .map(surviveSecondsOf)
     .reverse();
 }
 

@@ -19,14 +19,10 @@ import { hasCondition } from "../simulation/conditions";
 import { forceNextSubPhase } from "../simulation/phases";
 import type { CreateSimulationOptions } from "../simulation/simulation";
 import { arbitrarySeed } from "../simulation/random";
-import type {
-  AcceptedHit,
-  DrillSelection,
-  SimulationEvent,
-  Vector2,
-} from "../models";
+import type { AcceptedHit, DrillSelection, SimulationEvent, Vector2 } from "../models";
 import { SessionController, type AttemptResult } from "../session/session";
 import type { DetonationEvent } from "../simulation/simulation";
+import { surviveView, type SurviveView } from "./survive-zone-ring";
 import { HitAudio } from "./hit-audio";
 import {
   DamageNumberField,
@@ -101,7 +97,7 @@ export type EncounterView = {
   conditions: readonly VisibleCondition[];
   /** The replay's timeline state; null or absent for a live attempt. */
   playback?: PlaybackView | null;
-};
+} & SurviveView;
 
 export type EncounterHandle = {
   destroy(): void;
@@ -611,6 +607,7 @@ class EncounterScene extends Phaser.Scene {
     this.publish({
       healthHp: this.state.player.healthHp,
       elapsedSeconds: this.state.elapsedSeconds,
+      ...surviveView(this.state),
       hitsTaken: this.state.hitsTaken,
       status:
         this.session.phase === "playing"

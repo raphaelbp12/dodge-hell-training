@@ -194,3 +194,38 @@ test("snapshots own immutable copies rather than allowing callers to mutate save
   expect(Object.isFrozen(history.snapshot().records)).toBe(true);
   expect(Object.isFrozen(history.snapshot().records[0])).toBe(true);
 });
+
+test("a stored survive clock is kept, and a record without one gets no such key", () => {
+  const withClock = { ...record("a"), surviveClockSeconds: 55 };
+  const loaded = new AttemptHistory(() => storage(encoded([withClock, record("b")]))).snapshot();
+  expect(loaded.warning).toBeNull();
+  expect(loaded.records[0]).toEqual(withClock);
+  expect("surviveClockSeconds" in loaded.records[1]).toBe(false);
+  const history = new AttemptHistory(() => storage());
+  expect(history.save(withClock).records[0].surviveClockSeconds).toBe(55);
+  expect("surviveClockSeconds" in history.save(record("c")).records[0]).toBe(false);
+});
+
+test.each([[-1], ["55"], [null], [{}]])("a stored survive clock of %j is an unrecognised history", (bad) => {
+  const loaded = new AttemptHistory(() => storage(encoded([{ ...record("a"), surviveClockSeconds: bad }]))).snapshot();
+  expect(loaded.warning).toContain("Saved history is unavailable");
+  expect(loaded.records).toEqual([]);
+});
+
+test("a survive clock of zero is valid and an infinite one is not", () => {
+  expect(new AttemptHistory(() => storage(encoded([{ ...record("a"), surviveClockSeconds: 0 }]))).snapshot().warning).toBeNull();
+  expect(() => new AttemptHistory(() => storage()).save({ ...record("a"), surviveClockSeconds: Infinity })).toThrow("Invalid completed attempt");
+});
+
+test("plan V59 step 164.2: the best survive time reads the survive clock and falls back to elapsed time", () => {
+  const base = { rulesVersion: "v", hitsTaken: 0, outcome: "death" } as const;
+  expect(
+    retainedBestSeconds(
+      [
+        { ...base, id: "a", elapsedSeconds: 40, surviveClockSeconds: 55 },
+        { ...base, id: "b", elapsedSeconds: 50 },
+      ],
+      "v",
+    ),
+  ).toBe(55);
+});

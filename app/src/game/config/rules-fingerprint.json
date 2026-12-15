@@ -22,5 +22,9 @@
   "patience": {
     "rulesVersion": "patience-paladin-v3",
     "sha256": "a46046493bdabefca66ffa155c171b80bfdd6ea9b0094ba1ff0f950db5b2ea94"
+  },
+  "orrery": {
+    "rulesVersion": "orrery-paladin-v1",
+    "sha256": "557253b64167c3986918717ce34ee694c261d224bd4c3fe758c65ff44855fd19"
   }
 }

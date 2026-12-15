@@ -1,0 +1,61 @@
+{
+  "comment": "Plan V59 Value Sheet, modelled on celestial-portal: a constellation star. Faint and harmless for 1.5 s, lit for 3 s (40 HP armour-piercing contact; the 3.1 s cooldown lets one star hit at most once), fading for 0.5 s, removed at 5 s. No condition (DC-V59-21).",
+  "drawAs": "ground-hazard",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 0.9,
+    "heightTiles": 0.9
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": true,
+  "contactCooldownSeconds": 3.1,
+  "blocksPlayer": false,
+  "despawnAfterSeconds": 5,
+  "phases": [
+    {
+      "id": "faint",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": 1.5,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "red",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": []
+    },
+    {
+      "id": "lit",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": 3,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "contactDamageHp": 40,
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": []
+    },
+    {
+      "id": "fading",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": 0.5,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": []
+    }
+  ]
+}

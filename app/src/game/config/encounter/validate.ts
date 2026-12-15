@@ -30,11 +30,28 @@ function assertBodyInsideArena(
     throw new RangeError(message);
 }
 
+/** The archetypes this encounter can spawn: its primary and timed spawns, plus every phase spawn reached from them. */
+function reachableArchetypeIds(config: EncounterConfig): Set<string> {
+  const seen = new Set<string>();
+  const visit = (id: string) => {
+    if (seen.has(id)) return;
+    seen.add(id);
+    for (const phase of config.archetypes[id]?.phases ?? [])
+      for (const spawn of [...(phase.spawns ?? []), ...(phase.subPhases ?? []).flatMap((sub) => sub.spawns ?? [])])
+        visit(spawn.archetypeId);
+  };
+  visit(config.primaryArchetypeId);
+  visit(config.spawns.archetypeId);
+  return seen;
+}
+
 export function validateEncounterConfig(config: EncounterConfig): void {
   if (config.rulesVersion.trim().length === 0)
     throw new RangeError("rulesVersion must not be empty");
   if (config.surviveSeconds !== undefined)
     assertPositive(config.surviveSeconds, "surviveSeconds");
+  if (config.surviveZone && !reachableArchetypeIds(config).has(config.surviveZone.archetype))
+    throw new RangeError("surviveZone.archetype must name an archetype of the encounter");
   const positiveValues = {
     fixedStepSeconds: config.simulation.fixedStepSeconds,
     maxStepsPerUpdate: config.simulation.maxStepsPerUpdate,

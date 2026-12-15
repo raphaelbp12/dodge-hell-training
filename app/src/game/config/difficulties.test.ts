@@ -79,13 +79,25 @@ function hashOf(data: unknown): string {
 }
 
 /** The failure message, or null when the file and its record agree (plan V22 A12, DC-V54-23). */
-function problem(data: { difficultiesVersion: number }, recorded: { difficultiesVersion: number; sha256: string }): string | null {
-  const sha256 = hashOf(data);
-  const entry = JSON.stringify({ difficultiesVersion: data.difficultiesVersion, sha256 }, null, 2);
-  if (recorded.sha256 === sha256 && recorded.difficultiesVersion === data.difficultiesVersion) return null;
-  if (recorded.difficultiesVersion === data.difficultiesVersion)
-    return `difficulties.json changed without a difficultiesVersion bump. If intended, bump it and update difficulties-fingerprint.json:\n${entry}`;
-  return `difficultiesVersion bumped; update difficulties-fingerprint.json:\n${entry}`;
+type Recorded = { difficultiesVersion: number; encounters: Record<string, string> };
+type Data = { difficultiesVersion: number; encounters: Record<string, unknown> };
+
+/** Per-encounter hashes (DC-V59-23): adding an encounter needs no bump, changing or removing one does. */
+function problem(data: Data, recorded: Recorded): string | null {
+  const hashes = Object.fromEntries(Object.entries(data.encounters).map(([id, block]) => [id, hashOf(block)]));
+  const entry = JSON.stringify({ difficultiesVersion: data.difficultiesVersion, encounters: hashes }, null, 2);
+  if (recorded.difficultiesVersion !== data.difficultiesVersion)
+    return `difficultiesVersion bumped; update difficulties-fingerprint.json:\n${entry}`;
+  for (const [id, hash] of Object.entries(hashes)) {
+    if (recorded.encounters[id] === undefined)
+      return `encounter ${id} has no recorded hash; record it in difficulties-fingerprint.json, no difficultiesVersion bump is needed:\n${entry}`;
+    if (recorded.encounters[id] !== hash)
+      return `difficulties.json changed for ${id} without a difficultiesVersion bump. If intended, bump it and update difficulties-fingerprint.json:\n${entry}`;
+  }
+  for (const id of Object.keys(recorded.encounters))
+    if (!(id in hashes))
+      return `encounter ${id} is recorded but absent from difficulties.json; removing it needs a difficultiesVersion bump and a refreshed difficulties-fingerprint.json:\n${entry}`;
+  return null;
 }
 
 describe("difficulties fingerprint", () => {
@@ -96,7 +108,20 @@ describe("difficulties fingerprint", () => {
   test("a changed value without a version bump fails", () => {
     const data = clone();
     data.encounters.loom.hard.damageMultiplier = 1.3;
-    expect(problem(data, stored)).toMatch(/changed without a difficultiesVersion bump/);
+    expect(problem(data, stored)).toMatch(/changed for loom without a difficultiesVersion bump/);
+    expect(problem(data, stored)).not.toMatch(/changed for (miasma|orrery)/);
+  });
+  test("a new encounter fails only for its missing hash and passes once recorded", () => {
+    const data = clone();
+    data.encounters.newcomer = data.encounters.loom;
+    expect(problem(data, stored)).toMatch(/encounter newcomer has no recorded hash.*no difficultiesVersion bump is needed/s);
+    const recorded = { ...stored, encounters: { ...stored.encounters, newcomer: hashOf(data.encounters.loom) } };
+    expect(problem(data, recorded)).toBeNull();
+  });
+  test("a recorded encounter removed from the data fails and needs a bump", () => {
+    const data = clone();
+    delete data.encounters.loom;
+    expect(problem(data, stored)).toMatch(/encounter loom is recorded but absent.*needs a difficultiesVersion bump/s);
   });
   test("a version bump without a refreshed hash fails", () => {
     const data = clone();

@@ -1,22 +1,15 @@
 import Phaser from "phaser";
 import { uprightOrientation } from "./camera-upright";
-import {
-  archetypeOf,
-  bombOf,
-  projectileOf,
-  type EncounterConfig,
-  type ProjectileAppearanceSpec,
-} from "../config/encounter";
+import { archetypeOf, bombOf, projectileOf, type EncounterConfig, type ProjectileAppearanceSpec } from "../config/encounter";
 import { transformBodyVertices } from "../simulation/geometry";
 import { currentPhaseOf } from "../simulation/phases";
 import type { DetonationEvent, SimulationState } from "../simulation/simulation";
 import type { ShardState, Vector2 } from "../models";
 import { bombExplosionFrameIndex } from "./appearance-pixels";
-import {
-  octagonStaircaseRows,
-  staircaseRowBoundsPixels,
-} from "./arena-staircase";
+import { octagonStaircaseRows, staircaseRowBoundsPixels } from "./arena-staircase";
 import { drawGroundHazard } from "./ground-hazard";
+import { newParticleField, prefersReducedMotion } from "./survive-zone-particles";
+import { drawSurviveZone } from "./survive-zone-ring";
 import { hazardOutlinesOf } from "./terrain-art";
 import {
   createAppearanceTextures,
@@ -77,6 +70,8 @@ export class ArenaRenderer {
   private fallbackShardDraws = 0;
   private backdrop: Backdrop;
   private decor: EntityDecor;
+  private readonly zoneField = newParticleField();
+  private readonly reducedMotion = prefersReducedMotion();
 
   // tsconfig sets erasableSyntaxOnly, so fields are assigned by hand.
   constructor(scene: Phaser.Scene, getState: () => SimulationState) {
@@ -397,6 +392,7 @@ export class ArenaRenderer {
       graphics.fillStyle(color).fillPoints(points, true);
     };
     // Ground markings first, so every body is drawn over them.
+    drawSurviveZone(this.bodies, state, zoom, this.zoneField, this.reducedMotion, this.cameraRotation);
     for (const enemy of enemies)
       if (archetypeOf(state.config, enemy.archetypeId).drawAs === "ground-hazard")
         drawGroundHazard(this.bodies, state, enemy, zoom);

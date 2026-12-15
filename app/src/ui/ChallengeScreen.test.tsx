@@ -320,9 +320,9 @@ test("the countdown shows only on a survive entry and reads the published elapse
   mount();
   await startRunOf(user, "Normal");
   const seconds = entryOf("normal", 0).config.surviveSeconds!;
-  publish(survivedView({ elapsedSeconds: 10 }));
+  publish(survivedView({ surviveClockSeconds: 10 }));
   expect(screen.getByLabelText("Time remaining")).toHaveTextContent(`${(seconds - 10).toFixed(1)} s`);
-  publish(survivedView({ elapsedSeconds: seconds + 5 }));
+  publish(survivedView({ surviveClockSeconds: seconds + 5 }));
   expect(screen.getByLabelText("Time remaining")).toHaveTextContent("0.0 s");
 });
 

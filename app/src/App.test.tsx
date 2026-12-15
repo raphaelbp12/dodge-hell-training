@@ -216,6 +216,8 @@ test("launches and unmounts one effective runtime under Strict Mode", async () =
 const runningView: EncounterView = {
   healthHp: 646.2,
   elapsedSeconds: 12.25,
+  surviveClockSeconds: 12.25,
+  surviveZone: null,
   hitsTaken: 1,
   status: "running",
   countdownRemainingSeconds: 0,

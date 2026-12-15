@@ -62,6 +62,16 @@ function validateBulletMotion(projectile: BulletSpec): void {
       );
   } else {
     assertPositive(motion.rangeTiles, "rangeTiles");
+    if (motion.kind === "accelerating") {
+      assertNonnegative(motion.delaySeconds, "delaySeconds");
+      assertPositive(
+        motion.accelerationTilesPerSecondSquared,
+        "accelerationTilesPerSecondSquared",
+      );
+      assertPositive(motion.finalSpeedTilesPerSecond, "finalSpeedTilesPerSecond");
+      if (motion.finalSpeedTilesPerSecond === projectile.speedTilesPerSecond)
+        throw new RangeError("An accelerating shard's final speed must differ from its initial speed");
+    }
   }
 }
 

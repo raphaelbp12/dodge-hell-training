@@ -10,6 +10,7 @@ import type { ArenaShape, Vector2 } from "../game/models";
 import { resolveBombDestination } from "../game/simulation/bombs";
 import { scatterDrawCount } from "../game/simulation/patterns";
 import {
+  acceleratingDistanceAtAge,
   curvedShardOrientationAtAge,
   curvedShardPositionAtAge,
   resolveShardLifetime,
@@ -112,7 +113,9 @@ export function poseAtAge(
       ),
     };
   const travelledTiles =
-    speed *
+    motion.kind === "accelerating"
+      ? acceleratingDistanceAtAge(motion, speed, ageSeconds)
+      : speed *
     (ageSeconds < reversalAgeSeconds
       ? ageSeconds
       : 2 * reversalAgeSeconds - ageSeconds);

@@ -73,7 +73,7 @@ A pull request that changes only `*.md` or `.claude/**` files runs the Pages che
 
 ## Difficulty fingerprint and bounds (plan V54, DC-V54-23, DC-V54-31)
 
-**Catches:** a multiplier or survive time changed in `app/src/game/data/difficulties.json` without a `difficultiesVersion` bump, or a bump without a refreshed `app/src/game/config/difficulties-fingerprint.json`; and, in the eighteen-combination bounds test, any of the six encounters at any of the three difficulties that breaks timing validation, a whole-number damage or health rule, or its live shard or collision-part bound in a 20-second fixed-seed run.
+**Catches:** a multiplier or survive time changed in an existing encounter's block of `app/src/game/data/difficulties.json` without a `difficultiesVersion` bump, a bump without a refreshed `app/src/game/config/difficulties-fingerprint.json`, an encounter with no recorded hash (record it, no bump needed) or a recorded encounter removed (needs a bump); the fingerprint holds one hash per encounter (DC-V59-23); and, in the eighteen-combination bounds test, any of the six encounters at any of the three difficulties that breaks timing validation, a whole-number damage or health rule, or its live shard or collision-part bound in a 20-second fixed-seed run.
 **Run:** `npx vitest run src/game/config/difficulties.test.ts src/game/config/difficulty-bounds.test.ts`; both also run in `npm test`.
 **Reproduce:** the fingerprint test prints the new entry; copy it into the fingerprint file in the same change as the data edit and the version bump (the test never writes the file). A multiplier that breaks a bound is lowered, never the bound.
 

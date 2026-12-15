@@ -40,6 +40,7 @@ import { regeneratePlayer } from "./health";
 import { restampLiveShards, shardOverlapsPlayer } from "./projectiles";
 import { despawnAgedEnemies, spawnEnemy, updateSpawns, updateSpawnWaves } from "./spawning";
 import { updateAttacks } from "./attacks";
+import { isSurviveZoneLit } from "./survive-zone";
 export {
   pushSimulationEvent,
 } from "./state";
@@ -138,6 +139,8 @@ export function createSimulation(
     bombs: [],
     ticksElapsed: 0,
     elapsedSeconds: 0,
+    surviveClockTicks: 0,
+    surviveZoneChargeSteps: 0,
     accumulatorSeconds: 0,
   };
   // The opening enemy is schedule index 0, created through the same routine as
@@ -240,6 +243,37 @@ export function setDebugSettings(
   );
 }
 
+/** Plan V59 DC-V59-13/15: charges or drains the zone by one step, then adds 1 (or the multiplier while lit) to the survive clock. */
+function advanceSurviveClock(state: SimulationState): void {
+  const zone = state.config.surviveZone;
+  if (zone === undefined) {
+    state.surviveClockTicks++;
+    return;
+  }
+  const { fixedStepSeconds } = state.config.simulation;
+  let inside = false;
+  for (const enemy of state.enemies) {
+    if (
+      enemy.archetypeId === zone.archetype &&
+      Math.hypot(
+        state.player.positionTiles.x - enemy.positionTiles.x,
+        state.player.positionTiles.y - enemy.positionTiles.y,
+      ) <= zone.radiusTiles
+    )
+      inside = true;
+  }
+  const maxSteps = Math.round(zone.maxChargeSeconds / fixedStepSeconds);
+  state.surviveZoneChargeSteps = Math.min(
+    maxSteps,
+    Math.max(0, state.surviveZoneChargeSteps + (inside ? 1 : -1)),
+  );
+  // Training has no survive goal, so there is no clock to speed: the zone still charges and lights (DC-V59-17).
+  const fast =
+    state.config.surviveSeconds !== undefined &&
+    isSurviveZoneLit(zone, state.surviveZoneChargeSteps, fixedStepSeconds);
+  state.surviveClockTicks += fast ? zone.clockMultiplier : 1;
+}
+
 export function advanceSimulation(
   state: SimulationState,
   elapsedSeconds: number,
@@ -293,6 +327,7 @@ export function advanceSimulation(
     updateMovement(state, input);
     state.ticksElapsed++;
     state.elapsedSeconds = state.ticksElapsed * fixedStepSeconds;
+    advanceSurviveClock(state);
     despawnAgedEnemies(state);
     // Honey occupancy is evaluated AFTER movement finalises this step's
     // position, so the speed multiplier a step uses reflects contact
@@ -362,7 +397,7 @@ export function advanceSimulation(
     // Plan V54 survive goal: a death on this step has already ended the attempt, so it wins.
     // A death sets the phase to "ended", so the phase check alone keeps the death result.
     if (
-      state.elapsedSeconds >= (state.config.surviveSeconds ?? Infinity) &&
+      state.surviveClockTicks * fixedStepSeconds >= (state.config.surviveSeconds ?? Infinity) &&
       state.phase === "playing"
     )
       state.phase = "cleared";

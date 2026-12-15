@@ -4,7 +4,7 @@ import { pixelsPerTile } from "../../presentation";
 import { reservedColourReason } from "../reserved-colours";
 import {
   allBackdropColours, animationAt, bakeScale, buildScenery, edgeFadeTiles, distanceOutsideArena, insideArena, maxAnimatedPrims, maxTextureSidePixels,
-  rimPrims, seededRandom, themeFor,
+  rimPrims, seededRandom, themeFor, themePalettes,
 } from "./layout";
 
 const c = { x: 10, y: 10 };
@@ -13,7 +13,7 @@ const shapes: ArenaShape[] = [
   { kind: "square", centerTiles: c, halfWidthTiles: 12 },
   { kind: "octagon", centerTiles: c, flatHalfWidthTiles: 12, cornerSumTiles: 18 },
 ];
-const ids = ["killer-bee-queen", "crystal-worm-child-head", "loom-core", "miasma-cube", "patience-king", "celestial-prism"];
+const ids = ["killer-bee-queen", "crystal-worm-child-head", "loom-core", "miasma-cube", "patience-king", "celestial-prism", "orrery-core"];
 
 describe("backdrop layout", () => {
   it("seeds deterministically", () => {
@@ -22,7 +22,7 @@ describe("backdrop layout", () => {
     expect([a(), a(), a()]).toEqual([b(), b(), b()]);
   });
   it("maps ids to themes with a neutral default", () => {
-    expect(ids.map(themeFor)).toEqual(["hive", "crystal", "loom", "miasma", "patience", "celestial"]);
+    expect(ids.map(themeFor)).toEqual(["hive", "crystal", "loom", "miasma", "patience", "celestial", "orrery"]);
     expect(themeFor("nope")).toBe("patience");
   });
   it("uses no reserved colour", () => {
@@ -34,7 +34,10 @@ describe("backdrop layout", () => {
         const scenery = buildScenery(shape, id);
         expect(scenery.baseHalfTiles * 2 * pixelsPerTile * bakeScale).toBeLessThanOrEqual(maxTextureSidePixels);
         expect(scenery.animated.length).toBeLessThanOrEqual(maxAnimatedPrims);
-        for (const prim of [...scenery.still.slice(1, scenery.still.length - rimPrims(shape).length - 4 * edgeFadeTiles), ...scenery.animated]) {
+        // The Orrery dial is the one deliberate floor mark (DC-V59-6); it is tested below.
+        const marks = [...scenery.still.slice(1, scenery.still.length - rimPrims(shape).length - 4 * edgeFadeTiles), ...scenery.animated];
+        const exempt = (mark: (typeof marks)[number]) => themeFor(id) === "orrery" && mark.colour === themePalettes.orrery.brass;
+        for (const prim of marks.filter((mark) => !exempt(mark))) {
           const n = prim.pts.length;
           const mx = prim.shape === "circle" ? prim.pts[0]! : (prim.pts[0]! + prim.pts[n - 2]!) / 2;
           const my = prim.shape === "circle" ? prim.pts[1]! : (prim.pts[1]! + prim.pts[n - 1]!) / 2;
@@ -44,6 +47,51 @@ describe("backdrop layout", () => {
         expect(scenery.animated.length).toBeGreaterThan(0);
       }
     }
+  });
+  describe("orrery floor dial", () => {
+    const arena: ArenaShape = { kind: "circle", centerTiles: { x: 0, y: 0 }, radiusTiles: 11.5 };
+    const dial = buildScenery(arena, "orrery-core").still.filter((prim) => prim.colour === themePalettes.orrery.brass);
+    const lines = dial.filter((prim) => prim.shape === "line");
+    const radii = (prim: (typeof lines)[number]) => [Math.hypot(prim.pts[0]!, prim.pts[1]!), Math.hypot(prim.pts[2]!, prim.pts[3]!)];
+    const rings = lines.filter((prim) => Math.abs(radii(prim)[0]! - radii(prim)[1]!) < 1e-9);
+    const ticks = lines.filter((prim) => !rings.includes(prim));
+
+    it("is deterministic for the seed", () => {
+      expect(buildScenery(arena, "orrery-core")).toEqual(buildScenery(arena, "orrery-core"));
+    });
+    it("draws rings at the Lamp's and the Wanderer's orbits and one round the hub", () => {
+      const ringRadii = new Set(rings.map((prim) => Math.round(radii(prim)[0]! * 1000) / 1000));
+      expect(ringRadii.has(4)).toBe(true);
+      expect(ringRadii.has(7)).toBe(true);
+      expect([...ringRadii].filter((r) => r < 3)).toHaveLength(1);
+      expect(ringRadii.size).toBe(3);
+    });
+    it("draws twelve short ticks inside the rim at the rim posts' bearings", () => {
+      expect(ticks).toHaveLength(12);
+      const bearings = ticks.map((prim) => {
+        const degrees = (Math.atan2(prim.pts[1]!, prim.pts[0]!) * 180) / Math.PI;
+        return Math.round((degrees + 360) % 360);
+      }).sort((a, b) => a - b);
+      expect(bearings).toEqual([0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]);
+      for (const tick of ticks) {
+        expect(Math.max(...radii(tick))).toBeLessThan(11.5);
+        expect(Math.max(...radii(tick)) - Math.min(...radii(tick))).toBeLessThan(1);
+      }
+    });
+    it("keeps every dial mark thin and faint", () => {
+      for (const prim of dial) {
+        expect(prim.widthTiles!).toBeLessThanOrEqual(0.12);
+        expect(prim.alpha).toBeLessThanOrEqual(0.3);
+      }
+    });
+    it("leaves the dial still and drifts only the outside arcs", () => {
+      const scenery = buildScenery(arena, "orrery-core");
+      expect(scenery.animated.length).toBe(2);
+      for (const prim of scenery.animated) {
+        expect(prim.anim?.kind).toBe("drift");
+        expect(distanceOutsideArena(arena, prim.pts[0]!, prim.pts[1]!)).toBeGreaterThan(3);
+      }
+    });
   });
   it("measures clearance by true distance", () => {
     expect(distanceOutsideArena(shapes[0]!, 10 + 15, 10)).toBeCloseTo(3);

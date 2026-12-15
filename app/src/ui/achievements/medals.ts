@@ -1,7 +1,7 @@
 import { challengeRulesVersion } from "../../game/config/challenge-entry";
 import { DIFFICULTIES, DIFFICULTY_IDS } from "../../game/config/difficulties";
 import { ENCOUNTER_LIST, encounterConfigOf } from "../../game/config/encounter";
-import type { AttemptRecord } from "../../storage/attempts";
+import { surviveSecondsOf, type AttemptRecord } from "../../storage/attempts";
 
 export type MedalTier = "bronze" | "silver" | "gold";
 
@@ -35,7 +35,7 @@ const EYE = "M3 12 C6 7 18 7 21 12 C18 17 6 17 3 12 Z";
 const STAR = "M12 3 L14.5 9.5 L21 10 L16 14.5 L17.5 21 L12 17.5 L6.5 21 L8 14.5 L3 10 L9.5 9.5 Z";
 
 const survived = (seconds: number) => (facts: Facts) =>
-  facts.fights.some((record) => record.elapsedSeconds >= seconds);
+  facts.fights.some((record) => surviveSecondsOf(record) >= seconds);
 const clearedWithin = (hits: number) => (facts: Facts) =>
   facts.fights.some(
     (record) => record.outcome === "cleared" && record.hitsTaken <= hits,
@@ -50,13 +50,13 @@ const RULES: readonly MedalRule[] = [
   { id: "survive-120", name: "Undying", description: "Survive 120 seconds in a full fight.", tier: "gold", glyph: HOURGLASS, earned: survived(120) },
   {
     id: "survive-60-clean", name: "Unbroken", description: "Survive 60 seconds in a full fight taking at most 3 hits.", tier: "silver", glyph: SHIELD,
-    earned: (f) => f.fights.some((r) => r.elapsedSeconds >= 60 && r.hitsTaken <= 3),
+    earned: (f) => f.fights.some((r) => surviveSecondsOf(r) >= 60 && r.hitsTaken <= 3),
   },
   { id: "clear", name: "Slayer", description: "Clear a full fight.", tier: "bronze", glyph: SKULL, earned: clearedWithin(Infinity) },
   { id: "clear-5-hits", name: "Scarred Victor", description: "Clear a full fight taking at most 5 hits.", tier: "silver", glyph: SKULL, earned: clearedWithin(5) },
   { id: "clear-no-hit", name: "Flawless", description: "Clear a full fight without taking a hit.", tier: "gold", glyph: STAR, earned: clearedWithin(0) },
   { id: "try-every-boss", name: "Pilgrim", description: "Face every boss in a full fight.", tier: "silver", glyph: EYE, earned: (f) => f.encountersTried === ENCOUNTER_LIST.length },
-  { id: "clear-every-boss", name: "Six Crowns", description: "Clear every boss, in a full fight or in Challenge.", tier: "gold", glyph: CROWN, earned: (f) => f.encountersCleared === ENCOUNTER_LIST.length },
+  { id: "clear-every-boss", name: "Seven Crowns", description: "Clear every boss, in a full fight or in Challenge.", tier: "gold", glyph: CROWN, earned: (f) => f.encountersCleared === ENCOUNTER_LIST.length },
 ];
 
 export const MEDALS: readonly Medal[] = RULES.map(
@@ -66,9 +66,10 @@ export const MEDALS: readonly Medal[] = RULES.map(
 export const MEDAL_IDS: readonly string[] = MEDALS.map((medal) => medal.id);
 
 /**
- * The encounter a clear counts for in Six Crowns: a full fight at its current rules, or a full
- * Challenge entry at any difficulty under the current difficulties. Five encounters have no boss to
- * drain and can be cleared only in Challenge, where they get a survive timer.
+ * The encounter a clear counts for in Seven Crowns: a full fight at its current rules, or a full
+ * Challenge entry at any difficulty under the current difficulties. Four encounters have no boss to
+ * drain and can be cleared only in Challenge, where they get a survive timer; Orrery has none either
+ * but carries its own 90 s goal, so a full fight clears it (DC-V59-25).
  */
 const CLEAR_ENCOUNTER: ReadonlyMap<string, string> = new Map(
   ENCOUNTER_LIST.flatMap(({ id }) => {

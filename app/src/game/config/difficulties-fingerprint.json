@@ -1,4 +1,12 @@
 {
   "difficultiesVersion": 1,
-  "sha256": "38066213bdb034662f421331022d49b88113a29e1cae651a7041aab4af3f0ec3"
+  "encounters": {
+    "crystal-worm": "7bbe223b69e28ca354acf571c8fc4adb5aee5e3d60fe2761a44fa917353b24b0",
+    "loom": "7bbe223b69e28ca354acf571c8fc4adb5aee5e3d60fe2761a44fa917353b24b0",
+    "killer-bee-queen": "a125b6f8a127f1f08dad7136156887f765a87a24e41167806ed6ce1b00f1348a",
+    "miasma": "7bbe223b69e28ca354acf571c8fc4adb5aee5e3d60fe2761a44fa917353b24b0",
+    "patience": "7bbe223b69e28ca354acf571c8fc4adb5aee5e3d60fe2761a44fa917353b24b0",
+    "celestial": "7bbe223b69e28ca354acf571c8fc4adb5aee5e3d60fe2761a44fa917353b24b0",
+    "orrery": "7bbe223b69e28ca354acf571c8fc4adb5aee5e3d60fe2761a44fa917353b24b0"
+  }
 }

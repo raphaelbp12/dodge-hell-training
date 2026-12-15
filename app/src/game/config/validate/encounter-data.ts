@@ -2,6 +2,7 @@ import { validateBody } from "./body";
 import type { AuthoredBody } from "./body";
 import type { ConditionKey, Vector2 } from "../../models";
 import { validatePermanentConditions } from "./projectile";
+import type { SurviveZone } from "../encounter/types";
 import {
   finiteNumber,
   nonnegativeNumber,
@@ -36,6 +37,10 @@ export type AuthoredEncounterEntry = Readonly<{
   playerSpawnTiles?: Vector2;
   /** Conditions the player keeps until death; absent means none. */
   permanentConditions?: readonly ConditionKey[];
+  /** Plan V59: speeds the survive clock near a designated enemy. */
+  surviveZone?: SurviveZone;
+  /** DC-V59-25: the normal fight is cleared when the survive clock reaches it; absent means endless. */
+  surviveSeconds?: number;
   spawns: AuthoredSpawns;
   session: Readonly<{
     startCountdownSeconds: number;
@@ -187,6 +192,24 @@ function validateSpawns(value: unknown, path: string): AuthoredSpawns {
   });
 }
 
+function validateSurviveZone(value: unknown, path: string): SurviveZone {
+  const zone = record(value, path);
+  const chargeSeconds = positiveNumber(zone.chargeSeconds, `${path}.chargeSeconds`);
+  const maxChargeSeconds = positiveNumber(zone.maxChargeSeconds, `${path}.maxChargeSeconds`);
+  if (maxChargeSeconds < chargeSeconds)
+    reject(`${path}.maxChargeSeconds`, "must be at least chargeSeconds");
+  const clockMultiplier = finiteNumber(zone.clockMultiplier, `${path}.clockMultiplier`);
+  if (!Number.isInteger(clockMultiplier) || clockMultiplier < 2)
+    reject(`${path}.clockMultiplier`, "must be an integer of at least 2");
+  return Object.freeze({
+    archetype: text(zone.archetype, `${path}.archetype`),
+    radiusTiles: positiveNumber(zone.radiusTiles, `${path}.radiusTiles`),
+    chargeSeconds,
+    maxChargeSeconds,
+    clockMultiplier,
+  });
+}
+
 function validateEncounterEntry(
   value: unknown,
   id: string,
@@ -202,6 +225,8 @@ function validateEncounterEntry(
     ...optionalField(data, "maxConcurrentMinions", path, safeCount),
     ...optionalField(data, "playerSpawnTiles", path, readPoint),
     ...optionalField(data, "permanentConditions", path, validatePermanentConditions),
+    ...optionalField(data, "surviveZone", path, validateSurviveZone),
+    ...optionalField(data, "surviveSeconds", path, positiveNumber),
     spawns: validateSpawns(data.spawns, `${path}.spawns`),
     session: Object.freeze({
       startCountdownSeconds: nonnegativeNumber(

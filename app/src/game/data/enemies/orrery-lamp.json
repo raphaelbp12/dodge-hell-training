@@ -1,0 +1,37 @@
+{
+  "comment": "Plan V59 Value Sheet: the Lamp, centre of the survive zone. Unkillable, harmless, non-blocking; orbits the Sun counter-clockwise at radius 4, 12 deg/s, starting at bearing 90, which is its spawn position (0, 4).",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 0.8,
+    "heightTiles": 0.8
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "sole",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 4,
+        "degreesPerSecond": 12,
+        "direction": "ccw",
+        "approachSpeedTilesPerSecond": 3,
+        "initialPhaseDegrees": 90
+      },
+      "progression": null,
+      "attacks": []
+    }
+  ]
+}

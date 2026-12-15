@@ -42,7 +42,7 @@ export function GoalCall({ goal, underPlate = false }: { goal: ChallengeGoal; un
 
 // Declarations, not module-level arrows: Stryker counts the creation of an arrow as code no test runs.
 function remainingOf(surviveSeconds: number, view: EncounterView) {
-  return Math.max(0, surviveSeconds - view.elapsedSeconds);
+  return Math.max(0, surviveSeconds - view.surviveClockSeconds);
 }
 
 function percent(fraction: number) {
@@ -70,6 +70,7 @@ export function RailGoal({ challenge, view }: { challenge: ChallengeSession; vie
         <>
           <output aria-label="Time remaining" aria-live="off">
             {formatSeconds(remainingOf(goal.surviveSeconds, view), 1)}
+            {view.surviveZone?.lit && <b className={appStyles.railGoalKicker}> x2</b>}
           </output>
           <span className={appStyles.railGoalTrack} aria-hidden="true">
             <span style={{ width: percent(remainingOf(goal.surviveSeconds, view) / goal.surviveSeconds) }} />
@@ -110,6 +111,7 @@ export function SurviveBar({ displayName, surviveSeconds, view }: { displayName:
       </div>
       <div className={styles.surviveLabel}>
         Survive <b>{formatSeconds(remaining, 1)}</b>
+        {view.surviveZone?.lit && <b> x2</b>}
       </div>
     </div>
   );

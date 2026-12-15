@@ -39,6 +39,9 @@ export type SimulationState = {
   bombs: BombState[];
   ticksElapsed: number;
   elapsedSeconds: number;
+  /** Plan V59: the clock the survive goal reads; runs faster than `ticksElapsed` while a zone is lit. */
+  surviveClockTicks: number;
+  surviveZoneChargeSteps: number;
   accumulatorSeconds: number;
 };
 

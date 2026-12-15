@@ -6,6 +6,8 @@ export function encounterView(overrides: Partial<EncounterView> = {}): Encounter
   return {
     healthHp: PALADIN_STATS.healthHp,
     elapsedSeconds: 0,
+    surviveClockSeconds: 0,
+    surviveZone: null,
     hitsTaken: 0,
     status: "running",
     countdownRemainingSeconds: 0,

@@ -8,6 +8,8 @@ export type AttemptRecord = Readonly<{
   id: string;
   rulesVersion: string;
   elapsedSeconds: number;
+  /** Plan V59: absent on an attempt stored before the survive clock; read `elapsedSeconds` then. */
+  surviveClockSeconds?: number;
   hitsTaken: number;
   outcome: "death" | "cleared";
 }>;
@@ -33,6 +35,10 @@ function isAttemptRecord(value: unknown): value is AttemptRecord {
     typeof value.elapsedSeconds === "number" &&
     Number.isFinite(value.elapsedSeconds) &&
     value.elapsedSeconds >= 0 &&
+    (value.surviveClockSeconds === undefined ||
+      (typeof value.surviveClockSeconds === "number" &&
+        Number.isFinite(value.surviveClockSeconds) &&
+        value.surviveClockSeconds >= 0)) &&
     typeof value.hitsTaken === "number" &&
     Number.isSafeInteger(value.hitsTaken) &&
     value.hitsTaken >= 0
@@ -56,11 +62,19 @@ function boundedRecords(
           id: record.id,
           rulesVersion: record.rulesVersion,
           elapsedSeconds: record.elapsedSeconds,
+          ...(record.surviveClockSeconds === undefined
+            ? {}
+            : { surviveClockSeconds: record.surviveClockSeconds }),
           hitsTaken: record.hitsTaken,
           outcome: record.outcome,
         }),
       ),
   );
+}
+
+/** The time a survive goal or medal compares: the survive clock, else the elapsed time of an older attempt. */
+export function surviveSecondsOf(record: AttemptRecord): number {
+  return record.surviveClockSeconds ?? record.elapsedSeconds;
 }
 
 export function retainedBestSeconds(
@@ -71,7 +85,7 @@ export function retainedBestSeconds(
     (record) => record.rulesVersion === rulesVersion,
   );
   return compatible.length
-    ? Math.max(...compatible.map((record) => record.elapsedSeconds))
+    ? Math.max(...compatible.map(surviveSecondsOf))
     : null;
 }
 
