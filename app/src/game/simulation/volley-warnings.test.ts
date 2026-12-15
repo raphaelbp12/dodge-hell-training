@@ -14,13 +14,15 @@ const STEP = CONFIG.simulation.fixedStepSeconds;
 const core = AUTHORED_MONSTER_FILES["orrery-core"] as unknown as {
   phases: { attacks: { id: string; volleyOrigins?: { warningSeconds?: number } }[] }[];
 };
-const WARNING_SECONDS = core.phases[1].attacks.find((attack) => attack.id === "flare-slow-a")!.volleyOrigins!.warningSeconds!;
+/** Eclipse is Orrery's third phase (DC-V59-30). */
+const ECLIPSE = 2;
+const WARNING_SECONDS =core.phases[ECLIPSE].attacks.find((attack) => attack.id === "flare-slow-a")!.volleyOrigins!.warningSeconds!;
 /** Eclipse's first flare: its 3 s telegraph, then the attack's 12 s delay. */
 const FIRST_FLARE_STEP = 900;
 const WARNING_STEPS = WARNING_SECONDS / STEP;
 
 function eclipseAt(step: number) {
-  const state = createSimulation(CONFIG, 7, { drill: { phaseIndices: [1], loop: true } });
+  const state = createSimulation(CONFIG, 7, { drill: { phaseIndices: [ECLIPSE], loop: true } });
   state.debugSettings = { ...state.debugSettings, godMode: true };
   while (state.ticksElapsed < step) advanceSimulation(state, STEP, idle);
   return state;
@@ -31,7 +33,7 @@ const spots = (step: number) =>
     .sort();
 
 test("only the two slow flare attacks carry a warning, of 1.5 s", () => {
-  const warned = core.phases[1].attacks.filter((attack) => attack.volleyOrigins?.warningSeconds !== undefined);
+  const warned = core.phases[ECLIPSE].attacks.filter((attack) => attack.volleyOrigins?.warningSeconds !== undefined);
   expect(warned.map((attack) => attack.id)).toEqual(["flare-slow-a", "flare-slow-b"]);
   expect(WARNING_SECONDS).toBe(1.5);
 });
@@ -70,15 +72,15 @@ test("an encounter without warned origins announces nothing", () => {
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 function authoredFlare(edit: (attack: Json) => void) {
   const files = structuredClone(AUTHORED_MONSTER_FILES) as Json;
-  edit((files["orrery-core"].phases[1].attacks as Json[]).find((attack) => attack.id === "flare-slow-a")!);
+  edit((files["orrery-core"].phases[ECLIPSE].attacks as Json[]).find((attack) => attack.id === "flare-slow-a")!);
   return () => validateArchetypes({ archetypes: files }, new Set(Object.keys(AUTHORED_PROJECTILES)), 9999);
 }
 
 test("authored data reads the warning", () => {
   const read = authoredFlare(() => {})();
-  const attack = read["orrery-core"].phases[1].attacks.find((entry) => entry.id === "flare-slow-a")!;
+  const attack = read["orrery-core"].phases[ECLIPSE].attacks.find((entry) => entry.id === "flare-slow-a")!;
   expect(attack.volleyOrigins?.warningSeconds).toBe(WARNING_SECONDS);
-  const plain = read["orrery-core"].phases[1].attacks.find((entry) => entry.id === "flare-fast-a")!;
+  const plain = read["orrery-core"].phases[ECLIPSE].attacks.find((entry) => entry.id === "flare-fast-a")!;
   expect("warningSeconds" in plain.volleyOrigins!).toBe(false);
 });
 

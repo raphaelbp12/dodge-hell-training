@@ -65,6 +65,8 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "orrery-moon": { kind: "planet", accent: c.moonBlue },
   "orrery-lane-post-near": { kind: "none", accent: c.ink },
   "orrery-lane-post-far": { kind: "none", accent: c.ink },
+  // DC-V59-31, Transit: the Traveller is dressed like the Wanderer.
+  "orrery-traveller": { kind: "planet", accent: c.moonBlue },
 };
 
 /** A shadow only, so an archetype added later is still grounded. */

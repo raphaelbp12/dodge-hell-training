@@ -73,7 +73,7 @@ function newShards(state: Sim, count: number, projectileId: string, each?: (step
 const steps = (fresh: Fresh[]) => [...new Set(fresh.map((f) => f.step))];
 
 test("the arena, the player, the rules version and the 28 enemies after the first step", () => {
-  expect(CONFIG.rulesVersion).toBe("orrery-paladin-v2");
+  expect(CONFIG.rulesVersion).toBe("orrery-paladin-v3");
   expect(CONFIG.arena.shape).toMatchObject({ kind: "circle", radiusTiles: 11.5 });
   const state = createSimulation(CONFIG, SEED);
   expect(state.player.positionTiles).toEqual({ x: 0, y: 5.5 });
@@ -334,10 +334,10 @@ describe("survive clock in the normal fight", () => {
   const config = CONFIG;
   const goal = Math.round((config.surviveSeconds ?? 0) / STEP);
 
-  test("the baseline entry carries a 150 s goal: 90 s of Clockwork and 60 s of Eclipse", () => {
-    expect(config.surviveSeconds).toBe(150);
-    expect(goal).toBe(9000);
-    expect(config.archetypes["orrery-core"].phases.map((phase) => phase.exitAfterClockSeconds)).toEqual([90, 60]);
+  test("the baseline entry carries a 210 s goal: 90 s of Clockwork, 60 s of Transit and 60 s of Eclipse", () => {
+    expect(config.surviveSeconds).toBe(210);
+    expect(goal).toBe(12600);
+    expect(config.archetypes["orrery-core"].phases.map((phase) => phase.exitAfterClockSeconds)).toEqual([90, 60, 60]);
   });
 
   test("a player outside the zone clears on the step of the survive seconds", () => {

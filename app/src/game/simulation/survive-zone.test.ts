@@ -63,7 +63,7 @@ test("only Orrery ships a zone, and it is the Lamp's", () => {
 
 test("only Orrery's baseline carries a survive goal; every other normal fight is endless", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
-    expect(config.surviveSeconds, id).toBe(id === "orrery" ? 150 : undefined);
+    expect(config.surviveSeconds, id).toBe(id === "orrery" ? 210 : undefined);
 });
 
 test("charge rises inside, falls outside by one step per step, and stays clamped", () => {

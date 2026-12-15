@@ -99,12 +99,13 @@ describe("existing encounter bounds", () => {
     // Phase 151 repair: the prism's wiki ranges (3 s instead of 5 s) lowered its own bound from 312 to 192, and so every figure below.
     // Phase 165: the eight Orrery archetypes and five projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Plan V59 DC-V59-27: the three Eclipse archetypes and six projectiles join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
-    loom: [74250, 4306500],
-    miasma: [193072, 11198176],
-    patience: [451200, 26169600],
-    "killer-bee-queen": [14694, 852252],
-    celestial: [128640, 7461120],
-    orrery: [159678, 9261324],
+    // Plan V59 DC-V59-31: the Traveller and the twelve curtain projectiles of Transit join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
+    loom: [79690, 4622020],
+    miasma: [207216, 12018528],
+    patience: [483840, 28062720],
+    "killer-bee-queen": [17958, 1041564],
+    celestial: [138432, 8029056],
+    orrery: [162530, 9426740],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

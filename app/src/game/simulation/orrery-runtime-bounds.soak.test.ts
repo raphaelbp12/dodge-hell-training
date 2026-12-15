@@ -22,8 +22,8 @@ const STRAFE: readonly SimulationInput[] = [
 describe("Orrery runtime bounds", () => {
   test("five simulated minutes stay inside the derived shard and minion bounds", () => {
     const base = encounterConfigOf("orrery");
-    // The survive goal would end the run at 150 s; the bounds are about the longest-lived state. Without it the
-    // run is 90 s of Clockwork and then Eclipse to the end.
+    // The survive goal would end the run at 210 s; the bounds are about the longest-lived state. Without it the
+    // run is 90 s of Clockwork, 60 s of Transit and then Eclipse to the end.
     const config = { ...base, surviveSeconds: undefined };
     const step = config.simulation.fixedStepSeconds;
     const shardBound = liveShardBoundForEncounter(config);

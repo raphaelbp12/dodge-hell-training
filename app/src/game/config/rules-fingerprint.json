@@ -24,7 +24,7 @@
     "sha256": "a46046493bdabefca66ffa155c171b80bfdd6ea9b0094ba1ff0f950db5b2ea94"
   },
   "orrery": {
-    "rulesVersion": "orrery-paladin-v2",
-    "sha256": "01823a3f9f2dce9d66535270164fb87280aa3b75b3befda108e81ec5183a7609"
+    "rulesVersion": "orrery-paladin-v3",
+    "sha256": "029226a34926fdc7b2d44c7e8520066f3c0e0b4a10503cd6b2e6375036e6516d"
   }
 }

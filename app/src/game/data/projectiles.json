@@ -877,6 +877,150 @@
         "accelerationTilesPerSecondSquared": 8,
         "finalSpeedTilesPerSecond": 3.8
       }
+    },
+    "orrery-curtain": {
+      "source": "trainer-authored, plan V59 DC-V59-31: a cell of the central band, from the line 11.1 tiles north or south to the line opposite",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 22.2 }
+    },
+    "orrery-curtain-1": {
+      "source": "trainer-authored, plan V59 DC-V59-31: side lane 1 (x = 3.375), rim to rim",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 21.9 }
+    },
+    "orrery-curtain-2": {
+      "source": "trainer-authored, plan V59 DC-V59-31: side lane 2 (x = 4.125), rim to rim",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 21.3 }
+    },
+    "orrery-curtain-3": {
+      "source": "trainer-authored, plan V59 DC-V59-31: side lane 3 (x = 4.875), rim to rim",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 20.7 }
+    },
+    "orrery-curtain-4": {
+      "source": "trainer-authored, plan V59 DC-V59-31: side lane 4 (x = 5.625), rim to rim",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 19.8 }
+    },
+    "orrery-curtain-5": {
+      "source": "trainer-authored, plan V59 DC-V59-31: side lane 5 (x = 6.375), rim to rim",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 18.9 }
+    },
+    "orrery-curtain-6": {
+      "source": "trainer-authored, plan V59 DC-V59-31: side lane 6 (x = 7.125), rim to rim",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 17.7 }
+    },
+    "orrery-curtain-7": {
+      "source": "trainer-authored, plan V59 DC-V59-31: side lane 7 (x = 7.875), rim to rim",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 16.5 }
+    },
+    "orrery-curtain-8": {
+      "source": "trainer-authored, plan V59 DC-V59-31: side lane 8 (x = 8.625), rim to rim",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 15 }
+    },
+    "orrery-curtain-9": {
+      "source": "trainer-authored, plan V59 DC-V59-31: side lane 9 (x = 9.375), rim to rim",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 12.9 }
+    },
+    "orrery-curtain-10": {
+      "source": "trainer-authored, plan V59 DC-V59-31: side lane 10 (x = 10.125), rim to rim",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 10.5 }
+    },
+    "orrery-curtain-11": {
+      "source": "trainer-authored, plan V59 DC-V59-31: side lane 11 (x = 10.875), rim to rim",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 6.9 }
     }
   }
 }

@@ -12,7 +12,9 @@ import { IDLE_INPUT as idle } from "./test-support";
 const CONFIG = encounterConfigOf("orrery");
 const STEP = CONFIG.simulation.fixedStepSeconds;
 const SEED = 20261215;
-const ECLIPSE = 1;
+/** DC-V59-30: Transit comes between Clockwork and Eclipse. */
+const TRANSIT = 1;
+const ECLIPSE = 2;
 const CAGE_RING_TILES = 9.75;
 const ARENA_RADIUS_TILES = 11.5;
 /** Eclipse's own attacks wait this long after the phase is entered (its `telegraphSeconds`). */
@@ -78,22 +80,22 @@ const ECLIPSE_MINIONS = {
   "orrery-moon": 2,
 };
 
-test("the fight enters Eclipse on the step the clock reaches 90 s, and Clockwork's minions leave", () => {
-  const state = createSimulation(CONFIG, SEED);
+test("the fight enters Eclipse when Transit's 60 s of the clock have run, and Transit's minions leave", () => {
+  const state = createSimulation(CONFIG, SEED, { startPhaseIndex: TRANSIT });
   state.debugSettings = { ...state.debugSettings, godMode: true };
   const core = () => of(state, "orrery-core")[0];
   // Far from the Lamp, so the clock adds one tick a step.
   const hold = () => {
-    state.player.positionTiles = { x: 0, y: -8 };
+    state.player.positionTiles = { x: 0, y: -9 };
     tick(state);
   };
-  for (let i = 0; i < 5399; i++) hold();
-  expect(core().phaseIndex).toBe(0);
-  expect(phaseViewOf(state)).toMatchObject({ phaseLabel: "Phase 1 - Clockwork", phaseClockSeconds: 90 });
+  for (let i = 0; i < 3599; i++) hold();
+  expect(core().phaseIndex).toBe(TRANSIT);
+  expect(phaseViewOf(state)).toMatchObject({ phaseLabel: "Phase 2 - Transit", phaseClockSeconds: 60 });
   hold();
   expect(core().phaseIndex).toBe(ECLIPSE);
   expect(countsOf(state)).toEqual(ECLIPSE_MINIONS);
-  expect(phaseViewOf(state)).toMatchObject({ phaseLabel: "Phase 2 - Eclipse", phaseClockSeconds: 60, phaseProgress: 0 });
+  expect(phaseViewOf(state)).toMatchObject({ phaseLabel: "Phase 3 - Eclipse", phaseClockSeconds: 60, phaseProgress: 0 });
   expect(state.phase).toBe("playing");
 }, 120_000);
 
