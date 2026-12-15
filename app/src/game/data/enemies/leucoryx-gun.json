@@ -1,5 +1,5 @@
 {
-  "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v1), sections 3-5 and 8: one unkillable, harmless, non-blocking gun archetype shared by the 16 cylinder guns (position and heading come from the cylinder's spawn offsets). Just Dodge provenance; all values are from the value sheet and are not ROTMG fidelity claims. One front single-shot attack; initialHeadingDegrees 0 is east and the right-side instances spawn heading 180 west. First shot at step 1 (1/60 s), then every 38 steps (0.6333333333333333 s cooldown). Each gun is removed at age 14 s. Body is an authored placeholder.",
+  "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v2), sections 3-5 and 8: one unkillable, harmless, non-blocking gun archetype shared by the 16 cylinder guns (position and heading come from the cylinder's spawn offsets). Just Dodge provenance; all values are from the value sheet and are not ROTMG fidelity claims. One front single-shot attack; initialHeadingDegrees 0 is east and the right-side instances spawn heading 180 west. First shot at step 1 (1/60 s), then every 38 steps (0.6333333333333333 s cooldown). Each gun is removed at age 59 s when the 60 s fight's cylinder stops. Body is an authored placeholder.",
   "spawnTiles": {
     "x": 0,
     "y": 0
@@ -15,7 +15,7 @@
   "contactCooldownSeconds": 0,
   "blocksPlayer": false,
   "initialHeadingDegrees": 0,
-  "despawnAfterSeconds": 14,
+  "despawnAfterSeconds": 59,
   "phases": [
     {
       "id": "sole",

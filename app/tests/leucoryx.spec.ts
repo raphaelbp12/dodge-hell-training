@@ -70,7 +70,7 @@ test("O3: Leucoryx counter starts from Home with its opening enemies and rectang
   expect(running.halfHeightTiles).toBe(arena.halfHeightTiles);
 });
 
-test("the normal fight shows the survive goal and clears at 15 s with the player alive", async ({
+test("the normal fight shows the survive goal and clears at 60 s with the player alive", async ({
   page,
 }) => {
   // Local run: about 60 frames of 250 ms; the bound is five times that for CPU-starved runners.
