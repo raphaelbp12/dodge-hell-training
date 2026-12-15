@@ -369,6 +369,12 @@ test("the same seed and inputs reproduce the run", () => {
   expect(a.enemies).toEqual(b.enemies);
 });
 
+test("the two cage attacks carry the Value Sheet's names", () => {
+  const attackIds = (post: string) => CONFIG.archetypes[post].phases.flatMap((p) => p.attacks.map((a) => a.id));
+  expect(attackIds("orrery-cage-post-inner")).toEqual(["cage-inner"]);
+  expect(attackIds("orrery-cage-post-outer")).toEqual(["cage-outer"]);
+});
+
 test("no existing encounter's rules version changed", () => {
   expect(Object.fromEntries(["crystal-worm", "loom", "miasma", "patience", "celestial", "killer-bee-queen"].map((id) => [id, encounterConfigOf(id).surviveZone]))).toEqual({
     "crystal-worm": undefined,

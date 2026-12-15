@@ -45,7 +45,7 @@ test("Orrery starts from Training with its name and its zone enemy", async ({ pa
   expect(opening.enemies.filter((enemy) => enemy.archetypeId === orrery.primaryArchetype)).toHaveLength(1);
   expect(opening.enemies.filter((enemy) => enemy.archetypeId === zone.archetype).length).toBeGreaterThan(0);
   expect(opening.player.positionTiles).toEqual(orrery.playerSpawnTiles);
-  expect(orrery.arenaId).toBeTruthy();
+  expect(orrery.arenaId).toBe(encounterData.encounters.orrery.arenaId);
 });
 
 test("in a Challenge run the Lamp doubles the survive clock and the fight clears early", async ({ page }) => {

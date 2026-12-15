@@ -48,3 +48,20 @@ Status: pending. Dependencies: 167.1.
 - `docs/itch-io/description.html`: the Challenge line names seven fights with Orrery between Shatters: Patience and O3: Celestial, plus one sentence on the Lamp doubling the survive clock.
 - `docs/mechanics.md`: new "The Orrery Encounter (Plan V59)" section before Patience, with the shipped values read from `encounter.json`, the enemy files and `projectiles.json`, the `accelerating` motion, the survive clock and zone rules, and the statement that every value is trainer-authored with no ROTMG fidelity claim.
 - `docs/deferred-work.md`: unchanged. Owner: paste the updated description into the itch.io page after merge; the values are a first build awaiting their play test.
+
+### Review round 1
+
+1. Zone archetype: `validateEncounterConfig` now checks `surviveZone.archetype` against the encounter's own spawn graph (primary, timed spawn, phase and sub-phase spawns); test uses Loom's archetype on Orrery.
+2. Training clock: the survive clock speeds up only when the configuration has a survive goal (`surviveSeconds`); the zone still charges and lights without one; test added.
+3. Lit: one exported `isSurviveZoneLit` in `simulation/survive-zone.ts` is used by the simulation, `surviveView` and the zone ring.
+4. Cage attacks renamed `cage-inner` and `cage-outer`; only the `orrery` fingerprint entry refreshed; test added.
+5. Medal "Six Crowns" renamed "Seven Crowns" (stored id `clear-every-boss` kept); test added.
+6. Backdrop layout test: the brass exemption now applies only to the `orrery` theme.
+7. `orrery.spec.ts` asserts the arena id equals the one in `encounter.json`.
+8. `accelerating` validation tests assert a message pattern per rule.
+9. Lamp halo stays three discs; reason recorded in `phase-166.md` step 166.2.
+10. `plan-v59.md` Look table lists the added colours and the three one-step nudges.
+11. `phase-166.md` says `BOSS_ACCENTS.orrery` was added by phase 165.
+12. Investigated only: the five older encounters' derived bounds rose because `liveShardBoundForEncounter` sums every non-primary archetype of the shared catalogue, which now includes Orrery's eight.
+14. Difficulties fingerprint is now per encounter (DC-V59-23): `difficulties.test.ts` problem function and cases reworked, `difficulties-fingerprint.json` holds one hash per encounter, `difficultiesVersion` back to 1, phase 165 and quality-gates text corrected; the six older blocks are identical to `origin/main`.
+13. Mutation findings: tests added for `validate-attack.ts`, `attempts.ts`, `encounter-data.ts:197`, `projectiles.ts:33` and `:70`, `authored.ts:428` and the HUD `x2`; judged equivalent: `projectile.ts:309`, `projectiles.ts:26` and `:53`.

@@ -43,7 +43,7 @@ Status: pending. Dependencies: 165.1, 164.1.
 Register the encounter and prove the fight.
 
 - `app/src/game/data/encounter.json`: add `encounters.orrery` from the value sheet, with `rulesVersion: "orrery-paladin-v1"`, `displayName: "Orrery"`, `permanentConditions`, `surviveZone` and `maxConcurrentMinions`.
-- `app/src/game/data/difficulties.json`: add `encounters.orrery` (DC-V59-19). Refresh `app/src/game/config/difficulties-fingerprint.json` and bump `difficultiesVersion`.
+- `app/src/game/data/difficulties.json`: add `encounters.orrery` (DC-V59-19). Record the new encounter's hash in `app/src/game/config/difficulties-fingerprint.json`; no `difficultiesVersion` bump (DC-V59-23).
 - `app/src/game/data/playlists/easy.json`, `normal.json` and `hard.json`: insert Orrery after `patience` and before `celestial` (DC-V59-20).
 - `app/src/game/config/rules-fingerprint.json`: add the `orrery` entry the fingerprint test prints. No other entry may change.
 - Update the tests that hardcode the encounter set: the sorted id list in `app/src/game/config/config.test.ts`, `ENTRY_ORDER` and the entry count in `app/src/game/config/playlists.test.ts`, the id and theme lists in `app/src/game/phaser/fx/backdrop/layout.test.ts` and the id list in `app/src/game/phaser/fx/audio/music-theory.test.ts`. Fix any other suite that counts encounters or playlist entries to the new count; never loosen an assertion.
@@ -72,6 +72,6 @@ Done 2026-12-15 by a subagent session; status unchanged, pending a critic review
 - Test first: `app/src/game/simulation/orrery-encounter.test.ts` (22 tests) was seen failing with `Unknown encounter: orrery`, then written against the data until it passed. Two assertions were adjusted after the first run, both about measurement and not about data: the cage fires its first shot on step 1 and then every 12 steps from step 12 (a delay of 0 fires on step 1), and a cage shot's expiry point is measured from its own lifetime with the last seen position within two steps of it.
 - Cage turn rates: the "stays on its ring" test passes with the sheet's magnitudes and signs `+23.5059` (inner, clockwise) and `-21.3194` (outer, counter-clockwise); no value differs from the sheet.
 - The first step holds 28 enemies (1 core, Lamp, Wanderer, 12 cage posts, 12 rim posts, sky). The unit prompt's "42" does not match its own list; the test asserts 28.
-- Data: `encounters.orrery` in `encounter.json` (appended after `killer-bee-queen`), `difficulties.json` entry with `difficultiesVersion` 2 and a refreshed `difficulties-fingerprint.json`, `orrery` inserted before `celestial` in the three playlists, and the `orrery` entry in `rules-fingerprint.json` (no other entry changed).
+- Data: `encounters.orrery` in `encounter.json` (appended after `killer-bee-queen`), `difficulties.json` entry with `difficultiesVersion` kept at 1 (DC-V59-23, per-encounter hashes) and the `orrery` hash recorded in `difficulties-fingerprint.json`, `orrery` inserted before `celestial` in the three playlists, and the `orrery` entry in `rules-fingerprint.json` (no other entry changed).
 - Suites updated to the new counts: `config.test.ts`, `patience-data.test.ts`, `playlists.test.ts`, `layout.test.ts` (Orrery maps to the neutral default theme until phase 166) and `music-theory.test.ts`.
 - Not run: `npm run verify`, Playwright, mutation, bench.

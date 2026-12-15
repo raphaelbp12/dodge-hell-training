@@ -40,6 +40,7 @@ import { regeneratePlayer } from "./health";
 import { restampLiveShards, shardOverlapsPlayer } from "./projectiles";
 import { despawnAgedEnemies, spawnEnemy, updateSpawns, updateSpawnWaves } from "./spawning";
 import { updateAttacks } from "./attacks";
+import { isSurviveZoneLit } from "./survive-zone";
 export {
   pushSimulationEvent,
 } from "./state";
@@ -266,8 +267,11 @@ function advanceSurviveClock(state: SimulationState): void {
     maxSteps,
     Math.max(0, state.surviveZoneChargeSteps + (inside ? 1 : -1)),
   );
-  const lit = state.surviveZoneChargeSteps >= Math.round(zone.chargeSeconds / fixedStepSeconds);
-  state.surviveClockTicks += lit ? zone.clockMultiplier : 1;
+  // Training has no survive goal, so there is no clock to speed: the zone still charges and lights (DC-V59-17).
+  const fast =
+    state.config.surviveSeconds !== undefined &&
+    isSurviveZoneLit(zone, state.surviveZoneChargeSteps, fixedStepSeconds);
+  state.surviveClockTicks += fast ? zone.clockMultiplier : 1;
 }
 
 export function advanceSimulation(

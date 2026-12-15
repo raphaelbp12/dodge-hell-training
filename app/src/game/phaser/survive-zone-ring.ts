@@ -1,5 +1,6 @@
 import type Phaser from "phaser";
 import type { SimulationState } from "../simulation/state";
+import { isSurviveZoneLit } from "../simulation/survive-zone";
 import { decorColours } from "./fx/decor/palette";
 import { pixelsPerTile } from "./presentation";
 
@@ -25,7 +26,7 @@ export function surviveView(state: SimulationState): SurviveView {
         ? null
         : {
             chargeFraction: Math.min(1, (state.surviveZoneChargeSteps * fixedStepSeconds) / zone.chargeSeconds),
-            lit: state.surviveZoneChargeSteps * fixedStepSeconds >= zone.chargeSeconds - fixedStepSeconds / 2,
+            lit: isSurviveZoneLit(zone, state.surviveZoneChargeSteps, fixedStepSeconds),
           },
   };
 }
@@ -44,7 +45,7 @@ export function drawSurviveZone(
   if (zone === undefined) return;
   const charge = surviveZoneChargeSteps * config.simulation.fixedStepSeconds;
   const fraction = Math.min(1, charge / zone.chargeSeconds);
-  const lit = charge >= zone.chargeSeconds - config.simulation.fixedStepSeconds / 2;
+  const lit = isSurviveZoneLit(zone, surviveZoneChargeSteps, config.simulation.fixedStepSeconds);
   const alpha = MIN_ALPHA + (MAX_ALPHA - MIN_ALPHA) * fraction;
   graphics.lineStyle(LINE_WIDTH_CSS_PIXELS / zoom, lit ? decorColours.paleGold : decorColours.brass, alpha);
   for (const enemy of enemies)

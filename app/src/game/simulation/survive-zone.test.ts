@@ -4,6 +4,7 @@ import { validateEncounterData } from "../config/data";
 import { ENCOUNTER_CONFIGS, encounterConfigOf, validateEncounterConfig, type EncounterConfig } from "../config/encounter";
 import { cloneSimulation } from "../bot/bot";
 import { advanceSimulation } from "./simulation";
+import { isSurviveZoneLit } from "./survive-zone";
 import { IDLE_INPUT as idle, STEP_SECONDS as STEP, startGodMode } from "./test-support";
 
 // Plan V59 step 164.1: the survive clock and its optional zone (DC-V59-13 to DC-V59-15).
@@ -50,7 +51,7 @@ test("an encounter without a zone adds one tick per step and clears as before", 
 
 test("only Orrery ships a zone, and it is the Lamp's", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
-    if (id !== "orrery") expect(config.surviveZone).toBeUndefined();
+    if (id !== "orrery") expect("surviveZone" in config).toBe(false);
   expect(ENCOUNTER_CONFIGS["orrery"].surviveZone).toEqual({
     archetype: "orrery-lamp",
     radiusTiles: 2.5,
@@ -203,4 +204,16 @@ test("a zone naming an archetype the encounter does not have is rejected", () =>
   expect(() => validateEncounterConfig({ ...WITH_ZONE, surviveZone: { ...ZONE, archetype: "nope" } })).toThrow(
     "surviveZone.archetype",
   );
+});
+
+test("without a survive goal (Training) the zone charges and lights but the clock never speeds up", () => {
+  const state = run({ ...BASE, surviveZone: ZONE }, () => INSIDE, LIT_STEPS + 30);
+  expect(state.surviveZoneChargeSteps).toBe(LIT_STEPS + 30);
+  expect(isSurviveZoneLit(ZONE, state.surviveZoneChargeSteps, STEP)).toBe(true);
+  expect(state.surviveClockTicks).toBe(state.ticksElapsed);
+});
+
+test("isSurviveZoneLit is true from the threshold step on", () => {
+  expect(isSurviveZoneLit(ZONE, LIT_STEPS - 1, STEP)).toBe(false);
+  expect(isSurviveZoneLit(ZONE, LIT_STEPS, STEP)).toBe(true);
 });

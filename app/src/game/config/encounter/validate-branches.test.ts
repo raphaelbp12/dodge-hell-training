@@ -104,3 +104,11 @@ describe("square-loop movement", () => {
     expect(() => validateEncounterConfig(loop(2, 2))).toThrow("first turn must be after movement starts");
   });
 });
+
+test("a survive zone must name an archetype this encounter can spawn, not another encounter's", () => {
+  const orrery = encounterConfigOf("orrery");
+  const foreign = { ...orrery, archetypes: { ...orrery.archetypes, ...encounterConfigOf("loom").archetypes } };
+  expect(() =>
+    validateEncounterConfig({ ...foreign, surviveZone: { ...orrery.surviveZone!, archetype: encounterConfigOf("loom").primaryArchetypeId } }),
+  ).toThrow("surviveZone.archetype must name an archetype of the encounter");
+});

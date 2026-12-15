@@ -1,6 +1,6 @@
 {
   "comment": "Trainer-authored placeholders, user approval pending tuning (plan V54 DC-V54-11). Every value here is a placeholder. 'normal' is the baseline: its multipliers must be 1. surviveSeconds exists only for survive encounters (DC-V54-14). difficultiesVersion is raised whenever any multiplier or survive time changes, together with difficulties-fingerprint.json (DC-V54-23).",
-  "difficultiesVersion": 2,
+  "difficultiesVersion": 1,
   "encounters": {
     "crystal-worm": {
       "easy": {

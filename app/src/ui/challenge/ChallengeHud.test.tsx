@@ -148,6 +148,16 @@ test("the goal call states the goal and how to meet it", () => {
   expect(screen.getByText(goal.hint)).toBeVisible();
 });
 
+test("the survive bar shows x2 only while the zone is lit", () => {
+  const view = (lit: boolean) => encounterView({ status: "running", surviveClockSeconds: 4, surviveZone: { chargeFraction: 1, lit } });
+  const { container, rerender } = render(<SurviveBar displayName="Orrery" surviveSeconds={60} view={view(true)} />);
+  expect(container).toHaveTextContent("x2");
+  rerender(<SurviveBar displayName="Orrery" surviveSeconds={60} view={view(false)} />);
+  expect(container).not.toHaveTextContent("x2");
+  rerender(<SurviveBar displayName="Orrery" surviveSeconds={60} view={encounterView({ status: "running", surviveZone: null })} />);
+  expect(container).not.toHaveTextContent("x2");
+});
+
 test("plan V59 step 164.2: the remaining time follows the survive clock and x2 shows only while the zone is lit", () => {
   const challenge = session();
   const seconds = challenge.goal.surviveSeconds!;

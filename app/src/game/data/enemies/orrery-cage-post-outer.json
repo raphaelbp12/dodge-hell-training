@@ -29,7 +29,7 @@
       "progression": null,
       "attacks": [
         {
-          "id": "cage",
+          "id": "cage-outer",
           "projectile": "orrery-cage-outer",
           "tuningSource": "trainer-authored",
           "pattern": {

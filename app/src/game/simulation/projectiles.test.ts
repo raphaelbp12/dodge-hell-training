@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import {
   acceleratingDistanceAtAge,
   acceleratingLifetimeSeconds,
+  acceleratingShardPositionAtAge,
   advanceShard,
   createShard,
   curvedShardOrientationAtAge,
@@ -317,8 +318,16 @@ test.each([
   [SLOWS_DOWN, 8, 1, 7.5],
   [SLOWS_DOWN, 8, 1.5, 10],
   [SLOWS_DOWN, 8, 3, 16],
+  // A 2 s ramp (4 -> 8 at 2 tiles/s^2): 2 + (4 + 8) * 2 / 2 + 8 * 1.5 = 26.
+  [{ ...SPEEDS_UP, accelerationTilesPerSecondSquared: 2 }, 4, 4, 26],
 ])("accelerating distance %# is the plan's formula", (motion, v0, age, expected) => {
   expect(acceleratingDistanceAtAge(motion, v0, age)).toBeCloseTo(expected, 9);
+});
+
+test("an accelerating shard moves along its spawn heading, y included", () => {
+  const at = acceleratingShardPositionAtAge(SPEEDS_UP, 4, { x: 1, y: 2 }, Math.PI / 2, 1);
+  expect(at.x).toBeCloseTo(1, 9);
+  expect(at.y).toBeCloseTo(6.5, 9);
 });
 
 test.each([

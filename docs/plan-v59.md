@@ -74,6 +74,7 @@ Decisions taken by the agent under the delegation:
 - **DC-V59-20.** Orrery is the sixth of seven playlist entries, after Shatters: Patience and before O3: Celestial, in all three playlists.
 - **DC-V59-21.** The star hazard applies no condition. Contact conditions are not gated by phase, so a condition on it would also apply while it is still harmless.
 - **DC-V59-22.** No house replay, bot profile or landing-page showcase is added. The bot does not know about the zone.
+- **DC-V59-23.** (Owner, 2026-12-15.) The difficulties fingerprint is recorded per encounter, so adding an encounter needs no `difficultiesVersion` bump and existing Challenge records keep counting; changing an existing encounter's values still needs a bump. `difficultiesVersion` stays 1.
 
 Approved by the owner earlier the same day and deliberately not built, because the encounter does not need them: orbiting bullets (DC-V59-9), two-stage bullets (DC-V59-10) and a random volley origin (DC-V59-11). None of them is a gap a player could notice, so none is added to the deferred register.
 
@@ -161,6 +162,8 @@ A cage shot's range is one sixth of its ring's circumference and its turn rate i
 | Wanderer (`planet` look) | A moonlight-blue disc with two darker bands and one thin tilted ring that stays inside the hull. |
 | Lamp (`lamp` look) | A small pale-gold disc with a soft halo. |
 | Zone | A thin ring of radius 2.5 tiles drawn on the floor round the Lamp. It brightens with the charge and turns pale gold while the clock runs double. |
+| Added colours | The build added `moonBlue 0x9bbbea` (Wanderer disc), `nightBlue 0x3f5a96` (Wanderer bands and ring) and `0x1b2650` (the two drifting arcs outside the arena). |
+| Nudged colours | Brass `#B08D4A` shipped as `0xb08d4b`, pale gold `#F3DFA2` as `0xf3dfa3` and moonlight `#CFE3FF` as `0xcfe3fe`, each one step, because a backdrop colour may not equal a shot colour. |
 | Hidden posts, sky, star | Look `none`; the star keeps the existing ground-hazard drawing. |
 | Home card | Accent `#E8C97A`; emblem: two concentric orbit circles with a dot on each. |
 

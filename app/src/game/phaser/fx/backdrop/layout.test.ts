@@ -36,7 +36,8 @@ describe("backdrop layout", () => {
         expect(scenery.animated.length).toBeLessThanOrEqual(maxAnimatedPrims);
         // The Orrery dial is the one deliberate floor mark (DC-V59-6); it is tested below.
         const marks = [...scenery.still.slice(1, scenery.still.length - rimPrims(shape).length - 4 * edgeFadeTiles), ...scenery.animated];
-        for (const prim of marks.filter((mark) => mark.colour !== themePalettes.orrery.brass)) {
+        const exempt = (mark: (typeof marks)[number]) => themeFor(id) === "orrery" && mark.colour === themePalettes.orrery.brass;
+        for (const prim of marks.filter((mark) => !exempt(mark))) {
           const n = prim.pts.length;
           const mx = prim.shape === "circle" ? prim.pts[0]! : (prim.pts[0]! + prim.pts[n - 2]!) / 2;
           const my = prim.shape === "circle" ? prim.pts[1]! : (prim.pts[1]! + prim.pts[n - 1]!) / 2;

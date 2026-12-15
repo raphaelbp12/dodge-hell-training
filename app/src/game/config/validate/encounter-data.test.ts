@@ -130,3 +130,22 @@ test.each([
     ).toThrow(RangeError);
   },
 );
+
+function withZone(zone: object) {
+  const data = minimalEncounterData({ rule: "arena-center" });
+  return {
+    ...data,
+    encounters: { "test-encounter": { ...data.encounters["test-encounter"], surviveZone: zone } },
+  };
+}
+const ZONE_DATA = { archetype: "z", radiusTiles: 2, chargeSeconds: 2, maxChargeSeconds: 3, clockMultiplier: 2 };
+
+test("a survive zone accepts a max charge equal to its charge and rejects one below it", () => {
+  expect(validateEncounterData(withZone({ ...ZONE_DATA, maxChargeSeconds: 2 })).encounters["test-encounter"].surviveZone).toEqual({
+    ...ZONE_DATA,
+    maxChargeSeconds: 2,
+  });
+  expect(() => validateEncounterData(withZone({ ...ZONE_DATA, maxChargeSeconds: 1.99 }))).toThrow(
+    "maxChargeSeconds must be at least chargeSeconds",
+  );
+});

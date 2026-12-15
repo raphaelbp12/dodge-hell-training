@@ -78,7 +78,13 @@ test("every-boss medals need each encounter at its current rules", () => {
   expect(earnedMedals(cleared.slice(1))).not.toContain("clear-every-boss");
 });
 
-test("Six Crowns counts a full Challenge clear at any difficulty, but not a drilled or stale one", () => {
+test("the clear-every-boss medal names the seven bosses it asks for", () => {
+  expect(ENCOUNTER_LIST).toHaveLength(7);
+  const medal = MEDALS.find((m) => m.id === "clear-every-boss")!;
+  expect(medal.name).toBe("Seven Crowns");
+});
+
+test("Seven Crowns counts a full Challenge clear at any difficulty, but not a drilled or stale one", () => {
   const { difficultiesVersion } = DIFFICULTIES;
   const challenge = (version: string, index: number) =>
     challengeRulesVersion(version, DIFFICULTY_IDS[index % DIFFICULTY_IDS.length]!, difficultiesVersion);

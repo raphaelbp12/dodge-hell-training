@@ -244,18 +244,18 @@ test("validateProjectile accepts an accelerating entry", () => {
 });
 
 test.each([
-  ["rangeTiles", 0],
-  ["delaySeconds", -0.1],
-  ["accelerationTilesPerSecondSquared", 0],
-  ["finalSpeedTilesPerSecond", 0],
-  ["finalSpeedTilesPerSecond", 4],
-  ["lifetimeSeconds", 3],
-])("validateProjectile rejects an accelerating %s of %s", (field, value) => {
+  ["rangeTiles", 0, /motion\.rangeTiles must be positive/],
+  ["delaySeconds", -0.1, /motion\.delaySeconds must be zero or more/],
+  ["accelerationTilesPerSecondSquared", 0, /motion\.accelerationTilesPerSecondSquared must be positive/],
+  ["finalSpeedTilesPerSecond", 0, /motion\.finalSpeedTilesPerSecond must be positive/],
+  ["finalSpeedTilesPerSecond", 4, /motion\.finalSpeedTilesPerSecond must differ from speedTilesPerSecond/],
+  ["lifetimeSeconds", 3, /motion\.lifetimeSeconds must not be authored on a accelerating projectile/],
+])("validateProjectile rejects an accelerating %s of %s", (field, value, message) => {
   expect(() =>
     validateProjectile(
       { ...VALID_ACCELERATING_PROJECTILE, motion: { ...VALID_ACCELERATING_PROJECTILE.motion, [field]: value } },
       "acc",
       TEST_STEP_SECONDS,
     ),
-  ).toThrow(RangeError);
+  ).toThrow(message);
 });
