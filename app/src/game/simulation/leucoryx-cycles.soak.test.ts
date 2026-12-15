@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { encounterConfigOf } from "../config/encounter";
 import { advanceSimulation, createSimulation } from "./simulation";
-import { IDLE_INPUT as idle } from "./test-support";
+import { IDLE_INPUT as idle, LEUCORYX_PORTAL_PATTERNS as PORTAL_PATTERNS } from "./test-support";
 
 /**
  * Leucoryx counter cycles: the owner asked that the number of waves not depend on the fight
@@ -13,12 +13,6 @@ import { IDLE_INPUT as idle } from "./test-support";
 const shipped = encounterConfigOf("leucoryx");
 const config = { ...shipped, surviveSeconds: undefined };
 const STEP = config.simulation.fixedStepSeconds;
-// Sheet section 5 (v7): 17 columns x = -11.76 + 1.47i, rows y = -17.25 + 1.5k, phase k mod 3.
-const PORTAL_PATTERNS = [0, 1, 2].map((phase) =>
-  Array.from({ length: 24 }, (_, k) => -17.25 + 1.5 * k)
-    .filter((_, k) => k % 3 === phase)
-    .flatMap((y) => Array.from({ length: 17 }, (_, i) => ({ x: Number((-11.76 + 1.47 * i).toFixed(2)) + 0, y }))),
-);
 
 test("waves, tanks and guns persist and cycle seamlessly for 10 simulated minutes", () => {
   const state = createSimulation(config, 13);

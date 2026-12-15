@@ -10,7 +10,15 @@ import type { EnemyState, ShardState } from "../models";
 import { hasCondition } from "./conditions";
 import { createShard } from "./projectiles";
 import { advanceSimulation, createSimulation } from "./simulation";
-import { IDLE_INPUT as idle, advanceIdle, startGodMode } from "./test-support";
+import {
+  IDLE_INPUT as idle,
+  LEUCORYX_PORTAL_PATTERNS,
+  LEUCORYX_RAW_GUNS,
+  LEUCORYX_TANK_TEMPLATES,
+  advanceIdle,
+  leucoryxTiles,
+  startGodMode,
+} from "./test-support";
 
 // The real shipped Leucoryx counter data through the fixed-step simulation.
 // Expected values come from docs/leucoryx-encounter.md v7; "step n" is the n-th
@@ -57,47 +65,14 @@ const SILENT: EncounterConfig = WAVES_ONLY;
 /** The fight without the 60 s clear, so gun bullets can be followed past step 3600. */
 const NO_CLEAR: EncounterConfig = { ...CONFIG, surviveSeconds: undefined };
 
-// Sheet section 3, the 16 guns in table order: raw pixels from the playable rectangle
-// x 832..2432, y 384..2688 with centre (1632, 1536), converted at 64 px per tile.
-const RAW_GUNS = [
-  [864, 832, 0],
-  [864, 704, 0],
-  [864, 576, 0],
-  [864, 448, 0],
-  [2400, 896, 180],
-  [2400, 768, 180],
-  [2400, 640, 180],
-  [2400, 512, 180],
-  [864, 2560, 0],
-  [864, 2432, 0],
-  [864, 2304, 0],
-  [864, 2176, 0],
-  [2400, 2624, 180],
-  [2400, 2496, 180],
-  [2400, 2368, 180],
-  [2400, 2240, 180],
-] as const;
-const GUNS = RAW_GUNS.map(([rawX, rawY, heading]) => ({
-  position: { x: (rawX - 1632) / 64, y: (rawY - 1536) / 64 },
+const GUNS = LEUCORYX_RAW_GUNS.map(([rawX, rawY, heading]) => ({
+  position: leucoryxTiles(rawX, rawY),
   heading,
 }));
-
-// Sheet section 5: three 25-bit tank templates, indexed by i + 12 for i = -12..12.
-const TANK_TEMPLATES = [
-  "1 1 1 1 1 1 0 0 1 1 1 0 0 0 1 1 1 0 0 1 1 1 1 1 1",
-  "1 1 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 1 1",
-  "0 0 0 1 1 1 1 1 0 0 1 1 1 1 1 0 0 1 1 1 1 1 0 0 0",
-].map((row) => row.split(" ").map(Number));
+const TANK_TEMPLATES = LEUCORYX_TANK_TEMPLATES;
 const TANK_COLUMNS = (template: readonly number[]) =>
   template.flatMap((bit, index) => (bit === 1 ? [{ x: index - 12, y: CYLINDER_HOME.y }] : []));
-
-// Sheet section 5: x = 2i for i = -6..6, y = -10.5 + 6j + 2*phase for j = -1..3.
-// Sheet section 5 (v7): 17 columns x = -11.76 + 1.47i, rows y = -17.25 + 1.5k, phase k mod 3.
-const portalPattern = (phase: number): Vec[] =>
-  Array.from({ length: 24 }, (_, k) => -17.25 + 1.5 * k)
-    .filter((_, k) => k % 3 === phase)
-    .flatMap((y) => Array.from({ length: 17 }, (_, i) => ({ x: Number((-11.76 + 1.47 * i).toFixed(2)) + 0, y })));
-const PORTAL_PATTERNS = [0, 1, 2].map(portalPattern);
+const PORTAL_PATTERNS = LEUCORYX_PORTAL_PATTERNS;
 
 type Fresh = { step: number; shard: ShardState };
 /** Runs `count` steps and returns the shards that first appeared in each, with the step that made them. */

@@ -11,14 +11,17 @@ import arenaData from "../data/arena.json";
 import difficultiesData from "../data/difficulties.json";
 import encounterData from "../data/encounter.json";
 import fingerprint from "./rules-fingerprint.json";
+import {
+  LEUCORYX_PORTAL_COLUMNS as PORTAL_COLUMNS,
+  LEUCORYX_PORTAL_PATTERNS as PORTAL_PATTERNS,
+  LEUCORYX_PORTAL_ROWS as PORTAL_ROWS,
+  LEUCORYX_RAW_GUNS,
+  LEUCORYX_TANK_TEMPLATES,
+  leucoryxTiles,
+} from "../simulation/test-support";
 
 // Every value comes from docs/leucoryx-encounter.md v7. Seconds are steps / 60 (sheet section 1).
-// Raw pixel positions use the playable floor rectangle x 832..2432, y 384..2688, centre (1632, 1536), 64 px per tile.
 const sec = (steps: number) => steps / 60;
-const tiles = (rawX: number, rawY: number) => ({
-  x: (rawX - 1632) / 64,
-  y: (rawY - 1536) / 64,
-});
 const CONFIG = encounterConfigOf("leucoryx");
 const CYLINDER_HOME = { x: 0, y: -10.5 };
 const CYLINDER = AUTHORED_ARCHETYPES["leucoryx-cylinder"];
@@ -28,27 +31,8 @@ const PORTAL = AUTHORED_ARCHETYPES["leucoryx-portal"];
 const attacksOf = (archetype: typeof GUN) =>
   archetype.phases[0].attacks as readonly AuthoredAttack[];
 
-// Sheet section 3: raw gun positions and headings in table order.
-const RAW_GUNS = [
-  [864, 832, 0],
-  [864, 704, 0],
-  [864, 576, 0],
-  [864, 448, 0],
-  [2400, 896, 180],
-  [2400, 768, 180],
-  [2400, 640, 180],
-  [2400, 512, 180],
-  [864, 2560, 0],
-  [864, 2432, 0],
-  [864, 2304, 0],
-  [864, 2176, 0],
-  [2400, 2624, 180],
-  [2400, 2496, 180],
-  [2400, 2368, 180],
-  [2400, 2240, 180],
-] as const;
-const GUNS = RAW_GUNS.map(([rawX, rawY, heading]) => {
-  const arena = tiles(rawX, rawY);
+const GUNS = LEUCORYX_RAW_GUNS.map(([rawX, rawY, heading]) => {
+  const arena = leucoryxTiles(rawX, rawY);
   return {
     arena,
     offsetTiles: {
@@ -59,24 +43,10 @@ const GUNS = RAW_GUNS.map(([rawX, rawY, heading]) => {
   };
 });
 
-// Sheet section 5: three 25-bit tank templates, indexed i + 12 for i = -12..12.
-const TANK_TEMPLATES = [
-  "1 1 1 1 1 1 0 0 1 1 1 0 0 0 1 1 1 0 0 1 1 1 1 1 1",
-  "1 1 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 1 1",
-  "0 0 0 1 1 1 1 1 0 0 1 1 1 1 1 0 0 1 1 1 1 1 0 0 0",
-].map((row) => row.split(" ").map(Number));
 const columnTemplates = (index: number) =>
-  TANK_TEMPLATES.flatMap((template, templateIndex) =>
+  LEUCORYX_TANK_TEMPLATES.flatMap((template, templateIndex) =>
     template[index] === 1 ? [templateIndex] : [],
   );
-
-// Sheet section 5 (v7): a 17 x 24 grid, columns x = -11.76 + 1.47i (two decimals as authored;
-// `+ 0` turns -0 into 0), rows y = -17.25 + 1.5k; phase p takes rows k mod 3 = p, row-major.
-const PORTAL_COLUMNS = Array.from({ length: 17 }, (_, i) => Number((-11.76 + 1.47 * i).toFixed(2)) + 0);
-const PORTAL_ROWS = Array.from({ length: 24 }, (_, k) => -17.25 + 1.5 * k);
-const portalPattern = (phase: number) =>
-  PORTAL_ROWS.filter((_, k) => k % 3 === phase).flatMap((y) => PORTAL_COLUMNS.map((x) => ({ x, y })));
-const PORTAL_PATTERNS = [0, 1, 2].map(portalPattern);
 
 test("identity, arena, player, capacity and session match sheet section 2", () => {
   const entry = encounterData.encounters.leucoryx;
@@ -85,7 +55,7 @@ test("identity, arena, player, capacity and session match sheet section 2", () =
   expect(entry.primaryArchetype).toBe("leucoryx-cylinder");
   expect(entry.arenaId).toBe("leucoryx-rectangle");
   expect(entry.playerSpawnTiles).toEqual({ x: -3, y: -0.4375 });
-  expect(entry.playerSpawnTiles).toEqual(tiles(1440, 1508));
+  expect(entry.playerSpawnTiles).toEqual(leucoryxTiles(1440, 1508));
   expect(entry.maxConcurrentMinions).toBe(449);
   expect(entry.surviveSeconds).toBe(60);
   expect(entry.session).toEqual({
@@ -339,7 +309,7 @@ test("the tank row attacks are fixed-bearing south single shots on a 3 s cadence
     ...new Set(
       Array.from({ length: 25 }, (_, columnIndex) =>
         JSON.stringify(
-          TANK_TEMPLATES.flatMap((template, templateIndex) =>
+          LEUCORYX_TANK_TEMPLATES.flatMap((template, templateIndex) =>
             template[columnIndex] === 1 ? [templateIndex + 1] : [],
           ),
         ),
