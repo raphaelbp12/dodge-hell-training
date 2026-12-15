@@ -1,5 +1,5 @@
 {
-  "comment": "Plan V59 Value Sheet: the Sun, an unkillable core with no health block at the arena centre. On entry it spawns the Lamp, the Wanderer, 6 inner and 6 outer cage posts, 12 rim posts and the sky at exact offsets (the core is at the origin, so an offset is an arena position). Offsets are rounded to four decimals from the sheet's radii and bearings; a heading is a bearing plus or minus 90 (cage) or plus 180 (rim), 0 east and 90 south. Its pinwheel is three clockwise arms firing bursts of four shots. DC-V59-26/27: that first phase, Clockwork, ends when the survive clock has advanced 90 s, and everything it spawned leaves with it. DC-V59-30/31: the second phase, Transit, lasts 60 s of the clock. It spawns the Lamp again and the Traveller, and from 3 s after entry drops a curtain every second: a line of shots 11.1 tiles north of the centre that falls at 3 tiles/s across the whole arena. Inside the central band (|x| < 3) the curtain is eight cells 0.75 tiles apart with a gap of two cells, which moves through four slots in the order west, centre-east, east, centre-west; outside the band eleven lanes a side, 0.75 tiles apart, fire as the line reaches the rim and expire on the rim opposite, so a curtain has no gap there. From 20.5 s a second curtain rises from 11.1 tiles south, half a second after each falling one, inside the band only, with its gap mirrored. The third phase, Eclipse, lasts 60 s of the clock. It spawns the Lamp again, the inner cage ring, 16 lane posts that draw a diamond of four lanes a side inside that ring (lane n runs at (9.75 + n) / sqrt(2) tiles from the centre, alternating direction) and two Moons. Its attacks start 3 s after entry: a five-arm ember spiral turning 10 degrees a volley; from 12 s, flares that bloom for 0.8 s and then burst, every 3 s, alternately 5 tiles east and west of the centre and 5 tiles south and north; from 24 s a ring of comets with each flare; from 36 s a second ember spiral turning the other way.",
+  "comment": "Plan V59 Value Sheet: the Sun, an unkillable core with no health block at the arena centre. On entry it spawns the Lamp, the Wanderer, 6 inner and 6 outer cage posts, 12 rim posts and the sky at exact offsets (the core is at the origin, so an offset is an arena position). Offsets are rounded to four decimals from the sheet's radii and bearings; a heading is a bearing plus or minus 90 (cage) or plus 180 (rim), 0 east and 90 south. Its pinwheel is three clockwise arms firing bursts of four shots. DC-V59-26/27: that first phase, Clockwork, ends when the survive clock has advanced 90 s, and everything it spawned leaves with it. DC-V59-30/31: the second phase, Transit, lasts 60 s of the clock. It spawns the Lamp again and the Traveller, and from 3 s after entry drops a curtain every second: a line of shots 11.1 tiles north of the centre that falls at 3 tiles/s across the whole arena. Inside the central band (|x| < 3) the curtain is eight cells 0.75 tiles apart with a gap of two cells, which moves through four slots in the order west, centre-east, east, centre-west; outside the band eleven lanes a side, 0.75 tiles apart, fire as the line reaches the rim and expire on the rim opposite, so a curtain has no gap there. From 20.5 s a second curtain rises from 11.1 tiles south, half a second after each falling one, inside the band only, with its gap mirrored. The third phase, Eclipse, lasts 60 s of the clock. It spawns the Lamp again, the inner cage ring, the outer one (DC-V59-33: its posts wait 3 s, so a player Transit left at the rim can run in), 16 lane posts that draw a diamond of four lanes a side inside that ring (lane n runs at (9.75 + n) / sqrt(2) tiles from the centre, alternating direction) and two Moons. Its attacks start 3 s after entry: a five-arm ember spiral turning 10 degrees a volley; from 12 s, flares that bloom for 0.8 s and then burst, every 3 s, alternately 5 tiles east and west of the centre and 5 tiles south and north; from 24 s a ring of comets with each flare; from 36 s a second ember spiral turning the other way.",
   "spawnTiles": {
     "x": 0,
     "y": 0
@@ -1373,6 +1373,65 @@
                   "y": -8.4437
                 },
                 "headingDegrees": 30
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "orrery-cage-post-outer",
+          "count": 6,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 9.3098,
+                  "y": 5.375
+                },
+                "headingDegrees": -60,
+                "initialAttackDelaySeconds": 3
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 10.75
+                },
+                "headingDegrees": 0,
+                "initialAttackDelaySeconds": 3
+              },
+              {
+                "offsetTiles": {
+                  "x": -9.3098,
+                  "y": 5.375
+                },
+                "headingDegrees": 60,
+                "initialAttackDelaySeconds": 3
+              },
+              {
+                "offsetTiles": {
+                  "x": -9.3098,
+                  "y": -5.375
+                },
+                "headingDegrees": 120,
+                "initialAttackDelaySeconds": 3
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": -10.75
+                },
+                "headingDegrees": 180,
+                "initialAttackDelaySeconds": 3
+              },
+              {
+                "offsetTiles": {
+                  "x": 9.3098,
+                  "y": -5.375
+                },
+                "headingDegrees": -120,
+                "initialAttackDelaySeconds": 3
               }
             ]
           }
