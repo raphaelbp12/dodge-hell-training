@@ -6,6 +6,7 @@ import { downloadReplay } from "../downloadReplay";
 import { formatSeconds } from "../format";
 import { readReplayFile } from "../readReplayFile";
 import { encountersDefaultFirst } from "../home/bossCards";
+import { PageFooter } from "../PageFooter";
 import { HOUSE_REPLAYS, type HouseReplay } from "./houseReplays";
 import { replayNickname } from "./replayNames";
 import styles from "./Replays.module.css";
@@ -13,7 +14,6 @@ import styles from "./Replays.module.css";
 type Props = Readonly<{
   library: ReplayLibrary;
   onWatch: (file: ReplayFile) => void;
-  onBack: () => void;
   houseReplays?: readonly HouseReplay[];
 }>;
 
@@ -76,7 +76,7 @@ function Card(props: {
 
 const longestOf = (list: readonly Facts[]) => Math.max(1e-9, ...list.map(seconds));
 
-export function ReplaysScreen({ library, onWatch, onBack, houseReplays = HOUSE_REPLAYS }: Props) {
+export function ReplaysScreen({ library, onWatch, houseReplays = HOUSE_REPLAYS }: Props) {
   const [entries, setEntries] = useState<readonly ReplayEntry[]>([]);
   const [warning, setWarning] = useState<string | null>(library.warning);
   const [notice, setNotice] = useState<{ id: string; text: string } | null>(null);
@@ -284,7 +284,6 @@ export function ReplaysScreen({ library, onWatch, onBack, houseReplays = HOUSE_R
   return (
     <div className={styles.page}>
       <header className={styles.top}>
-        <button type="button" onClick={onBack}>Back</button>
         <h2>Replays</h2>
       </header>
       {warning && <p role="status" className={styles.warning}>{warning}</p>}
@@ -419,6 +418,7 @@ export function ReplaysScreen({ library, onWatch, onBack, houseReplays = HOUSE_R
           </ul>
         )}
       </section>
+      <PageFooter />
     </div>
   );
 }

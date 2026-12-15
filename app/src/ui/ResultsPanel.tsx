@@ -4,6 +4,7 @@ import type { EncounterConfig } from "../game/config/encounter";
 import type { EncounterView } from "../game/phaser/encounter";
 import type { HistorySnapshot } from "../storage/attempts";
 import type { ReplayFile } from "../game/replay/replay";
+import { DiscordCard } from "./DiscordCard";
 import { downloadReplay } from "./downloadReplay";
 import { History } from "./History";
 import { compareResult, selectedRulesVersion } from "./historyModel";
@@ -183,6 +184,7 @@ export function ResultsPanel({
       {!challenge && replay && bestSaved && (
         <p className={styles.comparison}>Best run saved to Replays</p>
       )}
+      <DiscordCard />
       <History snapshot={historySnapshot} rulesVersion={rulesVersion} />
     </section>
   );

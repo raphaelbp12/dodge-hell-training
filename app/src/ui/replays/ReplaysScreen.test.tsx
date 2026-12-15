@@ -41,22 +41,22 @@ function makeLibrary() {
 
 function setup(library = makeLibrary(), houseReplays: readonly HouseReplay[] = []) {
   const onWatch = vi.fn();
-  const onBack = vi.fn();
-  render(<ReplaysScreen library={library} onWatch={onWatch} onBack={onBack} houseReplays={houseReplays} />);
-  return { library, onWatch, onBack, user: userEvent.setup() };
+  render(<ReplaysScreen library={library} onWatch={onWatch} houseReplays={houseReplays} />);
+  return { library, onWatch, user: userEvent.setup() };
 }
 
 const section = (name: string) => screen.getByRole("region", { name });
 
 beforeEach(() => vi.mocked(downloadReplay).mockClear());
 
-test("shows the empty state of every section and goes back", async () => {
-  const { onBack, user } = setup();
+test("shows the empty state of every section under its heading, with no Back button", async () => {
+  setup();
   expect(await screen.findAllByText(/saved here automatically/)).toHaveLength(ENCOUNTER_LIST.length);
   expect(within(section("Saved replays")).getByText(/Save replay/)).toBeVisible();
   expect(within(section("House replays")).queryAllByRole("listitem")).toHaveLength(0);
-  await user.click(screen.getByRole("button", { name: "Back" }));
-  expect(onBack).toHaveBeenCalled();
+  expect(screen.getByRole("heading", { name: "Replays", level: 2 })).toBeVisible();
+  // The navbar leaves the page; the page has no way back of its own.
+  expect(screen.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
 });
 
 test("best slots follow Home's order, default first, and show the run's facts", async () => {

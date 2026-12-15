@@ -34,6 +34,7 @@ vi.mock("./game/phaser/encounter", () => ({
 }));
 
 test("a fresh page load starts with overlays visible; a hidden choice survives Home in memory only", async () => {
+  window.history.pushState({}, "", "/?encounter=killer-bee-queen");
   const writes = vi.spyOn(Storage.prototype, "setItem");
   const user = userEvent.setup();
   const first = render(<App />);

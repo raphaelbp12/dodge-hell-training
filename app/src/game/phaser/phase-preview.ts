@@ -135,6 +135,11 @@ export function createPhasePreview(
       if (disposed) return;
       disposed = true;
       hostObserver?.disconnect();
+      // Phaser's destroy never releases its WebGL context, and a browser keeps
+      // only about 16 alive: the landing rebuilds this game every 25 seconds.
+      const renderer = game?.renderer;
+      if (renderer && "gl" in renderer)
+        renderer.gl.getExtension("WEBGL_lose_context")?.loseContext();
       game?.destroy(true);
       game?.canvas?.remove();
     },

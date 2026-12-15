@@ -1,21 +1,18 @@
 import type { CSSProperties, RefObject } from "react";
 import type { EncounterConfig } from "../../game/config/encounter";
-import { PLAYLISTS, type Playlist } from "../../game/config/playlists";
 import type { DrillSelection } from "../../game/models";
 import type { HistorySnapshot } from "../../storage/attempts";
 import type { EarnedMedal } from "../../storage/achievements";
 import { MedalCase } from "../achievements/MedalCase";
-import { ArenaPlate } from "../ArenaPlate";
-import { Changelog } from "../Changelog";
-import { DiscordCard } from "../DiscordCard";
-import { Footer } from "../Footer";
 import { History } from "../History";
+import { PageFooter } from "../PageFooter";
 import { PhaseDossier } from "../PhaseDossier";
-import { PhasePreview, motionAllowed } from "../PhasePreview";
+import { motionAllowed } from "../PhasePreview";
 import { PhaseSelector, type PhaseOption } from "../PhaseSelector";
 import { BossSelect } from "./BossSelect";
 import { BOSS_ACCENTS } from "./bossCards";
 import { PaladinCard } from "./PaladinCard";
+import { PreviewWindow } from "./PreviewWindow";
 import styles from "./Home.module.css";
 
 type Props = Readonly<{
@@ -33,11 +30,9 @@ type Props = Readonly<{
   onDrillChange: (drill: DrillSelection | null) => void;
   onPreviewPhase: (index: number | null) => void;
   onStart: () => void;
-  onOpenReplays: () => void;
-  onStartChallenge: (playlist: Playlist) => void;
 }>;
 
-/** The title and boss-select screen shown before an attempt. */
+/** The Training page: boss select, phase practice, preview and records, shown before an attempt. */
 export function HomeScreen(props: Props) {
   const { config, phases, shownPhaseIndex, startButton } = props;
   const accent = BOSS_ACCENTS[props.encounterId];
@@ -47,27 +42,6 @@ export function HomeScreen(props: Props) {
       // The selected boss lends the whole screen its accent.
       style={accent ? ({ "--accent": accent } as CSSProperties) : undefined}
     >
-      <div className={styles.quick}>
-        <div className={styles.challenge} role="group" aria-label="Challenge run">
-          <p className={styles.quickTitle}>
-            <strong>Challenge</strong>
-            One run, no retries
-          </p>
-          {PLAYLISTS.map((playlist) => (
-            <button
-              key={playlist.id}
-              type="button"
-              data-playlist={playlist.id}
-              onClick={() => props.onStartChallenge(playlist)}
-            >
-              {playlist.displayName}
-            </button>
-          ))}
-        </div>
-        <button className={styles.replays} type="button" onClick={props.onOpenReplays}>
-          Replays
-        </button>
-      </div>
       <section className={styles.hero} aria-label="Encounter selection">
         <BossSelect
           selectedId={props.encounterId}
@@ -106,19 +80,13 @@ export function HomeScreen(props: Props) {
               onPreviewPhase={props.onPreviewPhase}
             />
           </div>
-          <DiscordCard />
         </div>
         <div className={styles.stage}>
-          <div className={styles.window}>
-            <div className={styles.windowView}>
-              <ArenaPlate arena={config.arena} />
-              <PhasePreview config={config} phaseIndex={shownPhaseIndex} />
-            </div>
-            <span className={styles.corners} aria-hidden="true" />
-            <p className={styles.caption} aria-hidden="true">
-              {phases[shownPhaseIndex].label}
-            </p>
-          </div>
+          <PreviewWindow
+            config={config}
+            phaseIndex={shownPhaseIndex}
+            caption={phases[shownPhaseIndex].label}
+          />
           {motionAllowed() && (
             <p className={styles.previewNote}>
               Live preview. The Paladin stands still here.
@@ -153,10 +121,7 @@ export function HomeScreen(props: Props) {
           <MedalCase earned={props.earnedMedals} />
         </section>
       </div>
-      <div className={styles.quiet}>
-        <Changelog />
-        <Footer />
-      </div>
+      <PageFooter />
     </div>
   );
 }

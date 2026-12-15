@@ -78,6 +78,14 @@ export function ControlsDialog({ onClose }: { onClose: () => void }) {
           <kbd>Escape</kbd>
         </dt>
         <dd>Pause / resume, or close Controls</dd>
+        <dt>
+          <kbd>Enter</kbd>
+        </dt>
+        <dd>Challenge page: start the run</dd>
+        <dt>
+          <kbd>A</kbd> / <kbd>D</kbd>
+        </dt>
+        <dd>Challenge page: change the difficulty (the left and right arrows too)</dd>
         <dt>Mute</dt>
         <dd>Hit audio checkbox</dd>
         <dt>Resume</dt>
@@ -91,7 +99,7 @@ export function ControlsDialog({ onClose }: { onClose: () => void }) {
         <dt>Download replay (.json)</dt>
         <dd>Result screen: save the last attempt's recording as a file</dd>
         <dt>Replays</dt>
-        <dd>Home screen: best runs, saved replays and loading a file</dd>
+        <dd>Replays page: best runs, saved replays and loading a file</dd>
         <dt>Tab / Shift+Tab</dt>
         <dd>Move focus</dd>
         <dt>Enter / Space</dt>

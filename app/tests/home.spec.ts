@@ -14,10 +14,34 @@ import {
 
 test.beforeEach(async ({ page }) => installControlledClock(page));
 
+// 650 px is the itch.io window-sized overlay on a 1366 x 768 laptop (docs/itch-io/page.md).
+const ITCH_OVERLAY_HEIGHT = 650;
+const START_RUN_MAX_BOTTOM = 450;
+const NAVBAR_MAX_HEIGHT = 64;
+
+test("the Challenge landing fits the itch.io overlay and the navbar stays one row", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: ITCH_OVERLAY_HEIGHT });
+  await page.goto(`./?seed=${NORTH_SEED}`);
+  const bottomOf = async (locator: ReturnType<typeof page.locator>) => {
+    await expect(locator).toBeVisible();
+    const box = (await locator.boundingBox())!;
+    return box.y + box.height;
+  };
+  expect(await bottomOf(page.getByRole("button", { name: "Start run", exact: true }))).toBeLessThanOrEqual(START_RUN_MAX_BOTTOM);
+  expect(await bottomOf(page.locator("[data-phase-preview]"))).toBeLessThanOrEqual(ITCH_OVERLAY_HEIGHT);
+  expect(
+    await bottomOf(page.getByText("Found a bug or have a suggestion? Tell us on Discord.")),
+  ).toBeLessThanOrEqual(ITCH_OVERLAY_HEIGHT);
+  await page.setViewportSize({ width: 1024, height: 700 });
+  // The header sits inside <main>, so it has no banner role; select the element.
+  const banner = (await page.locator("header").first().boundingBox())!;
+  expect(banner.height).toBeLessThanOrEqual(NAVBAR_MAX_HEIGHT);
+});
+
 test("the Home encounter list defaults to the Killer Bee Queen, is keyboard operable, and ?encounter= selects a known id", async ({
   page,
 }) => {
-  await page.goto(`./?seed=${NORTH_SEED}`);
+  await page.goto(`./?seed=${NORTH_SEED}&encounter=killer-bee-queen`);
   const queenRadio = page.getByRole("radio", { name: "Killer Bee Queen" });
   const wormRadio = page.getByRole("radio", { name: "Crystal Worm" });
   await expect(queenRadio).toBeChecked();
@@ -294,7 +318,7 @@ test.describe("live phase preview", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1400, height: 1000 });
-    await page.goto(`./?seed=${NORTH_SEED}`);
+    await page.goto(seededUrl());
     await expect(page.locator("[data-phase-preview] canvas")).toHaveCount(1);
     await page.getByRole("radio", { name: "Killer Bee Queen" }).check();
     // The canvas is floored to whole pixels, so it may be under one pixel short.

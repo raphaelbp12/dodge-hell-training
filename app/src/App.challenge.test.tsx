@@ -46,68 +46,94 @@ beforeEach(() => {
   window.history.pushState({}, "", "/");
 });
 
-test("Training is the default and shows the existing home page beside the mode switch", () => {
+const tab = (name: string) =>
+  within(screen.getByRole("navigation", { name: "Pages" })).getByRole("button", { name });
+
+test("Challenge is the landing page: its tab is current and Start run has focus", () => {
   render(<App />);
-  expect(screen.getByRole("button", { name: "Training" })).toHaveAttribute("aria-pressed", "true");
-  expect(screen.getByRole("button", { name: "Challenge" })).toHaveAttribute("aria-pressed", "false");
-  expect(screen.getByRole("group", { name: "Encounter" })).toBeVisible();
-  expect(screen.getByRole("button", { name: "Start" })).toBeVisible();
-  expect(screen.queryByRole("region", { name: "Easy" })).not.toBeInTheDocument();
+  const tabs = within(screen.getByRole("navigation", { name: "Pages" })).getAllByRole("button");
+  expect(tabs.map((button) => button.textContent)).toEqual(["Challenge", "Training", "Replays"]);
+  expect(tab("Challenge")).toHaveAttribute("aria-current", "page");
+  expect(tab("Training")).not.toHaveAttribute("aria-current");
+  expect(tab("Replays")).not.toHaveAttribute("aria-current");
+  expect(screen.getByRole("button", { name: "Start run" })).toHaveFocus();
+  expect(screen.queryByRole("group", { name: "Encounter" })).not.toBeInTheDocument();
 });
 
-test("an encounter link still opens Training", () => {
+test("an encounter link opens Training with that boss selected and Start focused", () => {
   window.history.pushState({}, "", "/?encounter=loom");
   render(<App />);
-  expect(screen.getByRole("button", { name: "Training" })).toHaveAttribute("aria-pressed", "true");
+  expect(tab("Training")).toHaveAttribute("aria-current", "page");
   expect(screen.getByRole("radio", { name: "Loom" })).toBeChecked();
+  expect(screen.getByRole("button", { name: "Start" })).toHaveFocus();
 });
 
-test("the switch is keyboard operable and Challenge lists the playlists", async () => {
+test("a drill link opens Training, and an unknown encounter id opens Challenge", () => {
+  window.history.pushState({}, "", "/?phase=1");
+  const { unmount } = render(<App />);
+  expect(tab("Training")).toHaveAttribute("aria-current", "page");
+  unmount();
+  window.history.pushState({}, "", "/?encounter=not-a-real-encounter");
+  render(<App />);
+  expect(tab("Challenge")).toHaveAttribute("aria-current", "page");
+});
+
+test("the tabs switch pages by keyboard without moving focus or touching the URL", async () => {
   const user = userEvent.setup();
   render(<App />);
-  const challenge = screen.getByRole("button", { name: "Challenge" });
-  challenge.focus();
+  tab("Training").focus();
   await user.keyboard("{Enter}");
-  expect(challenge).toHaveAttribute("aria-pressed", "true");
-  expect(screen.getByRole("region", { name: "Hard" })).toBeVisible();
-  expect(screen.queryByRole("group", { name: "Encounter" })).not.toBeInTheDocument();
+  expect(tab("Training")).toHaveAttribute("aria-current", "page");
+  expect(screen.getByRole("group", { name: "Encounter" })).toBeVisible();
+  expect(tab("Training")).toHaveFocus();
+  tab("Replays").focus();
+  await user.keyboard("{Enter}");
+  expect(screen.getByRole("heading", { name: "Replays", level: 2 })).toBeVisible();
+  expect(tab("Replays")).toHaveFocus();
+  tab("Challenge").focus();
+  await user.keyboard("{Enter}");
+  expect(screen.getByRole("button", { name: "Start run" })).toBeVisible();
+  expect(tab("Challenge")).toHaveFocus();
+  expect(adapter.created).toBe(0);
   expect(window.location.search).toBe("");
 });
 
-test("a difficulty on Home starts that playlist's run at once, and leaving it shows the playlist screen", async () => {
+test("a tab opens its page at the top, whatever the scroll of the page before", async () => {
   const user = userEvent.setup();
   render(<App />);
-  await user.click(
-    within(screen.getByRole("group", { name: "Challenge run" })).getByRole("button", { name: "Hard" }),
-  );
+  const shell = screen.getByRole("main");
+  shell.scrollTop = 400;
+  await user.click(tab("Training"));
+  expect(shell.scrollTop).toBe(0);
+});
+
+test("Start run plays the selected difficulty; quitting returns to the landing with it selected", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole("radio", { name: "Hard" }));
+  expect(adapter.created).toBe(0);
+  await user.click(screen.getByRole("button", { name: "Start run" }));
   expect(adapter.created).toBe(1);
   act(() => adapter.publish!(encounterView({ status: "running" })));
-  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Hard");
-  expect(screen.queryByRole("button", { name: "Training" })).not.toBeInTheDocument();
+  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 1 of 6, Hard");
+  // A run takes the whole window: the navbar comes back when the run is left.
+  expect(screen.queryByRole("navigation", { name: "Pages" })).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Quit run" }));
-  await user.click(screen.getByRole("button", { name: "Training" }));
-  await user.click(screen.getByRole("button", { name: "Challenge" }));
-  expect(screen.getByRole("region", { name: "Hard" })).toBeVisible();
+  expect(adapter.destroyed).toBe(1);
+  expect(screen.getByRole("radio", { name: "Hard" })).toBeChecked();
+  expect(screen.getByRole("button", { name: "Start run" })).toHaveFocus();
   expect(screen.queryByLabelText("Challenge entry")).not.toBeInTheDocument();
   expect(adapter.created).toBe(1);
 });
 
-test("quitting a run, then switching to Training and back, shows the playlist screen with no run in progress", async () => {
+test("a fight on Training hides the navbar and leaving it focuses Start again", async () => {
   const user = userEvent.setup();
   render(<App />);
-  await user.click(screen.getByRole("button", { name: "Challenge" }));
-  await user.click(within(screen.getByRole("region", { name: "Easy" })).getByRole("button", { name: "Start" }));
-  expect(adapter.created).toBe(1);
+  await user.click(tab("Training"));
+  await user.click(screen.getByRole("button", { name: "Start" }));
+  expect(screen.queryByRole("navigation", { name: "Pages" })).not.toBeInTheDocument();
   act(() => adapter.publish!(encounterView({ status: "running" })));
-  expect(screen.getByLabelText("Challenge entry")).toBeVisible();
-  // A run takes the whole window: the header and its mode switch come back when the run is left.
-  expect(screen.queryByRole("button", { name: "Training" })).not.toBeInTheDocument();
-  await user.click(screen.getByRole("button", { name: "Quit run" }));
-  expect(adapter.destroyed).toBe(1);
-  await user.click(screen.getByRole("button", { name: "Training" }));
-  expect(screen.getByRole("group", { name: "Encounter" })).toBeVisible();
-  await user.click(screen.getByRole("button", { name: "Challenge" }));
-  expect(screen.getByRole("region", { name: "Easy" })).toBeVisible();
-  expect(screen.queryByLabelText("Challenge entry")).not.toBeInTheDocument();
-  expect(adapter.created).toBe(1);
+  await user.click(screen.getByRole("button", { name: "Home" }));
+  expect(tab("Training")).toHaveAttribute("aria-current", "page");
+  expect(screen.getByRole("button", { name: "Start" })).toHaveFocus();
 });

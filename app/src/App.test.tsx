@@ -89,6 +89,8 @@ beforeEach(() => {
   adapter.publish = null;
   adapter.drill = undefined;
   vi.clearAllMocks();
+  // These tests start on Training, which an encounter link opens; the landing page is Challenge.
+  window.history.pushState({}, "", "/?encounter=killer-bee-queen");
   Object.defineProperty(HTMLDialogElement.prototype, "showModal", {
     configurable: true,
     value: function (this: HTMLDialogElement) {
@@ -253,7 +255,8 @@ test("restores zoom before runtime creation and persists only explicit camera ch
   expect(localStorage.getItem(HISTORY_STORAGE_KEY)).toBeNull();
 });
 
-test("?encounter= selects a known encounter and ignores an unknown one", () => {
+test("?encounter= selects a known encounter and ignores an unknown one", async () => {
+  const user = userEvent.setup();
   window.history.pushState({}, "", "?encounter=crystal-worm");
   const { unmount } = render(<App />);
   expect(
@@ -262,6 +265,8 @@ test("?encounter= selects a known encounter and ignores an unknown one", () => {
   unmount();
   window.history.pushState({}, "", "?encounter=not-a-real-encounter");
   render(<App />);
+  // An unknown id is no encounter link, so the page opens on Challenge.
+  await user.click(screen.getByRole("button", { name: "Training" }));
   expect(
     screen.getByRole("radio", { name: "Killer Bee Queen" }),
   ).toBeChecked();

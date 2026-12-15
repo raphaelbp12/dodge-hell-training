@@ -5,6 +5,8 @@
   flex-direction: column;
   height: 100svh;
   overflow-y: auto;
+  /* Keeps a focused control clear of the sticky navbar. */
+  scroll-padding-top: 72px;
 }
 .session {
   height: 100svh;
@@ -39,48 +41,59 @@
   }
 }
 
-/* ---------- Home header ---------- */
+/* ---------- Navbar ---------- */
+/* Sticky inside .shell, the scroll container. */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px max(28px, calc((100% - 1280px) / 2)) 4px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 32px;
+  min-height: 56px;
+  padding: 4px max(28px, calc((100% - 1280px) / 2));
+  background: var(--night);
+  border-bottom: 1px solid var(--seam);
+}
+.pages {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  align-self: stretch;
+}
+.pages button {
+  padding: 6px 2px 4px;
+  font: 700 22px / 1 var(--display);
+  color: var(--smoke);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+}
+.pages button:hover:not(:disabled, [aria-current]) {
+  color: var(--wax);
+  background: none;
+}
+.pages button[aria-current="page"] {
+  color: var(--honey);
+  background: none;
+  border-bottom-color: var(--ember);
 }
 .headerTools {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px 14px;
-  padding: 4px 4px 4px 12px;
+  gap: 14px;
+  margin-left: auto;
   font-size: 13px;
-  background: rgb(10 8 13 / 0.6);
-  border: 1px solid var(--seam);
 }
 .headerTools button,
 .headerTools a {
   padding: 4px 10px;
   font-size: 13px;
 }
-/* The way into Challenge glows while Training is on. */
-.headerTools button[data-mode="challenge"][aria-pressed="false"] {
-  color: var(--honey);
-  border-color: var(--ember);
-  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--ember) 70%, transparent);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .headerTools button[data-mode="challenge"][aria-pressed="false"] {
-    animation: modeGlow 1.6s ease-in-out infinite alternate;
-  }
-}
-@keyframes modeGlow {
-  from {
-    box-shadow: 0 0 4px color-mix(in srgb, var(--ember) 45%, transparent);
-  }
-  to {
-    box-shadow: 0 0 16px 3px color-mix(in srgb, var(--ember) 90%, transparent);
-  }
+.headerTools button {
+  background: none;
 }
 .mute {
   display: flex;
@@ -862,9 +875,27 @@ kbd {
   animation: none;
   text-shadow: 0 3px 0 var(--night);
 }
-.paused small:last-child {
+.paused small:nth-last-child(-n + 2) {
   color: var(--smoke);
   font-size: 13px;
+}
+.paused small.railHint {
+  display: none;
+  margin-top: 6px;
+  color: var(--wax);
+}
+.paused .railHint::before {
+  content: "\2190";
+  margin-right: 8px;
+  color: var(--honey);
+  font-size: 18px;
+  letter-spacing: 0;
+}
+/* The rail is on the left only in the wide layout. */
+@media (min-width: 1100px) {
+  .paused small.railHint {
+    display: block;
+  }
 }
 
 /* ---------- Results ---------- */

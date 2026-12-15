@@ -25,6 +25,8 @@ test("opens as a modal dialog titled Controls and lists the keys", () => {
   expect(dialog).toHaveAttribute("open");
   expect(screen.getByText("WASD")).toBeInTheDocument();
   expect(screen.getByText("Immediate retry")).toBeInTheDocument();
+  expect(screen.getByText("Challenge page: start the run")).toBeInTheDocument();
+  expect(screen.getByText(/Challenge page: change the difficulty/)).toBeInTheDocument();
 });
 
 test("lists the replay playback shortcuts", () => {
@@ -33,6 +35,7 @@ test("lists the replay playback shortcuts", () => {
   expect(screen.getByText("Space / K")).toBeInTheDocument();
   expect(screen.getByText("Previous / next hit")).toBeInTheDocument();
   expect(screen.getByText("Previous / next frame")).toBeInTheDocument();
+  expect(screen.getByText("Replays page: best runs, saved replays and loading a file")).toBeInTheDocument();
 });
 
 test("lists the camera rotation keys", () => {

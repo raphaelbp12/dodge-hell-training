@@ -374,6 +374,8 @@ export function EncounterScreen({
               {challenge && <GoalCall goal={challenge.goal} underPlate />}
               <small>{challenge ? challenge.entryLine : view.phaseLabel}</small>
               <small>Press Esc to resume</small>
+              {/* Shown only where the rail sits on the left (wide layout); the arrow is drawn in CSS. */}
+              <small className={styles.railHint}>Check the menu on the left</small>
             </div>
           )}
           {replayFile && rulesVersionMismatch && (

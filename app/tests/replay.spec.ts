@@ -50,7 +50,8 @@ test("a loaded replay shows health bars, ends on its own and saves nothing", asy
   // Started from the Replays screen, Stop returns there.
   await page.getByRole("button", { name: "Stop", exact: true }).first().click();
   await expect(page.getByRole("heading", { name: "Replays", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Back", exact: true })).toHaveCount(0);
+  await page.getByRole("navigation", { name: "Pages" }).getByRole("button", { name: "Training", exact: true }).click();
   await expect(page.getByRole("button", { name: "Start", exact: true })).toBeVisible();
 });
 

@@ -774,7 +774,7 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 
 **What.** Four conveniences around Challenge mode: a `?playlist=<id>` link that opens a playlist directly, loading a playlist file at run time, a stored history of runs with their total time, and a panel showing every entry of the playlist and its state during a run.
 
-**Why deferred.** Plan V54 keeps the mode minimal: a header switch and no link (DC-V54-26), playlists bundled with the game (DC-V54-29), one best result per playlist and no run history (DC-V54-20), and one HUD line and a goal block (DC-V54-27, as amended on 2026-12-12).
+**Why deferred.** Plan V54 keeps the mode minimal: a header switch and no link (DC-V54-26; plan V58 replaced the switch with navbar tabs), playlists bundled with the game (DC-V54-29), one best result per playlist and no run history (DC-V54-20), and one HUD line and a goal block (DC-V54-27, as amended on 2026-12-12).
 
 **Blocked on.** The user asking for any of them. A run-time playlist also needs a decision on how it stays clear of the out-of-scope tuning UI, and a run history needs a decision on what a run records.
 
