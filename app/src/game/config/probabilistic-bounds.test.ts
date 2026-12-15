@@ -97,11 +97,13 @@ describe("existing encounter bounds", () => {
     // (the Patience turret and Shade) changes it; the 2026-12-10 Patience range of 36 tiles lowered it. No existing encounter's data or behaviour changed.
     // Phase 150: the four Celestial projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Phase 151 repair: the prism's wiki ranges (3 s instead of 5 s) lowered its own bound from 312 to 192, and so every figure below.
-    loom: [68610, 3979380],
-    miasma: [178408, 10347664],
-    patience: [417360, 24206880],
-    "killer-bee-queen": [11310, 655980],
-    celestial: [118488, 6872304],
+    // Phase 165: the eight Orrery archetypes and five projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
+    loom: [70750, 4103500],
+    miasma: [183972, 10670376],
+    patience: [430200, 24951600],
+    "killer-bee-queen": [12594, 730452],
+    celestial: [122340, 7095720],
+    orrery: [156192, 9059136],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

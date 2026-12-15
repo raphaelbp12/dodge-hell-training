@@ -37,6 +37,7 @@ const PROJECTILE_IDS = new Set(Object.keys(AUTHORED_PROJECTILES));
 const MIASMA_CAP = AUTHORED_ENCOUNTER_DATA.encounters["miasma"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 const PATIENCE_CAP = AUTHORED_ENCOUNTER_DATA.encounters["patience"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 const CELESTIAL_CAP = AUTHORED_ENCOUNTER_DATA.encounters["celestial"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
+const ORRERY_CAP = AUTHORED_ENCOUNTER_DATA.encounters["orrery"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 const MAX_MINIONS = AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 
 const ENEMY_FILES: Record<string, unknown> = Object.fromEntries(
@@ -47,7 +48,7 @@ const ENEMY_FILES: Record<string, unknown> = Object.fromEntries(
 
 /** The encounter family an archetype id belongs to; each family loads under its own minion cap. */
 const familyOf = (id: string): string =>
-  ["miasma-", "patience-", "celestial-"].find((prefix) => id.startsWith(prefix)) ?? "";
+  ["miasma-", "patience-", "celestial-", "orrery-"].find((prefix) => id.startsWith(prefix)) ?? "";
 
 type Claim = Readonly<{
   pattern: RegExp;
@@ -92,7 +93,7 @@ const CLAIMS: readonly Claim[] = [
       const id = /\/([a-z0-9-]+)\.json$/.exec(path)?.[1] ?? "";
       // Each encounter's monsters load under that encounter's own minion cap.
       const family = familyOf(id);
-      const cap = family === "miasma-" ? MIASMA_CAP : family === "patience-" ? PATIENCE_CAP : family === "celestial-" ? CELESTIAL_CAP : MAX_MINIONS;
+      const cap = family === "miasma-" ? MIASMA_CAP : family === "patience-" ? PATIENCE_CAP : family === "celestial-" ? CELESTIAL_CAP : family === "orrery-" ? ORRERY_CAP : MAX_MINIONS;
       const group = Object.fromEntries(
         Object.entries(ENEMY_FILES).filter(
           ([key]) => familyOf(key) === family,

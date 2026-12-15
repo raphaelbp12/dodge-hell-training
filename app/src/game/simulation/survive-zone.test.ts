@@ -48,8 +48,16 @@ test("an encounter without a zone adds one tick per step and clears as before", 
   expect(state.elapsedSeconds).toBe(GOAL_STEPS * STEP);
 });
 
-test("every shipped encounter starts with no zone", () => {
-  for (const config of Object.values(ENCOUNTER_CONFIGS)) expect(config.surviveZone).toBeUndefined();
+test("only Orrery ships a zone, and it is the Lamp's", () => {
+  for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
+    if (id !== "orrery") expect(config.surviveZone).toBeUndefined();
+  expect(ENCOUNTER_CONFIGS["orrery"].surviveZone).toEqual({
+    archetype: "orrery-lamp",
+    radiusTiles: 2.5,
+    chargeSeconds: 2,
+    maxChargeSeconds: 3,
+    clockMultiplier: 2,
+  });
 });
 
 test("charge rises inside, falls outside by one step per step, and stays clamped", () => {

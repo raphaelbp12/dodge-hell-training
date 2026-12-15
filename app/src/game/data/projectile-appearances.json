@@ -17,6 +17,26 @@
       "heightPixels": 3,
       "rows": ["AAAAAAAAA", "ABBBBBBBA", "AAAAAAAAA"]
     },
+    "orrery-cage": {
+      "widthPixels": 6,
+      "heightPixels": 3,
+      "rows": [".AAAA.", "ABBBBA", ".AAAA."]
+    },
+    "orrery-spark": {
+      "widthPixels": 5,
+      "heightPixels": 5,
+      "rows": ["..A..", ".ABA.", "ABCBA", ".ABA.", "..A.."]
+    },
+    "orrery-comet": {
+      "widthPixels": 6,
+      "heightPixels": 5,
+      "rows": ["...BB.", "AABCCB", "ABCDDC", "AABCCB", "...BB."]
+    },
+    "orrery-meteor": {
+      "widthPixels": 6,
+      "heightPixels": 3,
+      "rows": ["AABBC.", "ABCCDC", "AABBC."]
+    },
     "stinger-small": {
       "widthPixels": 7,
       "heightPixels": 1,
@@ -452,6 +472,31 @@
       "pixelsPerTile": 14.4,
       "palette": { "A": "#EB0000", "B": "#FF830F", "C": "#FFEA8A" },
       "source": "docs/celestial-encounter.md v1 section 6, RealmEye Oryx the Mad God 3 table (O3 Red Big Blast), native pixels transcribed; no image file shipped"
+    },
+    "orrery-cage-inner": {
+      "template": "orrery-cage",
+      "palette": { "A": "#8A6A2F", "B": "#F3DFA2" },
+      "source": "trainer-authored, plan V59"
+    },
+    "orrery-cage-outer": {
+      "template": "orrery-cage",
+      "palette": { "A": "#4E6FB8", "B": "#CFE3FF" },
+      "source": "trainer-authored, plan V59"
+    },
+    "orrery-spark": {
+      "template": "orrery-spark",
+      "palette": { "A": "#B08D4A", "B": "#F3DFA2", "C": "#FFFFFF" },
+      "source": "trainer-authored, plan V59"
+    },
+    "orrery-comet": {
+      "template": "orrery-comet",
+      "palette": { "A": "#27408B", "B": "#5B8DEF", "C": "#CFE3FF", "D": "#FFFFFF" },
+      "source": "trainer-authored, plan V59"
+    },
+    "orrery-meteor": {
+      "template": "orrery-meteor",
+      "palette": { "A": "#3B2A7A", "B": "#8E7BFF", "C": "#D9D0FF", "D": "#FFFFFF" },
+      "source": "trainer-authored, plan V59"
     }
   }
 }

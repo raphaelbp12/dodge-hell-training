@@ -1,0 +1,308 @@
+{
+  "comment": "Plan V59 Value Sheet: the Sun, an unkillable core with no health block at the arena centre. On entry it spawns the Lamp, the Wanderer, 6 inner and 6 outer cage posts, 12 rim posts and the sky at exact offsets (the core is at the origin, so an offset is an arena position). Offsets are rounded to four decimals from the sheet's radii and bearings; a heading is a bearing plus or minus 90 (cage) or plus 180 (rim), 0 east and 90 south. Its pinwheel is three clockwise arms firing bursts of four shots.",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 2,
+    "heightTiles": 2
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "sole",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "pinwheel",
+          "projectile": "orrery-spark",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 3,
+            "emitterRadiusTiles": 1,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 40
+          },
+          "cadence": {
+            "shotsPerBurst": 4,
+            "shotIntervalSeconds": 0.2,
+            "cooldownAfterLastShotSeconds": 0.6,
+            "initialDelaySeconds": 1.5
+          }
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "orrery-lamp",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 4
+                },
+                "headingDegrees": 0
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "orrery-wanderer",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": -7
+                },
+                "headingDegrees": 0
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "orrery-cage-post-inner",
+          "count": 6,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 9.75,
+                  "y": 0
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 4.875,
+                  "y": 8.4437
+                },
+                "headingDegrees": 150
+              },
+              {
+                "offsetTiles": {
+                  "x": -4.875,
+                  "y": 8.4437
+                },
+                "headingDegrees": -150
+              },
+              {
+                "offsetTiles": {
+                  "x": -9.75,
+                  "y": 0
+                },
+                "headingDegrees": -90
+              },
+              {
+                "offsetTiles": {
+                  "x": -4.875,
+                  "y": -8.4437
+                },
+                "headingDegrees": -30
+              },
+              {
+                "offsetTiles": {
+                  "x": 4.875,
+                  "y": -8.4437
+                },
+                "headingDegrees": 30
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "orrery-cage-post-outer",
+          "count": 6,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 9.3098,
+                  "y": 5.375
+                },
+                "headingDegrees": -60
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 10.75
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -9.3098,
+                  "y": 5.375
+                },
+                "headingDegrees": 60
+              },
+              {
+                "offsetTiles": {
+                  "x": -9.3098,
+                  "y": -5.375
+                },
+                "headingDegrees": 120
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": -10.75
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 9.3098,
+                  "y": -5.375
+                },
+                "headingDegrees": -120
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "orrery-rim-post",
+          "count": 12,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 11.2,
+                  "y": 0
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 9.6995,
+                  "y": 5.6
+                },
+                "headingDegrees": -150
+              },
+              {
+                "offsetTiles": {
+                  "x": 5.6,
+                  "y": 9.6995
+                },
+                "headingDegrees": -120
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 11.2
+                },
+                "headingDegrees": -90
+              },
+              {
+                "offsetTiles": {
+                  "x": -5.6,
+                  "y": 9.6995
+                },
+                "headingDegrees": -60
+              },
+              {
+                "offsetTiles": {
+                  "x": -9.6995,
+                  "y": 5.6
+                },
+                "headingDegrees": -30
+              },
+              {
+                "offsetTiles": {
+                  "x": -11.2,
+                  "y": 0
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -9.6995,
+                  "y": -5.6
+                },
+                "headingDegrees": 30
+              },
+              {
+                "offsetTiles": {
+                  "x": -5.6,
+                  "y": -9.6995
+                },
+                "headingDegrees": 60
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": -11.2
+                },
+                "headingDegrees": 90
+              },
+              {
+                "offsetTiles": {
+                  "x": 5.6,
+                  "y": -9.6995
+                },
+                "headingDegrees": 120
+              },
+              {
+                "offsetTiles": {
+                  "x": 9.6995,
+                  "y": -5.6
+                },
+                "headingDegrees": 150
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "orrery-sky",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                },
+                "headingDegrees": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

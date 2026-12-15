@@ -3,7 +3,7 @@ import { DIFFICULTY_IDS } from "./difficulties";
 import { ENCOUNTER_CONFIGS, encounterConfigOf } from "./encounter/authored";
 import { PLAYLISTS, loadPlaylists, orderPlaylists, playlistOf, validatePlaylist } from "./playlists";
 
-const ENTRY_ORDER = ["crystal-worm", "loom", "killer-bee-queen", "miasma", "patience", "celestial"];
+const ENTRY_ORDER = ["crystal-worm", "loom", "killer-bee-queen", "miasma", "patience", "orrery", "celestial"];
 
 const valid = (overrides: Record<string, unknown> = {}): Record<string, unknown> => ({
   id: "easy",
@@ -19,7 +19,7 @@ describe("shipped playlists", () => {
     expect(PLAYLISTS.map((playlist) => playlist.displayName)).toEqual(["Easy", "Normal", "Hard"]);
   });
 
-  test.each(DIFFICULTY_IDS)("%s lists the six entries in order at its own difficulty", (id) => {
+  test.each(DIFFICULTY_IDS)("%s lists the seven entries in order at its own difficulty", (id) => {
     const playlist = playlistOf(id);
     expect(playlist.entries.map((entry) => entry.encounterId)).toEqual(ENTRY_ORDER);
     expect(playlist.entries.every((entry) => entry.difficulty === id)).toBe(true);
@@ -27,6 +27,7 @@ describe("shipped playlists", () => {
       undefined,
       undefined,
       [2],
+      undefined,
       undefined,
       undefined,
       undefined,

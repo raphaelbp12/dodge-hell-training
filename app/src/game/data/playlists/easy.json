@@ -7,6 +7,7 @@
     { "encounterId": "killer-bee-queen", "difficulty": "easy", "drillPhaseIndices": [2] },
     { "encounterId": "miasma", "difficulty": "easy" },
     { "encounterId": "patience", "difficulty": "easy" },
+    { "encounterId": "orrery", "difficulty": "easy" },
     { "encounterId": "celestial", "difficulty": "easy" }
   ]
 }

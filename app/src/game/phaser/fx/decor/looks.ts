@@ -48,6 +48,16 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   // `drawAs` ground marking and hidden spawner: the renderer draws no body.
   "celestial-portal": { kind: "none", accent: c.ink },
   "celestial-spawner": { kind: "none", accent: c.ink },
+  // Plan V59: shared generic bodies until phase 166 gives the Sun, Lamp and Wanderer their own drawings.
+  "orrery-core": { kind: "generic", accent: c.gold },
+  "orrery-lamp": { kind: "generic", accent: c.wingYellow },
+  "orrery-wanderer": { kind: "generic", accent: c.wingBlue },
+  // Point-sized posts, a hidden spawner and a ground-hazard star: nothing to dress.
+  "orrery-cage-post-inner": { kind: "none", accent: c.ink },
+  "orrery-cage-post-outer": { kind: "none", accent: c.ink },
+  "orrery-rim-post": { kind: "none", accent: c.ink },
+  "orrery-sky": { kind: "none", accent: c.ink },
+  "orrery-star": { kind: "none", accent: c.ink },
 };
 
 /** A shadow only, so an archetype added later is still grounded. */

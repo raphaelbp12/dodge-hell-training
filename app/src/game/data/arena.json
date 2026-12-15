@@ -41,6 +41,12 @@
       "flatHalfWidthTiles": 18.5,
       "cornerSumTiles": 25,
       "hazards": []
+    },
+    "orrery-circle": {
+      "kind": "circle",
+      "centerTiles": { "x": 0, "y": 0 },
+      "radiusTiles": 11.5,
+      "hazards": []
     }
   }
 }

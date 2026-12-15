@@ -19,6 +19,14 @@ import killerBeeQueenData from "../data/enemies/killer-bee-queen.json";
 import loomCoreData from "../data/enemies/loom-core.json";
 import loomPostData from "../data/enemies/loom-post.json";
 import loomShuttleData from "../data/enemies/loom-shuttle.json";
+import orreryCageInnerData from "../data/enemies/orrery-cage-post-inner.json";
+import orreryCageOuterData from "../data/enemies/orrery-cage-post-outer.json";
+import orreryCoreData from "../data/enemies/orrery-core.json";
+import orreryLampData from "../data/enemies/orrery-lamp.json";
+import orreryRimPostData from "../data/enemies/orrery-rim-post.json";
+import orrerySkyData from "../data/enemies/orrery-sky.json";
+import orreryStarData from "../data/enemies/orrery-star.json";
+import orreryWandererData from "../data/enemies/orrery-wanderer.json";
 import miasmaCubeData from "../data/enemies/miasma-cube.json";
 import miasmaPortalData from "../data/enemies/miasma-portal.json";
 import miasmaRedPortalData from "../data/enemies/miasma-red-portal.json";
@@ -181,6 +189,14 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "celestial-gunner": celestialGunnerData,
   "celestial-spawner": celestialSpawnerData,
   "celestial-portal": celestialPortalData,
+  "orrery-core": orreryCoreData,
+  "orrery-lamp": orreryLampData,
+  "orrery-wanderer": orreryWandererData,
+  "orrery-cage-post-inner": orreryCageInnerData,
+  "orrery-cage-post-outer": orreryCageOuterData,
+  "orrery-rim-post": orreryRimPostData,
+  "orrery-sky": orrerySkyData,
+  "orrery-star": orreryStarData,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(

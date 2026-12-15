@@ -13,7 +13,7 @@ const shapes: ArenaShape[] = [
   { kind: "square", centerTiles: c, halfWidthTiles: 12 },
   { kind: "octagon", centerTiles: c, flatHalfWidthTiles: 12, cornerSumTiles: 18 },
 ];
-const ids = ["killer-bee-queen", "crystal-worm-child-head", "loom-core", "miasma-cube", "patience-king", "celestial-prism"];
+const ids = ["killer-bee-queen", "crystal-worm-child-head", "loom-core", "miasma-cube", "patience-king", "celestial-prism", "orrery-core"];
 
 describe("backdrop layout", () => {
   it("seeds deterministically", () => {
@@ -22,7 +22,8 @@ describe("backdrop layout", () => {
     expect([a(), a(), a()]).toEqual([b(), b(), b()]);
   });
   it("maps ids to themes with a neutral default", () => {
-    expect(ids.map(themeFor)).toEqual(["hive", "crystal", "loom", "miasma", "patience", "celestial"]);
+    expect(ids.map(themeFor)).toEqual(["hive", "crystal", "loom", "miasma", "patience", "celestial", "patience"]);
+    // Orrery has no theme of its own until phase 166, so it gets the neutral default.
     expect(themeFor("nope")).toBe("patience");
   });
   it("uses no reserved colour", () => {

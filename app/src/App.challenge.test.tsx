@@ -115,7 +115,7 @@ test("Start run plays the selected difficulty; quitting returns to the landing w
   await user.click(screen.getByRole("button", { name: "Start run" }));
   expect(adapter.created).toBe(1);
   act(() => adapter.publish!(encounterView({ status: "running" })));
-  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 1 of 6, Hard");
+  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 1 of 7, Hard");
   // A run takes the whole window: the navbar comes back when the run is left.
   expect(screen.queryByRole("navigation", { name: "Pages" })).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Quit run" }));

@@ -1,0 +1,54 @@
+{
+  "comment": "Plan V59 Value Sheet: a hidden, stationary, unkillable, harmless rim post (radius 11.2, heading toward the centre). First decision at 6 s, a decision every 3 s, success chance 0.1, a five-shot 40-degree fan 0.5 s after a success. Body is a tiny 3e-13 rectangle so arena containment keeps the authored position.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "rectangle",
+    "widthTiles": 3e-13,
+    "heightTiles": 3e-13
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "sole",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "meteor-fan",
+          "projectile": "orrery-meteor",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "spread",
+            "shots": 5,
+            "arcDegrees": 40,
+            "aim": "front",
+            "offsetDegrees": 0,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "kind": "probabilistic",
+            "initialDelaySeconds": 6,
+            "attemptEverySeconds": 3,
+            "successChance": 0.1,
+            "shotDelaySeconds": 0.5
+          }
+        }
+      ]
+    }
+  ]
+}
