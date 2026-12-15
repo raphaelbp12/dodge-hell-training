@@ -3,11 +3,6 @@
   width: 100%;
   padding: 8px max(28px, calc((100% - 1100px) / 2)) 40px;
 }
-.top {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
 .top h2 {
   margin: 0;
   font: 700 clamp(36px, 4vw, 52px) / 1 var(--display);

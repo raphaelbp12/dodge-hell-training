@@ -91,7 +91,7 @@ export function ControlsDialog({ onClose }: { onClose: () => void }) {
         <dt>Download replay (.json)</dt>
         <dd>Result screen: save the last attempt's recording as a file</dd>
         <dt>Replays</dt>
-        <dd>Home screen: best runs, saved replays and loading a file</dd>
+        <dd>Replays page: best runs, saved replays and loading a file</dd>
         <dt>Tab / Shift+Tab</dt>
         <dd>Move focus</dd>
         <dt>Enter / Space</dt>

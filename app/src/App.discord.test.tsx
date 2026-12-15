@@ -32,9 +32,11 @@ afterEach(() => {
 });
 
 const DISCORD_NAME = "Join our Discord to report bugs and send suggestions";
+const CARD_TEXT = "Found a bug or have a suggestion? Tell us on Discord.";
 
-test("Home shows the Discord header link and a launched session does not", async () => {
+test("the navbar ends with the Discord link right after Controls, and a launched session has neither", async () => {
   const user = userEvent.setup();
+  window.history.pushState({}, "", "/?encounter=killer-bee-queen");
   render(<App />);
   const header = screen.getByRole("banner");
   const link = within(header).getByRole("link", { name: DISCORD_NAME });
@@ -42,23 +44,18 @@ test("Home shows the Discord header link and a launched session does not", async
   const controls = within(header).getByRole("button", { name: "Controls" });
   expect(link.parentElement).toBe(controls.parentElement);
   expect(controls.nextElementSibling).toBe(link);
+  expect(link.nextElementSibling).toBeNull();
   await user.click(screen.getByRole("button", { name: "Start" }));
   expect(screen.queryByRole("link", { name: DISCORD_NAME })).toBeNull();
 });
 
-test("Home shows the Discord card after the phase selector and a launched session does not", async () => {
+test("the landing shows the Discord card after Start run, and Training shows none", async () => {
   const user = userEvent.setup();
   render(<App />);
-  const card = screen.getByText(
-    "Found a bug or have a suggestion? Tell us on Discord.",
-  );
-  const selector = screen.getByRole("complementary", { name: "Phase selection" });
-  expect(
-    selector.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING,
-  ).toBeTruthy();
-  const start = screen.getByRole("button", { name: "Start" });
-  await user.click(start);
-  expect(
-    screen.queryByText("Found a bug or have a suggestion? Tell us on Discord."),
-  ).toBeNull();
+  const card = screen.getByText(CARD_TEXT);
+  const start = screen.getByRole("button", { name: "Start run" });
+  expect(start.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  await user.click(screen.getByRole("button", { name: "Training" }));
+  expect(screen.getByRole("button", { name: "Start" })).toBeVisible();
+  expect(screen.queryByText(CARD_TEXT)).toBeNull();
 });

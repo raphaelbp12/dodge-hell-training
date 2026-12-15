@@ -9,7 +9,6 @@ import { ladderPhasesOf } from "./ui/phaseLadderModel";
 import { AttemptHistory, type HistorySnapshot } from "./storage/attempts";
 import styles from "./App.module.css";
 import { ZoomPreference } from "./storage/zoom";
-import type { Playlist } from "./game/config/playlists";
 import { ChallengeBestStore } from "./storage/challenge";
 import { ChallengeScreen } from "./ui/ChallengeScreen";
 import { parseDrillFromLocation } from "./game/config/drill";
@@ -27,10 +26,13 @@ import { TitleLogo } from "./ui/home/TitleLogo";
 import { MedalToast } from "./ui/achievements/MedalToast";
 import { useMedals } from "./ui/achievements/useMedals";
 
-const MODES = [
-  { id: "training", label: "Training" },
+type Page = "challenge" | "training" | "replays";
+
+const PAGES: readonly { id: Page; label: string }[] = [
   { id: "challenge", label: "Challenge" },
-] as const;
+  { id: "training", label: "Training" },
+  { id: "replays", label: "Replays" },
+];
 
 /**
  * K14: `?encounter=<id>` links a specific encounter; an unknown id is ignored
@@ -61,19 +63,13 @@ export default function App() {
     [recordMedals],
   );
   const [bests] = useState(() => new ChallengeBestStore(() => window.localStorage));
-  /** React state only: no URL parameter and no stored preference (DC-V54-26). */
-  const [mode, setMode] = useState<"training" | "challenge">("training");
   /** The encounter of the challenge entry being played; null with no run on. */
   const [runEncounterId, setRunEncounterId] = useState<string | null>(null);
-  /** The playlist a Home difficulty button started; the Challenge screen opens with its run on. */
-  const [quickPlaylist, setQuickPlaylist] = useState<Playlist | null>(null);
+  /** A Training fight or a replay is on screen. */
   const [launched, setLaunched] = useState(false);
   /** The file being played back; null for a live attempt (D-46-6). */
   const [replayFile, setReplayFile] = useState<ReplayFile | null>(null);
   const [library] = useState(() => new ReplayLibrary(() => window.indexedDB));
-  const [screen, setScreen] = useState<"home" | "replays">("home");
-  /** True while a replay that was started from the Replays screen is on; Home returns there. */
-  const [fromReplays, setFromReplays] = useState(false);
   /** Changes whenever a replay starts, so a fight already on screen is rebuilt for it. */
   const [replayKey, setReplayKey] = useState(0);
   const [selectedEncounterId, setSelectedEncounterId] = useState(
@@ -89,6 +85,10 @@ export default function App() {
       window.location.search,
     ),
   );
+  /** React state only, no URL (DC-V54-26): an encounter or drill link opens Training, anything else Challenge. */
+  const [page, setPage] = useState<Page>(() =>
+    readEncounterIdFromLocation() !== undefined || drill !== null ? "training" : "challenge",
+  );
   const [previewPhase, setPreviewPhase] = useState<number | null>(null);
   const phases = ladderPhasesOf(selectedConfig);
   const shownPhaseIndex = previewPhase ?? drill?.phaseIndices[0] ?? 0;
@@ -102,11 +102,14 @@ export default function App() {
   );
   const zoomPreference = useRef<number>(zoomStorage.get());
   const overlaysPreference = useRef(true);
+  // A fight takes the whole window: no navbar, no page scroll.
+  const inFight = launched || runEncounterId !== null;
+  // Only entering the page or leaving a fight focuses Start: a tab switch must not, or a held Enter starts a run.
   useEffect(() => {
-    if (!launched) startButton.current?.focus();
-  }, [launched]);
+    if (!inFight) startButton.current?.focus();
+  }, [inFight]);
   const rulesVersion = selectedRulesVersion(selectedConfig, drill);
-  // The Mute and Music checkboxes live in the Home header and, once an
+  // The Mute and Music checkboxes live in the navbar and, once an
   // attempt starts, in the session rail; one fragment keeps handlers identical.
   const audioControls = (
     <>
@@ -130,8 +133,8 @@ export default function App() {
       </label>
     </>
   );
+  // The page stays as it is while the replay plays, so Stop returns to Replays or to Training.
   const watch = (file: ReplayFile) => {
-    setFromReplays(screen === "replays");
     setSelectedEncounterId(file.encounterId);
     setDrill(null);
     setPreviewPhase(null);
@@ -139,9 +142,6 @@ export default function App() {
     setReplayKey((key) => key + 1);
     setLaunched(true);
   };
-  const training = mode === "training";
-  // A fight takes the whole window in either mode: no page header, no page scroll.
-  const inFight = training ? launched : runEncounterId !== null;
   return (
     <main
       className={`${styles.shell} ${inFight ? styles.session : ""}`}
@@ -150,25 +150,25 @@ export default function App() {
       {!inFight && (
         <header className={styles.header}>
           <TitleLogo />
+          <nav className={styles.pages} aria-label="Pages">
+            {PAGES.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                data-page={id}
+                aria-current={page === id ? "page" : undefined}
+                onClick={() => setPage(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
           <div className={styles.headerTools}>
-            <div role="group" aria-label="Mode">
-              {MODES.map(({ id, label }) => (
-                <button
-                  key={id}
-                  type="button"
-                  data-mode={id}
-                  aria-pressed={mode === id}
-                  onClick={() => setMode(id)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            {audioControls}
             <button type="button" onClick={() => setHomeControlsOpen(true)}>
               Controls
             </button>
             <DiscordLink />
-            {audioControls}
           </div>
         </header>
       )}
@@ -178,26 +178,7 @@ export default function App() {
       <p className={styles.keyboardNotice}>Desktop keyboard required</p>
       <div className={styles.debugLayout}>
         <div className={styles.mainContent}>
-          {!training ? (
-            <ChallengeScreen
-              zoomPreference={zoomPreference}
-              overlaysPreference={overlaysPreference}
-              zoomStorage={zoomStorage}
-              muted={muted}
-              music={music}
-              history={history}
-              historySnapshot={historySnapshot}
-              onHistoryChange={onHistoryChange}
-              bests={bests}
-              sessionTools={audioControls}
-              initialPlaylist={quickPlaylist}
-              onRunChange={(id) => {
-                setRunEncounterId(id);
-                // Once that run is left, coming back to Challenge shows the list again.
-                if (id === null) setQuickPlaylist(null);
-              }}
-            />
-          ) : launched ? (
+          {launched ? (
             <EncounterScreen
               key={replayKey}
               library={library}
@@ -213,8 +194,6 @@ export default function App() {
                 setLaunched(false);
                 setReplayFile(null);
                 setDrill(null);
-                setScreen(fromReplays ? "replays" : "home");
-                setFromReplays(false);
               }}
               history={history}
               historySnapshot={historySnapshot}
@@ -226,44 +205,47 @@ export default function App() {
               onDrillChange={setDrill}
               sessionTools={audioControls}
             />
-          ) : screen === "replays" ? (
-            <ReplaysScreen
-              library={library}
-              onWatch={watch}
-              onBack={() => setScreen("home")}
+          ) : page === "challenge" ? (
+            <ChallengeScreen
+              zoomPreference={zoomPreference}
+              overlaysPreference={overlaysPreference}
+              zoomStorage={zoomStorage}
+              muted={muted}
+              music={music}
+              history={history}
+              historySnapshot={historySnapshot}
+              onHistoryChange={onHistoryChange}
+              bests={bests}
+              sessionTools={audioControls}
+              startButton={startButton}
+              onRunChange={setRunEncounterId}
             />
+          ) : page === "replays" ? (
+            <ReplaysScreen library={library} onWatch={watch} />
           ) : (
-            <>
-              <HomeScreen
-                encounterId={selectedEncounterId}
-                displayName={selectedEncounter.displayName}
-                config={selectedConfig}
-                phases={phases}
-                shownPhaseIndex={shownPhaseIndex}
-                drill={drill}
-                historySnapshot={historySnapshot}
-                earnedMedals={medals.earned}
-                rulesVersion={rulesVersion}
-                startButton={startButton}
-                onSelectEncounter={(id) => {
-                  setSelectedEncounterId(id);
-                  setDrill(null);
-                  setPreviewPhase(null);
-                }}
-                onDrillChange={setDrill}
-                onPreviewPhase={setPreviewPhase}
-                onStart={() => {
-                  setLaunched(true);
-                  setPreviewPhase(null);
-                }}
-                onOpenReplays={() => setScreen("replays")}
-                onStartChallenge={(playlist) => {
-                  setQuickPlaylist(playlist);
-                  setRunEncounterId(playlist.entries[0].encounterId);
-                  setMode("challenge");
-                }}
-              />
-            </>
+            <HomeScreen
+              encounterId={selectedEncounterId}
+              displayName={selectedEncounter.displayName}
+              config={selectedConfig}
+              phases={phases}
+              shownPhaseIndex={shownPhaseIndex}
+              drill={drill}
+              historySnapshot={historySnapshot}
+              earnedMedals={medals.earned}
+              rulesVersion={rulesVersion}
+              startButton={startButton}
+              onSelectEncounter={(id) => {
+                setSelectedEncounterId(id);
+                setDrill(null);
+                setPreviewPhase(null);
+              }}
+              onDrillChange={setDrill}
+              onPreviewPhase={setPreviewPhase}
+              onStart={() => {
+                setLaunched(true);
+                setPreviewPhase(null);
+              }}
+            />
           )}
         </div>
       </div>

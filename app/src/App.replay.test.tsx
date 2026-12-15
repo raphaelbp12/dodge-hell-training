@@ -7,23 +7,27 @@ import { DEBUG_TUNABLE_ENCOUNTER_ID, encounterConfigOf } from "./game/config/enc
 import type { AttemptResult } from "./game/session/session";
 import { HISTORY_STORAGE_KEY } from "./storage/attempts";
 import { UNAVAILABLE_WARNING } from "./storage/replays";
+import type { ReplayFile } from "./game/replay/replay";
+import { encounterView } from "./test/encounter-view";
 
 const adapter = vi.hoisted(() => ({
   active: 0,
   created: 0,
   replay: undefined as unknown,
-  onResult: null as null | ((result: AttemptResult) => void),
+  publish: null as null | ((view: EncounterView) => void),
+  onResult: null as null | ((result: AttemptResult, recording?: ReplayFile) => void),
 }));
 
 vi.mock("./game/phaser/encounter", () => ({
   createEncounter: (
     host: HTMLElement,
-    _publish: (view: EncounterView) => void,
-    options: { replay?: unknown; onResult?: (result: AttemptResult) => void },
+    publish: (view: EncounterView) => void,
+    options: { replay?: unknown; onResult?: (result: AttemptResult, recording?: ReplayFile) => void },
   ) => {
     adapter.created++;
     adapter.active++;
     adapter.replay = options.replay;
+    adapter.publish = publish;
     adapter.onResult = options.onResult ?? null;
     const canvas = document.createElement("canvas");
     host.append(canvas);
@@ -70,7 +74,7 @@ const replayJson = (overrides: Record<string, unknown> = {}) =>
     ...overrides,
   });
 
-/** Opens the Replays screen from Home and loads a file, then watches it when it is valid. */
+/** Opens the Replays page from the navbar and loads a file, then watches it when it is valid. */
 const pickReplay = async (content: string, watch = true) => {
   const user = userEvent.setup();
   await user.click(screen.getByRole("button", { name: "Replays" }));
@@ -145,16 +149,39 @@ test("Stop returns to the Replays screen it was started from", async () => {
   await user.click(await screen.findByRole("button", { name: "Stop" }));
   expect(adapter.active).toBe(0);
   expect(screen.getByRole("heading", { name: "Replays", level: 2 })).toBeVisible();
-  await user.click(screen.getByRole("button", { name: "Back" }));
+  expect(screen.getByRole("button", { name: "Replays" })).toHaveAttribute("aria-current", "page");
+  expect(screen.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Training" }));
   expect(screen.getByRole("button", { name: "Start" })).toBeVisible();
 });
 
-test("without IndexedDB the Replays screen warns and Home still works", async () => {
+test("a replay watched from a Training result returns to Training when stopped", async () => {
+  window.history.pushState({}, "", "/?encounter=crystal-worm");
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole("button", { name: "Start" }));
+  const recording = JSON.parse(replayJson()) as ReplayFile;
+  const result = {
+    attemptId: 1,
+    rulesVersion: recording.rulesVersion,
+    elapsedSeconds: 3,
+    hitsTaken: 1,
+    outcome: "death",
+  } as const;
+  act(() => adapter.onResult!(result, recording));
+  act(() => adapter.publish!(encounterView({ status: "ended", result })));
+  await user.click(screen.getByRole("button", { name: "Watch replay" }));
+  await user.click(await screen.findByRole("button", { name: "Stop" }));
+  expect(screen.getByRole("button", { name: "Training" })).toHaveAttribute("aria-current", "page");
+  expect(screen.getByRole("button", { name: "Start" })).toBeVisible();
+});
+
+test("without IndexedDB the Replays screen warns and Training still works", async () => {
   const user = userEvent.setup();
   render(<App />);
   await user.click(screen.getByRole("button", { name: "Replays" }));
   expect(await screen.findByText(UNAVAILABLE_WARNING)).toHaveAttribute("role", "status");
-  await user.click(screen.getByRole("button", { name: "Back" }));
+  await user.click(screen.getByRole("button", { name: "Training" }));
   await user.click(screen.getByRole("button", { name: "Start" }));
   expect(adapter.active).toBe(1);
 });

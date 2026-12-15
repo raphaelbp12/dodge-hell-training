@@ -9,9 +9,10 @@ import {
   finishCountdown,
   inspect,
   installControlledClock,
+  openChallenge,
   seededUrl,
+  startRun,
   stepUntil,
-  trackGames,
   WORM_RULES_VERSION,
 } from "./helpers.ts";
 
@@ -33,14 +34,11 @@ async function bestKey(page: Page) {
   );
 }
 
-async function openChallenge(page: Page) {
-  await page.goto(seededUrl());
-  await trackGames(page);
-  await page.getByRole("button", { name: "Challenge", exact: true }).click();
-}
+const nav = (page: Page, name: string) =>
+  page.getByRole("navigation", { name: "Pages" }).getByRole("button", { name, exact: true });
 
 async function startPlaylist(page: Page, playlist: PlaylistFile) {
-  await page.getByRole("region", { name: playlist.displayName, exact: true }).getByRole("button", { name: "Start" }).click();
+  await startRun(page, playlist.displayName);
   await finishCountdown(page, false);
 }
 
@@ -53,10 +51,12 @@ async function stepToResult(page: Page, maxFrames: number, frameMilliseconds: nu
 
 test.beforeEach(async ({ page }) => installControlledClock(page));
 
-test("the header switch opens the Challenge screen with every playlist and its entries", async ({ page }) => {
+test("the landing page opens on Challenge and shows each playlist's entries when selected", async ({ page }) => {
   await openChallenge(page);
-  await expect(page.getByRole("button", { name: "Challenge", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(nav(page, "Challenge")).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("radio", { name: "Easy", exact: true })).toBeChecked();
   for (const playlist of playlists) {
+    await page.getByRole("radio", { name: playlist.displayName, exact: true }).check();
     const card = page.getByRole("region", { name: playlist.displayName, exact: true });
     // A card holds two lists: what its difficulty changes, and its fights.
     const fights = card.getByRole("list", { name: "Fights" }).getByRole("listitem");
@@ -70,7 +70,38 @@ test("the header switch opens the Challenge screen with every playlist and its e
     await expect(card.getByRole("list", { name: "What this difficulty changes" }).getByRole("listitem")).not.toHaveCount(0);
   }
   expect(playlists.map((playlist) => playlist.displayName)).toEqual(["Easy", "Normal", "Hard"]);
-  await expect(page.getByRole("button", { name: "Replays", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("radio")).toHaveCount(playlists.length);
+});
+
+test("the bare URL opens Challenge with Start run focused, and Enter starts fight 1 of Easy", async ({ page }) => {
+  await openChallenge(page);
+  await expect(page.getByRole("button", { name: "Start run", exact: true })).toBeFocused();
+  // Exactly one live preview on the landing, none during a run.
+  await expect(page.locator("[data-phase-preview]")).toHaveCount(1);
+  await page.keyboard.press("Enter");
+  await finishCountdown(page, false);
+  await expect(page.getByLabel("Challenge entry")).toHaveText(entryLine(0, easy));
+  await expect(page.locator("[data-phase-preview]")).toHaveCount(0);
+});
+
+test("the navbar reaches Training and Replays and back to Challenge", async ({ page }) => {
+  await openChallenge(page);
+  await nav(page, "Training").click();
+  await expect(nav(page, "Training")).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("button", { name: "Start", exact: true })).toBeVisible();
+  await nav(page, "Replays").click();
+  await expect(page.getByRole("heading", { name: "Replays", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Back", exact: true })).toHaveCount(0);
+  await nav(page, "Challenge").click();
+  await expect(nav(page, "Challenge")).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("button", { name: "Start run", exact: true })).toBeVisible();
+});
+
+test("an encounter parameter opens Training with Start focused", async ({ page }) => {
+  await page.goto(seededUrl());
+  await expect(nav(page, "Training")).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("button", { name: "Start", exact: true })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Start run", exact: true })).toHaveCount(0);
 });
 
 test("a cleared entry offers Next and the next entry starts with full health", async ({ page }) => {
@@ -88,7 +119,7 @@ test("a cleared entry offers Next and the next entry starts with full health", a
   await expect(page.getByRole("region", { name: "Attempt history" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Phases", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Debug", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Replays", exact: true })).toHaveCount(0);
+  await expect(nav(page, "Replays")).toHaveCount(0);
   const fullHealth = (await inspect(page)).player.healthHp;
   await enableGodMode(page);
   // 30 s survive time / 1 s steps = 30 frames; the bound is five times that.
@@ -127,35 +158,35 @@ test("a death ends the run, offers only a new run, and the best result survives 
 
   // Leaving the new run abandons it; the playlist screen already shows the failed run's best result.
   // A run hides the page header, so it is left from its own menu.
-  await expect(page.getByRole("button", { name: "Training", exact: true })).toHaveCount(0);
+  await expect(nav(page, "Training")).toHaveCount(0);
   await page.getByRole("button", { name: "Quit run", exact: true }).click();
   await expect(page.getByRole("region", { name: easy.displayName, exact: true })).toContainText(
     `Best run: 1 of ${easy.entries.length} fights`,
   );
-  await page.getByRole("button", { name: "Training", exact: true }).click();
-  await page.getByRole("button", { name: "Challenge", exact: true }).click();
-  await page.getByRole("region", { name: easy.displayName, exact: true }).getByRole("button", { name: "Start", exact: true }).click();
+  await nav(page, "Training").click();
+  await nav(page, "Challenge").click();
+  await startRun(page, easy.displayName);
   await finishCountdown(page, false);
   await expect(page.getByLabel("Challenge entry")).toHaveText(entryLine(0, easy));
 
-  // Reloading during a run abandons it and opens Training.
+  // Reloading during a run abandons it and reopens the landing page (the URL has no encounter).
   await page.reload();
-  await expect(page.getByRole("button", { name: "Training", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(nav(page, "Challenge")).toHaveAttribute("aria-current", "page");
   await expect(page.getByLabel("Challenge entry")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Start", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start run", exact: true })).toBeVisible();
 
   // The failed run cleared one entry; the playlist screen shows it, and it is stored.
   const key = await bestKey(page);
   expect(await page.evaluate((storageKey) => localStorage.getItem(storageKey), key)).not.toBeNull();
-  await page.getByRole("button", { name: "Challenge", exact: true }).click();
+  await nav(page, "Challenge").click();
   const card = page.getByRole("region", { name: easy.displayName, exact: true });
   await expect(card).toContainText(`Best run: 1 of ${easy.entries.length} fights`);
 });
 
 test("Training keeps its controls and starts its default encounter", async ({ page }) => {
   await page.goto(seededUrl());
-  await expect(page.getByRole("button", { name: "Training", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("button", { name: "Replays", exact: true })).toBeVisible();
+  await expect(nav(page, "Training")).toHaveAttribute("aria-current", "page");
+  await expect(nav(page, "Replays")).toBeVisible();
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await finishCountdown(page, false);
   await expect(page.getByRole("button", { name: "Phases", exact: true })).toBeVisible();

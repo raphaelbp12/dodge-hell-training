@@ -1,10 +1,13 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { createRef } from "react";
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import { resolveChallengeEntry } from "../game/config/challenge-entry";
+import { encounterConfigOf } from "../game/config/encounter";
 import { ENCOUNTER_CONFIG } from "../game/config/encounter/build";
 import { PLAYLISTS } from "../game/config/playlists";
 import { createEncounter, type EncounterHandle, type EncounterView } from "../game/phaser/encounter";
+import { createPhasePreview } from "../game/phaser/phase-preview";
 import { AttemptHistory, HISTORY_STORAGE_KEY } from "../storage/attempts";
 import { ChallengeBestStore, CHALLENGE_STORAGE_KEY } from "../storage/challenge";
 import { encounterView } from "../test/encounter-view";
@@ -14,6 +17,8 @@ import { selectedRulesVersion } from "./historyModel";
 
 // There is no prop seam for the Phaser runtime, so the module that creates it is faked.
 vi.mock("../game/phaser/encounter", () => ({ createEncounter: vi.fn() }));
+// The landing's live preview loads Phaser when motion is allowed.
+vi.mock("../game/phaser/phase-preview", () => ({ createPhasePreview: vi.fn() }));
 
 type Options = NonNullable<Parameters<typeof createEncounter>[2]>;
 type Props = Parameters<typeof ChallengeScreen>[0];
@@ -78,6 +83,7 @@ function mount(overrides: Partial<Props> = {}) {
     onHistoryChange: vi.fn(),
     bests: new ChallengeBestStore(adapter),
     sessionTools: <span>tools</span>,
+    startButton: createRef(),
     ...overrides,
   };
   return { props, ...render(<ChallengeScreen {...props} />) };
@@ -85,8 +91,13 @@ function mount(overrides: Partial<Props> = {}) {
 
 const playlist = (id: string) => PLAYLISTS.find((entry) => entry.id === id)!;
 const entryOf = (id: string, index: number) => resolveChallengeEntry(playlist(id).entries[index]);
-const startOf = (name: string) => within(screen.getByRole("region", { name })).getByRole("button", { name: "Start" });
-const survivedView = (extra: Partial<EncounterView> = {}) =>
+/** Selects a difficulty and starts its run, as a player does on the landing. */
+const startRunOf = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
+  await user.click(screen.getByRole("radio", { name }));
+  await user.click(screen.getByRole("button", { name: "Start run" }));
+};
+const storeBests = (playlists: Record<string, { entriesCleared: number; completed: boolean }>) =>
+  storage.set(CHALLENGE_STORAGE_KEY, JSON.stringify({ schemaVersion: 1, playlists }));const survivedView = (extra: Partial<EncounterView> = {}) =>
   encounterView({ status: "running", elapsedSeconds: 10, ...extra });
 const finish = (outcome: "cleared" | "death", rulesVersion = "x") =>
   act(() =>
@@ -98,10 +109,19 @@ const endedView = (outcome: "cleared" | "death") =>
     result: { attemptId: 1, rulesVersion: "x", elapsedSeconds: 12, hitsTaken: 1, outcome },
   });
 
-test("lists the three playlists, each fight with its goal and the drilled phase label", () => {
+test("a first-time player gets Easy, with a 0 of 6 best and nothing started", () => {
   mount();
-  const regions = screen.getAllByRole("region").map((region) => region.getAttribute("aria-label"));
-  expect(regions).toEqual(["Easy", "Normal", "Hard"]);
+  const radios = within(screen.getByRole("group", { name: "Difficulty" })).getAllByRole("radio");
+  expect(radios.map((radio) => radio.closest("label")!.textContent)).toEqual(["Easy", "Normal", "Hard"]);
+  expect(screen.getByRole("radio", { name: "Easy" })).toBeChecked();
+  expect(within(screen.getByRole("region", { name: "Easy" })).getByText("Best run: 0 of 6 fights")).toBeVisible();
+  expect(createEncounter).not.toHaveBeenCalled();
+});
+
+test("the selected difficulty lists each fight with its goal and the drilled phase label", async () => {
+  const user = userEvent.setup();
+  mount();
+  await user.click(screen.getByRole("radio", { name: "Hard" }));
   const hard = screen.getByRole("region", { name: "Hard" });
   const items = within(within(hard).getByRole("list", { name: "Fights" })).getAllByRole("listitem");
   expect(items).toHaveLength(6);
@@ -118,45 +138,103 @@ test("lists the three playlists, each fight with its goal and the drilled phase 
   expect(createEncounter).not.toHaveBeenCalled();
 });
 
-test("each card says what its difficulty changes, in the same rows", () => {
+test("selecting a difficulty only selects: its region, changes and best follow", async () => {
+  const user = userEvent.setup();
+  storeBests({ normal: { entriesCleared: 4, completed: false } });
   mount();
-  for (const id of ["easy", "normal", "hard"]) {
-    const card = screen.getByRole("region", { name: playlist(id).displayName });
-    const rows = within(within(card).getByRole("list", { name: "What this difficulty changes" })).getAllByRole("listitem");
+  for (const id of ["hard", "normal", "easy"]) {
+    await user.click(screen.getByRole("radio", { name: playlist(id).displayName }));
+    // One region, named for the selected difficulty only.
+    expect(PLAYLISTS.filter(({ displayName }) => screen.queryByRole("region", { name: displayName }))).toEqual([
+      playlist(id),
+    ]);
+    const region = screen.getByRole("region", { name: playlist(id).displayName });
+    const rows = within(within(region).getByRole("list", { name: "What this difficulty changes" })).getAllByRole("listitem");
     expect(rows.map((row) => row.textContent)).toEqual(playlistDifficultyLines(playlist(id)));
     expect(rows).toHaveLength(4);
   }
+  await user.click(screen.getByRole("radio", { name: "Normal" }));
+  expect(within(screen.getByRole("region", { name: "Normal" })).getByText("Best run: 4 of 6 fights")).toBeVisible();
+  expect(createEncounter).not.toHaveBeenCalled();
 });
 
-test("an empty best reads 0 of 6, a stored best and a completion are shown", () => {
-  storage.set(
-    CHALLENGE_STORAGE_KEY,
-    JSON.stringify({
-      schemaVersion: 1,
-      playlists: { normal: { entriesCleared: 4, completed: false }, hard: { entriesCleared: 6, completed: true } },
-    }),
-  );
+test("the default difficulty is the first one not completed, or the last when all are", () => {
+  storeBests({ easy: { entriesCleared: 6, completed: true }, normal: { entriesCleared: 4, completed: false } });
+  const first = mount();
+  expect(screen.getByRole("radio", { name: "Normal" })).toBeChecked();
+  first.unmount();
+  storeBests({
+    easy: { entriesCleared: 6, completed: true },
+    normal: { entriesCleared: 6, completed: true },
+    hard: { entriesCleared: 6, completed: true },
+  });
   mount();
-  expect(within(screen.getByRole("region", { name: "Easy" })).getByText("Best run: 0 of 6 fights")).toBeVisible();
-  expect(within(screen.getByRole("region", { name: "Normal" })).getByText("Best run: 4 of 6 fights")).toBeVisible();
+  expect(screen.getByRole("radio", { name: "Hard" })).toBeChecked();
   expect(within(screen.getByRole("region", { name: "Hard" })).getByText("Completed")).toBeVisible();
 });
 
-test("the three Start controls are reachable by keyboard", async () => {
+test("Start run carries the start-button ref and follows the picker in the tab order", async () => {
   const user = userEvent.setup();
-  mount();
+  const startButton = createRef<HTMLButtonElement>();
+  mount({ startButton });
+  expect(startButton.current).toBe(screen.getByRole("button", { name: "Start run" }));
   await user.tab();
-  expect(startOf("Easy")).toHaveFocus();
+  expect(screen.getByRole("radio", { name: "Easy" })).toHaveFocus();
   await user.tab();
-  expect(startOf("Normal")).toHaveFocus();
-  await user.tab();
-  expect(startOf("Hard")).toHaveFocus();
+  expect(screen.getByRole("button", { name: "Start run" })).toHaveFocus();
+});
+
+test("the preview shows O3: Celestial with its fight number, then Shatters: Patience every 25 s", async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  const preview = { destroy: vi.fn(), setPhase: vi.fn() };
+  vi.mocked(createPhasePreview).mockReturnValue(preview as never);
+  try {
+    mount();
+    // The preview loads through a dynamic import; each one is awaited so none outlives the test.
+    await vi.waitFor(() => expect(createPhasePreview).toHaveBeenCalledTimes(1));
+    const fightOf = (id: string) => playlist("easy").entries.findIndex((entry) => entry.encounterId === id) + 1;
+    const captionOf = (id: string) => `Fight ${fightOf(id)} of 6 - ${encounterName(id)}`;
+    const showcased = () =>
+      within(screen.getByRole("list", { name: "Fights" }))
+        .getAllByRole("listitem")
+        .filter((cell) => cell.hasAttribute("data-showcase"));
+    expect(screen.getByText(captionOf("celestial"))).toBeInTheDocument();
+    expect(showcased()).toHaveLength(1);
+    expect(showcased()[0]).toHaveTextContent(encounterName("celestial"));
+    act(() => vi.advanceTimersByTime(25_000));
+    // One preview at a time: the Celestial one is destroyed before the Patience one is made.
+    await vi.waitFor(() => expect(createPhasePreview).toHaveBeenCalledTimes(2));
+    expect(preview.destroy).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(createPhasePreview).mock.calls[1][1]).toBe(encounterConfigOf("patience"));
+    expect(screen.getByText(captionOf("patience"))).toBeInTheDocument();
+    expect(showcased()[0]).toHaveTextContent(encounterName("patience"));
+    expect(document.querySelectorAll("[data-phase-preview]")).toHaveLength(1);
+    act(() => vi.advanceTimersByTime(25_000));
+    await vi.waitFor(() => expect(createPhasePreview).toHaveBeenCalledTimes(3));
+    expect(screen.getByText(captionOf("celestial"))).toBeInTheDocument();
+  } finally {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  }
+});
+
+test("under reduced motion the preview stays on O3: Celestial", () => {
+  vi.useFakeTimers();
+  try {
+    mount();
+    act(() => vi.advanceTimersByTime(60_000));
+    expect(screen.getByText(new RegExp(`- ${encounterName("celestial")}$`))).toBeInTheDocument();
+    expect(screen.queryByText(new RegExp(`- ${encounterName("patience")}$`))).not.toBeInTheDocument();
+  } finally {
+    vi.useRealTimers();
+  }
 });
 
 test("Start plays entry 1 with its challenge identity, no debug settings and no replay", async () => {
   const user = userEvent.setup();
   mount();
-  await user.click(startOf("Normal"));
+  await startRunOf(user, "Normal");
   expect(created).toHaveLength(1);
   const expected = entryOf("normal", 0);
   expect(options.config).toEqual(expected.config);
@@ -169,7 +247,7 @@ test("Start plays entry 1 with its challenge identity, no debug settings and no 
 test("a run hides the phase selector, debug and replay controls and shows the fight line and its goal", async () => {
   const user = userEvent.setup();
   mount();
-  await user.click(startOf("Hard"));
+  await startRunOf(user, "Hard");
   publish(survivedView());
   expect(screen.queryByRole("button", { name: "Phases" })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Debug" })).not.toBeInTheDocument();
@@ -182,7 +260,7 @@ test("a run hides the phase selector, debug and replay controls and shows the fi
 test("the countdown and the pause screen state the goal and how to meet it", async () => {
   const user = userEvent.setup();
   mount();
-  await user.click(startOf("Easy"));
+  await startRunOf(user, "Easy");
   const goal = challengeGoalOf(playlist("easy").entries[0]);
   publish(encounterView({ status: "countdown", countdownRemainingSeconds: 2 }));
   expect(screen.getAllByText(goal.title).length).toBeGreaterThan(1);
@@ -198,7 +276,7 @@ test("the countdown and the pause screen state the goal and how to meet it", asy
 test("the countdown shows only on a survive entry and reads the published elapsed time", async () => {
   const user = userEvent.setup();
   mount();
-  await user.click(startOf("Normal"));
+  await startRunOf(user, "Normal");
   const seconds = entryOf("normal", 0).config.surviveSeconds!;
   publish(survivedView({ elapsedSeconds: 10 }));
   expect(screen.getByLabelText("Time remaining")).toHaveTextContent(`${(seconds - 10).toFixed(1)} s`);
@@ -209,7 +287,7 @@ test("the countdown shows only on a survive entry and reads the published elapse
 test("a defeat entry shows no countdown and drills its phase once", async () => {
   const user = userEvent.setup();
   mount();
-  await user.click(startOf("Hard"));
+  await startRunOf(user, "Hard");
   publish(survivedView());
   finish("cleared");
   publish(endedView("cleared"));
@@ -233,7 +311,7 @@ test("the History panel reads the current entry's challenge identity, on the res
   const identity = entryOf("easy", 0).config.rulesVersion;
   const records = [{ id: "a", rulesVersion: identity, elapsedSeconds: 33.5, hitsTaken: 2, outcome: "death" as const }];
   mount({ historySnapshot: { records, warning: null } });
-  await user.click(startOf("Easy"));
+  await startRunOf(user, "Easy");
   publish(survivedView());
   // Nothing sits under the playfield during a fight: the fight keeps the window.
   expect(screen.queryByRole("region", { name: "Attempt history" })).not.toBeInTheDocument();
@@ -245,7 +323,7 @@ test("the History panel reads the current entry's challenge identity, on the res
 test("a baseline attempt is never written to the baseline history identity", async () => {
   const user = userEvent.setup();
   mount();
-  await user.click(startOf("Easy"));
+  await startRunOf(user, "Easy");
   // The runtime stamps a result with the identity of the config the screen handed it.
   finish("death", options.config!.rulesVersion);
   const entry = entryOf("easy", 0);
@@ -260,7 +338,7 @@ test("a baseline attempt is never written to the baseline history identity", asy
 test("Restart run and the R key start a new run from entry 1", async () => {
   const user = userEvent.setup();
   mount();
-  await user.click(startOf("Normal"));
+  await startRunOf(user, "Normal");
   publish(survivedView());
   finish("cleared");
   publish(endedView("cleared"));
@@ -281,7 +359,7 @@ test("Restart run and the R key start a new run from entry 1", async () => {
 test("an entry cleared offers Next, advances exactly one entry and starts a fresh attempt", async () => {
   const user = userEvent.setup();
   mount();
-  await user.click(startOf("Normal"));
+  await startRunOf(user, "Normal");
   publish(survivedView());
   finish("cleared");
   publish(endedView("cleared"));
@@ -306,7 +384,7 @@ test("an entry cleared offers Next, advances exactly one entry and starts a fres
 test("a failed run names its entry, offers New run and the playlist screen, no entry retry", async () => {
   const user = userEvent.setup();
   mount();
-  await user.click(startOf("Normal"));
+  await startRunOf(user, "Normal");
   for (let entry = 0; entry < 2; entry += 1) {
     publish(survivedView());
     finish("cleared");
@@ -334,7 +412,7 @@ test("a failed run never lowers a stored better result", async () => {
     JSON.stringify({ schemaVersion: 1, playlists: { normal: { entriesCleared: 4, completed: false } } }),
   );
   mount();
-  await user.click(startOf("Normal"));
+  await startRunOf(user, "Normal");
   publish(survivedView());
   finish("death");
   publish(endedView("death"));
@@ -345,7 +423,7 @@ test("a failed run never lowers a stored better result", async () => {
 test("clearing the last entry shows Playlist complete, records completion and has no Next", async () => {
   const user = userEvent.setup();
   mount();
-  await user.click(startOf("Easy"));
+  await startRunOf(user, "Easy");
   for (let entry = 0; entry < 5; entry += 1) {
     publish(survivedView());
     finish("cleared");
@@ -368,14 +446,12 @@ test("clearing the last entry shows Playlist complete, records completion and ha
 test("leaving to the playlist screen abandons the run and stores nothing about it", async () => {
   const user = userEvent.setup();
   mount();
-  await user.click(startOf("Normal"));
+  await startRunOf(user, "Normal");
   publish(survivedView());
   await user.click(screen.getByRole("button", { name: "Quit run" }));
-  expect(screen.getAllByRole("region").map((region) => region.getAttribute("aria-label"))).toEqual([
-    "Easy",
-    "Normal",
-    "Hard",
-  ]);
+  // The run's difficulty stays selected on the landing.
+  expect(screen.getByRole("radio", { name: "Normal" })).toBeChecked();
+  expect(screen.getByRole("button", { name: "Start run" })).toBeVisible();
   expect(handle.destroy).toHaveBeenCalled();
   expect(storage.has(CHALLENGE_STORAGE_KEY)).toBe(false);
 });

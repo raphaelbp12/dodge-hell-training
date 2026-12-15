@@ -196,3 +196,31 @@ test("without a recording there is no Watch or Save button", () => {
   expect(screen.queryByRole("button", { name: "Watch replay" })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Save replay" })).not.toBeInTheDocument();
 });
+
+test("the Discord card follows the actions and precedes the history, on a Training and a Challenge result", () => {
+  const cardText = "Found a bug or have a suggestion? Tell us on Discord.";
+  const following = (a: Node, b: Node) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+  renderPanel({});
+  const card = screen.getByText(cardText);
+  expect(following(screen.getByRole("button", { name: "Home" }), card)).toBe(true);
+  expect(following(card, screen.getByRole("region", { name: "Attempt history" }))).toBe(true);
+  expect(document.activeElement).toBe(document.body);
+  cleanup();
+  renderPanel({
+    panel: {
+      challenge: {
+        entryLine: "Fight 1 of 6, Easy",
+        goal: { title: "Survive 30 s", hint: "Stay alive", detail: null, surviveSeconds: 30, health: null },
+        next: null,
+        runStatus: "failed",
+        entryNumber: 1,
+        entryCount: 6,
+        onOutcome: vi.fn(),
+        onNext: vi.fn(),
+        onNewRun: vi.fn(),
+        onPlaylists: vi.fn(),
+      },
+    },
+  });
+  expect(screen.getByText(cardText)).toBeVisible();
+});

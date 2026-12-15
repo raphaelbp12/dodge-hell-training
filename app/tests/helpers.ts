@@ -461,10 +461,23 @@ export function idleReplayFile(overrides: Record<string, unknown> = {}) {
   };
 }
 
-/** Opens the Replays screen from Home (Training mode). */
+/** Opens the game on its landing page, Challenge: a URL with no encounter parameter. */
+export async function openChallenge(page: Page) {
+  await page.goto(`./?seed=${NORTH_SEED}`);
+  await trackGames(page);
+  await expect(page.getByRole("button", { name: "Start run", exact: true })).toBeVisible();
+}
+
+/** Selects a Challenge difficulty by its label ("Easy") and starts the run; the caller finishes the countdown. */
+export async function startRun(page: Page, difficulty: string) {
+  await page.getByRole("radio", { name: difficulty, exact: true }).check();
+  await page.getByRole("button", { name: "Start run", exact: true }).click();
+}
+
+/** Opens the Replays page through the navbar, from the Training page. */
 export async function openReplays(page: Page) {
   await page.goto(seededUrl());
-  await page.getByRole("button", { name: "Replays", exact: true }).click();
+  await page.getByRole("navigation", { name: "Pages" }).getByRole("button", { name: "Replays", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Replays", exact: true })).toBeVisible();
 }
 

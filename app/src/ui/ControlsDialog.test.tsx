@@ -33,6 +33,7 @@ test("lists the replay playback shortcuts", () => {
   expect(screen.getByText("Space / K")).toBeInTheDocument();
   expect(screen.getByText("Previous / next hit")).toBeInTheDocument();
   expect(screen.getByText("Previous / next frame")).toBeInTheDocument();
+  expect(screen.getByText("Replays page: best runs, saved replays and loading a file")).toBeInTheDocument();
 });
 
 test("lists the camera rotation keys", () => {
