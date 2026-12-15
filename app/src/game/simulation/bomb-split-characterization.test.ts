@@ -49,7 +49,7 @@ function withoutTargets(shipped: EncounterConfig): EncounterConfig {
 }
 const withoutMiasma = (files: Readonly<Record<string, unknown>>) =>
   Object.fromEntries(
-    Object.entries(files).filter(([id]) => !id.startsWith("miasma-") && !id.startsWith("patience-") && !id.startsWith("celestial-") && !id.startsWith("orrery-")),
+    Object.entries(files).filter(([id]) => !id.startsWith("miasma-") && !id.startsWith("patience-") && !id.startsWith("celestial-") && !id.startsWith("orrery-") && !id.startsWith("leucoryx-")),
   );
 /** Plan V56 DC-V56-4 lengthened the blue bomb; the recorded values use its old 0.6 s. */
 function preV56BlueBomb(blueBomb: EncounterConfig["projectiles"][string]) {

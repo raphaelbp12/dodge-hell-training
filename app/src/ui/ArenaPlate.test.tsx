@@ -18,6 +18,31 @@ test("a circular arena is drawn as a circle with the ground colour", () => {
   expect(container.querySelector("path")).toBeNull();
 });
 
+test("a rectangular arena is drawn as a rect with the same floor props", () => {
+  const { container } = render(
+    <ArenaPlate
+      arena={{
+        shape: {
+          kind: "rectangle",
+          centerTiles: { x: 2, y: 3 },
+          halfWidthTiles: 12,
+          halfHeightTiles: 8,
+        },
+        hazards: [],
+      }}
+    />,
+  );
+  const floor = container.querySelector("rect")!;
+  expect(floor).toHaveAttribute("fill", palette.arena.ground);
+  expect(floor).toHaveAttribute("stroke", palette.arena.boundary);
+  expect(floor).toHaveAttribute("x", "-12");
+  expect(floor).toHaveAttribute("y", "-8");
+  expect(floor).toHaveAttribute("width", "24");
+  expect(floor).toHaveAttribute("height", "16");
+  expect(container.querySelector("path")).toBeNull();
+  expect(container.querySelector("circle")).toBeNull();
+});
+
 test("an octagonal arena is drawn as a path", () => {
   const { container } = render(<ArenaPlate arena={octagonal!} />);
   expect(container.querySelector("path")).toHaveAttribute("fill", palette.arena.ground);

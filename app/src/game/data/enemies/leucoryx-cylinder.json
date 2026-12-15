@@ -1,0 +1,1270 @@
+{
+  "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v1), sections 2-5 and 8: the unkillable, harmless, non-blocking cylinder primary at (0, -10.5). Just Dodge provenance; all values are from the value sheet and are not ROTMG fidelity claims. On entry it spawns 16 guns at the sheet offsets (arena position minus the cylinder) with headings 0 east and 180 west, then 25 hidden tank columns at offsets (i, 0) for i = -12..12, each spawned in the tank-column phase for the templates that select it. From 1 s every 1 s it runs 14 deterministic portal waves of 65 ground hazards, cycling the three phase patterns in row-major order (j = -1..3 outer, i = -6..6 inner; x = 2i, y = -10.5 + 6j + 2*phase). Bodies are authored placeholders.",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 2,
+    "heightTiles": 2
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "spawnWaves": [
+    {
+      "archetype": "leucoryx-portal",
+      "firstSpawnSeconds": 1,
+      "everySeconds": 1,
+      "maxWaves": 14,
+      "patternSelection": "cycle",
+      "maxConcurrent": 195,
+      "patterns": [
+        [
+          {
+            "x": -12,
+            "y": -16.5
+          },
+          {
+            "x": -10,
+            "y": -16.5
+          },
+          {
+            "x": -8,
+            "y": -16.5
+          },
+          {
+            "x": -6,
+            "y": -16.5
+          },
+          {
+            "x": -4,
+            "y": -16.5
+          },
+          {
+            "x": -2,
+            "y": -16.5
+          },
+          {
+            "x": 0,
+            "y": -16.5
+          },
+          {
+            "x": 2,
+            "y": -16.5
+          },
+          {
+            "x": 4,
+            "y": -16.5
+          },
+          {
+            "x": 6,
+            "y": -16.5
+          },
+          {
+            "x": 8,
+            "y": -16.5
+          },
+          {
+            "x": 10,
+            "y": -16.5
+          },
+          {
+            "x": 12,
+            "y": -16.5
+          },
+          {
+            "x": -12,
+            "y": -10.5
+          },
+          {
+            "x": -10,
+            "y": -10.5
+          },
+          {
+            "x": -8,
+            "y": -10.5
+          },
+          {
+            "x": -6,
+            "y": -10.5
+          },
+          {
+            "x": -4,
+            "y": -10.5
+          },
+          {
+            "x": -2,
+            "y": -10.5
+          },
+          {
+            "x": 0,
+            "y": -10.5
+          },
+          {
+            "x": 2,
+            "y": -10.5
+          },
+          {
+            "x": 4,
+            "y": -10.5
+          },
+          {
+            "x": 6,
+            "y": -10.5
+          },
+          {
+            "x": 8,
+            "y": -10.5
+          },
+          {
+            "x": 10,
+            "y": -10.5
+          },
+          {
+            "x": 12,
+            "y": -10.5
+          },
+          {
+            "x": -12,
+            "y": -4.5
+          },
+          {
+            "x": -10,
+            "y": -4.5
+          },
+          {
+            "x": -8,
+            "y": -4.5
+          },
+          {
+            "x": -6,
+            "y": -4.5
+          },
+          {
+            "x": -4,
+            "y": -4.5
+          },
+          {
+            "x": -2,
+            "y": -4.5
+          },
+          {
+            "x": 0,
+            "y": -4.5
+          },
+          {
+            "x": 2,
+            "y": -4.5
+          },
+          {
+            "x": 4,
+            "y": -4.5
+          },
+          {
+            "x": 6,
+            "y": -4.5
+          },
+          {
+            "x": 8,
+            "y": -4.5
+          },
+          {
+            "x": 10,
+            "y": -4.5
+          },
+          {
+            "x": 12,
+            "y": -4.5
+          },
+          {
+            "x": -12,
+            "y": 1.5
+          },
+          {
+            "x": -10,
+            "y": 1.5
+          },
+          {
+            "x": -8,
+            "y": 1.5
+          },
+          {
+            "x": -6,
+            "y": 1.5
+          },
+          {
+            "x": -4,
+            "y": 1.5
+          },
+          {
+            "x": -2,
+            "y": 1.5
+          },
+          {
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "x": 2,
+            "y": 1.5
+          },
+          {
+            "x": 4,
+            "y": 1.5
+          },
+          {
+            "x": 6,
+            "y": 1.5
+          },
+          {
+            "x": 8,
+            "y": 1.5
+          },
+          {
+            "x": 10,
+            "y": 1.5
+          },
+          {
+            "x": 12,
+            "y": 1.5
+          },
+          {
+            "x": -12,
+            "y": 7.5
+          },
+          {
+            "x": -10,
+            "y": 7.5
+          },
+          {
+            "x": -8,
+            "y": 7.5
+          },
+          {
+            "x": -6,
+            "y": 7.5
+          },
+          {
+            "x": -4,
+            "y": 7.5
+          },
+          {
+            "x": -2,
+            "y": 7.5
+          },
+          {
+            "x": 0,
+            "y": 7.5
+          },
+          {
+            "x": 2,
+            "y": 7.5
+          },
+          {
+            "x": 4,
+            "y": 7.5
+          },
+          {
+            "x": 6,
+            "y": 7.5
+          },
+          {
+            "x": 8,
+            "y": 7.5
+          },
+          {
+            "x": 10,
+            "y": 7.5
+          },
+          {
+            "x": 12,
+            "y": 7.5
+          }
+        ],
+        [
+          {
+            "x": -12,
+            "y": -14.5
+          },
+          {
+            "x": -10,
+            "y": -14.5
+          },
+          {
+            "x": -8,
+            "y": -14.5
+          },
+          {
+            "x": -6,
+            "y": -14.5
+          },
+          {
+            "x": -4,
+            "y": -14.5
+          },
+          {
+            "x": -2,
+            "y": -14.5
+          },
+          {
+            "x": 0,
+            "y": -14.5
+          },
+          {
+            "x": 2,
+            "y": -14.5
+          },
+          {
+            "x": 4,
+            "y": -14.5
+          },
+          {
+            "x": 6,
+            "y": -14.5
+          },
+          {
+            "x": 8,
+            "y": -14.5
+          },
+          {
+            "x": 10,
+            "y": -14.5
+          },
+          {
+            "x": 12,
+            "y": -14.5
+          },
+          {
+            "x": -12,
+            "y": -8.5
+          },
+          {
+            "x": -10,
+            "y": -8.5
+          },
+          {
+            "x": -8,
+            "y": -8.5
+          },
+          {
+            "x": -6,
+            "y": -8.5
+          },
+          {
+            "x": -4,
+            "y": -8.5
+          },
+          {
+            "x": -2,
+            "y": -8.5
+          },
+          {
+            "x": 0,
+            "y": -8.5
+          },
+          {
+            "x": 2,
+            "y": -8.5
+          },
+          {
+            "x": 4,
+            "y": -8.5
+          },
+          {
+            "x": 6,
+            "y": -8.5
+          },
+          {
+            "x": 8,
+            "y": -8.5
+          },
+          {
+            "x": 10,
+            "y": -8.5
+          },
+          {
+            "x": 12,
+            "y": -8.5
+          },
+          {
+            "x": -12,
+            "y": -2.5
+          },
+          {
+            "x": -10,
+            "y": -2.5
+          },
+          {
+            "x": -8,
+            "y": -2.5
+          },
+          {
+            "x": -6,
+            "y": -2.5
+          },
+          {
+            "x": -4,
+            "y": -2.5
+          },
+          {
+            "x": -2,
+            "y": -2.5
+          },
+          {
+            "x": 0,
+            "y": -2.5
+          },
+          {
+            "x": 2,
+            "y": -2.5
+          },
+          {
+            "x": 4,
+            "y": -2.5
+          },
+          {
+            "x": 6,
+            "y": -2.5
+          },
+          {
+            "x": 8,
+            "y": -2.5
+          },
+          {
+            "x": 10,
+            "y": -2.5
+          },
+          {
+            "x": 12,
+            "y": -2.5
+          },
+          {
+            "x": -12,
+            "y": 3.5
+          },
+          {
+            "x": -10,
+            "y": 3.5
+          },
+          {
+            "x": -8,
+            "y": 3.5
+          },
+          {
+            "x": -6,
+            "y": 3.5
+          },
+          {
+            "x": -4,
+            "y": 3.5
+          },
+          {
+            "x": -2,
+            "y": 3.5
+          },
+          {
+            "x": 0,
+            "y": 3.5
+          },
+          {
+            "x": 2,
+            "y": 3.5
+          },
+          {
+            "x": 4,
+            "y": 3.5
+          },
+          {
+            "x": 6,
+            "y": 3.5
+          },
+          {
+            "x": 8,
+            "y": 3.5
+          },
+          {
+            "x": 10,
+            "y": 3.5
+          },
+          {
+            "x": 12,
+            "y": 3.5
+          },
+          {
+            "x": -12,
+            "y": 9.5
+          },
+          {
+            "x": -10,
+            "y": 9.5
+          },
+          {
+            "x": -8,
+            "y": 9.5
+          },
+          {
+            "x": -6,
+            "y": 9.5
+          },
+          {
+            "x": -4,
+            "y": 9.5
+          },
+          {
+            "x": -2,
+            "y": 9.5
+          },
+          {
+            "x": 0,
+            "y": 9.5
+          },
+          {
+            "x": 2,
+            "y": 9.5
+          },
+          {
+            "x": 4,
+            "y": 9.5
+          },
+          {
+            "x": 6,
+            "y": 9.5
+          },
+          {
+            "x": 8,
+            "y": 9.5
+          },
+          {
+            "x": 10,
+            "y": 9.5
+          },
+          {
+            "x": 12,
+            "y": 9.5
+          }
+        ],
+        [
+          {
+            "x": -12,
+            "y": -12.5
+          },
+          {
+            "x": -10,
+            "y": -12.5
+          },
+          {
+            "x": -8,
+            "y": -12.5
+          },
+          {
+            "x": -6,
+            "y": -12.5
+          },
+          {
+            "x": -4,
+            "y": -12.5
+          },
+          {
+            "x": -2,
+            "y": -12.5
+          },
+          {
+            "x": 0,
+            "y": -12.5
+          },
+          {
+            "x": 2,
+            "y": -12.5
+          },
+          {
+            "x": 4,
+            "y": -12.5
+          },
+          {
+            "x": 6,
+            "y": -12.5
+          },
+          {
+            "x": 8,
+            "y": -12.5
+          },
+          {
+            "x": 10,
+            "y": -12.5
+          },
+          {
+            "x": 12,
+            "y": -12.5
+          },
+          {
+            "x": -12,
+            "y": -6.5
+          },
+          {
+            "x": -10,
+            "y": -6.5
+          },
+          {
+            "x": -8,
+            "y": -6.5
+          },
+          {
+            "x": -6,
+            "y": -6.5
+          },
+          {
+            "x": -4,
+            "y": -6.5
+          },
+          {
+            "x": -2,
+            "y": -6.5
+          },
+          {
+            "x": 0,
+            "y": -6.5
+          },
+          {
+            "x": 2,
+            "y": -6.5
+          },
+          {
+            "x": 4,
+            "y": -6.5
+          },
+          {
+            "x": 6,
+            "y": -6.5
+          },
+          {
+            "x": 8,
+            "y": -6.5
+          },
+          {
+            "x": 10,
+            "y": -6.5
+          },
+          {
+            "x": 12,
+            "y": -6.5
+          },
+          {
+            "x": -12,
+            "y": -0.5
+          },
+          {
+            "x": -10,
+            "y": -0.5
+          },
+          {
+            "x": -8,
+            "y": -0.5
+          },
+          {
+            "x": -6,
+            "y": -0.5
+          },
+          {
+            "x": -4,
+            "y": -0.5
+          },
+          {
+            "x": -2,
+            "y": -0.5
+          },
+          {
+            "x": 0,
+            "y": -0.5
+          },
+          {
+            "x": 2,
+            "y": -0.5
+          },
+          {
+            "x": 4,
+            "y": -0.5
+          },
+          {
+            "x": 6,
+            "y": -0.5
+          },
+          {
+            "x": 8,
+            "y": -0.5
+          },
+          {
+            "x": 10,
+            "y": -0.5
+          },
+          {
+            "x": 12,
+            "y": -0.5
+          },
+          {
+            "x": -12,
+            "y": 5.5
+          },
+          {
+            "x": -10,
+            "y": 5.5
+          },
+          {
+            "x": -8,
+            "y": 5.5
+          },
+          {
+            "x": -6,
+            "y": 5.5
+          },
+          {
+            "x": -4,
+            "y": 5.5
+          },
+          {
+            "x": -2,
+            "y": 5.5
+          },
+          {
+            "x": 0,
+            "y": 5.5
+          },
+          {
+            "x": 2,
+            "y": 5.5
+          },
+          {
+            "x": 4,
+            "y": 5.5
+          },
+          {
+            "x": 6,
+            "y": 5.5
+          },
+          {
+            "x": 8,
+            "y": 5.5
+          },
+          {
+            "x": 10,
+            "y": 5.5
+          },
+          {
+            "x": 12,
+            "y": 5.5
+          },
+          {
+            "x": -12,
+            "y": 11.5
+          },
+          {
+            "x": -10,
+            "y": 11.5
+          },
+          {
+            "x": -8,
+            "y": 11.5
+          },
+          {
+            "x": -6,
+            "y": 11.5
+          },
+          {
+            "x": -4,
+            "y": 11.5
+          },
+          {
+            "x": -2,
+            "y": 11.5
+          },
+          {
+            "x": 0,
+            "y": 11.5
+          },
+          {
+            "x": 2,
+            "y": 11.5
+          },
+          {
+            "x": 4,
+            "y": 11.5
+          },
+          {
+            "x": 6,
+            "y": 11.5
+          },
+          {
+            "x": 8,
+            "y": 11.5
+          },
+          {
+            "x": 10,
+            "y": 11.5
+          },
+          {
+            "x": 12,
+            "y": 11.5
+          }
+        ]
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "id": "sole",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [],
+      "spawns": [
+        {
+          "archetype": "leucoryx-gun",
+          "count": 16,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": -12,
+                  "y": -0.5
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -12,
+                  "y": -2.5
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -12,
+                  "y": -4.5
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -12,
+                  "y": -6.5
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": 12,
+                  "y": 0.5
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 12,
+                  "y": -1.5
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 12,
+                  "y": -3.5
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 12,
+                  "y": -5.5
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": -12,
+                  "y": 26.5
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -12,
+                  "y": 24.5
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -12,
+                  "y": 22.5
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": -12,
+                  "y": 20.5
+                },
+                "headingDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": 12,
+                  "y": 27.5
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 12,
+                  "y": 25.5
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 12,
+                  "y": 23.5
+                },
+                "headingDegrees": 180
+              },
+              {
+                "offsetTiles": {
+                  "x": 12,
+                  "y": 21.5
+                },
+                "headingDegrees": 180
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 2,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": -12,
+                  "y": 0
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -11,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 1,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": -10,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 3,
+          "despawnOnExit": false,
+          "startPhaseIndex": 2,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": -9,
+                  "y": 0
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -8,
+                  "y": 0
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -7,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 3,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": -6,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 4,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": -5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 2,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": -4,
+                  "y": 0
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -3,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 5,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": -2,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 3,
+          "despawnOnExit": false,
+          "startPhaseIndex": 4,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": -1,
+                  "y": 0
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 1,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 5,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 2,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 2,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 3,
+                  "y": 0
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 4,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 4,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 3,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 6,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 3,
+          "despawnOnExit": false,
+          "startPhaseIndex": 2,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 7,
+                  "y": 0
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 8,
+                  "y": 0
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 9,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 1,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 10,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "leucoryx-tank-column",
+          "count": 2,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 11,
+                  "y": 0
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 12,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

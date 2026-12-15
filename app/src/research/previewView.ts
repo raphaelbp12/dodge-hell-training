@@ -20,17 +20,19 @@ export const PREVIEW_ZOOM_STEPS: readonly PreviewZoom[] = [1, 2, 4];
 
 /** The arena's axis-aligned bounding box. */
 export function arenaBoundsTiles(shape: ArenaShape): TileBounds {
-  const halfTiles =
+  const halfXTiles =
     shape.kind === "circle"
       ? shape.radiusTiles
-      : shape.kind === "square"
+      : shape.kind === "square" || shape.kind === "rectangle"
         ? shape.halfWidthTiles
         : shape.flatHalfWidthTiles;
+  const halfYTiles =
+    shape.kind === "rectangle" ? shape.halfHeightTiles : halfXTiles;
   return {
-    minX: shape.centerTiles.x - halfTiles,
-    maxX: shape.centerTiles.x + halfTiles,
-    minY: shape.centerTiles.y - halfTiles,
-    maxY: shape.centerTiles.y + halfTiles,
+    minX: shape.centerTiles.x - halfXTiles,
+    maxX: shape.centerTiles.x + halfXTiles,
+    minY: shape.centerTiles.y - halfYTiles,
+    maxY: shape.centerTiles.y + halfYTiles,
   };
 }
 

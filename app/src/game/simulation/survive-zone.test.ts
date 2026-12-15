@@ -61,9 +61,9 @@ test("only Orrery ships a zone, and it is the Lamp's", () => {
   });
 });
 
-test("only Orrery's baseline carries a survive goal; every other normal fight is endless", () => {
+test("only Orrery and Leucoryx baselines carry a survive goal; every other normal fight is endless", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
-    expect(config.surviveSeconds, id).toBe(id === "orrery" ? 90 : undefined);
+    expect(config.surviveSeconds, id).toBe(id === "orrery" ? 90 : id === "leucoryx" ? 15 : undefined);
 });
 
 test("charge rises inside, falls outside by one step per step, and stays clamped", () => {

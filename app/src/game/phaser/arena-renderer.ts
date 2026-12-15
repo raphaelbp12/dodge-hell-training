@@ -10,7 +10,7 @@ import { octagonStaircaseRows, staircaseRowBoundsPixels } from "./arena-staircas
 import { drawGroundHazard } from "./ground-hazard";
 import { newParticleField, prefersReducedMotion } from "./survive-zone-particles";
 import { drawSurviveZone } from "./survive-zone-ring";
-import { hazardOutlinesOf } from "./terrain-art";
+import { drawHazards, drawRectangleGround } from "./arena-ground";
 import {
   createAppearanceTextures,
   destroyAppearanceTextures,
@@ -140,7 +140,7 @@ export class ArenaRenderer {
       },
       radiusTiles,
     );
-    this.drawHazards(centerX, centerY, this.getState().config.arena.hazards);
+    drawHazards(this.ground, centerX, centerY, this.getState().config.arena.hazards);
     this.ground.lineStyle(1, presentation.grid);
     for (let tile = -radiusTiles + 1; tile < radiusTiles; tile++) {
       const extent =
@@ -200,7 +200,7 @@ export class ArenaRenderer {
         0,
       ),
     );
-    this.drawHazards(centerX, centerY, this.getState().config.arena.hazards);
+    drawHazards(this.ground, centerX, centerY, this.getState().config.arena.hazards);
     this.ground.lineStyle(1, presentation.grid);
     for (const row of rows) {
       const { left, right, top, bottom } = staircaseRowBoundsPixels(
@@ -256,6 +256,8 @@ export class ArenaRenderer {
     const { shape } = this.getState().config.arena;
     if (shape.kind === "circle") this.drawCircleGround(shape);
     else if (shape.kind === "square") this.drawSquareGround(shape);
+    else if (shape.kind === "rectangle")
+      drawRectangleGround(this.ground, shape, this.getState().config.arena.hazards);
     else this.drawOctagonGround(shape);
     this.backdrop.drawStatic();
   }
@@ -274,7 +276,7 @@ export class ArenaRenderer {
     this.ground
       .fillStyle(presentation.ground)
       .fillRect(centerX - half, centerY - half, side, side);
-    this.drawHazards(centerX, centerY, this.getState().config.arena.hazards);
+    drawHazards(this.ground, centerX, centerY, this.getState().config.arena.hazards);
     this.ground.lineStyle(1, presentation.grid);
     for (let tile = 1 - halfWidthTiles; tile < halfWidthTiles; tile++) {
       const offset = tile * pixelsPerTile;
@@ -321,48 +323,6 @@ export class ArenaRenderer {
           );
         }
         this.ground.fillStyle(shade).fillPoints(points, true);
-      }
-    }
-  }
-
-  /**
-   * Draws each hazard region as its exact shape (P39, step 39.4): a diamond
-   * pond as a diamond, an annulus pond as a true ring - never approximated
-   * as a circle or a square, since that would misinform the player about
-   * where honey actually is. `hazardOutlinesOf` (terrain-art.ts) is the pure,
-   * separately tested region-to-outline conversion this draws from.
-   */
-  private drawHazards(
-    centerX: number,
-    centerY: number,
-    hazards: EncounterConfig["arena"]["hazards"],
-  ): void {
-    for (const outline of hazardOutlinesOf(hazards)) {
-      if (outline.kind === "diamond") {
-        const points = outline.verticesTiles.map(
-          (vertex) =>
-            new Phaser.Math.Vector2(
-              centerX + vertex.x * pixelsPerTile,
-              centerY + vertex.y * pixelsPerTile,
-            ),
-        );
-        this.ground.fillStyle(presentation.honey).fillPoints(points, true);
-        this.ground
-          .lineStyle(2, presentation.honeyRim)
-          .strokePoints(points, true);
-      } else {
-        const innerRadius = outline.innerRadiusTiles * pixelsPerTile;
-        const outerRadius = outline.outerRadiusTiles * pixelsPerTile;
-        // Phaser has no built-in ring fill; approximate the annulus as a
-        // thick stroked circle at its midline, whose line width exactly
-        // spans inner to outer radius.
-        this.ground
-          .lineStyle(outerRadius - innerRadius, presentation.honey)
-          .strokeCircle(centerX, centerY, (innerRadius + outerRadius) / 2);
-        this.ground
-          .lineStyle(2, presentation.honeyRim)
-          .strokeCircle(centerX, centerY, innerRadius)
-          .strokeCircle(centerX, centerY, outerRadius);
       }
     }
   }

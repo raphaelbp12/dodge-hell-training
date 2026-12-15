@@ -1,5 +1,15 @@
 import type { Vector2 } from "../../models";
-import { frozenList, positiveNumber, readPoint, record, reject, safeCount, text } from "./primitives";
+import {
+  frozenList,
+  oneOf,
+  optionalField,
+  positiveNumber,
+  readPoint,
+  record,
+  reject,
+  safeCount,
+  text,
+} from "./primitives";
 
 /** Plan V51 DC-V51-5: a repeating wave of hazards at arena-relative positions. */
 export type AuthoredSpawnWave = Readonly<{
@@ -8,7 +18,11 @@ export type AuthoredSpawnWave = Readonly<{
   everySeconds: number;
   patterns: readonly (readonly Vector2[])[];
   maxConcurrent: number;
+  patternSelection?: "random" | "cycle";
+  maxWaves?: number;
 }>;
+
+const patternSelections = ["random", "cycle"] as const;
 
 /** The shortest repeat interval: one step of the 60 Hz simulation, so a wave catch-up always advances. */
 const minimumWaveIntervalSeconds = 1 / 60;
@@ -46,6 +60,15 @@ export function validateSpawnWaves(
           }),
         ),
         maxConcurrent,
+        ...optionalField(wave, "patternSelection", at, (selection, fieldPath) =>
+          oneOf(
+            selection,
+            fieldPath,
+            patternSelections,
+            'must be "random" or "cycle"',
+          ),
+        ),
+        ...optionalField(wave, "maxWaves", at, safeCount),
       });
   });
 }

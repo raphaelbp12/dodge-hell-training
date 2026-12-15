@@ -1,0 +1,314 @@
+{
+  "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v1), sections 4-5 and 8: a hidden, unkillable, harmless, non-blocking tank column post archetype shared by the 25 cylinder columns i = -12..12 (position comes from the cylinder spawn offsets). Just Dodge provenance; all values are from the value sheet and are not ROTMG fidelity claims. A shared archetype cannot vary its attack list per instance, so its six stationary phases hold the six distinct template subsets (rows 0+1, 0, 0+2, 2, 1+2, 0+1+2) and the cylinder spawns each column in the phase for its mask. Each source template attack is a fixed-bearing south (90 degrees) single shot on a 3 s cadence starting at 1, 2 or 3 s; the post is removed at 14.008333333333333 s so it still fires the step-840 wave. The body is an authored tiny rectangle placeholder.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "rectangle",
+    "widthTiles": 3e-13,
+    "heightTiles": 3e-13
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "despawnAfterSeconds": 14.008333333333333,
+  "phases": [
+    {
+      "id": "rows-0-1",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "tank-row-0",
+          "projectile": "leucoryx-tank",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 1
+          }
+        },
+        {
+          "id": "tank-row-1",
+          "projectile": "leucoryx-tank",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rows-0",
+      "enterAtHpFraction": 0.8,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "tank-row-0",
+          "projectile": "leucoryx-tank",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "rows-0-2",
+      "enterAtHpFraction": 0.6,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "tank-row-0",
+          "projectile": "leucoryx-tank",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 1
+          }
+        },
+        {
+          "id": "tank-row-2",
+          "projectile": "leucoryx-tank",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "rows-2",
+      "enterAtHpFraction": 0.4,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "tank-row-2",
+          "projectile": "leucoryx-tank",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "rows-1-2",
+      "enterAtHpFraction": 0.2,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "tank-row-1",
+          "projectile": "leucoryx-tank",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 2
+          }
+        },
+        {
+          "id": "tank-row-2",
+          "projectile": "leucoryx-tank",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "rows-0-1-2",
+      "enterAtHpFraction": 0.1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "tank-row-0",
+          "projectile": "leucoryx-tank",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 1
+          }
+        },
+        {
+          "id": "tank-row-1",
+          "projectile": "leucoryx-tank",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 2
+          }
+        },
+        {
+          "id": "tank-row-2",
+          "projectile": "leucoryx-tank",
+          "tuningSource": "encounter-sheet",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 3
+          }
+        }
+      ]
+    }
+  ]
+}

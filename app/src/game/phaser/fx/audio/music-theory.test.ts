@@ -1,9 +1,9 @@
 import { expect, test } from "vitest";
 import { barNotes, degreeMidi, intensityOf, midiToHz, planOf, seedOf, stepSecondsOf } from "./music-theory";
 
-const ENCOUNTER_BOSSES = ["killer-bee-queen", "crystal-worm", "loom", "miasma", "patience", "celestial", "orrery"];
+const ENCOUNTER_BOSSES = ["killer-bee-queen", "crystal-worm", "loom", "miasma", "patience", "celestial", "orrery", "leucoryx-cylinder"];
 
-test("the plan is a pure function of the archetype id and differs for the seven fights", () => {
+test("the plan is a pure function of the archetype id and differs for the eight fights", () => {
   expect(planOf("loom")).toEqual(planOf("loom"));
   expect(seedOf("loom")).toBe(seedOf("loom"));
   const signatures = new Set(ENCOUNTER_BOSSES.map((id) => JSON.stringify(planOf(id))));

@@ -1,0 +1,159 @@
+# O3: Leucoryx Counter Encounter Value Sheet
+
+Status: approved implementation source, version 1. This is the sole value authority for the encounter and follows the extraction procedure in [docs/encounter-extraction-procedure.md](encounter-extraction-procedure.md).
+
+The owner asked on 2026-12-15 to reproduce the installed Just Dodge room `lvlO3LeucCounter` ("O3: Leucoryx counter") as it is, following the earlier Miasma, Celestial and Patience extractions and using JSON encounter data. The installed game has no full Leucoryx boss room; this is the complete counter-practice room it ships. All source values below are Just Dodge values, recorded as Just Dodge provenance in the application data with `tuningSource: "encounter-sheet"` and projectile source `docs/leucoryx-encounter.md v1`. They are not ROTMG fidelity claims.
+
+## 1. Scope And Conventions
+
+Fight-local scope covers the playable arena, the central cylinder, its three alternating tank-row patterns, the portal hazard waves, the sixteen guns, the player spawn, and the resulting 15-second survival clear. Presentation, music, start/exit markers, the optional no-damage goal, and the source's post-clear level complicator are outside the implementation.
+
+Raw timings use 60 steps per second: `seconds = steps / 60`. Raw distances use `64 px = 1 tile` (the grid used throughout the source). The application coordinates have x east, y south, and headings in degrees clockwise: 0 east, 90 south, 180 west, 270 north. The source's GameMaker direction 270 (down/screen-south) therefore becomes application heading 90.
+
+All gameplay values authored from this sheet use `tuningSource: "encounter-sheet"`. Projectile `source` is `docs/leucoryx-encounter.md v1`. Authored body sizes and appearances are placeholders, not measured collision or art.
+
+## 2. Arena, Player, And Inventory
+
+| Item | Raw source | Application value |
+| --- | --- | --- |
+| Playable floor | blocker-free tile rectangle x 832..2432 px, y 384..2688 px (25 x 36 tiles), centre (1632, 1536) | rectangle `leucoryx-rectangle`: centre `(0, 0)`, `halfWidthTiles: 12.5`, `halfHeightTiles: 18`, no hazards |
+| Player spawn | `(1440, 1508)` | `(-3, -0.4375)` tiles |
+| Cylinder | `(1632, 864)` | `(0, -10.5)` tiles, placed by `arena-offset` |
+| Guns | 16 `oCylinderGun` instances, table below | spawned from the cylinder with exact offsets and headings |
+| Tank columns | not source objects; implementation scaffolding for the cylinder's per-column rows | 25 hidden `leucoryx-tank-column` instances offset from the cylinder |
+| Portal hazards | cylinder alarm spawns 65 `oPortalCylinder` per wave | `leucoryx-portal` ground hazards spawned by waves |
+
+The source room is 3200 x 3200 px (50 x 50 tiles). The playable rectangle is the central blocker-free region, not the whole room. The player is the unchanged Paladin (775 HP, 32 defence, 7.06 tiles/s). Nothing in this encounter can be damaged: every entity has no health, zero contact damage (except the timed portal hazard's phase contact), no contact conditions, no player blocking and no weapon-damage reaction.
+
+Encounter id: `leucoryx`. Display name: `O3: Leucoryx counter`. Rules version: `leucoryx-paladin-v1`. The normal fight clears when elapsed time reaches `surviveSeconds: 15` (the source's mandatory `GoalSurvival(15)`); Training keeps that same normal fight, as Orrery does with its own 90-second goal (DC-V59-25 precedent). Like Orrery it is not in the three Challenge playlists; its difficulty block remains authored because the validator requires one, but nothing reads it. Session values are the standard start countdown 3 s, retry countdown 0 and history limit 100.
+
+Peak `maxConcurrentMinions` is 236: 16 guns + 25 tank columns + at most 195 live portals (three overlapping 65-portal waves). At time zero the encounter opens with 41 minions plus the cylinder primary.
+
+Spawn order at time zero: the cylinder primary first, then its phase-spawned minions in this order: 16 guns in the table order, then 25 tank columns in increasing x order.
+
+## 3. Exact Placement And Derived Values
+
+### Guns
+
+All gun coordinates are absolute arena-centre-relative tiles, followed by the cylinder (owner) offset used in JSON. Every gun is stationary, unkillable, harmless, non-blocking, and a 1 x 1-tile beveled-octagon authored placeholder body. Each gun is removed at age 14 s (step 840), matching the source's end-of-cylinder removal when the hidden edge trigger was never touched.
+
+| Raw position (px) | Arena position (tiles) | Cylinder offset (tiles) | Heading |
+| --- | --- | --- | ---: |
+| `(864, 832)` | `(-12, -11)` | `(-12, -0.5)` | 0 |
+| `(864, 704)` | `(-12, -13)` | `(-12, -2.5)` | 0 |
+| `(864, 576)` | `(-12, -15)` | `(-12, -4.5)` | 0 |
+| `(864, 448)` | `(-12, -17)` | `(-12, -6.5)` | 0 |
+| `(2400, 896)` | `(12, -10)` | `(12, 0.5)` | 180 |
+| `(2400, 768)` | `(12, -12)` | `(12, -1.5)` | 180 |
+| `(2400, 640)` | `(12, -14)` | `(12, -3.5)` | 180 |
+| `(2400, 512)` | `(12, -16)` | `(12, -5.5)` | 180 |
+| `(864, 2560)` | `(-12, 16)` | `(-12, 26.5)` | 0 |
+| `(864, 2432)` | `(-12, 14)` | `(-12, 24.5)` | 0 |
+| `(864, 2304)` | `(-12, 12)` | `(-12, 22.5)` | 0 |
+| `(864, 2176)` | `(-12, 10)` | `(-12, 20.5)` | 0 |
+| `(2400, 2624)` | `(12, 17)` | `(12, 27.5)` | 180 |
+| `(2400, 2496)` | `(12, 15)` | `(12, 25.5)` | 180 |
+| `(2400, 2368)` | `(12, 13)` | `(12, 23.5)` | 180 |
+| `(2400, 2240)` | `(12, 11)` | `(12, 21.5)` | 180 |
+
+Every offset above is the arena position minus the cylinder at `(0, -10.5)`.
+
+### Tank columns
+
+The source cylinder does not create column objects; it creates a row of tanks at the columns where its current 25-bit template has a `1`. To express the arbitrary column masks with the existing generic fixed-bearing attack system, the cylinder spawns 25 hidden `leucoryx-tank-column` posts at owner offsets `(i, 0)` for `i = -12..12` (increasing i), giving arena positions `(i, -10.5)`. Each post has a tiny 3e-13-tile rectangle body, is hidden, unkillable, harmless and non-blocking, and owns one fixed-bearing single-shot attack for each template that selects its column. In the authored data the 25 columns share one archetype with six stationary phases, one per distinct template subset, and the cylinder spawns each column in the phase matching its mask; this is data-equivalent to one attack list per column. The posts are removed at `14.008333333333333 s` (`(840.5)/60`), so they still fire the step-840 wave and are gone on step 841.
+
+### Cylinder
+
+One `leucoryx-cylinder` at `(0, -10.5)`, stationary, unkillable, harmless and non-blocking, with an authored 2 x 2-tile beveled-octagon body. It is the encounter primary: it owns the portal spawn wave and spawns the guns and tank columns on entry.
+
+## 4. Movement And Timings
+
+No entity moves (other than projectiles). The source cylinder's alarm fires at step 60 and every 60 steps thereafter, at steps 60, 120, ..., 840 (14 waves, t = 1..14 s). At the 14th wave it stops and removes the guns. There is no wave at step 900.
+
+Each wave uses the cylinder's current `curPhase` and `curPortalPhase`, both starting at 0 and incrementing modulo 3 after every wave. Thus wave `k` (1-based, t = k s) uses template `(k-1) mod 3` and portal phase `(k-1) mod 3`. In application data:
+
+- One portal spawn wave on the cylinder: `firstSpawnSeconds: 1`, `everySeconds: 1`, `maxWaves: 14`, `patternSelection: "cycle"`, three portal patterns in phase order 0, 1, 2, `maxConcurrent: 195`. It draws no random number.
+- Tank-column posts fire fixed-bearing attacks on a 3-second cadence with `initialDelaySeconds` 1, 2 or 3 s matching template 0, 1 or 2, and `cooldownAfterLastShotSeconds: 3`. Each attack is a single shot with `shotIntervalSeconds: 0.1` (immaterial for a one-shot burst).
+- Guns fire one shot at step 1 (`initialDelaySeconds: 1/60`) and then every 38 steps (`cooldownAfterLastShotSeconds: 38/60 = 0.6333333333333333`).
+
+## 5. Entity Attack Tables
+
+### Cylinder tank rows
+
+Three source templates, indexed `i + 12` for `i = -12..12`:
+
+```text
+template 0: 1 1 1 1 1 1 0 0 1 1 1 0 0 0 1 1 1 0 0 1 1 1 1 1 1
+template 1: 1 1 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 1 1
+template 2: 0 0 0 1 1 1 1 1 0 0 1 1 1 1 1 0 0 1 1 1 1 1 0 0 0
+```
+
+A selected column fires one `leucoryx-tank` at its own position `(i, -10.5)`, fixed bearing 90 (south), speed 5.5 tiles/s, range 27.5 tiles (5 s lifetime), damage 193.75 HP and Paralysed for 0.4 s (24 steps). The source tank's `baseSpeed 1.466666` is multiplied by 4 by `oBullet.setSpeed` at Super Hard to `5.866664 px/step`; `5.866664 * 60 / 64 = 5.5 tiles/s`. Its 300-step lifetime reaches `y = 17` from `y = -10.5` (`27.5` tiles). In the source, `oSpaceTank.doDamage` does not destroy itself on hit: it sets the tank `safe` and re-arms after its 30-step cooldown (`0.5 s`), so a player still overlapping it can be hit again after 0.5 s. The application uses the existing once-per-shard rule instead (one hit per tank; the tank remains in flight but cannot hit again), an authored divergence recorded in section 9.
+
+### Gun shots
+
+Each gun fires one shot along its fixed heading (east on the left, west on the right): `spread`, `shots: 1`, `arcDegrees: 0`, `aim: "front"`, `offsetDegrees: 0`, `emitterRadiusTiles: 0`. The source calls `b.speed = 8.533332` and `b.damage` stays at the default `2` in stage 0: application `leucoryx-gun-bullet`, speed 8 tiles/s, range 40 tiles (5 s lifetime), damage 77.5 HP, no conditions, not armour piercing.
+
+### Portal waves
+
+Each wave spawns 65 `leucoryx-portal` hazards at arena-relative positions with `j = -1..3` as the outer loop (rows top to bottom) and `i = -6..6` as the inner loop (columns west to east):
+
+```text
+x = 2 * i                    tiles, i = -6..6
+y = -10.5 + 6 * j + 2 * phase tiles, j = -1..3, phase = 0, 1, 2
+```
+
+These are exactly 13 columns at `x = -12, -10, ..., 12` and 5 rows at `y = -16.5, -10.5, -4.5, 1.5, 7.5` (phase 0), `-14.5, -8.5, -2.5, 3.5, 9.5` (phase 1), `-12.5, -6.5, -0.5, 5.5, 11.5` (phase 2). All 65 positions per pattern are listed in `app/src/game/data/enemies/leucoryx-cylinder.json` in that row-major order.
+
+A portal is an unkillable, non-blocking ground hazard: idle/harmless for 85 steps (`85/60 = 1.4166666666666667 s`), damaging for 10 steps (`10/60 = 0.16666666666666666 s`), fading for 37 steps (`37/60 = 0.6166666666666666 s`), then removed at `132/60 = 2.2 s`. During the damaging phase it deals 232.5 HP contact damage (raw 6 x 775/20), not armour piercing, no conditions, with contact cooldown 0.5 s (30 steps; longer than the damaging window, so a portal can hit at most once). It uses `drawAs: "ground-hazard"` and a beveled-octagon body sized 1.5 x 1.5 tiles (authored placeholder from the 96 x 96-px source sprite extent; the drawn circle is the equal-area circle like Celestial's).
+
+## 6. Cadence And Seeded Draw Order
+
+This encounter has no gameplay random draws. Portal patterns cycle deterministically by wave index; tank templates cycle deterministically by 3-second attack phase; gun fire has no jitter and no target selection. The existing seeded generator is never advanced by Leucoryx. Existing encounters' draw order is unchanged. The source has two presentation-only random image-index draws (`oSpike_Create` inherited by the damaging portal cylinder, overwritten immediately, and `oSpaceGunnerBullet_Create`), which are excluded from the seeded gameplay port like other decorative draws.
+
+## 7. Projectile Values And Hit Rules
+
+All projectiles use linear motion, `expiration: "lifetime-only"` and the existing persistent `hitPolicy: "once-per-shard"` (a shot that hurts the player remains and cannot hurt again). Damage normalizes the source's 20-HP player scale with `damageHp = rawDamage * 775 / 20`.
+
+| Projectile | Raw damage | `damageHp` | Speed | Range | Conditions | Body/appearance |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| `leucoryx-tank` | 5 | 193.75 | 5.5 tiles/s | 27.5 tiles (5 s) | `paralyzed` 0.4 s | authored 1 x 1-tile rectangle/octagon placeholder; source sprite 64 x 64 px |
+| `leucoryx-gun-bullet` | 2 | 77.5 | 8 tiles/s | 40 tiles (5 s) | none | authored placeholder; source sprite 64 x 64 px scaled 1.12 |
+
+Neither is armour piercing. Applied HP loss still passes through the current defence rules and rounding.
+
+## 8. Body/Appearance Values
+
+- `leucoryx-cylinder`: 2 x 2-tile beveled-octagon, authored placeholder; source sprite `sCylinder` 128 x 128 px.
+- `leucoryx-gun`: 1 x 1-tile beveled-octagon, authored placeholder; source sprite `sCylinderGun` 64 x 64 px. Look uses the existing turret drawing in a new accent colour.
+- `leucoryx-portal`: 1.5 x 1.5-tile beveled-octagon ground hazard, drawn as an equal-area circle by the shared ground-hazard renderer (reusing Celestial's circles).
+- `leucoryx-tank-column`: tiny 3e-13 rectangle, hidden.
+- Projectile appearances are authored pixel templates in the existing pixel-appearance system, with source text naming this sheet; no Just Dodge assets or decompiled files are shipped.
+
+## 9. Approved Adaptations And Authored Placeholders
+
+- Source goals/exits/markers are omitted except that the mandatory 15-second survival timeout is reproduced as `surviveSeconds: 15` on the encounter entry. The optional `GoalNoDamage` is reflected by the game's normal hit tracking, not a separate rule. The encounter is not added to Challenge playlists, following Orrery's custom-goal precedent.
+- The source's `LevelComplicatorDrones(2400)` first acts at 40 s, unreachable inside the 15-second room goal; it is omitted as encounter-external.
+- The two hidden `oSmartBoysDestroyerCylinder` edge triggers (top and bottom one-tile bands spanning x -12.5..12.5, y -18..-17 and 17..18) are not implemented in v1: they would cancel the 14 s gun removal and switch every gun to a stage-1 attack (damage 10 -> 387.5 HP, speed 12 px/step -> 11.25 tiles/s, range 56.25 tiles, cooldown 10 steps -> 1/6 s). Guns therefore always use stage 0 and are removed at 14 s.
+- Blocker-tile player collision and bullet tile-despawn are replaced by the rectangular arena boundary and range expiry. Because arena containment clamps every body by its half-size, the 1.5-tile-wide portals spawned in the edge columns at `x = ±12` are clamped to `x = ±11.75` after their first movement step (the source lets their sprite overlap the wall); their spawn positions and all interior columns are exact, as with Patience's edge turrets.
+- Projectiles persist after an accepted hit (existing once-per-shard rule). For the gun bullet this matches the source's destroy-on-hit effect (the shot can no longer hurt the player); for the tank, the source does not destroy on hit and can hit again after its 0.5 s cooldown, whereas the application's once-per-shard rule makes every tank hit at most once.
+- All entity bodies, colors, backdrop reuse and projectile appearances are authored placeholders; no source assets are copied.
+- Same-step dispatch order follows the application's existing deterministic simulation order (spawn waves then attacks; enemies in authored spawn order).
+
+## 10. Independent Check Results
+
+Static extraction checks: room 3200 x 3200 px with 23 instances; blocker-free rectangle x 52..151 cells by y 24..167 cells at 16 px per cell gives 25 x 36 tiles centred at (1632, 1536); player (1440, 1508); cylinder (1632, 864); 16 gun rows at the tabled positions and headings; cylinder alarm period 60 steps, 14 firings, three tank templates and three portal phase offsets; portal lifecycle 85 + 10 + 37 = 132 steps; tank speed 1.466666 * 4 * 60 / 64 = 5.5 tiles/s and lifetime 300 steps; gun speed 8.533332 * 60 / 64 = 8 tiles/s and stage-0 raw damage 2; portal raw damage 6. No gameplay RNG exists in the room's cylinder, guns, tanks or portals (two source image-index draws are presentation-only).
+
+Independent cross-check results (2026-12-15): every room/position/gun count, template array, timing, portal wave formula and lifecycle, tank speed/damage/paralysis conversion, edge-trigger extent/effect, goal/complicator and normalized damage passed. The checker's one substantive correction (the source tank is not destroy-on-hit and re-arms after 0.5 s, unlike the app's once-per-shard rule) and the presentation-only RNG draws are recorded in sections 5, 6 and 9.
+
+## 11. Implementation Acceptance Values
+
+A completed encounter must demonstrate:
+
+- `leucoryx-rectangle` is 25 x 36 tiles (halfWidthTiles 12.5, halfHeightTiles 18), player spawns at (-3, -0.4375), cylinder at (0, -10.5).
+- Opening enemies: 1 cylinder, 16 guns at the exact offsets/headings, 25 hidden tank columns; capacity 236.
+- Portal waves at steps 60, 120, ..., 840, 65 portals each, cycling the three exact phase patterns and stopping after 14 waves; no wave at step 900.
+- Portal lifecycle harmless 85 steps, damaging 10 steps at 232.5 HP, fading 37 steps, gone at 132 steps; at most one hit each.
+- Tank rows match the three templates each second, fire south at 5.5 tiles/s, deal 193.75 HP and apply Paralysed for 0.4 s, stop after the step-840 wave.
+- Each gun fires at step 1 and every 38 steps, 8 tiles/s, 40-tile range, 77.5 HP, and is removed at 14 s.
+- Clear at 15 s with the player alive; no random draw advances the seed; existing encounters' fingerprints, data and behavior are unchanged apart from the shared catalog bounds.

@@ -11,6 +11,10 @@
     "rulesVersion": "killer-bee-queen-nest-paladin-v24",
     "sha256": "2b8dc40d8a438273bf9e7e961e0965f98036885b9dde53ed0cdef18ce64a66e2"
   },
+  "leucoryx": {
+    "rulesVersion": "leucoryx-paladin-v1",
+    "sha256": "9c3959686ddba89999f152b18544d999379e4f1bfac092c7a3bd05690bb699d5"
+  },
   "loom": {
     "rulesVersion": "loom-paladin-v1",
     "sha256": "efcd0a21d20ff7fdc79ca368a7a4bfcbe1b54a5392fd0981d1e4a7685d6e157f"

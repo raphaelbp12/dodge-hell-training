@@ -65,7 +65,13 @@ export type ArenaShape =
       /** The 45-degree corner faces, as |x| + |y| measured from centre (W03). */
       cornerSumTiles: number;
     }>
-  | Readonly<{ kind: "square"; centerTiles: Vector2; halfWidthTiles: number }>;
+  | Readonly<{ kind: "square"; centerTiles: Vector2; halfWidthTiles: number }>
+  | Readonly<{
+      kind: "rectangle";
+      centerTiles: Vector2;
+      halfWidthTiles: number;
+      halfHeightTiles: number;
+    }>;
 
 const squareOctagons = new WeakMap<
   Extract<ArenaShape, { kind: "square" }>,
@@ -100,6 +106,21 @@ export function squareCornersTiles(
     { x: x + half, y: y - half },
     { x: x + half, y: y + half },
     { x: x - half, y: y + half },
+  ];
+}
+
+/** The four corners of a rectangular arena in drawing order (top-left, top-right, bottom-right, bottom-left), in tiles. */
+export function rectangleCornersTiles(
+  rectangle: Extract<ArenaShape, { kind: "rectangle" }>,
+): readonly Vector2[] {
+  const { x, y } = rectangle.centerTiles;
+  const halfWidth = rectangle.halfWidthTiles;
+  const halfHeight = rectangle.halfHeightTiles;
+  return [
+    { x: x - halfWidth, y: y - halfHeight },
+    { x: x + halfWidth, y: y - halfHeight },
+    { x: x + halfWidth, y: y + halfHeight },
+    { x: x - halfWidth, y: y + halfHeight },
   ];
 }
 

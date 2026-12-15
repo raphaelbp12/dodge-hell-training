@@ -24,6 +24,7 @@ export const BOSS_ACCENTS: Readonly<Record<string, string>> = {
   patience: "#E3C98F",
   celestial: "#8FB2FF",
   orrery: "#E8C97A",
+  leucoryx: "#7FA8B8",
 };
 const FALLBACK_ACCENT = "#F2A91E";
 

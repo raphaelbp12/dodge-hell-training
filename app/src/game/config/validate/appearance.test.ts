@@ -14,6 +14,8 @@ test.each([0, -1, 1.5, "4"])(
         "hive-shot": { widthPixels: 1, heightPixels: 1, rows: ["."] },
         "bee-shot": { widthPixels: 1, heightPixels: 1, rows: ["."] },
         "bomb-explosion": { frameOuterPixels: [3], borderPixels: 1 },
+        "leucoryx-tank": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+        "leucoryx-gun-shot": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       },
       appearances: Object.fromEntries(
         [
@@ -36,6 +38,8 @@ test.each([0, -1, 1.5, "4"])(
           "red-bomb",
           "white-bomb",
           "blue-bomb",
+          "leucoryx-tank",
+          "leucoryx-gun-bullet",
         ].map((id) => [
           id,
           {
@@ -75,6 +79,8 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
       "orrery-spark": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "orrery-comet": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "orrery-meteor": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "leucoryx-tank": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "leucoryx-gun-shot": { widthPixels: 1, heightPixels: 1, rows: ["."] },
     },
     appearances: Object.fromEntries(
       [
@@ -105,6 +111,8 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
         "orrery-spark",
         "orrery-comet",
         "orrery-meteor",
+        "leucoryx-tank",
+        "leucoryx-gun-bullet",
       ].map((id) => [
         id,
         {

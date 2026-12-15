@@ -51,6 +51,31 @@ function configWith(wave?: Partial<SpawnWaveSpec>, minionCap = 12): EncounterCon
   };
 }
 
+function configWithWaves(
+  waves: Partial<SpawnWaveSpec>[],
+  minionCap = 12,
+): EncounterConfig {
+  const base = configWith(undefined, minionCap);
+  const owner = base.archetypes[PRIMARY.id];
+  return {
+    ...base,
+    archetypes: {
+      ...base.archetypes,
+      [PRIMARY.id]: {
+        ...owner,
+        spawnWaves: waves.map((wave) => ({
+          archetypeId: "hazard",
+          firstSpawnSeconds: 0.5,
+          everySeconds: 0.25,
+          patterns: PATTERNS,
+          maxConcurrent: 100,
+          ...wave,
+        })),
+      },
+    },
+  };
+}
+
 /** Runs the fight and records, per tick, the hazards that appeared. */
 function run(config: EncounterConfig, seconds: number, seed = 7) {
   const state = createSimulation(config, seed);
@@ -159,4 +184,88 @@ test("an archetype without spawnWaves spawns exactly as before", () => {
   expect(waves).toEqual([]);
   expect(state.randomSeed).toBe(createSimulation(configWith(), 7).randomSeed);
   expect(state.enemies.map((e) => e.archetypeId)).toEqual([PRIMARY.id]);
+});
+
+test("cycle selection takes patterns in order and draws no RNG across waves", () => {
+  const config = configWith(
+    { patternSelection: "cycle", maxConcurrent: 100 },
+    100,
+  );
+  const initialSeed = createSimulation(config, 7).randomSeed;
+  const { state, waves } = run(config, 1.4);
+  expect(waves).toHaveLength(4);
+  waves.forEach((wave, waveIndex) => {
+    const pattern = PATTERNS[waveIndex % PATTERNS.length];
+    expect(wave.positions).toEqual(
+      pattern.map((p) => ({ x: CENTRE.x + p.x, y: CENTRE.y + p.y })),
+    );
+  });
+  expect(state.randomSeed).toBe(initialSeed);
+  expect(run(config, 1.4).waves).toEqual(waves);
+});
+
+test("maxWaves stops a wave after the exact count and never fires it again", () => {
+  const config = configWith(
+    { patternSelection: "cycle", maxWaves: 3, patterns: [PATTERNS[2]] },
+    100,
+  );
+  const { state, waves } = run(config, 2);
+  expect(waves).toHaveLength(3);
+  waves.forEach((wave, index) => {
+    const due = 0.5 + index * 0.25;
+    expect(wave.at).toBeGreaterThanOrEqual(due - 1e-9);
+    expect(wave.at).toBeLessThan(due + STEP + 1e-9);
+  });
+  expect(state.enemies.filter((e) => e.archetypeId === "hazard")).toHaveLength(3);
+  // State remains capped on later updates too.
+  const fromState = state.enemies.filter((e) => e.archetypeId === "hazard").length;
+  for (let tick = 0; tick < Math.round(1 / STEP); tick++)
+    advanceSimulation(state, STEP, idle);
+  expect(state.enemies.filter((e) => e.archetypeId === "hazard")).toHaveLength(fromState);
+});
+
+test("explicit random patternSelection keeps one RNG draw per wave like the default", () => {
+  const implicit = run(configWith({}, 100), 1.2);
+  const explicit = run(configWith({ patternSelection: "random" }, 100), 1.2);
+  expect(explicit.waves).toEqual(implicit.waves);
+  expect(explicit.state.randomSeed).toBe(implicit.state.randomSeed);
+  let seed = createSimulation(configWith({}, 100), 7).randomSeed;
+  const seeds: number[] = [];
+  for (let i = 0; i < implicit.waves.length; i++) {
+    seed = nextSeed(seed);
+    seeds.push(seed);
+  }
+  expect(implicit.state.randomSeed).toBe(seeds[seeds.length - 1]);
+});
+
+test("staggered waves on one owner keep firing independently", () => {
+  const config = configWithWaves(
+    [
+      {
+        firstSpawnSeconds: 0.25,
+        everySeconds: 10,
+        patterns: [PATTERNS[2]],
+        maxConcurrent: 100,
+      },
+      {
+        firstSpawnSeconds: 0.75,
+        everySeconds: 10,
+        patterns: [PATTERNS[1]],
+        maxConcurrent: 100,
+      },
+    ],
+    100,
+  );
+  const { waves } = run(config, 1);
+  expect(waves).toHaveLength(2);
+  expect(waves[0].at).toBeGreaterThanOrEqual(0.25 - 1e-9);
+  expect(waves[0].at).toBeLessThan(0.25 + STEP + 1e-9);
+  expect(waves[0].positions).toEqual([
+    { x: CENTRE.x + PATTERNS[2][0].x, y: CENTRE.y + PATTERNS[2][0].y },
+  ]);
+  expect(waves[1].at).toBeGreaterThanOrEqual(0.75 - 1e-9);
+  expect(waves[1].at).toBeLessThan(0.75 + STEP + 1e-9);
+  expect(waves[1].positions).toEqual(
+    PATTERNS[1].map((p) => ({ x: CENTRE.x + p.x, y: CENTRE.y + p.y })),
+  );
 });

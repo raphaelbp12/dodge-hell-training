@@ -78,8 +78,8 @@ test("every-boss medals need each encounter at its current rules", () => {
   expect(earnedMedals(cleared.slice(1))).not.toContain("clear-every-boss");
 });
 
-test("the clear-every-boss medal names the seven bosses it asks for", () => {
-  expect(ENCOUNTER_LIST).toHaveLength(7);
+test("the clear-every-boss medal asks for every shipped encounter", () => {
+  expect(ENCOUNTER_LIST).toHaveLength(8);
   const medal = MEDALS.find((m) => m.id === "clear-every-boss")!;
   expect(medal.name).toBe("Seven Crowns");
 });
@@ -107,7 +107,7 @@ test("Seven Crowns counts a full Challenge clear at any difficulty, but not a dr
 test("DC-V59-25: a full Orrery clear counts for Seven Crowns and a drill of it counts for nothing", () => {
   const orrery = encounterConfigOf("orrery").rulesVersion;
   const others = versions.filter((v) => v !== orrery).map((v) => record({ rulesVersion: v, outcome: "cleared" }));
-  expect(others).toHaveLength(6);
+  expect(others).toHaveLength(7);
   expect(earnedMedals([...others, record({ rulesVersion: orrery, outcome: "cleared" })])).toContain("clear-every-boss");
   expect(earnedMedals([...others, record({ rulesVersion: `${orrery}-drill-p0`, outcome: "cleared" })])).not.toContain("clear-every-boss");
 });

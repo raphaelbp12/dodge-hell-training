@@ -793,6 +793,30 @@
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 21 }
+    },
+    "leucoryx-tank": {
+      "source": "docs/leucoryx-encounter.md v1",
+      "damageHp": 193.75,
+      "speedTilesPerSecond": 5.5,
+      "armorPiercing": false,
+      "conditions": [{ "key": "paralyzed", "seconds": 0.4 }],
+      "body": { "shape": "beveled-octagon", "widthTiles": 1, "heightTiles": 1 },
+      "appearance": "leucoryx-tank",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 27.5 }
+    },
+    "leucoryx-gun-bullet": {
+      "source": "docs/leucoryx-encounter.md v1",
+      "damageHp": 77.5,
+      "speedTilesPerSecond": 8,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 1, "heightTiles": 1 },
+      "appearance": "leucoryx-gun-bullet",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 40 }
     }
   }
 }

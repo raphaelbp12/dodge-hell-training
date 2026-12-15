@@ -61,6 +61,12 @@ export const BOSS_EMBLEMS: Readonly<Record<string, readonly EmblemPath[]>> = {
     { d: circle(32, 20, 3.5), filled: true },
     { d: circle(54, 44, 3.5), filled: true },
   ],
+  leucoryx: [
+    { d: "M18 16 V48 C18 56 46 56 46 48 V16", strokeWidth: 4 },
+    { d: ellipse(32, 16, 14, 5), strokeWidth: 4 },
+    { d: circle(32, 36, 8), strokeWidth: 2.5 },
+    { d: circle(32, 36, 3), filled: true },
+  ],
 };
 
 export const FALLBACK_EMBLEM: readonly EmblemPath[] = [{ d: circle(32, 32, 20), filled: true }];

@@ -61,6 +61,12 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "orrery-rim-post": { kind: "none", accent: c.ink },
   "orrery-sky": { kind: "none", accent: c.ink },
   "orrery-star": { kind: "none", accent: c.ink },
+  // Leucoryx counter (docs/leucoryx-encounter.md v1): authored placeholder looks.
+  "leucoryx-cylinder": { kind: "cube", accent: c.leucoryxSteel },
+  "leucoryx-gun": { kind: "turret", accent: c.leucoryxSteel },
+  // Ground-hazard portal and hidden tank columns: the renderer draws no body.
+  "leucoryx-portal": { kind: "none", accent: c.ink },
+  "leucoryx-tank-column": { kind: "none", accent: c.ink },
 };
 
 /** A shadow only, so an archetype added later is still grounded. */

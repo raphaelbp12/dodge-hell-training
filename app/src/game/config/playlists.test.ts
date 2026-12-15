@@ -19,10 +19,11 @@ describe("shipped playlists", () => {
     expect(PLAYLISTS.map((playlist) => playlist.displayName)).toEqual(["Easy", "Normal", "Hard"]);
   });
 
-  test("no playlist has Orrery: it carries its own goal (DC-V59-25)", () => {
+  test("no playlist has Orrery or Leucoryx: they carry their own goals (DC-V59-25)", () => {
     for (const playlist of PLAYLISTS) {
       expect(playlist.entries).toHaveLength(6);
       expect(playlist.entries.map((entry) => entry.encounterId)).not.toContain("orrery");
+      expect(playlist.entries.map((entry) => entry.encounterId)).not.toContain("leucoryx");
     }
   });
 

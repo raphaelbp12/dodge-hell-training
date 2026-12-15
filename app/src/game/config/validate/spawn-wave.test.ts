@@ -69,8 +69,51 @@ test.each([
   ["an empty pattern", { patterns: [[]] }],
   ["a live cap above the minion cap", { maxConcurrent: 9 }],
   ["a zero live cap", { maxConcurrent: 0 }],
+  ["an unknown pattern selection", { patternSelection: "sequential" }],
+  ["zero maxWaves", { maxWaves: 0 }],
+  ["negative maxWaves", { maxWaves: -1 }],
+  ["non-integer maxWaves", { maxWaves: 1.5 }],
 ])("spawn waves reject %s", (_name, override) => {
   expect(() => build({ spawnWaves: [{ ...WAVE, ...override }] })).toThrow(RangeError);
+});
+
+test("spawn wave optional fields round-trip to the runtime and stay absent when omitted", () => {
+  const authored = {
+    ...WAVE,
+    patternSelection: "cycle" as const,
+    maxWaves: 3,
+  };
+  const owner = build({ spawnWaves: [authored] }).owner;
+  expect(owner.spawnWaves).toEqual([authored]);
+  expect(archetypeFromAuthored(owner).spawnWaves).toEqual([
+    {
+      archetypeId: "hazard",
+      firstSpawnSeconds: 0.4,
+      everySeconds: 3.2,
+      patterns: WAVE.patterns,
+      maxConcurrent: 8,
+      patternSelection: "cycle",
+      maxWaves: 3,
+    },
+  ]);
+  const bare = archetypeFromAuthored(build({ spawnWaves: [WAVE] }).owner);
+  expect(bare.spawnWaves![0]).not.toHaveProperty("patternSelection");
+  expect(bare.spawnWaves![0]).not.toHaveProperty("maxWaves");
+});
+
+test("spawn wave pattern selection and maxWaves validate their values", () => {
+  expect(() =>
+    build({ spawnWaves: [{ ...WAVE, patternSelection: "random", maxWaves: 1 }] }),
+  ).not.toThrow();
+  expect(() =>
+    build({ spawnWaves: [{ ...WAVE, patternSelection: "cycle", maxWaves: 2 }] }),
+  ).not.toThrow();
+  expect(() =>
+    build({ spawnWaves: [{ ...WAVE, patternSelection: "sequential" }] }),
+  ).toThrow(/patternSelection/);
+  expect(() => build({ spawnWaves: [{ ...WAVE, maxWaves: 0 }] })).toThrow(/maxWaves/);
+  expect(() => build({ spawnWaves: [{ ...WAVE, maxWaves: -1 }] })).toThrow(/maxWaves/);
+  expect(() => build({ spawnWaves: [{ ...WAVE, maxWaves: 1.5 }] })).toThrow(/maxWaves/);
 });
 
 test("an interval of exactly one 60 Hz step is accepted", () => {

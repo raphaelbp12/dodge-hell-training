@@ -1,6 +1,6 @@
 import type { ProjectileAppearanceSpec } from "../game/config/encounter";
 import { appearanceRgbaPixels } from "../game/phaser/appearance-pixels";
-import { squareCornersTiles } from "../game/models";
+import { rectangleCornersTiles, squareCornersTiles } from "../game/models";
 import type { PreviewFrame } from "./previewModel";
 import {
   octagonOutlineVertices,
@@ -104,7 +104,12 @@ function drawArena(
       2 * Math.PI,
     );
   } else {
-    (arena.kind === "square" ? squareCornersTiles(arena) : octagonOutlineVertices(arena)).forEach((vertex, index) => {
+    (arena.kind === "square"
+      ? squareCornersTiles(arena)
+      : arena.kind === "rectangle"
+        ? rectangleCornersTiles(arena)
+        : octagonOutlineVertices(arena)
+    ).forEach((vertex, index) => {
       const point = tileToCanvas(vertex, view, arena, canvasPixels);
       if (index === 0) context.moveTo(point.x, point.y);
       else context.lineTo(point.x, point.y);
