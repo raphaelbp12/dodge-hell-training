@@ -336,6 +336,8 @@ test.each([
   [SPEEDS_UP, 4, 20, 3],
   [SLOWS_DOWN, 8, 7.5, 1],
   [SLOWS_DOWN, 8, 16, 3],
+  // The 2 s ramp ends at 2 + 12 tiles; the last 12 tiles take 1.5 s at 8: 0.5 + 2 + 1.5 = 4 (a ramp that is not 1 s).
+  [{ ...SPEEDS_UP, accelerationTilesPerSecondSquared: 2 }, 4, 26, 4],
 ])("accelerating lifetime %# ends where the distance equals the range", (motion, v0, range, expected) => {
   expect(acceleratingLifetimeSeconds({ ...motion, rangeTiles: range }, v0)).toBeCloseTo(expected, 9);
 });

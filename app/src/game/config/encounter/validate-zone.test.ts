@@ -3,7 +3,7 @@ import { encounterConfigOf } from "./authored";
 import type { EncounterConfig, EnemyArchetype, PhaseSpawnSpec, PhaseSpec, SubPhaseSpec } from "./types";
 import { validateEncounterConfig } from "./validate";
 
-// Plan V59: the zone archetype must be reachable from the primary or the timed spawn, also through phase spawns.
+// Plan V59: the zone archetype must be reachable from the primary or the timed spawn, also through phase and sub-phase spawns.
 const BASE = encounterConfigOf("orrery");
 const TEMPLATE = BASE.archetypes[BASE.primaryArchetypeId];
 const PHASE = TEMPLATE.phases[0];
@@ -15,50 +15,87 @@ const archetype = (phase: Partial<PhaseSpec>): EnemyArchetype => ({
   ...TEMPLATE,
   phases: [{ ...PHASE, spawns: null, subPhases: null, ...phase }],
 });
+const subPhase = (spawns: PhaseSpawnSpec[] | null): SubPhaseSpec => ({
+  id: "sub",
+  durationSeconds: 1,
+  telegraphSeconds: 0,
+  invulnerableOnEnterSeconds: 0,
+  movement: null,
+  attacks: [],
+  spawns,
+});
 
-/** The zone check's own message, or null when it passes (the rest of the synthetic config is not validated). */
-function zoneError(archetypes: Record<string, EnemyArchetype>): string | null {
+/**
+ * The zone check's own message, or null when it passes. The primary archetype
+ * is "p", the timed spawn's is "t", the zone's is "z". A TypeError (a walk that
+ * crashed) is rethrown, so "accepted" can never mean "crashed".
+ */
+function zoneError(archetypes: Record<string, EnemyArchetype>, zone = "z"): string | null {
   const config: EncounterConfig = {
     ...BASE,
-    primaryArchetypeId: "a",
-    spawns: { ...BASE.spawns, archetypeId: "a" },
+    primaryArchetypeId: "p",
+    spawns: { ...BASE.spawns, archetypeId: "t" },
     archetypes,
-    surviveZone: { ...BASE.surviveZone!, archetype: "z" },
+    surviveZone: { ...BASE.surviveZone!, archetype: zone },
   };
   try {
     validateEncounterConfig(config);
   } catch (error) {
+    if (error instanceof TypeError) throw error;
     const message = (error as Error).message;
     if (ZONE_ERROR.test(message)) return message;
   }
   return null;
 }
 
-test("a zone archetype reachable only through a phase spawn is accepted", () => {
-  expect(zoneError({ a: archetype({ spawns: [spawnOf("z")] }), z: archetype({}) })).toBeNull();
+const plain = { p: archetype({}), t: archetype({}), z: archetype({}) };
+
+test("the primary archetype itself is a valid zone archetype, though the timed spawn differs", () => {
+  expect(zoneError(plain, "p")).toBeNull();
+});
+
+test("the timed-spawn archetype itself is a valid zone archetype, though the primary differs", () => {
+  expect(zoneError(plain, "t")).toBeNull();
+});
+
+test("a zone archetype reachable only from the primary's phase spawn is accepted", () => {
+  expect(zoneError({ ...plain, p: archetype({ spawns: [spawnOf("z")] }) })).toBeNull();
+});
+
+test("a zone archetype reachable only from the timed archetype's phase spawn is accepted", () => {
+  expect(zoneError({ ...plain, t: archetype({ spawns: [spawnOf("z")] }) })).toBeNull();
 });
 
 test("a zone archetype reachable only through a sub-phase spawn is accepted", () => {
-  const sub: unknown = { ...PHASE.subPhases?.[0], spawns: [spawnOf("z")] };
-  expect(zoneError({ a: archetype({ subPhases: [sub as SubPhaseSpec] }), z: archetype({}) })).toBeNull();
+  expect(zoneError({ ...plain, p: archetype({ subPhases: [subPhase([spawnOf("z")])] }) })).toBeNull();
+});
+
+test("a sub-phase spawn is read beside the phase's own spawns", () => {
+  const phase = { spawns: [spawnOf("t")], subPhases: [subPhase([spawnOf("z")])] };
+  expect(zoneError({ ...plain, p: archetype(phase) })).toBeNull();
 });
 
 test("a zone archetype reachable through a spawn of a spawned enemy is accepted", () => {
-  const archetypes = { a: archetype({ spawns: [spawnOf("b")] }), b: archetype({ spawns: [spawnOf("z")] }), z: archetype({}) };
+  const archetypes = { ...plain, p: archetype({ spawns: [spawnOf("b")] }), b: archetype({ spawns: [spawnOf("z")] }) };
   expect(zoneError(archetypes)).toBeNull();
 });
 
 test("a spawn of a visited archetype is not walked twice, so a spawn cycle ends", () => {
-  const archetypes = { a: archetype({ spawns: [spawnOf("b")] }), b: archetype({ spawns: [spawnOf("a"), spawnOf("z")] }), z: archetype({}) };
+  const archetypes = { ...plain, p: archetype({ spawns: [spawnOf("b")] }), b: archetype({ spawns: [spawnOf("p"), spawnOf("z")] }) };
   expect(zoneError(archetypes)).toBeNull();
 });
 
-test("an archetype without phases, or a spawn naming an unknown archetype, does not crash the walk", () => {
+test("an archetype without phases, a phase without spawns and a sub-phase without spawns add nothing and do not crash", () => {
   const bare: unknown = { ...TEMPLATE, phases: undefined };
-  expect(zoneError({ a: bare as EnemyArchetype, z: archetype({}) })).toMatch(ZONE_ERROR);
-  expect(zoneError({ a: archetype({ spawns: [spawnOf("missing")] }), z: archetype({}) })).toMatch(ZONE_ERROR);
+  expect(zoneError({ ...plain, p: bare as EnemyArchetype })).toMatch(ZONE_ERROR);
+  expect(zoneError({ ...plain, p: archetype({}) })).toMatch(ZONE_ERROR);
+  expect(zoneError({ ...plain, p: archetype({ subPhases: [subPhase(null)] }) })).toMatch(ZONE_ERROR);
+});
+
+test("a spawn naming an unknown archetype does not crash the walk", () => {
+  expect(zoneError({ ...plain, p: archetype({ spawns: [spawnOf("missing")] }) })).toMatch(ZONE_ERROR);
 });
 
 test("an unreachable zone archetype is rejected", () => {
-  expect(zoneError({ a: archetype({}), z: archetype({}) })).toMatch(ZONE_ERROR);
+  expect(zoneError(plain)).toMatch(ZONE_ERROR);
 });
