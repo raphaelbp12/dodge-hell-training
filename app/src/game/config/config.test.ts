@@ -2103,46 +2103,44 @@ test("the live collision-part bound is the shard bound times the largest compoun
   );
 });
 
-// Step 24.3: the same seed and input reproduce a full Queen fight
-// identically (every scatter bearing, wander target and spawn placement)
-// regardless of frame rate or whether frames arrive one fixed step at a
-// time or batched up to `maxStepsPerUpdate`, mirroring the Crystal Worm's
-// own cross-rate equivalence test in simulation.test.ts.
-test("the Killer Bee Queen's full fight is deterministic across frame rates and step batching", () => {
-  // Four full fights (~400s of simulated time each) run here sequentially,
-  // and each drains the Queen through the real weapon path in
-  // `advanceSimulation`, crossing every HP gate. The input is a function of
-  // simulation time only. The player stands on the Queen's position and the
-  // aim turns by a fixed angle, both set on every eighth fixed step (the
-  // common boundary of 1/30 s, 1/120 s, one-step and maxStepsPerUpdate-step
-  // frames). The reference run (one step per frame) records the player
-  // position per boundary; the other frame rates replay that table, so no
-  // run reads its own state to decide its input.
+// Step 24.3: every Queen phase exit (each HP gate, phase 5's timed exit and
+// the final clear) gives the same state whether frames arrive one fixed step
+// at a time, at 1/30 s, at 1/120 s or batched up to `maxStepsPerUpdate`, so a
+// gate crossed in the middle of a batched frame changes nothing. Arbitrary
+// batching inside a phase is covered by the partition property in
+// simulation.property.test.ts; this test replaced a four-full-fight run
+// (~1,600 s simulated) that kept timing out on CI.
+test("the Killer Bee Queen's phase exits are deterministic across frame rates and step batching", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
+  const queen = queenConfig.archetypes[queenConfig.primaryArchetypeId];
+  const maxHealthHp = queen.health?.maxHealthHp ?? 0;
   const stepSeconds = queenConfig.simulation.fixedStepSeconds;
+  const weaponHpPerStep = queenConfig.player.weapon.dpsHpPerSecond * stepSeconds;
+  // The common step boundary of 1/30 s, 1/120 s, one-step and 8-step frames.
   const driveEvery = 8;
-  const aimTurnRadiansPerBoundary = 0.5;
-  type PlayerPositions = Map<number, { x: number; y: number }>;
-  const runToCleared = (frameSeconds: number, positions: PlayerPositions) => {
-    const recording = positions.size === 0;
-    const state = createSimulation(queenConfig, 1);
+  expect(queenConfig.simulation.maxStepsPerUpdate).toBe(driveEvery);
+  // Starts in `phaseIndex` two weapon steps above its exit gate and runs each
+  // frame until `untilTick` or until `stop` holds. The weapon drains the
+  // Queen through `advanceSimulation`; the input is set from the state on
+  // every eighth step, where every frame rate stands at the same tick.
+  const run = (
+    phaseIndex: number,
+    frameSeconds: number,
+    untilTick: number,
+    stop: (state: ReturnType<typeof createSimulation>) => boolean = () => false,
+  ) => {
+    const state = createSimulation(queenConfig, 1, { startPhaseIndex: phaseIndex });
     state.debugSettings = { ...state.debugSettings, godMode: true };
-    const input = { north: false, south: false, east: false, west: false, aimRadians: 0 as number };
-    let lastDrivenIndex = -1;
-    for (let frame = 0; frame < 400_000 && state.phase === "playing"; frame++) {
-      const stepIndex = Math.round(state.elapsedSeconds / stepSeconds);
-      if (stepIndex % driveEvery === 0 && stepIndex !== lastDrivenIndex) {
-        lastDrivenIndex = stepIndex;
-        const boundary = stepIndex / driveEvery;
-        if (recording) positions.set(boundary, { ...state.enemies[0].positionTiles });
-        const position = positions.get(boundary);
-        if (position === undefined) throw new Error(`no recorded position for boundary ${boundary}`);
-        state.player.positionTiles = { ...position };
-        input.aimRadians = boundary * aimTurnRadiansPerBoundary;
-        // HP is set here only to keep the weapon from ending the run early:
-        // it also reaches the minions standing near the Queen, and any enemy
-        // at 0 HP clears the run, so their HP is restored to full on each
-        // boundary. The Queen's HP is never touched.
+    const gateFraction = queen.phases[phaseIndex + 1]?.enterAtHpFraction ?? 0;
+    state.enemies[0].healthHp = gateFraction * maxHealthHp + 2 * weaponHpPerStep;
+    let input = aimAtPrimary(state);
+    let lastDrivenTick = -1;
+    while (state.phase === "playing" && state.ticksElapsed < untilTick && !stop(state)) {
+      if (state.ticksElapsed % driveEvery === 0 && state.ticksElapsed !== lastDrivenTick) {
+        lastDrivenTick = state.ticksElapsed;
+        input = aimAtPrimary(state);
+        // The weapon also reaches minions near the Queen, and a minion at
+        // 0 HP would end the run, so their HP is kept full.
         for (const minion of state.enemies.slice(1))
           if (minion.healthHp !== null)
             minion.healthHp =
@@ -2151,19 +2149,25 @@ test("the Killer Bee Queen's full fight is deterministic across frame rates and 
       }
       advanceSimulation(state, frameSeconds, input);
     }
-    expect(state.phase).toBe("cleared");
     return state;
   };
-  const positions: PlayerPositions = new Map();
-  const reference = runToCleared(stepSeconds, positions);
-  expect(reference.elapsedSeconds).toBeGreaterThan(300);
-  for (const frameSeconds of [
-    1 / 30,
-    1 / 120,
-    queenConfig.simulation.maxStepsPerUpdate * stepSeconds,
-  ])
-    expect(runToCleared(frameSeconds, positions)).toEqual(reference);
-}, 120_000);
+  for (let phaseIndex = 0; phaseIndex < queen.phases.length; phaseIndex++) {
+    const exited = run(
+      phaseIndex,
+      stepSeconds,
+      Math.ceil(60 / stepSeconds),
+      (state) => state.enemies[0].phaseIndex !== phaseIndex,
+    );
+    expect(
+      exited.phase === "cleared" || exited.enemies[0].phaseIndex === phaseIndex + 1,
+    ).toBe(true);
+    // A short tail past the exit, rounded to a whole drive boundary.
+    const untilTick = Math.ceil((exited.ticksElapsed + 2 * driveEvery) / driveEvery) * driveEvery;
+    const reference = run(phaseIndex, stepSeconds, untilTick);
+    for (const frameSeconds of [1 / 30, 1 / 120, driveEvery * stepSeconds])
+      expect(run(phaseIndex, frameSeconds, untilTick)).toEqual(reference);
+  }
+}, 60_000);
 
 test("the Killer Bee Queen's phases are deterministic across frame rates and step batching", () => {
   // Plan V31 D-31-19: no aim, so nothing drains her. A per-frame weapon aim
