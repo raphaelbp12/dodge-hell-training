@@ -1,7 +1,7 @@
 import { challengeRulesVersion } from "../../game/config/challenge-entry";
 import { DIFFICULTIES, DIFFICULTY_IDS } from "../../game/config/difficulties";
 import { ENCOUNTER_LIST, encounterConfigOf } from "../../game/config/encounter";
-import type { AttemptRecord } from "../../storage/attempts";
+import { surviveSecondsOf, type AttemptRecord } from "../../storage/attempts";
 
 export type MedalTier = "bronze" | "silver" | "gold";
 
@@ -35,7 +35,7 @@ const EYE = "M3 12 C6 7 18 7 21 12 C18 17 6 17 3 12 Z";
 const STAR = "M12 3 L14.5 9.5 L21 10 L16 14.5 L17.5 21 L12 17.5 L6.5 21 L8 14.5 L3 10 L9.5 9.5 Z";
 
 const survived = (seconds: number) => (facts: Facts) =>
-  facts.fights.some((record) => record.elapsedSeconds >= seconds);
+  facts.fights.some((record) => surviveSecondsOf(record) >= seconds);
 const clearedWithin = (hits: number) => (facts: Facts) =>
   facts.fights.some(
     (record) => record.outcome === "cleared" && record.hitsTaken <= hits,
@@ -50,7 +50,7 @@ const RULES: readonly MedalRule[] = [
   { id: "survive-120", name: "Undying", description: "Survive 120 seconds in a full fight.", tier: "gold", glyph: HOURGLASS, earned: survived(120) },
   {
     id: "survive-60-clean", name: "Unbroken", description: "Survive 60 seconds in a full fight taking at most 3 hits.", tier: "silver", glyph: SHIELD,
-    earned: (f) => f.fights.some((r) => r.elapsedSeconds >= 60 && r.hitsTaken <= 3),
+    earned: (f) => f.fights.some((r) => surviveSecondsOf(r) >= 60 && r.hitsTaken <= 3),
   },
   { id: "clear", name: "Slayer", description: "Clear a full fight.", tier: "bronze", glyph: SKULL, earned: clearedWithin(Infinity) },
   { id: "clear-5-hits", name: "Scarred Victor", description: "Clear a full fight taking at most 5 hits.", tier: "silver", glyph: SKULL, earned: clearedWithin(5) },

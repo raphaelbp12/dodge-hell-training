@@ -97,3 +97,9 @@ test("Six Crowns counts a full Challenge clear at any difficulty, but not a dril
   // Challenge records feed no other medal.
   expect(earnedMedals(othersInChallenge)).toEqual(["first-attempt"]);
 });
+
+test("plan V59 step 164.2: a medal threshold reads the survive clock and falls back to elapsed time", () => {
+  expect(earnedMedals([record({ elapsedSeconds: 40, surviveClockSeconds: 60 })])).toContain("survive-60");
+  expect(earnedMedals([record({ elapsedSeconds: 60 })])).toContain("survive-60");
+  expect(earnedMedals([record({ elapsedSeconds: 70, surviveClockSeconds: 20 })])).not.toContain("survive-30");
+});

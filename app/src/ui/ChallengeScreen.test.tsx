@@ -315,14 +315,14 @@ test("the countdown and the pause screen state the goal and how to meet it", asy
   expect(within(screen.getByLabelText("Paused overlay")).getByText(goal.title)).toBeVisible();
 });
 
-test("the countdown shows only on a survive entry and reads the published elapsed time", async () => {
+test("the countdown shows only on a survive entry and reads the published survive clock", async () => {
   const user = userEvent.setup();
   mount();
   await startRunOf(user, "Normal");
   const seconds = entryOf("normal", 0).config.surviveSeconds!;
-  publish(survivedView({ elapsedSeconds: 10 }));
+  publish(survivedView({ surviveClockSeconds: 10 }));
   expect(screen.getByLabelText("Time remaining")).toHaveTextContent(`${(seconds - 10).toFixed(1)} s`);
-  publish(survivedView({ elapsedSeconds: seconds + 5 }));
+  publish(survivedView({ surviveClockSeconds: seconds + 5 }));
   expect(screen.getByLabelText("Time remaining")).toHaveTextContent("0.0 s");
 });
 

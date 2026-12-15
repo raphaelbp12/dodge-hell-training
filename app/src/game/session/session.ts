@@ -36,6 +36,8 @@ export type AttemptResult = Readonly<{
   attemptId: number;
   rulesVersion: string;
   elapsedSeconds: number;
+  /** Plan V59: the time the survive goal is measured in; equals `elapsedSeconds` without a zone. */
+  surviveClockSeconds?: number;
   hitsTaken: number;
   outcome: "death" | "cleared";
 }>;
@@ -270,6 +272,7 @@ export class SessionController {
       attemptId: this.attemptId,
       rulesVersion: this.simulation.rulesVersion,
       elapsedSeconds: this.simulation.elapsedSeconds,
+      surviveClockSeconds: this.simulation.surviveClockTicks * this.simulation.config.simulation.fixedStepSeconds,
       hitsTaken: this.simulation.hitsTaken,
       outcome: this.simulation.phase === "cleared" ? "cleared" : "death",
     });

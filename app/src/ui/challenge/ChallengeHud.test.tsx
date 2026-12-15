@@ -40,13 +40,13 @@ test("the rail block of a survive fight counts the goal's time down and never be
   const challenge = session();
   const seconds = challenge.goal.surviveSeconds!;
   const { rerender, container } = render(
-    <RailGoal challenge={challenge} view={encounterView({ status: "running", elapsedSeconds: 4 })} />,
+    <RailGoal challenge={challenge} view={encounterView({ status: "running", surviveClockSeconds: 4 })} />,
   );
   expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 2 of 4, Easy");
   expect(screen.getByText(challenge.goal.title)).toBeVisible();
   expect(screen.getByLabelText("Time remaining")).toHaveTextContent(`${(seconds - 4).toFixed(1)} s`);
   expect(states(container)).toEqual(["done", "current", "ahead", "ahead"]);
-  rerender(<RailGoal challenge={challenge} view={encounterView({ status: "running", elapsedSeconds: seconds + 9 })} />);
+  rerender(<RailGoal challenge={challenge} view={encounterView({ status: "running", surviveClockSeconds: seconds + 9 })} />);
   expect(screen.getByLabelText("Time remaining")).toHaveTextContent("0.0 s");
 });
 
@@ -85,7 +85,7 @@ test("a cleared or lost fight moves the rail pips with the run", () => {
 
 test("the survive bar over the playfield is decorative and drains with the time left", () => {
   const { container } = render(
-    <SurviveBar displayName="Loom" surviveSeconds={40} view={encounterView({ status: "running", elapsedSeconds: 10 })} />,
+    <SurviveBar displayName="Loom" surviveSeconds={40} view={encounterView({ status: "running", surviveClockSeconds: 10 })} />,
   );
   const bar = container.firstElementChild!;
   expect(bar).toHaveAttribute("aria-hidden", "true");
@@ -101,7 +101,7 @@ test("the rail track of a survive fight drains with the time left", () => {
   const challenge = session();
   const seconds = challenge.goal.surviveSeconds!;
   const { container } = render(
-    <RailGoal challenge={challenge} view={encounterView({ status: "running", elapsedSeconds: seconds / 4 })} />,
+    <RailGoal challenge={challenge} view={encounterView({ status: "running", surviveClockSeconds: seconds / 4 })} />,
   );
   expect(trackWidth(container)).toBeCloseTo(75);
 });
@@ -146,4 +146,25 @@ test("the goal call states the goal and how to meet it", () => {
   expect(screen.getByText("Goal")).toBeVisible();
   expect(screen.getByText(goal.title)).toBeVisible();
   expect(screen.getByText(goal.hint)).toBeVisible();
+});
+
+test("plan V59 step 164.2: the remaining time follows the survive clock and x2 shows only while the zone is lit", () => {
+  const challenge = session();
+  const seconds = challenge.goal.surviveSeconds!;
+  const { rerender } = render(
+    <RailGoal
+      challenge={challenge}
+      view={encounterView({ status: "running", elapsedSeconds: 4, surviveClockSeconds: 10, surviveZone: { chargeFraction: 1, lit: true } })}
+    />,
+  );
+  expect(screen.getByLabelText("Time remaining")).toHaveTextContent(`${(seconds - 10).toFixed(1)} s`);
+  expect(screen.getByLabelText("Time remaining")).toHaveTextContent("x2");
+  rerender(
+    <RailGoal
+      challenge={challenge}
+      view={encounterView({ status: "running", elapsedSeconds: 4, surviveClockSeconds: 4, surviveZone: { chargeFraction: 0.5, lit: false } })}
+    />,
+  );
+  expect(screen.getByLabelText("Time remaining")).toHaveTextContent(`${(seconds - 4).toFixed(1)} s`);
+  expect(screen.getByLabelText("Time remaining")).not.toHaveTextContent("x2");
 });

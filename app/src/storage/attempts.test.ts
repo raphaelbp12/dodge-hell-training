@@ -194,3 +194,16 @@ test("snapshots own immutable copies rather than allowing callers to mutate save
   expect(Object.isFrozen(history.snapshot().records)).toBe(true);
   expect(Object.isFrozen(history.snapshot().records[0])).toBe(true);
 });
+
+test("plan V59 step 164.2: the best survive time reads the survive clock and falls back to elapsed time", () => {
+  const base = { rulesVersion: "v", hitsTaken: 0, outcome: "death" } as const;
+  expect(
+    retainedBestSeconds(
+      [
+        { ...base, id: "a", elapsedSeconds: 40, surviveClockSeconds: 55 },
+        { ...base, id: "b", elapsedSeconds: 50 },
+      ],
+      "v",
+    ),
+  ).toBe(55);
+});

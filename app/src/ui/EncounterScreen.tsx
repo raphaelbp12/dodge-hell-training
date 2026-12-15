@@ -135,6 +135,8 @@ export function EncounterScreen({
   const [view, setView] = useState<EncounterView>({
     healthHp: PALADIN_STATS.healthHp,
     elapsedSeconds: 0,
+    surviveClockSeconds: 0,
+    surviveZone: null,
     hitsTaken: 0,
     status: "countdown",
     countdownRemainingSeconds: config.session.startCountdownSeconds,

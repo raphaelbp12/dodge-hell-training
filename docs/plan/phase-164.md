@@ -21,6 +21,11 @@ The rules fingerprint already hashes the encounter entry, so a `surviveZone` on 
 
 **Acceptance:** an encounter with a `surviveZone` clears early by exactly the steps the lit zone added; an encounter without one is behaviour-identical and its fingerprint is unchanged; `npm run bench` against `main` passes the benchmark gate.
 
+**Execution and verification**
+
+Added `surviveZone` (type `SurviveZone` in `config/encounter/types.ts`) to `EncounterConfig`, the authored entry (`validate/encounter-data.ts`, with the numeric rules) and `authored.ts`; `validateEncounterConfig` rejects an archetype the encounter does not have. `SimulationState` gained `surviveClockTicks` and `surviveZoneChargeSteps` (0 in `createSimulation`); `advanceSurviveClock` in `simulation.ts` runs once per step after movement, and the clear check reads `surviveClockTicks * fixedStepSeconds`. Tests: `simulation/survive-zone.test.ts` (18 tests, run before the change and seen failing: charge, lit threshold, exact clearing steps 600 / 360 / 599, boundary, no enemy, validation, clone, determinism; the no-zone, death-wins and determinism cases passed at once because they describe unchanged behaviour). Checks run: `npx vitest run` on that file, `survive-goal.test.ts` and `src/game/config` (all pass), `npx tsc -b` clean. Choices: archetype existence is checked in `validateEncounterConfig` (the authored reader has no archetype list); a hand-built config skips the numeric rules, only authored data is checked. No new simulation module, so no Stryker shard change. `rules-fingerprint.json` and shipped data untouched. `npm run bench` not run (out of scope for this run).
+
+
 ### Step 164.2 - Survive Clock In The HUD, Results And History
 
 Status: pending. Dependencies: 164.1.
@@ -40,6 +45,11 @@ Elapsed real time stays what replays, the time counter and every other display u
 
 **Acceptance:** in a zone encounter the HUD, results and history agree with the simulation's clear; nothing changes for a stored attempt or an encounter without a zone.
 
+**Execution and verification**
+
+`AttemptResult.surviveClockSeconds` (optional, see choices), `EncounterView.surviveClockSeconds` and `surviveZone` (`{ chargeFraction, lit } | null`, built by `surviveView` in `phaser/encounter.ts`, defaults in `test/encounter-view.ts` and `EncounterScreen.tsx`). `ChallengeHud` remaining time and both bars read the survive clock; `x2` shows in the rail and the survive bar while lit. `ResultsPanel` shows the survive clock against the goal and compares with it. `storage/attempts.ts` gained an optional validated `surviveClockSeconds`, `surviveSecondsOf` (falls back to elapsed time) used by `retainedBestSeconds`, the history sparkline and medals. Tests added and seen failing first: ChallengeHud clock and x2, ResultsPanel survive-clock display, medals, retained best, session result field. Existing ChallengeHud and ChallengeScreen tests that drove the countdown with `elapsedSeconds` now set `surviveClockSeconds` (deliberate behaviour change); one test title was renamed with `sed -i`. Checks: vitest on `src/ui`, `src/storage`, `src/game/session`, `src/game/replay`, `src/App*.test.tsx` all pass; `npx tsc -b` clean. Choices: `AttemptResult.surviveClockSeconds` is optional so about 30 existing fixtures need no change (consumers fall back to elapsed time); `SessionRail` needed no edit because its goal block is `RailGoal`, and its time counter stays elapsed time; replay format untouched.
+
+
 ### Step 164.3 - Draw The Zone
 
 Status: pending. Dependencies: 164.1.
@@ -53,3 +63,8 @@ Use colours from the existing decoration palette; plan V59's phase 166 adds the 
 **Focused checks:** a failing test first that the renderer draws one ring per zone enemy at the authored radius and none without a zone, and that the lit state changes its colour. Run the changed renderer test file and `npx tsc -b`.
 
 **Acceptance:** a zone is visible, follows its enemy, and shows its charge and lit state; an encounter without a zone draws nothing new.
+
+**Execution and verification**
+
+New `phaser/survive-zone-ring.ts` (`drawSurviveZone`), called in `ArenaRenderer.drawWorld` before bodies on the `bodies` layer (depth 1, under projectiles): one stroked ring of `radiusTiles` per live zone enemy, no fill, alpha from 0.2 to 0.8 with the charge fraction, `decorColours.lilac` unlit and `decorColours.gold` lit. It has no animation, so reduced motion needs no branch. Tests in `phaser/survive-zone-ring.test.ts` (ring count, radius and position, no fill, nothing without a zone, alpha and lit colour), run before the module existed and seen failing. Checks: `npx vitest run src/game/phaser` (357 pass), `npx tsc -b` clean. Not run: `npm run verify`, Playwright, mutation, bench.
+

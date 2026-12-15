@@ -205,6 +205,7 @@ test("death returns one immutable result and retry cannot emit it again", () => 
     attemptId,
     rulesVersion: ENCOUNTER_CONFIG.rulesVersion,
     elapsedSeconds: tick,
+    surviveClockSeconds: tick,
     hitsTaken: 1,
     outcome: "death",
   });

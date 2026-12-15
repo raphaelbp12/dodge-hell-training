@@ -396,10 +396,21 @@ export type SpawnRule = Readonly<{
     | Readonly<{ rule: "arena-offset"; offsetTiles: Vector2 }>;
 }>;
 
+export type SurviveZone = Readonly<{
+  archetype: string;
+  radiusTiles: number;
+  chargeSeconds: number;
+  maxChargeSeconds: number;
+  /** An integer of at least 2. */
+  clockMultiplier: number;
+}>;
+
 export type EncounterConfig = Readonly<{
   rulesVersion: string;
   /** Plan V54: clears the attempt once elapsed time reaches it. Absent in Training. */
   surviveSeconds?: number;
+  /** Plan V59 DC-V59-15: while the player stays near a live enemy of `archetype`, the survive clock runs `clockMultiplier` times faster. */
+  surviveZone?: SurviveZone;
   /** Conditions every player attempt starts with and keeps until death. */
   permanentConditions?: readonly ConditionKey[];
   spawns: SpawnRule;

@@ -225,3 +225,25 @@ test("the Discord card follows the actions and precedes the history, on a Traini
   });
   expect(screen.getByText(cardText)).toBeVisible();
 });
+
+test("plan V59 step 164.2: a survive result shows the survive clock against the goal, not the elapsed time", () => {
+  const challenge = {
+    goal: { title: "Survive 60 s", hint: "", detail: null, surviveSeconds: 60, health: null },
+    entryLine: "Fight 1 of 1, Easy",
+    entry: { encounterId: "loom", difficulty: "easy" },
+    next: null,
+    runStatus: "failed",
+    entryNumber: 1,
+    entryCount: 1,
+    onOutcome: vi.fn(),
+    onNext: vi.fn(),
+    onNewRun: vi.fn(),
+    onPlaylists: vi.fn(),
+  } as unknown as Parameters<typeof ResultsPanel>[0]["challenge"];
+  renderPanel({
+    elapsedSeconds: 30,
+    panel: { challenge },
+    extra: { result: { attemptId: 1, rulesVersion: config.rulesVersion, elapsedSeconds: 30, surviveClockSeconds: 50, hitsTaken: 7, outcome: "death" } },
+  });
+  expect(screen.getByText("Survival time").nextElementSibling).toHaveTextContent("50.00 s of 60 s");
+});

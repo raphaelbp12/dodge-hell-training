@@ -56,7 +56,7 @@ export function ResultsPanel({
   const survive = challenge?.goal.surviveSeconds ?? null;
   const comparison = isDebug
     ? null
-    : compareResult(result.elapsedSeconds, historySnapshot.records, rulesVersion);
+    : compareResult(result.surviveClockSeconds ?? result.elapsedSeconds, historySnapshot.records, rulesVersion);
   return (
     <section
       className={styles.results}
@@ -87,7 +87,7 @@ export function ResultsPanel({
         <div>
           <dt>Survival time</dt>
           <dd className={styles.resultTime}>
-            {formatSeconds(result.elapsedSeconds, 2)}
+            {formatSeconds(survive === null ? result.elapsedSeconds : (result.surviveClockSeconds ?? result.elapsedSeconds), 2)}
             {survive !== null && <small> of {survive} s</small>}
           </dd>
         </div>

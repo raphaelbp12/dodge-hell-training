@@ -35,6 +35,8 @@ export function validateEncounterConfig(config: EncounterConfig): void {
     throw new RangeError("rulesVersion must not be empty");
   if (config.surviveSeconds !== undefined)
     assertPositive(config.surviveSeconds, "surviveSeconds");
+  if (config.surviveZone && !config.archetypes[config.surviveZone.archetype])
+    throw new RangeError("surviveZone.archetype must name an archetype of the encounter");
   const positiveValues = {
     fixedStepSeconds: config.simulation.fixedStepSeconds,
     maxStepsPerUpdate: config.simulation.maxStepsPerUpdate,

@@ -17,6 +17,7 @@ import {
   staircaseRowBoundsPixels,
 } from "./arena-staircase";
 import { drawGroundHazard } from "./ground-hazard";
+import { drawSurviveZone } from "./survive-zone-ring";
 import { hazardOutlinesOf } from "./terrain-art";
 import {
   createAppearanceTextures,
@@ -397,6 +398,7 @@ export class ArenaRenderer {
       graphics.fillStyle(color).fillPoints(points, true);
     };
     // Ground markings first, so every body is drawn over them.
+    drawSurviveZone(this.bodies, state, zoom);
     for (const enemy of enemies)
       if (archetypeOf(state.config, enemy.archetypeId).drawAs === "ground-hazard")
         drawGroundHazard(this.bodies, state, enemy, zoom);
