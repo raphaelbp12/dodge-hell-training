@@ -17,6 +17,20 @@ You run this project's verification gates and report. Work from the `app/` direc
 - Run every command in the foreground and wait for it to finish before reporting.
 - When the `test` gate fails with no failed test, the slow-test budget failed it: report the slow tests with their times (the `Slow tests` lines sit in the middle of `test.log`), say so plainly, and run `npm run build` once separately, because `npm run verify` skipped it.
 
+## Waiting for CI on a pushed pull request
+
+Run this from the repository root, on the branch that was pushed. It waits until GitHub has started at least one workflow run for the pushed commit and every run has finished:
+
+```
+sha=$(git rev-parse HEAD)
+timeout 540 sh -c "until gh run list --commit $sha --json status --jq 'length > 0 and all(.[]; .status == \"completed\")' | grep -q true; do sleep 30; done"; echo "exit=$?"
+```
+
+- `exit=124` means CI is still running: run the same command again, at most three times in all, then report "CI still running" with the output of `gh run list --commit $sha`. Never report a result you did not read.
+- Do not use `gh pr checks --watch`: it exits at once when no check has registered yet, and it never returns when GitHub leaves a finished check marked as in progress (seen on PR #169).
+- Then report each run of `gh run list --commit $sha --json databaseId,workflowName,conclusion`. For a run that failed, give the decisive lines of `gh run view <databaseId> --log-failed | tail -40`.
+- When the change touches `app/src`, also report the mutation run's annotations: `gh run view <databaseId> --log | grep -E "##\[(warning|error)\]" | cut -c1-200`. An error is a changed line no test runs; a warning is a mutant no test detected.
+
 ## Allowed fixes after a failed gate
 
 1. Lint or formatting: `npx oxlint --fix`, then re-run `npm run verify` once.
