@@ -78,6 +78,14 @@ export function ControlsDialog({ onClose }: { onClose: () => void }) {
           <kbd>Escape</kbd>
         </dt>
         <dd>Pause / resume, or close Controls</dd>
+        <dt>
+          <kbd>Enter</kbd>
+        </dt>
+        <dd>Challenge page: start the run</dd>
+        <dt>
+          <kbd>A</kbd> / <kbd>D</kbd>
+        </dt>
+        <dd>Challenge page: change the difficulty (the left and right arrows too)</dd>
         <dt>Mute</dt>
         <dd>Hit audio checkbox</dd>
         <dt>Resume</dt>

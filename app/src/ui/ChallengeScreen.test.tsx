@@ -158,6 +158,46 @@ test("selecting a difficulty only selects: its region, changes and best follow",
   expect(createEncounter).not.toHaveBeenCalled();
 });
 
+test("A, D and the arrows move the difficulty from anywhere on the landing, around the ends", async () => {
+  const user = userEvent.setup();
+  mount();
+  const checked = () => screen.getAllByRole("radio").find((radio) => (radio as HTMLInputElement).checked);
+  (document.activeElement as HTMLElement).blur();
+  for (const [key, name] of [
+    ["d", "Normal"],
+    ["{ArrowRight}", "Hard"],
+    ["d", "Easy"],
+    ["a", "Hard"],
+    ["{ArrowLeft}", "Normal"],
+  ]) {
+    await user.keyboard(key);
+    expect(checked()).toHaveAccessibleName(name);
+  }
+  // On a focused difficulty the arrows are the radio group's own: one step, not two.
+  screen.getByRole("radio", { name: "Normal" }).focus();
+  await user.keyboard("{ArrowRight}");
+  expect(checked()).toHaveAccessibleName("Hard");
+  expect(createEncounter).not.toHaveBeenCalled();
+});
+
+test("Enter starts the selected difficulty with focus on the page or on a difficulty, not on another control", async () => {
+  const user = userEvent.setup();
+  render(<button type="button">Elsewhere</button>);
+  const { unmount } = mount();
+  screen.getByRole("button", { name: "Elsewhere" }).focus();
+  await user.keyboard("{Enter}");
+  expect(created).toHaveLength(0);
+  await user.click(screen.getByRole("radio", { name: "Hard" }));
+  await user.keyboard("{Enter}");
+  expect(created).toHaveLength(1);
+  expect(options.config).toEqual(entryOf("hard", 0).config);
+  unmount();
+  mount();
+  (document.activeElement as HTMLElement).blur();
+  await user.keyboard("{Enter}");
+  expect(created).toHaveLength(2);
+});
+
 test("the default difficulty is the first one not completed, or the last when all are", () => {
   storeBests({ easy: { entriesCleared: 6, completed: true }, normal: { entriesCleared: 4, completed: false } });
   const first = mount();

@@ -38,6 +38,8 @@ const fightsInARow = (playlists: readonly Playlist[]) =>
 /** The landing's live preview alternates between these two fights. */
 const SHOWCASE_ENCOUNTER_IDS = ["celestial", "patience"];
 export const SHOWCASE_SECONDS = 25;
+/** Keys that move the Difficulty picker from anywhere on the landing, by physical key like WASD. */
+const DIFFICULTY_STEP_BY_CODE: Record<string, number> = { ArrowLeft: -1, KeyA: -1, ArrowRight: 1, KeyD: 1 };
 
 /** Each level's colour: its picker button, and the whole landing while it is selected. */
 const LEVEL_ACCENTS: Readonly<Record<string, string>> = {
@@ -96,6 +98,31 @@ export function ChallengeScreen({
     );
     return () => window.clearInterval(timer);
   }, [listed]);
+  // The landing answers its keys wherever focus is: a click on the page or on
+  // a difficulty moves focus off Start run, and Enter then did nothing.
+  useEffect(() => {
+    if (!listed) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target instanceof Element ? event.target : document.body;
+      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || target.closest("dialog")) return;
+      const onDifficulty = target.matches("input[name=difficulty]");
+      const step = DIFFICULTY_STEP_BY_CODE[event.code];
+      if (step) {
+        // A focused difficulty radio already moves by the arrows.
+        if (onDifficulty && event.code.startsWith("Arrow")) return;
+        event.preventDefault();
+        setSelectedId((id) => {
+          const index = PLAYLISTS.findIndex((playlist) => playlist.id === id);
+          return PLAYLISTS[(index + step + PLAYLISTS.length) % PLAYLISTS.length].id;
+        });
+      } else if (event.key === "Enter" && (onDifficulty || !target.closest("button, a, input, summary"))) {
+        // Any other focused control keeps its own Enter.
+        startButton.current?.click();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [listed, startButton]);
   const [serial, setSerial] = useState(0);
   const runRef = useRef(run);
   const encounterHandle = useRef<EncounterHandle | null>(null);
@@ -133,7 +160,12 @@ export function ChallengeScreen({
               <li>A death ends the run. The next run starts from the first fight.</li>
             </ul>
             <fieldset className={styles.difficulty}>
-              <legend>Difficulty</legend>
+              <legend>
+                Difficulty{" "}
+                <span className={styles.keyHint} aria-hidden="true">
+                  <kbd>A</kbd> <kbd>D</kbd>
+                </span>
+              </legend>
               {PLAYLISTS.map((playlist) => (
                 <label
                   key={playlist.id}

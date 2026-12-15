@@ -119,6 +119,7 @@ test("a paused view shows the paused overlay", () => {
   mount();
   publish(encounterView({ status: "paused" }));
   expect(screen.getByLabelText("Paused overlay")).toHaveTextContent("Press Esc to resume");
+  expect(screen.getByLabelText("Paused overlay")).toHaveTextContent("Check the menu on the left");
 });
 
 test("health below a quarter of full marks the arena as dangerous", () => {
