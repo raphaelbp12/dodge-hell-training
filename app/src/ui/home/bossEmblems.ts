@@ -55,6 +55,12 @@ export const BOSS_EMBLEMS: Readonly<Record<string, readonly EmblemPath[]>> = {
     { d: "M16 32 C22 22 42 22 48 32 C42 42 22 42 16 32 Z", strokeWidth: 3.5 },
     { d: circle(32, 32, 5), filled: true },
   ],
+  orrery: [
+    { d: circle(32, 32, 12), strokeWidth: 2.5 },
+    { d: circle(32, 32, 26), strokeWidth: 2.5 },
+    { d: circle(32, 20, 3.5), filled: true },
+    { d: circle(54, 44, 3.5), filled: true },
+  ],
 };
 
 export const FALLBACK_EMBLEM: readonly EmblemPath[] = [{ d: circle(32, 32, 20), filled: true }];

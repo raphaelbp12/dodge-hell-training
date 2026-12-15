@@ -14,7 +14,7 @@ export function seededRandom(seed: number): () => number {
   };
 }
 
-export type ThemeId = "hive" | "crystal" | "loom" | "miasma" | "patience" | "celestial";
+export type ThemeId = "hive" | "crystal" | "loom" | "miasma" | "patience" | "celestial" | "orrery";
 
 const THEME_BY_ARCHETYPE: Readonly<Record<string, ThemeId>> = {
   "killer-bee-queen": "hive",
@@ -23,6 +23,7 @@ const THEME_BY_ARCHETYPE: Readonly<Record<string, ThemeId>> = {
   "miasma-cube": "miasma",
   "patience-king": "patience",
   "celestial-prism": "celestial",
+  "orrery-core": "orrery",
 };
 
 /** Unknown ids get the stone hall: neutral and dark. */
@@ -77,6 +78,8 @@ export const themePalettes: Readonly<Record<ThemeId, Readonly<Record<string, num
   miasma: { base: 0x090d0b, poolRim: 0x20382a, pool: 0x15261c, fog: 0x2a3d2c, bubble: 0x4f7a3c },
   patience: { base: 0x0b0a0e, slabA: 0x1a1822, slabB: 0x1d1a26, slabC: 0x15131c, crack: 0x06050a, mote: 0x3a3446, glow: 0x2b3552 },
   celestial: { base: 0x06050c, nebulaA: 0x241838, nebulaB: 0x162036, star: 0x9aa0c8, twinkle: 0xb4b8d8 },
+  // Plan V59 "Look": night #0B1026, brass #B08D4A, moonlight #CFE3FF, each nudged one step where it equals a shot colour.
+  orrery: { base: 0x0b1026, brass: 0xb08d4b, star: 0xcfe3fe, arc: 0x1b2650 },
 };
 
 export function allBackdropColours(): readonly number[] {
@@ -353,6 +356,49 @@ const generators: Readonly<Record<ThemeId, Generator>> = {
       } else {
         still.push({ shape: "circle", pts: [x, y, radius], colour: palette.star!, alpha: range(rng, 0.35, 0.7) });
       }
+    }
+  },
+  orrery({ rng, shape, cx, cy, half, still, animated, outside, palette }) {
+    // The dial scales with the arena (radius 11.5 in the encounter): orbits at 4 and 7 tiles, hub ring, rim ticks.
+    const radius = arenaExtentTiles(shape);
+    const unit = radius / 11.5;
+    const faint = { colour: palette.brass!, alpha: 0.22, widthTiles: 0.08 } as const;
+    const ring = (r: number, alpha: number) => {
+      const segments = 72;
+      for (let i = 0; i < segments; i++) {
+        const a = (i / segments) * Math.PI * 2;
+        const b = ((i + 1) / segments) * Math.PI * 2;
+        still.push({ shape: "line", pts: [cx + Math.cos(a) * r, cy + Math.sin(a) * r, cx + Math.cos(b) * r, cy + Math.sin(b) * r], ...faint, alpha });
+      }
+    };
+    ring(4 * unit, 0.16);
+    ring(7 * unit, 0.16);
+    ring(1.6 * unit, 0.22);
+    for (let bearing = 0; bearing < 360; bearing += 30) {
+      const angle = (bearing * Math.PI) / 180;
+      const [dx, dy] = [Math.cos(angle), Math.sin(angle)];
+      still.push({ shape: "line", pts: [cx + dx * 10.4 * unit, cy + dy * 10.4 * unit, cx + dx * 10.9 * unit, cy + dy * 10.9 * unit], ...faint });
+    }
+    for (let i = 0; i < 160; i++) {
+      const x = cx + range(rng, -half, half);
+      const y = cy + range(rng, -half, half);
+      if (!outside(x, y, 0.5)) continue;
+      still.push({ shape: "circle", pts: [x, y, range(rng, 0.05, 0.14)], colour: palette.star!, alpha: range(rng, 0.25, 0.55) });
+    }
+    // Two large thin crescents far outside the floor, drifting slowly; still under reduced motion like every backdrop.
+    for (const [index, ringRadius] of [radius + 12, radius + 20].entries()) {
+      const start = rng() * Math.PI * 2;
+      const outer: number[] = [];
+      const inner: number[] = [];
+      for (let i = 0; i <= 16; i++) {
+        const angle = start + (i / 16) * 1.2;
+        outer.push(cx + Math.cos(angle) * ringRadius, cy + Math.sin(angle) * ringRadius);
+        inner.unshift(cx + Math.cos(angle) * (ringRadius - 0.35), cy + Math.sin(angle) * (ringRadius - 0.35));
+      }
+      animated.push({
+        shape: "poly", pts: [...outer, ...inner], colour: palette.arc!, alpha: 0.5,
+        anim: { kind: "drift", phase: index * 2.1, periodSeconds: 90 + index * 30, amountTiles: 2 },
+      });
     }
   },
 };

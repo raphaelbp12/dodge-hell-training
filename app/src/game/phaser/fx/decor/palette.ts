@@ -23,6 +23,11 @@ export const decorColours = {
   wingBlue: 0x8cb8e8,
   wingRed: 0x6a2e3e,
   wingYellow: 0xe8d070,
+  // Plan V59 Orrery: brass #B08D4A and pale gold #F3DFA2, each nudged one step off the shot colours they equal.
+  brass: 0xb08d4b,
+  paleGold: 0xf3dfa3,
+  moonBlue: 0x9bbbea,
+  nightBlue: 0x3f5a96,
 } as const;
 
 export type DecorColour = (typeof decorColours)[keyof typeof decorColours];

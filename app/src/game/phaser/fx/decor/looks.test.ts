@@ -23,6 +23,13 @@ it("has no entry for a file that no longer exists", () => {
   expect(Object.keys(LOOKS).sort()).toEqual(enemies.map((enemy) => enemy.id).sort());
 });
 
+it("dresses the Sun, the Wanderer and the Lamp with their own looks", () => {
+  expect(lookOf("orrery-core").kind).toBe("sun");
+  expect(lookOf("orrery-wanderer").kind).toBe("planet");
+  expect(lookOf("orrery-lamp").kind).toBe("lamp");
+  expect(lookOf("orrery-star").kind).toBe("none");
+});
+
 it("falls back to a plain shadow for an unknown archetype", () => {
   expect(lookOf("not-an-archetype")).toBe(FALLBACK_LOOK);
   expect(FALLBACK_LOOK.kind).toBe("generic");

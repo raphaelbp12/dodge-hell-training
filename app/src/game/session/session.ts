@@ -272,7 +272,9 @@ export class SessionController {
       attemptId: this.attemptId,
       rulesVersion: this.simulation.rulesVersion,
       elapsedSeconds: this.simulation.elapsedSeconds,
-      surviveClockSeconds: this.simulation.surviveClockTicks * this.simulation.config.simulation.fixedStepSeconds,
+      ...(this.config.surviveZone
+        ? { surviveClockSeconds: this.simulation.surviveClockTicks * this.simulation.config.simulation.fixedStepSeconds }
+        : {}),
       hitsTaken: this.simulation.hitsTaken,
       outcome: this.simulation.phase === "cleared" ? "cleared" : "death",
     });

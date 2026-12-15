@@ -23,7 +23,7 @@ export function drawSurviveZone(
   const fraction = Math.min(1, charge / zone.chargeSeconds);
   const lit = charge >= zone.chargeSeconds - config.simulation.fixedStepSeconds / 2;
   const alpha = MIN_ALPHA + (MAX_ALPHA - MIN_ALPHA) * fraction;
-  graphics.lineStyle(LINE_WIDTH_CSS_PIXELS / zoom, lit ? decorColours.gold : decorColours.lilac, alpha);
+  graphics.lineStyle(LINE_WIDTH_CSS_PIXELS / zoom, lit ? decorColours.paleGold : decorColours.brass, alpha);
   for (const enemy of enemies)
     if (enemy.archetypeId === zone.archetype)
       graphics.strokeCircle(enemy.positionTiles.x * pixelsPerTile, enemy.positionTiles.y * pixelsPerTile, zone.radiusTiles * pixelsPerTile);

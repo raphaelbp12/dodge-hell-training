@@ -27,6 +27,10 @@ Update `app/src/game/phaser/fx/backdrop/layout.test.ts` for the new theme. If a 
 
 **Acceptance:** Orrery has its own backdrop and floor dial; the other themes are unchanged; the palette passes the reserved-colour test.
 
+**Execution and verification**
+
+`layout.ts` gained the theme `orrery` (union, `THEME_BY_ARCHETYPE`, `themePalettes`, generator). The generator draws, as thin faint brass line primitives (width 0.08, alpha 0.16 to 0.22): rings at 4/11.5 and 7/11.5 of the arena radius, a hub ring at 1.6/11.5, twelve ticks at bearings 0 to 330 between 10.4/11.5 and 10.9/11.5, all as 72-segment polylines because circle primitives are filled. Outside: 160 seeded still stars and two thin crescent polys at the radius plus 12 and plus 20 tiles that drift (periods 90 s and 120 s, 2 tiles), so they are the only animated primitives. Final palette: night `0x0b1026`, brass `0xb08d4b` (plan `#B08D4A` is the exact colour of `orrery-spark` shot colour A), moonlight stars `0xcfe3fe` (plan `#CFE3FF` is the exact colour of `orrery-cage-outer` B and `orrery-comet` C), arc `0x1b2650` (not in the plan). Tests added and seen failing first in `layout.test.ts`: the theme mapping, determinism, ring radii 4, 7 and a hub ring, twelve ticks at the expected bearings inside the rim, every dial mark thin and faint, only the two outside arcs animated. The existing "places nothing inside the arena" test now skips brass marks (the dial is the one deliberate floor mark). Checks: `layout.test.ts` and `npx tsc -b` pass.
+
 ### Step 166.2 - Enemy Looks And The Home Card
 
 Status: pending. Dependencies: 165.2.
@@ -43,3 +47,7 @@ Give the three visible bodies their looks and the encounter its home card.
 **Focused checks:** failing tests first that each of the three archetypes maps to its look kind and that each new kind draws without leaving the hull bounds its test helper checks. Run `looks.test.ts`, `draw-looks.test.ts`, the home card tests and `npx tsc -b`.
 
 **Acceptance:** the Sun, the Wanderer and the Lamp are drawn with their own looks, the hidden enemies draw nothing, the star keeps the ground-hazard drawing, and the home screen shows Orrery with its accent and emblem.
+
+**Execution and verification**
+
+New look kinds `sun`, `planet`, `lamp` in `looks.ts` and `draw-looks.ts`; `orrery-core`, `orrery-wanderer`, `orrery-lamp` map to them (accents brass, moonBlue, paleGold); hidden posts, sky and star stay `none`. Sun: brass disc, pale-gold inner disc, three clockwise 3-segment arcs at radius 0.75. Planet: moon-blue disc, two darker bands, one thin tilted ring (reach 0.8). Lamp: three stacked translucent discs as the halo (existing `aura` alpha, so no new alpha enters the palette test) and a small brass-rimmed pale-gold disc. New `decorColours`: `brass 0xb08d4b`, `paleGold 0xf3dfa3` (plan `#B08D4A` and `#F3DFA2` are exact shot colours of `orrery-spark`, so each was nudged one step), `moonBlue 0x9bbbea`, `nightBlue 0x3f5a96`. The zone ring in `survive-zone-ring.ts` is brass while charging and pale gold while lit. `BOSS_ACCENTS.orrery` already existed; `bossEmblems.ts` gained the emblem (two concentric circles with a dot on each, new sibling test `bossEmblems.test.ts`). Tests added and seen failing first: `looks.test.ts` (three mappings), `draw-looks.test.ts` (the three kinds stay in the hull, draw under and over, clockwise Sun arcs, soft Lamp halo), `survive-zone-ring.test.ts` (brass then pale gold; edited from the old gold assertion), `bossEmblems.test.ts`. A first halo alpha added to `decorAlphas` failed the `ink` blend test and was replaced by the existing `aura`. Checks: `src/game/phaser`, `src/ui/home`, `src/game/session` and Patience tests pass (484 tests); `npx tsc -b` clean.

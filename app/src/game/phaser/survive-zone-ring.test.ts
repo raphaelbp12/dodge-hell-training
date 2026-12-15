@@ -47,5 +47,6 @@ test("opacity follows the charge and the lit state changes the colour", () => {
   expect(alphaLit).toBeGreaterThan(alphaHalf);
   expect(colourEmpty).toBe(colourHalf);
   expect(colourLit).not.toBe(colourHalf);
-  expect(colourLit).toBe(decorColours.gold);
+  expect(colourEmpty).toBe(decorColours.brass);
+  expect(colourLit).toBe(decorColours.paleGold);
 });
