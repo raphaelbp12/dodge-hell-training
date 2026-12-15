@@ -12,7 +12,7 @@ import difficultiesData from "../data/difficulties.json";
 import encounterData from "../data/encounter.json";
 import fingerprint from "./rules-fingerprint.json";
 
-// Every value comes from docs/leucoryx-encounter.md v3. Seconds are steps / 60 (sheet section 1).
+// Every value comes from docs/leucoryx-encounter.md v4. Seconds are steps / 60 (sheet section 1).
 // Raw pixel positions use the playable floor rectangle x 832..2432, y 384..2688, centre (1632, 1536), 64 px per tile.
 const sec = (steps: number) => steps / 60;
 const tiles = (rawX: number, rawY: number) => ({
@@ -82,12 +82,11 @@ const PORTAL_PATTERNS = [0, 1, 2].map(portalPattern);
 
 test("identity, arena, player, capacity and session match sheet section 2", () => {
   const entry = encounterData.encounters.leucoryx;
-  expect(entry.rulesVersion).toBe("leucoryx-paladin-v3");
+  expect(entry.rulesVersion).toBe("leucoryx-paladin-v4");
   expect(entry.displayName).toBe("O3: Leucoryx counter");
   expect(entry.primaryArchetype).toBe("leucoryx-cylinder");
   expect(entry.arenaId).toBe("leucoryx-rectangle");
-  expect(entry.playerSpawnTiles).toEqual({ x: -3, y: -0.4375 });
-  expect(entry.playerSpawnTiles).toEqual(tiles(1440, 1508));
+  expect(entry.playerSpawnTiles).toEqual({ x: -2, y: -0.4375 });
   expect(entry.maxConcurrentMinions).toBe(236);
   expect(entry.surviveSeconds).toBe(60);
   expect(entry.session).toEqual({
@@ -126,10 +125,10 @@ test("identity, arena, player, capacity and session match sheet section 2", () =
   // The playable floor is 25 x 36 tiles, not the 50 x 50-tile source room.
   expect(12.5 * 2).toBe(25);
   expect(18 * 2).toBe(36);
-  expect(CONFIG.rulesVersion).toBe("leucoryx-paladin-v3");
+  expect(CONFIG.rulesVersion).toBe("leucoryx-paladin-v4");
   expect(CONFIG.maxConcurrentMinions).toBe(236);
   expect(CONFIG.surviveSeconds).toBe(60);
-  expect(CONFIG.player.spawnTiles).toEqual({ x: -3, y: -0.4375 });
+  expect(CONFIG.player.spawnTiles).toEqual({ x: -2, y: -0.4375 });
   expect(CONFIG.arena.shape).toMatchObject({
     kind: "rectangle",
     centerTiles: { x: 0, y: 0 },
@@ -137,7 +136,7 @@ test("identity, arena, player, capacity and session match sheet section 2", () =
     halfHeightTiles: 18,
   });
   expect(CONFIG.arena.hazards).toEqual([]);
-  expect(fingerprint.leucoryx.rulesVersion).toBe("leucoryx-paladin-v3");
+  expect(fingerprint.leucoryx.rulesVersion).toBe("leucoryx-paladin-v4");
   // Authored because the validator requires one, but not in any Challenge playlist.
   expect(
     (difficultiesData.encounters as Record<string, unknown>).leucoryx,
@@ -430,7 +429,7 @@ test("the two projectiles match sheet section 7 and have authored appearances", 
   };
   for (const [id, value] of Object.entries(expected)) {
     expect(AUTHORED_PROJECTILES[id], id).toMatchObject({
-      source: "docs/leucoryx-encounter.md v3",
+      source: "docs/leucoryx-encounter.md v4",
       damageHp: value.damageHp,
       speedTilesPerSecond: value.speedTilesPerSecond,
       expiration: "lifetime-only",
@@ -443,7 +442,7 @@ test("the two projectiles match sheet section 7 and have authored appearances", 
     const appearance = AUTHORED_APPEARANCES.appearances[id];
     expect(appearance, id).toBeDefined();
     expect(appearance.templateId in AUTHORED_APPEARANCES.templates, id).toBe(true);
-    expect(appearance.source, id).toContain("docs/leucoryx-encounter.md v3");
+    expect(appearance.source, id).toContain("docs/leucoryx-encounter.md v4");
   }
   expect(AUTHORED_PROJECTILES["leucoryx-tank"].damageHp).toBeCloseTo((5 * 775) / 20, 12);
   expect(AUTHORED_PROJECTILES["leucoryx-gun-bullet"].damageHp).toBeCloseTo((2 * 775) / 20, 12);

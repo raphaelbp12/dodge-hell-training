@@ -795,7 +795,7 @@
       "motion": { "kind": "linear", "rangeTiles": 21 }
     },
     "leucoryx-tank": {
-      "source": "docs/leucoryx-encounter.md v3",
+      "source": "docs/leucoryx-encounter.md v4",
       "damageHp": 193.75,
       "speedTilesPerSecond": 5.5,
       "armorPiercing": false,
@@ -807,7 +807,7 @@
       "motion": { "kind": "linear", "rangeTiles": 27.5 }
     },
     "leucoryx-gun-bullet": {
-      "source": "docs/leucoryx-encounter.md v3",
+      "source": "docs/leucoryx-encounter.md v4",
       "damageHp": 77.5,
       "speedTilesPerSecond": 8,
       "armorPiercing": false,

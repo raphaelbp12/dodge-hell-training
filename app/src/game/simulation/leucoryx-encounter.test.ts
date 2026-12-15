@@ -13,7 +13,7 @@ import { advanceSimulation, createSimulation } from "./simulation";
 import { IDLE_INPUT as idle, advanceIdle, startGodMode } from "./test-support";
 
 // The real shipped Leucoryx counter data through the fixed-step simulation.
-// Expected values come from docs/leucoryx-encounter.md v3; "step n" is the n-th
+// Expected values come from docs/leucoryx-encounter.md v4; "step n" is the n-th
 // fixed update, at elapsed n/60 s. Headings: 0 east, 90 south, y points south.
 
 const CONFIG = encounterConfigOf("leucoryx");
@@ -140,7 +140,7 @@ test("the opening at time zero is the cylinder, 16 guns and 25 tank columns in t
   });
   expect(CONFIG.maxConcurrentMinions).toBe(236);
   const state = start(1);
-  expect(state.player.positionTiles).toEqual({ x: -3, y: -0.4375 });
+  expect(state.player.positionTiles).toEqual({ x: -2, y: -0.4375 });
   expect(state.enemies.map((e) => e.archetypeId)).toEqual([
     "leucoryx-cylinder",
     ...Array.from({ length: 16 }, () => "leucoryx-gun"),
@@ -171,9 +171,26 @@ test("the opening at time zero is the cylinder, 16 guns and 25 tank columns in t
   expect(of(state, "leucoryx-cylinder")).toHaveLength(1);
   expect(of(state, "leucoryx-gun")).toHaveLength(16);
   expect(of(state, "leucoryx-tank-column")).toHaveLength(25);
-  expect(state.player.positionTiles).toEqual({ x: -3, y: -0.4375 });
+  expect(state.player.positionTiles).toEqual({ x: -2, y: -0.4375 });
   expect(state.enemies.every((enemy) => enemy.healthHp === null)).toBe(true);
 });
+
+test("the phase-2 portal wave reaches the player spawn on the x = -2 column", () => {
+  const state = start(3, false, WAVES_ONLY);
+  tick(state, 180);
+  const portal = of(state, "leucoryx-portal").find(
+    (candidate) => candidate.positionTiles.x === -2 && candidate.positionTiles.y === -0.5,
+  );
+  expect(portal).toBeDefined();
+  expect(state.player.positionTiles).toEqual({ x: -2, y: -0.4375 });
+  const hits: number[] = [];
+  for (let age = 1; age <= 140; age++) {
+    const result = advanceSimulation(state, STEP, idle);
+    for (const hit of result.acceptedHits)
+      if (hit.shardId === -portal!.id) hits.push(age);
+  }
+  expect(hits).toEqual([85]);
+}, 60_000);
 
 test("portal waves arrive at steps 60..3600, cycle the three exact patterns, cap at 195, and clear the idle player at step 3600", () => {
   const state = start(7);
