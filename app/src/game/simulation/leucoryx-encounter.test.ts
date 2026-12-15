@@ -13,7 +13,7 @@ import { advanceSimulation, createSimulation } from "./simulation";
 import { IDLE_INPUT as idle, advanceIdle, startGodMode } from "./test-support";
 
 // The real shipped Leucoryx counter data through the fixed-step simulation.
-// Expected values come from docs/leucoryx-encounter.md v2; "step n" is the n-th
+// Expected values come from docs/leucoryx-encounter.md v3; "step n" is the n-th
 // fixed update, at elapsed n/60 s. Headings: 0 east, 90 south, y points south.
 
 const CONFIG = encounterConfigOf("leucoryx");
@@ -175,7 +175,7 @@ test("the opening at time zero is the cylinder, 16 guns and 25 tank columns in t
   expect(state.enemies.every((enemy) => enemy.healthHp === null)).toBe(true);
 });
 
-test("portal waves arrive at steps 60..3540, cycle the three exact patterns, cap at 195, and clear the idle player at step 3600", () => {
+test("portal waves arrive at steps 60..3600, cycle the three exact patterns, cap at 195, and clear the idle player at step 3600", () => {
   const state = start(7);
   const initialSeed = state.randomSeed;
   const cylinderId = of(state, "leucoryx-cylinder")[0].id;
@@ -199,7 +199,7 @@ test("portal waves arrive at steps 60..3540, cycle the three exact patterns, cap
     if (step === 3599) expect(state.phase).toBe("playing");
   }
   expect(waves.map((wave) => wave.step)).toEqual(
-    Array.from({ length: 59 }, (_, index) => 60 * (index + 1)),
+    Array.from({ length: 60 }, (_, index) => 60 * (index + 1)),
   );
   waves.forEach((wave, index) => {
     expect(wave.portals, `wave ${index + 1}`).toHaveLength(65);
@@ -263,14 +263,14 @@ test("portals stay harmless for 85 steps, damage for 10 at 232.5 HP at most once
   expect(CONFIG.archetypes["leucoryx-portal"].contactCooldownSeconds).toBe(0.5);
 }, 60_000);
 
-test("tank rows fire at steps 60..3540 matching the three templates, then stop", () => {
+test("tank rows fire at steps 60..3600 matching the three templates, then the fight clears", () => {
   const state = start(5);
   const fresh = newShards(state, 3600).filter(
     ({ shard }) => shard.projectileId === "leucoryx-tank",
   );
   const groups = byStep(fresh);
   expect(groups.map(([step]) => step)).toEqual(
-    Array.from({ length: 59 }, (_, index) => 60 * (index + 1)),
+    Array.from({ length: 60 }, (_, index) => 60 * (index + 1)),
   );
   for (const [step, shards] of groups) {
     const waveIndex = step / 60 - 1;
@@ -291,34 +291,31 @@ test("tank rows fire at steps 60..3540 matching the three templates, then stop",
       expect(speedOf(shard) * shard.lifetimeSeconds).toBeCloseTo(27.5, 9);
     }
   }
-  expect(fresh.filter(({ step }) => step > 3540)).toEqual([]);
-  expect(of(state, "leucoryx-tank-column")).toHaveLength(0);
+  expect(fresh.filter(({ step }) => step > 3600)).toEqual([]);
+  expect(of(state, "leucoryx-tank-column")).toHaveLength(25);
 }, 60_000);
 
-test("each gun fires at step 1 and every 38 steps along its heading until removed at step 3540, and its bullets persist for 5 s", () => {
+test("each gun fires at step 1 and every 38 steps along its heading for the whole fight, and its bullets persist for 5 s", () => {
   const state = start(11, true, NO_CLEAR);
   const gunAt = new Map(GUNS.map((gun) => [`${gun.position.x},${gun.position.y}`, gun]));
-  const gunCounts = new Map<number, number>();
   const aliveAt = new Map<number, boolean>();
   let trackedId: number | undefined;
-  const fresh = newShards(state, 3836, (step, stepFresh) => {
-    if (step === 3539 || step === 3540 || step === 3541)
-      gunCounts.set(step, of(state, "leucoryx-gun").length);
-    if (step === 3535) {
-      const lastVolley = stepFresh.filter(
+  const fresh = newShards(state, 4101, (step, stepFresh) => {
+    if (step === 3801) {
+      const volley = stepFresh.filter(
         (entry) => entry.shard.projectileId === "leucoryx-gun-bullet",
       );
-      expect(lastVolley).toHaveLength(16);
-      trackedId = lastVolley[0].shard.id;
+      expect(volley).toHaveLength(16);
+      trackedId = volley[0].shard.id;
     }
     if (trackedId !== undefined)
       aliveAt.set(step, state.shards.some((shard) => shard.id === trackedId));
   }).filter(({ shard }) => shard.projectileId === "leucoryx-gun-bullet");
   const groups = byStep(fresh);
   expect(groups.map(([step]) => step)).toEqual(
-    Array.from({ length: 94 }, (_, index) => 1 + 38 * index),
+    Array.from({ length: 108 }, (_, index) => 1 + 38 * index),
   );
-  expect(groups.at(-1)?.[0]).toBe(3535);
+  expect(groups.at(-1)?.[0]).toBe(4067);
   for (const [step, shards] of groups) {
     expect(shards, `step ${step}`).toHaveLength(16);
     const origins = new Set<string>();
@@ -335,14 +332,36 @@ test("each gun fires at step 1 and every 38 steps along its heading until remove
     }
     expect(origins.size).toBe(16);
   }
-  expect(gunCounts.get(3539)).toBe(16);
-  expect(gunCounts.get(3540)).toBe(0);
-  expect(gunCounts.get(3541)).toBe(0);
-  // A bullet fired at step 3535 outlives its gun and expires at 3535 + 300 steps.
-  expect(aliveAt.get(3540)).toBe(true);
-  expect(aliveAt.get(3834)).toBe(true);
-  expect(aliveAt.get(3835)).toBe(false);
+  expect(of(state, "leucoryx-gun")).toHaveLength(16);
+  expect(of(state, "leucoryx-tank-column")).toHaveLength(25);
+  // A bullet fired at step 3801 expires at 3801 + 300 steps.
+  expect(aliveAt.get(4100)).toBe(true);
+  expect(aliveAt.get(4101)).toBe(false);
 }, 60_000);
+
+test("waves, tanks and guns persist and cycle seamlessly for 10 simulated minutes with no time-based cap or removal", () => {
+  const state = start(13, true, { ...WAVES_ONLY, surviveSeconds: undefined });
+  const initialSeed = state.randomSeed;
+  for (let step = 1; step <= 36_000; step++) {
+    tick(state);
+    if (step % 60 !== 0) continue;
+    const second = step / 60;
+    const fresh = of(state, "leucoryx-portal").filter(
+      (portal) => portal.spawnedAtSeconds === state.elapsedSeconds,
+    );
+    expect(fresh, `second ${second}`).toHaveLength(65);
+    expect(
+      fresh.map((portal) => portal.positionTiles),
+      `second ${second}`,
+    ).toEqual(PORTAL_PATTERNS[(second - 1) % 3]);
+    expect(of(state, "leucoryx-gun"), `second ${second}`).toHaveLength(16);
+    expect(of(state, "leucoryx-tank-column"), `second ${second}`).toHaveLength(25);
+  }
+  expect(state.phase).toBe("playing");
+  expect(state.ticksElapsed).toBe(36_000);
+  expect(state.randomSeed).toBe(initialSeed);
+  expect(state.enemies.length).toBeLessThanOrEqual(1 + CONFIG.maxConcurrentMinions);
+}, 180_000);
 
 test.each([
   ["leucoryx-tank", 193.75, "paralyzed", 0.4],

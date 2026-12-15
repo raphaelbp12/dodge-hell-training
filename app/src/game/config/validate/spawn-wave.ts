@@ -19,7 +19,6 @@ export type AuthoredSpawnWave = Readonly<{
   patterns: readonly (readonly Vector2[])[];
   maxConcurrent: number;
   patternSelection?: "random" | "cycle";
-  maxWaves?: number;
 }>;
 
 const patternSelections = ["random", "cycle"] as const;
@@ -68,7 +67,6 @@ export function validateSpawnWaves(
             'must be "random" or "cycle"',
           ),
         ),
-        ...optionalField(wave, "maxWaves", at, safeCount),
       });
   });
 }

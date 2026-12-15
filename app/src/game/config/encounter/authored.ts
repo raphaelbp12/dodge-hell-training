@@ -170,9 +170,6 @@ export function archetypeFromAuthored(authored: AuthoredArchetype): EnemyArchety
                 ...(wave.patternSelection === undefined
                   ? {}
                   : { patternSelection: wave.patternSelection }),
-                ...(wave.maxWaves === undefined
-                  ? {}
-                  : { maxWaves: wave.maxWaves }),
               }),
             ),
           ),

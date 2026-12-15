@@ -359,8 +359,6 @@ export type SpawnWaveSpec = Readonly<{
   maxConcurrent: number;
   /** How a wave picks its pattern: `random` (default) draws seeded; `cycle` takes pattern k % patterns.length without consuming the seed. */
   patternSelection?: "random" | "cycle";
-  /** Stop firing after this many waves; absent means unlimited. */
-  maxWaves?: number;
 }>;
 
 export type EnemyArchetype = Readonly<{

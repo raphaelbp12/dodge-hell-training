@@ -204,26 +204,6 @@ test("cycle selection takes patterns in order and draws no RNG across waves", ()
   expect(run(config, 1.4).waves).toEqual(waves);
 });
 
-test("maxWaves stops a wave after the exact count and never fires it again", () => {
-  const config = configWith(
-    { patternSelection: "cycle", maxWaves: 3, patterns: [PATTERNS[2]] },
-    100,
-  );
-  const { state, waves } = run(config, 2);
-  expect(waves).toHaveLength(3);
-  waves.forEach((wave, index) => {
-    const due = 0.5 + index * 0.25;
-    expect(wave.at).toBeGreaterThanOrEqual(due - 1e-9);
-    expect(wave.at).toBeLessThan(due + STEP + 1e-9);
-  });
-  expect(state.enemies.filter((e) => e.archetypeId === "hazard")).toHaveLength(3);
-  // State remains capped on later updates too.
-  const fromState = state.enemies.filter((e) => e.archetypeId === "hazard").length;
-  for (let tick = 0; tick < Math.round(1 / STEP); tick++)
-    advanceSimulation(state, STEP, idle);
-  expect(state.enemies.filter((e) => e.archetypeId === "hazard")).toHaveLength(fromState);
-});
-
 test("explicit random patternSelection keeps one RNG draw per wave like the default", () => {
   const implicit = run(configWith({}, 100), 1.2);
   const explicit = run(configWith({ patternSelection: "random" }, 100), 1.2);

@@ -205,7 +205,7 @@
       }
     },
     "leucoryx": {
-      "rulesVersion": "leucoryx-paladin-v2",
+      "rulesVersion": "leucoryx-paladin-v3",
       "displayName": "O3: Leucoryx counter",
       "primaryArchetype": "leucoryx-cylinder",
       "arenaId": "leucoryx-rectangle",
@@ -213,7 +213,7 @@
       "maxConcurrentMinions": 236,
       "surviveSeconds": 60,
       "spawns": {
-        "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v2): one cylinder at arena offset (0, -10.5) at t=0, never repeated; it spawns 16 guns and 25 hidden tank columns on entry (41 minions) and up to 195 live portal hazards, cap 236. Nothing in Leucoryx can be damaged; the attempt is a survive encounter cleared at 60 s of the survive clock (extended from the source's 15 s at the owner's request). It follows Orrery's own-goal precedent (DC-V59-25) and is not in the Challenge playlists.",
+        "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v3): one cylinder at arena offset (0, -10.5) at t=0, never repeated; it spawns 16 guns and 25 hidden tank columns on entry (41 minions) and up to 195 live portal hazards, cap 236. Nothing in Leucoryx can be damaged; the attempt is a survive encounter cleared at 60 s of the survive clock, while its portal waves, tank rows and guns repeat seamlessly with no time-based wave cap (owner request 2026-12-15). It follows Orrery's own-goal precedent (DC-V59-25) and is not in the Challenge playlists.",
         "archetype": "leucoryx-cylinder",
         "firstSpawnSeconds": 0,
         "everySeconds": null,

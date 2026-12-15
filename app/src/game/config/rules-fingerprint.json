@@ -12,8 +12,8 @@
     "sha256": "2b8dc40d8a438273bf9e7e961e0965f98036885b9dde53ed0cdef18ce64a66e2"
   },
   "leucoryx": {
-    "rulesVersion": "leucoryx-paladin-v2",
-    "sha256": "a9f2f98b5d3179fde637ead71c4ad0e0fe21a430b4010eb1ee4a0f7d550cc66c"
+    "rulesVersion": "leucoryx-paladin-v3",
+    "sha256": "318a08b6d2863c05b0417d0b37324365e16f9b5f99eb88119231ec3c744f0135"
   },
   "loom": {
     "rulesVersion": "loom-paladin-v1",

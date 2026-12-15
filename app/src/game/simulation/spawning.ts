@@ -114,7 +114,6 @@ export function updateSpawnWaves(state: SimulationState): void {
       const everySeconds = Math.max(wave.everySeconds, state.config.simulation.fixedStepSeconds);
       for (;;) {
         const firedCount = fired[waveIndex]!;
-        if (wave.maxWaves !== undefined && firedCount >= wave.maxWaves) break;
         const dueSeconds =
           owner.spawnedAtSeconds +
           wave.firstSpawnSeconds +
