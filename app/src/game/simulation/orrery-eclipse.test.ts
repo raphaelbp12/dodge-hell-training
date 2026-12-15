@@ -75,6 +75,7 @@ const ECLIPSE_MINIONS = {
   "orrery-core": 1,
   "orrery-lamp": 1,
   "orrery-cage-post-inner": 6,
+  "orrery-cage-post-outer": 6,
   "orrery-lane-post-near": 8,
   "orrery-lane-post-far": 8,
   "orrery-moon": 2,
@@ -239,6 +240,31 @@ describe("the stages", () => {
       speeds.add(Number(radius(shard.velocityTilesPerSecond).toFixed(6)));
     }
     expect([...speeds].sort()).toEqual([2, 2.6, 3.2]);
+  });
+});
+
+// DC-V59-33: Transit has no cage, so a player can be outside the inner ring when Eclipse begins.
+describe("the strip outside the inner cage ring", () => {
+  test("the outer cage ring starts 3 s after entry, so a player at the rim has time to run in", () => {
+    const fresh = record(startEclipse(), EPOCH_STEPS + 30);
+    const first = stepsOf(fresh, "orrery-cage-outer")[0];
+    expect(Math.abs(first - EPOCH_STEPS)).toBeLessThanOrEqual(1);
+    expect(firedAt(fresh, "orrery-cage-outer", first)).toHaveLength(6);
+  });
+
+  // The spot of the review of PR #173, two that took no damage before the outer ring, and the one it hits least.
+  test.each([
+    { x: -4.7, y: -9.75 },
+    { x: 7.6, y: 7.6 },
+    { x: 7.78, y: 7.78 },
+    { x: 9.9, y: -2.65 },
+  ])("a player who stands still at ($x, $y) does not live through the phase", (spot) => {
+    const state = startEclipse();
+    state.debugSettings = { ...state.debugSettings, godMode: false };
+    state.player.positionTiles = { ...spot };
+    for (let i = 0; i < 3599 && state.phase === "playing"; i++) tick(state);
+    expect(state.phase).not.toBe("playing");
+    expect(state.player.healthHp).toBeLessThanOrEqual(0);
   });
 });
 

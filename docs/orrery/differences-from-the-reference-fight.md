@@ -143,7 +143,7 @@ Engine: data only for the counts and the turn. A curving shot exists (`turning`)
 
 | | Actual game | Fan game | Eclipse |
 | --- | --- | --- | --- |
-| Shape | Not described on the page. | A diamond: 16 straight shots every 0.5 s from four points above and below the centre, 9 to 13.5 tiles out. | A diamond of four straight lanes a side, fired by 16 hidden posts standing on the inner cage ring (9.75 tiles). Lanes run at 6.894, 7.601, 8.309 and 9.016 tiles from the centre and alternate direction. The inner cage ring of Clockwork stays around it. |
+| Shape | Not described on the page. | A diamond: 16 straight shots every 0.5 s from four points above and below the centre, 9 to 13.5 tiles out. | A diamond of four straight lanes a side, fired by 16 hidden posts standing on the inner cage ring (9.75 tiles). Lanes run at 6.894, 7.601, 8.309 and 9.016 tiles from the centre and alternate direction. Both cage rings of Clockwork stay around it; the outer one starts 3 s after the phase is entered (DC-V59-33). |
 | Density | - | One volley every 0.5 s. | One bullet per post every 0.25 s at 4 tiles/s. Lanes are 0.707 tiles apart, less than the player's width plus a bullet's, so the diamond cannot be crossed. |
 | Damage | - | Not recorded in this comparison. | 100, as the cage. |
 

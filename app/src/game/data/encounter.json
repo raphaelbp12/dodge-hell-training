@@ -189,7 +189,7 @@
         "clockMultiplier": 2
       },
       "spawns": {
-        "comment": "Plan V59 Value Sheet: one core (the Sun) at the arena centre at t=0, never repeated; it spawns the Lamp, the Wanderer, the cage and rim posts and the sky (27 minions, plus at most 16 stars, plus one spare = 44). Its second phase, Transit, replaces them with the Lamp and the Traveller (DC-V59-31); its third, Eclipse, with 25 of its own (DC-V59-27). Nothing in Orrery can be damaged; the attempt is a survive encounter cleared at 210 s of the survive clock (DC-V59-25, DC-V59-27, DC-V59-30).",
+        "comment": "Plan V59 Value Sheet: one core (the Sun) at the arena centre at t=0, never repeated; it spawns the Lamp, the Wanderer, the cage and rim posts and the sky (27 minions, plus at most 16 stars, plus one spare = 44). Its second phase, Transit, replaces them with the Lamp and the Traveller (DC-V59-31); its third, Eclipse, with 31 of its own (DC-V59-27, DC-V59-33). Nothing in Orrery can be damaged; the attempt is a survive encounter cleared at 210 s of the survive clock (DC-V59-25, DC-V59-27, DC-V59-30).",
         "archetype": "orrery-core",
         "firstSpawnSeconds": 0,
         "everySeconds": null,
