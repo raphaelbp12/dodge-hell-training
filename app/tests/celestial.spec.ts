@@ -5,6 +5,7 @@ import projectileData from "../src/game/data/projectiles.json" with { type: "jso
 import {
   ONE_STEP_MILLISECONDS,
   controlledFrameMilliseconds,
+  enableGodMode,
   enemyCount,
   finishCountdown,
   inspect,
@@ -13,6 +14,7 @@ import {
   seededUrl,
   startFromHome,
   stepUntil,
+  trackGames,
 } from "./helpers.ts";
 
 test.beforeEach(async ({ page }) => installControlledClock(page));
@@ -204,12 +206,11 @@ test("walking into a portal takes one contact hit while it is damaging, and only
 test("the player is held inside the octagon: flat sides at 18.5 tiles and corner faces at |x| + |y| = 25", async ({ page }) => {
   test.setTimeout(300_000);
   await page.goto(seededUrl());
-  await page.getByRole("button", { name: "Debug", exact: true }).click();
-  await page.getByRole("checkbox", { name: "God mode", exact: true }).check();
-  await page.getByRole("button", { name: "Close debug" }).click();
+  await trackGames(page);
   await page.getByRole("radio", { name: celestial.displayName }).check();
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await finishCountdown(page, false);
+  await enableGodMode(page);
   await focusArena(page);
   const { flatHalfWidthTiles, cornerSumTiles } = arenaData.arenas["celestial-octagon"];
   const held = new Set<string>();

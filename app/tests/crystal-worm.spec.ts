@@ -13,6 +13,8 @@ import {
   sourceExport,
   renderedPixels,
   retrySnapshot,
+  trackGames,
+  enableGodMode,
 } from "./helpers.ts";
 
 test.beforeEach(async ({ page }) => installControlledClock(page));
@@ -70,11 +72,10 @@ test("enemy damage numbers appear white above the enemy", async ({
 }) => {
   test.setTimeout(120_000); // up to 80 inspected frames on a CPU-starved runner
   await page.goto(seededUrl());
-  await page.getByRole("button", { name: "Debug", exact: true }).click();
-  await page.getByRole("checkbox", { name: "God mode", exact: true }).check();
-  await page.getByRole("button", { name: "Close debug" }).click();
+  await trackGames(page);
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await finishCountdown(page, false);
+  await enableGodMode(page);
   // Aim the always-on weapon at the enemy: the aim is the pointer direction from
   // the canvas centre, which is the player (the camera starts unrotated).
   const start = await inspect(page);
@@ -177,11 +178,12 @@ test("real Phaser shards reverse under god mode in the smaller arena", async ({
 }) => {
   // Without god mode the first volley ends the run before the 1.5 s reversal.
   await page.goto(seededUrl());
-  await page.getByRole("button", { name: "Debug", exact: true }).click();
-  await page.getByRole("checkbox", { name: "God mode", exact: true }).check();
-  await page.getByRole("button", { name: "Close debug" }).click();
+  await trackGames(page);
   await page.getByRole("button", { name: "Start", exact: true }).click();
-  await finishCountdown(page);
+  // God mode goes on while the clock is paused, before the first volley can land.
+  await finishCountdown(page, false);
+  await enableGodMode(page);
+  await page.clock.resume();
   await expect
     .poll(
       async () =>

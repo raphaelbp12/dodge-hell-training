@@ -1,5 +1,6 @@
 import type { CSSProperties, RefObject } from "react";
 import type { EncounterConfig } from "../../game/config/encounter";
+import { PLAYLISTS, type Playlist } from "../../game/config/playlists";
 import type { DrillSelection } from "../../game/models";
 import type { HistorySnapshot } from "../../storage/attempts";
 import type { EarnedMedal } from "../../storage/achievements";
@@ -33,6 +34,7 @@ type Props = Readonly<{
   onPreviewPhase: (index: number | null) => void;
   onStart: () => void;
   onOpenReplays: () => void;
+  onStartChallenge: (playlist: Playlist) => void;
 }>;
 
 /** The title and boss-select screen shown before an attempt. */
@@ -45,6 +47,27 @@ export function HomeScreen(props: Props) {
       // The selected boss lends the whole screen its accent.
       style={accent ? ({ "--accent": accent } as CSSProperties) : undefined}
     >
+      <div className={styles.quick}>
+        <div className={styles.challenge} role="group" aria-label="Challenge run">
+          <p className={styles.quickTitle}>
+            <strong>Challenge</strong>
+            One run, no retries
+          </p>
+          {PLAYLISTS.map((playlist) => (
+            <button
+              key={playlist.id}
+              type="button"
+              data-playlist={playlist.id}
+              onClick={() => props.onStartChallenge(playlist)}
+            >
+              {playlist.displayName}
+            </button>
+          ))}
+        </div>
+        <button className={styles.replays} type="button" onClick={props.onOpenReplays}>
+          Replays
+        </button>
+      </div>
       <section className={styles.hero} aria-label="Encounter selection">
         <BossSelect
           selectedId={props.encounterId}
@@ -83,9 +106,6 @@ export function HomeScreen(props: Props) {
               onPreviewPhase={props.onPreviewPhase}
             />
           </div>
-          <button className={styles.replays} type="button" onClick={props.onOpenReplays}>
-            Replays
-          </button>
           <DiscordCard />
         </div>
         <div className={styles.stage}>

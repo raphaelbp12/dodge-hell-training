@@ -74,6 +74,24 @@ test("the switch is keyboard operable and Challenge lists the playlists", async 
   expect(window.location.search).toBe("");
 });
 
+test("a difficulty on Home starts that playlist's run at once, and leaving it shows the playlist screen", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(
+    within(screen.getByRole("group", { name: "Challenge run" })).getByRole("button", { name: "Hard" }),
+  );
+  expect(adapter.created).toBe(1);
+  act(() => adapter.publish!(encounterView({ status: "running" })));
+  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Hard");
+  expect(screen.queryByRole("button", { name: "Training" })).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Quit run" }));
+  await user.click(screen.getByRole("button", { name: "Training" }));
+  await user.click(screen.getByRole("button", { name: "Challenge" }));
+  expect(screen.getByRole("region", { name: "Hard" })).toBeVisible();
+  expect(screen.queryByLabelText("Challenge entry")).not.toBeInTheDocument();
+  expect(adapter.created).toBe(1);
+});
+
 test("quitting a run, then switching to Training and back, shows the playlist screen with no run in progress", async () => {
   const user = userEvent.setup();
   render(<App />);

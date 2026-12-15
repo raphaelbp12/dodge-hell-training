@@ -75,8 +75,6 @@ export function EncounterScreen({
   displayName,
   drill,
   onDrillChange,
-  debugOpen,
-  onDebugOpenChange,
   sessionTools,
   replayFile = null,
   challenge,
@@ -100,8 +98,6 @@ export function EncounterScreen({
   displayName: string;
   drill: DrillSelection | null;
   onDrillChange: (drill: DrillSelection | null) => void;
-  debugOpen: boolean;
-  onDebugOpenChange: (open: boolean) => void;
   sessionTools: ReactNode;
   /** A replay to play back with the transport bar; its attempt never reaches history (D-46-8). */
   replayFile?: ReplayFile | null;
@@ -165,13 +161,6 @@ export function EncounterScreen({
   useEffect(() => {
     if (view.result) setPhaseOpen(false);
   }, [view.result]);
-  useEffect(() => {
-    // A Debug aside opened from the header closes the live phase panel and
-    // resumes the attempt, so the two asides never stack.
-    if (!debugOpen || !phaseOpen) return;
-    setPhaseOpen(false);
-    runtime.current?.resume();
-  }, [debugOpen, phaseOpen, runtime]);
   useEffect(() => {
     if (view.phaseIndex === lastPhaseIndex.current) return;
     lastPhaseIndex.current = view.phaseIndex;
@@ -262,7 +251,6 @@ export function EncounterScreen({
   const openPhasePanel = () => {
     runtime.current?.setControlsOpen(false);
     setControlsOpen(false);
-    onDebugOpenChange(false);
     runtime.current?.pause();
     setPhaseOpen(true);
   };

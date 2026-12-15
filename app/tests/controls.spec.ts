@@ -1,19 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
-import { readCanvasPixels } from "./canvas-pixels.ts";
-import type { Vector2 } from "../src/game/models.ts";
 import {
   installControlledClock,
   WORM_RULES_VERSION,
   seededUrl,
-  centreDistance,
   inspect,
   finishCountdown,
-  waitAnimationFrames,
   launch,
-  savedAttempts,
   sourceExport,
-  renderedPixels,
   stepUntil,
+  trackGames,
+  enableGodMode,
   ONE_STEP_MILLISECONDS,
 } from "./helpers.ts";
 
@@ -68,390 +64,7 @@ test("selected values are the scored defaults without opening Debug", async ({
     chaseArenaCenter: false,
     matchPlayerToHead: true,
   });
-  await page.getByRole("button", { name: "Debug", exact: true }).click();
-  await page.getByRole("button", { name: "Load selected values" }).click();
-  expect((await inspect(page)).rulesVersion).toBe(WORM_RULES_VERSION);
-  await expect(page.getByText("Debug attempt / not saved")).toHaveCount(0);
 });
-
-for (const width of [1440, 390]) {
-  test(`live enemy debug sliders, god mode and safe Retry work at ${width}px`, async ({
-    page,
-  }, testInfo) => {
-    await page.setViewportSize({ width, height: width === 1440 ? 1000 : 844 });
-    await page.goto(seededUrl());
-    await page.getByRole("button", { name: "Debug", exact: true }).click();
-    await page.getByRole("checkbox", { name: "God mode", exact: true }).check();
-    await page.getByRole("checkbox", { name: "Chase arena center" }).check();
-    await page.getByRole("button", { name: "Start", exact: true }).click();
-    await finishCountdown(page);
-    await expect
-      .poll(async () => (await inspect(page))?.elapsedSeconds ?? 0)
-      .toBeGreaterThan(0);
-    // Starting closes the home-screen Debug aside (V7); reopen it to tune live.
-    await page.getByRole("button", { name: "Debug", exact: true }).click();
-    const setRange = async (label: string, value: number) => {
-      await page
-        .getByRole("slider", { name: label, exact: true })
-        .evaluate((element, value) => {
-          const input = element as HTMLInputElement;
-          Object.getOwnPropertyDescriptor(
-            HTMLInputElement.prototype,
-            "value",
-          )!.set!.call(input, String(value));
-          input.dispatchEvent(new Event("input", { bubbles: true }));
-        }, value);
-    };
-    const sliders = page.getByRole("slider");
-    // Tracks DEBUG_PARAMETERS: 17 tuning sliders after Spawn X/Y retired
-    // (G05), plus two player-size sliders (G08) and the Spawn ring slider;
-    // plan V34 retired First spawn, Spawn interval and Max concurrent (DC-V34-8).
-    await expect(sliders).toHaveCount(20);
-    await page.getByRole("button", { name: "Load selected values" }).click();
-    await expect
-      .poll(async () => (await inspect(page)).debugSettings)
-      .toMatchObject({
-        headWidth: 1.25,
-        headHeight: 1.25,
-        emitterCount: 6,
-        emitterRadiusTiles: 0.35,
-        initialPhaseDegrees: 0,
-        rotationDegreesPerSecond: 45,
-        shotsPerEmitter: 11,
-        shotIntervalSeconds: 0.19,
-        cooldownSeconds: 3,
-        initialCooldownSeconds: 2,
-        projectileDamageHp: 160,
-        projectileSpeedTilesPerSecond: 8,
-        reversalSeconds: 1.5,
-        lifetimeSeconds: 3,
-        projectileWidth: 1.45,
-        projectileHeight: 0.65,
-        godMode: true,
-        chaseArenaCenter: true,
-        matchPlayerToHead: true,
-      });
-    await expect(
-      page.getByRole("checkbox", { name: "Match player to head" }),
-    ).toBeChecked();
-    await setRange("Chase speed", 0);
-    // Chase arena center is on, so raise the chase speed and wait for the
-    // enemy to reach the centred player; its opening bearing is seeded (G14).
-    // One enemy, parked a few tiles north of the player: enemies draw before
-    // the player, so one sitting on it would be occluded. Spawn X/Y is retired
-    // (G05), so the chase does the placing.
-    // Reproduce the horizontal separation the retired Spawn X/Y sliders used
-    // to set up (G05): park one enemy at the arena centre, then walk the player
-    // east. The canvas is only ~8 tiles tall at 1440 and far less at 390, so
-    // vertical separation would put a body off-screen. Shards draw above
-    // bodies, so shrink and expire them first to leave clean silhouettes.
-    await setRange("Emitter count", 1);
-    await setRange("Projectile lifetime", 0.1);
-    await setRange("Projectile width", 0.1);
-    await setRange("Projectile height", 0.1);
-    await setRange("Chase speed", 12);
-    await expect
-      .poll(async () => (await inspect(page)).enemies.length)
-      .toBe(1);
-    await expect
-      .poll(
-        async () =>
-          centreDistance((await inspect(page)).enemies[0].positionTiles),
-        { timeout: 20000 },
-      )
-      .toBeLessThan(0.5);
-    await setRange("Chase speed", 0);
-    // Movement keys are only sampled while the arena itself holds focus.
-    await page
-      .getByRole("region", { name: "Encounter", exact: true })
-      .evaluate((element) => (element as HTMLElement).focus());
-    await page.keyboard.down("d");
-    // Release early: poll latency carries the player about 2.7 tiles further
-    // at 7.06 tiles/second, and the 390px canvas is only ~6 tiles half-wide,
-    // so overshooting clips the enemy against the left edge.
-    await expect
-      .poll(async () => (await inspect(page)).player.positionTiles.x, {
-        timeout: 10000,
-      })
-      .toBeGreaterThan(1.5);
-    await page.keyboard.up("d");
-    const separation = await inspect(page);
-    expect(separation.player.positionTiles.x).toBeLessThan(5.2);
-    // The player's health bar is hidden under god mode (plan V31 D-31-16) and
-    // debug enemies carry no health, so measure the bar with god mode off.
-    const godMode = page.getByRole("checkbox", {
-      name: "God mode",
-      exact: true,
-    });
-    await godMode.uncheck();
-    await expect
-      .poll(async () => (await inspect(page)).debugSettings.godMode)
-      .toBe(false);
-    await waitAnimationFrames(page, 3); // let the bar draw
-    const canvas = page.locator("canvas");
-    // Each body is measured in a region around where it is drawn: the camera
-    // follows the player, so the player sits at the canvas centre and an
-    // enemy at its tile offset (SAFE-44, plan V37 D-37-2). A whole-canvas
-    // scan would also match the other entity's pixels.
-    const tilePixels = (await sourceExport(
-      page,
-      "src/game/phaser/presentation.ts",
-      "pixelsPerTile",
-    )) as number;
-    // Measure only once nothing moves: two consecutive samples agree on the
-    // player and the enemy, so the +-40 px regions cannot clip a moving body.
-    let previousPositions = "";
-    await expect
-      .poll(
-        async () => {
-          const sample = await inspect(page);
-          const positions = JSON.stringify([
-            sample.player.positionTiles,
-            sample.enemies[0].positionTiles,
-          ]);
-          const settled = positions === previousPositions;
-          previousPositions = positions;
-          return settled;
-        },
-        { intervals: [50] },
-      )
-      .toBe(true);
-    const measured = await inspect(page);
-    const canvasScale = await canvas.evaluate(
-      (element) => (element as HTMLCanvasElement).width / element.clientWidth,
-    );
-    const canvasCentre = await canvas.evaluate((element) => ({
-      x: (element as HTMLCanvasElement).width / 2,
-      y: (element as HTMLCanvasElement).height / 2,
-    }));
-    const bodyMarginPixels = 40;
-    const bodyBounds = async (
-      tiles: { x: number; y: number },
-      matches: (red: number, green: number, blue: number) => boolean,
-      ignore?: { left: number; top: number; right: number; bottom: number },
-    ) => {
-      const pixelsPerTileOnCanvas = tilePixels * measured.zoom * canvasScale;
-      const frame = await readCanvasPixels(canvas, {
-        x: Math.round(
-          canvasCentre.x +
-            (tiles.x - measured.player.positionTiles.x) * pixelsPerTileOnCanvas -
-            bodyMarginPixels,
-        ),
-        y: Math.round(
-          canvasCentre.y +
-            (tiles.y - measured.player.positionTiles.y) * pixelsPerTileOnCanvas -
-            bodyMarginPixels,
-        ),
-        width: bodyMarginPixels * 2,
-        height: bodyMarginPixels * 2,
-      });
-      const box = { left: Infinity, right: -1, top: Infinity, bottom: -1 };
-      for (let offset = 0; offset < frame.data.length; offset += 4) {
-        if (
-          !matches(
-            frame.data[offset]!,
-            frame.data[offset + 1]!,
-            frame.data[offset + 2]!,
-          )
-        )
-          continue;
-        const x = frame.region.x + ((offset / 4) % frame.region.width),
-          y = frame.region.y + Math.floor(offset / 4 / frame.region.width);
-        if (
-          ignore &&
-          x >= ignore.left &&
-          x <= ignore.right &&
-          y >= ignore.top &&
-          y <= ignore.bottom
-        )
-          continue;
-        box.left = Math.min(box.left, x);
-        box.right = Math.max(box.right, x);
-        box.top = Math.min(box.top, y);
-        box.bottom = Math.max(box.bottom, y);
-      }
-      return box;
-    };
-    // The time label (plan V48) is drawn above the player; skip only its own rectangle,
-    // mapped from world pixels to canvas pixels, plus a few pixels for a growing string.
-    const label = measured.timeCounter.bounds;
-    const labelMarginPixels = 4;
-    const labelPixels = {
-      left:
-        canvasCentre.x +
-        (label.x - measured.player.positionTiles.x * tilePixels) * measured.zoom * canvasScale -
-        labelMarginPixels,
-      top:
-        canvasCentre.y +
-        (label.y - measured.player.positionTiles.y * tilePixels) * measured.zoom * canvasScale -
-        labelMarginPixels,
-      right:
-        canvasCentre.x +
-        (label.x + label.width - measured.player.positionTiles.x * tilePixels) *
-          measured.zoom *
-          canvasScale +
-        labelMarginPixels,
-      bottom:
-        canvasCentre.y +
-        (label.y + label.height - measured.player.positionTiles.y * tilePixels) *
-          measured.zoom *
-          canvasScale +
-        labelMarginPixels,
-    };
-    const bounds = {
-      player: await bodyBounds(
-        measured.player.positionTiles,
-        (red, green, blue) => red > 225 && green > 235 && blue > 225,
-        labelPixels,
-      ),
-      enemy: await bodyBounds(
-        measured.enemies[0].positionTiles,
-        (red, green, blue) =>
-          red > 200 && green > 70 && green < 160 && blue < 150,
-      ),
-    };
-    // The bar is searched only in the player's own columns, in a band below
-    // the body: an enemy's bar is the same green and set barTop before
-    // (SAFE-44, plan V37 D-37-2).
-    const barBandPixels = 16;
-    const band = await readCanvasPixels(canvas, {
-      x: bounds.player.left,
-      y: bounds.player.bottom + 1,
-      width: bounds.player.right - bounds.player.left + 1,
-      height: barBandPixels,
-    });
-    let barTop = Number.POSITIVE_INFINITY;
-    for (let offset = 0; offset < band.data.length; offset += 4) {
-      if (
-        band.data[offset] === 85 &&
-        band.data[offset + 1] === 214 &&
-        band.data[offset + 2] === 160
-      )
-        barTop = Math.min(
-          barTop,
-          band.region.y + Math.floor(offset / 4 / band.region.width),
-        );
-    }
-    const matchingBodies = {
-      sizes: Object.values(bounds).map((body) => ({
-        width: body.right - body.left + 1,
-        height: body.bottom - body.top + 1,
-      })),
-      barGap: barTop - bounds.player.bottom - 1,
-    };
-    for (const body of matchingBodies.sizes) {
-      expect(body.width).toBeGreaterThanOrEqual(39);
-      expect(body.width).toBeLessThanOrEqual(41);
-      expect(body.height).toBeGreaterThanOrEqual(39);
-      expect(body.height).toBeLessThanOrEqual(41);
-    }
-    expect(matchingBodies.barGap).toBeGreaterThanOrEqual(5);
-    expect(matchingBodies.barGap).toBeLessThanOrEqual(7);
-    await godMode.check();
-    await page.screenshot({
-      path: testInfo.outputPath(`selected-values-${width}.png`),
-      fullPage: true,
-    });
-    const before = await inspect(page);
-    for (const slider of await sliders.all()) {
-      await slider.focus();
-      await slider.press("Home");
-      const key = await slider.getAttribute("data-debug-parameter");
-      expect((await inspect(page)).debugSettings[key!]).toBe(
-        Number(await slider.inputValue()),
-      );
-    }
-    // Restore the real projectile settings that the body measurement
-    // suppressed, then make the next hit lethal. Spawn X/Y are retired (G05),
-    // so the chase brings the enemy back onto the player.
-    await page.getByRole("button", { name: "Load selected values" }).click();
-    await setRange("Projectile damage", 1000);
-    await setRange("Chase speed", 12);
-    await expect
-      .poll(async () => (await inspect(page)).elapsedSeconds)
-      .toBeGreaterThan(before.elapsedSeconds + 1);
-    // The chase may still be closing the last fraction of a tile after one
-    // second (SAFE-44 repeat run), so wait for it to arrive.
-    await expect
-      .poll(async () => (await inspect(page)).enemies[0].positionTiles)
-      .toEqual({ x: 0, y: 0 } satisfies Vector2);
-    const protectedState = await inspect(page);
-    expect(protectedState.hitsTaken).toBe(0);
-    expect(protectedState.player.healthHp).toBe(775);
-    expect(protectedState.audio.requests).toBe(0);
-    expect(protectedState.shards.length).toBeGreaterThan(0);
-    expect(protectedState.enemies[0].positionTiles).toEqual({
-      x: 0,
-      y: 0,
-    } satisfies Vector2);
-    const debugPixels = await renderedPixels(page);
-    expect(debugPixels.player).toBeGreaterThan(0);
-    expect(debugPixels.shards).toBeGreaterThan(0);
-    expect(debugPixels.ground).toBeGreaterThan(1000);
-    await page.keyboard.press("r");
-    expect((await inspect(page)).attemptId).toBe(before.attemptId);
-    await page.screenshot({
-      path: testInfo.outputPath(`debug-live-${width}.png`),
-      fullPage: true,
-    });
-    await page
-      .getByRole("checkbox", { name: "God mode", exact: true })
-      .uncheck();
-    await expect(
-      page.getByRole("heading", { name: "Attempt complete" }),
-    ).toBeVisible();
-    expect(await savedAttempts(page)).toBeNull();
-    await expect(
-      page.getByText("Debug attempt / not saved").last(),
-    ).toBeVisible();
-    await page.getByRole("button", { name: "Reset defaults" }).click();
-    await page.getByRole("button", { name: "Retry", exact: true }).click();
-    expect((await inspect(page)).rulesVersion).toBe(WORM_RULES_VERSION);
-    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
-    await page
-      .getByRole("button", { name: "Close debug", exact: true })
-      .click();
-    await expect(
-      page.getByRole("button", { name: "Debug", exact: true }),
-    ).toBeFocused();
-    await page.evaluate(() => window.dispatchEvent(new Event("blur")));
-    await expect(
-      page.getByRole("button", { name: "Resume", exact: true }),
-    ).toBeEnabled();
-    await page.keyboard.down("w");
-    await page.getByRole("button", { name: "Resume", exact: true }).click();
-    await page.getByRole("region", { name: "Encounter", exact: true }).click();
-    const refocused = await inspect(page);
-    // Bounded in simulated frames, not a fixed 300 ms: a CI run advanced only
-    // 15 of 18 fixed steps in 300 ms and landed exactly on the 0.25 s margin.
-    // Locally this takes 3 steps of 100 ms; 20 is the stepUntil minimum.
-    const resumed = await stepUntil(
-      page,
-      () => inspect(page),
-      (state) => state.elapsedSeconds > refocused.elapsedSeconds + 0.25,
-      20,
-      100,
-    );
-    expect(resumed.elapsedSeconds).toBeGreaterThan(
-      refocused.elapsedSeconds + 0.25,
-    );
-    expect(resumed.player.positionTiles).toEqual(
-      refocused.player.positionTiles,
-    );
-    await page.keyboard.up("w");
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
-    await page.screenshot({
-      path: testInfo.outputPath(`debug-closed-${width}.png`),
-      fullPage: true,
-    });
-    await page.getByRole("button", { name: "Home", exact: true }).click();
-    expect(await savedAttempts(page)).toBeNull();
-  });
-}
 
 test("launches one Phaser canvas and cleans it up across repeated mounts", async ({
   page,
@@ -484,11 +97,10 @@ test("WASD uses world speed and camera stays centered at the arena edge through 
   // over time, and this test is about movement, camera and zoom. God mode
   // isolates those from survival.
   await page.goto(seededUrl());
-  await page.getByRole("button", { name: "Debug", exact: true }).click();
-  await page.getByRole("checkbox", { name: "God mode", exact: true }).check();
-  await page.getByRole("button", { name: "Close debug" }).click();
+  await trackGames(page);
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await finishCountdown(page, false);
+  await enableGodMode(page);
   await page.keyboard.down("d");
   const { moved, tilesPerSecond } = await heldSpeed(page);
   await page.keyboard.up("d");
@@ -532,12 +144,12 @@ test("WASD uses world speed and camera stays centered at the arena edge through 
   await page.keyboard.press("o");
   expect((await inspect(page)).zoom).toBe(minZoom);
   await page.keyboard.down("d");
-  // The debug preset matches the player to the 1.25-tile head, so the
-  // beveled-octagon's right-hand vertex is (0.625, 0.375) and the circular
-  // arena clamps that vertex against the wall.
+  // The shipped 0.556 x 0.778 beveled-octagon body has its right-hand vertex
+  // at (0.5 * 0.556, 0.3 * 0.778), and the circular arena clamps that vertex
+  // against the wall.
   await expect
     .poll(async () => (await inspect(page)).player.positionTiles.x)
-    .toBeCloseTo(Math.sqrt(4.3225 ** 2 - 0.375 ** 2) - 0.625, 5);
+    .toBeCloseTo(Math.sqrt(4.3225 ** 2 - (0.3 * 0.778) ** 2) - 0.5 * 0.556, 5);
   await page.keyboard.up("d");
   const edge = await inspect(page);
   expect(edge.camera.x).toBeCloseTo(edge.player.positionTiles.x, 6);

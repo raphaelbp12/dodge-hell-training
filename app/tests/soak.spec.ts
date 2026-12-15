@@ -11,6 +11,8 @@ import {
   finishCountdown,
   launch,
   retrySnapshot,
+  trackGames,
+  enableGodMode,
 } from "./helpers.ts";
 
 test.beforeEach(async ({ page }) => installControlledClock(page));
@@ -217,15 +219,16 @@ for (const [phaseIndex, label, phaseLabel, phaseId] of [
     await page.goto(
       `./?seed=${NORTH_SEED}&encounter=crystal-worm`,
     );
-    await page.getByRole("button", { name: "Debug", exact: true }).click();
-    await page.getByRole("checkbox", { name: "God mode", exact: true }).check();
-    await page.getByRole("button", { name: "Close debug" }).click();
+    await trackGames(page);
     await page.getByRole("radio", { name: "Killer Bee Queen" }).check();
     const panel = page.getByRole("complementary", { name: "Phase selection" });
     await panel.getByRole("checkbox", { name: phaseLabel }).check();
     // Loop stays checked: the drill must remain in this phase for the sample.
     await page.getByRole("button", { name: "Start", exact: true }).click();
-    await finishCountdown(page);
+    // God mode goes on while the clock is paused, before the first shot can land.
+    await finishCountdown(page, false);
+    await enableGodMode(page);
+    await page.clock.resume();
     expect((await inspect(page)).enemyPhaseIds[0]).toBe(phaseId);
 
     const { bound, partBound } = await page.evaluate(async () => {

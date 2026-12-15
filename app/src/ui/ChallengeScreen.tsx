@@ -103,6 +103,7 @@ export function ChallengeScreen({
   bests,
   sessionTools,
   onRunChange = noop,
+  initialPlaylist = null,
 }: {
   zoomPreference: RefObject<number>;
   overlaysPreference: RefObject<boolean>;
@@ -116,10 +117,14 @@ export function ChallengeScreen({
   sessionTools: ReactNode;
   /** The encounter being played, or null with no run on: the page gives a fight the whole window and its accent. */
   onRunChange?: (encounterId: string | null) => void;
+  /** Home's shortcut: the screen opens with this playlist's run on, skipping the list. */
+  initialPlaylist?: Playlist | null;
 }) {
-  const [run, setRun] = useState<ChallengeRun | null>(null);
+  const [run, setRun] = useState<ChallengeRun | null>(() =>
+    initialPlaylist ? startRun(initialPlaylist) : null,
+  );
   const [serial, setSerial] = useState(0);
-  const runRef = useRef<ChallengeRun | null>(null);
+  const runRef = useRef(run);
   const encounterHandle = useRef<EncounterHandle | null>(null);
   const entry = run?.playlist.entries[run.entryIndex];
   const resolved = useMemo(
@@ -195,8 +200,6 @@ export function ChallengeScreen({
       displayName={encounterName(entry.encounterId)}
       drill={resolved.drill}
       onDrillChange={noop}
-      debugOpen={false}
-      onDebugOpenChange={noop}
       sessionTools={sessionTools}
       challenge={session}
     />

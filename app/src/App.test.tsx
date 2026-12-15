@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { StrictMode } from "react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
@@ -6,11 +6,7 @@ import App from "./App";
 import { commitSha } from "virtual:build-info";
 import type { EncounterView } from "./game/phaser/encounter";
 import { RULES_VERSION, encounterConfigOf } from "./game/config/encounter";
-import {
-  DEBUG_PARAMETERS,
-  DEBUG_RULES_VERSION,
-  SELECTED_DEBUG_VALUES,
-} from "./game/config/debug";
+import { DEBUG_RULES_VERSION } from "./game/config/debug";
 import type { AttemptResult } from "./game/session/session";
 import type { DrillSelection } from "./game/models";
 import {
@@ -112,78 +108,16 @@ afterEach(() => {
   window.history.pushState({}, "", "/");
 });
 
-test("debug panel exposes every parameter and sends live flags/sliders without recreating the runtime", async () => {
+test("the Crystal Worm shows no Debug button on Home or in a fight (#108)", async () => {
   const user = userEvent.setup();
   render(<App />);
   await user.click(
     screen.getByRole("radio", { name: "Crystal Worm" }),
   );
-  await user.click(screen.getByRole("button", { name: "Debug" }));
-  for (const parameter of DEBUG_PARAMETERS)
-    expect(screen.getByRole("slider", { name: parameter.label })).toBeVisible();
-  expect(screen.queryByLabelText("Jump to phase")).not.toBeInTheDocument();
-  expect(
-    screen.queryByRole("checkbox", { name: "Loop this phase" }),
-  ).not.toBeInTheDocument();
-  expect(screen.queryByText("Phase drill")).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Debug" })).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Start" }));
-  // Start closes the Home Debug aside; the live screen reopens it on demand.
+  expect(screen.queryByRole("button", { name: "Debug" })).not.toBeInTheDocument();
   expect(screen.queryByLabelText("Enemy debug tools")).not.toBeInTheDocument();
-  await user.click(screen.getByRole("button", { name: "Debug" }));
-  await user.click(screen.getByRole("button", { name: "Next sub-phase" }));
-  expect(adapter.advanceSubPhase).toHaveBeenCalledOnce();
-  await user.click(screen.getByRole("checkbox", { name: "God mode" }));
-  await user.click(
-    screen.getByRole("checkbox", { name: "Chase arena center" }),
-  );
-  fireEvent.change(screen.getByRole("slider", { name: "Projectile speed" }), {
-    target: { value: "12" },
-  });
-  expect(adapter.setDebugSettings).toHaveBeenLastCalledWith(
-    expect.objectContaining({
-      godMode: true,
-      chaseArenaCenter: true,
-      projectileSpeedTilesPerSecond: 12,
-    }),
-  );
-  expect(adapter.created).toBe(1);
-  await user.click(
-    screen.getByRole("button", { name: "Load selected values" }),
-  );
-  expect(
-    screen.getByRole("checkbox", { name: "Match player to head" }),
-  ).toBeChecked();
-  for (const [key, value] of Object.entries(SELECTED_DEBUG_VALUES)) {
-    const parameter = DEBUG_PARAMETERS.find(
-      (parameter) => parameter.key === key,
-    )!;
-    expect(screen.getByRole("slider", { name: parameter.label })).toHaveValue(
-      String(value),
-    );
-  }
-  expect(adapter.setDebugSettings).toHaveBeenLastCalledWith(
-    expect.objectContaining({
-      ...SELECTED_DEBUG_VALUES,
-      godMode: true,
-      chaseArenaCenter: true,
-      matchPlayerToHead: true,
-    }),
-  );
-  expect(adapter.created).toBe(1);
-  await user.click(
-    screen.getByRole("checkbox", { name: "Match player to head" }),
-  );
-  expect(adapter.setDebugSettings).toHaveBeenLastCalledWith(
-    expect.objectContaining({ matchPlayerToHead: false }),
-  );
-  await user.click(screen.getByRole("button", { name: "Reset defaults" }));
-  expect(adapter.setDebugSettings).toHaveBeenLastCalledWith(
-    expect.objectContaining({
-      godMode: false,
-      chaseArenaCenter: false,
-      projectileSpeedTilesPerSecond: 8,
-    }),
-  );
 });
 
 test("debug deaths never write normal attempt history", async () => {
@@ -378,18 +312,6 @@ test("changing the encounter resets the selection to Full fight", async () => {
   expect(adapter.drill).toBeNull();
 });
 
-test("on Home the phase selector stays visible beside the debug aside", async () => {
-  const user = userEvent.setup();
-  render(<App />);
-  await user.click(
-    screen.getByRole("radio", { name: "Crystal Worm" }),
-  );
-  expect(screen.getByLabelText("Phase selection")).toBeVisible();
-  await user.click(screen.getByRole("button", { name: "Debug" }));
-  expect(screen.getByLabelText("Enemy debug tools")).toBeVisible();
-  expect(screen.getByLabelText("Phase selection")).toBeVisible();
-});
-
 test("returning Home clears the selection", async () => {
   const user = userEvent.setup();
   render(<App />);
@@ -556,30 +478,6 @@ test("live Controls and the live phase panel are mutually exclusive", async () =
     screen.queryByRole("complementary", { name: "Phase selection" }),
   ).not.toBeInTheDocument();
   expect(screen.getByRole("dialog", { name: "Controls" })).toBeVisible();
-});
-
-test("the live Debug and phase asides are mutually exclusive on the Crystal Worm screen", async () => {
-  const user = userEvent.setup();
-  render(<App />);
-  await user.click(
-    screen.getByRole("radio", { name: "Crystal Worm" }),
-  );
-  await user.click(screen.getByRole("button", { name: "Debug" }));
-  expect(screen.getByLabelText("Enemy debug tools")).toBeVisible();
-
-  await user.click(screen.getByRole("button", { name: "Start" }));
-  expect(screen.queryByLabelText("Enemy debug tools")).not.toBeInTheDocument();
-
-  await user.click(screen.getByRole("button", { name: "Phases" }));
-  expect(
-    screen.getByRole("complementary", { name: "Phase selection" }),
-  ).toBeVisible();
-  await user.click(screen.getByRole("button", { name: "Debug" }));
-  expect(
-    screen.queryByRole("complementary", { name: "Phase selection" }),
-  ).not.toBeInTheDocument();
-  expect(screen.getByLabelText("Enemy debug tools")).toBeVisible();
-  expect(adapter.resume).toHaveBeenCalledOnce();
 });
 
 test("HUD Resume and Retry close the live phase panel", async () => {
