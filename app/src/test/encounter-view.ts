@@ -22,6 +22,7 @@ export function encounterView(overrides: Partial<EncounterView> = {}): Encounter
     phaseEndsAtFraction: null,
     phaseTimedSeconds: null,
     phaseClockSeconds: null,
+    surviveClockMultiplier: 1,
     subPhaseId: null,
     conditions: [],
     ...overrides,

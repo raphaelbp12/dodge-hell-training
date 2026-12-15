@@ -30,16 +30,14 @@ test("a full counter has no segment left to fill", () => {
   expect(container).toHaveTextContent("0.0 s");
 });
 
-test("the counter shows x2 only while the zone is lit", () => {
-  const lit = (value: boolean) => eclipse({ surviveZone: { chargeFraction: 1, lit: value } });
-  const { container, rerender } = render(<PhaseCounter view={lit(true)} />);
+test("the counter shows the clock's multiplier only while the clock is sped", () => {
+  const { container, rerender } = render(<PhaseCounter view={eclipse({ surviveClockMultiplier: 2 })} />);
   expect(container).toHaveTextContent("x2");
   expect(container.firstElementChild).toHaveAttribute("data-lit", "true");
-  rerender(<PhaseCounter view={lit(false)} />);
+  // Training: the zone is lit, but the clock still adds one tick a step.
+  rerender(<PhaseCounter view={eclipse({ surviveZone: { chargeFraction: 1, lit: true }, surviveClockMultiplier: 1 })} />);
   expect(container).not.toHaveTextContent("x2");
   expect(container.firstElementChild).not.toHaveAttribute("data-lit");
-  rerender(<PhaseCounter view={eclipse({ surviveZone: null })} />);
-  expect(container).not.toHaveTextContent("x2");
 });
 
 test("a phase that does not end on the clock has no counter", () => {
