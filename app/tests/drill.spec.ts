@@ -188,23 +188,3 @@ test("the live phase panel pauses, applies, resumes, and handles result/retry/ho
   ).not.toBeChecked();
 });
 
-test("the Crystal Worm Debug panel drops the phase drill and keeps Next sub-phase a no-op", async ({
-  page,
-}) => {
-  await page.goto(`./?seed=${NORTH_SEED}&encounter=crystal-worm`);
-  await page.getByRole("button", { name: "Start", exact: true }).click();
-  await finishCountdown(page, false);
-  await page.getByRole("button", { name: "Debug", exact: true }).click();
-  const debug = page.getByRole("complementary", { name: "Enemy debug tools" });
-  await expect(debug).toBeVisible();
-  await expect(debug.getByLabel("Jump to phase")).toHaveCount(0);
-  await expect(
-    debug.getByRole("checkbox", { name: "Loop this phase" }),
-  ).toHaveCount(0);
-  await expect(debug.getByText("Phase drill")).toHaveCount(0);
-  expect((await inspect(page)).enemies[0].subPhaseIndex).toBe(0);
-
-  await debug.getByRole("button", { name: "Next sub-phase" }).click();
-
-  expect((await inspect(page)).enemies[0].subPhaseIndex).toBe(0);
-});

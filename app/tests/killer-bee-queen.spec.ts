@@ -9,6 +9,8 @@ import {
   finishCountdown,
   stepUntil,
   renderedPixels,
+  trackGames,
+  enableGodMode,
 } from "./helpers.ts";
 
 test.beforeEach(async ({ page }) => installControlledClock(page));
@@ -171,12 +173,11 @@ test("the Killer Bee Queen plays a bomb detonation effect", async ({
   await page.goto(
     `./?seed=${NORTH_SEED}&encounter=crystal-worm&phase=6&loop=1`,
   );
-  await page.getByRole("button", { name: "Debug", exact: true }).click();
-  await page.getByRole("checkbox", { name: "God mode", exact: true }).check();
-  await page.getByRole("button", { name: "Close debug" }).click();
+  await trackGames(page);
   await page.getByRole("radio", { name: "Killer Bee Queen" }).check();
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await finishCountdown(page, false);
+  await enableGodMode(page);
   expect(
     await stepUntil(
       page,
