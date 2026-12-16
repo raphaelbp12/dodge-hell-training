@@ -171,7 +171,11 @@ export type Inspection = {
   };
 };
 
-type Scene = { session: { simulation: { debugSettings: unknown } } };
+type Scene = {
+  session: {
+    simulation: { debugSettings: unknown; surviveClockTicks: number; config: { simulation: { fixedStepSeconds: number } } };
+  };
+};
 type TrackedWindow = { trackedGames?: { scene: { scenes: Scene[] } }[] };
 
 /**
@@ -204,6 +208,17 @@ export async function enableGodMode(page: Page) {
     // Only the simulation's flag changes: `setDebugSettings` would swap in the debug configuration and drop the survive goal.
     games.at(-1)!.scene.scenes[0].session.simulation.debugSettings = { ...debug.DEFAULT_DEBUG_SETTINGS, godMode: true };
   });
+}
+
+/**
+ * Moves the newest tracked game's survive clock, which the goal and each phase's clock exit read,
+ * to `seconds`; needs `trackGames` first. Lets a spec play the seconds around a threshold, not the whole fight.
+ */
+export async function setSurviveClock(page: Page, seconds: number) {
+  await page.evaluate((target) => {
+    const simulation = (window as TrackedWindow).trackedGames!.at(-1)!.scene.scenes[0].session.simulation;
+    simulation.surviveClockTicks = Math.round(target / simulation.config.simulation.fixedStepSeconds);
+  }, seconds);
 }
 
 export async function inspect(page: Page): Promise<Inspection> {

@@ -11,6 +11,7 @@ import {
   installControlledClock,
   openingView,
   seededUrl,
+  setSurviveClock,
   startFromHome,
   stepUntil,
   trackGames,
@@ -24,6 +25,8 @@ const arena = arenaData.arenas[leucoryx.arenaId as keyof typeof arenaData.arenas
   halfHeightTiles: number;
 };
 const goal = leucoryx.surviveSeconds;
+/** How far short of the goal `setSurviveClock` leaves the clock, in seconds. */
+const SECONDS_BEFORE = 2;
 
 test.beforeEach(async ({ page }) => installControlledClock(page));
 
@@ -73,8 +76,10 @@ test("O3: Leucoryx counter starts from Home with its opening enemies and rectang
 test("the normal fight shows the survive goal and clears at 60 s with the player alive", async ({
   page,
 }) => {
-  // Local run: about 60 frames of 250 ms; the bound is five times that for CPU-starved runners.
-  test.setTimeout(300_000);
+  // Rendering all 60 s of portal waves took 4 min locally and timed out at 300 s on CI (PR #171), so the
+  // clock is set just short of the goal and the test plays its last seconds; the simulation tests play it whole.
+  // About 2 s is 8 frames of 250 ms; the bound is five times that.
+  test.setTimeout(120_000);
   await page.goto(seededUrl());
   await trackGames(page);
   await page.getByRole("radio", { name: leucoryx.displayName }).check();
@@ -87,14 +92,16 @@ test("the normal fight shows the survive goal and clears at 60 s with the player
     /Survive\s*([\d.]+)/.exec((await remaining.textContent())!)![1],
   );
   expect(shown).toBeGreaterThan(goal - 5);
+  const jumpedAt = (await inspect(page)).elapsedSeconds;
+  await setSurviveClock(page, goal - SECONDS_BEFORE);
   const ended = await stepUntil(
     page,
     () => inspect(page),
     (value) => value.result !== null,
-    Math.ceil(goal / (controlledFrameMilliseconds / 1000)) * 5,
+    Math.ceil(SECONDS_BEFORE / (controlledFrameMilliseconds / 1000)) * 5,
   );
   expect(ended.result?.outcome).toBe("cleared");
-  expect(ended.result!.elapsedSeconds).toBeGreaterThanOrEqual(goal);
-  expect(ended.result!.elapsedSeconds).toBeLessThan(goal + 1);
+  // The paused clock runs no step between the read and the jump, so the clear lands exactly the remaining seconds later.
+  expect(ended.result!.elapsedSeconds - jumpedAt).toBeCloseTo(SECONDS_BEFORE, 6);
   expect(ended.player.healthHp).toBeGreaterThan(0);
 });
