@@ -84,13 +84,111 @@ const SHEET = {
     appearance: "umi-curse",
     rotationOffset: 45,
   },
+  "umi-foxfire-fast": {
+    phase: "Procession",
+    damage: 60,
+    speed: 0.9,
+    conditions: [{ key: "exposed", seconds: 3 }],
+    motion: { kind: "step", rangeTiles: 43.2, stepAfterSeconds: 0.5, speedAfterTilesPerSecond: 4.5 },
+    appearance: "umi-foxfire",
+    rotationOffset: 45,
+  },
+  "umi-wall": {
+    phase: "Procession",
+    damage: 100,
+    speed: 3.75,
+    conditions: [],
+    motion: { kind: "linear", rangeTiles: 22.5, spinDegreesPerSecond: -60 },
+    appearance: "umi-wall",
+    rotationOffset: 45,
+  },
+  "umi-rain-slow": {
+    phase: "Procession",
+    damage: 60,
+    speed: 2.25,
+    conditions: [{ key: "cursed", seconds: 3 }],
+    motion: { kind: "linear", rangeTiles: 22 },
+    appearance: "umi-rain",
+    rotationOffset: -90,
+  },
+  "umi-rain-fast": {
+    phase: "Procession",
+    damage: 60,
+    speed: 3.75,
+    conditions: [{ key: "cursed", seconds: 3 }],
+    motion: { kind: "linear", rangeTiles: 22 },
+    appearance: "umi-rain-small",
+    rotationOffset: -90,
+  },
+  "umi-spiral": {
+    phase: "Finale",
+    damage: 60,
+    speed: 2.25,
+    conditions: [],
+    motion: { kind: "linear", rangeTiles: 9 },
+    appearance: "umi-cage-small",
+    rotationOffset: 45,
+  },
+  "umi-fence": {
+    phase: "Finale",
+    damage: 60,
+    speed: 3.75,
+    conditions: [],
+    motion: { kind: "linear", rangeTiles: 15 },
+    appearance: "umi-cage-small",
+    rotationOffset: 45,
+  },
+  "umi-explosion-slow": {
+    phase: "Finale",
+    damage: 60,
+    speed: 1.5,
+    conditions: [{ key: "exposed", seconds: 3 }],
+    motion: { kind: "linear", rangeTiles: 3.75 },
+    appearance: "umi-foxfire",
+    rotationOffset: 45,
+  },
+  "umi-explosion-fast": {
+    phase: "Finale",
+    damage: 60,
+    speed: 3,
+    conditions: [{ key: "exposed", seconds: 3 }],
+    motion: { kind: "linear", rangeTiles: 7.5 },
+    appearance: "umi-foxfire",
+    rotationOffset: 45,
+  },
+  "umi-curse-steady": {
+    phase: "Finale",
+    damage: 50,
+    speed: 3.75,
+    conditions: [{ key: "cursed", seconds: 3 }],
+    motion: { kind: "linear", rangeTiles: 37.5 },
+    appearance: "umi-curse",
+    rotationOffset: 45,
+  },
+  "umi-flame-mine": {
+    phase: "Finale",
+    damage: 40,
+    speed: 3.75,
+    conditions: [{ key: "exposed", seconds: 3 }],
+    motion: { kind: "linear", rangeTiles: 18.75, spinDegreesPerSecond: -60 },
+    appearance: "umi-flame-mine",
+  },
 } as const;
 
-test.each(Object.entries(SHEET))("%s matches the decoded Rage projectile", (id, row) => {
+/** 8 px per tile divided by the fan game's image scale. */
+const PIXELS_PER_TILE: Record<string, number> = {
+  "umi-mine": 8 / 0.7,
+  "umi-curse": 8 / 0.7,
+  "umi-rain-small": 8 / 0.7,
+  "umi-cage-small": 8 / 0.8,
+  "umi-flame-mine": 8 / 0.9,
+};
+
+test.each(Object.entries(SHEET))("%s matches the decoded projectile", (id, row) => {
   const projectile = AUTHORED_PROJECTILES[id]!;
   expect(projectile.type).toBe("bullet");
   if (projectile.type !== "bullet") return;
-  expect(projectile.source).toContain("Umi Simulator Rage");
+  expect(projectile.source).toContain(`Umi Simulator ${"phase" in row ? row.phase : "Rage"}`);
   expect(projectile.damageHp).toBe(row.damage);
   expect(projectile.speedTilesPerSecond).toBe(row.speed);
   expect(projectile.armorPiercing).toBe(true);
@@ -108,12 +206,23 @@ test.each(Object.entries(SHEET))("%s matches the decoded Rage projectile", (id, 
   }
   const spec = projectileOf(encounterConfigOf("kitsune-umi"), id);
   expect(spec.appearance?.id).toBe(row.appearance);
-  // The fan game scales the mine and the curse shot to 0.7.
-  expect(spec.appearance?.pixelsPerTile).toBe(["umi-mine", "umi-curse"].includes(row.appearance) ? 11.428571428571429 : 8);
+  expect(spec.appearance?.pixelsPerTile).toBeCloseTo(PIXELS_PER_TILE[row.appearance] ?? 8, 12);
   expect(spec.appearance?.rotationOffsetDegrees).toBe(
     "rotationOffset" in row ? row.rotationOffset : undefined,
   );
-  expect(AUTHORED_APPEARANCES.appearances[row.appearance]!.source).toContain("realmeye.com/wiki/kitsune-umi");
+  // A scaled copy names the appearance it copies, whose art is the wiki's.
+  const { source } = AUTHORED_APPEARANCES.appearances[row.appearance]!;
+  const copied = /^(umi-[a-z]+) at the Umi Simulator's image scale/.exec(source)?.[1];
+  expect(copied === undefined ? source : AUTHORED_APPEARANCES.appearances[copied]!.source).toContain("realmeye.com/wiki/kitsune-umi");
+});
+
+test.each([["umi-flame-12", 12], ["umi-flame-10", 10]] as const)("%s circles at its radius, 24 deg/s clockwise, for 3 s", (id, radius) => {
+  const projectile = AUTHORED_PROJECTILES[id]!;
+  if (projectile.type !== "bullet" || projectile.motion.kind !== "turning") throw new Error("a flame must turn");
+  expect(projectile.damageHp).toBe(100);
+  expect(projectile.motion.turnRateDegreesPerSecond).toBe(24);
+  expect(projectile.speedTilesPerSecond).toBeCloseTo((radius * 24 * Math.PI) / 180, 12);
+  expect(projectile.motion.rangeTiles).toBeCloseTo(projectile.speedTilesPerSecond * 3, 12);
 });
 
 test("only the harmless marker flame stays upright whatever its heading", () => {
@@ -121,8 +230,18 @@ test("only the harmless marker flame stays upright whatever its heading", () => 
     expect(AUTHORED_APPEARANCES.appearances[id]!.rotatesWithHeading).toBe(id === "umi-marker" ? false : undefined);
 });
 
+test("the lanes that close a safe place in Procession and Finale are labelled as ours", () => {
+  const ours = [umiController.phases[0]!, umiController.phases[2]!].map((phase) =>
+    phase.attacks.filter((attack) => attack.tuningSource !== "fan-game-extracted").map((attack) => [attack.id, attack.tuningSource]),
+  );
+  expect(ours).toEqual([
+    [["wall-b-edge", "trainer-authored"]],
+    [["fence-south-corners", "trainer-authored"], ["fence-north-corners", "trainer-authored"]],
+  ]);
+});
+
 test("the two cage rings past the fan game's four are labelled as ours", () => {
-  const cage = umiController.phases[0]!.attacks.filter((attack) => attack.id.startsWith("cage-"));
+  const cage = umiController.phases[1]!.attacks.filter((attack) => attack.id.startsWith("cage-"));
   expect(cage.map((attack) => [attack.pattern.emitterRadiusTiles, attack.tuningSource])).toEqual([
     [9.5, "fan-game-extracted"],
     [10.5, "fan-game-extracted"],

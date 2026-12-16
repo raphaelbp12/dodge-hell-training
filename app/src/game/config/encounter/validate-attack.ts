@@ -232,7 +232,7 @@ export function validateAttackSpec(
   }
   validatePatternShape(pattern);
   if (attack.volleyOrigins !== undefined) {
-    const { positionsTiles, jitterTiles, jitterSteps, selection, companion } =
+    const { positionsTiles, jitterTiles, jitterSteps, selection, companion, randomSets } =
       attack.volleyOrigins;
     if (positionsTiles.length === 0)
       throw new RangeError("volleyOrigins must list at least one position");
@@ -268,6 +268,17 @@ export function validateAttackSpec(
       for (const step of companion.stepChoices) {
         if (!Number.isSafeInteger(step))
           throw new RangeError("volleyOrigins companion steps must be safe integers");
+      }
+    }
+    if (randomSets !== undefined) {
+      if (selection !== undefined || companion !== undefined || warningSeconds !== undefined)
+        throw new RangeError("volleyOrigins randomSets replaces selection, companion and warningSeconds");
+      if (randomSets.length === 0)
+        throw new RangeError("volleyOrigins randomSets must not be empty");
+      for (const { weight, indices } of randomSets) {
+        assertPositive(weight, "volleyOrigins randomSets weight");
+        if (indices.length === 0 || indices.some((index) => positionsTiles[index] === undefined))
+          throw new RangeError("volleyOrigins randomSets indices must index positionsTiles");
       }
     }
   }

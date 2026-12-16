@@ -100,13 +100,14 @@ describe("existing encounter bounds", () => {
     // Phase 165: the eight Orrery archetypes and five projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Plan V59 DC-V59-27: the three Eclipse archetypes and six projectiles join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
     // Kitsune Umi: its three archetypes and seventeen projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    loom: [90410, 5243780],
-    miasma: [235088, 13635104],
-    patience: [548160, 31793280],
-    "killer-bee-queen": [24390, 1414620],
-    celestial: [157728, 9148224],
-    orrery: [195230, 11323340],
-    "kitsune-umi": [8752, 507616],
+    // Umi's Procession and Finale: their twelve projectiles and two phases join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
+    loom: [90890, 5271620],
+    miasma: [236336, 13707488],
+    patience: [551040, 31960320],
+    "killer-bee-queen": [24678, 1431324],
+    celestial: [158592, 9198336],
+    orrery: [196286, 11384588],
+    "kitsune-umi": [8800, 510400],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

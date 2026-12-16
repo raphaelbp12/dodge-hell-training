@@ -228,6 +228,23 @@ test.each([
   expect(() => authoredWith(origins)).toThrow(`attacks[0].volleyOrigins.${field}`);
 });
 
+test("validateAttack keeps weighted random sets", () => {
+  const sets = { ...ORIGINS, randomSets: [{ weight: 3, indices: [0] }, { weight: 1, indices: [0, 1] }] };
+  expect(authoredWith(sets).volleyOrigins).toEqual(sets);
+});
+
+test.each([
+  ["no sets", { randomSets: [] }, "randomSets"],
+  ["a zero weight", { randomSets: [{ weight: 0, indices: [0] }] }, "randomSets[0].weight"],
+  ["an empty set", { randomSets: [{ weight: 1, indices: [] }] }, "randomSets[0].indices"],
+  ["an index past the positions", { randomSets: [{ weight: 1, indices: [0, 2] }] }, "randomSets[0].indices[1]"],
+  ["a selection beside the sets", { randomSets: [{ weight: 1, indices: [0] }], selection: "random" }, "selection"],
+  ["a warning beside the sets", { randomSets: [{ weight: 1, indices: [0] }], jitterTiles: 0, warningSeconds: 1 }, "warningSeconds"],
+  ["a companion beside the sets", { randomSets: [{ weight: 1, indices: [0] }], companion: { chance: 1, stepChoices: [1] } }, "companion"],
+])("validateAttack rejects volley origins with %s", (_name, extra, field) => {
+  expect(() => authoredWith({ ...ORIGINS, ...extra })).toThrow(`attacks[0].volleyOrigins.${field}`);
+});
+
 test("validateAttack keeps random origins with a companion that always fires", () => {
   const random = { ...ORIGINS, selection: "random", companion: { chance: 1, stepChoices: [1, -2] } };
   expect(authoredWith(random).volleyOrigins).toEqual(random);

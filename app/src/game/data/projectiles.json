@@ -1132,6 +1132,143 @@
         "stepAfterSeconds": 0.5,
         "speedAfterTilesPerSecond": 3.75
       }
+    },
+    "umi-foxfire-fast": {
+      "source": "Umi Simulator Procession objUmi bounce objProj1 (0.6 px/step, hold 0.5 s at 20%, lifetime 10 s); 8 px per tile, 60 steps per second",
+      "damageHp": 60,
+      "speedTilesPerSecond": 0.9,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 3 }],
+      "appearance": "umi-foxfire",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "step",
+        "rangeTiles": 43.2,
+        "stepAfterSeconds": 0.5,
+        "speedAfterTilesPerSecond": 4.5
+      }
+    },
+    "umi-wall": {
+      "source": "Umi Simulator Procession objProj2 (0.5 px/step, lifetime 6 s, image_angle +1 deg per step counter-clockwise)",
+      "damageHp": 100,
+      "speedTilesPerSecond": 3.75,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-wall",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 22.5, "spinDegreesPerSecond": -60 }
+    },
+    "umi-rain-slow": {
+      "source": "Umi Simulator Procession objProj3 (0.3 px/step, image scale 1, removed at the floor 22 tiles below, cursed 3 s)",
+      "damageHp": 60,
+      "speedTilesPerSecond": 2.25,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "appearance": "umi-rain",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 22 }
+    },
+    "umi-rain-fast": {
+      "source": "Umi Simulator Procession objProj3 (0.5 px/step, image scale 0.7, removed at the floor 22 tiles below, cursed 3 s)",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3.75,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "appearance": "umi-rain-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 22 }
+    },
+    "umi-spiral": {
+      "source": "Umi Simulator Finale objUmi objProj9 (0.3 px/step, lifetime 4 s, image scale 0.8)",
+      "damageHp": 60,
+      "speedTilesPerSecond": 2.25,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 9 }
+    },
+    "umi-fence": {
+      "source": "Umi Simulator Finale objOtherShit3 objProj9 (0.5 px/step, lifetime 4 s, image scale 0.8)",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3.75,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 15 }
+    },
+    "umi-explosion-slow": {
+      "source": "Umi Simulator Finale objOtherShit3 objProj11 (0.2 px/step, lifetime 2.5 s)",
+      "damageHp": 60,
+      "speedTilesPerSecond": 1.5,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 3 }],
+      "appearance": "umi-foxfire",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 3.75 }
+    },
+    "umi-explosion-fast": {
+      "source": "Umi Simulator Finale objOtherShit3 objProj11 (0.4 px/step, lifetime 2.5 s)",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 3 }],
+      "appearance": "umi-foxfire",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 7.5 }
+    },
+    "umi-curse-steady": {
+      "source": "Umi Simulator Finale objOtherShit3 objProj8 (0.5 px/step from the start, lifetime 10 s, cursed 3 s)",
+      "damageHp": 50,
+      "speedTilesPerSecond": 3.75,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "appearance": "umi-curse",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 37.5 }
+    },
+    "umi-flame-12": {
+      "source": "Umi Simulator Finale objProj10 radius 12 tiles, clockwise 24 deg/s; its 60 s life is split into 3 s stretches (trainer-authored) so a looped drill never shows an old flame beside the new one",
+      "damageHp": 100,
+      "speedTilesPerSecond": 5.026548245743669,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "turning", "rangeTiles": 15.079644737231007, "turnRateDegreesPerSecond": 24 }
+    },
+    "umi-flame-10": {
+      "source": "Umi Simulator Finale objProj10 radius 10 tiles, clockwise 24 deg/s; its 60 s life is split into 3 s stretches (trainer-authored) so a looped drill never shows an old flame beside the new one",
+      "damageHp": 100,
+      "speedTilesPerSecond": 4.1887902047863905,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "turning", "rangeTiles": 12.566370614359172, "turnRateDegreesPerSecond": 24 }
+    },
+    "umi-flame-mine": {
+      "source": "Umi Simulator Finale objProj10 objProj6 (0.5 px/step, lifetime 5 s, image scale 0.9, image_angle +1 deg per step counter-clockwise)",
+      "damageHp": 40,
+      "speedTilesPerSecond": 3.75,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 3 }],
+      "appearance": "umi-flame-mine",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 18.75, "spinDegreesPerSecond": -60 }
     }
   }
 }

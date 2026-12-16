@@ -46,6 +46,18 @@ test.each([
   "umi-mine",
   "umi-fourway",
   "umi-curse",
+  "umi-foxfire-fast",
+  "umi-wall",
+  "umi-rain-slow",
+  "umi-rain-fast",
+  "umi-spiral",
+  "umi-fence",
+  "umi-explosion-slow",
+  "umi-explosion-fast",
+  "umi-curse-steady",
+  "umi-flame-12",
+  "umi-flame-10",
+  "umi-flame-mine",
 ])("%s hits exactly where its pixels are drawn", (id) => {
   const umi = encounterConfigOf("kitsune-umi");
   const projectile = bulletOf(umi, id);

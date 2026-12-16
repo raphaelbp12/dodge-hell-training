@@ -232,6 +232,7 @@ function emitSelected(
  * random origin draws once per burst group: the primary index, then the
  * companion chance (if authored), then the companion step choice when it
  * succeeds; the drawn indices are reused by every volley of that group.
+ * `randomSets` also draws once per group: one set, in proportion to its weight.
  */
 function volleyOriginIndices(
   state: SimulationState,
@@ -241,11 +242,20 @@ function volleyOriginIndices(
 ): readonly number[] {
   const origins = attack.volleyOrigins!;
   const count = origins.positionsTiles.length;
-  if (origins.selection !== "random") return [clock.volleysFired % count];
+  const { randomSets } = origins;
+  if (origins.selection !== "random" && randomSets === undefined)
+    return [clock.volleysFired % count];
   if (
     clock.volleyOriginGroupIndex !== groupIndex ||
     clock.volleyOriginIndices === undefined
   ) {
+    if (randomSets !== undefined) {
+      let left = nextUnitRandom(state) * randomSets.reduce((sum, set) => sum + set.weight, 0);
+      const drawn = randomSets.find((set) => (left -= set.weight) < 0) ?? randomSets.at(-1)!;
+      clock.volleyOriginGroupIndex = groupIndex;
+      clock.volleyOriginIndices = drawn.indices;
+      return drawn.indices;
+    }
     const primary = Math.min(count - 1, Math.floor(nextUnitRandom(state) * count));
     const indices = [primary];
     if (origins.companion !== undefined && nextUnitRandom(state) < origins.companion.chance) {

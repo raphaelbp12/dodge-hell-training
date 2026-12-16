@@ -1,5 +1,5 @@
 {
-  "comment": "Umi Simulator Rage mode boss (objUmi, room 1): unkillable, harmless, non-blocking. Drifts 1.5 tiles/s in a random direction for 3 s, rests 2 s, orbits the spawn centre counter-clockwise at 27 deg/s and radius 4.5 for 4 s, then repeats orbit and rest. Fires the opening and periodic foxfire rings, the six-ring mine field every 6 s from 3 s, and the two-ring four-way volleys every 0.7 s from 3 s.",
+  "comment": "Umi Simulator boss (objUmi): unkillable, harmless, non-blocking. The controller spawns it once per phase, starting in that phase. Procession (room 2): bounces between the two walls of shots at 7.5 tiles/s on a closed 8.609 s path and fires a fast ring of 12 and a slow ring of 4 at the start and at every bounce; the fan game's doubled ring in the south-east corner is fired once. Finale (room 4): stands at the fight centre, fires a five-armed ring every 0.5 s turning 20 deg counter-clockwise, then from 12.6 s a six-armed ring turning 20 deg clockwise; it also fires the mines of the two orbiting flames, one a second each from the flame's place, within 30 deg of the centre. Rage and Finale start after a 3 s pause (trainer-authored). Rage (room 1): drifts 1.5 tiles/s in a random direction for 3 s, rests 2 s, orbits the spawn centre counter-clockwise at 27 deg/s and radius 4.5 for 4 s, then repeats orbit and rest. Fires the opening and periodic foxfire rings, the six-ring mine field every 6 s from 3 s, and the two-ring four-way volleys every 0.7 s from 3 s.",
   "spawnTiles": {
     "x": 0,
     "y": 0
@@ -16,14 +16,133 @@
   "blocksPlayer": false,
   "phases": [
     {
-      "id": "sole",
+      "id": "phase-1-procession",
       "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
       "movement": {
+        "kind": "waypoint-loop",
+        "speedTilesPerSecond": 7.5,
+        "offsetsTiles": [
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": -4,
+            "y": 12
+          },
+          {
+            "x": 4,
+            "y": 20
+          },
+          {
+            "x": -4,
+            "y": 20
+          },
+          {
+            "x": 4,
+            "y": 12
+          },
+          {
+            "x": -4,
+            "y": 4
+          }
+        ]
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "bounce-ring-fast",
+          "projectile": "umi-foxfire-fast",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 12,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                0
+              ],
+              [
+                0.754247
+              ],
+              [
+                2.262742
+              ],
+              [
+                3.771236
+              ],
+              [
+                4.837903
+              ],
+              [
+                6.346397
+              ],
+              [
+                7.854892
+              ]
+            ],
+            "periodSeconds": 8.609139
+          }
+        },
+        {
+          "id": "bounce-ring-slow",
+          "projectile": "umi-foxfire-opening",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 45,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                0
+              ],
+              [
+                0.754247
+              ],
+              [
+                2.262742
+              ],
+              [
+                3.771236
+              ],
+              [
+                4.837903
+              ],
+              [
+                6.346397
+              ],
+              [
+                7.854892
+              ]
+            ],
+            "periodSeconds": 8.609139
+          }
+        }
+      ],
+      "spawns": null
+    },
+    {
+      "id": "phase-2-rage",
+      "enterAtHpFraction": 0.5,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 3,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
         "kind": "drift-rest-orbit-cycle",
+        "holdSeconds": 3,
         "driftSpeedTilesPerSecond": 1.5,
         "driftSeconds": 3,
         "restSeconds": 2,
@@ -48,7 +167,7 @@
           "marks": {
             "bursts": [
               [
-                0
+                3
               ]
             ]
           }
@@ -215,6 +334,230 @@
             "shotIntervalSeconds": 0.1,
             "cooldownAfterLastShotSeconds": 0.7,
             "initialDelaySeconds": 3
+          }
+        }
+      ],
+      "spawns": null
+    },
+    {
+      "id": "phase-3-finale",
+      "enterAtHpFraction": 0.25,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 3,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "spiral-five",
+          "projectile": "umi-spiral",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "perBurstAdvanceDegrees": -20
+          },
+          "marks": {
+            "bursts": [
+              [
+                3.1
+              ]
+            ],
+            "periodSeconds": 0.5,
+            "stopAfterSeconds": 15.1
+          }
+        },
+        {
+          "id": "spiral-six",
+          "projectile": "umi-spiral",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 6,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": -100,
+            "clockwiseDegreesPerSecond": 0,
+            "perBurstAdvanceDegrees": 20
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.5,
+            "initialDelaySeconds": 12.6
+          }
+        },
+        {
+          "id": "flame-mines-12",
+          "projectile": "umi-flame-mine",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "scatter",
+            "shots": 1,
+            "coneDegrees": 60,
+            "aim": "owner",
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1,
+            "initialDelaySeconds": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -0.5,
+                "y": 11
+              },
+              {
+                "x": -5.3808,
+                "y": 9.9625
+              },
+              {
+                "x": -9.4177,
+                "y": 7.0296
+              },
+              {
+                "x": -11.9127,
+                "y": 2.7082
+              },
+              {
+                "x": -12.4343,
+                "y": -2.2543
+              },
+              {
+                "x": -10.8923,
+                "y": -7
+              },
+              {
+                "x": -7.5534,
+                "y": -10.7082
+              },
+              {
+                "x": -2.9949,
+                "y": -12.7378
+              },
+              {
+                "x": 1.9949,
+                "y": -12.7378
+              },
+              {
+                "x": 6.5534,
+                "y": -10.7082
+              },
+              {
+                "x": 9.8923,
+                "y": -7
+              },
+              {
+                "x": 11.4343,
+                "y": -2.2543
+              },
+              {
+                "x": 10.9127,
+                "y": 2.7082
+              },
+              {
+                "x": 8.4177,
+                "y": 7.0296
+              },
+              {
+                "x": 4.3808,
+                "y": 9.9625
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "flame-mines-10",
+          "projectile": "umi-flame-mine",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "scatter",
+            "shots": 1,
+            "coneDegrees": 60,
+            "aim": "owner",
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1,
+            "initialDelaySeconds": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -0.5,
+                "y": -11
+              },
+              {
+                "x": 3.5674,
+                "y": -10.1355
+              },
+              {
+                "x": 6.9314,
+                "y": -7.6913
+              },
+              {
+                "x": 9.0106,
+                "y": -4.0902
+              },
+              {
+                "x": 9.4452,
+                "y": 0.0453
+              },
+              {
+                "x": 8.1603,
+                "y": 4
+              },
+              {
+                "x": 5.3779,
+                "y": 7.0902
+              },
+              {
+                "x": 1.5791,
+                "y": 8.7815
+              },
+              {
+                "x": -2.5791,
+                "y": 8.7815
+              },
+              {
+                "x": -6.3779,
+                "y": 7.0902
+              },
+              {
+                "x": -9.1603,
+                "y": 4
+              },
+              {
+                "x": -10.4452,
+                "y": 0.0453
+              },
+              {
+                "x": -10.0106,
+                "y": -4.0902
+              },
+              {
+                "x": -7.9314,
+                "y": -7.6913
+              },
+              {
+                "x": -4.5674,
+                "y": -10.1355
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
           }
         }
       ],

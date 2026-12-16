@@ -85,6 +85,21 @@ test("volley origins need finite positions, a nonnegative jitter and whole posit
   rejects(origins({ jitterTiles: 0, warningSeconds: 1, selection: "random" }), "origins taken in order");
 });
 
+test("random sets need weights and indices into the positions, and stand alone", () => {
+  const sets = (randomSets: { weight: number; indices: number[] }[], extra: object = {}) => ({
+    ...ring({}),
+    volleyOrigins: { positionsTiles: [{ x: 1, y: 2 }, { x: 3, y: 4 }], jitterTiles: 0, jitterSteps: 1, randomSets, ...extra },
+  });
+  const valid = [{ weight: 1, indices: [0, 1] }];
+  expect(() => validateAttackSpec(base, sets(valid))).not.toThrow();
+  rejects(sets([]), "randomSets must not be empty");
+  rejects(sets([{ weight: 0, indices: [0] }]), "randomSets weight");
+  for (const indices of [[], [2], [-1], [0.5]])
+    rejects(sets([{ weight: 1, indices }]), "must index positionsTiles");
+  for (const extra of [{ selection: "cycle" }, { selection: "random", companion: { chance: 1, stepChoices: [1] } }, { warningSeconds: 1 }])
+    rejects(sets(valid, extra), "randomSets replaces");
+});
+
 test("a ring's volley advance and shot heading offset are finite", () => {
   rejects(ring({ perVolleyAdvanceDegrees: Number.NaN }), "perVolleyAdvanceDegrees must be finite");
   rejects(ring({ shotHeadingOffsetDegrees: Number.NaN }), "shotHeadingOffsetDegrees must be finite");
@@ -165,8 +180,22 @@ test("a drift, rest and orbit cycle checks every field and reports its drift spe
     expect(() => validateEncounterConfig(cycle({ [field]: 0 })), field).toThrow(field);
   expect(() => validateEncounterConfig(cycle({ restSeconds: -1 }))).toThrow("restSeconds");
   expect(() => validateEncounterConfig(cycle({ direction: "left" }))).toThrow('direction must be "cw" or "ccw"');
+  expect(() => validateEncounterConfig(cycle({ holdSeconds: -1 }))).toThrow("holdSeconds");
+  expect(() => validateEncounterConfig(cycle({ holdSeconds: 0 }))).not.toThrow();
   expect(() => validateEncounterConfig(cycle({ restSeconds: 0 }))).not.toThrow();
   expect(() => validateEncounterConfig(cycle({ direction: "cw" }))).not.toThrow();
+});
+
+test("a waypoint loop needs a speed and finite corners away from its spawn, and reports its speed", () => {
+  const valid = { kind: "waypoint-loop", speedTilesPerSecond: 7.5, offsetsTiles: [{ x: 4, y: 0 }] } as const;
+  expect(movementSpeedTilesPerSecond(valid)).toBe(7.5);
+  const loop = (extra: object) => () => validateEncounterConfig(withMovement({ ...valid, ...extra }));
+  expect(loop({})).not.toThrow();
+  expect(loop({ offsetsTiles: [{ x: 0, y: 4 }] })).not.toThrow();
+  expect(loop({ speedTilesPerSecond: 0 })).toThrow("speedTilesPerSecond");
+  expect(loop({ offsetsTiles: [{ x: Number.NaN, y: 0 }] })).toThrow("Tile coordinates must be finite");
+  for (const offsetsTiles of [[], [{ x: 0, y: 0 }]])
+    expect(loop({ offsetsTiles })).toThrow("must leave the spawn position");
 });
 
 describe("square-loop movement", () => {
