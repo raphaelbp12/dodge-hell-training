@@ -208,7 +208,8 @@ test("no standing spot in the arena escapes the portals (v5 left a lane between 
     }
     expect(portalHit, JSON.stringify(spot)).toBe(true);
   }
-}, 60_000);
+  // About 3 s unmutated; past 60 s in the mutation dry run on PR #171, which instruments geometry.ts and spawning.ts.
+}, 120_000);
 
 test("portal waves arrive at steps 60..3600, cycle the three exact patterns, cap at 408, and clear the idle player at step 3600", () => {
   // Three overlapping waves fill the portal cap and the minion cap by step 180.

@@ -71,6 +71,22 @@ test("constrainBodyToRectangle keeps inside candidates and clamps every wall", (
   expect(constrainBodyToRectangle(body, { x: -30, y: 30 }, rectangle)).toEqual({ x: -6.5, y: 5.5 });
 });
 
+test("constrainBodyToRectangle centres a body wider than the rectangle only by round-off between its two limits", () => {
+  // Wider than the 2-tile rectangle by 16 epsilon, inside the 64-epsilon tolerance: the x limits cross
+  // (12 eps > -4 eps), so the clamp takes their midpoint, 4 eps. Every value here is exact in binary.
+  const eps = Number.EPSILON;
+  const left = -(1 + 12 * eps);
+  const right = 1 + 4 * eps;
+  const barelyWide: Vector2[] = [
+    { x: right, y: 0.5 },
+    { x: left, y: 0.5 },
+    { x: left, y: -0.5 },
+    { x: right, y: -0.5 },
+  ];
+  const narrow = { kind: "rectangle" as const, centerTiles: { x: 0, y: 0 }, halfWidthTiles: 1, halfHeightTiles: 8 };
+  expect(constrainBodyToRectangle(barelyWide, { x: 30, y: 3 }, narrow)).toEqual({ x: 4 * eps, y: 3 });
+});
+
 test("constrainBodyToRectangle rejects a body too large to fit", () => {
   const tooWide: Vector2[] = [
     { x: 12.5, y: 0.5 },
