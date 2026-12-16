@@ -251,10 +251,11 @@ function volleyOriginIndices(
   ) {
     if (randomSets !== undefined) {
       let left = nextUnitRandom(state) * randomSets.reduce((sum, set) => sum + set.weight, 0);
-      const drawn = randomSets.find((set) => (left -= set.weight) < 0) ?? randomSets.at(-1)!;
+      let drawn = 0;
+      while (drawn < randomSets.length - 1 && left >= randomSets[drawn].weight) left -= randomSets[drawn++].weight;
       clock.volleyOriginGroupIndex = groupIndex;
-      clock.volleyOriginIndices = drawn.indices;
-      return drawn.indices;
+      clock.volleyOriginIndices = randomSets[drawn].indices;
+      return clock.volleyOriginIndices;
     }
     const primary = Math.min(count - 1, Math.floor(nextUnitRandom(state) * count));
     const indices = [primary];

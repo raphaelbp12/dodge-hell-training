@@ -84,6 +84,11 @@ describe("probabilistic attack bound", () => {
     expect(attackShardBound(config, volley)).toBe(4 * SLOWEST);
   });
 
+  test("counts the largest random set of origins", () => {
+    const randomSets = [{ weight: 1, indices: [0] }, { weight: 1, indices: [0, 1, 2] }, { weight: 1, indices: [1, 2] }];
+    expect(attackShardBound(config, attack({ ...choices, volleyOrigins: { randomSets } }))).toBe(3 * SLOWEST);
+  });
+
   test("a shorter attempt interval raises the bound", () => {
     const quick = attack(choices, { attemptEverySeconds: 0.2, shotDelaySeconds: 0.1 });
     expect(attackShardBound(config, quick)).toBe(Math.ceil(18 / 0.2) + 1);

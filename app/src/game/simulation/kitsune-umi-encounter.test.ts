@@ -414,6 +414,24 @@ test("the Procession boss bounces at 7.5 tiles/s and fires 12 fast and 4 slow sh
   fired.forEach(({ at }, index) => expect(Math.abs(at - expected[index]!)).toBeLessThan(2 * step));
 });
 
+test("a boss spawned late in the fight starts its path from the beginning", () => {
+  const bossAfter = (phaseIndex: number, seconds: number) => {
+    const state = drilled(phaseIndex, 7, 5 * 60);
+    state.debugSettings = { ...state.debugSettings, godMode: true };
+    const boss = state.enemies.find((enemy) => enemy.archetypeId === "umi-boss")!;
+    boss.spawnedAtSeconds = state.elapsedSeconds;
+    run(state, Math.round(seconds / step));
+    return boss.positionTiles;
+  };
+  // Procession: half a second along the first diagonal at 7.5 tiles/s, 4 tiles east for every 4 south.
+  const along = (0.5 * 7.5) / Math.SQRT2;
+  const bouncing = bossAfter(0, 0.5);
+  expect(bouncing.x).toBeCloseTo(-0.5 + along, 6);
+  expect(bouncing.y).toBeCloseTo(-10.125 + along, 6);
+  // Rage: still holding at the centre halfway through the pause.
+  expect(bossAfter(1, 1.5)).toEqual(FIGHT_CENTRE);
+});
+
 test("the Procession walls rise in two alternating rows on both sides of the rain", () => {
   const volleys = recordVolleys(drilled(0, 29, 0), 3 * 60 - 1)("umi-wall");
   expect(volleys.map(({ at }) => Math.round(at * 10) / 10)).toEqual([0.6, 1, 1.6, 2, 2.6]);

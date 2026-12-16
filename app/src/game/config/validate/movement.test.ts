@@ -70,6 +70,10 @@ test("validateMovement accepts a waypoint loop and needs a speed and whole point
     const loop = { kind: "waypoint-loop", speedTilesPerSecond: 7.5, offsetsTiles: [offset] };
     expect(validateMovement(loop, "m")).toEqual(loop);
   }
+  // A path may pass through the spawn position again, but not stay on it.
+  const through = { kind: "waypoint-loop", speedTilesPerSecond: 7.5, offsetsTiles: [{ x: 4, y: 0 }, { x: 0, y: 0 }, { x: -4, y: 0 }] };
+  expect(validateMovement(through, "m")).toEqual(through);
+  expect(() => validateMovement({ ...through, offsetsTiles: [{ x: 0, y: 0 }] }, "m")).toThrow("m.offsetsTiles");
   const loop = { kind: "waypoint-loop", speedTilesPerSecond: 7.5, offsetsTiles: [{ x: 4, y: 4 }] };
   expect(() => validateMovement({ ...loop, speedTilesPerSecond: 0 }, "m")).toThrow("m.speedTilesPerSecond");
   expect(() => validateMovement({ ...loop, offsetsTiles: [{ x: 4 }] }, "m")).toThrow("m.offsetsTiles[0]");

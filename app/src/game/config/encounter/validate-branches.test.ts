@@ -94,7 +94,7 @@ test("random sets need weights and indices into the positions, and stand alone",
   expect(() => validateAttackSpec(base, sets(valid))).not.toThrow();
   rejects(sets([]), "randomSets must not be empty");
   rejects(sets([{ weight: 0, indices: [0] }]), "randomSets weight");
-  for (const indices of [[], [2], [-1], [0.5]])
+  for (const indices of [[], [2], [-1], [0.5], [0, 2]])
     rejects(sets([{ weight: 1, indices }]), "must index positionsTiles");
   for (const extra of [{ selection: "cycle" }, { selection: "random", companion: { chance: 1, stepChoices: [1] } }, { warningSeconds: 1 }])
     rejects(sets(valid, extra), "randomSets replaces");

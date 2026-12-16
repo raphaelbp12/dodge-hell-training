@@ -231,6 +231,7 @@ test.each([
 test("validateAttack keeps weighted random sets", () => {
   const sets = { ...ORIGINS, randomSets: [{ weight: 3, indices: [0] }, { weight: 1, indices: [0, 1] }] };
   expect(authoredWith(sets).volleyOrigins).toEqual(sets);
+  expect(authoredWith(ORIGINS).volleyOrigins).not.toHaveProperty("randomSets");
 });
 
 test.each([

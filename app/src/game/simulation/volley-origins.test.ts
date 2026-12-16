@@ -76,9 +76,9 @@ test("random sets fire from every position of one set, drawn in proportion to it
     positionsTiles: POSITIONS,
     jitterTiles: 0,
     jitterSteps: 1,
-    randomSets: [{ weight: 3, indices: [0] }, { weight: 1, indices: [1, 2] }],
+    randomSets: [{ weight: 2, indices: [0] }, { weight: 1, indices: [1, 2] }, { weight: 1, indices: [2] }],
   });
-  const counts = { "0": 0, "1,2": 0 };
+  const counts = { "0": 0, "1,2": 0, "2": 0 };
   for (const seed of [1, 2, 3, 4, 5])
     for (const spawns of volleys(config, 80, seed).result) {
       const fired = POSITIONS.flatMap((position, index) =>
@@ -87,9 +87,10 @@ test("random sets fire from every position of one set, drawn in proportion to it
       expect(spawns).toHaveLength(fired.length * RING.arms);
       counts[fired.join() as keyof typeof counts]++;
     }
-  expect(counts["0"] + counts["1,2"]).toBe(400);
-  expect(counts["0"]).toBeGreaterThan(270);
-  expect(counts["0"]).toBeLessThan(330);
+  expect(counts["0"] + counts["1,2"] + counts["2"]).toBe(400);
+  expect(Math.abs(counts["0"] - 200)).toBeLessThan(30);
+  expect(Math.abs(counts["1,2"] - 100)).toBeLessThan(30);
+  expect(Math.abs(counts["2"] - 100)).toBeLessThan(30);
 });
 
 test("every shot of one volley shares one origin", () => {
