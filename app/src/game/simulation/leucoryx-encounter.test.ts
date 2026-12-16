@@ -66,6 +66,19 @@ const SILENT: EncounterConfig = WAVES_ONLY;
 /** The fight without the 60 s clear, so gun bullets can be followed past step 3600. */
 const NO_CLEAR: EncounterConfig = { ...CONFIG, surviveSeconds: undefined };
 
+// Up to 408 live portals cost about six times the rest of the fight per step, enough for the
+// full-length tests to time out under mutation instrumentation. Tests that never look at portals
+// drop the wave; tests that only check when and where waves spawn let each portal vanish one step
+// after it spawns, so only the newest wave is ever alive.
+const withArchetype = (config: EncounterConfig, id: string, change: object): EncounterConfig => ({
+  ...config,
+  archetypes: { ...config.archetypes, [id]: { ...config.archetypes[id], ...change } },
+});
+const NO_PORTALS = (config: EncounterConfig) =>
+  withArchetype(config, "leucoryx-cylinder", { spawnWaves: undefined });
+const FLEETING_PORTALS = (config: EncounterConfig) =>
+  withArchetype(config, "leucoryx-portal", { despawnAfterSeconds: STEP });
+
 const GUNS = LEUCORYX_RAW_GUNS.map(([rawX, rawY, heading]) => ({
   position: leucoryxTiles(rawX, rawY),
   heading,
@@ -198,21 +211,29 @@ test("no standing spot in the arena escapes the portals (v5 left a lane between 
 }, 60_000);
 
 test("portal waves arrive at steps 60..3600, cycle the three exact patterns, cap at 408, and clear the idle player at step 3600", () => {
-  const state = start(7);
+  // Three overlapping waves fill the portal cap and the minion cap by step 180.
+  const full = start(7);
+  let peakPortals = 0;
+  let peakMinions = 0;
+  for (let step = 1; step <= 200; step++) {
+    tick(full);
+    peakPortals = Math.max(peakPortals, of(full, "leucoryx-portal").length);
+    peakMinions = Math.max(
+      peakMinions,
+      full.enemies.filter((enemy) => enemy.spawnedByEnemyId !== null).length,
+    );
+  }
+  expect(peakPortals).toBe(408);
+  expect(peakMinions).toBe(CONFIG.maxConcurrentMinions);
+
+  const state = start(7, true, FLEETING_PORTALS(CONFIG));
   const initialSeed = state.randomSeed;
   const cylinderId = of(state, "leucoryx-cylinder")[0].id;
   const seen = new Set<number>();
   const waves: { step: number; portals: EnemyState[] }[] = [];
-  let peakPortals = 0;
-  let peakMinions = 0;
   for (let step = 1; step <= 3600; step++) {
     tick(state);
     const portals = of(state, "leucoryx-portal");
-    peakPortals = Math.max(peakPortals, portals.length);
-    peakMinions = Math.max(
-      peakMinions,
-      state.enemies.filter((enemy) => enemy.spawnedByEnemyId !== null).length,
-    );
     const fresh = portals.filter((portal) => !seen.has(portal.id));
     for (const portal of fresh) seen.add(portal.id);
     if (fresh.length > 0)
@@ -230,8 +251,6 @@ test("portal waves arrive at steps 60..3600, cycle the three exact patterns, cap
     );
     for (const portal of wave.portals) expect(portal.spawnedByEnemyId).toBe(cylinderId);
   });
-  expect(peakPortals).toBe(408);
-  expect(peakMinions).toBe(CONFIG.maxConcurrentMinions);
   expect(state.phase).toBe("cleared");
   expect(state.ticksElapsed).toBe(3600);
   expect(state.player.healthHp).toBeGreaterThan(0);
@@ -286,7 +305,7 @@ test("portals stay harmless for 85 steps, damage for 10 at 232.5 HP at most once
 }, 60_000);
 
 test("tank rows fire at steps 60..3600 matching the three templates, then the fight clears", () => {
-  const state = start(5);
+  const state = start(5, true, NO_PORTALS(CONFIG));
   const fresh = newShards(state, 3600).filter(
     ({ shard }) => shard.projectileId === "leucoryx-tank",
   );
@@ -318,7 +337,7 @@ test("tank rows fire at steps 60..3600 matching the three templates, then the fi
 }, 60_000);
 
 test("each gun fires at step 1 and every 38 steps along its heading for the whole fight, and its bullets persist for 5 s", () => {
-  const state = start(11, true, NO_CLEAR);
+  const state = start(11, true, NO_PORTALS(NO_CLEAR));
   const gunAt = new Map(GUNS.map((gun) => [`${gun.position.x},${gun.position.y}`, gun]));
   const aliveAt = new Map<number, boolean>();
   let trackedId: number | undefined;
@@ -362,7 +381,7 @@ test("each gun fires at step 1 and every 38 steps along its heading for the whol
 }, 60_000);
 
 test("waves, tanks and guns persist and cycle seamlessly past the 60-second clear", () => {
-  const state = start(13, true, { ...WAVES_ONLY, surviveSeconds: undefined });
+  const state = start(13, true, FLEETING_PORTALS({ ...WAVES_ONLY, surviveSeconds: undefined }));
   const initialSeed = state.randomSeed;
   for (let step = 1; step <= 5400; step++) {
     tick(state);
