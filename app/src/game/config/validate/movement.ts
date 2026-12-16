@@ -48,6 +48,16 @@ export type AuthoredMovement =
       stopSeconds: number;
       chaseSpeedTilesPerSecond: number;
       chaseWithinTiles: number;
+    }>
+  | Readonly<{
+      kind: "drift-rest-orbit-cycle";
+      driftSpeedTilesPerSecond: number;
+      driftSeconds: number;
+      restSeconds: number;
+      orbitSeconds: number;
+      orbitDegreesPerSecond: number;
+      direction: "cw" | "ccw";
+      orbitRadiusTiles: number;
     }>;
 
 export function validateMovement(value: unknown, path: string): AuthoredMovement {
@@ -156,6 +166,29 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
       ),
     });
   }
+  if (movement.kind === "drift-rest-orbit-cycle") {
+    if (movement.direction !== "cw" && movement.direction !== "ccw")
+      reject(`${path}.direction`, 'must be "cw" or "ccw"');
+    return Object.freeze({
+      kind: "drift-rest-orbit-cycle",
+      driftSpeedTilesPerSecond: positiveNumber(
+        movement.driftSpeedTilesPerSecond,
+        `${path}.driftSpeedTilesPerSecond`,
+      ),
+      driftSeconds: positiveNumber(movement.driftSeconds, `${path}.driftSeconds`),
+      restSeconds: nonnegativeNumber(movement.restSeconds, `${path}.restSeconds`),
+      orbitSeconds: positiveNumber(movement.orbitSeconds, `${path}.orbitSeconds`),
+      orbitDegreesPerSecond: positiveNumber(
+        movement.orbitDegreesPerSecond,
+        `${path}.orbitDegreesPerSecond`,
+      ),
+      direction: movement.direction,
+      orbitRadiusTiles: positiveNumber(
+        movement.orbitRadiusTiles,
+        `${path}.orbitRadiusTiles`,
+      ),
+    });
+  }
   if (movement.kind === "wander") {
     return Object.freeze({
       kind: "wander",
@@ -172,6 +205,6 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
   }
   reject(
     `${path}.kind`,
-    'must be "chase", "stationary", "move-to-point", "orbit" or "wander"',
+    'must be "chase", "stationary", "move-to-point", "orbit", "wander", "square-orbit", "square-loop", "chase-return-cycle" or "drift-rest-orbit-cycle"',
   );
 }

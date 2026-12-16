@@ -17,10 +17,18 @@ import { resolveShardLifetime } from "../../simulation/projectiles";
  * step 17.4 asserts the browser bound against this rather than a hand-picked
  * number.
  */
-/** A projectile's lifetime, however its motion kind derives it. */
-function lifetimeSecondsOf(projectile: ProjectileSpec): number {
+/** A projectile's lifetime, however its motion kind derives it; a staged shard lives through both stages. */
+function lifetimeSecondsOf(
+  config: EncounterConfig,
+  projectile: ProjectileSpec,
+): number {
   if (projectile.type === "bomb") return projectile.travelSeconds;
-  // `resolveShardLifetime` already derives each motion kind's lifetime (range over speed, boomerang, accelerating).
+  if (projectile.motion.kind === "staged")
+    return (
+      projectile.motion.firstStageSeconds +
+      lifetimeSecondsOf(config, projectileOf(config, projectile.motion.nextProjectileId))
+    );
+  // `resolveShardLifetime` already derives each motion kind's lifetime (range over speed, boomerang, accelerating, step).
   return resolveShardLifetime(projectile).lifetimeSeconds;
 }
 
@@ -70,8 +78,12 @@ function longestLifetimeSeconds(config: EncounterConfig, attack: AttackSpec): nu
   return Math.max(
     ...(attack.projectileChoiceIds ?? [attack.projectileId]).map((id) => {
       const projectile = projectileOf(config, id);
-      if (speeds === undefined || projectile.type === "bomb" || projectile.motion.kind === "boomerang")
-        return lifetimeSecondsOf(projectile);
+      if (
+        speeds === undefined ||
+        projectile.type === "bomb" ||
+        projectile.motion.kind !== "linear"
+      )
+        return lifetimeSecondsOf(config, projectile);
       return projectile.motion.rangeTiles / Math.min(...speeds);
     }),
   );
@@ -83,23 +95,30 @@ export function attackShardBound(
   attack: AttackSpec,
 ): number {
   const { pattern, cadence } = attack;
+  const originCount = attack.volleyOrigins?.companion === undefined ? 1 : 2;
   if (cadence?.kind === "probabilistic") {
     // DC-V47-11: assume every attempt succeeds; the pending emission adds one volley.
     return (
       shotsPerVolley(pattern) *
+      originCount *
       (Math.ceil(longestLifetimeSeconds(config, attack) / cadence.attemptEverySeconds) + 1)
     );
   }
   const projectile = projectileOf(config, attack.projectileId);
   if (cadence === undefined)
-    return shotsPerVolley(pattern) * markedVolleyBound(attack.marks, lifetimeSecondsOf(projectile));
+    return (
+      shotsPerVolley(pattern) *
+      originCount *
+      markedVolleyBound(attack.marks, lifetimeSecondsOf(config, projectile))
+    );
   const groupSeconds =
     (cadence.shotsPerBurst - 1) * cadence.shotIntervalSeconds +
     shortestCooldownSeconds(cadence);
   return (
     shotsPerVolley(pattern) *
+    originCount *
     cadence.shotsPerBurst *
-    Math.ceil(lifetimeSecondsOf(projectile) / groupSeconds)
+    Math.ceil(lifetimeSecondsOf(config, projectile) / groupSeconds)
   );
 }
 

@@ -24,6 +24,8 @@ export type PatternContext = Readonly<{
   volleyIndexInBurst: number;
   /** Number of bursts already completed by this attack clock. */
   burstsFired: number;
+  /** Number of volleys already fired by this attack clock before this one. */
+  volleyIndex?: number;
   /**
    * Seconds since this attack clock's epoch. Arm spread grows from zero over
    * this interval, so a re-entered phase starts its spread over rather than
@@ -45,6 +47,8 @@ export type PatternContext = Readonly<{
 type ResolvedBearing = Readonly<{
   bearingRadians: number;
   emitterRadiusTiles: number;
+  /** Orientation given to the fired shard when it differs from its outward bearing. */
+  headingRadians?: number;
 }>;
 
 const fullTurnRadians = 2 * Math.PI;
@@ -221,6 +225,9 @@ export function resolveBearings(
     const burstAdvanceRadians =
       degreesToRadians(pattern.perBurstAdvanceDegrees ?? 0) *
       context.burstsFired;
+    const volleyAdvanceRadians =
+      degreesToRadians(pattern.perVolleyAdvanceDegrees ?? 0) *
+      (context.volleyIndex ?? 0);
     // The extra separation between consecutive arms grows linearly from zero
     // at the clock epoch, then holds at the authored maximum. `arm * spread`
     // keeps arm 0 on the 20.1 bearing while every later arm lags.
@@ -258,6 +265,7 @@ export function resolveBearings(
       const bearingRadians =
         ringBaseRadians +
         burstAdvanceRadians +
+        volleyAdvanceRadians +
         (arm * fullTurnRadians) / pattern.arms +
         arm * spreadRadians;
       // Gap sectors are measured in the pattern's own frame, anchored at its
@@ -274,10 +282,17 @@ export function resolveBearings(
       // bearing above (N08); only then is the arm expanded.
       const shotBearings: number[] = [];
       expandArm(pattern.armPattern, bearingRadians, cursor, shotBearings);
+      const headingOffsetRadians = degreesToRadians(
+        pattern.shotHeadingOffsetDegrees ?? 0,
+      );
       for (const shotBearing of shotBearings)
         bearings.push({
           bearingRadians: shotBearing,
           emitterRadiusTiles: pattern.emitterRadiusTiles,
+          ...(pattern.shotHeadingOffsetDegrees === undefined ||
+          pattern.shotHeadingOffsetDegrees === 0
+            ? {}
+            : { headingRadians: shotBearing + headingOffsetRadians }),
         });
     }
     return bearings;

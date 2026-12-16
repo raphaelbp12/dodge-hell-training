@@ -100,9 +100,23 @@ function reachableArchetypes(data: GameplayData, encounterId: string): string[] 
 export function gameplayHash(data: GameplayData, encounterId: string): string {
   const entries = data.encounter.encounters as Record<string, { arenaId: string }>;
   const archetypeIds = reachableArchetypes(data, encounterId);
-  const projectileIds = [
-    ...new Set(archetypeIds.flatMap((id) => valuesOfKey(data.enemies[id], "projectile"))),
-  ].sort();
+  const reachableProjectiles = new Set(
+    archetypeIds.flatMap((id) => valuesOfKey(data.enemies[id], "projectile")),
+  );
+  const projectileEntries = data.projectiles.projectiles as Record<string, unknown>;
+  for (let expanded = true; expanded; ) {
+    expanded = false;
+    for (const id of [...reachableProjectiles]) {
+      const entry = projectileEntries[id];
+      if (entry === undefined) continue;
+      for (const nextId of valuesOfKey(entry, "nextProjectileId")) {
+        if (reachableProjectiles.has(nextId)) continue;
+        reachableProjectiles.add(nextId);
+        expanded = true;
+      }
+    }
+  }
+  const projectileIds = [...reachableProjectiles].sort();
   const input = {
     encounter: entries[encounterId],
     shared: {

@@ -5,6 +5,8 @@ import { octagonStaircaseRows, type OctagonArenaShape } from "./arena-staircase"
 export function arenaExtentTiles(shape: ArenaShape): number {
   if (shape.kind === "circle") return shape.radiusTiles;
   if (shape.kind === "square") return shape.halfWidthTiles + 0.5;
+  if (shape.kind === "rectangle")
+    return Math.max(shape.halfWidthTiles, shape.halfHeightTiles) + 0.5;
   return Math.max(
     ...octagonStaircaseRows(shape).map((row) =>
       Math.max(row.halfWidthTiles, Math.abs(row.rowCenterTiles) + 0.5),

@@ -1,5 +1,7 @@
 import {
+  finiteNumber,
   frozenList,
+  optionalField,
   positiveNumber,
   record,
   reject,
@@ -28,6 +30,12 @@ export type AuthoredAppearance = Readonly<{
   sourceUpscale: number;
   /** Native sprite pixels per tile: the catalogue's value unless the appearance authors its own. */
   pixelsPerTile: number;
+  /** Clockwise turn from the shard heading to the sprite and to the hitbox taken from it, degrees. */
+  rotationOffsetDegrees?: number;
+  /** False keeps the sprite upright on screen; only a harmless `staged` shot may use it. Default true. */
+  rotatesWithHeading?: boolean;
+  /** Colours the drawn sprite is multiplied by in turn, from the shard's birth. Drawing only. */
+  tintCycle?: Readonly<{ secondsPerColor: number; colors: readonly string[] }>;
 }>;
 
 export type AuthoredAppearances = Readonly<{
@@ -36,8 +44,8 @@ export type AuthoredAppearances = Readonly<{
   appearances: Readonly<Record<string, AuthoredAppearance>>;
 }>;
 
-const expectedAppearanceCount = 40;
-const expectedAppearanceTemplateCount = 19;
+const expectedAppearanceCount = 46;
+const expectedAppearanceTemplateCount = 25;
 
 function positiveSafeInteger(value: unknown, path: string): number {
   const number = positiveNumber(value, path);
@@ -60,6 +68,15 @@ function colour(value: unknown, path: string): string {
   if (!/^#[0-9a-fA-F]{6}$/.test(colourText))
     reject(path, "must be a #rrggbb colour");
   return colourText;
+}
+
+function validateTintCycle(value: unknown, path: string): NonNullable<AuthoredAppearance["tintCycle"]> {
+  const cycle = record(value, path);
+  const reason = "must be a nonempty array of colours";
+  return Object.freeze({
+    secondsPerColor: positiveNumber(cycle.secondsPerColor, `${path}.secondsPerColor`),
+    colors: frozenList(cycle.colors, `${path}.colors`, reason, reason, colour),
+  });
 }
 
 function validateAppearanceTemplate(
@@ -91,10 +108,10 @@ function validateAppearanceTemplate(
           `${path}.rows[${index}]`,
           `must be exactly ${widthPixels} characters`,
         );
-      if (/[^A-Z.]/.test(rowText))
+      if (/[^A-Za-z0-9.]/.test(rowText))
         reject(
           `${path}.rows[${index}]`,
-          "must contain only palette letters or transparent dots",
+          "must contain only palette letters, digits or transparent dots",
         );
       return rowText;
     });
@@ -164,8 +181,8 @@ export function validateAppearances(value: unknown): AuthoredAppearances {
         const palette = Object.freeze(
           Object.fromEntries(
             Object.entries(paletteRecord).map(([key, colourValue]) => {
-              if (!/^[A-Z]$/.test(key))
-                reject(`${path}.palette.${key}`, "must be a single uppercase letter");
+              if (!/^[A-Za-z0-9]$/.test(key))
+                reject(`${path}.palette.${key}`, "must be a single letter or digit");
               return [key, colour(colourValue, `${path}.palette.${key}`)];
             }),
           ),
@@ -181,6 +198,25 @@ export function validateAppearances(value: unknown): AuthoredAppearances {
           appearance.pixelsPerTile === undefined
             ? pixelsPerTile
             : positiveNumber(appearance.pixelsPerTile, `${path}.pixelsPerTile`);
+        const rotationOffsetDegrees =
+          appearance.rotationOffsetDegrees === undefined
+            ? undefined
+            : finiteNumber(
+                appearance.rotationOffsetDegrees,
+                `${path}.rotationOffsetDegrees`,
+              );
+        if (
+          appearance.rotatesWithHeading !== undefined &&
+          typeof appearance.rotatesWithHeading !== "boolean"
+        )
+          reject(`${path}.rotatesWithHeading`, "must be a boolean");
+        const rotationFields = {
+          ...(rotationOffsetDegrees === undefined ? {} : { rotationOffsetDegrees }),
+          ...(appearance.rotatesWithHeading === undefined
+            ? {}
+            : { rotatesWithHeading: appearance.rotatesWithHeading }),
+          ...optionalField(appearance, "tintCycle", path, validateTintCycle),
+        };
         if (template.kind === "pixels") {
           for (const [rowIndex, row] of template.rows.entries()) {
             for (const [columnIndex, character] of [...row].entries()) {
@@ -193,7 +229,15 @@ export function validateAppearances(value: unknown): AuthoredAppearances {
           }
           return [
             id,
-            Object.freeze({ id, templateId, palette, source, sourceUpscale, pixelsPerTile: ownPixelsPerTile }),
+            Object.freeze({
+              id,
+              templateId,
+              palette,
+              source,
+              sourceUpscale,
+              pixelsPerTile: ownPixelsPerTile,
+              ...rotationFields,
+            }),
           ];
         }
         if (!("A" in palette) || !("B" in palette))
@@ -211,6 +255,7 @@ export function validateAppearances(value: unknown): AuthoredAppearances {
             sourceUpscale,
             pixelsPerTile: ownPixelsPerTile,
             bodyColor,
+            ...rotationFields,
           }),
         ];
       }),

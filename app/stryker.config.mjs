@@ -165,6 +165,7 @@ export const MUTATION_SHARDS = {
       "src/game/simulation/bombs.ts",
       "src/game/simulation/terrain.ts",
       "src/game/simulation/float-tolerance.ts",
+      "src/game/simulation/rectangle-arena.ts",
     ],
     break: 90,
   },
