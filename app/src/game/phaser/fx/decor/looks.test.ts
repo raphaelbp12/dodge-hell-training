@@ -30,6 +30,12 @@ it("dresses the Sun, the Wanderer and the Lamp with their own looks", () => {
   expect(lookOf("orrery-star").kind).toBe("none");
 });
 
+it("draws only the generic Umi boss; controller and lantern anchor are hidden", () => {
+  expect(lookOf("umi-boss").kind).toBe("generic");
+  expect(lookOf("umi-lantern").kind).toBe("none");
+  expect(lookOf("umi-controller").kind).toBe("none");
+});
+
 it("falls back to a plain shadow for an unknown archetype", () => {
   expect(lookOf("not-an-archetype")).toBe(FALLBACK_LOOK);
   expect(FALLBACK_LOOK.kind).toBe("generic");

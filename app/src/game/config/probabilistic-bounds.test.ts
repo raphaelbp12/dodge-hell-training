@@ -99,12 +99,15 @@ describe("existing encounter bounds", () => {
     // Phase 151 repair: the prism's wiki ranges (3 s instead of 5 s) lowered its own bound from 312 to 192, and so every figure below.
     // Phase 165: the eight Orrery archetypes and five projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Plan V59 DC-V59-27: the three Eclipse archetypes and six projectiles join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
-    loom: [74250, 4306500],
-    miasma: [193072, 11198176],
-    patience: [451200, 26169600],
-    "killer-bee-queen": [14694, 852252],
-    celestial: [128640, 7461120],
-    orrery: [159678, 9261324],
+    // Kitsune Umi: its three archetypes and seventeen projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
+    // The 2026-12-16 hitbox cut: Kitsune Umi's 15.5-tile cage ring joins the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
+    loom: [91210, 5290180],
+    miasma: [237168, 13755744],
+    patience: [552960, 32071680],
+    "killer-bee-queen": [24870, 1442460],
+    celestial: [159168, 9231744],
+    orrery: [196990, 11425420],
+    "kitsune-umi": [8792, 509936],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

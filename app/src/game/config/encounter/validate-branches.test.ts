@@ -1,6 +1,12 @@
 import { describe, expect, test } from "vitest";
 import { unsafeFixture } from "../../../test/fixture";
-import { ENCOUNTER_CONFIG, encounterConfigOf, validateAttackSpec, validateEncounterConfig } from "../encounter";
+import {
+  ENCOUNTER_CONFIG,
+  encounterConfigOf,
+  movementSpeedTilesPerSecond,
+  validateAttackSpec,
+  validateEncounterConfig,
+} from "../encounter";
 import type { AttackSpec, EncounterConfig } from "../encounter";
 
 const queen = encounterConfigOf("killer-bee-queen");
@@ -61,6 +67,58 @@ test("volley origins need finite positions, a nonnegative jitter and whole posit
   rejects(origins({ jitterSteps: 0 }), "jitterSteps");
   rejects(origins({ jitterSteps: 1.5 }), "jitterSteps must be a safe integer");
   expect(() => validateAttackSpec(base, origins({ jitterTiles: 0 }))).not.toThrow();
+  rejects(origins({ selection: "nearest" }), "must be");
+  rejects(origins({ companion: { chance: 0.5, stepChoices: [1] } }), "requires selection");
+  rejects(origins({ selection: "random", companion: { chance: 0, stepChoices: [1] } }), "chance");
+  rejects(origins({ selection: "random", companion: { chance: 1.5, stepChoices: [1] } }), "at most 1");
+  rejects(origins({ selection: "random", companion: { chance: 0.5, stepChoices: [] } }), "stepChoices");
+  rejects(origins({ selection: "random", companion: { chance: 0.5, stepChoices: [1.5] } }), "safe integer");
+  expect(() =>
+    validateAttackSpec(
+      base,
+      origins({ selection: "random", companion: { chance: 2 / 3, stepChoices: [1, 2, 3] } }),
+    ),
+  ).not.toThrow();
+  expect(() =>
+    validateAttackSpec(base, origins({ selection: "random", companion: { chance: 1, stepChoices: [1] } })),
+  ).not.toThrow();
+  rejects(origins({ jitterTiles: 0, warningSeconds: 1, selection: "random" }), "origins taken in order");
+});
+
+test("a ring's volley advance and shot heading offset are finite", () => {
+  rejects(ring({ perVolleyAdvanceDegrees: Number.NaN }), "perVolleyAdvanceDegrees must be finite");
+  rejects(ring({ shotHeadingOffsetDegrees: Number.NaN }), "shotHeadingOffsetDegrees must be finite");
+  expect(() => validateAttackSpec(base, ring({ perVolleyAdvanceDegrees: 15, shotHeadingOffsetDegrees: 90 }))).not.toThrow();
+});
+
+describe("step and staged motion", () => {
+  const bullet = base.projectiles[bulletId];
+  const bomb = Object.values(base.projectiles).find((projectile) => projectile.type === "bomb")!;
+  const check = (motion: object, others: object = {}) => {
+    const projectiles = { ...base.projectiles, ...others, moving: { ...bullet, motion } };
+    const config = unsafeFixture<EncounterConfig>({ ...base, projectiles });
+    return () => validateAttackSpec(config, { ...ring({}), projectileId: "moving" });
+  };
+  const step = { kind: "step", rangeTiles: 10, stepAfterSeconds: 1, speedAfterTilesPerSecond: 3 };
+  const staged = { kind: "staged", firstStageSeconds: 2, nextProjectileId: bulletId };
+
+  test("a step needs a positive switch time and second speed", () => {
+    expect(check({ ...step, stepAfterSeconds: 0 })).toThrow("stepAfterSeconds");
+    expect(check({ ...step, speedAfterTilesPerSecond: 0 })).toThrow("speedAfterTilesPerSecond");
+    expect(check(step)).not.toThrow();
+  });
+
+  test("a staged shot needs a positive first stage and a valid bullet that is not staged again", () => {
+    expect(check({ ...staged, firstStageSeconds: 0 })).toThrow("firstStageSeconds");
+    expect(check({ ...staged, nextProjectileId: bomb.id })).toThrow("next projectile must be a bullet");
+    expect(check({ ...staged, nextProjectileId: "again" }, { again: { ...bullet, motion: staged } })).toThrow(
+      "must not chain",
+    );
+    expect(check({ ...staged, nextProjectileId: "bad" }, { bad: { ...bullet, motion: { ...step, rangeTiles: 0 } } })).toThrow(
+      "rangeTiles",
+    );
+    expect(check(staged)).not.toThrow();
+  });
 });
 
 const withMovement = (movement: object): EncounterConfig => {
@@ -88,6 +146,27 @@ test("an orbit's start delay is nonnegative and its initial phase is finite", ()
   );
   expect(() => validateEncounterConfig(orbit({}))).not.toThrow();
   expect(() => validateEncounterConfig(orbit({ startAfterSeconds: 0, initialPhaseDegrees: -90 }))).not.toThrow();
+});
+
+test("a drift, rest and orbit cycle checks every field and reports its drift speed", () => {
+  const valid = {
+    kind: "drift-rest-orbit-cycle",
+    driftSpeedTilesPerSecond: 1.5,
+    driftSeconds: 3,
+    restSeconds: 2,
+    orbitSeconds: 4,
+    orbitDegreesPerSecond: 27,
+    orbitRadiusTiles: 4.5,
+    direction: "ccw",
+  } as const;
+  expect(movementSpeedTilesPerSecond(valid)).toBe(1.5);
+  const cycle = (extra: object) => withMovement({ ...valid, ...extra });
+  for (const field of ["driftSpeedTilesPerSecond", "driftSeconds", "orbitSeconds", "orbitDegreesPerSecond", "orbitRadiusTiles"])
+    expect(() => validateEncounterConfig(cycle({ [field]: 0 })), field).toThrow(field);
+  expect(() => validateEncounterConfig(cycle({ restSeconds: -1 }))).toThrow("restSeconds");
+  expect(() => validateEncounterConfig(cycle({ direction: "left" }))).toThrow('direction must be "cw" or "ccw"');
+  expect(() => validateEncounterConfig(cycle({ restSeconds: 0 }))).not.toThrow();
+  expect(() => validateEncounterConfig(cycle({ direction: "cw" }))).not.toThrow();
 });
 
 describe("square-loop movement", () => {

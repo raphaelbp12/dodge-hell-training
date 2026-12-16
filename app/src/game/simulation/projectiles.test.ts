@@ -9,6 +9,7 @@ import {
   curvedShardPositionAtAge,
   interpolatePosition,
   shardOverlapsPlayer,
+  stepLifetimeSeconds,
   type CurvedProjectileMotion,
   type ShardCollisionContext,
 } from "./projectiles";
@@ -379,4 +380,10 @@ test("an accelerating shard hits a player the straight chord crosses during the 
   // Distance 4.5 at age 1; the player stands at 3.
   const result = advanceShard(acceleratingContext, shard, 1, { x: 3, y: 0 }, { x: 3, y: 0 });
   expect(result.hitPlayer).toBe(true);
+});
+
+test("a step shard's lifetime covers its range, whether that ends before or after the speed switch", () => {
+  const motion = { kind: "step", stepAfterSeconds: 2, speedAfterTilesPerSecond: 3 } as const;
+  expect(stepLifetimeSeconds({ ...motion, rangeTiles: 3 }, 2)).toBeCloseTo(1.5, 9);
+  expect(stepLifetimeSeconds({ ...motion, rangeTiles: 10 }, 2)).toBeCloseTo(4, 9);
 });

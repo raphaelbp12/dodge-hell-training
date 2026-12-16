@@ -30,6 +30,11 @@ describe("arenaBoundsTiles", () => {
     expect(arenaBoundsTiles(CIRCLE)).toEqual({ minX: 2, maxX: 18, minY: 12, maxY: 28 });
     expect(arenaBoundsTiles(OCTAGON)).toEqual({ minX: -12, maxX: 12, minY: -12, maxY: 12 });
   });
+
+  test("a rectangle's bounds keep its own width and height", () => {
+    const shape: ArenaShape = { kind: "rectangle", centerTiles: { x: 1, y: -2 }, halfWidthTiles: 10, halfHeightTiles: 11 };
+    expect(arenaBoundsTiles(shape)).toEqual({ minX: -9, maxX: 11, minY: -13, maxY: 9 });
+  });
 });
 
 describe("scale and transform", () => {

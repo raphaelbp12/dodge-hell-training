@@ -65,6 +65,10 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "orrery-moon": { kind: "planet", accent: c.moonBlue },
   "orrery-lane-post-near": { kind: "none", accent: c.ink },
   "orrery-lane-post-far": { kind: "none", accent: c.ink },
+  // Umi Simulator Rage: hidden controller and hidden lantern zone anchor; the boss is the only drawn enemy.
+  "umi-controller": { kind: "none", accent: c.ink },
+  "umi-boss": { kind: "generic", accent: c.crimson },
+  "umi-lantern": { kind: "none", accent: c.ink },
 };
 
 /** A shadow only, so an archetype added later is still grounded. */

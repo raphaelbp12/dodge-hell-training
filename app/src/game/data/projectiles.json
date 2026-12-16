@@ -877,6 +877,276 @@
         "accelerationTilesPerSecondSquared": 8,
         "finalSpeedTilesPerSecond": 3.8
       }
+    },
+    "umi-foxfire-opening": {
+      "source": "Umi Simulator Rage objUmi Create objProj1 (0.3 px/step, hold 0.5 s at 20%, lifetime 10 s); 8 px per tile, 60 steps per second",
+      "damageHp": 60,
+      "speedTilesPerSecond": 0.45,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 3 }],
+      "appearance": "umi-foxfire",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "step",
+        "rangeTiles": 21.6,
+        "stepAfterSeconds": 0.5,
+        "speedAfterTilesPerSecond": 2.25
+      }
+    },
+    "umi-foxfire": {
+      "source": "Umi Simulator Rage objUmi Alarm_2 objProj1 (0.4 px/step, hold 0.5 s at 20%, lifetime 10 s); 8 px per tile, 60 steps per second",
+      "damageHp": 60,
+      "speedTilesPerSecond": 0.6,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 3 }],
+      "appearance": "umi-foxfire",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "step",
+        "rangeTiles": 28.8,
+        "stepAfterSeconds": 0.5,
+        "speedAfterTilesPerSecond": 3
+      }
+    },
+    "umi-cage-9-5": {
+      "source": "Umi Simulator Rage objOtherShit2 Step objProj4 radius 9.5 tiles, clockwise 30 deg/s, lifetime 3 s",
+      "damageHp": 100,
+      "speedTilesPerSecond": 4.974188368183839,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 14.922565104551516,
+        "turnRateDegreesPerSecond": 30
+      }
+    },
+    "umi-cage-10-5": {
+      "source": "Umi Simulator Rage objOtherShit2 Step objProj4 radius 10.5 tiles, counter-clockwise 30 deg/s, lifetime 3 s",
+      "damageHp": 100,
+      "speedTilesPerSecond": 5.497787143782138,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 16.493361431346415,
+        "turnRateDegreesPerSecond": -30
+      }
+    },
+    "umi-cage-11-5": {
+      "source": "Umi Simulator Rage objOtherShit2 Step objProj4 radius 11.5 tiles, clockwise 30 deg/s, lifetime 3 s",
+      "damageHp": 100,
+      "speedTilesPerSecond": 6.021385919380436,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 18.06415775814131,
+        "turnRateDegreesPerSecond": 30
+      }
+    },
+    "umi-cage-12-5": {
+      "source": "Umi Simulator Rage objOtherShit2 Step objProj4 radius 12.5 tiles, counter-clockwise 30 deg/s, lifetime 3 s",
+      "damageHp": 100,
+      "speedTilesPerSecond": 6.544984694978735,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 19.634954084936204,
+        "turnRateDegreesPerSecond": -30
+      }
+    },
+    "umi-cage-13-5": {
+      "source": "trainer-authored: the Rage cage carried on past its outermost ring (12.5 tiles), radius 13.5 tiles, clockwise 30 deg/s, lifetime 3 s; not in the fan game",
+      "damageHp": 100,
+      "speedTilesPerSecond": 7.0685834705770345,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 21.205750411731103,
+        "turnRateDegreesPerSecond": 30
+      }
+    },
+    "umi-cage-14-5": {
+      "source": "trainer-authored: the Rage cage carried on past its outermost ring (12.5 tiles), radius 14.5 tiles, counter-clockwise 30 deg/s, lifetime 3 s; not in the fan game",
+      "damageHp": 100,
+      "speedTilesPerSecond": 7.592182246175334,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 22.776546738526,
+        "turnRateDegreesPerSecond": -30
+      }
+    },
+    "umi-cage-15-5": {
+      "source": "trainer-authored: the Rage cage carried on past its outermost ring (12.5 tiles), radius 15.5 tiles, clockwise 30 deg/s, lifetime 3 s; not in the fan game. Added when the 2026-12-16 hitbox cut let the player press deeper into the room's far corner",
+      "damageHp": 100,
+      "speedTilesPerSecond": 8.115781021773632,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 24.347343065320896,
+        "turnRateDegreesPerSecond": 30
+      }
+    },
+    "umi-marker-6": {
+      "source": "Umi Simulator Rage objUmi deathring Ring(6, 0) objProj5 marker, stationary 2 s then objProj6",
+      "damageHp": 0,
+      "speedTilesPerSecond": 0,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-marker",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 2,
+        "nextProjectileId": "umi-mine"
+      }
+    },
+    "umi-marker-8": {
+      "source": "Umi Simulator Rage objUmi deathring Ring(8, 0.15) objProj5 marker, 1.125 tiles/s for 2 s then objProj6",
+      "damageHp": 0,
+      "speedTilesPerSecond": 1.125,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-marker",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 2,
+        "nextProjectileId": "umi-mine"
+      }
+    },
+    "umi-marker-12": {
+      "source": "Umi Simulator Rage objUmi deathring Ring(12, 0.3) objProj5 marker, 2.25 tiles/s for 2 s then objProj6",
+      "damageHp": 0,
+      "speedTilesPerSecond": 2.25,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-marker",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 2,
+        "nextProjectileId": "umi-mine"
+      }
+    },
+    "umi-marker-16": {
+      "source": "Umi Simulator Rage objUmi deathring Ring(16, 0.45) objProj5 marker, 3.375 tiles/s for 2 s then objProj6",
+      "damageHp": 0,
+      "speedTilesPerSecond": 3.375,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-marker",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 2,
+        "nextProjectileId": "umi-mine"
+      }
+    },
+    "umi-marker-32": {
+      "source": "Umi Simulator Rage objUmi deathring Ring(32, 0.6) objProj5 marker, 4.5 tiles/s for 2 s then objProj6",
+      "damageHp": 0,
+      "speedTilesPerSecond": 4.5,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-marker",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 2,
+        "nextProjectileId": "umi-mine"
+      }
+    },
+    "umi-marker-48": {
+      "source": "Umi Simulator Rage objUmi deathring Ring(48, 0.75) objProj5 marker, 5.625 tiles/s for 2 s then objProj6",
+      "damageHp": 0,
+      "speedTilesPerSecond": 5.625,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-marker",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 2,
+        "nextProjectileId": "umi-mine"
+      }
+    },
+    "umi-mine": {
+      "source": "Umi Simulator Rage objProj6 (0.05 px/step, lifetime 5 s, damage 40, exposed 3 s, image scale 0.7, image_angle + 1 a step, which is counter-clockwise)",
+      "damageHp": 40,
+      "speedTilesPerSecond": 0.375,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 3 }],
+      "appearance": "umi-mine",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 1.875, "spinDegreesPerSecond": -60 }
+    },
+    "umi-fourway": {
+      "source": "Umi Simulator Rage objUmi Step objProj7 (0.5 px/step, hold 0.5 s at 20%, lifetime 10 s, damage 60)",
+      "damageHp": 60,
+      "speedTilesPerSecond": 0.75,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-fourway",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "step",
+        "rangeTiles": 36,
+        "stepAfterSeconds": 0.5,
+        "speedAfterTilesPerSecond": 3.75
+      }
+    },
+    "umi-curse": {
+      "source": "Umi Simulator Rage objOtherShit2 Alarm_3/Alarm_4 objProj8 (0.5 px/step, hold 0.5 s at 20%, lifetime 10 s, damage 50, cursed 3 s, image scale 0.7, a new image_blend every 0.5 s)",
+      "damageHp": 50,
+      "speedTilesPerSecond": 0.75,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "appearance": "umi-curse",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "step",
+        "rangeTiles": 36,
+        "stepAfterSeconds": 0.5,
+        "speedAfterTilesPerSecond": 3.75
+      }
     }
   }
 }

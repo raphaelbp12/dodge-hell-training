@@ -115,6 +115,58 @@ function advanceSquareOrbitMovement(
   return { x: arenaCenterTiles.x + x, y: arenaCenterTiles.y + y };
 }
 
+/**
+ * Advances one `drift-rest-orbit-cycle` enemy in closed form from spawn age:
+ * an opening straight drift in a bearing drawn once, a rest, then repeating
+ * orbits around the spawn home separated by rests. Angles are our clockwise
+ * bearings; a ccw orbit decreases the bearing at the authored rate.
+ */
+function advanceDriftRestOrbitCycle(
+  state: SimulationState,
+  enemy: EnemyState,
+  movement: Extract<MovementSpec, { kind: "drift-rest-orbit-cycle" }>,
+  stepSeconds: number,
+): Vector2 {
+  if (enemy.movementDriftBearingRadians === undefined)
+    enemy.movementDriftBearingRadians = nextUnitRandom(state) * fullTurnRadians;
+  const bearing = enemy.movementDriftBearingRadians;
+  const home = enemy.spawnHomeTiles;
+  const age = state.elapsedSeconds + stepSeconds - enemy.spawnedAtSeconds;
+  if (age <= movement.driftSeconds) {
+    const travelled = movement.driftSpeedTilesPerSecond * age;
+    return {
+      x: home.x + Math.cos(bearing) * travelled,
+      y: home.y + Math.sin(bearing) * travelled,
+    };
+  }
+  const driftEnd = {
+    x:
+      home.x +
+      Math.cos(bearing) * movement.driftSpeedTilesPerSecond * movement.driftSeconds,
+    y:
+      home.y +
+      Math.sin(bearing) * movement.driftSpeedTilesPerSecond * movement.driftSeconds,
+  };
+  const afterDrift = age - movement.driftSeconds;
+  if (afterDrift <= movement.restSeconds) return driftEnd;
+  const orbited = afterDrift - movement.restSeconds;
+  const period = movement.orbitSeconds + movement.restSeconds;
+  const cycle = Math.floor(orbited / period);
+  const within = orbited - cycle * period;
+  const signedDegreesPerSecond =
+    movement.direction === "cw"
+      ? movement.orbitDegreesPerSecond
+      : -movement.orbitDegreesPerSecond;
+  const orbitAge =
+    cycle * movement.orbitSeconds + Math.min(within, movement.orbitSeconds);
+  const angle =
+    bearing + degreesToRadians(signedDegreesPerSecond) * orbitAge;
+  return {
+    x: home.x + Math.cos(angle) * movement.orbitRadiusTiles,
+    y: home.y + Math.sin(angle) * movement.orbitRadiusTiles,
+  };
+}
+
 /** Absorbs the rounding of tick-multiple times against authored second values; not a gameplay value. */
 const SQUARE_LOOP_TIME_TOLERANCE_SECONDS = 1e-9;
 
@@ -336,6 +388,8 @@ function advanceEnemyMovement(
         movement,
         stepSeconds,
       );
+    case "drift-rest-orbit-cycle":
+      return advanceDriftRestOrbitCycle(state, enemy, movement, stepSeconds);
     case "wander":
       return advanceWanderMovement(
         state,

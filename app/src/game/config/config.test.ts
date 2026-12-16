@@ -961,7 +961,7 @@ test.each([
 // Step 23.1: encounters are a keyed collection (K14).
 test("every authored encounter has its own runtime config, and the Crystal Worm is byte-identical to before", () => {
   expect(ENCOUNTER_LIST.map((entry) => entry.id).sort()).toEqual(
-    ["celestial", "crystal-worm", "killer-bee-queen", "loom", "miasma", "orrery", "patience"].sort(),
+    ["celestial", "crystal-worm", "killer-bee-queen", "kitsune-umi", "loom", "miasma", "orrery", "patience"].sort(),
   );
   expect(ENCOUNTER_CONFIGS[DEBUG_TUNABLE_ENCOUNTER_ID]).toBe(ENCOUNTER_CONFIG);
   expect(encounterConfigOf(DEBUG_TUNABLE_ENCOUNTER_ID)).toBe(ENCOUNTER_CONFIG);

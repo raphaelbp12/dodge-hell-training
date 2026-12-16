@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import appearancesData from "../../data/projectile-appearances.json";
 import { validateAppearances } from "../data";
 
 test.each([0, -1, 1.5, "4"])(
@@ -52,6 +53,57 @@ test.each([0, -1, 1.5, "4"])(
   },
 );
 
+test("validateAppearances keeps a finite rotation offset and rejects a bad one", () => {
+  const withOffset = (value: unknown) => {
+    const copy = JSON.parse(JSON.stringify(appearancesData)) as {
+      appearances: Record<string, Record<string, unknown>>;
+    };
+    copy.appearances["umi-foxfire"]!.rotationOffsetDegrees = value;
+    return () => validateAppearances(copy);
+  };
+  expect(withOffset(45)()).toMatchObject({ appearances: { "umi-foxfire": { rotationOffsetDegrees: 45 } } });
+  expect(withOffset(0)()).toMatchObject({ appearances: { "umi-foxfire": { rotationOffsetDegrees: 0 } } });
+  expect(withOffset(Number.NaN)).toThrow(/rotationOffsetDegrees/);
+  expect(withOffset("45")).toThrow(/rotationOffsetDegrees/);
+});
+
+test("validateAppearances keeps a boolean rotatesWithHeading and rejects other values", () => {
+  const withFlag = (value: unknown, remove = false) => {
+    const copy = JSON.parse(JSON.stringify(appearancesData)) as {
+      appearances: Record<string, Record<string, unknown>>;
+    };
+    if (remove) delete copy.appearances["umi-marker"]!.rotatesWithHeading;
+    else copy.appearances["umi-marker"]!.rotatesWithHeading = value;
+    return () => validateAppearances(copy);
+  };
+  expect(withFlag(false)()).toMatchObject({
+    appearances: { "umi-marker": { rotatesWithHeading: false } },
+  });
+  expect(withFlag(true)()).toMatchObject({
+    appearances: { "umi-marker": { rotatesWithHeading: true } },
+  });
+  expect(withFlag(undefined, true)()).not.toHaveProperty(
+    "appearances.umi-marker.rotatesWithHeading",
+  );
+  expect(withFlag("false")).toThrow(/rotatesWithHeading/);
+  expect(withFlag(0)).toThrow(/rotatesWithHeading/);
+});
+
+test("validateAppearances keeps a tint cycle and rejects a bad one", () => {
+  const withCycle = (value: unknown) => {
+    const copy = JSON.parse(JSON.stringify(appearancesData)) as {
+      appearances: Record<string, Record<string, unknown>>;
+    };
+    copy.appearances["umi-curse"]!.tintCycle = value;
+    return () => validateAppearances(copy);
+  };
+  const tintCycle = { secondsPerColor: 0.5, colors: ["#102030"] };
+  expect(withCycle(tintCycle)()).toMatchObject({ appearances: { "umi-curse": { tintCycle } } });
+  expect(withCycle({ ...tintCycle, secondsPerColor: 0 })).toThrow(/tintCycle\.secondsPerColor/);
+  expect(withCycle({ ...tintCycle, colors: [] })).toThrow(/tintCycle\.colors/);
+  expect(withCycle({ ...tintCycle, colors: ["red"] })).toThrow(/tintCycle\.colors/);
+});
+
 test("validateAppearances rejects a grid that uses an undeclared palette letter", () => {
   const bad = {
     pixelsPerTile: 12.8,
@@ -75,6 +127,12 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
       "orrery-spark": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "orrery-comet": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "orrery-meteor": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "umi-foxfire": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "umi-cage": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "umi-marker": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "umi-mine": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "umi-fourway": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "umi-curse": { widthPixels: 1, heightPixels: 1, rows: ["."] },
     },
     appearances: Object.fromEntries(
       [
