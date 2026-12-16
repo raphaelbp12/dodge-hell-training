@@ -5,6 +5,7 @@ import {
   type BulletSpec,
   type EncounterConfig,
 } from "../config/encounter";
+import { cloneSimulation } from "../bot/bot";
 import { calculateDamageHp, PALADIN_STATS } from "../config/stats";
 import type { EnemyState, ShardState } from "../models";
 import { hasCondition } from "./conditions";
@@ -181,20 +182,20 @@ test("no standing spot in the arena escapes the portals (v5 left a lane between 
     { x: 12.2, y: 0.75 },
     ...Array.from({ length: 35 }, (_, index) => ({ x: 0.5, y: -17 + index })),
   ];
+  // No portal strikes before step 145 and nothing else can hurt, so the opening is run once and
+  // cloned per spot (this test timed out under mutation instrumentation when each spot replayed it).
+  const opening = start(1, false, WAVES_ONLY);
+  tick(opening, 140);
   for (const spot of spots) {
-    const state = start(1, false, WAVES_ONLY);
-    const fullHp = state.player.healthHp;
-    let portalHits = 0;
-    for (let step = 0; step < 280; step++) {
+    const state = cloneSimulation(opening);
+    let portalHit = false;
+    for (let step = 140; step < 280 && !portalHit; step++) {
       state.player.positionTiles = { ...spot };
-      // Kept alive so a hit taken early cannot end the attempt before later rows strike.
-      state.player.healthHp = fullHp;
-      for (const hit of advanceSimulation(state, STEP, idle).acceptedHits)
-        if (hit.shardId < 0) portalHits++;
+      portalHit = advanceSimulation(state, STEP, idle).acceptedHits.some((hit) => hit.shardId < 0);
     }
-    expect(portalHits, JSON.stringify(spot)).toBeGreaterThan(0);
+    expect(portalHit, JSON.stringify(spot)).toBe(true);
   }
-}, 120_000);
+}, 60_000);
 
 test("portal waves arrive at steps 60..3600, cycle the three exact patterns, cap at 408, and clear the idle player at step 3600", () => {
   const state = start(7);
