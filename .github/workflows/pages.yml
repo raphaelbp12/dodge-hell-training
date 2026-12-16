@@ -378,7 +378,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     steps:
       - name: Download validated build
         uses: actions/download-artifact@v8
@@ -394,8 +394,21 @@ jobs:
         uses: actions/configure-pages@v6
         with:
           enablement: false
+      # The artifact listing can lag the upload above, so deploy-pages may not
+      # find the artifact yet (run 49624687740 attempt 1). One delayed retry
+      # covers that race; a second failure still fails the job.
       - name: Deploy validated site
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Wait for the artifact listing
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - name: Retry deploy
+        id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
