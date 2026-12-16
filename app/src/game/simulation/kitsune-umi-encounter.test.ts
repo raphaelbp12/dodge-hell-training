@@ -490,11 +490,19 @@ test("the lantern travels between 8 tiles north and south in Procession and circ
   expect(Math.min(...ys)).toBeCloseTo(-8, 1);
   expect(Math.max(...ys)).toBeCloseTo(8, 1);
 
-  const finale = drilled(2, 31, 180);
+  const finale = drilled(2, 31, PAUSE_STEPS);
+  finale.debugSettings = { ...finale.debugSettings, godMode: true };
   const angle = () => (Math.atan2(lanternOf(finale).positionTiles.y + 1, lanternOf(finale).positionTiles.x + 0.5) * 180) / Math.PI;
+  const distance = () => Math.hypot(lanternOf(finale).positionTiles.x + 0.5, lanternOf(finale).positionTiles.y + 1);
+  // It waits out the pause at the centre, so it drifts during the first 3 s of fire as in the fan game.
+  expect(distance()).toBeCloseTo(0, 6);
+  run(finale, 60);
+  expect(distance()).toBeCloseTo(1.5, 6);
+  run(finale, 120);
+  expect(distance()).toBeCloseTo(4.5, 6);
   const start = angle();
   run(finale, 60);
-  expect(Math.hypot(lanternOf(finale).positionTiles.x + 0.5, lanternOf(finale).positionTiles.y + 1)).toBeCloseTo(4.5, 6);
+  expect(distance()).toBeCloseTo(4.5, 6);
   expect((start - angle() + 360) % 360).toBeCloseTo(24, 6);
 });
 
