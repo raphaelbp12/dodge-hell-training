@@ -117,6 +117,13 @@ describe("poseAtAge on an accelerating bullet", () => {
   });
 });
 
+test.each([[0.5, 2], [1.5, 2], [1.75, 1]])("poseAtAge brings a boomerang back after it reverses: age %s is %s tiles out", (age, tiles) => {
+  const template = Object.values(ENCOUNTER_CONFIG.projectiles).find((projectile) => projectile.type === "bullet") as BulletSpec;
+  const motion = { kind: "boomerang", reversalAgeSeconds: 1, lifetimeSeconds: 2 } as const;
+  const pose = poseAtAge({ ...template, speedTilesPerSecond: 4, motion }, { x: 1, y: 2 }, 0, age)!;
+  expect(pose.positionTiles).toEqual({ x: 1 + tiles, y: 2 });
+});
+
 test("poseAtAge spins a spinning bullet from world angle 0 and leaves its path alone", () => {
   const mine = bulletOf(encounterConfigOf("kitsune-umi"), "umi-mine");
   const pose = poseAtAge(mine, { x: 1, y: 2 }, Math.PI / 2, 1)!;
