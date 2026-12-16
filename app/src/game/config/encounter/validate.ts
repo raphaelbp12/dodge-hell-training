@@ -45,7 +45,20 @@ function reachableArchetypeIds(config: EncounterConfig): Set<string> {
   return seen;
 }
 
+/**
+ * The loader checks shared archetypes against the largest minion cap of any
+ * encounter; this encounter's own cap may be smaller, and a wave over it would
+ * silently lose the last positions of every pattern.
+ */
+export function validateSpawnWaveCaps(config: EncounterConfig): void {
+  for (const id of reachableArchetypeIds(config))
+    for (const wave of config.archetypes[id]?.spawnWaves ?? [])
+      if (wave.maxConcurrent > config.maxConcurrentMinions)
+        throw new RangeError(`${id} spawn wave maxConcurrent must not exceed maxConcurrentMinions`);
+}
+
 export function validateEncounterConfig(config: EncounterConfig): void {
+  validateSpawnWaveCaps(config);
   if (config.rulesVersion.trim().length === 0)
     throw new RangeError("rulesVersion must not be empty");
   if (config.surviveSeconds !== undefined)

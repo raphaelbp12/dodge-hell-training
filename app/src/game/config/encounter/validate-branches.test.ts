@@ -1,6 +1,13 @@
 import { describe, expect, test } from "vitest";
 import { unsafeFixture } from "../../../test/fixture";
-import { ENCOUNTER_CONFIG, encounterConfigOf, validateAttackSpec, validateEncounterConfig } from "../encounter";
+import {
+  ENCOUNTER_CONFIG,
+  ENCOUNTER_CONFIGS,
+  encounterConfigOf,
+  validateAttackSpec,
+  validateEncounterConfig,
+} from "../encounter";
+import { validateSpawnWaveCaps } from "./validate";
 import type { AttackSpec, EncounterConfig } from "../encounter";
 
 const queen = encounterConfigOf("killer-bee-queen");
@@ -103,6 +110,19 @@ describe("square-loop movement", () => {
     expect(() => validateEncounterConfig(loop(2, 1))).toThrow("first turn must be after movement starts");
     expect(() => validateEncounterConfig(loop(2, 2))).toThrow("first turn must be after movement starts");
   });
+});
+
+test("a spawn wave's live cap must fit this encounter's own minion cap, not only the largest one", () => {
+  // Shared archetypes are validated against the largest cap of any encounter, so a smaller
+  // encounter cap would otherwise cut every wave's last positions without an error.
+  for (const config of Object.values(ENCOUNTER_CONFIGS)) expect(() => validateSpawnWaveCaps(config)).not.toThrow();
+  const leucoryx = encounterConfigOf("leucoryx");
+  expect(() => validateSpawnWaveCaps({ ...leucoryx, maxConcurrentMinions: 407 })).toThrow(
+    "leucoryx-cylinder spawn wave maxConcurrent must not exceed maxConcurrentMinions",
+  );
+  expect(() => validateSpawnWaveCaps({ ...leucoryx, maxConcurrentMinions: 408 })).not.toThrow();
+  // The full validator runs it too.
+  expect(() => validateEncounterConfig({ ...leucoryx, maxConcurrentMinions: 407 })).toThrow("spawn wave maxConcurrent");
 });
 
 test("a survive zone must name an archetype this encounter can spawn, not another encounter's", () => {

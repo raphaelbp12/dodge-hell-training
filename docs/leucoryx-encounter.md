@@ -81,7 +81,7 @@ No entity moves (other than projectiles). The cylinder's alarm fires at step 60 
 
 Each wave uses the cylinder's current `curPhase` and `curPortalPhase`, both starting at 0 and incrementing modulo 3 after every wave. Thus wave `k` (1-based, t = k s) uses template `(k-1) mod 3` and portal phase `(k-1) mod 3`. In application data:
 
-- One portal spawn wave on the cylinder: `firstSpawnSeconds: 1`, `everySeconds: 1`, `patternSelection: "cycle"`, three 136-portal patterns (portal phases 0, 1, 2), `maxConcurrent: 408`. It has no `maxWaves` and draws no random number.
+- One portal spawn wave on the cylinder: `firstSpawnSeconds: 1`, `everySeconds: 1`, `patternSelection: "cycle"`, three 136-portal patterns (portal phases 0, 1, 2) authored as a 17 x 24 `grid` with `rowGroups: 3`, `maxConcurrent: 408`. It has no `maxWaves` and draws no random number.
 - Tank-column posts fire fixed-bearing attacks on a 3-second cadence with `initialDelaySeconds` 1, 2 or 3 s matching template 0, 1 or 2, and `cooldownAfterLastShotSeconds: 3`. Each attack is a single shot with `shotIntervalSeconds: 0.1` (immaterial for a one-shot burst).
 - Guns fire one shot at step 1 (`initialDelaySeconds: 1/60`) and then every 38 steps (`cooldownAfterLastShotSeconds: 38/60 = 0.6333333333333333`).
 
@@ -125,7 +125,7 @@ The owner's three geometric requirements fix the sizes:
 - **Not overlapping.** The drawn circles (1.461) and the octagon bodies (1.35) are narrower than the 1.47-tile column pitch and the 1.5-tile row pitch, and every edge portal ends inside the wall (`11.76 + 0.675 < 12.5`, `17.25 + 0.675 < 18`), so nothing is clamped or pushed.
 - **No safe area.** Circles on a square grid leave a hole at the centre of every four; it must be smaller than the player body. A scan of every player centre the arena allows, every 0.05 tiles (344,745 positions, the player's 0.556 x 0.778 beveled octagon tested against every portal body with the separating-axis test), found no position untouched by all three phases. With 2-tile circles the same hole (0.414 tiles) is larger than the player's diagonal reach (0.393), which is why the grid is this fine.
 
-The spawn `(-3, -0.4375)` is covered by the phase-2 portal at `(-2.94, -0.75)`. All positions per pattern are listed in `app/src/game/data/enemies/leucoryx-cylinder.json`.
+The spawn `(-3, -0.4375)` is covered by the phase-2 portal at `(-2.94, -0.75)`. The wave authors this layout as a `grid` in `app/src/game/data/enemies/leucoryx-cylinder.json` (columns, rows and three row groups); the loader expands it into the three patterns above.
 
 A portal is an unkillable, non-blocking ground hazard: idle/harmless for 85 steps (`85/60 = 1.4166666666666667 s`), damaging for 10 steps (`10/60 = 0.16666666666666666 s`), fading for 37 steps (`37/60 = 0.6166666666666666 s`), then removed at `132/60 = 2.2 s`. During the damaging phase it deals 232.5 HP contact damage (raw 6 x 775/20), not armour piercing, no conditions, with contact cooldown 0.5 s (30 steps; longer than the damaging window, so a portal can hit at most once). It uses `drawAs: "ground-hazard"` and the 1.35-tile beveled-octagon body above. For reference, the source's damaging object `oPortalDamageCylinder` draws the 96 x 96-px (1.5-tile) circular sprite `sPortalDamageCylinder` but collides with a manual 128 x 128-px (2 x 2-tile) rectangle; version 6 used that rectangle, and version 7 replaces it with a circle by owner requirement.
 
