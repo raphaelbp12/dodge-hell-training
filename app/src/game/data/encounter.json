@@ -173,13 +173,13 @@
       }
     },
     "orrery": {
-      "rulesVersion": "orrery-paladin-v1",
+      "rulesVersion": "orrery-paladin-v2",
       "displayName": "Orrery",
       "primaryArchetype": "orrery-core",
       "arenaId": "orrery-circle",
       "playerSpawnTiles": { "x": 0, "y": 5.5 },
       "maxConcurrentMinions": 44,
-      "surviveSeconds": 90,
+      "surviveSeconds": 150,
       "permanentConditions": ["sick"],
       "surviveZone": {
         "archetype": "orrery-lamp",
@@ -189,7 +189,7 @@
         "clockMultiplier": 2
       },
       "spawns": {
-        "comment": "Plan V59 Value Sheet: one core (the Sun) at the arena centre at t=0, never repeated; it spawns the Lamp, the Wanderer, the cage and rim posts and the sky (27 minions, plus at most 16 stars, plus one spare = 44). Nothing in Orrery can be damaged; the attempt is a survive encounter cleared at 90 s of the survive clock (DC-V59-25).",
+        "comment": "Plan V59 Value Sheet: one core (the Sun) at the arena centre at t=0, never repeated; it spawns the Lamp, the Wanderer, the cage and rim posts and the sky (27 minions, plus at most 16 stars, plus one spare = 44). Its second phase, Eclipse, replaces them with 25 of its own (DC-V59-27). Nothing in Orrery can be damaged; the attempt is a survive encounter cleared at 150 s of the survive clock (DC-V59-25, DC-V59-27).",
         "archetype": "orrery-core",
         "firstSpawnSeconds": 0,
         "everySeconds": null,

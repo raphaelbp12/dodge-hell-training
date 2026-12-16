@@ -1,11 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 import arenaData from "../src/game/data/arena.json" with { type: "json" };
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
+import coreData from "../src/game/data/enemies/orrery-core.json" with { type: "json" };
 import { enableGodMode, finishCountdown, inspect, installControlledClock, seededUrl, startFromHome, stepUntil, trackGames } from "./helpers.ts";
 
 const orrery = encounterData.encounters.orrery;
 const zone = orrery.surviveZone;
 const goal = orrery.surviveSeconds;
+const phases = coreData.phases;
 
 test.beforeEach(async ({ page }) => installControlledClock(page));
 
@@ -15,6 +17,18 @@ async function editSimulation(page: Page, position: { x: number; y: number }) {
     const games = (window as unknown as { trackedGames: { scene: { scenes: { session: { simulation: any } }[] } }[] }).trackedGames;
     games.at(-1)!.scene.scenes[0].session.simulation.player.positionTiles = change;
   }, position);
+}
+
+/** How far short of a threshold `setSurviveClock` leaves the clock, in clock seconds. */
+const SECONDS_BEFORE = 2;
+
+/** The same seam: moves the survive clock, which the goal and each phase's exit read, to `seconds`. */
+async function setSurviveClock(page: Page, seconds: number) {
+  await page.evaluate((target) => {
+    const games = (window as unknown as { trackedGames: { scene: { scenes: { session: { simulation: any } }[] } }[] }).trackedGames;
+    const simulation = games.at(-1)!.scene.scenes[0].session.simulation;
+    simulation.surviveClockTicks = Math.round(target / simulation.config.simulation.fixedStepSeconds);
+  }, seconds);
 }
 
 /** Standing on the zone's enemy keeps the player inside its radius, whatever the enemy's own motion. */
@@ -40,8 +54,8 @@ test("Orrery starts from Training with its name and its zone enemy", async ({ pa
 });
 
 test("in the normal fight the Lamp doubles the survive clock and the fight clears at the goal", async ({ page }) => {
-  // About 50 s of fight in 250 ms frames with one or two page round trips per frame; CPU-starved runners are far slower.
-  test.setTimeout(600_000);
+  // About 10 s of fight in 250 ms frames with two or three page round trips per frame; CPU-starved runners are far slower.
+  test.setTimeout(300_000);
   await page.goto(seededUrl());
   await trackGames(page);
   await page.getByRole("radio", { name: orrery.displayName }).check();
@@ -71,7 +85,37 @@ test("in the normal fight the Lamp doubles the survive clock and the fight clear
   const view = await inspect(page);
   const dropped = before.shown - (await seconds());
   expect(dropped / (view.elapsedSeconds - before.elapsed)).toBeCloseTo(zone.clockMultiplier, 0);
-  // Keep standing there: the goal is reached before the elapsed time is; the bound is the unsped goal in frames of 250 ms.
+  // The counter in the playfield's corner names the phase; the second phase starts when the clock has run the first one's seconds.
+  // The clock is set just short of each threshold, so the test plays seconds of the fight and not all of it; the
+  // simulation tests play it whole. Each wait below is about 1 s of lit clock, 4 frames of 250 ms; the bound is 20.
+  await expect(page.getByText(`Phase 1 of ${phases.length}`)).toBeVisible();
+  expect((await inspect(page)).enemyPhaseIds[0]).toBe(phases[0].id);
+  await setSurviveClock(page, phases[0].exitAfterClockSeconds - SECONDS_BEFORE);
+  const second = await stepUntil(
+    page,
+    async () => {
+      await standOnLamp(page);
+      return inspect(page);
+    },
+    (value) => value.enemyPhaseIds[0] === phases[1].id,
+    20,
+  );
+  expect(second.enemyPhaseIds[0]).toBe(phases[1].id);
+  expect(second.result).toBeNull();
+  // The HUD is published on its own interval, so it can trail the simulation by a frame, and the clock is paused:
+  // step until the counter shows the phase. One or two frames; the bound is 20.
+  const counter = page.getByText(`Phase 2 of ${phases.length}`);
+  const shown = await stepUntil(
+    page,
+    async () => {
+      await standOnLamp(page);
+      return counter.count();
+    },
+    (count) => count > 0,
+    20,
+  );
+  expect(shown).toBe(1);
+  await setSurviveClock(page, goal - SECONDS_BEFORE);
   const ended = await stepUntil(
     page,
     async () => {
@@ -81,7 +125,7 @@ test("in the normal fight the Lamp doubles the survive clock and the fight clear
       return value;
     },
     (value) => value.result !== null,
-    Math.ceil(goal / 0.25),
+    20,
   );
   expect(ended.result?.outcome).toBe("cleared");
   expect(ended.result!.elapsedSeconds).toBeLessThan(goal);

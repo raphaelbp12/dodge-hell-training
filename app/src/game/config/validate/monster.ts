@@ -318,6 +318,8 @@ export type AuthoredPhase = Readonly<{
   id: string;
   enterAtHpFraction: number;
   exitAfterSeconds: number | null;
+  /** DC-V59-26: seconds of the survive clock, counted from the phase's entry. Never with `exitAfterSeconds`. */
+  exitAfterClockSeconds?: number;
   telegraphSeconds: number;
   invulnerableOnEnterSeconds: number;
   telegraphColor: TelegraphColorName;
@@ -351,11 +353,14 @@ function validatePhase(
     phase.exitAfterSeconds === null
       ? null
       : positiveNumber(phase.exitAfterSeconds, `${path}.exitAfterSeconds`);
+  if (exitAfterSeconds !== null && phase.exitAfterClockSeconds !== undefined)
+    reject(`${path}.exitAfterClockSeconds`, "must be absent on a phase with exitAfterSeconds");
   const seenAttackIds = new Set<string>();
   return Object.freeze({
     id: text(phase.id, `${path}.id`),
     enterAtHpFraction,
     exitAfterSeconds,
+    ...optionalField(phase, "exitAfterClockSeconds", path, positiveNumber),
     ...validateTelegraphTimes(phase, path),
     telegraphColor: validateTelegraphColor(
       phase.telegraphColor,
@@ -413,7 +418,7 @@ function validatePhases(
     // only in that case - step 23.2's phase 6 into phase 7.
     const repeatsAfterScriptedDuration =
       current.enterAtHpFraction === previous.enterAtHpFraction &&
-      previous.exitAfterSeconds !== null;
+      (previous.exitAfterSeconds !== null || previous.exitAfterClockSeconds !== undefined);
     if (
       current.enterAtHpFraction >= previous.enterAtHpFraction &&
       !repeatsAfterScriptedDuration

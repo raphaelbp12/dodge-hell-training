@@ -364,6 +364,12 @@ export type PhaseSpec = Readonly<{
   id: string;
   enterAtHpFraction: number;
   exitAfterSeconds: number | null;
+  /**
+   * DC-V59-26: the phase ends when the survive clock has advanced this many seconds since the
+   * phase was entered. A lit zone speeds that clock, so this is not elapsed time. Never set
+   * together with `exitAfterSeconds`.
+   */
+  exitAfterClockSeconds?: number;
   telegraphSeconds: number;
   invulnerableOnEnterSeconds: number;
   telegraphColor: TelegraphColorName;

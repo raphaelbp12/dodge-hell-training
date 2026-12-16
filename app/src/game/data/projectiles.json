@@ -794,6 +794,90 @@
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 21 }
     },
+    "orrery-lane-near": {
+      "source": "trainer-authored, plan V59 DC-V59-27",
+      "damageHp": 100,
+      "speedTilesPerSecond": 4,
+      "armorPiercing": true,
+      "conditions": [],
+      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "appearance": "orrery-cage-inner",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 13.7886 }
+    },
+    "orrery-lane-far": {
+      "source": "trainer-authored, plan V59 DC-V59-27",
+      "damageHp": 100,
+      "speedTilesPerSecond": 4,
+      "armorPiercing": true,
+      "conditions": [],
+      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "appearance": "orrery-cage-outer",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 10.2042 }
+    },
+    "orrery-ember": {
+      "source": "trainer-authored, plan V59 DC-V59-27",
+      "damageHp": 50,
+      "speedTilesPerSecond": 2.2,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "appearance": "orrery-meteor",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 7 }
+    },
+    "orrery-moonstar": {
+      "source": "trainer-authored, plan V59 DC-V59-27",
+      "damageHp": 40,
+      "speedTilesPerSecond": 2.6,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 4 }],
+      "body": { "shape": "shard-hexagon", "widthTiles": 0.5, "heightTiles": 0.5 },
+      "appearance": "orrery-comet",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 20 }
+    },
+    "orrery-flare-slow": {
+      "source": "trainer-authored, plan V59 DC-V59-27",
+      "damageHp": 50,
+      "speedTilesPerSecond": 0.3,
+      "armorPiercing": true,
+      "conditions": [],
+      "body": { "shape": "shard-hexagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "appearance": "orrery-spark",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "accelerating",
+        "rangeTiles": 4.5,
+        "delaySeconds": 0.8,
+        "accelerationTilesPerSecondSquared": 6,
+        "finalSpeedTilesPerSecond": 2.4
+      }
+    },
+    "orrery-flare-fast": {
+      "source": "trainer-authored, plan V59 DC-V59-27",
+      "damageHp": 50,
+      "speedTilesPerSecond": 0.3,
+      "armorPiercing": true,
+      "conditions": [],
+      "body": { "shape": "shard-hexagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "appearance": "orrery-spark",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "accelerating",
+        "rangeTiles": 6,
+        "delaySeconds": 0.8,
+        "accelerationTilesPerSecondSquared": 8,
+        "finalSpeedTilesPerSecond": 3.8
+      }
+    },
     "umi-foxfire-opening": {
       "source": "Umi Simulator Rage objUmi Create objProj1 (0.3 px/step, hold 0.5 s at 20%, lifetime 10 s); 8 px per tile, 60 steps per second",
       "damageHp": 60,

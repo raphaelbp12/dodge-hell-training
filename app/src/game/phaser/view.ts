@@ -19,6 +19,8 @@ export type PhaseView = Readonly<{
   phaseEndsAtFraction: number | null;
   /** Authored seconds for a timed phase, or null. */
   phaseTimedSeconds: number | null;
+  /** DC-V59-26: authored survive-clock seconds for a phase that ends on the clock, or null. */
+  phaseClockSeconds: number | null;
   subPhaseId: string | null;
 }>;
 
@@ -29,8 +31,11 @@ export function phaseProgressOf(
   phaseIndex: number,
   healthFraction: number | null,
   secondsInPhase: number,
+  clockSecondsInPhase = 0,
 ): number {
   const phase = archetype.phases[phaseIndex];
+  if (phase.exitAfterClockSeconds !== undefined)
+    return clampUnit(clockSecondsInPhase / phase.exitAfterClockSeconds);
   // A timed phase (the Queen's phase 6) cannot be read from HP: she is
   // invulnerable through it and phases 6 and 7 share the 0.25 threshold.
   if (phase.exitAfterSeconds !== null)
@@ -62,6 +67,9 @@ export function phaseViewOf(state: SimulationState): PhaseView {
   const secondsInPhase = primary
     ? state.elapsedSeconds - primary.phaseEnteredAtSeconds
     : 0;
+  const clockSecondsInPhase = primary
+    ? (state.surviveClockTicks - primary.phaseEnteredAtClockTicks) * state.config.simulation.fixedStepSeconds
+    : 0;
   const nextPhase = archetype.phases[phaseIndex + 1];
   return {
     phaseIndex,
@@ -70,7 +78,7 @@ export function phaseViewOf(state: SimulationState): PhaseView {
     drill: state.drill,
     bossHealthFraction,
     phaseProgress: primary
-      ? phaseProgressOf(archetype, phaseIndex, bossHealthFraction, secondsInPhase)
+      ? phaseProgressOf(archetype, phaseIndex, bossHealthFraction, secondsInPhase, clockSecondsInPhase)
       : 0,
     phaseEndsAtFraction:
       phase.exitAfterSeconds !== null ||
@@ -79,6 +87,7 @@ export function phaseViewOf(state: SimulationState): PhaseView {
         ? null
         : nextPhase.enterAtHpFraction,
     phaseTimedSeconds: phase.exitAfterSeconds,
+    phaseClockSeconds: phase.exitAfterClockSeconds ?? null,
     subPhaseId: primary
       ? (phase.subPhases?.[primary.subPhaseIndex]?.id ?? null)
       : null,

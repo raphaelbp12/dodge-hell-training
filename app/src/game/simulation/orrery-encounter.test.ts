@@ -73,7 +73,7 @@ function newShards(state: Sim, count: number, projectileId: string, each?: (step
 const steps = (fresh: Fresh[]) => [...new Set(fresh.map((f) => f.step))];
 
 test("the arena, the player, the rules version and the 28 enemies after the first step", () => {
-  expect(CONFIG.rulesVersion).toBe("orrery-paladin-v1");
+  expect(CONFIG.rulesVersion).toBe("orrery-paladin-v2");
   expect(CONFIG.arena.shape).toMatchObject({ kind: "circle", radiusTiles: 11.5 });
   const state = createSimulation(CONFIG, SEED);
   expect(state.player.positionTiles).toEqual({ x: 0, y: 5.5 });
@@ -225,8 +225,15 @@ test("comet volleys: 14 comets at step 150 and every 150, each rotated 9 degrees
 
 describe("the rim posts", () => {
   test("a decision every 180 steps from step 360, a success fires five shots 30 steps later toward the centre, about one in ten", () => {
-    // 18000 steps is 300 s: the 90 s goal (DC-V59-25) would end the run, so it is removed here.
-    const state = start(SEED, true, { ...onlyAttacking("orrery-rim-post"), surviveSeconds: undefined });
+    // 18000 steps is 300 s: the goal (DC-V59-25) would end the run and the first phase's clock exit
+    // (DC-V59-26) would remove the posts after 90 s, so both are removed here.
+    const quiet = onlyAttacking("orrery-rim-post");
+    const core = quiet.archetypes["orrery-core"];
+    const state = start(SEED, true, {
+      ...quiet,
+      surviveSeconds: undefined,
+      archetypes: { ...quiet.archetypes, "orrery-core": { ...core, phases: [{ ...core.phases[0], exitAfterClockSeconds: undefined }] } },
+    });
     const total = 18000;
     const fresh = newShards(state, total, "orrery-meteor");
     expect(fresh.length % 5).toBe(0);
@@ -327,9 +334,10 @@ describe("survive clock in the normal fight", () => {
   const config = CONFIG;
   const goal = Math.round((config.surviveSeconds ?? 0) / STEP);
 
-  test("the baseline entry carries a 90 s goal", () => {
-    expect(config.surviveSeconds).toBe(90);
-    expect(goal).toBe(5400);
+  test("the baseline entry carries a 150 s goal: 90 s of Clockwork and 60 s of Eclipse", () => {
+    expect(config.surviveSeconds).toBe(150);
+    expect(goal).toBe(9000);
+    expect(config.archetypes["orrery-core"].phases.map((phase) => phase.exitAfterClockSeconds)).toEqual([90, 60]);
   });
 
   test("a player outside the zone clears on the step of the survive seconds", () => {

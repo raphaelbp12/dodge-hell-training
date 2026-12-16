@@ -90,6 +90,11 @@ export type AuthoredVolleyOrigins = Readonly<{
   positionsTiles: readonly Vector2[];
   jitterTiles: number;
   jitterSteps: number;
+  /**
+   * DC-V59-29: the next origin is marked on the floor this long before its volley. Needs `jitterTiles` 0
+   * and a cadence with one fixed cooldown, so the marked place and time are the volley's own.
+   */
+  warningSeconds?: number;
   /** "cycle" (default) advances through positions in authored order; "random" draws one per burst group. */
   selection?: "cycle" | "random";
   /** With random selection, may add a second origin a fixed number of positions further round. */
@@ -274,21 +279,36 @@ export function validateAttack(
     validTuningSources,
     'must be "approved-v3", "wiki-prose", "trainer-authored", "video-observation", "footage-measured", "encounter-sheet" or "fan-game-extracted"',
   );
+  const timing = validateAttackTiming(attack, path);
+  const origins = optionalField(attack, "volleyOrigins", path, validateVolleyOrigins);
+  if (origins.volleyOrigins?.warningSeconds !== undefined && !hasOneFixedCooldown(timing))
+    reject(`${path}.volleyOrigins.warningSeconds`, "warningSeconds needs a cadence with one fixed cooldown");
   return Object.freeze({
     id,
     ...selection,
     ...optionalField(attack, "speedChoicesTilesPerSecond", path, validateSpeedChoices),
     tuningSource,
     pattern: validateAttackPattern(attack.pattern, `${path}.pattern`),
-    ...validateAttackTiming(attack, path),
+    ...timing,
     ...optionalField(attack, "minimumOwnerDistanceTiles", path, nonnegativeNumber),
-    ...optionalField(attack, "volleyOrigins", path, validateVolleyOrigins),
+    ...origins,
     ...optionalField(attack, "target", path, validateAttackTarget),
   });
 }
 
+/** DC-V59-29: only such a cadence has a next shot time that is known before any draw. */
+function hasOneFixedCooldown(timing: ReturnType<typeof validateAttackTiming>): boolean {
+  if (!("cadence" in timing) || timing.cadence.kind === "probabilistic") return false;
+  const { cooldownChoicesSeconds, cooldownRamp, cooldownStepRamp } = timing.cadence;
+  return cooldownChoicesSeconds === undefined && cooldownRamp === undefined && cooldownStepRamp === undefined;
+}
+
 function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrigins {
   const origins = record(value, path);
+  const jitterTiles = nonnegativeNumber(origins.jitterTiles, `${path}.jitterTiles`);
+  const warning = optionalField(origins, "warningSeconds", path, positiveNumber);
+  if (warning.warningSeconds !== undefined && jitterTiles !== 0)
+    reject(`${path}.warningSeconds`, "warningSeconds needs jitterTiles 0");
   const selection = origins.selection;
   if (selection !== undefined && selection !== "cycle" && selection !== "random")
     reject(`${path}.selection`, 'must be "cycle" or "random"');
@@ -320,8 +340,9 @@ function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrig
       "must be a nonempty array of points",
       readPoint,
     ),
-    jitterTiles: nonnegativeNumber(origins.jitterTiles, `${path}.jitterTiles`),
+    jitterTiles,
     jitterSteps: safeCount(origins.jitterSteps, `${path}.jitterSteps`),
+    ...warning,
     ...(selection === undefined ? {} : { selection }),
     ...(companion === undefined ? {} : { companion }),
   });

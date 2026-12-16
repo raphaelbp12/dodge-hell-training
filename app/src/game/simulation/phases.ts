@@ -131,6 +131,7 @@ function resolveSpawn(
         spawnedByEnemyId: owner.id,
         despawnOnExit: spec.despawnOnExit,
         ownerPositionTiles: owner.positionTiles,
+        spawnedAtClockTicks: state.surviveClockTicks,
         ...(instance?.initialAttackDelaySeconds === undefined
           ? {}
           : { initialAttackDelaySeconds: instance.initialAttackDelaySeconds }),
@@ -264,6 +265,7 @@ export function enterPhase(
   const phase = archetype.phases[index];
   enemy.phaseIndex = index;
   enemy.phaseEnteredAtSeconds = elapsedSeconds;
+  enemy.phaseEnteredAtClockTicks = state.surviveClockTicks;
   enemy.movementPhaseRadians = 0;
   enemy.wanderTargetTiles = null;
   enemy.wanderRetargetAtSeconds = elapsedSeconds;
@@ -314,15 +316,20 @@ function tryAdvancePhase(
   const phase = currentPhaseOf(archetype, enemy);
   const nextIndex = enemy.phaseIndex + 1;
   const isFinalPhase = nextIndex >= archetype.phases.length;
+  // DC-V59-26: a clock exit counts the survive clock, which a lit zone speeds, in whole ticks.
   const byDuration =
-    phase.exitAfterSeconds !== null &&
-    state.elapsedSeconds - enemy.phaseEnteredAtSeconds >= phase.exitAfterSeconds;
+    phase.exitAfterClockSeconds === undefined
+      ? phase.exitAfterSeconds !== null &&
+        state.elapsedSeconds - enemy.phaseEnteredAtSeconds >= phase.exitAfterSeconds
+      : state.surviveClockTicks - enemy.phaseEnteredAtClockTicks >=
+        Math.round(phase.exitAfterClockSeconds / state.config.simulation.fixedStepSeconds);
   // A scripted phase's own exitAfterSeconds is a minimum dwell time, not just
   // an alternate trigger: health-based advance is gated on it too, so a
   // duplicated threshold (K09, e.g. the Killer Bee Queen's phase 6 into 7)
   // cannot fire the instant the next phase's fraction happens to already
   // match. A phase with no exitAfterSeconds is ungated, unchanged from before.
-  const minimumDurationElapsed = phase.exitAfterSeconds === null || byDuration;
+  const minimumDurationElapsed =
+    (phase.exitAfterSeconds === null && phase.exitAfterClockSeconds === undefined) || byDuration;
   // The final authored phase has no next threshold; its health-zero boundary
   // is the exit a drill can loop (R05).
   const byHealth = isFinalPhase
