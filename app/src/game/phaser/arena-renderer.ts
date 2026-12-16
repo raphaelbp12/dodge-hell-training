@@ -9,6 +9,8 @@ import { bombExplosionFrameIndex } from "./appearance-pixels";
 import { octagonStaircaseRows, staircaseRowBoundsPixels } from "./arena-staircase";
 import { drawGroundHazard } from "./ground-hazard";
 import { newParticleField, prefersReducedMotion } from "./survive-zone-particles";
+import { drawRectangleGround } from "./rectangle-ground";
+import { shardSpriteRotation, shardSpriteTint } from "./shard-sprite";
 import { drawSurviveZone } from "./survive-zone-ring";
 import { drawVolleyWarnings } from "./volley-warning";
 import { volleyWarningsOf } from "../simulation/volley-warnings";
@@ -19,7 +21,6 @@ import {
   type AppearanceTextureKeys,
 } from "./projectile-textures";
 import { pixelsPerTile, presentation } from "./presentation";
-import { shardSpriteRotation } from "./sprite-rotation";
 import { tilesToPixelPoints } from "./tile-pixels";
 import { Backdrop } from "./fx/backdrop";
 import { EntityDecor } from "./fx/entity-decor";
@@ -100,14 +101,24 @@ export class ArenaRenderer {
     };
   }
 
-  clearExplosions(): void { this.bombExplosions = []; }
-  resetCounters(): void { this.bombsDetonated = 0; this.bombExplosionFramesDrawn = 0; }
+  clearExplosions(): void {
+    this.bombExplosions = [];
+  }
+
+  resetCounters(): void {
+    this.bombsDetonated = 0;
+    this.bombExplosionFramesDrawn = 0;
+  }
 
   /** Ages explosions by the active seconds of one update and drops finished ones. */
   advanceExplosions(activeSeconds: number): void {
     this.bombExplosions = this.bombExplosions.filter((effect) => {
       effect.ageSeconds += activeSeconds;
-      return effect.ageSeconds < presentation.bombExplosion.frameSeconds * effect.appearance.bomb!.frameOuterPixels.length;
+      return (
+        effect.ageSeconds <
+        presentation.bombExplosion.frameSeconds *
+          effect.appearance.bomb!.frameOuterPixels.length
+      );
     });
   }
 
@@ -249,38 +260,35 @@ export class ArenaRenderer {
     const { shape } = this.getState().config.arena;
     if (shape.kind === "circle") this.drawCircleGround(shape);
     else if (shape.kind === "square") this.drawSquareGround(shape);
-    else if (shape.kind === "rectangle") this.drawRectangleGround(shape);
+    else if (shape.kind === "rectangle") drawRectangleGround(this.ground, shape, (x, y) => this.drawHazards(x, y, this.getState().config.arena.hazards));
     else this.drawOctagonGround(shape);
     this.backdrop.drawStatic();
   }
 
-  /** Draws a square or rectangular arena as a plain box: ground, tile grid,
-   * hazards and the thick boundary on the four straight edges (no honeycomb,
-   * DC-V44-1 to DC-V44-3). */
-  private drawBoxGround(shape: { centerTiles: { x: number; y: number }; halfWidthTiles: number; halfHeightTiles: number }): void {
-    const cx = shape.centerTiles.x * pixelsPerTile; const cy = shape.centerTiles.y * pixelsPerTile;
-    const hw = shape.halfWidthTiles * pixelsPerTile;
-    const hh = shape.halfHeightTiles * pixelsPerTile;
-    this.ground.fillStyle(presentation.ground).fillRect(cx - hw, cy - hh, 2 * hw, 2 * hh);
-    this.drawHazards(cx, cy, this.getState().config.arena.hazards);
+  /** Draws a square arena as a plain square: ground, tile grid, hazards and
+   * the thick boundary on the four straight edges. No honeycomb (DC-V44-1 to
+   * DC-V44-3). */
+  private drawSquareGround(
+    shape: Extract<EncounterConfig["arena"]["shape"], { kind: "square" }>,
+  ): void {
+    const { halfWidthTiles } = shape;
+    const centerX = shape.centerTiles.x * pixelsPerTile;
+    const centerY = shape.centerTiles.y * pixelsPerTile;
+    const half = halfWidthTiles * pixelsPerTile;
+    const side = 2 * half;
+    this.ground
+      .fillStyle(presentation.ground)
+      .fillRect(centerX - half, centerY - half, side, side);
+    this.drawHazards(centerX, centerY, this.getState().config.arena.hazards);
     this.ground.lineStyle(1, presentation.grid);
-    for (let tile = 1 - shape.halfWidthTiles; tile < shape.halfWidthTiles; tile++) {
-      const x = cx + tile * pixelsPerTile;
-      this.ground.lineBetween(x, cy - hh, x, cy + hh);
+    for (let tile = 1 - halfWidthTiles; tile < halfWidthTiles; tile++) {
+      const offset = tile * pixelsPerTile;
+      this.ground.lineBetween(centerX + offset, centerY - half, centerX + offset, centerY + half);
+      this.ground.lineBetween(centerX - half, centerY + offset, centerX + half, centerY + offset);
     }
-    for (let tile = 1 - shape.halfHeightTiles; tile < shape.halfHeightTiles; tile++) {
-      const y = cy + tile * pixelsPerTile;
-      this.ground.lineBetween(cx - hw, y, cx + hw, y);
-    }
-    this.ground.lineStyle(3, presentation.boundary).strokeRect(cx - hw, cy - hh, 2 * hw, 2 * hh);
-  }
-
-  private drawRectangleGround(shape: Extract<EncounterConfig["arena"]["shape"], { kind: "rectangle" }>): void {
-    this.drawBoxGround(shape);
-  }
-
-  private drawSquareGround(shape: Extract<EncounterConfig["arena"]["shape"], { kind: "square" }>): void {
-    this.drawBoxGround({ ...shape, halfHeightTiles: shape.halfWidthTiles });
+    this.ground
+      .lineStyle(3, presentation.boundary)
+      .strokeRect(centerX - half, centerY - half, side, side);
   }
 
   /**
@@ -498,10 +506,7 @@ export class ArenaRenderer {
     return uprightOrientation(this.cameraRotation, heading);
   }
 
-  private drawShardImage(
-    appearance: ProjectileAppearanceSpec,
-    shard: ShardState,
-  ): void {
+  private drawShardImage(appearance: ProjectileAppearanceSpec, shard: ShardState): void {
     const keys = this.appearanceTextures.get(appearance.id);
     if (!keys) return;
     const key = shard.hasHitPlayer ? keys.spent : keys.normal;
@@ -526,6 +531,7 @@ export class ArenaRenderer {
         shard.positionTiles.y * pixelsPerTile,
       )
       .setRotation(shardSpriteRotation(appearance, shard.orientationRadians, this.cameraRotation))
+      .setTint(shardSpriteTint(appearance, shard.ageSeconds))
       .setScale(pixelsPerTile / appearance.pixelsPerTile)
       .setVisible(true);
     this.shardImageUse.set(key, index + 1);

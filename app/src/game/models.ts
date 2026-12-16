@@ -245,7 +245,7 @@ export type EnemyState = {
   wanderTargetTiles: Vector2 | null;
   /** Only meaningful for the wander kind. */
   wanderRetargetAtSeconds: number;
-  /** Drawn once for a `drift-rest-orbit-cycle` enemy: the bearing of its opening straight drift. */
+  /** Drawn once in a `drift-rest-orbit-cycle` enemy's life, since its path counts from its spawn: the bearing of its opening drift. */
   movementDriftBearingRadians?: number;
   /** `null` for an archetype with no `health` block, e.g. the Crystal Worm. */
   healthHp: number | null;

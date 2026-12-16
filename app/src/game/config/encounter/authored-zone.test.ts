@@ -23,3 +23,11 @@ test("Orrery's surviveZone equals the data exactly", async () => {
   const encounterConfigOf = await load();
   expect(encounterConfigOf("orrery").surviveZone).toEqual(encounterData.encounters.orrery.surviveZone);
 });
+
+test("a shot that can hit may not keep a fixed sprite, since its hitbox turns with its heading", async () => {
+  const appearances = structuredClone((await import("../../data/projectile-appearances.json")).default);
+  Object.assign(appearances.appearances["umi-fourway"], { rotatesWithHeading: false });
+  vi.doMock("../../data/projectile-appearances.json", () => ({ default: appearances }));
+  await expect(import("./authored")).rejects.toThrow(/umi-fourway can hit/);
+  vi.doUnmock("../../data/projectile-appearances.json");
+});

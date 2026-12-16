@@ -68,8 +68,8 @@ export const MEDAL_IDS: readonly string[] = MEDALS.map((medal) => medal.id);
 /**
  * The encounter a clear counts for in Eight Crowns: a full fight at its current rules, or a full
  * Challenge entry at any difficulty under the current difficulties. Four encounters have no boss to
- * drain and can be cleared only in Challenge, where they get a survive timer; Orrery has none either
- * but carries its own 90 s goal, so a full fight clears it (DC-V59-25).
+ * drain and can be cleared only in Challenge, where they get a survive timer; Orrery and Kitsune
+ * Umi have none either but carry their own survive goals, so a full fight clears them (DC-V59-25).
  */
 const CLEAR_ENCOUNTER: ReadonlyMap<string, string> = new Map(
   ENCOUNTER_LIST.flatMap(({ id }) => {

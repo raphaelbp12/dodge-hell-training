@@ -252,7 +252,9 @@ export function validateAttackSpec(
         cadence.cooldownStepRamp !== undefined
       )
         throw new RangeError("warningSeconds needs a cadence with one fixed cooldown");
-      }
+      if (selection === "random")
+        throw new RangeError("warningSeconds needs origins taken in order");
+    }
     if (selection !== undefined && selection !== "cycle" && selection !== "random")
       throw new RangeError('volleyOrigins selection must be "cycle" or "random"');
     if (companion !== undefined) {

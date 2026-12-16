@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 import {
   ENCOUNTER_CONFIGS,
+  bulletOf,
+  encounterConfigOf,
   primaryArchetype,
   type EncounterConfig,
 } from "../game/config/encounter";
@@ -113,4 +115,12 @@ describe("poseAtAge on an accelerating bullet", () => {
   test("ends at the closed-form lifetime", () => {
     expect(poseAtAge(projectile, { x: 0, y: 0 }, 0, 3)).toBeNull();
   });
+});
+
+test("poseAtAge spins a spinning bullet from world angle 0 and leaves its path alone", () => {
+  const mine = bulletOf(encounterConfigOf("kitsune-umi"), "umi-mine");
+  const pose = poseAtAge(mine, { x: 1, y: 2 }, Math.PI / 2, 1)!;
+  expect(pose.orientationRadians).toBeCloseTo(-Math.PI / 3, 9);
+  expect(pose.positionTiles.x).toBeCloseTo(1, 9);
+  expect(pose.positionTiles.y).toBeCloseTo(2.375, 9);
 });

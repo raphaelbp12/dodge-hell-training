@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { AUTHORED_APPEARANCES, AUTHORED_PROJECTILES, validateProjectiles } from "./data";
 import { encounterConfigOf, projectileOf } from "./encounter";
 import projectilesData from "../data/projectiles.json";
+import umiController from "../data/enemies/umi-controller.json";
 import { encounterConfigOf as configOf } from "./encounter/authored";
 
 // Umi Simulator Rage mode, decoded from game.unx (8 px per tile, 60 steps per second).
@@ -64,7 +65,7 @@ const SHEET = {
     damage: 40,
     speed: 0.375,
     conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 1.875 },
+    motion: { kind: "linear", rangeTiles: 1.875, spinDegreesPerSecond: -60 },
     appearance: "umi-mine",
   },
   "umi-fourway": {
@@ -107,22 +108,29 @@ test.each(Object.entries(SHEET))("%s matches the decoded Rage projectile", (id, 
   }
   const spec = projectileOf(encounterConfigOf("kitsune-umi"), id);
   expect(spec.appearance?.id).toBe(row.appearance);
-  expect(spec.appearance?.pixelsPerTile).toBe(row.appearance === "umi-mine" ? 11.428571428571429 : 8);
+  // The fan game scales the mine and the curse shot to 0.7.
+  expect(spec.appearance?.pixelsPerTile).toBe(["umi-mine", "umi-curse"].includes(row.appearance) ? 11.428571428571429 : 8);
   expect(spec.appearance?.rotationOffsetDegrees).toBe(
     "rotationOffset" in row ? row.rotationOffset : undefined,
   );
-  expect(AUTHORED_APPEARANCES.appearances[row.appearance]!.source).toContain("Umi Simulator Rage");
+  expect(AUTHORED_APPEARANCES.appearances[row.appearance]!.source).toContain("realmeye.com/wiki/kitsune-umi");
 });
 
-test("the marker flame and mine shuriken keep one fixed orientation", () => {
-  for (const id of ["umi-marker", "umi-mine"]) {
-    const appearance = AUTHORED_APPEARANCES.appearances[id]!;
-    expect(appearance.rotatesWithHeading).toBe(false);
-    expect(appearance.rotationOffsetDegrees).toBeUndefined();
-  }
-  for (const id of ["umi-foxfire", "umi-cage", "umi-fourway", "umi-curse"]) {
-    expect(AUTHORED_APPEARANCES.appearances[id]!.rotatesWithHeading).toBeUndefined();
-  }
+test("only the harmless marker flame stays upright whatever its heading", () => {
+  for (const id of ["umi-marker", "umi-mine", "umi-foxfire", "umi-cage", "umi-fourway", "umi-curse"])
+    expect(AUTHORED_APPEARANCES.appearances[id]!.rotatesWithHeading).toBe(id === "umi-marker" ? false : undefined);
+});
+
+test("the two cage rings past the fan game's four are labelled as ours", () => {
+  const cage = umiController.phases[0]!.attacks.filter((attack) => attack.id.startsWith("cage-"));
+  expect(cage.map((attack) => [attack.pattern.emitterRadiusTiles, attack.tuningSource])).toEqual([
+    [9.5, "fan-game-extracted"],
+    [10.5, "fan-game-extracted"],
+    [11.5, "fan-game-extracted"],
+    [12.5, "fan-game-extracted"],
+    [13.5, "trainer-authored"],
+    [14.5, "trainer-authored"],
+  ]);
 });
 
 test("staged projectiles must point at an existing non-staged bullet", () => {

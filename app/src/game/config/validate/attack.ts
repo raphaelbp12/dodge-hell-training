@@ -312,6 +312,8 @@ function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrig
   const selection = origins.selection;
   if (selection !== undefined && selection !== "cycle" && selection !== "random")
     reject(`${path}.selection`, 'must be "cycle" or "random"');
+  if (selection === "random" && warning.warningSeconds !== undefined)
+    reject(`${path}.warningSeconds`, "warningSeconds needs origins taken in order");
   let companion: AuthoredVolleyOrigins["companion"];
   if ("companion" in origins) {
     const companionRecord = record(origins.companion, `${path}.companion`);

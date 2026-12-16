@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { archetypeOf, encounterConfigOf, type BulletSpec } from "../config/encounter";
+import { enterPhase } from "./phases";
 import { curvedShardPositionAtAge } from "./projectiles";
 import { advanceSimulation, createSimulation } from "./simulation";
 
@@ -95,21 +96,21 @@ test("the boss drifts 4.5 tiles in 3 s, rests 2 s, then orbits at 27 deg/s", () 
   expect(signed).toBeCloseTo(-27, 0);
 });
 
-test("the cage fires 16 turning shots from four radii every 0.3 s from 0.6 s", () => {
+test("the cage fires 24 turning shots from six radii every 0.3 s from 0.6 s", () => {
   const state = createSimulation(config, 3);
   run(state, 36);
   const cage = state.shards.filter((shard) => shard.projectileId.startsWith("umi-cage"));
-  expect(cage).toHaveLength(16);
+  expect(cage).toHaveLength(24);
   for (const shard of cage) {
     const projectile = config.projectiles[shard.projectileId] as BulletSpec;
     if (projectile.motion.kind !== "turning") throw new Error("cage shard must turn");
     const radius = projectile.speedTilesPerSecond / (Math.abs(projectile.motion.turnRateDegreesPerSecond) * Math.PI / 180);
-    expect([9.5, 10.5, 11.5, 12.5]).toContain(radius);
+    expect([9.5, 10.5, 11.5, 12.5, 13.5, 14.5]).toContain(Math.round(radius * 1e6) / 1e6);
     expect(Math.hypot(shard.positionTiles.x + 0.5, shard.positionTiles.y + 1)).toBeCloseTo(radius, 6);
   }
   run(state, 18);
   const next = state.shards.filter((shard) => shard.projectileId.startsWith("umi-cage"));
-  expect(next).toHaveLength(32);
+  expect(next).toHaveLength(48);
   // A burst shot stays on its ring for its whole 3 s life and turns 30 deg/s.
   const sample = next[0]!;
   const projectile = config.projectiles[sample.projectileId] as BulletSpec;
@@ -125,6 +126,55 @@ test("the cage fires 16 turning shots from four radii every 0.3 s from 0.6 s", (
     );
     expect(Math.hypot(at.x + 0.5, at.y + 1)).toBeCloseTo(radius, 5);
   }
+});
+
+// The fan game's cage stops at 12.5 tiles; the room corners are 13.8 to 15.9 tiles from its centre.
+test.each([
+  [-1, -1],
+  [1, -1],
+  [-1, 1],
+  [1, 1],
+])("the cage reaches a player pressed into the corner (%i, %i)", (x, y) => {
+  const state = createSimulation(config, 1);
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  const keys = { north: y < 0, south: y > 0, east: x > 0, west: x < 0 };
+  for (let index = 0; index < 240; index++) advanceSimulation(state, step, keys);
+  state.debugSettings = { ...state.debugSettings, godMode: false };
+  const hits = new Set<number>();
+  for (let index = 0; index < 180; index++) {
+    state.player.healthHp = 700;
+    advanceSimulation(state, step, keys);
+    for (const shard of state.shards)
+      if (shard.hasHitPlayer && shard.projectileId.startsWith("umi-cage")) hits.add(shard.id);
+  }
+  expect(hits.size).toBeGreaterThanOrEqual(5);
+});
+
+test("a mine starts at world angle 0 and spins counter-clockwise at 60 deg/s while its path keeps its heading", () => {
+  const state = createSimulation(config, 11);
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  run(state, 180);
+  const marker = state.shards.find((shard) => shard.projectileId === "umi-marker-8" && Math.abs(shard.velocityTilesPerSecond.y) > 0.1)!;
+  const heading = marker.orientationRadians;
+  run(state, 120);
+  expect(marker.projectileId).toBe("umi-mine");
+  expect(marker.orientationRadians).toBeCloseTo(0, 12);
+  const start = { ...marker.positionTiles };
+  run(state, 60);
+  expect(marker.orientationRadians).toBeCloseTo(-Math.PI / 3, 9);
+  expect(marker.positionTiles.x - start.x).toBeCloseTo(0.375 * Math.cos(heading), 9);
+  expect(marker.positionTiles.y - start.y).toBeCloseTo(0.375 * Math.sin(heading), 9);
+});
+
+test("re-entering a phase does not make the boss jump to another path", () => {
+  const state = createSimulation(config, 7);
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  run(state, 400);
+  const boss = state.enemies.find((enemy) => enemy.archetypeId === "umi-boss")!;
+  const before = { ...boss.positionTiles };
+  enterPhase(state, boss, archetypeOf(config, "umi-boss"), 0);
+  run(state, 1);
+  expect(Math.hypot(boss.positionTiles.x - before.x, boss.positionTiles.y - before.y)).toBeLessThan(0.05);
 });
 
 test("the opening and periodic foxfire rings hang for 0.5 s then run for 10 s", () => {

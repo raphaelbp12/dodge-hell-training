@@ -14,6 +14,7 @@ import {
   curvedShardOrientationAtAge,
   curvedShardPositionAtAge,
   resolveShardLifetime,
+  spinOrientationAtAge,
   stepDistanceAtAge,
 } from "../game/simulation/projectiles";
 import { assertSeed, nextSeed, unitFromSeed } from "../game/simulation/random";
@@ -127,7 +128,7 @@ export function poseAtAge(
       x: spawnTiles.x + Math.cos(bearingRadians) * travelledTiles,
       y: spawnTiles.y + Math.sin(bearingRadians) * travelledTiles,
     },
-    orientationRadians: bearingRadians,
+    orientationRadians: spinOrientationAtAge(motion, ageSeconds) ?? bearingRadians,
   };
 }
 

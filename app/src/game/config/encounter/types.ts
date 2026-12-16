@@ -18,7 +18,12 @@ export type ProjectileMotion =
       reversalAgeSeconds: number;
       lifetimeSeconds: number;
     }>
-  | Readonly<{ kind: "linear"; rangeTiles: number }>
+  | Readonly<{
+      kind: "linear";
+      rangeTiles: number;
+      /** Clockwise spin of the body from world angle 0; without it the body keeps its heading. */
+      spinDegreesPerSecond?: number;
+    }>
   | Readonly<{
       kind: "turning";
       rangeTiles: number;
@@ -72,10 +77,12 @@ export type ProjectileAppearanceSpec = Readonly<{
   /** Compound collision rectangles derived from the opaque pixel runs. */
   partsTiles: readonly (readonly Vector2[])[];
   source: string;
-  /** Clockwise rotation added to the drawn shard heading, degrees. */
+  /** Clockwise turn from the shard heading to the sprite and to the hitbox taken from it, degrees. */
   rotationOffsetDegrees?: number;
-  /** False keeps the sprite at a fixed upright rotation instead of turning with its heading; default true. */
+  /** False keeps the sprite upright on screen; only a harmless `staged` shot may use it. Default true. */
   rotatesWithHeading?: boolean;
+  /** Colours the drawn sprite is multiplied by in turn, from the shard's birth. Drawing only. */
+  tintCycle?: Readonly<{ secondsPerColor: number; colors: readonly string[] }>;
   bomb?: ProjectileBombSpec;
 }>;
 

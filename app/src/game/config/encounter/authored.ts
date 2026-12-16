@@ -36,6 +36,7 @@ import {
   scaleBody,
 } from "./build";
 import type { Vector2 } from "../../models";
+import { transformBodyParts, transformBodyVertices } from "../../simulation/geometry";
 
 /**
  * Maps an authored attack pattern to its runtime shape (K14/F5): identical
@@ -314,6 +315,7 @@ function appearanceFromAuthored(
     ...(authored.rotatesWithHeading === undefined
       ? {}
       : { rotatesWithHeading: authored.rotatesWithHeading }),
+    ...(authored.tintCycle === undefined ? {} : { tintCycle: authored.tintCycle }),
   });
 }
 
@@ -345,6 +347,13 @@ function projectileFromAuthored(authored: AuthoredProjectile): ProjectileSpec {
     throw new RangeError(`Unknown projectile appearance: ${authored.appearance}`);
   if (!appearance && !authored.body)
     throw new RangeError(`Projectile ${authored.id} has no body or appearance`);
+  if (
+    appearance?.rotatesWithHeading === false &&
+    !(authored.type === "bullet" && authored.motion.kind === "staged")
+  )
+    throw new RangeError(
+      `Projectile ${authored.id} can hit, so its sprite cannot ignore the heading its hitbox turns with`,
+    );
 
   let verticesTiles: readonly Vector2[];
   let collisionPartsTiles: readonly (readonly Vector2[])[];
@@ -363,6 +372,12 @@ function projectileFromAuthored(authored: AuthoredProjectile): ProjectileSpec {
         appearance.visualHeightTiles,
       );
       collisionPartsTiles = appearance.partsTiles;
+      // The sprite is drawn turned from the heading by this much, so its hitbox is too.
+      if (appearance.rotationOffsetDegrees !== undefined) {
+        const offsetRadians = degreesToRadians(appearance.rotationOffsetDegrees);
+        verticesTiles = transformBodyVertices(verticesTiles, { x: 0, y: 0 }, offsetRadians);
+        collisionPartsTiles = transformBodyParts(collisionPartsTiles, { x: 0, y: 0 }, offsetRadians);
+      }
     }
   } else {
     const outline = loadOutline(authored.body!.shape);

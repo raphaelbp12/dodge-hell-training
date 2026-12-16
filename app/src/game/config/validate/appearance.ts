@@ -1,6 +1,7 @@
 import {
   finiteNumber,
   frozenList,
+  optionalField,
   positiveNumber,
   record,
   reject,
@@ -29,10 +30,12 @@ export type AuthoredAppearance = Readonly<{
   sourceUpscale: number;
   /** Native sprite pixels per tile: the catalogue's value unless the appearance authors its own. */
   pixelsPerTile: number;
-  /** Clockwise rotation added to the shard heading when drawn, degrees. */
+  /** Clockwise turn from the shard heading to the sprite and to the hitbox taken from it, degrees. */
   rotationOffsetDegrees?: number;
-  /** False keeps the sprite upright instead of turning with its heading; default true. */
+  /** False keeps the sprite upright on screen; only a harmless `staged` shot may use it. Default true. */
   rotatesWithHeading?: boolean;
+  /** Colours the drawn sprite is multiplied by in turn, from the shard's birth. Drawing only. */
+  tintCycle?: Readonly<{ secondsPerColor: number; colors: readonly string[] }>;
 }>;
 
 export type AuthoredAppearances = Readonly<{
@@ -65,6 +68,15 @@ function colour(value: unknown, path: string): string {
   if (!/^#[0-9a-fA-F]{6}$/.test(colourText))
     reject(path, "must be a #rrggbb colour");
   return colourText;
+}
+
+function validateTintCycle(value: unknown, path: string): NonNullable<AuthoredAppearance["tintCycle"]> {
+  const cycle = record(value, path);
+  const reason = "must be a nonempty array of colours";
+  return Object.freeze({
+    secondsPerColor: positiveNumber(cycle.secondsPerColor, `${path}.secondsPerColor`),
+    colors: frozenList(cycle.colors, `${path}.colors`, reason, reason, colour),
+  });
 }
 
 function validateAppearanceTemplate(
@@ -203,6 +215,7 @@ export function validateAppearances(value: unknown): AuthoredAppearances {
           ...(appearance.rotatesWithHeading === undefined
             ? {}
             : { rotatesWithHeading: appearance.rotatesWithHeading }),
+          ...optionalField(appearance, "tintCycle", path, validateTintCycle),
         };
         if (template.kind === "pixels") {
           for (const [rowIndex, row] of template.rows.entries()) {

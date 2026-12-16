@@ -1,5 +1,6 @@
 import type { ProjectileAppearanceSpec } from "../game/config/encounter";
 import { appearanceRgbaPixels } from "../game/phaser/appearance-pixels";
+import { shardSpriteRotation } from "../game/phaser/shard-sprite";
 import { squareCornersTiles } from "../game/models";
 import type { PreviewFrame } from "./previewModel";
 import {
@@ -180,7 +181,7 @@ export function drawPreviewFrame(
     } else {
       context.save();
       context.translate(centre.x, centre.y);
-      context.rotate(projectile.orientationRadians);
+      context.rotate(shardSpriteRotation(appearance, projectile.orientationRadians, 0));
       context.drawImage(spriteOf(appearance), -width / 2, -height / 2, width, height);
       context.restore();
     }

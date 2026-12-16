@@ -20,3 +20,15 @@ export function shardSpriteRotation(
     ((appearance.rotationOffsetDegrees ?? 0) * Math.PI) / 180;
   return uprightOrientation(cameraRotation, heading) + offsetRadians;
 }
+
+/** The colour a shard's sprite is multiplied by at `ageSeconds`; white, which changes nothing, without a `tintCycle`. */
+export function shardSpriteTint(
+  appearance: Pick<ProjectileAppearanceSpec, "tintCycle">,
+  ageSeconds: number,
+): number {
+  const { tintCycle } = appearance;
+  if (tintCycle === undefined) return 0xffffff;
+  const { colors, secondsPerColor } = tintCycle;
+  const color = colors[Math.floor(ageSeconds / secondsPerColor) % colors.length]!;
+  return Number.parseInt(color.slice(1), 16);
+}
