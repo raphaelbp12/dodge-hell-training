@@ -274,6 +274,14 @@ export type MovementSpec =
       orbitDegreesPerSecond: number;
       direction: "cw" | "ccw";
       orbitRadiusTiles: number;
+      /** Waits this long at its spawn position before the drift; absent means it drifts at once. */
+      holdSeconds?: number;
+    }>
+  | Readonly<{
+      kind: "waypoint-loop";
+      speedTilesPerSecond: number;
+      /** Corners of a closed path, relative to the spawn position, which is its first and last corner. */
+      offsetsTiles: readonly Vector2[];
     }>;
 
 export type Progression = Readonly<{ kind: "none" }>;

@@ -84,6 +84,11 @@ describe("probabilistic attack bound", () => {
     expect(attackShardBound(config, volley)).toBe(4 * SLOWEST);
   });
 
+  test("counts the largest random set of origins", () => {
+    const randomSets = [{ weight: 1, indices: [0] }, { weight: 1, indices: [0, 1, 2] }, { weight: 1, indices: [1, 2] }];
+    expect(attackShardBound(config, attack({ ...choices, volleyOrigins: { randomSets } }))).toBe(3 * SLOWEST);
+  });
+
   test("a shorter attempt interval raises the bound", () => {
     const quick = attack(choices, { attemptEverySeconds: 0.2, shotDelaySeconds: 0.1 });
     expect(attackShardBound(config, quick)).toBe(Math.ceil(18 / 0.2) + 1);
@@ -101,13 +106,14 @@ describe("existing encounter bounds", () => {
     // Plan V59 DC-V59-27: the three Eclipse archetypes and six projectiles join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
     // Kitsune Umi: its three archetypes and seventeen projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // The 2026-12-16 hitbox cut: Kitsune Umi's 15.5-tile cage ring joins the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
-    loom: [91210, 5290180],
-    miasma: [237168, 13755744],
-    patience: [552960, 32071680],
-    "killer-bee-queen": [24870, 1442460],
-    celestial: [159168, 9231744],
-    orrery: [196990, 11425420],
-    "kitsune-umi": [8792, 509936],
+    // Umi's Procession and Finale: their twelve projectiles and two phases join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
+    loom: [91690, 5318020],
+    miasma: [238416, 13828128],
+    patience: [555840, 32238720],
+    "killer-bee-queen": [25158, 1459164],
+    celestial: [160032, 9281856],
+    orrery: [198046, 11486668],
+    "kitsune-umi": [8840, 512720],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

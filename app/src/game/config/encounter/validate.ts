@@ -193,6 +193,7 @@ export function movementSpeedTilesPerSecond(movement: MovementSpec): number {
     case "move-to-point":
     case "wander":
     case "square-orbit":
+    case "waypoint-loop":
       return movement.speedTilesPerSecond;
     case "chase-return-cycle":
       return movement.chaseSpeedTilesPerSecond;
@@ -264,6 +265,12 @@ function validateMovementSpec(movement: MovementSpec): void {
     assertPositive(movement.orbitRadiusTiles, "orbitRadiusTiles");
     if (movement.direction !== "cw" && movement.direction !== "ccw")
       throw new RangeError('drift-rest-orbit-cycle direction must be "cw" or "ccw"');
+    if (movement.holdSeconds !== undefined) assertNonnegative(movement.holdSeconds, "holdSeconds");
+  } else if (movement.kind === "waypoint-loop") {
+    assertPositive(movement.speedTilesPerSecond, "speedTilesPerSecond");
+    for (const offset of movement.offsetsTiles) validatePoint(offset);
+    if (!movement.offsetsTiles.some((offset) => offset.x !== 0 || offset.y !== 0))
+      throw new RangeError("waypoint-loop offsetsTiles must leave the spawn position");
   } else if (movement.kind !== "stationary") {
     throw new RangeError(
       `Unknown movement kind: ${(movement as { kind: string }).kind}`,

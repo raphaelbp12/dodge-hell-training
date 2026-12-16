@@ -1,5 +1,5 @@
 {
-  "comment": "Umi Simulator Rage mode lantern (objLantern, room 1): unkillable, harmless, stationary at the fight centre because that room's instance creation code sets speed = 0. The survive zone it carries has radius 3 tiles; charge cap 4.5 s, lit above 3 s doubling the 60 s clock. It is a hidden zone anchor, not drawn as a second boss.",
+  "comment": "Umi Simulator lantern (objLantern): unkillable and harmless. The controller spawns it once per phase, starting in that phase. Procession (room 2): travels at 1.875 tiles/s on the room's centre line between 8 tiles north and 8 tiles south, north first. Rage (room 1): stationary at the fight centre because that room's instance creation code sets speed = 0. Finale (room 4): waits out the phase's 3 s pause (trainer-authored) at the fight centre, drifts 1.5 tiles/s in a random direction for 3 s, then circles the fight centre counter-clockwise at 24 deg/s and radius 4.5. The survive zone it carries has radius 3 tiles; charge cap 4.5 s, lit above 3 s doubling the survive clock. It is a hidden zone anchor, not drawn as a second boss.",
   "drawAs": "hidden",
   "spawnTiles": {
     "x": 0,
@@ -17,14 +17,59 @@
   "blocksPlayer": false,
   "phases": [
     {
-      "id": "sole",
+      "id": "phase-1-procession",
       "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
       "movement": {
+        "kind": "waypoint-loop",
+        "speedTilesPerSecond": 1.875,
+        "offsetsTiles": [
+          {
+            "x": 0,
+            "y": -7
+          },
+          {
+            "x": 0,
+            "y": 9
+          }
+        ]
+      },
+      "progression": null,
+      "attacks": []
+    },
+    {
+      "id": "phase-2-rage",
+      "enterAtHpFraction": 0.5,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
         "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": []
+    },
+    {
+      "id": "phase-3-finale",
+      "enterAtHpFraction": 0.25,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "drift-rest-orbit-cycle",
+        "holdSeconds": 3,
+        "driftSpeedTilesPerSecond": 1.5,
+        "driftSeconds": 3,
+        "restSeconds": 0,
+        "orbitSeconds": 15,
+        "orbitDegreesPerSecond": 24,
+        "direction": "ccw",
+        "orbitRadiusTiles": 4.5
       },
       "progression": null,
       "attacks": []
