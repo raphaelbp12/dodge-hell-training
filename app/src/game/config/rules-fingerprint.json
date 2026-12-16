@@ -27,6 +27,10 @@
     "rulesVersion": "patience-paladin-v3",
     "sha256": "a46046493bdabefca66ffa155c171b80bfdd6ea9b0094ba1ff0f950db5b2ea94"
   },
+  "kitsune-umi": {
+    "rulesVersion": "kitsune-umi-rage-paladin-v1",
+    "sha256": "2c1277b52d11d95038847d67577ea19f2fe8b4eb4004ac13118a7a9b318653a6"
+  },
   "orrery": {
     "rulesVersion": "orrery-paladin-v2",
     "sha256": "01823a3f9f2dce9d66535270164fb87280aa3b75b3befda108e81ec5183a7609"

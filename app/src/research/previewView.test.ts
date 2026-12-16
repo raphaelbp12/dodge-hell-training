@@ -23,12 +23,6 @@ const OCTAGON: ArenaShape = {
   flatHalfWidthTiles: 12,
   cornerSumTiles: 16,
 };
-const RECTANGLE: ArenaShape = {
-  kind: "rectangle",
-  centerTiles: { x: 10, y: 20 },
-  halfWidthTiles: 14,
-  halfHeightTiles: 6,
-};
 const CANVAS = 480;
 
 describe("arenaBoundsTiles", () => {
@@ -37,13 +31,9 @@ describe("arenaBoundsTiles", () => {
     expect(arenaBoundsTiles(OCTAGON)).toEqual({ minX: -12, maxX: 12, minY: -12, maxY: 12 });
   });
 
-  test("rectangle bounds use its own width and height half-extents", () => {
-    expect(arenaBoundsTiles(RECTANGLE)).toEqual({
-      minX: -4,
-      maxX: 24,
-      minY: 14,
-      maxY: 26,
-    });
+  test("a rectangle's bounds keep its own width and height", () => {
+    const shape: ArenaShape = { kind: "rectangle", centerTiles: { x: 1, y: -2 }, halfWidthTiles: 10, halfHeightTiles: 11 };
+    expect(arenaBoundsTiles(shape)).toEqual({ minX: -9, maxX: 11, minY: -13, maxY: 9 });
   });
 });
 

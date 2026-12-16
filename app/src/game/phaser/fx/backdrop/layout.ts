@@ -109,11 +109,7 @@ export function distanceOutsideArena(shape: ArenaShape, x: number, y: number): n
   const dy = Math.abs(y - shape.centerTiles.y);
   if (shape.kind === "circle") return Math.max(0, Math.hypot(dx, dy) - shape.radiusTiles);
   if (shape.kind === "square") return Math.hypot(Math.max(0, dx - shape.halfWidthTiles), Math.max(0, dy - shape.halfWidthTiles));
-  if (shape.kind === "rectangle")
-    return Math.hypot(
-      Math.max(0, dx - shape.halfWidthTiles),
-      Math.max(0, dy - shape.halfHeightTiles),
-    );
+  if (shape.kind === "rectangle") return Math.hypot(Math.max(0, dx - shape.halfWidthTiles), Math.max(0, dy - shape.halfHeightTiles));
   const flat = shape.flatHalfWidthTiles;
   const cut = shape.cornerSumTiles - flat;
   if (dx <= flat && dy <= flat && dx + dy <= shape.cornerSumTiles) return 0;

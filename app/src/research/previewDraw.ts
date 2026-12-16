@@ -1,6 +1,7 @@
 import type { ProjectileAppearanceSpec } from "../game/config/encounter";
 import { appearanceRgbaPixels } from "../game/phaser/appearance-pixels";
-import { rectangleCornersTiles, squareCornersTiles } from "../game/models";
+import { shardSpriteRotation } from "../game/phaser/shard-sprite";
+import { squareCornersTiles } from "../game/models";
 import type { PreviewFrame } from "./previewModel";
 import {
   octagonOutlineVertices,
@@ -107,9 +108,13 @@ function drawArena(
     (arena.kind === "square"
       ? squareCornersTiles(arena)
       : arena.kind === "rectangle"
-        ? rectangleCornersTiles(arena)
-        : octagonOutlineVertices(arena)
-    ).forEach((vertex, index) => {
+        ? [
+            { x: arena.centerTiles.x - arena.halfWidthTiles, y: arena.centerTiles.y - arena.halfHeightTiles },
+            { x: arena.centerTiles.x + arena.halfWidthTiles, y: arena.centerTiles.y - arena.halfHeightTiles },
+            { x: arena.centerTiles.x + arena.halfWidthTiles, y: arena.centerTiles.y + arena.halfHeightTiles },
+            { x: arena.centerTiles.x - arena.halfWidthTiles, y: arena.centerTiles.y + arena.halfHeightTiles },
+          ]
+        : octagonOutlineVertices(arena)).forEach((vertex, index) => {
       const point = tileToCanvas(vertex, view, arena, canvasPixels);
       if (index === 0) context.moveTo(point.x, point.y);
       else context.lineTo(point.x, point.y);
@@ -176,7 +181,7 @@ export function drawPreviewFrame(
     } else {
       context.save();
       context.translate(centre.x, centre.y);
-      context.rotate(projectile.orientationRadians);
+      context.rotate(shardSpriteRotation(appearance, projectile.orientationRadians, 0));
       context.drawImage(spriteOf(appearance), -width / 2, -height / 2, width, height);
       context.restore();
     }

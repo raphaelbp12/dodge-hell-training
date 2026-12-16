@@ -109,21 +109,6 @@ export function squareCornersTiles(
   ];
 }
 
-/** The four corners of a rectangular arena in drawing order (top-left, top-right, bottom-right, bottom-left), in tiles. */
-export function rectangleCornersTiles(
-  rectangle: Extract<ArenaShape, { kind: "rectangle" }>,
-): readonly Vector2[] {
-  const { x, y } = rectangle.centerTiles;
-  const halfWidth = rectangle.halfWidthTiles;
-  const halfHeight = rectangle.halfHeightTiles;
-  return [
-    { x: x - halfWidth, y: y - halfHeight },
-    { x: x + halfWidth, y: y - halfHeight },
-    { x: x + halfWidth, y: y + halfHeight },
-    { x: x - halfWidth, y: y + halfHeight },
-  ];
-}
-
 /** Everything an arena does not list is safe floor (W06). */
 export type TerrainRegion =
   | Readonly<{ shape: "diamond"; halfDiagonalTiles: number }>
@@ -222,6 +207,9 @@ export type AttackClockState = {
   rotationPhaseAtEpoch: number;
   ringPhaseRadians: number;
   volleysFired: number;
+  /** Cached random volley-origin indices for the burst group that most recently drew them. */
+  volleyOriginGroupIndex?: number;
+  volleyOriginIndices?: readonly number[];
   /**
    * Plan V23 Q03: only on a marked attack. Its volleys count from the
    * segment's entry, and every volley up to `throughOffsetSeconds` has fired.
@@ -257,6 +245,8 @@ export type EnemyState = {
   wanderTargetTiles: Vector2 | null;
   /** Only meaningful for the wander kind. */
   wanderRetargetAtSeconds: number;
+  /** Drawn once in a `drift-rest-orbit-cycle` enemy's life, since its path counts from its spawn: the bearing of its opening drift. */
+  movementDriftBearingRadians?: number;
   /** `null` for an archetype with no `health` block, e.g. the Crystal Worm. */
   healthHp: number | null;
   maxHealthHp: number | null;

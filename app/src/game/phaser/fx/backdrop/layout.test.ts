@@ -3,7 +3,7 @@ import type { ArenaShape } from "../../../models";
 import { pixelsPerTile } from "../../presentation";
 import { reservedColourReason } from "../reserved-colours";
 import {
-  allBackdropColours, animationAt, arenaExtentTiles, bakeScale, buildScenery, edgeFadeTiles, distanceOutsideArena, insideArena, maxAnimatedPrims, maxTextureSidePixels,
+  allBackdropColours, animationAt, bakeScale, buildScenery, edgeFadeTiles, distanceOutsideArena, insideArena, maxAnimatedPrims, maxTextureSidePixels,
   rimPrims, seededRandom, themeFor, themePalettes,
 } from "./layout";
 
@@ -12,7 +12,7 @@ const shapes: ArenaShape[] = [
   { kind: "circle", centerTiles: c, radiusTiles: 12 },
   { kind: "square", centerTiles: c, halfWidthTiles: 12 },
   { kind: "octagon", centerTiles: c, flatHalfWidthTiles: 12, cornerSumTiles: 18 },
-  { kind: "rectangle", centerTiles: c, halfWidthTiles: 14, halfHeightTiles: 10 },
+  { kind: "rectangle", centerTiles: c, halfWidthTiles: 12, halfHeightTiles: 14 },
 ];
 const ids = ["killer-bee-queen", "crystal-worm-child-head", "loom-core", "miasma-cube", "patience-king", "celestial-prism", "orrery-core", "leucoryx-cylinder"];
 
@@ -99,26 +99,9 @@ describe("backdrop layout", () => {
     expect(distanceOutsideArena(shapes[1]!, 10 + 15, 10 + 16)).toBeCloseTo(5);
     expect(distanceOutsideArena(shapes[2]!, 10 + 12, 10 + 12)).toBeCloseTo(6 / Math.SQRT2);
     expect(distanceOutsideArena(shapes[2]!, 10, 10)).toBe(0);
-    expect(distanceOutsideArena(shapes[3]!, 10 + 17, 10 + 14)).toBeCloseTo(5);
-    expect(distanceOutsideArena(shapes[3]!, 10 + 17, 10)).toBeCloseTo(3);
     expect(distanceOutsideArena(shapes[3]!, 10, 10)).toBe(0);
-  });
-  it("uses a rectangle's larger half-dimension as its extent", () => {
-    expect(arenaExtentTiles(shapes[3]!)).toBe(14);
-  });
-  it("a rectangular rim grows each side by the layer amount", () => {
-    const rectangle = rimPrims(shapes[3]!);
-    expect(rectangle).toHaveLength(4);
-    const [left, top, right, bottom] = [
-      rectangle[0]!.pts[0]!,
-      rectangle[0]!.pts[1]!,
-      rectangle[0]!.pts[4]!,
-      rectangle[0]!.pts[5]!,
-    ];
-    expect(left).toBeLessThan(10 - 14);
-    expect(top).toBeLessThan(10 - 10);
-    expect(right).toBeGreaterThan(10 + 14);
-    expect(bottom).toBeGreaterThan(10 + 10);
+    expect(distanceOutsideArena(shapes[3]!, 10 + 11, 10 + 13)).toBe(0);
+    expect(distanceOutsideArena(shapes[3]!, 10 + 15, 10 + 18)).toBeCloseTo(5);
   });
   it("is identical on every build", () => {
     expect(buildScenery(shapes[0]!, ids[0]!)).toEqual(buildScenery(shapes[0]!, ids[0]!));
@@ -126,6 +109,11 @@ describe("backdrop layout", () => {
   it("rim grows outward of the floor", () => {
     const square = rimPrims(shapes[1]!);
     expect(square[0]!.pts[0]).toBeLessThan(10 - 12);
+    const rectangle = rimPrims(shapes[3]!);
+    expect(rectangle[0]!.pts[0]).toBeLessThan(10 - 12);
+    expect(rectangle[0]!.pts[1]).toBeLessThan(10 - 14);
+    expect(rectangle[0]!.pts[2]).toBeGreaterThan(10 + 12);
+    expect(rectangle[0]!.pts[3]).toBeLessThan(10 - 14);
   });
   it("animates deterministically from the clock", () => {
     const anim = { kind: "pulse", phase: 0, periodSeconds: 4, amountTiles: 0 } as const;

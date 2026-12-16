@@ -21,9 +21,9 @@ const shape = {
 } as const;
 
 describe("appearanceOptions", () => {
-  test("lists exactly the forty-two catalog appearances in catalog order", () => {
+  test("lists exactly the forty-eight catalog appearances in catalog order", () => {
     const options = appearanceOptions();
-    expect(options).toHaveLength(42);
+    expect(options).toHaveLength(48);
     expect(options.map((option) => option.id)).toEqual([
       "red-stinger-small",
       "red-stinger-large",
@@ -65,6 +65,12 @@ describe("appearanceOptions", () => {
       "orrery-spark",
       "orrery-comet",
       "orrery-meteor",
+      "umi-foxfire",
+      "umi-cage",
+      "umi-marker",
+      "umi-mine",
+      "umi-fourway",
+      "umi-curse",
       "leucoryx-tank",
       "leucoryx-gun-bullet",
     ]);
@@ -79,7 +85,7 @@ describe("appearanceOptions", () => {
       "blue-bomb",
       "miasma-yellow-aoe",
     ]);
-    expect(options.filter((option) => !option.isBomb)).toHaveLength(38);
+    expect(options.filter((option) => !option.isBomb)).toHaveLength(44);
   });
 });
 

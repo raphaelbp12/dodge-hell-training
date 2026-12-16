@@ -1,24 +1,79 @@
 import { Matrix } from "@flatten-js/core";
 import { squareAsOctagon } from "../models";
 import type { Arena, ArenaShape, CircularArena, Vector2 } from "../models";
-import {
-  assertFiniteVector,
-  coordinateTolerance,
-  numericalRoundoffBudget,
-  offsetBetween,
-  originTiles,
-  validatedAxes,
-} from "./geometry-primitives";
-import {
-  assertRectangle,
-  constrainBodyToRectangle,
-  convexBodyFitsRectangle,
-} from "./rectangle-geometry";
-
-export { offsetBetween } from "./geometry-primitives";
-export { convexBodyFitsRectangle } from "./rectangle-geometry";
+import { constrainBodyToRectangle, convexBodyFitsRectangle, rectangleInradiusTiles } from "./rectangle-arena";
 
 type OctagonArena = Extract<ArenaShape, { kind: "octagon" }>;
+
+const minimumBodyVertexCount = 3;
+const maximumBodyVertexCount = 8;
+const numericalRoundoffBudget = 64 * Number.EPSILON;
+const originTiles = { x: 0, y: 0 };
+
+function assertFiniteVector(vector: Vector2): void {
+  if (!Number.isFinite(vector.x) || !Number.isFinite(vector.y)) {
+    throw new RangeError(
+      "Geometry coordinates and displacements must be finite",
+    );
+  }
+}
+
+function coordinateTolerance(verticesTiles: readonly Vector2[]): number {
+  return (
+    numericalRoundoffBudget *
+    Math.max(
+      ...verticesTiles.map((vertex) =>
+        Math.max(Math.abs(vertex.x), Math.abs(vertex.y)),
+      ),
+    )
+  );
+}
+
+function validatedAxes(verticesTiles: readonly Vector2[]): Vector2[] {
+  if (
+    verticesTiles.length < minimumBodyVertexCount ||
+    verticesTiles.length > maximumBodyVertexCount
+  ) {
+    throw new RangeError("Convex bodies require 3 to 8 ordered vertices");
+  }
+  verticesTiles.forEach(assertFiniteVector);
+  const toleranceTiles = coordinateTolerance(verticesTiles);
+  let winding = 0;
+  return verticesTiles.map((start, index) => {
+    const endIndex = (index + 1) % verticesTiles.length;
+    const end = verticesTiles[endIndex];
+    const horizontal = end.x - start.x;
+    const vertical = end.y - start.y;
+    const lengthTiles = Math.hypot(horizontal, vertical);
+    if (!Number.isFinite(lengthTiles) || lengthTiles <= toleranceTiles) {
+      throw new RangeError(
+        "Convex bodies require distinct, representable edges",
+      );
+    }
+    const axis = { x: -vertical / lengthTiles, y: horizontal / lengthTiles };
+    verticesTiles.forEach((vertex, vertexIndex) => {
+      if (vertexIndex === index || vertexIndex === endIndex) return;
+      const distanceTiles =
+        (vertex.x - start.x) * axis.x + (vertex.y - start.y) * axis.y;
+      if (
+        !Number.isFinite(distanceTiles) ||
+        Math.abs(distanceTiles) <= toleranceTiles
+      ) {
+        throw new RangeError(
+          "Convex bodies must have nondegenerate, noncollinear corners",
+        );
+      }
+      const side = Math.sign(distanceTiles);
+      if (winding !== 0 && side !== winding) {
+        throw new RangeError(
+          "Body vertices must form an ordered convex boundary",
+        );
+      }
+      winding = side;
+    });
+    return axis;
+  });
+}
 
 export function transformBodyVertices(
   localVerticesTiles: readonly Vector2[],
@@ -332,11 +387,8 @@ export function arenaInradiusTiles(shape: ArenaShape): number {
     assertCircle(shape);
     return shape.radiusTiles;
   }
-  if (shape.kind === "rectangle") {
-    assertRectangle(shape);
-    return Math.min(shape.halfWidthTiles, shape.halfHeightTiles);
-  }
   if (shape.kind === "square") return arenaInradiusTiles(squareAsOctagon(shape));
+  if (shape.kind === "rectangle") return rectangleInradiusTiles(shape);
   assertOctagon(shape);
   return Math.min(
     ...octagonHalfPlanes(shape).map((plane) => plane.offsetTiles),
@@ -377,15 +429,14 @@ export function convexBodyFitsOctagon(
   });
 }
 
-/** Dispatches containment on `shape.kind`; the only place outside the two
- * shape-specific fit checks that needs to know both kinds exist. */
+/** Dispatches containment on `shape.kind`; the only place outside the
+ * shape-specific fit checks that needs to know every kind exists. */
 export function convexBodyFitsArenaShape(
   worldVerticesTiles: readonly Vector2[],
   shape: ArenaShape,
 ): boolean {
   if (shape.kind === "circle") return convexBodyFitsCircle(worldVerticesTiles, shape);
-  if (shape.kind === "rectangle")
-    return convexBodyFitsRectangle(worldVerticesTiles, shape);
+  if (shape.kind === "rectangle") { validatedAxes(worldVerticesTiles); return convexBodyFitsRectangle(worldVerticesTiles, shape); }
   return convexBodyFitsOctagon(
     worldVerticesTiles,
     shape.kind === "square" ? squareAsOctagon(shape) : shape,
@@ -660,6 +711,11 @@ export function distanceBetween(a: Vector2, b: Vector2): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
 }
 
+/** The vector from `from` to `to`. */
+export function offsetBetween(from: Vector2, to: Vector2): Vector2 {
+  return { x: to.x - from.x, y: to.y - from.y };
+}
+
 /** A point at `radiusTiles` from `center`, at `bearingRadians` (shared by spawn placement). */
 export function pointOnRing(
   center: Vector2,
@@ -704,23 +760,15 @@ export function constrainBodyToArena(
 ): Vector2 {
   assertFiniteVector(candidatePositionTiles);
   if (arena.shape.kind === "circle")
-    return constrainBodyToCircle(
-      orientedLocalVerticesTiles,
-      candidatePositionTiles,
-      arena.shape,
-    );
-  if (arena.shape.kind === "rectangle")
-    return constrainBodyToRectangle(
-      orientedLocalVerticesTiles,
-      candidatePositionTiles,
-      arena.shape,
-    );
+    return constrainBodyToCircle(orientedLocalVerticesTiles, candidatePositionTiles, arena.shape);
+  if (arena.shape.kind === "rectangle") {
+    validatedAxes(orientedLocalVerticesTiles);
+    return constrainBodyToRectangle(orientedLocalVerticesTiles, candidatePositionTiles, arena.shape);
+  }
   return constrainBodyToOctagon(
     orientedLocalVerticesTiles,
     candidatePositionTiles,
-    arena.shape.kind === "square"
-      ? squareAsOctagon(arena.shape)
-      : arena.shape,
+    arena.shape.kind === "square" ? squareAsOctagon(arena.shape) : arena.shape,
   );
 }
 

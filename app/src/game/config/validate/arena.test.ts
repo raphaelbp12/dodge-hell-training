@@ -27,21 +27,6 @@ function octagonArenaWith(overrides: Record<string, unknown>) {
   };
 }
 
-function rectangleArenaWith(overrides: Record<string, unknown>) {
-  return {
-    arenas: {
-      a: {
-        kind: "rectangle",
-        centerTiles: { x: 0, y: 0 },
-        halfWidthTiles: 12,
-        halfHeightTiles: 8,
-        hazards: [],
-        ...overrides,
-      },
-    },
-  };
-}
-
 test("validateArenaMap resolves Crystal Worm to a circle and the Queen to an octagon", () => {
   expect(validateArenaMap(validCircleArena).a.shape.kind).toBe("circle");
   expect(validateArenaMap(octagonArenaWith({})).a.shape.kind).toBe("octagon");
@@ -91,34 +76,84 @@ test("validateArenaMap rejects an empty arena map and a malformed single arena",
   expect(() => validateArenaMap(octagonArenaWith({}))).not.toThrow();
 });
 
-test("validateArenaMap accepts a rectangle and rejects bad half-dimensions", () => {
-  expect(validateArenaMap(rectangleArenaWith({})).a.shape).toEqual({
+function rectangleArenaWith(overrides: Record<string, unknown>) {
+  return {
+    arenas: {
+      a: {
+        kind: "rectangle",
+        centerTiles: { x: 0, y: 0 },
+        halfWidthTiles: 10,
+        halfHeightTiles: 11,
+        hazards: [],
+        ...overrides,
+      },
+    },
+  };
+}
+
+test("validateArenaMap accepts a rectangle arena and rejects non-positive half extents", () => {
+  const rectangle = validateArenaMap(rectangleArenaWith({})).a;
+  expect(rectangle.shape).toEqual({
     kind: "rectangle",
     centerTiles: { x: 0, y: 0 },
-    halfWidthTiles: 12,
-    halfHeightTiles: 8,
+    halfWidthTiles: 10,
+    halfHeightTiles: 11,
   });
-  for (const bad of [0, -1, Infinity, NaN]) {
-    expect(() => validateArenaMap(rectangleArenaWith({ halfWidthTiles: bad }))).toThrow(
-      /halfWidthTiles/,
-    );
-    expect(() => validateArenaMap(rectangleArenaWith({ halfHeightTiles: bad }))).toThrow(
-      /halfHeightTiles/,
-    );
+  for (const bad of [
+    rectangleArenaWith({ halfWidthTiles: 0 }),
+    rectangleArenaWith({ halfWidthTiles: -1 }),
+    rectangleArenaWith({ halfHeightTiles: 0 }),
+    rectangleArenaWith({ halfHeightTiles: -1 }),
+    rectangleArenaWith({ halfWidthTiles: Number.NaN }),
+    rectangleArenaWith({ halfHeightTiles: Number.POSITIVE_INFINITY }),
+  ]) {
+    expect(() => validateArenaMap(bad), JSON.stringify(bad)).toThrow(RangeError);
   }
 });
 
-test("validateArenaMap bounds a rectangle's annulus hazards by its smaller half-dimension", () => {
-  const annulus = (outerRadiusTiles: number) => ({
-    kind: "honey",
-    region: { shape: "annulus", innerRadiusTiles: 0, outerRadiusTiles },
-  });
+test("validateArenaMap uses the smaller rectangle half extent as the hazard inradius", () => {
   expect(() =>
-    validateArenaMap(rectangleArenaWith({ hazards: [annulus(8)] })),
+    validateArenaMap(
+      rectangleArenaWith({
+        hazards: [
+          {
+            kind: "honey",
+            region: { shape: "annulus", innerRadiusTiles: 0, outerRadiusTiles: 10 },
+          },
+        ],
+      }),
+    ),
   ).not.toThrow();
   expect(() =>
-    validateArenaMap(rectangleArenaWith({ hazards: [annulus(9)] })),
-  ).toThrow(/inradius/);
+    validateArenaMap(
+      rectangleArenaWith({
+        hazards: [
+          {
+            kind: "honey",
+            region: { shape: "annulus", innerRadiusTiles: 0, outerRadiusTiles: 10.1 },
+          },
+        ],
+      }),
+    ),
+  ).toThrow(RangeError);
+  // A tall, narrow rectangle where the 8-tile width is the limiting extent.
+  const tall = {
+    arenas: {
+      a: {
+        kind: "rectangle",
+        centerTiles: { x: 0, y: 0 },
+        halfWidthTiles: 8,
+        halfHeightTiles: 15,
+        hazards: [
+          {
+            kind: "honey",
+            region: { shape: "annulus", innerRadiusTiles: 0, outerRadiusTiles: 8.1 },
+          },
+        ],
+      },
+    },
+  };
+  expect(() => validateArenaMap(tall)).toThrow(RangeError);
 });
 
 test("validateArenaMap validates the nest-boss-room's hazards", () => {

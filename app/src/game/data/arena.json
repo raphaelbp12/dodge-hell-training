@@ -48,6 +48,13 @@
       "radiusTiles": 11.5,
       "hazards": []
     },
+    "umi-room": {
+      "kind": "rectangle",
+      "centerTiles": { "x": 0, "y": 0 },
+      "halfWidthTiles": 10,
+      "halfHeightTiles": 11,
+      "hazards": []
+    },
     "leucoryx-rectangle": {
       "kind": "rectangle",
       "centerTiles": { "x": 0, "y": 0 },

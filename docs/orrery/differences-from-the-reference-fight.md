@@ -4,7 +4,7 @@ Written 2026-12-15, with plan V59. This file is for the owner. It explains why O
 
 ## Why Orrery Is Different
 
-1. **No permission yet.** The reference fight belongs to its publisher. The fan game that was studied belongs to its author. Neither gave this project permission to reproduce the fight.
+1. **No permission yet.** The reference fight belongs to its publisher. The fan game that was studied belongs to its author. Neither had given this project permission to reproduce the fight when Orrery was built. **Update 2026-12-16:** the owner confirmed that permission was given. The Rage mode is now its own encounter, Kitsune Umi (see `docs/mechanics.md`); Orrery stays as it is.
 2. **The agent's limit.** The agent that planned and built Orrery builds generic mechanics and original encounters. It does not build a reproduction of a specific existing game's fight: its name, characters, art, layout or timings. The owner accepted this on 2026-12-15 and asked for an original, creative encounter instead (plan V59, DC-V59-1).
 3. **The sources do not support a fidelity claim.** `AGENTS.md` says: never invent ROTMG fidelity claims. The wiki gives numbers for each shot but no timings and no positions. The fan game is one fan's reconstruction with its own approximations. No footage of the real fight was studied.
 
@@ -34,7 +34,7 @@ The fan game's mode Finale and the wiki's account of the last phase are compared
 | Goal | Fan game: survive 60 s. | Survive 150 s on the survive clock, 90 s of Clockwork and 60 s of Eclipse, in its own normal fight and in no playlist (DC-V59-25, DC-V59-27). |
 | Zone radius | Fan game: 3 tiles from the lantern, centre to centre. | 2.5 tiles from the Lamp (`surviveZone.radiusTiles`). |
 | Charge | Fan game: rises one step per step inside, falls one per step outside, cap 4.5 s. Above 1.5 s the lantern shows a half-lit sprite; above 3 s the clock runs at double speed. | Same rise and fall. Cap 3 s, double speed from 2 s. No half-lit stage. |
-| Zone carrier | Fan game: the lantern travels a straight line across the arena at about 1.9 tiles/s and turns back at each end (a span of 16 tiles). | The Lamp orbits the centre at radius 4, 12 degrees per second, counter-clockwise (DC-V59-8). |
+| Zone carrier | Fan game: in Rage the lantern stands still at the centre (that room's own creation code sets its speed to 0). Its default, which Rage does not use, is a straight line at about 1.9 tiles/s that turns back at each end (a span of 16 tiles). | The Lamp orbits the centre at radius 4, 12 degrees per second, counter-clockwise (DC-V59-8). |
 
 Engine: the clock and zone are data only. A back-and-forth straight path is not among the movement kinds (`chase`, `stationary`, `orbit`, `wander`, `square-orbit`, `chase-return-cycle`), so it needs a new kind or an approval to approximate it. A half-lit stage is a drawing change in `app/src/game/phaser/survive-zone-ring.ts`.
 
@@ -185,7 +185,7 @@ Engine: a shot that slows to a stop cannot be authored. The `accelerating` kind 
 
 ## If Permission Arrives
 
-1. Write down the permission: who gave it, the date and what it covers. It becomes the first source of a new plan.
+1. Write down the permission: who gave it, the date and what it covers. It becomes the first source of a new plan. (The owner confirmed on 2026-12-16 that permission was given. Who gave it, when and what it covers are still to be written here by the owner.)
 2. Keep Orrery as it is. Build the reference fight as a new encounter with its own id and rules version, so Orrery's attempts and fingerprint stay comparable.
 3. Start a new plan with `/brainstorm`. It changes gameplay scope, so it needs recorded decisions.
 4. Settle the open points from footage with `/study-phase`: the cage's turn rate and cadence, the arena, the boss's path, every timing. Read the wiki through Claude in Chrome, as `AGENTS.md` requires.

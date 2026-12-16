@@ -167,9 +167,7 @@ export const MUTATION_SHARDS = {
       "src/game/simulation/bombs.ts",
       "src/game/simulation/terrain.ts",
       "src/game/simulation/float-tolerance.ts",
-      // Leucoryx rectangle arena support split out of geometry.ts to keep it under its line cap.
-      "src/game/simulation/geometry-primitives.ts",
-      "src/game/simulation/rectangle-geometry.ts",
+      "src/game/simulation/rectangle-arena.ts",
     ],
     break: 90,
   },

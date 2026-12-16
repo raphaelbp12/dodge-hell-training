@@ -34,6 +34,7 @@ export const decorColours = {
   nightBlue: 0x3f5a96,
   // Leucoryx counter (docs/leucoryx-encounter.md v7): authored steel colour placeholder.
   leucoryxSteel: 0x6f9aa8,
+  crimson: 0xa83232,
 } as const;
 
 export type DecorColour = (typeof decorColours)[keyof typeof decorColours];

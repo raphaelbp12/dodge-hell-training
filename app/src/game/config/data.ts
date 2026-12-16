@@ -42,6 +42,9 @@ import patienceShadeData from "../data/enemies/patience-shade.json";
 import patienceTurretData from "../data/enemies/patience-turret.json";
 import projectilesData from "../data/projectiles.json";
 import redKillerBeeData from "../data/enemies/red-killer-bee.json";
+import umiBossData from "../data/enemies/umi-boss.json";
+import umiControllerData from "../data/enemies/umi-controller.json";
+import umiLanternData from "../data/enemies/umi-lantern.json";
 import { reject } from "./validate/primitives";
 import smallWorkerBeeData from "../data/enemies/small-worker-bee.json";
 import { validateAppearances } from "./validate/appearance";
@@ -211,6 +214,9 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "leucoryx-gun": leucoryxGunData,
   "leucoryx-portal": leucoryxPortalData,
   "leucoryx-tank-column": leucoryxTankColumnData,
+  "umi-controller": umiControllerData,
+  "umi-boss": umiBossData,
+  "umi-lantern": umiLanternData,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(
