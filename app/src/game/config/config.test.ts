@@ -176,18 +176,19 @@ const BEVELED_BODY_1_25_TILES = [
   { x: -0.625, y: -0.375 },
 ];
 
-// The shipped player body is the symmetric 5 x 7 body core at 0.556 x 0.778
-// tiles, using the approved beveled octagon with no lateral arm bump.
-// Provenance: the post-V11 addendum in docs/player-body-source.md.
+// The shipped player body is the symmetric 5 x 7 body core, 0.556 tiles wide,
+// with its height cut to 60% (0.778 to 0.467 tiles, user decision 2026-12-16),
+// using the approved beveled octagon with no lateral arm bump.
+// Provenance: the addenda in docs/player-body-source.md.
 const SYMMETRIC_BODY_TILES = [
-  { x: -0.3 * 0.556, y: -0.5 * 0.778 },
-  { x: 0.3 * 0.556, y: -0.5 * 0.778 },
-  { x: 0.5 * 0.556, y: -0.3 * 0.778 },
-  { x: 0.5 * 0.556, y: 0.3 * 0.778 },
-  { x: 0.3 * 0.556, y: 0.5 * 0.778 },
-  { x: -0.3 * 0.556, y: 0.5 * 0.778 },
-  { x: -0.5 * 0.556, y: 0.3 * 0.778 },
-  { x: -0.5 * 0.556, y: -0.3 * 0.778 },
+  { x: -0.3 * 0.556, y: -0.5 * 0.467 },
+  { x: 0.3 * 0.556, y: -0.5 * 0.467 },
+  { x: 0.5 * 0.556, y: -0.3 * 0.467 },
+  { x: 0.5 * 0.556, y: 0.3 * 0.467 },
+  { x: 0.3 * 0.556, y: 0.5 * 0.467 },
+  { x: -0.3 * 0.556, y: 0.5 * 0.467 },
+  { x: -0.5 * 0.556, y: 0.3 * 0.467 },
+  { x: -0.5 * 0.556, y: -0.3 * 0.467 },
 ];
 const bodySize = (
   vertices: readonly { x: number; y: number }[],
@@ -205,18 +206,18 @@ const SHARD_BODY_TILES = [
   { x: 0.3625, y: -0.325 },
 ];
 
-test("the player body is the symmetric 5 x 7 body core", () => {
+test("the player body is the 5 x 7 body core at 60% of its height", () => {
   const authored = loadOutline("beveled-octagon");
   expect(ENCOUNTER_CONFIG.player.verticesTiles).toEqual(SYMMETRIC_BODY_TILES);
   expect(ENCOUNTER_CONFIG.player.verticesTiles).toEqual(
-    authored.map(({ x, y }) => ({ x: x * 0.556, y: y * 0.778 })),
+    authored.map(({ x, y }) => ({ x: x * 0.556, y: y * 0.467 })),
   );
   expect(bodyExtentTiles(ENCOUNTER_CONFIG.player.verticesTiles, "x")).toBeCloseTo(
     0.556,
     6,
   );
   expect(bodyExtentTiles(ENCOUNTER_CONFIG.player.verticesTiles, "y")).toBeCloseTo(
-    0.778,
+    0.467,
     6,
   );
   const originals = new Set(authored.map((vertex) => `${vertex.x}:${vertex.y}`));
@@ -227,7 +228,7 @@ test("the player body is the symmetric 5 x 7 body core", () => {
 });
 
 test("selected values are the normal scoring-eligible defaults", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v3");
+  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v4");
   expect(DEFAULT_DEBUG_SETTINGS).toMatchObject(SELECTED_DEBUG_VALUES);
   expect(DEFAULT_DEBUG_SETTINGS.matchPlayerToHead).toBe(true);
   expect(
@@ -237,8 +238,8 @@ test("selected values are the normal scoring-eligible defaults", () => {
     loadSelectedDebugValues(DEFAULT_DEBUG_SETTINGS),
   );
   // matchPlayerToHead sizes the debug player to the head (1.25 tiles) as a
-  // debug convenience; the shipped player is independently 0.556 x 0.778
-  // tiles (V11 follow-up), so the player field is expected to differ and is
+  // debug convenience; the shipped player is independently 0.556 x 0.467
+  // tiles (V11 follow-up, height cut 2026-12-16), so the player field is expected to differ and is
   // compared separately below.
   expect({
     ...selected,
@@ -542,7 +543,7 @@ test.each([-1, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
 );
 
 test("encodes approved tuning and independent reversal/lifetime values with explicit units", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v3");
+  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v4");
   expect(ENCOUNTER_CONFIG.rulesVersion).toBe(RULES_VERSION);
   expect(ENCOUNTER_CONFIG.arena).toEqual({
     shape: {
@@ -1022,7 +1023,7 @@ test("older Killer Bee Queen attempt records are retained but excluded from the 
 });
 
 test("an older Crystal Worm v7 attempt record is retained but excluded from the solo v1 best", () => {
-  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v3");
+  expect(RULES_VERSION).toBe("crystal-worm-child-solo-paladin-v4");
   const records = [
     {
       id: "old",
@@ -1664,7 +1665,7 @@ test("the Killer Bee Queen's phase 6 machinegun is lethal in the beam", () => {
   for (let tick = 0; tick < 600 && exposed.phase === "playing"; tick++)
     advanceSimulation(exposed, queenConfig.simulation.fixedStepSeconds, idle);
   expect(exposed.hitsTaken).toBeGreaterThan(0);
-  // The 0.556 x 0.778 player body (V11 follow-up) is narrower than the old
+  // The 0.556 x 0.467 player body (V11 follow-up, height cut 2026-12-16) is narrower than the old
   // 0.889 square, so it takes fewer beam hits; the beam is still
   // lethal-trending, just not past the halfway point.
   expect(exposed.player.healthHp).toBeLessThan(PALADIN_STATS.healthHp * 0.6);

@@ -941,6 +941,8 @@ Plan V40 (phases 122-125) added the mechanics the Loom encounter needs. Every va
 
 **Minion death fix (2026-12-13): `killer-bee-queen-nest-paladin-v24`.** A minion whose health the weapon brings to zero is removed from play on that step, after its `enemy-damaged` event (`killed: true`) is emitted. Before, it stayed in the enemy list at 0 HP and kept moving, firing, dealing contact damage and counting toward the minion caps. The primary enemy is unchanged: at zero HP it still clears the run or respawns. The Queen fight is the only shipped encounter with killable minions; no data value changed beyond the version. The owner approved the rule. **This breaks comparison with v23 results.**
 
+**Player height cut (2026-12-16): every encounter.** The shared player body is cut to 60% of its height, `0.556 x 0.778` to `0.556 x 0.467` tiles, still a centred beveled octagon ([the player body source record](player-body-source.md)). The Paladin is still drawn at `0.556 x 0.778` tiles, so the hitbox is the middle 60% of the drawn figure. Every encounter's rules version moves on: `crystal-worm-child-solo-paladin-v4`, `loom-paladin-v2`, `miasma-paladin-v3`, `patience-paladin-v4`, `celestial-paladin-v3`, `killer-bee-queen-nest-paladin-v25` and `orrery-paladin-v3`. Earlier results stay in history but are not compared with the new ones.
+
 ## The Miasma Encounter (Plan V45)
 
 Plan V45 (phases 134-136) added Miasma as a fourth encounter beside the Queen, the Worm and Loom, which stay unchanged. Every value comes from [the Miasma value sheet](miasma-encounter.md) (version 1). Timings are steps / 60 s and distances are 64 px = 1 tile, an approved assumption and not a measured claim. Angles use the application convention (0 east, 90 south, y south).

@@ -9,6 +9,13 @@ type ChangelogEntry = Readonly<{
 
 const ENTRIES: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-16",
+    label: "16 Dec 2026",
+    items: [
+      "The player's hitbox is now 40% shorter, in every encounter; the Paladin looks the same. Earlier bests stay in your history but are kept apart from new runs.",
+    ],
+  },
+  {
     date: "2026-12-14",
     label: "14 Dec 2026",
     items: [

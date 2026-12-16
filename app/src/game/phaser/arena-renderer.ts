@@ -18,7 +18,7 @@ import {
   destroyAppearanceTextures,
   type AppearanceTextureKeys,
 } from "./projectile-textures";
-import { pixelsPerTile, presentation } from "./presentation";
+import { PLAYER_DRAWN_VERTICES_TILES, pixelsPerTile, presentation } from "./presentation";
 import { tilesToPixelPoints } from "./tile-pixels";
 import { Backdrop } from "./fx/backdrop";
 import { EntityDecor } from "./fx/entity-decor";
@@ -417,7 +417,7 @@ export class ArenaRenderer {
     }
     draw(
       this.bodies,
-      state.config.player.verticesTiles,
+      PLAYER_DRAWN_VERTICES_TILES,
       player.positionTiles,
       presentation.player,
     );

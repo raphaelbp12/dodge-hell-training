@@ -19,7 +19,9 @@ describe("botOptionsFor", () => {
       ...DEFAULT_BOT_OPTIONS,
       strategy: killerBeeQueenStrategy,
       ignoreZeroDamageHits: true,
+      crossHoneyRings: true,
       dealtWeight: 0.2,
+      maxExpansions: 400,
     });
     expect(botOptionsFor("celestial").horizonSteps).toBeGreaterThan(DEFAULT_BOT_OPTIONS.horizonSteps);
   });
