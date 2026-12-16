@@ -1,34 +1,34 @@
 {
   "celestial": {
-    "rulesVersion": "celestial-paladin-v2",
-    "sha256": "f097e32342f750a03e1c79d28e89b121f9509d93b6a5d9405e5344c50428e582"
+    "rulesVersion": "celestial-paladin-v3",
+    "sha256": "ecc4ffdcf3486684338f5b6052faa9ede33ef3c0dbcce4d0f579493141a9f3f0"
   },
   "crystal-worm": {
-    "rulesVersion": "crystal-worm-child-solo-paladin-v3",
-    "sha256": "e004394e9fcc88e8810a315ef39fb226f57cf842706c8ba2c33e886c36fc12d7"
+    "rulesVersion": "crystal-worm-child-solo-paladin-v4",
+    "sha256": "0e2b33062ab4cacdd5df3a198b617c722495282b96d31e4b17a05e3f6fcc3171"
   },
   "killer-bee-queen": {
-    "rulesVersion": "killer-bee-queen-nest-paladin-v24",
-    "sha256": "2b8dc40d8a438273bf9e7e961e0965f98036885b9dde53ed0cdef18ce64a66e2"
+    "rulesVersion": "killer-bee-queen-nest-paladin-v25",
+    "sha256": "ec60d75fb501c6ae43e1e84a55a1995af485840abe1d8dd55cd7a00c209253a2"
   },
   "loom": {
-    "rulesVersion": "loom-paladin-v1",
-    "sha256": "efcd0a21d20ff7fdc79ca368a7a4bfcbe1b54a5392fd0981d1e4a7685d6e157f"
+    "rulesVersion": "loom-paladin-v2",
+    "sha256": "6d26aeab91919c51c142f21dd610132ea58a547b440c3aaef2219ce685d5717c"
   },
   "miasma": {
-    "rulesVersion": "miasma-paladin-v2",
-    "sha256": "371962145c4e2a63e6d4f9d64db4438b599b3e19c5f540ce000689f900c9f692"
+    "rulesVersion": "miasma-paladin-v3",
+    "sha256": "9f89ed11e40d400a9805ef55b284cf0c26246d480d1f471e56416124c2483f83"
   },
   "patience": {
-    "rulesVersion": "patience-paladin-v3",
-    "sha256": "a46046493bdabefca66ffa155c171b80bfdd6ea9b0094ba1ff0f950db5b2ea94"
+    "rulesVersion": "patience-paladin-v4",
+    "sha256": "0fe2893c652708ef627ad77ceafb16bae78ebf25c4a72981cbabceb7380ccab4"
   },
   "kitsune-umi": {
-    "rulesVersion": "kitsune-umi-rage-paladin-v1",
-    "sha256": "2c1277b52d11d95038847d67577ea19f2fe8b4eb4004ac13118a7a9b318653a6"
+    "rulesVersion": "kitsune-umi-rage-paladin-v2",
+    "sha256": "ad1466332e1a9d57767cf3fc14365a959fcac55fdf7504aa8e7859de66716c9b"
   },
   "orrery": {
-    "rulesVersion": "orrery-paladin-v2",
-    "sha256": "01823a3f9f2dce9d66535270164fb87280aa3b75b3befda108e81ec5183a7609"
+    "rulesVersion": "orrery-paladin-v3",
+    "sha256": "768e1771e83645bc3a4964d0a05671a1b668c7e2d563b280053bc60578cb8a28"
   }
 }

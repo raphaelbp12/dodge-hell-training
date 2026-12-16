@@ -2,10 +2,11 @@ import { expect, test } from "vitest";
 import {
   archetypeFromAuthored,
   ENCOUNTER_CONFIGS,
+  scaleBody,
   type AttackSpec,
   type EncounterConfig,
 } from "../config/encounter";
-import { AUTHORED_MONSTER_FILES, validateArchetypes } from "../config/data";
+import { AUTHORED_MONSTER_FILES, loadOutline, validateArchetypes } from "../config/data";
 import preV23Queen from "./__fixtures__/killer-bee-queen.pre-v23.json";
 import { advanceSimulation, createSimulation, type SimulationState } from "./simulation";
 import { IDLE_INPUT as idle } from "./test-support";
@@ -70,8 +71,13 @@ function withPreV23Queen(shipped: EncounterConfig): EncounterConfig {
   )["killer-bee-queen"];
   return {
     ...shipped,
-    // The recorded values predate the 2026-11-19 player spawn as well.
-    player: { ...shipped.player, spawnTiles: { x: 0, y: 0 } },
+    // The recorded values predate the 2026-11-19 player spawn and the 2026-12-16
+    // player height cut (0.778 to 0.467 tiles) as well.
+    player: {
+      ...shipped.player,
+      spawnTiles: { x: 0, y: 0 },
+      verticesTiles: scaleBody(loadOutline("beveled-octagon"), 0.556, 0.778),
+    },
     // ... and plan V56 DC-V56-4 (blue bomb travel 0.6 s -> 1.6 s).
     projectiles: {
       ...shipped.projectiles,

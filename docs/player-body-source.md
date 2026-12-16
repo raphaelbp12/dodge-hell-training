@@ -93,6 +93,12 @@ The hull is convex: every consecutive triple has the same cross-product sign. It
 
 The user superseded the asymmetric 6 x 8 hull for the shipped body. The player now uses the **symmetric 5 x 7 body core** at `0.556 x 0.778` tiles with the approved `beveled-octagon` silhouette, removing the lateral sword-arm bump and shortening the height by one native pixel. The `paladin-body` shape is no longer authored; this record remains the evidence for the V11 attempt and the reason the body was later simplified. Both encounters take the follow-up comparison break: `crystal-worm-child-swarm-paladin-v7` and `killer-bee-queen-nest-paladin-v11`.
 
+## Height Cut To 60% - 2026-12-16
+
+The user decided to cut the shipped body's height to 60%: `0.778` to `0.467` tiles (`0.6 x 0.778 = 0.4668`, rounded to three decimals). The width stays `0.556` tiles, the shape stays the `beveled-octagon` and the body stays centred on the player's position. The body is shared by every encounter, so every encounter's `rulesVersion` was bumped: `crystal-worm-child-solo-paladin-v4`, `loom-paladin-v2`, `miasma-paladin-v3`, `patience-paladin-v4`, `celestial-paladin-v3`, `killer-bee-queen-nest-paladin-v25` and `orrery-paladin-v3`. The drawn Paladin keeps its old `0.556 x 0.778`-tile figure (`PLAYER_DRAWN_VERTICES_TILES` in `app/src/game/phaser/presentation.ts`), so what is drawn is larger than what is hit: the hitbox covers the middle 60% of the figure's height. The user chose this on 2026-12-16 ("we keep the sprite as it is"). It is an approved exception to the art rule that nothing sharp sits outside a hull: the shield's point now reaches below the hitbox.
+
+Context for the decision, not a source for the value: a decompiled ROTMG Flash client (`Projectile.as` `getHit`, `GameObject.as` `radius_ = 0.5`) tests a bullet's ground point against a 1 x 1-tile square centred on the character's feet, and draws bullets 0.5 tile above that point. The current Exalt client was not measured; the 60% figure is the user's estimate of how much of the character's height the real hitbox covers.
+
 ## What This Record Does Not Establish
 
 - The Paladin class image is a single front-facing frame. It is not an animation, a facing model or a client hitbox.

@@ -44,6 +44,7 @@ import {
 import { uprightPlacement } from "./camera-upright";
 import { ArenaRenderer } from "./arena-renderer";
 import {
+  PLAYER_DRAWN_VERTICES_TILES,
   pixelsPerTile,
   presentation,
   tilesToPixels,
@@ -657,7 +658,7 @@ class EncounterScene extends Phaser.Scene {
   }
 
   private addPlayerHitNumber(hit: AcceptedHit): void {
-    const vertices = this.state.config.player.verticesTiles;
+    const vertices = PLAYER_DRAWN_VERTICES_TILES;
     this.damageNumbers.add({
       capGroupId: PLAYER_CAP_GROUP,
       positionTiles: hit.positionTiles,
@@ -705,7 +706,7 @@ class EncounterScene extends Phaser.Scene {
       style: bar,
     };
     const anchor = tilesToPixels(player.positionTiles);
-    const bottom = hitboxBottomTiles(this.state.config.player.verticesTiles);
+    const bottom = hitboxBottomTiles(PLAYER_DRAWN_VERTICES_TILES);
     // The player's bar is hidden only while the debug immortal setting is on (D-31-16).
     this.drawHealthBar(
       this.healthBar,
