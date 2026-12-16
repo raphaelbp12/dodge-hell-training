@@ -24,7 +24,7 @@ const spawnsOf = (id: string) => (CUBE.phases[0].spawns ?? []).filter((s) => s.a
 
 test("identity, arena, player and capacity match sheet section 2", () => {
   const entry = encounterData.encounters.miasma;
-  expect(entry.rulesVersion).toBe("miasma-paladin-v2");
+  expect(entry.rulesVersion).toBe("miasma-paladin-v3");
   expect(entry.displayName).toBe("Miasma");
   expect(entry.primaryArchetype).toBe("miasma-cube");
   expect(entry.playerSpawnTiles).toEqual({ x: -10.5, y: 8.5 });
@@ -208,8 +208,8 @@ test("the bodies are the sheet's placeholders", () => {
 });
 
 test("the rules fingerprint gains miasma and keeps the other encounters' versions", () => {
-  expect(fingerprint.miasma.rulesVersion).toBe("miasma-paladin-v2");
-  expect(fingerprint.loom.rulesVersion).toBe("loom-paladin-v1");
+  expect(fingerprint.miasma.rulesVersion).toBe("miasma-paladin-v3");
+  expect(fingerprint.loom.rulesVersion).toBe("loom-paladin-v2");
   expect(fingerprint["killer-bee-queen"].rulesVersion).toBe(encounterConfigOf("killer-bee-queen").rulesVersion);
-  expect(fingerprint["crystal-worm"].rulesVersion).toBe("crystal-worm-child-solo-paladin-v3");
+  expect(fingerprint["crystal-worm"].rulesVersion).toBe("crystal-worm-child-solo-paladin-v4");
 });

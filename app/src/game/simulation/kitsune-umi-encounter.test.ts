@@ -110,21 +110,21 @@ test("the Rage boss waits out the pause, drifts 4.5 tiles in 3 s, rests 2 s, the
   expect(signed).toBeCloseTo(-27, 0);
 });
 
-test("the cage fires 24 turning shots from six radii every 0.3 s from 0.6 s", () => {
+test("the cage fires 28 turning shots from seven radii every 0.3 s from 0.6 s", () => {
   const state = rage(3);
   run(state, 36);
   const cage = state.shards.filter((shard) => shard.projectileId.startsWith("umi-cage"));
-  expect(cage).toHaveLength(24);
+  expect(cage).toHaveLength(28);
   for (const shard of cage) {
     const projectile = config.projectiles[shard.projectileId] as BulletSpec;
     if (projectile.motion.kind !== "turning") throw new Error("cage shard must turn");
     const radius = projectile.speedTilesPerSecond / (Math.abs(projectile.motion.turnRateDegreesPerSecond) * Math.PI / 180);
-    expect([9.5, 10.5, 11.5, 12.5, 13.5, 14.5]).toContain(Math.round(radius * 1e6) / 1e6);
+    expect([9.5, 10.5, 11.5, 12.5, 13.5, 14.5, 15.5]).toContain(Math.round(radius * 1e6) / 1e6);
     expect(Math.hypot(shard.positionTiles.x + 0.5, shard.positionTiles.y + 1)).toBeCloseTo(radius, 6);
   }
   run(state, 18);
   const next = state.shards.filter((shard) => shard.projectileId.startsWith("umi-cage"));
-  expect(next).toHaveLength(48);
+  expect(next).toHaveLength(56);
   // A burst shot stays on its ring for its whole 3 s life and turns 30 deg/s.
   const sample = next[0]!;
   const projectile = config.projectiles[sample.projectileId] as BulletSpec;

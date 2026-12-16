@@ -1000,6 +1000,21 @@
         "turnRateDegreesPerSecond": -30
       }
     },
+    "umi-cage-15-5": {
+      "source": "trainer-authored: the Rage cage carried on past its outermost ring (12.5 tiles), radius 15.5 tiles, clockwise 30 deg/s, lifetime 3 s; not in the fan game. Added when the 2026-12-16 hitbox cut let the player press deeper into the room's far corner",
+      "damageHp": 100,
+      "speedTilesPerSecond": 8.115781021773632,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 24.347343065320896,
+        "turnRateDegreesPerSecond": 30
+      }
+    },
     "umi-marker-6": {
       "source": "Umi Simulator Rage objUmi deathring Ring(6, 0) objProj5 marker, stationary 2 s then objProj6",
       "damageHp": 0,

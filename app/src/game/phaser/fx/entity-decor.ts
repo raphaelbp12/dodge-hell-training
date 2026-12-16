@@ -8,6 +8,7 @@ import { type BodyExtents, bodyExtentsOf, DecorClock, localDirection } from "./d
 import { lookOf } from "./decor/looks";
 import { Pen } from "./decor/pen";
 import { drawPaladinOver, drawPaladinUnder, type PlayerPose } from "./decor/player-look";
+import { PLAYER_DRAWN_VERTICES_TILES } from "../presentation";
 
 /** Under the bodies (depth 1), over the floor (0). */
 const UNDER_DEPTH = 0.5;
@@ -76,7 +77,7 @@ export class EntityDecor {
       drawing.over(this.framed(this.over, enemy.positionTiles, orientation, body, true), ctx);
     }
     this.updatePose(state, orientation, t);
-    const body = this.extentsOf(state.config.player.verticesTiles);
+    const body = this.extentsOf(PLAYER_DRAWN_VERTICES_TILES);
     drawPaladinUnder(this.framed(this.under, player.positionTiles, orientation, body, false), this.pose);
     drawPaladinOver(this.framed(this.over, player.positionTiles, orientation, body, true), this.pose);
   }

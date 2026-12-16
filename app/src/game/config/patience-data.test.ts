@@ -23,7 +23,7 @@ const attacksOf = (id: string) => AUTHORED_ARCHETYPES[id].phases[0].attacks as r
 
 test("identity, arena, player, capacity and permanent conditions match sheet sections 1, 2 and 7", () => {
   const entry = encounterData.encounters.patience;
-  expect(entry.rulesVersion).toBe("patience-paladin-v3");
+  expect(entry.rulesVersion).toBe("patience-paladin-v4");
   expect(entry.displayName).toBe("Shatters: Patience");
   expect(entry.primaryArchetype).toBe("patience-king");
   expect(entry.playerSpawnTiles).toEqual(tiles(2496, 2992));
@@ -58,7 +58,7 @@ test("identity, arena, player, capacity and permanent conditions match sheet sec
     halfWidthTiles: 15,
     hazards: [],
   });
-  expect(CONFIG.rulesVersion).toBe("patience-paladin-v3");
+  expect(CONFIG.rulesVersion).toBe("patience-paladin-v4");
   expect(CONFIG.maxConcurrentMinions).toBe(120);
   expect(CONFIG.permanentConditions).toEqual(["sick", "silenced", "drought"]);
   expect(CONFIG.player.spawnTiles).toEqual({ x: 0.5, y: 8.25 });
@@ -66,7 +66,7 @@ test("identity, arena, player, capacity and permanent conditions match sheet sec
 
 test("Patience is registered additively, with its own fingerprint entry and no extra encounter", () => {
   expect(ENCOUNTER_LIST.map((e) => e.id)).toContain("patience");
-  expect(fingerprint.patience.rulesVersion).toBe("patience-paladin-v3");
+  expect(fingerprint.patience.rulesVersion).toBe("patience-paladin-v4");
   expect(Object.keys(fingerprint).sort()).toEqual(["celestial", "crystal-worm", "killer-bee-queen", "kitsune-umi", "loom", "miasma", "orrery", "patience"]);
   expect(Object.keys(AUTHORED_ARCHETYPES).filter((id) => id.startsWith("patience-")).sort()).toEqual([
     "patience-king",
