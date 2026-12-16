@@ -9,7 +9,7 @@
     "body": {
       "shape": "beveled-octagon",
       "widthTiles": 0.556,
-      "heightTiles": 0.778
+      "heightTiles": 0.467
     },
     "weapon": {
       "comment": "Placeholder, user approval pending tuning (plan V31 D-31-10): its DPS is the former simulated-dps rate. The sword length 3.778 is the documented 3.5-tile reach from the body edge plus half the 0.556-tile body width (0.278), because the zone starts at the player centre (plan V32 D-32-3 to D-32-5).",
@@ -33,7 +33,7 @@
   "defaultEncounter": "killer-bee-queen",
   "encounters": {
     "crystal-worm": {
-      "rulesVersion": "crystal-worm-child-solo-paladin-v3",
+      "rulesVersion": "crystal-worm-child-solo-paladin-v4",
       "displayName": "Crystal Worm",
       "primaryArchetype": "crystal-worm-child-head",
       "arenaId": "crystal-worm-circle",
@@ -56,7 +56,7 @@
       }
     },
     "loom": {
-      "rulesVersion": "loom-paladin-v1",
+      "rulesVersion": "loom-paladin-v2",
       "displayName": "Loom",
       "primaryArchetype": "loom-core",
       "arenaId": "loom-square",
@@ -79,7 +79,7 @@
       }
     },
     "miasma": {
-      "rulesVersion": "miasma-paladin-v2",
+      "rulesVersion": "miasma-paladin-v3",
       "displayName": "Miasma",
       "primaryArchetype": "miasma-cube",
       "arenaId": "miasma-square",
@@ -102,7 +102,7 @@
       }
     },
     "patience": {
-      "rulesVersion": "patience-paladin-v3",
+      "rulesVersion": "patience-paladin-v4",
       "displayName": "Shatters: Patience",
       "primaryArchetype": "patience-king",
       "arenaId": "patience-square",
@@ -126,7 +126,7 @@
       }
     },
     "celestial": {
-      "rulesVersion": "celestial-paladin-v2",
+      "rulesVersion": "celestial-paladin-v3",
       "displayName": "O3: Celestial",
       "primaryArchetype": "celestial-prism",
       "arenaId": "celestial-octagon",
@@ -150,7 +150,7 @@
       }
     },
     "killer-bee-queen": {
-      "rulesVersion": "killer-bee-queen-nest-paladin-v24",
+      "rulesVersion": "killer-bee-queen-nest-paladin-v25",
       "displayName": "Killer Bee Queen",
       "primaryArchetype": "killer-bee-queen",
       "arenaId": "nest-boss-room",
@@ -173,7 +173,7 @@
       }
     },
     "orrery": {
-      "rulesVersion": "orrery-paladin-v2",
+      "rulesVersion": "orrery-paladin-v3",
       "displayName": "Orrery",
       "primaryArchetype": "orrery-core",
       "arenaId": "orrery-circle",
@@ -205,7 +205,7 @@
       }
     },
     "kitsune-umi": {
-      "rulesVersion": "kitsune-umi-rage-paladin-v1",
+      "rulesVersion": "kitsune-umi-rage-paladin-v2",
       "displayName": "Kitsune Umi",
       "primaryArchetype": "umi-controller",
       "arenaId": "umi-room",
@@ -238,7 +238,7 @@
       }
     },
     "leucoryx": {
-      "rulesVersion": "leucoryx-paladin-v7",
+      "rulesVersion": "leucoryx-paladin-v8",
       "displayName": "O3: Leucoryx counter",
       "primaryArchetype": "leucoryx-cylinder",
       "arenaId": "leucoryx-rectangle",

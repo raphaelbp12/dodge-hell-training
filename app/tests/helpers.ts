@@ -20,7 +20,9 @@ export const WORM_RULES_VERSION = encounterData.encounters["crystal-worm"].rules
 export const QUEEN_RULES_VERSION =
   encounterData.encounters["killer-bee-queen"].rulesVersion;
 
-export const groundColourValue = hexToNumber(palette.arena.ground);
+/** The shipped player body's size in tiles, from encounter.json. */
+export const PLAYER_BODY_TILES = encounterData.player.body;
+export const groundColourValue =hexToNumber(palette.arena.ground);
 
 export const shardColourValues = (() => {
   const colours = new Set<string>();

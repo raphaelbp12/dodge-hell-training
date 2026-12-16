@@ -3,7 +3,7 @@ import { resolveChallengeEntry } from "../config/challenge-entry";
 import type { Difficulty } from "../config/difficulties";
 import type { SimulationInput } from "../models";
 import { advanceSimulation, createSimulation, type SimulationState } from "../simulation/simulation";
-import { cloneSimulation, DEFAULT_BOT_OPTIONS, runBot } from "./bot";
+import { cloneSimulation, DEFAULT_BOT_OPTIONS, honeyRingSide, runBot } from "./bot";
 import { botOptionsFor } from "./profiles";
 
 const IDLE: SimulationInput = { north: false, south: false, east: false, west: false };
@@ -67,6 +67,27 @@ describe("the bot", () => {
     const first = runBot(start("miasma", "easy", 7), 6, DEFAULT_BOT_OPTIONS);
     const second = runBot(start("miasma", "easy", 7), 6, DEFAULT_BOT_OPTIONS);
     expect(second.inputs).toEqual(first.inputs);
+  });
+
+  test("crosses the Queen's honey ring to its goal only with crossHoneyRings", () => {
+    // In the nest's south-west corner, the only floor outside the 7.5 to 9.5-tile honey ring, sent to the Queen strategy's spot.
+    const goal = { x: -2.6, y: -2.19 };
+    const fromOutside = (crossHoneyRings: boolean) => {
+      const state = start("killer-bee-queen", "easy");
+      state.player.positionTiles = { x: -7.12, y: -6.71 };
+      runBot(state, 3, { ...DEFAULT_BOT_OPTIONS, strategy: () => goal, crossHoneyRings });
+      return state.player.positionTiles;
+    };
+    expect(Math.hypot(fromOutside(false).x, fromOutside(false).y)).toBeGreaterThan(9.5);
+    expect(Math.hypot(fromOutside(true).x, fromOutside(true).y)).toBeLessThan(7.5);
+  });
+
+  test("tells which side of the nest's 7.5 to 9.5-tile honey ring a point is on", () => {
+    const { arena } = start("killer-bee-queen", "easy").config;
+    expect(honeyRingSide(arena, { x: -7.12, y: -6.71 })).toBe("outside");
+    expect(honeyRingSide(arena, { x: 0, y: -8 })).toBe("between");
+    expect(honeyRingSide(arena, { x: -2.6, y: -2.19 })).toBe("inside");
+    expect(honeyRingSide(start("loom", "easy").config.arena, { x: 0, y: -8 })).toBe("inside");
   });
 
   test("stops at the time limit", () => {

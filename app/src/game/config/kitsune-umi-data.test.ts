@@ -121,7 +121,7 @@ test("only the harmless marker flame stays upright whatever its heading", () => 
     expect(AUTHORED_APPEARANCES.appearances[id]!.rotatesWithHeading).toBe(id === "umi-marker" ? false : undefined);
 });
 
-test("the two cage rings past the fan game's four are labelled as ours", () => {
+test("the three cage rings past the fan game's four are labelled as ours", () => {
   const cage = umiController.phases[0]!.attacks.filter((attack) => attack.id.startsWith("cage-"));
   expect(cage.map((attack) => [attack.pattern.emitterRadiusTiles, attack.tuningSource])).toEqual([
     [9.5, "fan-game-extracted"],
@@ -130,6 +130,7 @@ test("the two cage rings past the fan game's four are labelled as ours", () => {
     [12.5, "fan-game-extracted"],
     [13.5, "trainer-authored"],
     [14.5, "trainer-authored"],
+    [15.5, "trainer-authored"],
   ]);
 });
 

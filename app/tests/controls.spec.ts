@@ -11,6 +11,7 @@ import {
   trackGames,
   enableGodMode,
   ONE_STEP_MILLISECONDS,
+  PLAYER_BODY_TILES,
 } from "./helpers.ts";
 
 /**
@@ -144,12 +145,13 @@ test("WASD uses world speed and camera stays centered at the arena edge through 
   await page.keyboard.press("o");
   expect((await inspect(page)).zoom).toBe(minZoom);
   await page.keyboard.down("d");
-  // The shipped 0.556 x 0.778 beveled-octagon body has its right-hand vertex
-  // at (0.5 * 0.556, 0.3 * 0.778), and the circular arena clamps that vertex
+  // The shipped beveled-octagon body has its right-hand vertex at
+  // (0.5 * width, 0.3 * height), and the circular arena clamps that vertex
   // against the wall.
+  const { widthTiles, heightTiles } = PLAYER_BODY_TILES;
   await expect
     .poll(async () => (await inspect(page)).player.positionTiles.x)
-    .toBeCloseTo(Math.sqrt(4.3225 ** 2 - (0.3 * 0.778) ** 2) - 0.5 * 0.556, 5);
+    .toBeCloseTo(Math.sqrt(4.3225 ** 2 - (0.3 * heightTiles) ** 2) - 0.5 * widthTiles, 5);
   await page.keyboard.up("d");
   const edge = await inspect(page);
   expect(edge.camera.x).toBeCloseTo(edge.player.positionTiles.x, 6);

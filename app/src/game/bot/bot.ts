@@ -1,5 +1,5 @@
 import { archetypeOf, bombOf } from "../config/encounter/lookup";
-import type { SimulationInput, Vector2 } from "../models";
+import type { Arena, SimulationInput, Vector2 } from "../models";
 import { advanceSimulation, type AdvanceResult, type SimulationState } from "../simulation/simulation";
 import { boundingRadius, findPaths, type Frame, type Move, type Plan, type Segment } from "./path";
 import { fieldStrategy, targetOf, type Strategy } from "./strategy";
@@ -68,6 +68,13 @@ export type BotOptions = Readonly<{
    * left alone: the bot neither dodges it nor counts it against a plan.
    */
   ignoreZeroDamageHits: boolean;
+  /**
+   * Whether a bot that stands outside a honey ring (the nest's corners) walks
+   * back in across it: from there every way in crosses honey, so honey's touch
+   * is left alone from then until the bot is inside the ring's inner edge.
+   * Without it the bot sees a hit on every way back and stands there.
+   */
+  crossHoneyRings: boolean;
   /** What one HP of weapon damage dealt is worth against one HP lost; 0 in a run that is only survived. */
   dealtWeight: number;
   /** Full-copy confirmations one pass of a re-plan may spend. */
@@ -87,12 +94,27 @@ export const DEFAULT_BOT_OPTIONS: BotOptions = {
   depthBiasTiles: 1,
   moveCostTiles: 0.01,
   ignoreZeroDamageHits: false,
+  crossHoneyRings: false,
   dealtWeight: 0,
   maxVerifications: 3,
   retrySteps: 6,
 };
 
 const NO_KEYS = { north: false, south: false, east: false, west: false };
+/** The shard id the simulation gives honey's touch (`advanceSimulation`). */
+const HONEY_HIT_SHARD_ID = 0;
+
+/** Where `position` lies against the arena's honey rings: beyond one's outer edge, within every inner edge, or neither. */
+export function honeyRingSide(arena: Arena, position: Vector2): "outside" | "inside" | "between" {
+  const distance = Math.hypot(position.x - arena.shape.centerTiles.x, position.y - arena.shape.centerTiles.y);
+  let inside = true;
+  for (const { region } of arena.hazards) {
+    if (region.shape !== "annulus") continue;
+    if (distance > region.outerRadiusTiles) return "outside";
+    if (distance >= region.innerRadiusTiles) inside = false;
+  }
+  return inside ? "inside" : "between";
+}
 const DEATH_PENALTY = 1e6;
 const HIT_PENALTY = 50;
 const GOAL_TOLERANCE_TILES = 0.25;
@@ -167,6 +189,8 @@ export class Bot {
   /** Re-plans that found no clean path, and those whose clean paths all failed confirmation. */
   trapped = 0;
   mismatched = 0;
+  /** Set outside a honey ring, cleared inside it (`crossHoneyRings`). */
+  private crossingHoney = false;
 
   constructor(options: BotOptions = DEFAULT_BOT_OPTIONS) {
     this.options = options;
@@ -183,8 +207,14 @@ export class Bot {
     const tick = state.ticksElapsed;
     const expected = this.frames.get(tick)?.playerStart;
     const { x, y } = state.player.positionTiles;
-    // The real fight left the predicted timeline (or this is the first step): start over from it.
-    if (!this.ahead || !expected || expected.x !== x || expected.y !== y) {
+    const wasCrossing = this.crossingHoney;
+    if (this.options.crossHoneyRings) {
+      const side = honeyRingSide(state.config.arena, state.player.positionTiles);
+      if (side === "outside") this.crossingHoney = true;
+      else if (side === "inside") this.crossingHoney = false;
+    }
+    // The real fight left the predicted timeline (or this is the first step), or honey now counts differently: start over from it.
+    if (!this.ahead || !expected || expected.x !== x || expected.y !== y || wasCrossing !== this.crossingHoney) {
       this.ahead = cloneSimulation(state);
       this.frames.clear();
       this.snapshots.clear();
@@ -275,6 +305,7 @@ export class Bot {
       let damageHp = 0;
       for (const hit of result.acceptedHits) {
         if (this.options.ignoreZeroDamageHits && hit.damageHp === 0) continue;
+        if (this.crossingHoney && hit.shardId === HONEY_HIT_SHARD_ID) continue;
         hits++;
         damageHp += hit.damageHp;
       }

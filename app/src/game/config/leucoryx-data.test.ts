@@ -50,7 +50,7 @@ const columnTemplates = (index: number) =>
 
 test("identity, arena, player, capacity and session match sheet section 2", () => {
   const entry = encounterData.encounters.leucoryx;
-  expect(entry.rulesVersion).toBe("leucoryx-paladin-v7");
+  expect(entry.rulesVersion).toBe("leucoryx-paladin-v8");
   expect(entry.displayName).toBe("O3: Leucoryx counter");
   expect(entry.primaryArchetype).toBe("leucoryx-cylinder");
   expect(entry.arenaId).toBe("leucoryx-rectangle");
@@ -94,7 +94,7 @@ test("identity, arena, player, capacity and session match sheet section 2", () =
   // The playable floor is 25 x 36 tiles, not the 50 x 50-tile source room.
   expect(12.5 * 2).toBe(25);
   expect(18 * 2).toBe(36);
-  expect(CONFIG.rulesVersion).toBe("leucoryx-paladin-v7");
+  expect(CONFIG.rulesVersion).toBe("leucoryx-paladin-v8");
   expect(CONFIG.maxConcurrentMinions).toBe(449);
   expect(CONFIG.surviveSeconds).toBe(60);
   expect(CONFIG.player.spawnTiles).toEqual({ x: -3, y: -0.4375 });
@@ -105,7 +105,7 @@ test("identity, arena, player, capacity and session match sheet section 2", () =
     halfHeightTiles: 18,
   });
   expect(CONFIG.arena.hazards).toEqual([]);
-  expect(fingerprint.leucoryx.rulesVersion).toBe("leucoryx-paladin-v7");
+  expect(fingerprint.leucoryx.rulesVersion).toBe("leucoryx-paladin-v8");
   // Authored because the validator requires one, but not in any Challenge playlist.
   expect(
     (difficultiesData.encounters as Record<string, unknown>).leucoryx,

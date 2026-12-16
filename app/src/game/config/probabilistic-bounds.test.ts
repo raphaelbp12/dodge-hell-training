@@ -100,15 +100,16 @@ describe("existing encounter bounds", () => {
     // Phase 165: the eight Orrery archetypes and five projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Plan V59 DC-V59-27: the three Eclipse archetypes and six projectiles join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
     // Kitsune Umi: its three archetypes and seventeen projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    // Leucoryx: the four Leucoryx archetypes and two projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed. Its three sweeping 136-portal row patterns (live cap 408, v7) set leucoryx's own figures.
-    loom: [90690, 5260020],
-    miasma: [235816, 13677328],
-    patience: [549840, 31890720],
-    "killer-bee-queen": [24558, 1424364],
-    celestial: [158232, 9177456],
-    orrery: [195846, 11359068],
-    "kitsune-umi": [8780, 509240],
-    leucoryx: [2057318, 119324444],
+    // The 2026-12-16 hitbox cut: Kitsune Umi's 15.5-tile cage ring joins the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
+    // Leucoryx: the four Leucoryx archetypes and two projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed. Its three sweeping 136-portal row patterns (live cap 408) set leucoryx's own figures.
+    loom: [91490, 5306420],
+    miasma: [237896, 13797968],
+    patience: [554640, 32169120],
+    "killer-bee-queen": [25038, 1452204],
+    celestial: [159672, 9260976],
+    orrery: [197606, 11461148],
+    "kitsune-umi": [8820, 511560],
+    leucoryx: [2075278, 120366124],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

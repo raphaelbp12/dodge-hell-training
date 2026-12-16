@@ -1,7 +1,22 @@
-import { ENCOUNTER_CONFIG } from "../config/encounter";
+import { loadOutline } from "../config/data";
+import { ENCOUNTER_CONFIG, scaleBody } from "../config/encounter";
 import { hexToNumber, palette } from "../config/palette";
 import type { Vector2 } from "../models";
 import { BOMB_EXPLOSION_FRAME_SECONDS } from "./appearance-pixels";
+
+/**
+ * The player as drawn, in tiles. The figure keeps its size from before the
+ * 2026-12-16 hitbox cut, while the hitbox (`config.player.verticesTiles`) is
+ * 60% of this height: what is drawn is larger than what is hit (user decision
+ * 2026-12-16, "we keep the sprite as it is").
+ */
+export const PLAYER_DRAWN_WIDTH_TILES = 0.556;
+export const PLAYER_DRAWN_HEIGHT_TILES = 0.778;
+export const PLAYER_DRAWN_VERTICES_TILES = scaleBody(
+  loadOutline("beveled-octagon"),
+  PLAYER_DRAWN_WIDTH_TILES,
+  PLAYER_DRAWN_HEIGHT_TILES,
+);
 
 /** Wall-clock time per frame the replay scan may use; the rest of the frame is left to drawing. */
 export const REPLAY_SCAN_BUDGET_MILLISECONDS = 4;
