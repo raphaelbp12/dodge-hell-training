@@ -1346,6 +1346,94 @@
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 24.1, "spinDegreesPerSecond": -60 }
+    },
+    "umi-star-spiral": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 40 damage, Exposed 4 s, 2.7 tiles/s, range 12 tiles. Spin from Umi Simulator's mines (1 deg a step, counter-clockwise)",
+      "damageHp": 40,
+      "speedTilesPerSecond": 2.7,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 4 }],
+      "appearance": "umi-star",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 12, "spinDegreesPerSecond": -60 }
+    },
+    "umi-wave": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, Curse 2.4 s, 1.2 tiles/s, range 10 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 1.2,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "appearance": "umi-cage-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 10 }
+    },
+    "umi-wave-short-wait": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, Curse 2.4 s, 0 to 1.2 tiles/s at 100 tiles/s^2 after 1.25 s, range 10 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 0,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "appearance": "umi-cage-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "accelerating", "rangeTiles": 10, "delaySeconds": 1.25, "accelerationTilesPerSecondSquared": 100, "finalSpeedTilesPerSecond": 1.2 }
+    },
+    "umi-wave-long-wait": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, Curse 2.4 s, 0 to 1.2 tiles/s at 100 tiles/s^2 after 2.5 s, range 10 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 0,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "appearance": "umi-cage-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "accelerating", "rangeTiles": 10, "delaySeconds": 2.5, "accelerationTilesPerSecondSquared": 100, "finalSpeedTilesPerSecond": 1.2 }
+    },
+    "umi-scythe": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 80 damage, 3 to 0 tiles/s at -1 tile/s^2, range 3.6 tiles; it ends before it stops",
+      "damageHp": 80,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-scythe",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "accelerating", "rangeTiles": 3.6, "delaySeconds": 0, "accelerationTilesPerSecondSquared": 1, "finalSpeedTilesPerSecond": 0.05 }
+    },
+    "umi-spirit-13": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, 1 tile/s, range 13 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 1,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-rain-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 13 }
+    },
+    "umi-spirit-12": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, 1 tile/s, range 12 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 1,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-rain",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 12 }
+    },
+    "umi-spirit-11": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, 1 tile/s, range 11 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 1,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-rain",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 11 }
     }
   }
 }

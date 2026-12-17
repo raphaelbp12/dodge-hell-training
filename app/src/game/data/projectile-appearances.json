@@ -310,6 +310,11 @@
       "heightPixels": 6,
       "rows": ["....A.", "ABBAB.", ".ACCB.", ".BCCA.", ".BABBA", ".A...."]
     },
+    "umi-scythe": {
+      "widthPixels": 7,
+      "heightPixels": 8,
+      "rows": ["..CEEC.", ".BDEEDB", "BCDDDDC", "CCC..BC", "CC.....", "BC.....", ".BB....", "..AAA.."]
+    },
     "bomb-explosion": {
       "frameOuterPixels": [4, 5, 7, 9, 13],
       "borderPixels": 1
@@ -697,6 +702,13 @@
       "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
       "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
       "source": "RealmEye Kitsune Umi page, MV Firework Vortex, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; pixel grid copied exactly; its three shades in grey so that tintCycle colours them, as the page calls these colourful stars; at the Umi Simulator's image scale 0.9"
+    },
+    "umi-scythe": {
+      "template": "umi-scythe",
+      "pixelsPerTile": 8,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FF0000", "B": "#FF7426", "C": "#FFBC38", "D": "#FFFF5E", "E": "#FFFFFF" },
+      "source": "RealmEye Kitsune Umi page, MV Flame Scythe, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly, after undoing the page's 45 degree turn"
     },
     "leucoryx-tank": {
       "template": "leucoryx-tank",

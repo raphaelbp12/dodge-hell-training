@@ -180,6 +180,77 @@ const SHEET = {
     motion: { kind: "linear", rangeTiles: 24.1, spinDegreesPerSecond: -60 },
     appearance: "umi-star",
   },
+  "umi-star-spiral": {
+    from: "RealmEye wiki, Kitsune Umi, Remembrance",
+    damage: 40,
+    speed: 2.7,
+    conditions: [{ key: "exposed", seconds: 4 }],
+    motion: { kind: "linear", rangeTiles: 12, spinDegreesPerSecond: -60 },
+    appearance: "umi-star",
+  },
+  "umi-wave": {
+    from: "RealmEye wiki, Kitsune Umi, Remembrance",
+    damage: 60,
+    speed: 1.2,
+    conditions: [{ key: "cursed", seconds: 2.4 }],
+    motion: { kind: "linear", rangeTiles: 10 },
+    appearance: "umi-cage-small",
+    rotationOffset: 45,
+  },
+  "umi-wave-short-wait": {
+    from: "RealmEye wiki, Kitsune Umi, Remembrance",
+    damage: 60,
+    speed: 0,
+    conditions: [{ key: "cursed", seconds: 2.4 }],
+    motion: { kind: "accelerating", rangeTiles: 10, delaySeconds: 1.25, accelerationTilesPerSecondSquared: 100, finalSpeedTilesPerSecond: 1.2 },
+    appearance: "umi-cage-small",
+    rotationOffset: 45,
+  },
+  "umi-wave-long-wait": {
+    from: "RealmEye wiki, Kitsune Umi, Remembrance",
+    damage: 60,
+    speed: 0,
+    conditions: [{ key: "cursed", seconds: 2.4 }],
+    motion: { kind: "accelerating", rangeTiles: 10, delaySeconds: 2.5, accelerationTilesPerSecondSquared: 100, finalSpeedTilesPerSecond: 1.2 },
+    appearance: "umi-cage-small",
+    rotationOffset: 45,
+  },
+  "umi-scythe": {
+    from: "RealmEye wiki, Kitsune Umi, Remembrance",
+    damage: 80,
+    speed: 3,
+    conditions: [],
+    motion: { kind: "accelerating", rangeTiles: 3.6, delaySeconds: 0, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 0.05 },
+    appearance: "umi-scythe",
+    rotationOffset: 45,
+  },
+  "umi-spirit-13": {
+    from: "RealmEye wiki, Kitsune Umi, Remembrance",
+    damage: 60,
+    speed: 1,
+    conditions: [],
+    motion: { kind: "linear", rangeTiles: 13 },
+    appearance: "umi-rain-small",
+    rotationOffset: -90,
+  },
+  "umi-spirit-12": {
+    from: "RealmEye wiki, Kitsune Umi, Remembrance",
+    damage: 60,
+    speed: 1,
+    conditions: [],
+    motion: { kind: "linear", rangeTiles: 12 },
+    appearance: "umi-rain",
+    rotationOffset: -90,
+  },
+  "umi-spirit-11": {
+    from: "RealmEye wiki, Kitsune Umi, Remembrance",
+    damage: 60,
+    speed: 1,
+    conditions: [],
+    motion: { kind: "linear", rangeTiles: 11 },
+    appearance: "umi-rain",
+    rotationOffset: -90,
+  },
 } as const;
 
 /** 8 px per tile divided by the fan game's image scale. */
@@ -255,7 +326,7 @@ test("only the harmless marker flame stays upright whatever its heading", () => 
 });
 
 test("the lanes that close a safe place in Procession and Finale are labelled as ours", () => {
-  const ours = [umiController.phases[0]!, umiController.phases[2]!].map((phase) =>
+  const ours = [umiController.phases[0]!, umiController.phases[3]!].map((phase) =>
     phase.attacks.filter((attack) => attack.tuningSource !== "fan-game-extracted").map((attack) => [attack.id, attack.tuningSource]),
   );
   expect(ours).toEqual([

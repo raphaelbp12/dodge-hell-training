@@ -28,8 +28,8 @@
     "sha256": "0fe2893c652708ef627ad77ceafb16bae78ebf25c4a72981cbabceb7380ccab4"
   },
   "kitsune-umi": {
-    "rulesVersion": "kitsune-umi-paladin-v5",
-    "sha256": "c659daf7fc46889e14d42560fc83375ebcc2dc427528806c76bb83db1d9343e2"
+    "rulesVersion": "kitsune-umi-paladin-v6",
+    "sha256": "53b21f9043934962e7a80397ff05d17601bc9e5ae87a97d34dcb1f7152a17532"
   },
   "orrery": {
     "rulesVersion": "orrery-paladin-v4",

@@ -142,6 +142,7 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
       "umi-wall": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "umi-rain": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "umi-star": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "umi-scythe": { widthPixels: 1, heightPixels: 1, rows: ["."] },
     },
     appearances: Object.fromEntries(
       [
