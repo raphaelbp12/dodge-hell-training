@@ -57,18 +57,22 @@ test("a Challenge fight's difficulty and drill are checked", () => {
   expect(() =>
     validateReplayFile(validFile({ encounterId: "ghost", challenge: { difficulty: "easy" } }), ["ghost"]),
   ).toThrow("Invalid replay file: challenge has no difficulty for this encounter");
-  // An empty, out-of-range, fractional or non-list drill, and a drill on a survive encounter.
+  // An empty, out-of-range, fractional or non-list drill.
   const badDrills: [string, unknown][] = [
     [QUEEN, []],
     [QUEEN, [99]],
     [QUEEN, [0.5]],
     [QUEEN, "2"],
-    ["loom", [0]],
+    ["loom", [1]],
   ];
   for (const [encounterId, drillPhaseIndices] of badDrills)
     expect(() =>
       validateReplayFile(validFile({ encounterId, challenge: { difficulty: "easy", drillPhaseIndices } })),
     ).toThrow("Invalid replay file: challenge.drillPhaseIndices must be a phase drill of this encounter");
+  // A survive encounter may be drilled too: Kitsune Umi's Rage phase is a Challenge fight.
+  expect(() =>
+    validateReplayFile(validFile({ encounterId: "kitsune-umi", challenge: { difficulty: "hard", drillPhaseIndices: [1] } })),
+  ).not.toThrow();
 });
 
 test("replaySetupOf gives the baseline for a Training file and the resolved entry for a Challenge fight", () => {

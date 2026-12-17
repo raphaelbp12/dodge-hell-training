@@ -3,7 +3,16 @@ import { DIFFICULTY_IDS } from "./difficulties";
 import { ENCOUNTER_CONFIGS, encounterConfigOf } from "./encounter/authored";
 import { PLAYLISTS, loadPlaylists, orderPlaylists, playlistOf, validatePlaylist } from "./playlists";
 
-const ENTRY_ORDER = ["crystal-worm", "loom", "killer-bee-queen", "miasma", "patience", "celestial"];
+/** The owner's list of 2026-12-16: each encounter with the phases it drills. */
+const ENTRY_ORDER = [
+  ["killer-bee-queen", [2]],
+  ["killer-bee-queen", [3]],
+  ["leucoryx", undefined],
+  ["miasma", undefined],
+  ["patience", undefined],
+  ["celestial", undefined],
+  ["kitsune-umi", [1]],
+];
 
 const valid = (overrides: Record<string, unknown> = {}): Record<string, unknown> => ({
   id: "easy",
@@ -19,31 +28,19 @@ describe("shipped playlists", () => {
     expect(PLAYLISTS.map((playlist) => playlist.displayName)).toEqual(["Easy", "Normal", "Hard"]);
   });
 
-  test("no playlist has Orrery or Leucoryx: they carry their own goals (DC-V59-25)", () => {
-    for (const playlist of PLAYLISTS) {
-      expect(playlist.entries).toHaveLength(6);
-      expect(playlist.entries.map((entry) => entry.encounterId)).not.toContain("orrery");
-      expect(playlist.entries.map((entry) => entry.encounterId)).not.toContain("leucoryx");
-    }
-  });
-
-  test.each(DIFFICULTY_IDS)("%s lists the six entries in order at its own difficulty", (id) => {
+  test.each(DIFFICULTY_IDS)("%s lists the seven fights in order at its own difficulty", (id) => {
     const playlist = playlistOf(id);
-    expect(playlist.entries.map((entry) => entry.encounterId)).toEqual(ENTRY_ORDER);
+    expect(playlist.entries.map((entry) => [entry.encounterId, entry.drillPhaseIndices])).toEqual(ENTRY_ORDER);
     expect(playlist.entries.every((entry) => entry.difficulty === id)).toBe(true);
-    expect(playlist.entries.map((entry) => entry.drillPhaseIndices)).toEqual([
-      undefined,
-      undefined,
-      [2],
-      undefined,
-      undefined,
-      undefined,
-    ]);
   });
 
-  test("index 2 of the Queen's primary archetype is phase-3-pond-barrage", () => {
-    const config = encounterConfigOf("killer-bee-queen");
-    expect(config.archetypes[config.primaryArchetypeId].phases[2].id).toBe("phase-3-pond-barrage");
+  test.each([
+    ["killer-bee-queen", 2, "phase-3-pond-barrage"],
+    ["killer-bee-queen", 3, "phase-4-glaive-circle"],
+    ["kitsune-umi", 1, "phase-2-rage"],
+  ])("the drilled phase of %s at index %i is %s", (encounterId, index, phaseId) => {
+    const config = encounterConfigOf(encounterId);
+    expect(config.archetypes[config.primaryArchetypeId].phases[index].id).toBe(phaseId);
   });
 
   test("an unknown playlist id is rejected", () => {
@@ -82,11 +79,6 @@ describe("validatePlaylist", () => {
       valid({ entries: [{ encounterId: "loom", difficulty: "easy", extra: 1 }] }),
       /easy\.entries\[0\]\.extra/,
     ],
-    [
-      "a drill on a survive encounter",
-      valid({ entries: [{ encounterId: "loom", difficulty: "easy", drillPhaseIndices: [0] }] }),
-      /easy\.entries\[0\]\.drillPhaseIndices/,
-    ],
   ])("rejects %s", (_name, value, pattern) => {
     expect(() => check(value)).toThrow(pattern);
   });
@@ -106,8 +98,10 @@ describe("validatePlaylist", () => {
     expect(() => check(queen(indices))).toThrow(/easy\.entries\[0\]\.drillPhaseIndices/);
   });
 
-  test("accepts an increasing drill on the defeat encounter", () => {
+  test("accepts an increasing drill on a defeat and on a survive encounter", () => {
     expect(() => check(queen([1, 2]))).not.toThrow();
+    const entries = [{ encounterId: "kitsune-umi", difficulty: "easy", drillPhaseIndices: [1] }];
+    expect(check(valid({ entries }))).toEqual(valid({ entries }));
   });
 
   test("names the offending index of a list", () => {

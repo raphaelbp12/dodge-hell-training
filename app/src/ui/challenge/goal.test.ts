@@ -36,6 +36,12 @@ test("a drilled entry asks for the health at which its last phase ends, and name
   expect(goal.hint).toContain("sword");
 });
 
+test("a drilled survive entry keeps its survive time and names the phase", () => {
+  const goal = challengeGoalOf({ encounterId: "kitsune-umi", difficulty: "easy", drillPhaseIndices: [1] });
+  const seconds = difficultySpecOf("kitsune-umi", "easy").surviveSeconds;
+  expect(goal).toMatchObject({ title: `Survive ${seconds} s`, health: null, detail: "Phase 2 - Rage" });
+});
+
 test("drilling the final phase asks for the boss's death, from that phase's health", () => {
   const last = queenPhases.length - 1;
   const goal = challengeGoalOf({ encounterId: "killer-bee-queen", difficulty: "easy", drillPhaseIndices: [last] });
@@ -84,7 +90,7 @@ test("difficulty lines are always three, and say what changes and in which direc
 
 test("a playlist's lines add the survive time its survive fights share", () => {
   const [easy] = PLAYLISTS;
-  const spec = difficultySpecOf(easy.entries[0].encounterId, easy.entries[0].difficulty);
+  const spec = difficultySpecOf("celestial", easy.entries[0].difficulty);
   expect(playlistDifficultyLines(easy)).toEqual([
     ...difficultyLines(spec),
     `Survive fights last ${spec.surviveSeconds} s`,

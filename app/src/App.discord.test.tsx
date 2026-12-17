@@ -49,12 +49,11 @@ test("the navbar ends with the Discord link right after Controls, and a launched
   expect(screen.queryByRole("link", { name: DISCORD_NAME })).toBeNull();
 });
 
-test("the landing shows the Discord card after Start run, and Training shows none", async () => {
+test("neither the landing nor Training shows the Discord card: the navbar's link is there", async () => {
   const user = userEvent.setup();
   render(<App />);
-  const card = screen.getByText(CARD_TEXT);
-  const start = screen.getByRole("button", { name: "Start run" });
-  expect(start.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Start run" })).toBeVisible();
+  expect(screen.queryByText(CARD_TEXT)).toBeNull();
   await user.click(screen.getByRole("button", { name: "Training" }));
   expect(screen.getByRole("button", { name: "Start" })).toBeVisible();
   expect(screen.queryByText(CARD_TEXT)).toBeNull();

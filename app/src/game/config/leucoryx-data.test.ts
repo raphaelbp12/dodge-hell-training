@@ -6,7 +6,6 @@ import {
   type AuthoredAttack,
 } from "./data";
 import { encounterConfigOf } from "./encounter";
-import { PLAYLISTS } from "./playlists";
 import arenaData from "../data/arena.json";
 import difficultiesData from "../data/difficulties.json";
 import encounterData from "../data/encounter.json";
@@ -106,15 +105,9 @@ test("identity, arena, player, capacity and session match sheet section 2", () =
   });
   expect(CONFIG.arena.hazards).toEqual([]);
   expect(fingerprint.leucoryx.rulesVersion).toBe("leucoryx-paladin-v9");
-  // Authored because the validator requires one, but not in any Challenge playlist.
   expect(
     (difficultiesData.encounters as Record<string, unknown>).leucoryx,
   ).toBeDefined();
-  for (const playlist of PLAYLISTS)
-    expect(
-      playlist.entries.some((entry) => entry.encounterId === "leucoryx"),
-      playlist.id,
-    ).toBe(false);
 });
 
 test("the four unkillable, harmless, non-blocking archetypes match sheet sections 2, 3 and 8", () => {

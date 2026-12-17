@@ -15,6 +15,19 @@ The owner asked for this on 2026-12-15: "feel free to change the whole navigatio
 - **DC-V58-9.** The changelog and footer show at the bottom of all three pages.
 - **DC-V58-10.** This is not deferred item D80 (the three mock-up design systems of plan V57): the visual system is unchanged and only the information architecture changed. D80 stays deferred.
 
+## Recorded Decisions - 2026-12-16, Training Groups And The Seven-Fight Challenge
+
+Decided by the owner from three rounds of mockups; the visual identity is unchanged.
+
+- **DC-V58-11.** The Training page is a wide arena stage with Start on its left and the phases on its right, above the bosses as dungeon portals ("6B, dungeon portals"). The bosses are grouped as **RotMG** and **Custom**; Custom is Loom and Orrery.
+- **DC-V58-12.** Miasma, Leucoryx and Celestial are the phases of one boss card, **Oryx 3**. It is a grouping of the interface only: exactly one is picked and played, and each keeps its own encounter, arena, records and replays. There is no full fight across the three, because an encounter has one arena.
+- **DC-V58-13.** The Killer Bee Queen is labelled **Unpolished**: all her phases exist, and they still need tuning. No other boss is labelled.
+- **DC-V58-14.** Every Challenge is seven fights: Queen phase 3, Queen phase 4, Leucoryx, Miasma, Patience, Celestial, Kitsune Umi phase 2 (Rage). This replaces the six entries of DC-V54 and, for Leucoryx, the rule that it is in no playlist. Crystal Worm, Loom and Orrery are Training only.
+- **DC-V58-15.** A playlist entry may drill a survive encounter, for Umi's Rage. It is still won at the difficulty's survive time. On Hard that time and the phase's own 60-second clock end on the same step, which is a clear.
+- **DC-V58-16.** Stored best runs are reset (Challenge storage schema 2): a count of the old six fights means nothing for the new seven.
+- **DC-V58-17.** The Challenge landing is the same stage with the difficulties on its right, above the run as a trail of dungeons ("7B, dungeon trail"). Its line is solid as far as the best run got. The Discord card and the WASD and Esc hints leave the landing (amends DC-V58-8): the navbar has Discord and Controls.
+- **DC-V58-18.** The menus draw the RotMG bosses and portals as pixel grids generated from the wiki sprites ([boss art source](boss-art-source.md)); enemies in a fight keep their own bodies.
+
 ## Not Done, Offered For Later
 
 - Store the last-picked difficulty.

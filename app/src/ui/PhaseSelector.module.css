@@ -18,7 +18,7 @@
   z-index: 2;
   max-height: none;
 }
-/* Home: always visible inside the hero, so no frame of its own. */
+/* Home: always visible over the arena stage, each option a button-like chip. */
 .inline {
   flex: none;
   width: auto;
@@ -35,12 +35,16 @@
   gap: 8px;
   margin-bottom: 16px;
 }
-.inline .heading {
-  display: none;
-}
 .heading h2 {
   margin: 0;
   font-size: 18px;
+}
+.inline .heading {
+  margin-bottom: 6px;
+}
+.inline .heading h2 {
+  font: 700 22px / 1.1 var(--display);
+  color: var(--wax);
 }
 .panel button {
   font-size: 13px;
@@ -54,8 +58,11 @@
   min-width: 0;
 }
 .inline .options {
-  margin: 0 0 8px;
-  padding: 8px 0 0;
+  display: grid;
+  gap: 4px;
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
 }
 .options legend {
   font-weight: 600;
@@ -67,14 +74,54 @@
   gap: 8px;
   margin-bottom: 10px;
 }
-.inline .choice {
-  margin-bottom: 0;
-  padding: 3px 8px;
-  border-radius: 3px;
+/* The heading already says it; the legend stays for assistive technology. */
+.inline .options legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.inline .choice:hover,
-.inline .choice:focus-within {
-  background: var(--comb-raised);
+.inline .choice {
+  min-height: min(36px, 4.2svh);
+  margin: 0;
+  padding: 0 10px;
+}
+.inline .options .choice {
+  position: relative;
+  font-weight: 600;
+  line-height: 1.15;
+  background: rgb(18 14 23 / 0.9);
+  border: 1px solid var(--seam);
+  cursor: pointer;
+}
+/* Visually hidden but focusable and checkable (not display: none). */
+.inline .options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.inline .options .choice:hover {
+  border-color: var(--accent);
+}
+.inline .options .choice:has(input:checked) {
+  color: #1a1006;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.inline .options .choice:has(input:focus-visible) {
+  outline: 2px solid var(--wax);
+  outline-offset: 1px;
+}
+.choiceArt {
+  width: 28px;
+  height: 26px;
+  flex: none;
 }
 .nowPlaying {
   display: flex;

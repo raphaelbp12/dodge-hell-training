@@ -4,17 +4,21 @@ import {
   ENCOUNTER_LIST,
   encounterConfigOf,
 } from "../../game/config/encounter";
-import { BOSS_ACCENTS, bossCardsOf } from "./bossCards";
+import { BOSS_CARDS, bestSecondsOf, cardOf } from "./bossCards";
 
-test("one card per encounter, each with its own accent and its phase count", () => {
-  const cards = bossCardsOf([]);
-  const others = ENCOUNTER_LIST.map((e) => e.id).filter((id) => id !== DEFAULT_ENCOUNTER_ID);
-  expect(cards.map((card) => card.id)).toEqual([DEFAULT_ENCOUNTER_ID, ...others]);
-  for (const card of cards) {
-    expect(card.accent).toBe(BOSS_ACCENTS[card.id]);
-    expect(card.phaseCount).toBeGreaterThan(0);
-    expect(card.bestSeconds).toBeNull();
-  }
+test("every encounter is on exactly one card, and the default encounter's card leads", () => {
+  expect(BOSS_CARDS.flatMap((card) => card.encounterIds).sort()).toEqual(
+    ENCOUNTER_LIST.map((entry) => entry.id).sort(),
+  );
+  expect(BOSS_CARDS[0].encounterIds).toEqual([DEFAULT_ENCOUNTER_ID]);
+});
+
+test("Loom and Orrery are Custom, Oryx 3 holds its three fights, and only the Queen is unpolished", () => {
+  const ids = (cards: typeof BOSS_CARDS) => cards.map((card) => card.id);
+  expect(ids(BOSS_CARDS.filter((card) => card.group === "Custom"))).toEqual(["loom", "orrery"]);
+  expect(ids(BOSS_CARDS.filter((card) => card.unpolished))).toEqual(["killer-bee-queen"]);
+  for (const id of ["miasma", "leucoryx", "celestial"]) expect(cardOf(id).displayName).toBe("Oryx 3");
+  expect(() => cardOf("nope")).toThrow(/nope/);
 });
 
 test("the best is the longest full-fight survival under the current rules only", () => {
@@ -26,11 +30,14 @@ test("the best is the longest full-fight survival under the current rules only",
     hitsTaken: 0,
     outcome: "death" as const,
   });
-  const cards = bossCardsOf([
+  const records = [
     record(queen, 12),
     record(queen, 31.5),
     record("stale-rules", 99),
-  ]);
-  expect(cards.find((card) => card.id === "killer-bee-queen")?.bestSeconds).toBe(31.5);
-  expect(cards.find((card) => card.id === "crystal-worm")?.bestSeconds).toBeNull();
+    record(encounterConfigOf("miasma").rulesVersion, 50),
+  ];
+  expect(bestSecondsOf(cardOf("killer-bee-queen"), records)).toBe(31.5);
+  expect(bestSecondsOf(cardOf("crystal-worm"), records)).toBeNull();
+  // Three fights have three bests, so their shared card names none.
+  expect(bestSecondsOf(cardOf("miasma"), records)).toBeNull();
 });

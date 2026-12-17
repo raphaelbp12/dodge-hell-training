@@ -15,10 +15,10 @@ function memory(initial: string | null = null) {
 const EMPTY = { entriesCleared: 0, completed: false };
 
 describe("ChallengeBestStore", () => {
-  test("the key is its own and the schema is version 1", () => {
+  test("the key is its own and the schema is version 2", () => {
     expect(CHALLENGE_STORAGE_KEY).toBe("dodge-hell-training.challenge");
     expect(new Set([CHALLENGE_STORAGE_KEY, HISTORY_STORAGE_KEY, ZOOM_STORAGE_KEY]).size).toBe(3);
-    expect(CHALLENGE_SCHEMA_VERSION).toBe(1);
+    expect(CHALLENGE_SCHEMA_VERSION).toBe(2);
   });
 
   test("reads empty for an unknown playlist and writes nothing", () => {
@@ -31,7 +31,7 @@ describe("ChallengeBestStore", () => {
     const storage = memory();
     new ChallengeBestStore(() => storage).record("easy", 4, false);
     expect(JSON.parse(storage.values.get(CHALLENGE_STORAGE_KEY) ?? "")).toEqual({
-      schemaVersion: 1,
+      schemaVersion: 2,
       playlists: { easy: { entriesCleared: 4, completed: false } },
     });
     expect(new ChallengeBestStore(() => storage).read("easy")).toEqual({ entriesCleared: 4, completed: false });
@@ -76,17 +76,18 @@ describe("ChallengeBestStore", () => {
   test.each([
     ["malformed JSON", "{"],
     ["null", "null"],
-    ["a wrong schema version", JSON.stringify({ schemaVersion: 2, playlists: { easy: { entriesCleared: 3, completed: true } } })],
-    ["a missing playlists map", JSON.stringify({ schemaVersion: 1 })],
-    ["a malformed best", JSON.stringify({ schemaVersion: 1, playlists: { easy: { entriesCleared: -1, completed: "yes" } } })],
-    ["a fractional count", JSON.stringify({ schemaVersion: 1, playlists: { easy: { entriesCleared: 1.5, completed: false } } })],
+    ["a best of the six-fight playlists", JSON.stringify({ schemaVersion: 1, playlists: { easy: { entriesCleared: 6, completed: true } } })],
+    ["a later schema version", JSON.stringify({ schemaVersion: 3, playlists: { easy: { entriesCleared: 3, completed: true } } })],
+    ["a missing playlists map", JSON.stringify({ schemaVersion: 2 })],
+    ["a malformed best", JSON.stringify({ schemaVersion: 2, playlists: { easy: { entriesCleared: -1, completed: "yes" } } })],
+    ["a fractional count", JSON.stringify({ schemaVersion: 2, playlists: { easy: { entriesCleared: 1.5, completed: false } } })],
   ])("%s reads as empty and the next write overwrites it", (_name, text) => {
     const storage = memory(text);
     const store = new ChallengeBestStore(() => storage);
     expect(store.read("easy")).toEqual(EMPTY);
     store.record("normal", 2, false);
     expect(JSON.parse(storage.values.get(CHALLENGE_STORAGE_KEY) ?? "")).toEqual({
-      schemaVersion: 1,
+      schemaVersion: 2,
       playlists: { normal: { entriesCleared: 2, completed: false } },
     });
   });
@@ -122,13 +123,13 @@ describe("ChallengeBestStore", () => {
   });
 
   test("a stored zero best is valid and read back", () => {
-    const text = JSON.stringify({ schemaVersion: 1, playlists: { easy: { entriesCleared: 0, completed: true } } });
+    const text = JSON.stringify({ schemaVersion: 2, playlists: { easy: { entriesCleared: 0, completed: true } } });
     expect(new ChallengeBestStore(() => memory(text)).read("easy")).toEqual({ entriesCleared: 0, completed: true });
   });
 
   test("each field is validated on its own", () => {
     for (const best of [{ entriesCleared: -1, completed: false }, { entriesCleared: 1, completed: "yes" }]) {
-      const text = JSON.stringify({ schemaVersion: 1, playlists: { ok: { entriesCleared: 2, completed: true }, bad: best } });
+      const text = JSON.stringify({ schemaVersion: 2, playlists: { ok: { entriesCleared: 2, completed: true }, bad: best } });
       expect(new ChallengeBestStore(() => memory(text)).read("ok")).toEqual(EMPTY);
     }
   });

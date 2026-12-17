@@ -1,4 +1,4 @@
-import { DIFFICULTY_IDS, isDefeatEncounter, type Difficulty } from "./difficulties";
+import { DIFFICULTY_IDS, type Difficulty } from "./difficulties";
 import { ENCOUNTER_CONFIGS } from "./encounter/authored";
 import type { EncounterConfig } from "./encounter/types";
 import { isRecord, oneOf, reject, text } from "./validate/primitives";
@@ -7,7 +7,7 @@ import { isRecord, oneOf, reject, text } from "./validate/primitives";
 export type PlaylistEntry = Readonly<{
   encounterId: string;
   difficulty: Difficulty;
-  /** Zero-based top-level phase indices of the encounter's primary archetype, increasing; defeat encounters only. */
+  /** Zero-based top-level phase indices of the encounter's primary archetype, increasing. A survive encounter still ends on its survive time. */
   drillPhaseIndices?: readonly number[];
 }>;
 
@@ -29,7 +29,6 @@ function rejectUnknownKeys(value: Record<string, unknown>, allowed: readonly str
 
 function readDrill(value: unknown, path: string, config: EncounterConfig): readonly number[] {
   if (!Array.isArray(value) || value.length === 0) reject(path, "must be a nonempty list");
-  if (!isDefeatEncounter(config)) reject(path, "is allowed only on a defeat encounter");
   const phaseCount = config.archetypes[config.primaryArchetypeId].phases.length;
   const indices: readonly unknown[] = value;
   indices.forEach((index, position) => {

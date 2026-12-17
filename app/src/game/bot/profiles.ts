@@ -80,6 +80,8 @@ const PROFILES: Readonly<Record<string, Partial<BotOptions>>> = {
     // Her slow glaives box the bot in; at 200 the normal glaive circle drill ran out of search and took 3 hits (2026-12-16).
     maxExpansions: 400,
   },
+  // The rays cover the whole floor and the tank rows leave one gap: with the defaults it died at 13.5 s on hard (2026-12-17).
+  leucoryx: { horizonSteps: 120, maxExpansions: 3000, directions: 16 },
   patience: {
     strategy: fieldStrategy({ ...DEFAULT_FIELD_OPTIONS, safeDistanceTiles: PATIENCE_SAFE_DISTANCE_TILES }),
   },

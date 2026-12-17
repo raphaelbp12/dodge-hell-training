@@ -11,10 +11,11 @@ import { createPhasePreview } from "../game/phaser/phase-preview";
 import type { ReplayFile } from "../game/replay/replay";
 import type { ReplayLibrary } from "../storage/replays";
 import { AttemptHistory, HISTORY_STORAGE_KEY } from "../storage/attempts";
-import { ChallengeBestStore, CHALLENGE_STORAGE_KEY } from "../storage/challenge";
+import { ChallengeBestStore, CHALLENGE_SCHEMA_VERSION, CHALLENGE_STORAGE_KEY } from "../storage/challenge";
 import { encounterView } from "../test/encounter-view";
 import { challengeGoalOf, encounterName, playlistDifficultyLines } from "./challenge/goal";
 import { ChallengeScreen } from "./ChallengeScreen";
+import { fightName } from "./home/bossCards";
 import { selectedRulesVersion } from "./historyModel";
 
 // There is no prop seam for the Phaser runtime, so the module that creates it is faked.
@@ -99,7 +100,8 @@ const startRunOf = async (user: ReturnType<typeof userEvent.setup>, name: string
   await user.click(screen.getByRole("button", { name: "Start run" }));
 };
 const storeBests = (playlists: Record<string, { entriesCleared: number; completed: boolean }>) =>
-  storage.set(CHALLENGE_STORAGE_KEY, JSON.stringify({ schemaVersion: 1, playlists }));const survivedView = (extra: Partial<EncounterView> = {}) =>
+  storage.set(CHALLENGE_STORAGE_KEY, JSON.stringify({ schemaVersion: CHALLENGE_SCHEMA_VERSION, playlists }));
+const survivedView = (extra: Partial<EncounterView> = {}) =>
   encounterView({ status: "running", elapsedSeconds: 10, ...extra });
 const finish = (outcome: "cleared" | "death", rulesVersion = "x") =>
   act(() =>
@@ -110,33 +112,40 @@ const endedView = (outcome: "cleared" | "death") =>
     status: "ended",
     result: { attemptId: 1, rulesVersion: "x", elapsedSeconds: 12, hitsTaken: 1, outcome },
   });
+/** Clears the current fight and moves on, `count` times. */
+const clearFights = async (user: ReturnType<typeof userEvent.setup>, count: number) => {
+  for (let fight = 0; fight < count; fight += 1) {
+    publish(survivedView());
+    finish("cleared");
+    publish(endedView("cleared"));
+    await user.click(screen.getByRole("button", { name: "Next" }));
+  }
+};
+/** Leucoryx, the first fight that is won by the clock. */
+const SURVIVE_INDEX = 2;
 
-test("a first-time player gets Easy, with a 0 of 6 best and nothing started", () => {
+test("a first-time player gets Easy, with a 0 of 7 best and nothing started", () => {
   mount();
   const radios = within(screen.getByRole("group", { name: "Difficulty" })).getAllByRole("radio");
   expect(radios.map((radio) => radio.closest("label")!.textContent)).toEqual(["Easy", "Normal", "Hard"]);
   expect(screen.getByRole("radio", { name: "Easy" })).toBeChecked();
-  expect(within(screen.getByRole("region", { name: "Easy" })).getByText("Best run: 0 of 6 fights")).toBeVisible();
+  expect(within(screen.getByRole("region", { name: "Easy" })).getByText("Best run: 0 of 7 fights")).toBeVisible();
   expect(createEncounter).not.toHaveBeenCalled();
 });
 
-test("the selected difficulty lists each fight with its goal and the drilled phase label", async () => {
+test("the selected difficulty lists each fight with its goal and the drilled phase", async () => {
   const user = userEvent.setup();
   mount();
+  expect(screen.getByText("7 fights in a row, each with its own goal.")).toBeVisible();
   await user.click(screen.getByRole("radio", { name: "Hard" }));
   const hard = screen.getByRole("region", { name: "Hard" });
-  const items = within(within(hard).getByRole("list", { name: "Fights" })).getAllByRole("listitem");
-  expect(items).toHaveLength(6);
-  expect(items[0]).toHaveTextContent("Crystal Worm");
-  expect(items[2]).toHaveTextContent("Killer Bee Queen");
-  expect(items[2]).toHaveTextContent("Phase 3");
-  expect(items[5]).toHaveTextContent("Celestial");
+  const items = within(within(hard).getByRole("group", { name: "Fights" })).getAllByRole("listitem");
+  expect(items).toHaveLength(7);
   // Each fight says what clears it, so a survive fight and a defeat fight are told apart before Start.
-  playlist("hard").entries.forEach((entry, index) =>
-    expect(items[index]).toHaveTextContent(challengeGoalOf(entry).title),
-  );
-  expect(items[0]).toHaveTextContent(/Survive \d+ s/);
-  expect(items[2]).toHaveTextContent(/Cut the boss to \d+% health/);
+  expect(items[0]).toHaveTextContent(/Queen: Pond Barrage.*Cut to \d+% health/);
+  expect(items[1]).toHaveTextContent(/Queen: Glaive Circle.*Cut to \d+% health/);
+  expect(items[5]).toHaveTextContent(/Celestial.*Survive 60 s/);
+  expect(items[6]).toHaveTextContent(/Umi: Rage.*Survive 60 s/);
   expect(createEncounter).not.toHaveBeenCalled();
 });
 
@@ -156,7 +165,7 @@ test("selecting a difficulty only selects: its region, changes and best follow",
     expect(rows).toHaveLength(4);
   }
   await user.click(screen.getByRole("radio", { name: "Normal" }));
-  expect(within(screen.getByRole("region", { name: "Normal" })).getByText("Best run: 4 of 6 fights")).toBeVisible();
+  expect(within(screen.getByRole("region", { name: "Normal" })).getByText("Best run: 4 of 7 fights")).toBeVisible();
   expect(createEncounter).not.toHaveBeenCalled();
 });
 
@@ -201,14 +210,14 @@ test("Enter starts the selected difficulty with focus on the page or on a diffic
 });
 
 test("the default difficulty is the first one not completed, or the last when all are", () => {
-  storeBests({ easy: { entriesCleared: 6, completed: true }, normal: { entriesCleared: 4, completed: false } });
+  storeBests({ easy: { entriesCleared: 7, completed: true }, normal: { entriesCleared: 4, completed: false } });
   const first = mount();
   expect(screen.getByRole("radio", { name: "Normal" })).toBeChecked();
   first.unmount();
   storeBests({
-    easy: { entriesCleared: 6, completed: true },
-    normal: { entriesCleared: 6, completed: true },
-    hard: { entriesCleared: 6, completed: true },
+    easy: { entriesCleared: 7, completed: true },
+    normal: { entriesCleared: 7, completed: true },
+    hard: { entriesCleared: 7, completed: true },
   });
   mount();
   expect(screen.getByRole("radio", { name: "Hard" })).toBeChecked();
@@ -226,7 +235,7 @@ test("Start run carries the start-button ref and follows the picker in the tab o
   expect(screen.getByRole("button", { name: "Start run" })).toHaveFocus();
 });
 
-test("the preview shows O3: Celestial with its fight number, then Shatters: Patience every 25 s", async () => {
+test("the preview shows Celestial with its fight number, then Patience every 25 s", async () => {
   vi.useFakeTimers();
   vi.stubGlobal("matchMedia", () => ({ matches: false }));
   const preview = { destroy: vi.fn(), setPhase: vi.fn() };
@@ -236,21 +245,21 @@ test("the preview shows O3: Celestial with its fight number, then Shatters: Pati
     // The preview loads through a dynamic import; each one is awaited so none outlives the test.
     await vi.waitFor(() => expect(createPhasePreview).toHaveBeenCalledTimes(1));
     const fightOf = (id: string) => playlist("easy").entries.findIndex((entry) => entry.encounterId === id) + 1;
-    const captionOf = (id: string) => `Fight ${fightOf(id)} of 6 - ${encounterName(id)}`;
+    const captionOf = (id: string) => `Fight ${fightOf(id)} of 7 - ${fightName(id)}`;
     const showcased = () =>
-      within(screen.getByRole("list", { name: "Fights" }))
+      within(screen.getByRole("group", { name: "Fights" }))
         .getAllByRole("listitem")
         .filter((cell) => cell.hasAttribute("data-showcase"));
     expect(screen.getByText(captionOf("celestial"))).toBeInTheDocument();
     expect(showcased()).toHaveLength(1);
-    expect(showcased()[0]).toHaveTextContent(encounterName("celestial"));
+    expect(showcased()[0]).toHaveTextContent(fightName("celestial"));
     act(() => vi.advanceTimersByTime(25_000));
     // One preview at a time: the Celestial one is destroyed before the Patience one is made.
     await vi.waitFor(() => expect(createPhasePreview).toHaveBeenCalledTimes(2));
     expect(preview.destroy).toHaveBeenCalledTimes(1);
     expect(vi.mocked(createPhasePreview).mock.calls[1][1]).toBe(encounterConfigOf("patience"));
     expect(screen.getByText(captionOf("patience"))).toBeInTheDocument();
-    expect(showcased()[0]).toHaveTextContent(encounterName("patience"));
+    expect(showcased()[0]).toHaveTextContent(fightName("patience"));
     expect(document.querySelectorAll("[data-phase-preview]")).toHaveLength(1);
     act(() => vi.advanceTimersByTime(25_000));
     await vi.waitFor(() => expect(createPhasePreview).toHaveBeenCalledTimes(3));
@@ -261,13 +270,13 @@ test("the preview shows O3: Celestial with its fight number, then Shatters: Pati
   }
 });
 
-test("under reduced motion the preview stays on O3: Celestial", () => {
+test("under reduced motion the preview stays on Celestial", () => {
   vi.useFakeTimers();
   try {
     mount();
     act(() => vi.advanceTimersByTime(60_000));
-    expect(screen.getByText(new RegExp(`- ${encounterName("celestial")}$`))).toBeInTheDocument();
-    expect(screen.queryByText(new RegExp(`- ${encounterName("patience")}$`))).not.toBeInTheDocument();
+    expect(screen.getByText(/- Celestial$/)).toBeInTheDocument();
+    expect(screen.queryByText(/- Patience$/)).not.toBeInTheDocument();
   } finally {
     vi.useRealTimers();
   }
@@ -281,7 +290,7 @@ test("Start plays entry 1 with its challenge identity, no debug settings and no 
   const expected = entryOf("normal", 0);
   expect(options.config).toEqual(expected.config);
   expect(options.config!.rulesVersion).toMatch(/-challenge-normal-d\d+$/);
-  expect(options.drill).toEqual({ drill: null });
+  expect(options.drill).toEqual({ drill: { phaseIndices: [2], loop: false } });
   expect(options.replay).toBeUndefined();
   expect(options.initialDebugSettings).toBeUndefined();
 });
@@ -294,7 +303,7 @@ test("a run hides the phase selector, debug and replay controls and shows the fi
   expect(screen.queryByRole("button", { name: "Phases" })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Debug" })).not.toBeInTheDocument();
   expect(screen.queryByText(/Load replay/)).not.toBeInTheDocument();
-  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 1 of 6, Hard");
+  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 1 of 7, Hard");
   expect(screen.getByRole("button", { name: "Resume" })).toBeInTheDocument();
   expect(screen.getByLabelText("Session HUD")).toHaveTextContent(challengeGoalOf(playlist("hard").entries[0]).title);
 });
@@ -319,7 +328,9 @@ test("the countdown shows only on a survive entry and reads the published elapse
   const user = userEvent.setup();
   mount();
   await startRunOf(user, "Normal");
-  const seconds = entryOf("normal", 0).config.surviveSeconds!;
+  await clearFights(user, SURVIVE_INDEX);
+  expect(options.drill).toEqual({ drill: null });
+  const seconds = entryOf("normal", SURVIVE_INDEX).config.surviveSeconds!;
   publish(survivedView({ surviveClockSeconds: 10 }));
   expect(screen.getByLabelText("Time remaining")).toHaveTextContent(`${(seconds - 10).toFixed(1)} s`);
   publish(survivedView({ surviveClockSeconds: seconds + 5 }));
@@ -330,22 +341,15 @@ test("a defeat entry shows no countdown and drills its phase once", async () => 
   const user = userEvent.setup();
   mount();
   await startRunOf(user, "Hard");
-  publish(survivedView());
-  finish("cleared");
-  publish(endedView("cleared"));
-  await user.click(screen.getByRole("button", { name: "Next" }));
-  publish(survivedView());
-  finish("cleared");
-  publish(endedView("cleared"));
-  await user.click(screen.getByRole("button", { name: "Next" }));
-  expect(options.drill).toEqual({ drill: entryOf("hard", 2).drill });
-  publish(survivedView({ phaseIndex: 2, phaseCount: 3, bossHealthFraction: 0.7 }));
-  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 3 of 6, Hard");
+  await clearFights(user, 1);
+  expect(options.drill).toEqual({ drill: { phaseIndices: [3], loop: false } });
+  publish(survivedView({ phaseIndex: 3, phaseCount: 8, bossHealthFraction: 0.5 }));
+  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 2 of 7, Hard");
   expect(screen.queryByLabelText("Time remaining")).not.toBeInTheDocument();
   // It says to attack instead: the goal is a boss health, with the health now beside it.
   const hud = screen.getByLabelText("Session HUD");
-  expect(hud).toHaveTextContent(challengeGoalOf(playlist("hard").entries[2]).title);
-  expect(hud).toHaveTextContent("Boss at 70%");
+  expect(hud).toHaveTextContent(challengeGoalOf(playlist("hard").entries[1]).title);
+  expect(hud).toHaveTextContent("Boss at 50%");
 });
 
 test("the History panel reads the current entry's challenge identity, on the results panel and not under the fight", async () => {
@@ -366,10 +370,10 @@ test("a baseline attempt is never written to the baseline history identity", asy
   const user = userEvent.setup();
   mount();
   await startRunOf(user, "Easy");
-  // The runtime stamps a result with the identity of the config the screen handed it.
-  finish("death", options.config!.rulesVersion);
+  // The runtime stamps a result with the identity of the config and drill the screen handed it.
   const entry = entryOf("easy", 0);
   const challengeIdentity = selectedRulesVersion(entry.config, entry.drill);
+  finish("death", challengeIdentity);
   const baselineIdentity = selectedRulesVersion(ENCOUNTER_CONFIG, null);
   expect(challengeIdentity).not.toBe(baselineIdentity);
   const saved = JSON.parse(storage.get(HISTORY_STORAGE_KEY)!).records as { rulesVersion: string }[];
@@ -386,12 +390,12 @@ test("Restart run and the R key start a new run from entry 1", async () => {
   publish(endedView("cleared"));
   await user.click(screen.getByRole("button", { name: "Next" }));
   publish(survivedView());
-  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 2 of 6");
+  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 2 of 7");
   await user.click(screen.getByRole("button", { name: "Restart run" }));
   expect(created).toHaveLength(3);
   expect(options.config).toEqual(entryOf("normal", 0).config);
   publish(survivedView());
-  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 1 of 6");
+  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 1 of 7");
   expect(handle.retry).not.toHaveBeenCalled();
   // The runtime's own R key asks the screen instead of retrying the entry.
   act(() => options.onRetryRequest!());
@@ -406,11 +410,12 @@ test("an entry cleared offers Next, advances exactly one entry and starts a fres
   finish("cleared");
   publish(endedView("cleared"));
   expect(screen.getByRole("button", { name: "Next" })).toBeVisible();
-  expect(screen.getByText("Fight 1 of 6")).toBeVisible();
+  expect(screen.getByText("Fight 1 of 7")).toBeVisible();
   // The panel names what comes next, with its goal.
   const next = playlist("normal").entries[1];
   const panel = screen.getByRole("region", { name: /^Goal met/ });
-  expect(within(panel).getByText(encounterName(next.encounterId))).toBeVisible();
+  // The Queen is both the fight just cleared and the next one, so her name is there twice.
+  expect(within(panel).getAllByText(encounterName(next.encounterId))).toHaveLength(2);
   expect(within(panel).getByText(challengeGoalOf(next).title)).toBeVisible();
   // Leaving between fights throws the run away, and the control says so.
   expect(screen.getByRole("button", { name: "Abandon run" })).toBeVisible();
@@ -427,16 +432,11 @@ test("a failed run names its entry, offers New run and the playlist screen, no e
   const user = userEvent.setup();
   mount();
   await startRunOf(user, "Normal");
-  for (let entry = 0; entry < 2; entry += 1) {
-    publish(survivedView());
-    finish("cleared");
-    publish(endedView("cleared"));
-    await user.click(screen.getByRole("button", { name: "Next" }));
-  }
+  await clearFights(user, 2);
   publish(survivedView());
   finish("death");
   publish(endedView("death"));
-  expect(screen.getByText("Run over at fight 3 of 6")).toBeVisible();
+  expect(screen.getByText("Run over at fight 3 of 7")).toBeVisible();
   expect(screen.queryByRole("button", { name: "Next" })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Retry" })).not.toBeInTheDocument();
   expect(JSON.parse(storage.get(CHALLENGE_STORAGE_KEY)!).playlists.normal).toEqual({
@@ -449,36 +449,28 @@ test("a failed run names its entry, offers New run and the playlist screen, no e
 
 test("a failed run never lowers a stored better result", async () => {
   const user = userEvent.setup();
-  storage.set(
-    CHALLENGE_STORAGE_KEY,
-    JSON.stringify({ schemaVersion: 1, playlists: { normal: { entriesCleared: 4, completed: false } } }),
-  );
+  storeBests({ normal: { entriesCleared: 4, completed: false } });
   mount();
   await startRunOf(user, "Normal");
   publish(survivedView());
   finish("death");
   publish(endedView("death"));
   await user.click(screen.getByRole("button", { name: "Playlists" }));
-  expect(within(screen.getByRole("region", { name: "Normal" })).getByText("Best run: 4 of 6 fights")).toBeVisible();
+  expect(within(screen.getByRole("region", { name: "Normal" })).getByText("Best run: 4 of 7 fights")).toBeVisible();
 });
 
 test("clearing the last entry shows Playlist complete, records completion and has no Next", async () => {
   const user = userEvent.setup();
   mount();
   await startRunOf(user, "Easy");
-  for (let entry = 0; entry < 5; entry += 1) {
-    publish(survivedView());
-    finish("cleared");
-    publish(endedView("cleared"));
-    await user.click(screen.getByRole("button", { name: "Next" }));
-  }
+  await clearFights(user, 6);
   publish(survivedView());
   finish("cleared");
   publish(endedView("cleared"));
   expect(screen.getByText("Playlist complete")).toBeVisible();
   expect(screen.queryByRole("button", { name: "Next" })).not.toBeInTheDocument();
   expect(JSON.parse(storage.get(CHALLENGE_STORAGE_KEY)!).playlists.easy).toEqual({
-    entriesCleared: 6,
+    entriesCleared: 7,
     completed: true,
   });
   await user.click(screen.getByRole("button", { name: "Playlists" }));

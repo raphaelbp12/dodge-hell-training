@@ -18,10 +18,10 @@ import type { ChallengeBestStore } from "../storage/challenge";
 import type { ZoomPreference } from "../storage/zoom";
 import { RunPips } from "./challenge/ChallengeHud";
 import { challengeGoalOf, encounterName, playlistDifficultyLines } from "./challenge/goal";
+import { RunTrail } from "./challenge/RunTrail";
 import type { ChallengeSession } from "./challengeSession";
-import { DiscordCard } from "./DiscordCard";
 import { EncounterScreen } from "./EncounterScreen";
-import { BossEmblem } from "./home/BossEmblem";
+import { fightName } from "./home/bossCards";
 import { PreviewWindow } from "./home/PreviewWindow";
 import { PageFooter } from "./PageFooter";
 import { motionAllowed } from "./PhasePreview";
@@ -30,12 +30,6 @@ import styles from "./challenge/Challenge.module.css";
 const noop = () => undefined;
 
 const capitalised = (word: string) => `${word[0].toUpperCase()}${word.slice(1)}`;
-
-/** "6 fights in a row. " while every playlist has the same length; nothing otherwise. */
-const fightsInARow = (playlists: readonly Playlist[]) =>
-  playlists.every((playlist) => playlist.entries.length === playlists[0].entries.length)
-    ? `${playlists[0].entries.length} fights in a row. `
-    : "";
 
 /** The landing's live preview alternates between these two fights. */
 const SHOWCASE_ENCOUNTER_IDS = ["celestial", "patience"];
@@ -153,48 +147,61 @@ export function ChallengeScreen({
     const selected = playlistOf(selectedId);
     const best = bests.read(selected.id);
     const count = selected.entries.length;
+    const cleared = best.completed ? count : best.entriesCleared;
     const changes = playlistDifficultyLines(selected);
     const showcaseId = SHOWCASE_ENCOUNTER_IDS[showcase];
     const showcaseFight = selected.entries.findIndex((fight) => fight.encounterId === showcaseId);
     return (
       <div className={styles.list} style={{ "--accent": LEVEL_ACCENTS[selected.id] } as CSSProperties}>
         <section className={styles.landing} data-playlist={selected.id} aria-label={selected.displayName}>
-          <div className={styles.pitch}>
-            <p className={styles.kicker}>Challenge</p>
-            <h1>One run, no retries</h1>
-            <ul className={styles.rules}>
-              <li>{fightsInARow(PLAYLISTS)}Meet each fight&apos;s goal to move on to the next.</li>
-              <li>Every fight starts at full health.</li>
-              <li>A death ends the run. The next run starts from the first fight.</li>
-            </ul>
-            <fieldset className={styles.difficulty}>
-              <legend>
-                Difficulty{" "}
-                <span className={styles.keyHint} aria-hidden="true">
-                  <kbd>A</kbd> <kbd>D</kbd>
-                </span>
-              </legend>
-              {PLAYLISTS.map((playlist) => (
-                <label
-                  key={playlist.id}
-                  data-playlist={playlist.id}
-                  style={{ "--level": LEVEL_ACCENTS[playlist.id] } as CSSProperties}
-                >
-                  <input
-                    type="radio"
-                    name="difficulty"
-                    checked={playlist.id === selected.id}
-                    onChange={() => setSelectedId(playlist.id)}
-                  />
-                  {playlist.displayName}
-                </label>
-              ))}
-            </fieldset>
-            <ul className={styles.changes} aria-label="What this difficulty changes">
-              {(changes ?? ["Difficulty varies by fight"]).map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
+          <div className={styles.stage}>
+            <PreviewWindow
+              config={encounterConfigOf(showcaseId)}
+              phaseIndex={0}
+              caption={`${showcaseFight < 0 ? "" : `Fight ${showcaseFight + 1} of ${count} - `}${fightName(showcaseId)}`}
+            />
+            <div className={styles.pitch}>
+              <h1>One run, no retries</h1>
+              <ul className={styles.rules}>
+                <li>{count} fights in a row, each with its own goal.</li>
+                <li>Every fight starts at full health.</li>
+                <li>A death ends the run.</li>
+              </ul>
+            </div>
+            <div className={styles.levels}>
+              <fieldset className={styles.difficulty}>
+                <legend>
+                  Difficulty{" "}
+                  <span className={styles.keyHint} aria-hidden="true">
+                    <kbd>A</kbd> <kbd>D</kbd>
+                  </span>
+                </legend>
+                {PLAYLISTS.map((playlist) => (
+                  <label
+                    key={playlist.id}
+                    data-playlist={playlist.id}
+                    style={{ "--level": LEVEL_ACCENTS[playlist.id] } as CSSProperties}
+                  >
+                    <input
+                      type="radio"
+                      name="difficulty"
+                      checked={playlist.id === selected.id}
+                      onChange={() => setSelectedId(playlist.id)}
+                    />
+                    {playlist.displayName}
+                  </label>
+                ))}
+              </fieldset>
+              <ul className={styles.changes} aria-label="What this difficulty changes">
+                {(changes ?? ["Difficulty varies by fight"]).map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+              <p className={styles.best}>
+                <RunPips count={count} cleared={cleared} />
+                {best.completed ? "Completed" : `Best run: ${cleared} of ${count} fights`}
+              </p>
+            </div>
             <div className={styles.cta}>
               <button ref={startButton} className={styles.start} type="button" onClick={() => newRun(selected)}>
                 Start run
@@ -203,48 +210,8 @@ export function ChallengeScreen({
                 <kbd>Enter</kbd>
               </span>
             </div>
-            <p className={styles.keys}>
-              <span>
-                <kbd>WASD</kbd> move
-              </span>
-              <span>
-                <kbd>Esc</kbd> pause
-              </span>
-            </p>
-            <DiscordCard />
           </div>
-          <div className={styles.stage}>
-            <PreviewWindow
-              config={encounterConfigOf(showcaseId)}
-              phaseIndex={0}
-              caption={`${showcaseFight < 0 ? "" : `Fight ${showcaseFight + 1} of ${count} - `}${encounterName(showcaseId)}`}
-            />
-          </div>
-          <ol className={styles.route} aria-label="Fights">
-            {selected.entries.map((fight, index) => {
-              const goal = challengeGoalOf(fight);
-              return (
-                <li key={index} data-showcase={fight.encounterId === showcaseId || undefined}>
-                  <span className={styles.emblem}>
-                    <BossEmblem id={fight.encounterId} />
-                  </span>
-                  <span className={styles.fight}>
-                    {encounterName(fight.encounterId)}
-                    {/* Only a mixed playlist needs the level on each fight. */}
-                    {!changes && <small>{capitalised(fight.difficulty)}</small>}
-                  </span>
-                  <span className={styles.goal}>
-                    {goal.title}
-                    {goal.detail && <small>{goal.detail}</small>}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-          <p className={styles.best}>
-            <RunPips count={count} cleared={best.completed ? count : best.entriesCleared} />
-            {best.completed ? "Completed" : `Best run: ${best.entriesCleared} of ${count} fights`}
-          </p>
+          <RunTrail playlist={selected} cleared={cleared} showcaseId={showcaseId} />
         </section>
         <PageFooter />
       </div>

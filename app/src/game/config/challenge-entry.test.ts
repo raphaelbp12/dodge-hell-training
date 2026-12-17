@@ -79,6 +79,22 @@ describe("resolveChallengeEntry", () => {
       }
   });
 
+  // On hard the phase's own clock exit and the survive goal fall on the same step: either way it is a clear.
+  test.each(DIFFICULTY_IDS)("the Umi Rage drill on %s stays in Rage and clears at its survive time", (difficulty) => {
+    const { config, drill } = resolveChallengeEntry({ encounterId: "kitsune-umi", difficulty, drillPhaseIndices: [1] });
+    const state = createSimulation(config, SEED, { drill });
+    const umi = state.enemies.find((enemy) => enemy.archetypeId === config.primaryArchetypeId)!;
+    const steps = Math.round(config.surviveSeconds! / STEP_SECONDS);
+    for (let step = 0; step <= steps && state.phase === "playing"; step++) {
+      expect(umi.phaseIndex).toBe(1);
+      // The player stands still and is hit several times a step; this test is about the clock.
+      state.player.healthHp = 1e6;
+      advanceSimulation(state, STEP_SECONDS, IDLE_INPUT);
+    }
+    expect(state.phase).toBe("cleared");
+    expect(state.surviveClockTicks * STEP_SECONDS).toBeCloseTo(config.surviveSeconds!, 1);
+  });
+
   test("a normal entry has its own identity but today's values", () => {
     const normal = resolveChallengeEntry({ encounterId: "miasma", difficulty: "normal" }).config;
     const baseline = encounterConfigOf("miasma");

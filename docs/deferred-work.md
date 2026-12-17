@@ -149,7 +149,7 @@ Rules for this register:
 
 ### D15 - Licensing Review For Recreated Projectile Pixel Art
 
-**What.** A licensing review of the recreated ROTMG projectile pixel grids and palettes, and a decision on distribution or replacement art.
+**What.** A licensing review of the recreated ROTMG pixel grids and palettes, the projectiles and, since 2026-12-16, the boss and portal icons of the menus ([boss art source](boss-art-source.md)), and a decision on distribution or replacement art.
 
 **Why deferred.** The user approved exact code-generated recreation for this non-commercial trainer and said copyright can be addressed later. No third-party image file is shipped.
 

@@ -5,12 +5,14 @@ import hardPlaylist from "../src/game/data/playlists/hard.json" with { type: "js
 import normalPlaylist from "../src/game/data/playlists/normal.json" with { type: "json" };
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
 import {
+  cutBossHealth,
   enableGodMode,
   finishCountdown,
   inspect,
   installControlledClock,
   openChallenge,
   seededUrl,
+  setSurviveClock,
   sourceExport,
   startRun,
   stepUntil,
@@ -50,6 +52,13 @@ async function stepToResult(page: Page, maxFrames: number, frameMilliseconds: nu
   return view.result!;
 }
 
+/** Ends a Queen fight by health: 0.4 is below the goals of both her Challenge fights (0.6 and 0.45). */
+async function clearQueenFight(page: Page) {
+  await cutBossHealth(page, 0.4);
+  // The next step sees the health; the 20-frame floor is the bound.
+  return stepToResult(page, 20, 250);
+}
+
 test.beforeEach(async ({ page }) => installControlledClock(page));
 
 test("the landing page opens on Challenge and shows each playlist's entries when selected", async ({ page }) => {
@@ -59,14 +68,13 @@ test("the landing page opens on Challenge and shows each playlist's entries when
   for (const playlist of playlists) {
     await page.getByRole("radio", { name: playlist.displayName, exact: true }).check();
     const card = page.getByRole("region", { name: playlist.displayName, exact: true });
-    // A card holds two lists: what its difficulty changes, and its fights.
-    const fights = card.getByRole("list", { name: "Fights" }).getByRole("listitem");
+    const fights = card.getByRole("group", { name: "Fights" }).getByRole("listitem");
     await expect(fights).toHaveCount(playlist.entries.length);
     for (const [index, entry] of playlist.entries.entries()) {
-      await expect(fights.nth(index)).toContainText(encounters[entry.encounterId].displayName);
+      await expect(fights.nth(index)).toContainText(String(index + 1));
       // Each fight states its goal: a time to survive, or a boss health to reach.
       const seconds = surviveSecondsOf(entry.encounterId, entry.difficulty);
-      await expect(fights.nth(index)).toContainText(seconds === undefined ? "boss" : `Survive ${seconds} s`);
+      await expect(fights.nth(index)).toContainText(seconds === undefined ? /Cut to \d+% health/ : `Survive ${seconds} s`);
     }
     await expect(card.getByRole("list", { name: "What this difficulty changes" }).getByRole("listitem")).not.toHaveCount(0);
   }
@@ -140,43 +148,46 @@ test("an encounter parameter opens Training with Start focused", async ({ page }
 });
 
 test("a cleared entry offers Next and the next entry starts with full health", async ({ page }) => {
-  // Measured: 30 frames of 1000 ms take about 17 s idle and 60 s under one busy loop per core.
-  test.setTimeout(240_000);
+  test.setTimeout(120_000);
   await openChallenge(page);
   await startPlaylist(page, easy);
-  const first = easy.entries[0];
-  const surviveSeconds = surviveSecondsOf(first.encounterId, first.difficulty)!;
   await expect(page.getByLabel("Challenge entry")).toHaveText(entryLine(0, easy));
-  const countdown = page.getByLabel("Time remaining");
-  await expect(countdown).toBeVisible();
-  await expect(page.getByLabel("Session HUD")).toContainText(`Survive ${surviveSeconds} s`);
+  // The first two fights are won by cutting the Queen's health, so they have no timer.
+  await expect(page.getByLabel("Time remaining")).toHaveCount(0);
+  await expect(page.getByLabel("Session HUD")).toContainText(/Cut the boss to \d+% health/);
   // Nothing sits under the playfield in a run: the attempt history waits for the results panel.
   await expect(page.getByRole("region", { name: "Attempt history" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Phases", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Debug", exact: true })).toHaveCount(0);
   await expect(nav(page, "Replays")).toHaveCount(0);
   const fullHealth = (await inspect(page)).player.healthHp;
-  await enableGodMode(page);
-  // 30 s survive time / 1 s steps = 30 frames; the bound is five times that.
-  const result = await stepToResult(page, Math.ceil(surviveSeconds) * 5, 1000);
-  expect(result.outcome).toBe("cleared");
-  expect(result.elapsedSeconds).toBeGreaterThanOrEqual(surviveSeconds);
+  expect((await clearQueenFight(page)).outcome).toBe("cleared");
   await expect(page.getByRole("button", { name: "Next", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Download replay" })).toHaveCount(0);
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await finishCountdown(page, false);
   await expect(page.getByLabel("Challenge entry")).toHaveText(entryLine(1, easy));
   expect((await inspect(page)).player.healthHp).toBe(fullHealth);
+
+  // The third fight is won by the clock.
+  expect((await clearQueenFight(page)).outcome).toBe("cleared");
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await finishCountdown(page, false);
+  await expect(page.getByLabel("Challenge entry")).toHaveText(entryLine(2, easy));
+  const seconds = surviveSecondsOf(easy.entries[2].encounterId, easy.entries[2].difficulty)!;
+  await expect(page.getByLabel("Time remaining")).toBeVisible();
+  await expect(page.getByLabel("Session HUD")).toContainText(`Survive ${seconds} s`);
+  await enableGodMode(page);
+  await setSurviveClock(page, seconds - 1);
+  // 1 s is 4 frames of 250 ms; the 20-frame floor is the bound.
+  expect((await stepToResult(page, 20, 250)).outcome).toBe("cleared");
 });
 
 test("a death ends the run, offers only a new run, and the best result survives a reload", async ({ page }) => {
-  // Measured: the entry-1 clear plus a death take about 28 s idle and 102 s under one busy loop per core.
   test.setTimeout(240_000);
   await openChallenge(page);
   await startPlaylist(page, easy);
-  const first = easy.entries[0];
-  await enableGodMode(page);
-  expect((await stepToResult(page, Math.ceil(surviveSecondsOf(first.encounterId, first.difficulty)!) * 5, 1000)).outcome).toBe("cleared");
+  expect((await clearQueenFight(page)).outcome).toBe("cleared");
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await finishCountdown(page, false);
   // Entry 2 without god mode: the standing player dies. 120 frames of 250 ms is 30 s of simulated time.

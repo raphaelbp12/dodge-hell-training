@@ -1,5 +1,5 @@
 import { resolveChallengeEntry, type ChallengeEntryConfig } from "../config/challenge-entry";
-import { DIFFICULTY_IDS, isDefeatEncounter, type Difficulty } from "../config/difficulties";
+import { DIFFICULTY_IDS, type Difficulty } from "../config/difficulties";
 import { ENCOUNTER_CONFIGS } from "../config/encounter";
 import type { SimulationInput } from "../models";
 
@@ -172,11 +172,7 @@ function validateChallenge(value: unknown, encounterId: string): void {
   } catch {
     // Reported below.
   }
-  // A playlist allows a drill only on a defeat encounter, so a file may not bring one elsewhere.
-  if (
-    challenge.drillPhaseIndices !== undefined &&
-    !(drill && isDefeatEncounter(ENCOUNTER_CONFIGS[encounterId]))
-  )
+  if (challenge.drillPhaseIndices !== undefined && !drill)
     reject("challenge.drillPhaseIndices", "must be a phase drill of this encounter");
   if (!resolved) reject("challenge", "has no difficulty for this encounter");
 }

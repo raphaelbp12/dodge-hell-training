@@ -1,12 +1,13 @@
 import type { HistoryStorage } from "./attempts";
 
 export const CHALLENGE_STORAGE_KEY = "dodge-hell-training.challenge";
-export const CHALLENGE_SCHEMA_VERSION = 1;
+/** Version 2 dropped the bests of the six-fight playlists: a count or a completion of other fights means nothing here. */
+export const CHALLENGE_SCHEMA_VERSION = 2;
 
 /** Plan V54 DC-V54-20: the best result of one playlist. Run progress is never stored (DC-V54-18). */
 export type ChallengeBest = Readonly<{ entriesCleared: number; completed: boolean }>;
 export type ChallengeBestSnapshot = Readonly<{
-  schemaVersion: 1;
+  schemaVersion: 2;
   playlists: Readonly<Record<string, ChallengeBest>>;
 }>;
 

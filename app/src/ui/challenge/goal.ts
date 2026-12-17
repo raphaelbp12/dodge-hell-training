@@ -26,25 +26,26 @@ const SWORD_HINT = "Aim the sword with the mouse. Stay in reach.";
 /** A survive encounter is cleared by the clock; any other by cutting the boss's health to where its last drilled phase ends. */
 export function challengeGoalOf(entry: PlaylistEntry): ChallengeGoal {
   const { surviveSeconds } = difficultySpecOf(entry.encounterId, entry.difficulty);
+  const config = encounterConfigOf(entry.encounterId);
+  const drilled = entry.drillPhaseIndices;
+  const labels = ladderPhasesOf(config);
+  const detail = drilled?.map((index) => labels[index].label).join(", ") ?? null;
   if (surviveSeconds !== undefined)
     return {
       title: `Survive ${surviveSeconds} s`,
       hint: "Stay alive until the timer reaches zero.",
-      detail: null,
+      detail,
       surviveSeconds,
       health: null,
     };
-  const config = encounterConfigOf(entry.encounterId);
-  const drilled = entry.drillPhaseIndices;
   if (!drilled)
-    return { title: "Defeat the boss", hint: SWORD_HINT, detail: null, surviveSeconds: null, health: { from: 1, to: 0 } };
+    return { title: "Defeat the boss", hint: SWORD_HINT, detail, surviveSeconds: null, health: { from: 1, to: 0 } };
   const { phases } = primaryArchetype(config);
   const to = phases[drilled[drilled.length - 1] + 1]?.enterAtHpFraction ?? 0;
-  const labels = ladderPhasesOf(config);
   return {
     title: to === 0 ? "Defeat the boss" : `Cut the boss to ${bossHealthPercent(to)}% health`,
     hint: SWORD_HINT,
-    detail: drilled.map((index) => labels[index].label).join(", "),
+    detail,
     surviveSeconds: null,
     health: { from: phases[drilled[0]].enterAtHpFraction, to },
   };

@@ -9,6 +9,15 @@ type ChangelogEntry = Readonly<{
 
 const ENTRIES: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-17",
+    label: "17 Dec 2026",
+    items: [
+      "The Training page has a new look: bosses are dungeon portals, grouped as RotMG and Custom. Oryx 3's three fights are now the phases of one boss.",
+      "The Killer Bee Queen is marked Unpolished: all her phases are there, but they still need tuning.",
+      "Challenges are now seven fights: the Queen's Pond Barrage and Glaive Circle, Oryx 3's three phases, Patience and Kitsune Umi's Rage. Crystal Worm and Loom stay in Training. Best runs start again from zero, because the fights are different.",
+    ],
+  },
+  {
     date: "2026-12-16",
     label: "16 Dec 2026",
     items: [
