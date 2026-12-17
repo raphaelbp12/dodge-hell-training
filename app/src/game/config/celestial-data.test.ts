@@ -16,7 +16,7 @@ const PRISM_ORIGIN_Y = -6.5625;
 
 test("identity, arena, player, capacity and session match sheet section 2", () => {
   const entry = encounterData.encounters.celestial;
-  expect(entry.rulesVersion).toBe("celestial-paladin-v3");
+  expect(entry.rulesVersion).toBe("celestial-paladin-v4");
   expect(entry.displayName).toBe("O3: Celestial");
   expect(entry.primaryArchetype).toBe("celestial-prism");
   expect(entry.arenaId).toBe("celestial-octagon");
@@ -50,9 +50,9 @@ test("identity, arena, player, capacity and session match sheet section 2", () =
     hazards: [],
   });
   const config = encounterConfigOf("celestial");
-  expect(config.rulesVersion).toBe("celestial-paladin-v3");
+  expect(config.rulesVersion).toBe("celestial-paladin-v4");
   expect(config.maxConcurrentMinions).toBe(36);
-  expect(fingerprint.celestial.rulesVersion).toBe("celestial-paladin-v3");
+  expect(fingerprint.celestial.rulesVersion).toBe("celestial-paladin-v4");
 });
 
 test("the four projectiles match sheet section 6", () => {

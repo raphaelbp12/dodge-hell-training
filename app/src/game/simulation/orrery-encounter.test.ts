@@ -73,7 +73,7 @@ function newShards(state: Sim, count: number, projectileId: string, each?: (step
 const steps = (fresh: Fresh[]) => [...new Set(fresh.map((f) => f.step))];
 
 test("the arena, the player, the rules version and the 28 enemies after the first step", () => {
-  expect(CONFIG.rulesVersion).toBe("orrery-paladin-v3");
+  expect(CONFIG.rulesVersion).toBe("orrery-paladin-v4");
   expect(CONFIG.arena.shape).toMatchObject({ kind: "circle", radiusTiles: 11.5 });
   const state = createSimulation(CONFIG, SEED);
   expect(state.player.positionTiles).toEqual({ x: 0, y: 5.5 });
@@ -398,5 +398,5 @@ test("no existing encounter's rules version changed", () => {
     "killer-bee-queen": undefined,
   });
   expect(encounterConfigOf("loom").rulesVersion).toBe("loom-paladin-v2");
-  expect(encounterConfigOf("celestial").rulesVersion).toBe("celestial-paladin-v3");
+  expect(encounterConfigOf("celestial").rulesVersion).toBe("celestial-paladin-v4");
 });

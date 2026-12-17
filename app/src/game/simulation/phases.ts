@@ -60,6 +60,23 @@ function setHealthToPhaseEntry(
     });
 }
 
+/** Removes `ownerId`'s minions of `phase`'s spawn archetypes, with every enemy they spawned in turn. */
+function despawnPhaseEntryMinions(state: SimulationState, ownerId: number, phase: PhaseSpec): void {
+  const archetypeIds = new Set(
+    [phase.spawns, ...(phase.subPhases ?? []).map((subPhase) => subPhase.spawns)]
+      .flatMap((specs) => specs ?? [])
+      .map((spec) => spec.archetypeId),
+  );
+  const removed = new Set<number>();
+  for (const enemy of state.enemies)
+    if (enemy.spawnedByEnemyId === ownerId && archetypeIds.has(enemy.archetypeId))
+      removed.add(enemy.id);
+  // Spawners precede what they spawn in the list, so one pass reaches every descendant.
+  for (const enemy of state.enemies)
+    if (enemy.spawnedByEnemyId !== null && removed.has(enemy.spawnedByEnemyId)) removed.add(enemy.id);
+  if (removed.size > 0) state.enemies = state.enemies.filter((enemy) => !removed.has(enemy.id));
+}
+
 /**
  * Removes every enemy `ownerId` spawned with `despawnOnExit` set (K: the
  * source's Killer Bees despawning when the Queen switches attacks). Their
@@ -291,7 +308,10 @@ export function enterPhase(
  * phases it skipped, then enters through the normal mechanism so clocks,
  * telegraph, invulnerability and spawns all apply exactly as a real entry
  * would. Shared by `createSimulation`'s drill start, every drill jump, and
- * the debug panel's phase jump.
+ * the debug panel's phase jump. A drill entry replaces the phase's entry
+ * minions rather than adding to them (issue #177 follow-up, owner decision 2026-12-17): the
+ * enemy's minions of the phase's spawn archetypes, and everything they
+ * spawned, are removed first, then the entry spawns them afresh.
  */
 export function enterDrillPhase(
   state: SimulationState,
@@ -300,6 +320,7 @@ export function enterDrillPhase(
   index: number,
   events?: SimulationEvent[],
 ): void {
+  despawnPhaseEntryMinions(state, enemy.id, archetype.phases[index]);
   setHealthToPhaseEntry(enemy, archetype.phases[index], state.elapsedSeconds, events);
   enterPhase(state, enemy, archetype, index);
 }
