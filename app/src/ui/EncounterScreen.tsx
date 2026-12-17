@@ -17,7 +17,6 @@ import { ladderPhasesOf } from "./phaseLadderModel";
 import { createRuntimeId } from "./runtimeId";
 import type { AttemptHistory, HistorySnapshot } from "../storage/attempts";
 import type { ZoomPreference } from "../storage/zoom";
-import type { PlayerSkinId } from "../game/config/skins";
 import type { DrillSelection } from "../game/models";
 import { DEBUG_RULES_VERSION, type DebugSettings } from "../game/config/debug";
 import { PhaseSelector } from "./PhaseSelector";
@@ -83,10 +82,7 @@ export function EncounterScreen({
   library,
   onWatchReplay,
   onNextReplay,
-  skin,
 }: {
-  /** Cosmetic player look; read at mount, a change applies from the next fight. */
-  skin?: PlayerSkinId;
   zoomPreference: RefObject<number>;
   /** Presentation-only overlays flag, kept in memory across Retry and Home (D-50-4). */
   overlaysPreference: RefObject<boolean>;
@@ -206,7 +202,6 @@ export function EncounterScreen({
         replay: initialReplay.current ?? undefined,
         challengeEntry: challengeRef.current?.entry,
         initialZoom: zoomPreference.current,
-        initialSkin: skin,
         initialOverlaysVisible: overlaysPreference.current,
         onOverlaysVisibleChange: (visible) => {
           if (active) overlaysPreference.current = visible;
@@ -252,7 +247,7 @@ export function EncounterScreen({
       runtime.current = null;
       handle.destroy();
     };
-  }, [zoomPreference, overlaysPreference, zoomStorage, skin, history, onHistoryChange, library]);
+  }, [zoomPreference, overlaysPreference, zoomStorage, history, onHistoryChange, library]);
   useEffect(() => {
     runtime.current?.setMuted(muted);
   }, [muted]);

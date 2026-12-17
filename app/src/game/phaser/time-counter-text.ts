@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import type { Vector2 } from "../models";
 import type { SimulationState } from "../simulation/simulation";
 import { uprightPlacement } from "./camera-upright";
-import { PLAYER_DRAWN_VERTICES_TILES, overlayTextStyle, pixelsPerTile, presentation } from "./presentation";
+import { overlayTextStyle, pixelsPerTile, presentation } from "./presentation";
 import { nextTimeCounterLabel, timeCounterOffsetY } from "./time-counter";
 
 /** The elapsed-time label above the player (plan V48): one Phaser text, set only when its string changes. */
@@ -70,8 +70,6 @@ interface TimeCounterView {
   zoom: number;
   cameraRotation: number;
   overlaysVisible?: boolean;
-  /** The player's drawn body for the chosen skin; omitted means the Paladin's. */
-  playerVerticesTiles?: readonly Vector2[];
 }
 
 const counters = new WeakMap<Phaser.Scene, TimeCounterText>();
@@ -81,10 +79,10 @@ export function attachTimeCounter(scene: Phaser.Scene, view: () => TimeCounterVi
   const counter = new TimeCounterText(scene);
   counters.set(scene, counter);
   const refresh = () => {
-    const { state, zoom, cameraRotation, overlaysVisible, playerVerticesTiles } = view();
+    const { state, zoom, cameraRotation, overlaysVisible } = view();
     const { x, y } = state.player.positionTiles;
     const anchor = { x: x * pixelsPerTile, y: y * pixelsPerTile };
-    counter.update(state.elapsedSeconds, anchor, playerVerticesTiles ?? PLAYER_DRAWN_VERTICES_TILES, zoom, cameraRotation, overlaysVisible);
+    counter.update(state.elapsedSeconds, anchor, state.config.player.verticesTiles, zoom, cameraRotation, overlaysVisible);
   };
   scene.events.on(Phaser.Scenes.Events.POST_UPDATE, refresh);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.POST_UPDATE, refresh));

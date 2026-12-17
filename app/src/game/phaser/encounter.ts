@@ -43,7 +43,11 @@ import {
 } from "./camera-rotation";
 import { uprightPlacement } from "./camera-upright";
 import { ArenaRenderer } from "./arena-renderer";
-import { playerDrawnVerticesOf, pixelsPerTile, presentation, tilesToPixels } from "./presentation";
+import {
+  pixelsPerTile,
+  presentation,
+  tilesToPixels,
+} from "./presentation";
 import { replayAimShown } from "./replay-aim";
 import { ReplayView, shownAimRadians } from "./replay-view";
 import { createNumberText } from "./hit-number-text";
@@ -130,7 +134,6 @@ type EncounterOptions = {
   /** Presentation-only music flag; omitted means on. */
   initialMusicEnabled?: boolean;
   initialDebugSettings?: DebugSettings;
-  initialSkin?: ConstructorParameters<typeof ArenaRenderer>[2]; // presentation-only player look; omitted means the Paladin
   onZoomChange?: (zoom: number) => void;
   /** Presentation-only overlays flag (V50); omitted means visible. */
   initialOverlaysVisible?: boolean;
@@ -186,9 +189,6 @@ class EncounterScene extends Phaser.Scene {
     Phaser.Input.Keyboard.Key
   >;
   private zoom: number;
-  private readonly skin: EncounterOptions["initialSkin"];
-  /** The player's drawn body, which anchors its health bar, hit numbers and time counter. */
-  private get playerDrawnVertices(): readonly Vector2[] { return playerDrawnVerticesOf(this.skin, this.state.config.player.verticesTiles); }
   /** Hit zone, condition chips and time counter are drawn only while true (D-50-6); never simulated or recorded. */
   private overlaysVisible: boolean;
   private rotation = initialCameraRotation();
@@ -223,7 +223,6 @@ class EncounterScene extends Phaser.Scene {
     this.host = host;
     this.publish = publish;
     this.zoom = options.initialZoom ?? ENCOUNTER_CONFIG.camera.defaultZoom;
-    this.skin = options.initialSkin;
     this.onResult = options.onResult;
     this.onZoomChange = options.onZoomChange;
     this.overlaysVisible = options.initialOverlaysVisible ?? true;
@@ -238,10 +237,10 @@ class EncounterScene extends Phaser.Scene {
 
   create(): void {
     if (this.disposed) return;
-    this.arenaRenderer = new ArenaRenderer(this, () => this.state, this.skin);
+    this.arenaRenderer = new ArenaRenderer(this, () => this.state);
     this.healthBar = this.add.graphics().setDepth(3);
     this.conditionChips = this.add.graphics().setDepth(3);
-    attachTimeCounter(this, () => ({ state: this.state, zoom: this.zoom, cameraRotation: this.cameraRotation, overlaysVisible: this.overlaysVisible, playerVerticesTiles: this.playerDrawnVertices }));
+    attachTimeCounter(this, () => ({ state: this.state, zoom: this.zoom, cameraRotation: this.cameraRotation, overlaysVisible: this.overlaysVisible }));
     this.weaponZone = this.add.graphics().setDepth(2);
     this.replayView = new ReplayView(this);
     this.input.on(Phaser.Input.Events.POINTER_MOVE, this.onPointerMove);
@@ -659,7 +658,7 @@ class EncounterScene extends Phaser.Scene {
   }
 
   private addPlayerHitNumber(hit: AcceptedHit): void {
-    const vertices = this.playerDrawnVertices;
+    const vertices = this.state.config.player.verticesTiles;
     this.damageNumbers.add({
       capGroupId: PLAYER_CAP_GROUP,
       positionTiles: hit.positionTiles,
@@ -707,7 +706,7 @@ class EncounterScene extends Phaser.Scene {
       style: bar,
     };
     const anchor = tilesToPixels(player.positionTiles);
-    const bottom = hitboxBottomTiles(this.playerDrawnVertices);
+    const bottom = hitboxBottomTiles(this.state.config.player.verticesTiles);
     // The player's bar is hidden only while the debug immortal setting is on (D-31-16).
     this.drawHealthBar(
       this.healthBar,

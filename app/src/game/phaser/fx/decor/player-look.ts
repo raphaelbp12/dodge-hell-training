@@ -1,90 +1,85 @@
-import { shadow } from "./draw-looks";
 import { decorColours as c } from "./palette";
 import type { Pen } from "./pen";
 
 /**
- * Player facing in its drawn frame (unit, or zero), how fast it moves (0..1)
- * and the gait phase in radians, which advances with distance walked: each
- * half turn is one step.
+ * Player facing in its drawn frame (unit, or zero), how fast it moves (0..1),
+ * the decor clock and the gait phase (radians, half a turn per step).
  */
 export type PlayerPose = { facingX: number; facingY: number; motion: number; t: number; stride: number };
 
-/** Paladin under-body: shadow and a short cape trailing opposite to the movement. */
-export function drawPaladinUnder(pen: Pen, pose: PlayerPose): void {
-  shadow(pen);
-  const flutter = 0.06 * Math.sin(pose.t * (4 + 6 * pose.motion));
-  const trailU = -pose.facingX * 0.55 * pose.motion + flutter;
-  const length = 1.3 + 0.25 * pose.motion * Math.max(0, -pose.facingY);
-  pen.quad(-1.08, -0.4, 1.08, -0.4, 1.3 + trailU, length, -1.3 + trailU, length, c.cape);
-  pen.triangle(-1.3 + trailU, length, 1.3 + trailU, length, trailU, length + 0.2, c.cape);
-  // Helm plume, leaning back against the movement.
-  pen.triangle(-0.22, -0.85, 0.22, -0.85, -pose.facingX * 0.4 * pose.motion, -1.42, c.cape);
+/** The beveled-octagon hitbox in half-extent units, corner by corner: |u|, |v| <= 1 and |u| + |v| <= 1.6. */
+const OCTAGON = [1, -0.6, 1, 0.6, 0.6, 1, -0.6, 1, -1, 0.6, -1, -0.6, -0.6, -1, 0.6, -1] as const;
+/** Share of the half extents the white hull rim keeps around the dark body. */
+const RIM = 0.12;
+/** One wing case (right side), corner by corner from the seam; the left one is its mirror. */
+const PLATE = [0, -0.74, 0.42, -0.78, 0.84, -0.48, 0.84, 0.4, 0.5, 0.78, 0, 0.74] as const;
+/** The light ridge along each case's outer edge. */
+const RIDGE = [0.66, -0.4, 0.76, -0.3, 0.76, 0.25, 0.66, 0.25] as const;
+/** How far the plates may reach up or down, inside the octagon whatever the seam gap. */
+const PLATE_LIMIT_V = 0.88;
+/** Seam gap at rest and the most it opens while moving (half-extent units). */
+const SEAM_REST = 0.05;
+const SEAM_OPEN = 0.2;
+/**
+ * How far each case flutters along v per step, and leans toward the movement.
+ * Their sum stays under 0.32, where a case's outer corner would cross the octagon's bevel.
+ */
+const FLUTTER = 0.22;
+const LEAN = 0.06;
+/** How far the gold emblem shifts toward the movement, as |u| + |v|. */
+const EMBLEM_SHIFT = 0.1;
+
+const clampPlate = (v: number) => Math.max(-PLATE_LIMIT_V, Math.min(PLATE_LIMIT_V, v));
+
+/** Fills a convex polygon given as flat (u, v) pairs, as a fan from its first corner. */
+function fan(pen: Pen, points: readonly number[], scale: number, colour: number): void {
+  for (let i = 2; i + 3 < points.length; i += 2) {
+    pen.triangle(
+      points[0] * scale, points[1] * scale,
+      points[i] * scale, points[i + 1] * scale,
+      points[i + 2] * scale, points[i + 3] * scale,
+      colour,
+    );
+  }
 }
 
-/** A heater shield: a band `halfWidth` wide from `top`, closing to a point below. */
-function shield(pen: Pen, halfWidth: number, top: number, colour: number): void {
-  const shoulder = top + halfWidth * 0.7;
-  pen.quad(-halfWidth, top, halfWidth, top, halfWidth, shoulder, -halfWidth, shoulder, colour);
-  pen.triangle(-halfWidth, shoulder, halfWidth, shoulder, 0, top + halfWidth * 1.7, colour);
-}
-
-/** Paladin over-body: a helm visor glancing toward the movement and a gold-rimmed shield bearing a small cross. */
-export function drawPaladinOver(pen: Pen, pose: PlayerPose): void {
-  const glance = pose.facingX * 0.18;
-  pen.quad(-0.75 + glance, -0.62, 0.75 + glance, -0.62, 0.75 + glance, -0.36, -0.75 + glance, -0.36, c.ink);
-  shield(pen, 0.5, 0.02, c.gold);
-  shield(pen, 0.38, 0.12, c.cape);
-  pen.quad(-0.06, 0.2, 0.06, 0.2, 0.06, 0.62, -0.06, 0.62, c.gold);
-  pen.quad(-0.2, 0.3, 0.2, 0.3, 0.2, 0.42, -0.2, 0.42, c.gold);
+/** One wing case on `side`, its seam edge at `gap` and shifted by `dv` along v. */
+function plate(pen: Pen, side: -1 | 1, gap: number, dv: number): void {
+  const u = (i: number) => side * (i === 0 || i === 10 ? gap : PLATE[i]);
+  const v = (i: number) => clampPlate(PLATE[i + 1] * 0.9 + dv);
+  for (let i = 2; i + 3 < PLATE.length; i += 2) {
+    pen.triangle(u(0), v(0), u(i), v(i), u(i + 2), v(i + 2), c.carapace);
+  }
+  const ridgeDv = dv * 0.7;
+  pen.quad(
+    side * RIDGE[0], RIDGE[1] + ridgeDv, side * RIDGE[2], RIDGE[3] + ridgeDv,
+    side * RIDGE[4], RIDGE[5] + ridgeDv, side * RIDGE[6], RIDGE[7] + ridgeDv,
+    c.carapaceRidge,
+  );
 }
 
 /**
- * Scout boot pads, flat so the pair never reads as eyes: inner and outer edge
- * and top and bottom, in half-extent units, and how high a stepping boot lifts.
+ * The Carapace, the player's only look, drawn in the hull frame (half extents
+ * of the hitbox): every shape stays inside the hitbox octagon, so what is
+ * drawn is exactly what can be hit. Two wing cases part at the seam and
+ * flutter in turn with each step; the gold emblem leans toward the movement.
  */
-const SCOUT_BOOT_INNER_U = 0.14;
-const SCOUT_BOOT_OUTER_U = 0.58;
-const SCOUT_BOOT_TOP_V = 0.68;
-const SCOUT_BOOT_BOTTOM_V = 0.92;
-const SCOUT_BOOT_LIFT = 0.22;
-/** How far the upper body rises at each step and leans toward the movement. */
-const SCOUT_BOB = 0.08;
-const SCOUT_LEAN = 0.1;
-
-/**
- * The Scout, drawn in the hull frame (half extents of the hitbox, not the
- * detail box): every shape stays inside the hitbox octagon, so what is drawn
- * is exactly what can be hit. Moving, its feet step in turn, the body bobs
- * once per step and the visor and emblem lean toward the movement.
- */
-export function drawScoutOver(pen: Pen, pose: PlayerPose): void {
-  const step = Math.sin(pose.stride);
-  const leanU = SCOUT_LEAN * pose.motion * pose.facingX;
-  const leanV = SCOUT_LEAN * 0.5 * pose.motion * pose.facingY - SCOUT_BOB * pose.motion * Math.abs(step);
-  const glance = leanU + 0.12 * pose.facingX;
-  // Visor band across the upper hull, turned toward the movement.
-  pen.quad(
-    -0.55 + glance, -0.66 + leanV, 0.55 + glance, -0.66 + leanV,
-    0.55 + glance, -0.3 + leanV, -0.55 + glance, -0.3 + leanV,
-    c.ink,
-  );
-  pen.quad(
-    -0.36 + glance, -0.52 + leanV, 0.36 + glance, -0.52 + leanV,
-    0.36 + glance, -0.44 + leanV, -0.36 + glance, -0.44 + leanV,
-    c.moonBlue,
-  );
-  // A small gold diamond emblem on the chest.
-  const emblemV = 0.08 + leanV;
-  pen.quad(leanU, emblemV - 0.2, leanU + 0.16, emblemV, leanU, emblemV + 0.2, leanU - 0.16, emblemV, c.gold);
-  // Boots: one lifts while the other is planted; both rest while standing.
-  scoutBoot(pen, -1, SCOUT_BOOT_LIFT * pose.motion * Math.max(0, step));
-  scoutBoot(pen, 1, SCOUT_BOOT_LIFT * pose.motion * Math.max(0, -step));
-}
-
-function scoutBoot(pen: Pen, side: -1 | 1, lift: number): void {
-  const inner = side * SCOUT_BOOT_INNER_U;
-  const outer = side * SCOUT_BOOT_OUTER_U;
-  const top = SCOUT_BOOT_TOP_V - lift;
-  const bottom = SCOUT_BOOT_BOTTOM_V - lift;
-  pen.quad(inner, top, outer, top, outer, bottom, inner, bottom, c.ink);
+export function drawCarapace(pen: Pen, pose: PlayerPose): void {
+  const length = Math.hypot(pose.facingX, pose.facingY);
+  const fu = length < 0.01 ? 0 : pose.facingX / length;
+  const fv = length < 0.01 ? 1 : pose.facingY / length;
+  const m = pose.motion;
+  const swing = Math.sin(pose.stride * 2) * m;
+  const gap = SEAM_REST + SEAM_OPEN * m * (0.5 + 0.5 * Math.abs(swing));
+  fan(pen, OCTAGON, 1 - RIM, c.carapaceBody);
+  plate(pen, -1, gap, -swing * FLUTTER + fv * LEAN * m);
+  plate(pen, 1, gap, swing * FLUTTER + fv * LEAN * m);
+  let eu = fu * EMBLEM_SHIFT * m;
+  let ev = fv * EMBLEM_SHIFT * m;
+  const reach = Math.abs(eu) + Math.abs(ev);
+  if (reach > EMBLEM_SHIFT) {
+    eu *= EMBLEM_SHIFT / reach;
+    ev *= EMBLEM_SHIFT / reach;
+  }
+  pen.quad(eu, ev - 0.2, eu + 0.14, ev, eu, ev + 0.2, eu - 0.14, ev, c.paleGold);
 }

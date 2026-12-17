@@ -2,7 +2,6 @@ import { expect, it } from "vitest";
 import { type DecorContext, drawingOf } from "./draw-looks";
 import type { LookKind } from "./looks";
 import type { Pen } from "./pen";
-import { drawPaladinOver, drawPaladinUnder } from "./player-look";
 
 /** Records the largest |u| or |v| drawn and how many shapes were drawn. */
 function recordingPen() {
@@ -72,20 +71,4 @@ it("an unknown archetype gets no markings over its body", () => {
   const { pen, seen } = recordingPen();
   drawingOf("generic").over(pen, context(1));
   expect(seen.shapes).toBe(0);
-});
-
-it("the Paladin's visor and shield stay inside the hull whichever way it moves", () => {
-  for (const facingX of [-1, 0, 1]) {
-    const { pen, seen } = recordingPen();
-    drawPaladinOver(pen, { facingX, facingY: 0, motion: 1, t: 2, stride: 0 });
-    expect(seen.shapes).toBeGreaterThan(0);
-    expect(seen.reach).toBeLessThanOrEqual(1);
-  }
-});
-
-it("the Paladin's cape trails behind the movement", () => {
-  const { pen, seen } = recordingPen();
-  drawPaladinUnder(pen, { facingX: 1, facingY: 0, motion: 1, t: 2, stride: 0 });
-  expect(seen.shapes).toBeGreaterThan(0);
-  expect(seen.reach).toBeGreaterThan(1);
 });

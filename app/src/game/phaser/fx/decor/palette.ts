@@ -35,6 +35,10 @@ export const decorColours = {
   // Leucoryx counter (docs/leucoryx-encounter.md v7): authored steel colour placeholder.
   leucoryxSteel: 0x6f9aa8,
   crimson: 0xa83232,
+  // The player's Carapace look (tools/skins/designs/designs-b.js): body, wing cases and their ridges.
+  carapaceBody: 0x16222a,
+  carapace: 0x2f7c80,
+  carapaceRidge: 0x5fb3b0,
 } as const;
 
 export type DecorColour = (typeof decorColours)[keyof typeof decorColours];
