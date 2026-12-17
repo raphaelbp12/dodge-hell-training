@@ -4,6 +4,7 @@ import appearanceData from "../src/game/data/projectile-appearances.json" with {
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
 import projectileData from "../src/game/data/projectiles.json" with { type: "json" };
 import { hexToNumber, palette } from "../src/game/config/palette.ts";
+import { decorColours } from "../src/game/phaser/fx/decor/palette.ts";
 import type { EnemyState, PlayerState, SessionPhase, ShardState, Vector2 } from "../src/game/models.ts";
 import type { AttemptResult } from "../src/game/session/session.ts";
 
@@ -411,7 +412,11 @@ export async function renderedPixels(page: Page) {
     const red = data[offset]!;
     const green = data[offset + 1]!;
     const blue = data[offset + 2]!;
-    if (red > 225 && green > 235 && blue > 225) counts.player++;
+    if (
+      (red > 225 && green > 235 && blue > 225) ||
+      ((red << 16) | (green << 8) | blue) === decorColours.carapace
+    )
+      counts.player++;
     if (red > 200 && green > 70 && green < 160 && blue < 150) {
       counts.enemy++;
       enemyX += (offset / 4) % width;

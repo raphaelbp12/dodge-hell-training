@@ -5,10 +5,9 @@ import type { Vector2 } from "../models";
 import { BOMB_EXPLOSION_FRAME_SECONDS } from "./appearance-pixels";
 
 /**
- * The player as drawn, in tiles. The figure keeps its size from before the
- * 2026-12-16 hitbox cut, while the hitbox (`config.player.verticesTiles`) is
- * 60% of this height: what is drawn is larger than what is hit (user decision
- * 2026-12-16, "we keep the sprite as it is").
+ * The box the player's health bar, hit numbers and time counter are placed
+ * around, in tiles: the size the player was drawn at until 2026-12-17. The
+ * player itself is drawn at its hitbox (`config.player.verticesTiles`).
  */
 export const PLAYER_DRAWN_WIDTH_TILES = 0.556;
 export const PLAYER_DRAWN_HEIGHT_TILES = 0.778;

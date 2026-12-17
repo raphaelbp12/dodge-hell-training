@@ -9,7 +9,6 @@ export const decorColours = {
   ink: 0x241a2c,
   gold: 0xb8862a,
   goldDark: 0x7a5418,
-  cape: 0x7a2335,
   royalCape: 0x4a2a6a,
   comb: 0x5a3a20,
   crystalCore: 0x5fd0d8,
@@ -35,6 +34,10 @@ export const decorColours = {
   // Leucoryx counter (docs/leucoryx-encounter.md v7): authored steel colour placeholder.
   leucoryxSteel: 0x6f9aa8,
   crimson: 0xa83232,
+  // The player's Carapace: body, wing cases and their ridges.
+  carapaceBody: 0x16222a,
+  carapace: 0x2f7c80,
+  carapaceRidge: 0x5fb3b0,
 } as const;
 
 export type DecorColour = (typeof decorColours)[keyof typeof decorColours];
