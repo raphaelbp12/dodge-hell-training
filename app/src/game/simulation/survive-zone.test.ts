@@ -49,9 +49,9 @@ test("an encounter without a zone adds one tick per step and clears as before", 
   expect(state.elapsedSeconds).toBe(GOAL_STEPS * STEP);
 });
 
-test("only Orrery ships a zone, and it is the Lamp's", () => {
+test("only Orrery and Kitsune Umi ship zones, and they are their own carriers'", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
-    if (id !== "orrery") expect("surviveZone" in config).toBe(false);
+    if (id !== "orrery" && id !== "kitsune-umi") expect("surviveZone" in config).toBe(false);
   expect(ENCOUNTER_CONFIGS["orrery"].surviveZone).toEqual({
     archetype: "orrery-lamp",
     radiusTiles: 2.5,
@@ -59,11 +59,20 @@ test("only Orrery ships a zone, and it is the Lamp's", () => {
     maxChargeSeconds: 3,
     clockMultiplier: 2,
   });
+  expect(ENCOUNTER_CONFIGS["kitsune-umi"].surviveZone).toEqual({
+    archetype: "umi-lantern",
+    radiusTiles: 3,
+    chargeSeconds: 3,
+    maxChargeSeconds: 4.5,
+    clockMultiplier: 2,
+  });
 });
 
-test("only Orrery's baseline carries a survive goal; every other normal fight is endless", () => {
+test("only Orrery, Kitsune Umi and Leucoryx carry their own normal-fight survive goals", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
-    expect(config.surviveSeconds, id).toBe(id === "orrery" ? 210 : undefined);
+    expect(config.surviveSeconds, id).toBe(
+      id === "orrery" ? 210 : id === "kitsune-umi" ? 240 : id === "leucoryx" ? 60 : undefined,
+    );
 });
 
 test("charge rises inside, falls outside by one step per step, and stays clamped", () => {

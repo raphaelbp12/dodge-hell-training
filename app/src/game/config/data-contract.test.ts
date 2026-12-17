@@ -38,6 +38,8 @@ const MIASMA_CAP = AUTHORED_ENCOUNTER_DATA.encounters["miasma"].maxConcurrentMin
 const PATIENCE_CAP = AUTHORED_ENCOUNTER_DATA.encounters["patience"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 const CELESTIAL_CAP = AUTHORED_ENCOUNTER_DATA.encounters["celestial"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 const ORRERY_CAP = AUTHORED_ENCOUNTER_DATA.encounters["orrery"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
+const UMI_CAP = AUTHORED_ENCOUNTER_DATA.encounters["kitsune-umi"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
+const LEUCORYX_CAP = AUTHORED_ENCOUNTER_DATA.encounters["leucoryx"].maxConcurrentMinions ?? AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 const MAX_MINIONS = AUTHORED_ENCOUNTER_DATA.maxConcurrentMinions;
 
 const ENEMY_FILES: Record<string, unknown> = Object.fromEntries(
@@ -48,7 +50,7 @@ const ENEMY_FILES: Record<string, unknown> = Object.fromEntries(
 
 /** The encounter family an archetype id belongs to; each family loads under its own minion cap. */
 const familyOf = (id: string): string =>
-  ["miasma-", "patience-", "celestial-", "orrery-"].find((prefix) => id.startsWith(prefix)) ?? "";
+  ["miasma-", "patience-", "celestial-", "orrery-", "umi-", "leucoryx-"].find((prefix) => id.startsWith(prefix)) ?? "";
 
 type Claim = Readonly<{
   pattern: RegExp;
@@ -93,7 +95,7 @@ const CLAIMS: readonly Claim[] = [
       const id = /\/([a-z0-9-]+)\.json$/.exec(path)?.[1] ?? "";
       // Each encounter's monsters load under that encounter's own minion cap.
       const family = familyOf(id);
-      const cap = family === "miasma-" ? MIASMA_CAP : family === "patience-" ? PATIENCE_CAP : family === "celestial-" ? CELESTIAL_CAP : family === "orrery-" ? ORRERY_CAP : MAX_MINIONS;
+      const cap = family === "miasma-" ? MIASMA_CAP : family === "patience-" ? PATIENCE_CAP : family === "celestial-" ? CELESTIAL_CAP : family === "orrery-" ? ORRERY_CAP : family === "umi-" ? UMI_CAP : family === "leucoryx-" ? LEUCORYX_CAP : MAX_MINIONS;
       const group = Object.fromEntries(
         Object.entries(ENEMY_FILES).filter(
           ([key]) => familyOf(key) === family,

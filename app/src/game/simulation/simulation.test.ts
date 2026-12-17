@@ -271,7 +271,7 @@ test("arena-center chase reaches the exact center and ignores the player silhoue
 
 test("activates the selected v3 preset and eleven-volley first group atomically", () => {
   expect(SHIPPED_CONFIG.rulesVersion).toBe(
-    "crystal-worm-child-solo-paladin-v3",
+    "crystal-worm-child-solo-paladin-v4",
   );
   expect(SHIPPED_CONFIG.arena.shape).toMatchObject({ radiusTiles: 4.3225 });
   expect(primaryArchetype(SHIPPED_CONFIG).spawnTiles).toEqual({
@@ -444,7 +444,8 @@ test("pursues the updated player position at the configured slower speed", () =>
   ).toBeLessThan(distance(initialEnemy, state.player.positionTiles));
 });
 
-test.each([-1.01, -1, -0.5, 0])(
+// Bodies touch at y = -0.8585 (head half-height 0.625 + player half-height 0.2335).
+test.each([-0.858, -0.85, -0.5, 0])(
   "stops without overshoot or division by zero from enemy y=%s",
   (enemyY) => {
     const state = freshSimulation();
@@ -1311,7 +1312,7 @@ test("checks newborn overlap at the exact firing boundary", () => {
   const state = freshSimulation();
   runTicks(state, 119);
   state.enemies[0].positionTiles = { x: 0, y: 0 };
-  // The 0.556 x 0.778 player body (V11 follow-up) has a smaller half-extent
+  // The 0.556 x 0.467 player body (V11 follow-up, height cut 2026-12-16) has a smaller half-extent
   // than the old 1.25-tile body, so the player sits closer to the enemy to
   // keep all six newborn shards overlapping it at the firing boundary.
   state.player.positionTiles = { x: 0, y: 0.5 };

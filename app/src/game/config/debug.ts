@@ -65,7 +65,8 @@ export const DEBUG_PARAMETERS = [
     label: "Player height",
     unit: "tiles",
     group: "Player",
-    min: 0.5,
+    // Below the shipped 0.467-tile height (user decision 2026-12-16).
+    min: 0.4,
     max: 5,
     step: 0.05,
     defaultValue: AUTHORED_TUNING.playerHeight,

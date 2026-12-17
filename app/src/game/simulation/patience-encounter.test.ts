@@ -560,7 +560,7 @@ test("the attempt is endless: it runs past 30 s with no clear, and a death repor
   expect(ended).not.toBeNull();
   expect(ended?.outcome).toBe("death");
   expect(ended?.elapsedSeconds).toBe(session.simulation.ticksElapsed * STEP);
-  expect(ended?.rulesVersion).toBe("patience-paladin-v3");
+  expect(ended?.rulesVersion).toBe("patience-paladin-v4");
   expect(Object.keys(ended ?? {}).sort()).toEqual(["attemptId", "elapsedSeconds", "hitsTaken", "outcome", "rulesVersion"]);
 });
 

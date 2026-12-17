@@ -2,6 +2,7 @@ import { validateAttackPattern } from "./pattern";
 import type { AuthoredAttackPattern } from "./pattern";
 import type { Vector2 } from "../../models";
 import {
+  finiteNumber,
   frozenList,
   nonnegativeNumber,
   oneOf,
@@ -67,6 +68,7 @@ const validTuningSources = [
   "video-observation",
   "footage-measured",
   "encounter-sheet",
+  "fan-game-extracted",
 ] as const;
 
 /**
@@ -93,6 +95,16 @@ export type AuthoredVolleyOrigins = Readonly<{
    * and a cadence with one fixed cooldown, so the marked place and time are the volley's own.
    */
   warningSeconds?: number;
+  /** "cycle" (default) advances through positions in authored order; "random" draws one per burst group. */
+  selection?: "cycle" | "random";
+  /** With random selection, may add a second origin a fixed number of positions further round. */
+  companion?: Readonly<{ chance: number; stepChoices: readonly number[] }>;
+  /**
+   * One set is drawn per burst group, in proportion to `weight`, and its volleys fire from every
+   * position the set lists (indices into `positionsTiles`). Replaces `selection`, `companion` and
+   * `warningSeconds`.
+   */
+  randomSets?: readonly Readonly<{ weight: number; indices: readonly number[] }>[];
 }>;
 
 type AuthoredAttackBase = Readonly<{
@@ -271,7 +283,7 @@ export function validateAttack(
     attack.tuningSource,
     `${path}.tuningSource`,
     validTuningSources,
-    'must be "approved-v3", "wiki-prose", "trainer-authored", "video-observation", "footage-measured" or "encounter-sheet"',
+    'must be "approved-v3", "wiki-prose", "trainer-authored", "video-observation", "footage-measured", "encounter-sheet" or "fan-game-extracted"',
   );
   const timing = validateAttackTiming(attack, path);
   const origins = optionalField(attack, "volleyOrigins", path, validateVolleyOrigins);
@@ -303,17 +315,76 @@ function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrig
   const warning = optionalField(origins, "warningSeconds", path, positiveNumber);
   if (warning.warningSeconds !== undefined && jitterTiles !== 0)
     reject(`${path}.warningSeconds`, "warningSeconds needs jitterTiles 0");
+  const selection = origins.selection;
+  if (selection !== undefined && selection !== "cycle" && selection !== "random")
+    reject(`${path}.selection`, 'must be "cycle" or "random"');
+  if (selection === "random" && warning.warningSeconds !== undefined)
+    reject(`${path}.warningSeconds`, "warningSeconds needs origins taken in order");
+  let companion: AuthoredVolleyOrigins["companion"];
+  if ("companion" in origins) {
+    const companionRecord = record(origins.companion, `${path}.companion`);
+    if (selection !== "random")
+      reject(`${path}.companion`, 'requires selection "random"');
+    const chance = positiveNumber(companionRecord.chance, `${path}.companion.chance`);
+    if (chance > 1) reject(`${path}.companion.chance`, "must be at most 1");
+    const steps = frozenList(
+      companionRecord.stepChoices,
+      `${path}.companion.stepChoices`,
+      "must be a nonempty array of whole steps",
+      "must be a nonempty array of whole steps",
+      (entry, stepPath) => {
+        const step = finiteNumber(entry, stepPath);
+        if (!Number.isSafeInteger(step)) reject(stepPath, "must be a safe integer");
+        return step;
+      },
+    );
+    companion = Object.freeze({ chance, stepChoices: steps });
+  }
+  const positionsTiles = frozenList(
+    origins.positionsTiles,
+    `${path}.positionsTiles`,
+    "must be a nonempty array of points",
+    "must be a nonempty array of points",
+    readPoint,
+  );
+  let randomSets: AuthoredVolleyOrigins["randomSets"];
+  if ("randomSets" in origins) {
+    for (const key of ["selection", "companion", "warningSeconds"])
+      if (key in origins) reject(`${path}.${key}`, "must be absent with randomSets");
+    const setsReason = "must be a nonempty array of weighted index lists";
+    randomSets = frozenList(
+      origins.randomSets,
+      `${path}.randomSets`,
+      setsReason,
+      setsReason,
+      (entry, setPath) => {
+        const set = record(entry, setPath);
+        const indicesReason = "must be a nonempty array of position indices";
+        return Object.freeze({
+          weight: positiveNumber(set.weight, `${setPath}.weight`),
+          indices: frozenList(
+            set.indices,
+            `${setPath}.indices`,
+            indicesReason,
+            indicesReason,
+            (value, indexPath) => {
+              const index = finiteNumber(value, indexPath);
+              if (positionsTiles[index] === undefined) reject(indexPath, "must index positionsTiles");
+              return index;
+            },
+          ),
+        });
+      },
+    );
+  }
   return Object.freeze({
-    positionsTiles: frozenList(
-      origins.positionsTiles,
-      `${path}.positionsTiles`,
-      "must be a nonempty array of points",
-      "must be a nonempty array of points",
-      readPoint,
-    ),
+    positionsTiles,
     jitterTiles,
     jitterSteps: safeCount(origins.jitterSteps, `${path}.jitterSteps`),
     ...warning,
+    ...(selection === undefined ? {} : { selection }),
+    ...(companion === undefined ? {} : { companion }),
+    ...(randomSets === undefined ? {} : { randomSets }),
   });
 }
 

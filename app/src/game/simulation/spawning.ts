@@ -108,18 +108,23 @@ export function updateSpawnWaves(state: SimulationState): void {
     const waves = archetypeOf(state.config, owner.archetypeId).spawnWaves;
     if (!waves) continue;
     const fired = (owner.spawnWavesFired ??= waves.map(() => 0));
-    waves.forEach((wave, waveIndex) => {
+    for (let waveIndex = 0; waveIndex < waves.length; waveIndex++) {
+      const wave = waves[waveIndex]!;
       // Defence in depth behind the validator's minimum: an interval below one step
       // (or one lost to float rounding) must still advance the catch-up.
       const everySeconds = Math.max(wave.everySeconds, state.config.simulation.fixedStepSeconds);
       for (;;) {
+        const firedCount = fired[waveIndex]!;
         const dueSeconds =
           owner.spawnedAtSeconds +
           wave.firstSpawnSeconds +
-          fired[waveIndex] * everySeconds;
-        if (state.elapsedSeconds + roundingToleranceSeconds(dueSeconds) < dueSeconds) return;
-        fired[waveIndex]++;
-        const pattern = pickRandom(state, wave.patterns);
+          firedCount * everySeconds;
+        if (state.elapsedSeconds + roundingToleranceSeconds(dueSeconds) < dueSeconds) break;
+        fired[waveIndex] = firedCount + 1;
+        const pattern =
+          wave.patternSelection === "cycle"
+            ? wave.patterns[firedCount % wave.patterns.length]!
+            : pickRandom(state, wave.patterns);
         for (const offset of pattern) {
           const liveOwned = state.enemies.filter(
             (enemy) =>
@@ -146,7 +151,7 @@ export function updateSpawnWaves(state: SimulationState): void {
           resolveEntrySpawns(state, minion, archetypeOf(state.config, wave.archetypeId));
         }
       }
-    });
+    }
   }
 }
 

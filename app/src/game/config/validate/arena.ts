@@ -52,6 +52,8 @@ function validateTerrainRegion(value: unknown, path: string): TerrainRegion {
 /** An arena shape's inradius: the distance from centre to its nearest wall. */
 function arenaShapeInradiusTiles(shape: ArenaShape): number {
   if (shape.kind === "square") return shape.halfWidthTiles;
+  if (shape.kind === "rectangle")
+    return Math.min(shape.halfWidthTiles, shape.halfHeightTiles);
   return shape.kind === "circle"
     ? shape.radiusTiles
     : Math.min(shape.flatHalfWidthTiles, shape.cornerSumTiles * Math.SQRT1_2);
@@ -134,8 +136,30 @@ function validateArenaEntry(value: unknown, path: string): Arena {
     if (halfWidthTiles <= 0)
       reject(`${path}.halfWidthTiles`, "must be a positive number of tiles");
     shape = Object.freeze({ kind: "square" as const, centerTiles, halfWidthTiles });
+  } else if (value.kind === "rectangle") {
+    const halfWidthTiles = finiteNumber(
+      value.halfWidthTiles,
+      `${path}.halfWidthTiles`,
+    );
+    if (halfWidthTiles <= 0)
+      reject(`${path}.halfWidthTiles`, "must be a positive number of tiles");
+    const halfHeightTiles = finiteNumber(
+      value.halfHeightTiles,
+      `${path}.halfHeightTiles`,
+    );
+    if (halfHeightTiles <= 0)
+      reject(`${path}.halfHeightTiles`, "must be a positive number of tiles");
+    shape = Object.freeze({
+      kind: "rectangle" as const,
+      centerTiles,
+      halfWidthTiles,
+      halfHeightTiles,
+    });
   } else {
-    reject(`${path}.kind`, 'must be "circle" or "octagon"');
+    reject(
+      `${path}.kind`,
+      'must be "circle", "octagon", "square" or "rectangle"',
+    );
   }
   const hazards = validateHazards(value.hazards, `${path}.hazards`, shape);
   return Object.freeze({ shape, hazards });

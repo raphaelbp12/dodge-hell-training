@@ -1,0 +1,234 @@
+{
+  "comment": "Umi Simulator lantern (objLantern): unkillable and harmless. The controller spawns it once per phase, starting in that phase. Procession (room 2): travels at 1.875 tiles/s on the room's centre line between 8 tiles north and 8 tiles south, north first. Rage (room 1): stationary at the fight centre because that room's instance creation code sets speed = 0. Remembrance (from the second fan game, Umi Practice): circles the fight centre clockwise at 20 deg/s and radius 5, along 36 corners; it starts at once, 60 deg before its place when the phase starts firing. Finale (room 4): waits out the phase's 3 s pause (trainer-authored) at the fight centre, drifts 1.5 tiles/s in a random direction for 3 s, then circles the fight centre counter-clockwise at 24 deg/s and radius 4.5. The survive zone it carries has radius 3 tiles; charge cap 4.5 s, lit above 3 s doubling the survive clock. It is a hidden zone anchor, not drawn as a second boss.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 1,
+    "heightTiles": 1.5
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "phase-1-procession",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "waypoint-loop",
+        "speedTilesPerSecond": 1.875,
+        "offsetsTiles": [
+          {
+            "x": 0,
+            "y": -7
+          },
+          {
+            "x": 0,
+            "y": 9
+          }
+        ]
+      },
+      "progression": null,
+      "attacks": []
+    },
+    {
+      "id": "phase-2-rage",
+      "enterAtHpFraction": 0.75,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": []
+    },
+    {
+      "id": "phase-3-remembrance",
+      "enterAtHpFraction": 0.5,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "waypoint-loop",
+        "speedTilesPerSecond": 1.7431,
+        "offsetsTiles": [
+          {
+            "x": 0.3558,
+            "y": 0.7956
+          },
+          {
+            "x": 0.568,
+            "y": 1.641
+          },
+          {
+            "x": 0.6302,
+            "y": 2.5103
+          },
+          {
+            "x": 0.5405,
+            "y": 3.3772
+          },
+          {
+            "x": 0.3017,
+            "y": 4.2154
+          },
+          {
+            "x": -0.0791,
+            "y": 4.9994
+          },
+          {
+            "x": -0.5902,
+            "y": 5.7053
+          },
+          {
+            "x": -1.2162,
+            "y": 6.3118
+          },
+          {
+            "x": -1.938,
+            "y": 6.8003
+          },
+          {
+            "x": -2.7336,
+            "y": 7.1561
+          },
+          {
+            "x": -3.5789,
+            "y": 7.3683
+          },
+          {
+            "x": -4.4482,
+            "y": 7.4306
+          },
+          {
+            "x": -5.3152,
+            "y": 7.3409
+          },
+          {
+            "x": -6.1534,
+            "y": 7.102
+          },
+          {
+            "x": -6.9373,
+            "y": 6.7212
+          },
+          {
+            "x": -7.6433,
+            "y": 6.2101
+          },
+          {
+            "x": -8.2497,
+            "y": 5.5841
+          },
+          {
+            "x": -8.7383,
+            "y": 4.8624
+          },
+          {
+            "x": -9.0941,
+            "y": 4.0667
+          },
+          {
+            "x": -9.3063,
+            "y": 3.2214
+          },
+          {
+            "x": -9.3685,
+            "y": 2.3521
+          },
+          {
+            "x": -9.2788,
+            "y": 1.4851
+          },
+          {
+            "x": -9.04,
+            "y": 0.647
+          },
+          {
+            "x": -8.6592,
+            "y": -0.137
+          },
+          {
+            "x": -8.148,
+            "y": -0.843
+          },
+          {
+            "x": -7.5221,
+            "y": -1.4494
+          },
+          {
+            "x": -6.8003,
+            "y": -1.938
+          },
+          {
+            "x": -6.0047,
+            "y": -2.2937
+          },
+          {
+            "x": -5.1594,
+            "y": -2.506
+          },
+          {
+            "x": -4.29,
+            "y": -2.5682
+          },
+          {
+            "x": -3.4231,
+            "y": -2.4785
+          },
+          {
+            "x": -2.5849,
+            "y": -2.2396
+          },
+          {
+            "x": -1.8009,
+            "y": -1.8589
+          },
+          {
+            "x": -1.095,
+            "y": -1.3477
+          },
+          {
+            "x": -0.4885,
+            "y": -0.7218
+          }
+        ]
+      },
+      "progression": null,
+      "attacks": []
+    },
+    {
+      "id": "phase-4-finale",
+      "enterAtHpFraction": 0.25,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "drift-rest-orbit-cycle",
+        "holdSeconds": 3,
+        "driftSpeedTilesPerSecond": 1.5,
+        "driftSeconds": 3,
+        "restSeconds": 0,
+        "orbitSeconds": 15,
+        "orbitDegreesPerSecond": 24,
+        "direction": "ccw",
+        "orbitRadiusTiles": 4.5
+      },
+      "progression": null,
+      "attacks": []
+    }
+  ]
+}

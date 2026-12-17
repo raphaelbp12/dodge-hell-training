@@ -24,6 +24,7 @@ const THEME_BY_ARCHETYPE: Readonly<Record<string, ThemeId>> = {
   "patience-king": "patience",
   "celestial-prism": "celestial",
   "orrery-core": "orrery",
+  "leucoryx-cylinder": "celestial",
 };
 
 /** Unknown ids get the stone hall: neutral and dark. */
@@ -90,6 +91,8 @@ export function allBackdropColours(): readonly number[] {
 export function arenaExtentTiles(shape: ArenaShape): number {
   if (shape.kind === "circle") return shape.radiusTiles;
   if (shape.kind === "square") return shape.halfWidthTiles;
+  if (shape.kind === "rectangle")
+    return Math.max(shape.halfWidthTiles, shape.halfHeightTiles);
   return shape.flatHalfWidthTiles;
 }
 
@@ -106,6 +109,7 @@ export function distanceOutsideArena(shape: ArenaShape, x: number, y: number): n
   const dy = Math.abs(y - shape.centerTiles.y);
   if (shape.kind === "circle") return Math.max(0, Math.hypot(dx, dy) - shape.radiusTiles);
   if (shape.kind === "square") return Math.hypot(Math.max(0, dx - shape.halfWidthTiles), Math.max(0, dy - shape.halfWidthTiles));
+  if (shape.kind === "rectangle") return Math.hypot(Math.max(0, dx - shape.halfWidthTiles), Math.max(0, dy - shape.halfHeightTiles));
   const flat = shape.flatHalfWidthTiles;
   const cut = shape.cornerSumTiles - flat;
   if (dx <= flat && dy <= flat && dx + dy <= shape.cornerSumTiles) return 0;
@@ -161,6 +165,10 @@ export function rimPrims(shape: ArenaShape): Prim[] {
     } else if (shape.kind === "square") {
       const h = shape.halfWidthTiles + grow;
       prims.push({ shape: "poly", pts: [cx - h, cy - h, cx + h, cy - h, cx + h, cy + h, cx - h, cy + h], colour, alpha });
+    } else if (shape.kind === "rectangle") {
+      const hw = shape.halfWidthTiles + grow;
+      const hh = shape.halfHeightTiles + grow;
+      prims.push({ shape: "poly", pts: [cx - hw, cy - hh, cx + hw, cy - hh, cx + hw, cy + hh, cx - hw, cy + hh], colour, alpha });
     } else {
       // One rectangle per staircase row, grown on every side, follows the stepped outline.
       for (const row of octagonStaircaseRows(shape)) {

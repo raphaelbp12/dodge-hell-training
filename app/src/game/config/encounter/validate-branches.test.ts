@@ -1,6 +1,14 @@
 import { describe, expect, test } from "vitest";
 import { unsafeFixture } from "../../../test/fixture";
-import { ENCOUNTER_CONFIG, encounterConfigOf, validateAttackSpec, validateEncounterConfig } from "../encounter";
+import {
+  ENCOUNTER_CONFIG,
+  ENCOUNTER_CONFIGS,
+  encounterConfigOf,
+  movementSpeedTilesPerSecond,
+  validateAttackSpec,
+  validateEncounterConfig,
+} from "../encounter";
+import { validateSpawnWaveCaps } from "./validate";
 import type { AttackSpec, EncounterConfig } from "../encounter";
 
 const queen = encounterConfigOf("killer-bee-queen");
@@ -61,6 +69,73 @@ test("volley origins need finite positions, a nonnegative jitter and whole posit
   rejects(origins({ jitterSteps: 0 }), "jitterSteps");
   rejects(origins({ jitterSteps: 1.5 }), "jitterSteps must be a safe integer");
   expect(() => validateAttackSpec(base, origins({ jitterTiles: 0 }))).not.toThrow();
+  rejects(origins({ selection: "nearest" }), "must be");
+  rejects(origins({ companion: { chance: 0.5, stepChoices: [1] } }), "requires selection");
+  rejects(origins({ selection: "random", companion: { chance: 0, stepChoices: [1] } }), "chance");
+  rejects(origins({ selection: "random", companion: { chance: 1.5, stepChoices: [1] } }), "at most 1");
+  rejects(origins({ selection: "random", companion: { chance: 0.5, stepChoices: [] } }), "stepChoices");
+  rejects(origins({ selection: "random", companion: { chance: 0.5, stepChoices: [1.5] } }), "safe integer");
+  expect(() =>
+    validateAttackSpec(
+      base,
+      origins({ selection: "random", companion: { chance: 2 / 3, stepChoices: [1, 2, 3] } }),
+    ),
+  ).not.toThrow();
+  expect(() =>
+    validateAttackSpec(base, origins({ selection: "random", companion: { chance: 1, stepChoices: [1] } })),
+  ).not.toThrow();
+  rejects(origins({ jitterTiles: 0, warningSeconds: 1, selection: "random" }), "origins taken in order");
+});
+
+test("random sets need weights and indices into the positions, and stand alone", () => {
+  const sets = (randomSets: { weight: number; indices: number[] }[], extra: object = {}) => ({
+    ...ring({}),
+    volleyOrigins: { positionsTiles: [{ x: 1, y: 2 }, { x: 3, y: 4 }], jitterTiles: 0, jitterSteps: 1, randomSets, ...extra },
+  });
+  const valid = [{ weight: 1, indices: [0, 1] }];
+  expect(() => validateAttackSpec(base, sets(valid))).not.toThrow();
+  rejects(sets([]), "randomSets must not be empty");
+  rejects(sets([{ weight: 0, indices: [0] }]), "randomSets weight");
+  for (const indices of [[], [2], [-1], [0.5], [0, 2]])
+    rejects(sets([{ weight: 1, indices }]), "must index positionsTiles");
+  for (const extra of [{ selection: "cycle" }, { selection: "random", companion: { chance: 1, stepChoices: [1] } }, { warningSeconds: 1 }])
+    rejects(sets(valid, extra), "randomSets replaces");
+});
+
+test("a ring's volley advance and shot heading offset are finite", () => {
+  rejects(ring({ perVolleyAdvanceDegrees: Number.NaN }), "perVolleyAdvanceDegrees must be finite");
+  rejects(ring({ shotHeadingOffsetDegrees: Number.NaN }), "shotHeadingOffsetDegrees must be finite");
+  expect(() => validateAttackSpec(base, ring({ perVolleyAdvanceDegrees: 15, shotHeadingOffsetDegrees: 90 }))).not.toThrow();
+});
+
+describe("step and staged motion", () => {
+  const bullet = base.projectiles[bulletId];
+  const bomb = Object.values(base.projectiles).find((projectile) => projectile.type === "bomb")!;
+  const check = (motion: object, others: object = {}) => {
+    const projectiles = { ...base.projectiles, ...others, moving: { ...bullet, motion } };
+    const config = unsafeFixture<EncounterConfig>({ ...base, projectiles });
+    return () => validateAttackSpec(config, { ...ring({}), projectileId: "moving" });
+  };
+  const step = { kind: "step", rangeTiles: 10, stepAfterSeconds: 1, speedAfterTilesPerSecond: 3 };
+  const staged = { kind: "staged", firstStageSeconds: 2, nextProjectileId: bulletId };
+
+  test("a step needs a positive switch time and second speed", () => {
+    expect(check({ ...step, stepAfterSeconds: 0 })).toThrow("stepAfterSeconds");
+    expect(check({ ...step, speedAfterTilesPerSecond: 0 })).toThrow("speedAfterTilesPerSecond");
+    expect(check(step)).not.toThrow();
+  });
+
+  test("a staged shot needs a positive first stage and a valid bullet that is not staged again", () => {
+    expect(check({ ...staged, firstStageSeconds: 0 })).toThrow("firstStageSeconds");
+    expect(check({ ...staged, nextProjectileId: bomb.id })).toThrow("next projectile must be a bullet");
+    expect(check({ ...staged, nextProjectileId: "again" }, { again: { ...bullet, motion: staged } })).toThrow(
+      "must not chain",
+    );
+    expect(check({ ...staged, nextProjectileId: "bad" }, { bad: { ...bullet, motion: { ...step, rangeTiles: 0 } } })).toThrow(
+      "rangeTiles",
+    );
+    expect(check(staged)).not.toThrow();
+  });
 });
 
 const withMovement = (movement: object): EncounterConfig => {
@@ -90,6 +165,41 @@ test("an orbit's start delay is nonnegative and its initial phase is finite", ()
   expect(() => validateEncounterConfig(orbit({ startAfterSeconds: 0, initialPhaseDegrees: -90 }))).not.toThrow();
 });
 
+test("a drift, rest and orbit cycle checks every field and reports its drift speed", () => {
+  const valid = {
+    kind: "drift-rest-orbit-cycle",
+    driftSpeedTilesPerSecond: 1.5,
+    driftSeconds: 3,
+    restSeconds: 2,
+    orbitSeconds: 4,
+    orbitDegreesPerSecond: 27,
+    orbitRadiusTiles: 4.5,
+    direction: "ccw",
+  } as const;
+  expect(movementSpeedTilesPerSecond(valid)).toBe(1.5);
+  const cycle = (extra: object) => withMovement({ ...valid, ...extra });
+  for (const field of ["driftSpeedTilesPerSecond", "driftSeconds", "orbitSeconds", "orbitDegreesPerSecond", "orbitRadiusTiles"])
+    expect(() => validateEncounterConfig(cycle({ [field]: 0 })), field).toThrow(field);
+  expect(() => validateEncounterConfig(cycle({ restSeconds: -1 }))).toThrow("restSeconds");
+  expect(() => validateEncounterConfig(cycle({ direction: "left" }))).toThrow('direction must be "cw" or "ccw"');
+  expect(() => validateEncounterConfig(cycle({ holdSeconds: -1 }))).toThrow("holdSeconds");
+  expect(() => validateEncounterConfig(cycle({ holdSeconds: 0 }))).not.toThrow();
+  expect(() => validateEncounterConfig(cycle({ restSeconds: 0 }))).not.toThrow();
+  expect(() => validateEncounterConfig(cycle({ direction: "cw" }))).not.toThrow();
+});
+
+test("a waypoint loop needs a speed and finite corners away from its spawn, and reports its speed", () => {
+  const valid = { kind: "waypoint-loop", speedTilesPerSecond: 7.5, offsetsTiles: [{ x: 4, y: 0 }] } as const;
+  expect(movementSpeedTilesPerSecond(valid)).toBe(7.5);
+  const loop = (extra: object) => () => validateEncounterConfig(withMovement({ ...valid, ...extra }));
+  expect(loop({})).not.toThrow();
+  expect(loop({ offsetsTiles: [{ x: 0, y: 4 }] })).not.toThrow();
+  expect(loop({ speedTilesPerSecond: 0 })).toThrow("speedTilesPerSecond");
+  expect(loop({ offsetsTiles: [{ x: Number.NaN, y: 0 }] })).toThrow("Tile coordinates must be finite");
+  for (const offsetsTiles of [[], [{ x: 0, y: 0 }]])
+    expect(loop({ offsetsTiles })).toThrow("must leave the spawn position");
+});
+
 describe("square-loop movement", () => {
   test("its first turn must come after movement starts", () => {
     const loop = (startAfterSeconds: number, firstTurnAfterSeconds: number) =>
@@ -103,6 +213,19 @@ describe("square-loop movement", () => {
     expect(() => validateEncounterConfig(loop(2, 1))).toThrow("first turn must be after movement starts");
     expect(() => validateEncounterConfig(loop(2, 2))).toThrow("first turn must be after movement starts");
   });
+});
+
+test("a spawn wave's live cap must fit this encounter's own minion cap, not only the largest one", () => {
+  // Shared archetypes are validated against the largest cap of any encounter, so a smaller
+  // encounter cap would otherwise cut every wave's last positions without an error.
+  for (const config of Object.values(ENCOUNTER_CONFIGS)) expect(() => validateSpawnWaveCaps(config)).not.toThrow();
+  const leucoryx = encounterConfigOf("leucoryx");
+  expect(() => validateSpawnWaveCaps({ ...leucoryx, maxConcurrentMinions: 407 })).toThrow(
+    "leucoryx-cylinder spawn wave maxConcurrent must not exceed maxConcurrentMinions",
+  );
+  expect(() => validateSpawnWaveCaps({ ...leucoryx, maxConcurrentMinions: 408 })).not.toThrow();
+  // The full validator runs it too.
+  expect(() => validateEncounterConfig({ ...leucoryx, maxConcurrentMinions: 407 })).toThrow("spawn wave maxConcurrent");
 });
 
 test("a survive zone must name an archetype this encounter can spawn, not another encounter's", () => {

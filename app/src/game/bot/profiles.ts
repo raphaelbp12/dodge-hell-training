@@ -71,7 +71,15 @@ const PROFILES: Readonly<Record<string, Partial<BotOptions>>> = {
   celestial: { horizonSteps: 90, maxExpansions: 1200 },
   "crystal-worm": { strategy: crystalWormStrategy },
   // Her armour-breaking glaive wave takes no HP and cannot be dodged at sword range; dealing damage is the goal.
-  "killer-bee-queen": { strategy: killerBeeQueenStrategy, ignoreZeroDamageHits: true, dealtWeight: 0.2 },
+  "killer-bee-queen": {
+    strategy: killerBeeQueenStrategy,
+    ignoreZeroDamageHits: true,
+    // A dodge can carry the bot through the honey ring into a corner of the nest; the only way back crosses it.
+    crossHoneyRings: true,
+    dealtWeight: 0.2,
+    // Her slow glaives box the bot in; at 200 the normal glaive circle drill ran out of search and took 3 hits (2026-12-16).
+    maxExpansions: 400,
+  },
   patience: {
     strategy: fieldStrategy({ ...DEFAULT_FIELD_OPTIONS, safeDistanceTiles: PATIENCE_SAFE_DISTANCE_TILES }),
   },

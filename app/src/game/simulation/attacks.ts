@@ -227,32 +227,78 @@ function emitSelected(
 }
 
 /**
- * DC-V51-3: where this volley fires from. The origin is the entry at
- * `volleysFired mod positionsTiles.length`, relative to the arena centre, plus
- * two jitter draws (x then y) of an integer in [-jitterSteps, jitterSteps]
- * scaled by `jitterTiles / jitterSteps`. Without `volleyOrigins` the enemy's
- * own position, drawing nothing.
+ * DC-V51-3: which entries of `positionsTiles` this volley fires from. A cycling
+ * origin uses `volleysFired mod positionsTiles.length` and draws nothing. A
+ * random origin draws once per burst group: the primary index, then the
+ * companion chance (if authored), then the companion step choice when it
+ * succeeds; the drawn indices are reused by every volley of that group.
+ * `randomSets` also draws once per group: one set, in proportion to its weight.
  */
-function volleyOriginTiles(
+function volleyOriginIndices(
+  state: SimulationState,
+  attack: AttackSpec,
+  clock: AttackClockState,
+  groupIndex: number,
+): readonly number[] {
+  const origins = attack.volleyOrigins!;
+  const count = origins.positionsTiles.length;
+  const { randomSets } = origins;
+  if (origins.selection !== "random" && randomSets === undefined)
+    return [clock.volleysFired % count];
+  if (
+    clock.volleyOriginGroupIndex !== groupIndex ||
+    clock.volleyOriginIndices === undefined
+  ) {
+    if (randomSets !== undefined) {
+      let left = nextUnitRandom(state) * randomSets.reduce((sum, set) => sum + set.weight, 0);
+      let drawn = 0;
+      while (drawn < randomSets.length - 1 && left >= randomSets[drawn].weight) left -= randomSets[drawn++].weight;
+      clock.volleyOriginGroupIndex = groupIndex;
+      clock.volleyOriginIndices = randomSets[drawn].indices;
+      return clock.volleyOriginIndices;
+    }
+    const primary = Math.min(count - 1, Math.floor(nextUnitRandom(state) * count));
+    const indices = [primary];
+    if (origins.companion !== undefined && nextUnitRandom(state) < origins.companion.chance) {
+      const choices = origins.companion.stepChoices;
+      const step = choices[Math.min(choices.length - 1, Math.floor(nextUnitRandom(state) * choices.length))]!;
+      indices.push((((primary + step) % count) + count) % count);
+    }
+    clock.volleyOriginGroupIndex = groupIndex;
+    clock.volleyOriginIndices = Object.freeze(indices);
+  }
+  return clock.volleyOriginIndices;
+}
+
+/**
+ * Where this volley fires from: each chosen arena-relative position plus two
+ * jitter draws (x then y) of an integer in [-jitterSteps, jitterSteps] scaled
+ * by `jitterTiles / jitterSteps`. Without `volleyOrigins` the enemy's own
+ * position, drawing nothing.
+ */
+function volleyOriginTilesList(
   state: SimulationState,
   enemy: EnemyState,
   attack: AttackSpec,
   clock: AttackClockState,
-): Vector2 {
+  groupIndex: number,
+): readonly Vector2[] {
   const origins = attack.volleyOrigins;
-  if (origins === undefined) return enemy.positionTiles;
+  if (origins === undefined) return [enemy.positionTiles];
   const { positionsTiles, jitterTiles, jitterSteps } = origins;
-  const position = positionsTiles[clock.volleysFired % positionsTiles.length];
   const centre = state.config.arena.shape.centerTiles;
   const drawStep = () =>
     Math.floor(nextUnitRandom(state) * (2 * jitterSteps + 1)) - jitterSteps;
-  const jitterX = drawStep();
-  const jitterY = drawStep();
   const scale = jitterTiles / jitterSteps;
-  return {
-    x: centre.x + position.x + jitterX * scale,
-    y: centre.y + position.y + jitterY * scale,
-  };
+  return volleyOriginIndices(state, attack, clock, groupIndex).map((index) => {
+    const position = positionsTiles[index]!;
+    const jitterX = drawStep();
+    const jitterY = drawStep();
+    return {
+      x: centre.x + position.x + jitterX * scale,
+      y: centre.y + position.y + jitterY * scale,
+    };
+  });
 }
 
 /** Fires one volley of `attack` from `enemy` at the current simulation time. */
@@ -296,43 +342,53 @@ function fireVolley(
     clock.volleysFired++;
     return;
   }
-  const originTiles = volleyOriginTiles(state, enemy, attack, clock);
-  const bearings = resolveBearings(pattern, {
-    ownerPositionTiles,
-    enemyPositionTiles: originTiles,
-    playerPositionTiles: state.player.positionTiles,
-    enemyHeadingRadians: enemy.headingRadians,
-    arenaCenterTiles: state.config.arena.shape.centerTiles,
-    ringPhaseRadians: clock.ringPhaseRadians,
-    volleyIndexInBurst: shotIndex,
-    burstsFired: groupIndex,
-    // Arm spread is measured from this clock's epoch, not the simulation's,
-    // so a re-entered phase starts its spread over instead of inheriting it.
-    secondsSinceEpoch: Math.max(0, state.elapsedSeconds - clock.epochSeconds),
-    drawnUnitRandoms,
-  });
-  for (const bearing of bearings) {
-    const spawnTiles = shotSpawnTiles(originTiles, bearing);
-    if (projectile.type === "bomb")
-      state.bombs.push(
-        createBomb(
-          projectile,
-          state.nextShardId++,
-          spawnTiles,
-          bearing.bearingRadians,
-          attack.target === "player" ? state.player.positionTiles : undefined,
-        ),
-      );
-    else
-      state.shards.push(
-        createShard(
-          projectile,
-          state.nextShardId++,
-          spawnTiles,
-          bearing.bearingRadians,
-          selected?.speedTilesPerSecond,
-        ),
-      );
+  const originTilesList = volleyOriginTilesList(
+    state,
+    enemy,
+    attack,
+    clock,
+    groupIndex,
+  );
+  for (const originTiles of originTilesList) {
+    const bearings = resolveBearings(pattern, {
+      ownerPositionTiles,
+      enemyPositionTiles: originTiles,
+      playerPositionTiles: state.player.positionTiles,
+      enemyHeadingRadians: enemy.headingRadians,
+      arenaCenterTiles: state.config.arena.shape.centerTiles,
+      ringPhaseRadians: clock.ringPhaseRadians,
+      volleyIndexInBurst: shotIndex,
+      burstsFired: groupIndex,
+      volleyIndex: clock.volleysFired,
+      // Arm spread is measured from this clock's epoch, not the simulation's,
+      // so a re-entered phase starts its spread over instead of inheriting it.
+      secondsSinceEpoch: Math.max(0, state.elapsedSeconds - clock.epochSeconds),
+      drawnUnitRandoms,
+    });
+    for (const bearing of bearings) {
+      const spawnTiles = shotSpawnTiles(originTiles, bearing);
+      const headingRadians = bearing.headingRadians ?? bearing.bearingRadians;
+      if (projectile.type === "bomb")
+        state.bombs.push(
+          createBomb(
+            projectile,
+            state.nextShardId++,
+            spawnTiles,
+            headingRadians,
+            attack.target === "player" ? state.player.positionTiles : undefined,
+          ),
+        );
+      else
+        state.shards.push(
+          createShard(
+            projectile,
+            state.nextShardId++,
+            spawnTiles,
+            headingRadians,
+            selected?.speedTilesPerSecond,
+          ),
+        );
+    }
   }
   clock.volleysFired++;
 }

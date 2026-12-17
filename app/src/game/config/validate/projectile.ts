@@ -6,6 +6,7 @@ import {
   boolean,
   finiteNumber,
   nonnegativeNumber,
+  optionalField,
   positiveNumber,
   record,
   reject,
@@ -19,7 +20,12 @@ export type AuthoredProjectileMotion =
       reversalAgeSeconds: number;
       lifetimeSeconds: number;
     }>
-  | Readonly<{ kind: "linear"; rangeTiles: number }>
+  | Readonly<{
+      kind: "linear";
+      rangeTiles: number;
+      /** Clockwise spin of the body from world angle 0; without it the body keeps its heading. */
+      spinDegreesPerSecond?: number;
+    }>
   | Readonly<{
       kind: "turning";
       rangeTiles: number;
@@ -39,6 +45,17 @@ export type AuthoredProjectileMotion =
       accelerationTilesPerSecondSquared: number;
       /** Positive and different from the bullet's initial `speedTilesPerSecond`. */
       finalSpeedTilesPerSecond: number;
+    }>
+  | Readonly<{
+      kind: "step";
+      rangeTiles: number;
+      stepAfterSeconds: number;
+      speedAfterTilesPerSecond: number;
+    }>
+  | Readonly<{
+      kind: "staged";
+      firstStageSeconds: number;
+      nextProjectileId: string;
     }>;
 
 /**
@@ -165,7 +182,7 @@ export type AuthoredBomb = AuthoredProjectileCommon &
 
 export type AuthoredProjectile = AuthoredBullet | AuthoredBomb;
 
-const rangeDerivedKinds = ["linear", "turning", "wavy", "accelerating"] as const;
+const rangeDerivedKinds = ["linear", "turning", "wavy", "accelerating", "step"] as const;
 
 function validateProjectileMotion(
   value: unknown,
@@ -188,6 +205,22 @@ function validateProjectileMotion(
       );
     return Object.freeze({ kind: "boomerang", reversalAgeSeconds, lifetimeSeconds });
   }
+  if (motion.kind === "staged") {
+    rejectAuthoredFields(
+      motion,
+      path,
+      ["rangeTiles", "reversalAgeSeconds", "lifetimeSeconds", "delaySeconds"],
+      "must not be authored on a staged projectile",
+    );
+    return Object.freeze({
+      kind: "staged" as const,
+      firstStageSeconds: positiveNumber(
+        motion.firstStageSeconds,
+        `${path}.firstStageSeconds`,
+      ),
+      nextProjectileId: text(motion.nextProjectileId, `${path}.nextProjectileId`),
+    });
+  }
   if (rangeDerivedKinds.includes(motion.kind as never)) {
     const kindLabel = motion.kind as (typeof rangeDerivedKinds)[number];
     rejectAuthoredFields(
@@ -197,7 +230,12 @@ function validateProjectileMotion(
       `must not be authored on a ${kindLabel} projectile`,
     );
     const rangeTiles = positiveNumber(motion.rangeTiles, `${path}.rangeTiles`);
-    if (kindLabel === "linear") return Object.freeze({ kind: "linear", rangeTiles });
+    if (kindLabel === "linear")
+      return Object.freeze({
+        kind: "linear",
+        rangeTiles,
+        ...optionalField(motion, "spinDegreesPerSecond", path, finiteNumber),
+      });
     if (kindLabel === "turning") {
       const turnRateDegreesPerSecond = finiteNumber(
         motion.turnRateDegreesPerSecond,
@@ -207,33 +245,47 @@ function validateProjectileMotion(
         reject(`${path}.turnRateDegreesPerSecond`, "must be nonzero");
       return Object.freeze({ kind: "turning", rangeTiles, turnRateDegreesPerSecond });
     }
-    if (kindLabel === "accelerating") {
-      const delaySeconds = finiteNumber(motion.delaySeconds, `${path}.delaySeconds`);
-      if (delaySeconds < 0) reject(`${path}.delaySeconds`, "must be zero or more");
+    if (kindLabel === "wavy") {
+      const amplitudeTiles = positiveNumber(
+        motion.amplitudeTiles,
+        `${path}.amplitudeTiles`,
+      );
+      const frequencyHz = positiveNumber(motion.frequencyHz, `${path}.frequencyHz`);
+      return Object.freeze({ kind: "wavy", rangeTiles, amplitudeTiles, frequencyHz });
+    }
+    if (motion.kind === "step") {
       return Object.freeze({
-        kind: "accelerating",
+        kind: "step" as const,
         rangeTiles,
-        delaySeconds,
-        accelerationTilesPerSecondSquared: positiveNumber(
-          motion.accelerationTilesPerSecondSquared,
-          `${path}.accelerationTilesPerSecondSquared`,
+        stepAfterSeconds: positiveNumber(
+          motion.stepAfterSeconds,
+          `${path}.stepAfterSeconds`,
         ),
-        finalSpeedTilesPerSecond: positiveNumber(
-          motion.finalSpeedTilesPerSecond,
-          `${path}.finalSpeedTilesPerSecond`,
+        speedAfterTilesPerSecond: positiveNumber(
+          motion.speedAfterTilesPerSecond,
+          `${path}.speedAfterTilesPerSecond`,
         ),
       });
     }
-    const amplitudeTiles = positiveNumber(
-      motion.amplitudeTiles,
-      `${path}.amplitudeTiles`,
-    );
-    const frequencyHz = positiveNumber(motion.frequencyHz, `${path}.frequencyHz`);
-    return Object.freeze({ kind: "wavy", rangeTiles, amplitudeTiles, frequencyHz });
+    const delaySeconds = finiteNumber(motion.delaySeconds, `${path}.delaySeconds`);
+    if (delaySeconds < 0) reject(`${path}.delaySeconds`, "must be zero or more");
+    return Object.freeze({
+      kind: "accelerating",
+      rangeTiles,
+      delaySeconds,
+      accelerationTilesPerSecondSquared: positiveNumber(
+        motion.accelerationTilesPerSecondSquared,
+        `${path}.accelerationTilesPerSecondSquared`,
+      ),
+      finalSpeedTilesPerSecond: positiveNumber(
+        motion.finalSpeedTilesPerSecond,
+        `${path}.finalSpeedTilesPerSecond`,
+      ),
+    });
   }
   reject(
     `${path}.kind`,
-    'must be "boomerang", "linear", "turning", "wavy" or "accelerating"',
+    'must be "boomerang", "linear", "turning", "wavy", "accelerating", "step" or "staged"',
   );
 }
 
@@ -301,10 +353,10 @@ export function validateProjectile(
     "must only be authored on a bomb",
   );
   const motion = validateProjectileMotion(projectile.motion, `${path}.motion`);
-  const speedTilesPerSecond = positiveNumber(
-    projectile.speedTilesPerSecond,
-    `${path}.speedTilesPerSecond`,
-  );
+  const speedTilesPerSecond =
+    motion.kind === "staged" || motion.kind === "accelerating"
+      ? nonnegativeNumber(projectile.speedTilesPerSecond, `${path}.speedTilesPerSecond`)
+      : positiveNumber(projectile.speedTilesPerSecond, `${path}.speedTilesPerSecond`);
   if (
     motion.kind === "accelerating" &&
     motion.finalSpeedTilesPerSecond === speedTilesPerSecond
@@ -350,7 +402,7 @@ export function validateProjectiles(
   const ids = Object.keys(projectiles);
   if (ids.length === 0)
     reject("projectiles.projectiles", "must define at least one projectile");
-  return Object.freeze(
+  const built = Object.freeze(
     Object.fromEntries(
       ids.map((id) => [
         id,
@@ -358,4 +410,15 @@ export function validateProjectiles(
       ]),
     ),
   );
+  for (const [id, projectile] of Object.entries(built)) {
+    if (projectile.type !== "bullet" || projectile.motion.kind !== "staged") continue;
+    const next = built[projectile.motion.nextProjectileId];
+    const nextPath = `projectiles.projectiles.${id}.motion.nextProjectileId`;
+    if (!next) reject(nextPath, "must name a projectile defined in projectiles.json");
+    if (next.type !== "bullet")
+      reject(nextPath, "must name a bullet projectile");
+    if (next.motion.kind === "staged")
+      reject(nextPath, "must not name another staged projectile");
+  }
+  return built;
 }

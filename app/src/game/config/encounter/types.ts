@@ -18,7 +18,12 @@ export type ProjectileMotion =
       reversalAgeSeconds: number;
       lifetimeSeconds: number;
     }>
-  | Readonly<{ kind: "linear"; rangeTiles: number }>
+  | Readonly<{
+      kind: "linear";
+      rangeTiles: number;
+      /** Clockwise spin of the body from world angle 0; without it the body keeps its heading. */
+      spinDegreesPerSecond?: number;
+    }>
   | Readonly<{
       kind: "turning";
       rangeTiles: number;
@@ -38,6 +43,19 @@ export type ProjectileMotion =
       accelerationTilesPerSecondSquared: number;
       /** Positive and different from the bullet's initial `speedTilesPerSecond`. */
       finalSpeedTilesPerSecond: number;
+    }>
+  | Readonly<{
+      kind: "step";
+      rangeTiles: number;
+      /** Age at which the speed switches from `speedTilesPerSecond` to `speedAfterTilesPerSecond`. */
+      stepAfterSeconds: number;
+      speedAfterTilesPerSecond: number;
+    }>
+  | Readonly<{
+      kind: "staged";
+      /** Harmless first-stage travel time before the shard becomes `nextProjectileId`. */
+      firstStageSeconds: number;
+      nextProjectileId: string;
     }>;
 
 export type ProjectileBombSpec = Readonly<{
@@ -59,6 +77,12 @@ export type ProjectileAppearanceSpec = Readonly<{
   /** Compound collision rectangles derived from the opaque pixel runs. */
   partsTiles: readonly (readonly Vector2[])[];
   source: string;
+  /** Clockwise turn from the shard heading to the sprite and to the hitbox taken from it, degrees. */
+  rotationOffsetDegrees?: number;
+  /** False keeps the sprite upright on screen; only a harmless `staged` shot may use it. Default true. */
+  rotatesWithHeading?: boolean;
+  /** Colours the drawn sprite is multiplied by in turn, from the shard's birth. Drawing only. */
+  tintCycle?: Readonly<{ secondsPerColor: number; colors: readonly string[] }>;
   bomb?: ProjectileBombSpec;
 }>;
 
@@ -119,6 +143,10 @@ export type RingPattern = Readonly<{
   initialPhaseRadians: number;
   clockwiseDegreesPerSecond: number;
   perBurstAdvanceDegrees?: number;
+  /** Advances the ring once for every volley fired by its clock, not per burst group. */
+  perVolleyAdvanceDegrees?: number;
+  /** Rotates each fired shard's heading away from its outward spawn bearing (e.g. +90 for a clockwise tangent). */
+  shotHeadingOffsetDegrees?: number;
   gapSectorsDegrees?: readonly (readonly [number, number])[];
   armSpreadDegreesPerSecond?: number;
   maxArmSpreadDegrees?: number;
@@ -236,6 +264,24 @@ export type MovementSpec =
       stopSeconds: number;
       chaseSpeedTilesPerSecond: number;
       chaseWithinTiles: number;
+    }>
+  | Readonly<{
+      kind: "drift-rest-orbit-cycle";
+      driftSpeedTilesPerSecond: number;
+      driftSeconds: number;
+      restSeconds: number;
+      orbitSeconds: number;
+      orbitDegreesPerSecond: number;
+      direction: "cw" | "ccw";
+      orbitRadiusTiles: number;
+      /** Waits this long at its spawn position before the drift; absent means it drifts at once. */
+      holdSeconds?: number;
+    }>
+  | Readonly<{
+      kind: "waypoint-loop";
+      speedTilesPerSecond: number;
+      /** Corners of a closed path, relative to the spawn position, which is its first and last corner. */
+      offsetsTiles: readonly Vector2[];
     }>;
 
 export type Progression = Readonly<{ kind: "none" }>;
@@ -363,6 +409,8 @@ export type SpawnWaveSpec = Readonly<{
   patterns: readonly (readonly Vector2[])[];
   /** Live wave minions of `archetypeId` this spawner may own. */
   maxConcurrent: number;
+  /** How a wave picks its pattern: `random` (default) draws seeded; `cycle` takes pattern k % patterns.length without consuming the seed. */
+  patternSelection?: "random" | "cycle";
 }>;
 
 export type EnemyArchetype = Readonly<{

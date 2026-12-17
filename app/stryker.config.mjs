@@ -66,6 +66,8 @@ export const SLOW_TEST_NAMES = [
   "eight phases carry",
   "non-realigning glaive",
   "stalled frame",
+  // The four-rate Queen determinism run (PR #168): about 22 s unmutated, past 60 s instrumented.
+  "phase exits are deterministic",
 ];
 
 /** The only test files that may hold a test named with a SLOW_TEST_NAMES phrase. */
@@ -165,6 +167,7 @@ export const MUTATION_SHARDS = {
       "src/game/simulation/bombs.ts",
       "src/game/simulation/terrain.ts",
       "src/game/simulation/float-tolerance.ts",
+      "src/game/simulation/rectangle-arena.ts",
     ],
     break: 90,
   },

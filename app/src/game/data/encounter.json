@@ -9,7 +9,7 @@
     "body": {
       "shape": "beveled-octagon",
       "widthTiles": 0.556,
-      "heightTiles": 0.778
+      "heightTiles": 0.467
     },
     "weapon": {
       "comment": "Placeholder, user approval pending tuning (plan V31 D-31-10): its DPS is the former simulated-dps rate. The sword length 3.778 is the documented 3.5-tile reach from the body edge plus half the 0.556-tile body width (0.278), because the zone starts at the player centre (plan V32 D-32-3 to D-32-5).",
@@ -33,7 +33,7 @@
   "defaultEncounter": "killer-bee-queen",
   "encounters": {
     "crystal-worm": {
-      "rulesVersion": "crystal-worm-child-solo-paladin-v3",
+      "rulesVersion": "crystal-worm-child-solo-paladin-v4",
       "displayName": "Crystal Worm",
       "primaryArchetype": "crystal-worm-child-head",
       "arenaId": "crystal-worm-circle",
@@ -56,7 +56,7 @@
       }
     },
     "loom": {
-      "rulesVersion": "loom-paladin-v1",
+      "rulesVersion": "loom-paladin-v2",
       "displayName": "Loom",
       "primaryArchetype": "loom-core",
       "arenaId": "loom-square",
@@ -79,7 +79,7 @@
       }
     },
     "miasma": {
-      "rulesVersion": "miasma-paladin-v2",
+      "rulesVersion": "miasma-paladin-v3",
       "displayName": "Miasma",
       "primaryArchetype": "miasma-cube",
       "arenaId": "miasma-square",
@@ -102,7 +102,7 @@
       }
     },
     "patience": {
-      "rulesVersion": "patience-paladin-v3",
+      "rulesVersion": "patience-paladin-v4",
       "displayName": "Shatters: Patience",
       "primaryArchetype": "patience-king",
       "arenaId": "patience-square",
@@ -126,7 +126,7 @@
       }
     },
     "celestial": {
-      "rulesVersion": "celestial-paladin-v2",
+      "rulesVersion": "celestial-paladin-v4",
       "displayName": "O3: Celestial",
       "primaryArchetype": "celestial-prism",
       "arenaId": "celestial-octagon",
@@ -150,7 +150,7 @@
       }
     },
     "killer-bee-queen": {
-      "rulesVersion": "killer-bee-queen-nest-paladin-v24",
+      "rulesVersion": "killer-bee-queen-nest-paladin-v26",
       "displayName": "Killer Bee Queen",
       "primaryArchetype": "killer-bee-queen",
       "arenaId": "nest-boss-room",
@@ -173,7 +173,7 @@
       }
     },
     "orrery": {
-      "rulesVersion": "orrery-paladin-v3",
+      "rulesVersion": "orrery-paladin-v5",
       "displayName": "Orrery",
       "primaryArchetype": "orrery-core",
       "arenaId": "orrery-circle",
@@ -196,6 +196,64 @@
         "maxConcurrent": 1,
         "placement": {
           "rule": "arena-center"
+        }
+      },
+      "session": {
+        "startCountdownSeconds": 3,
+        "retryCountdownSeconds": 0,
+        "historyLimit": 100
+      }
+    },
+    "kitsune-umi": {
+      "rulesVersion": "kitsune-umi-paladin-v6",
+      "displayName": "Kitsune Umi",
+      "primaryArchetype": "umi-controller",
+      "arenaId": "umi-room",
+      "playerSpawnTiles": { "x": 0, "y": 3 },
+      "maxConcurrentMinions": 2,
+      "surviveSeconds": 240,
+      "permanentConditions": ["sick"],
+      "surviveZone": {
+        "archetype": "umi-lantern",
+        "radiusTiles": 3,
+        "chargeSeconds": 3,
+        "maxChargeSeconds": 4.5,
+        "clockMultiplier": 2
+      },
+      "spawns": {
+        "comment": "Umi Simulator Procession, Rage and Finale modes (rooms 2, 1 and 4) and Umi Practice's Remembrance, third, as one fight of four 60 s phases, in the order of the RealmEye page. The controller sits 76, 80 px in the 160x176 px room, which is (-0.5, -1) tiles from the room centre; coordinates here are relative to the room centre, player spawn (80, 112) px is (0, 3). The controller spawns each phase's boss and lantern and removes them when the phase ends, so 2 minions are alive at once. The fight clears at 240 s of the survive clock, double speed while the lantern is lit.",
+        "archetype": "umi-controller",
+        "firstSpawnSeconds": 0,
+        "everySeconds": null,
+        "maxConcurrent": 1,
+        "placement": {
+          "rule": "arena-offset",
+          "offsetTiles": { "x": -0.5, "y": -1 }
+        }
+      },
+      "session": {
+        "startCountdownSeconds": 3,
+        "retryCountdownSeconds": 0,
+        "historyLimit": 100
+      }
+    },
+    "leucoryx": {
+      "rulesVersion": "leucoryx-paladin-v9",
+      "displayName": "O3: Leucoryx counter",
+      "primaryArchetype": "leucoryx-cylinder",
+      "arenaId": "leucoryx-rectangle",
+      "playerSpawnTiles": { "x": -3, "y": -0.4375 },
+      "maxConcurrentMinions": 449,
+      "surviveSeconds": 60,
+      "spawns": {
+        "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v7): one cylinder at arena offset (0, -10.5) at t=0, never repeated; it spawns 16 guns and 25 hidden tank columns on entry (41 minions) and up to 408 live portal hazards (three overlapping 136-portal waves), cap 449. Nothing in Leucoryx can be damaged; the attempt is a survive encounter cleared at 60 s of the survive clock, while its portal waves, tank rows and guns repeat seamlessly with no time-based wave cap (owner request 2026-12-15). The source player spawn (-3, -0.4375) is kept; portal waves cycle three phase patterns over a 17 x 24 grid of circular portals (1.461 tiles drawn) (columns x = -11.76 + 1.47i, rows y = -17.25 + 1.5k, phase k mod 3), so each wave's rows sit 1.5 tiles south of the previous wave's and the rows sweep down the whole arena; no two portals overlap and no standing spot escapes (owner requirements 2026-12-15, replacing the v6 2-tile squares, which overlapped at the walls and never struck below y = 12.5). It follows Orrery's own-goal precedent (DC-V59-25) and is not in the Challenge playlists.",
+        "archetype": "leucoryx-cylinder",
+        "firstSpawnSeconds": 0,
+        "everySeconds": null,
+        "maxConcurrent": 1,
+        "placement": {
+          "rule": "arena-offset",
+          "offsetTiles": { "x": 0, "y": -10.5 }
         }
       },
       "session": {

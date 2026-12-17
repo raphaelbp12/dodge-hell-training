@@ -103,6 +103,10 @@ test("authored data rejects a warning on a jittered origin or on a cadence whose
   ).toThrow(/warningSeconds needs a cadence with one fixed cooldown/);
 });
 
+test("authored data rejects a warning on an origin drawn at random, which is unknown until the volley fires", () => {
+  expect(authoredFlare((attack) => (attack.volleyOrigins.selection = "random"))).toThrow(/warningSeconds needs origins taken in order/);
+});
+
 test("the runtime validator applies the same rules", () => {
   // The debug-tunable config validates as a whole; a shipped one shares every archetype and stops earlier.
   const primary = ENCOUNTER_CONFIG.archetypes[ENCOUNTER_CONFIG.primaryArchetypeId];
@@ -119,6 +123,9 @@ test("the runtime validator applies the same rules", () => {
   expect(() => validateEncounterConfig(withAttack({ ...base, volleyOrigins: { ...origins, warningSeconds: 0 } }))).toThrow(/warningSeconds/);
   expect(() => validateEncounterConfig(withAttack({ ...base, volleyOrigins: { ...origins, jitterTiles: 1 } }))).toThrow(
     /warningSeconds needs jitterTiles 0/,
+  );
+  expect(() => validateEncounterConfig(withAttack({ ...base, volleyOrigins: { ...origins, selection: "random" } }))).toThrow(
+    /warningSeconds needs origins taken in order/,
   );
   const { cooldownAfterLastShotSeconds: _fixed, ...rest } = cadence;
   expect(() =>

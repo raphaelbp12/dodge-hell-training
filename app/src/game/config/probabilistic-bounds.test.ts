@@ -84,6 +84,11 @@ describe("probabilistic attack bound", () => {
     expect(attackShardBound(config, volley)).toBe(4 * SLOWEST);
   });
 
+  test("counts the largest random set of origins", () => {
+    const randomSets = [{ weight: 1, indices: [0] }, { weight: 1, indices: [0, 1, 2] }, { weight: 1, indices: [1, 2] }];
+    expect(attackShardBound(config, attack({ ...choices, volleyOrigins: { randomSets } }))).toBe(3 * SLOWEST);
+  });
+
   test("a shorter attempt interval raises the bound", () => {
     const quick = attack(choices, { attemptEverySeconds: 0.2, shotDelaySeconds: 0.1 });
     expect(attackShardBound(config, quick)).toBe(Math.ceil(18 / 0.2) + 1);
@@ -100,12 +105,19 @@ describe("existing encounter bounds", () => {
     // Phase 165: the eight Orrery archetypes and five projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Plan V59 DC-V59-27: the three Eclipse archetypes and six projectiles join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
     // Plan V59 DC-V59-31: the Traveller and the twelve curtain projectiles of Transit join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
-    loom: [79690, 4622020],
-    miasma: [207216, 12018528],
-    patience: [483840, 28062720],
-    "killer-bee-queen": [17958, 1041564],
-    celestial: [138432, 8029056],
-    orrery: [162530, 9426740],
+    // Kitsune Umi: its three archetypes and seventeen projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
+    // The 2026-12-16 hitbox cut: Kitsune Umi's 15.5-tile cage ring joins the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
+    // Umi's Procession and Finale: their twelve projectiles and two phases join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
+    // Kitsune Umi's shots take the RealmEye wiki's speeds and ranges, which lowered every figure below; no other encounter's data or behaviour changed.
+    // Leucoryx: the four Leucoryx archetypes and two projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed. Its three sweeping 136-portal row patterns (live cap 408) set leucoryx's own figures.
+    loom: [95330, 5529140],
+    miasma: [247880, 14377040],
+    patience: [577680, 33505440],
+    "killer-bee-queen": [27342, 1585836],
+    celestial: [166584, 9661872],
+    orrery: [196938, 11422404],
+    "kitsune-umi": [9224, 534992],
+    leucoryx: [2161486, 125366188],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

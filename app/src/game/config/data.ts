@@ -16,6 +16,10 @@ import killerBeeNestBlueData from "../data/enemies/killer-bee-nest-blue.json";
 import killerBeeNestRedData from "../data/enemies/killer-bee-nest-red.json";
 import killerBeeNestYellowData from "../data/enemies/killer-bee-nest-yellow.json";
 import killerBeeQueenData from "../data/enemies/killer-bee-queen.json";
+import leucoryxCylinderData from "../data/enemies/leucoryx-cylinder.json";
+import leucoryxGunData from "../data/enemies/leucoryx-gun.json";
+import leucoryxPortalData from "../data/enemies/leucoryx-portal.json";
+import leucoryxTankColumnData from "../data/enemies/leucoryx-tank-column.json";
 import loomCoreData from "../data/enemies/loom-core.json";
 import loomPostData from "../data/enemies/loom-post.json";
 import loomShuttleData from "../data/enemies/loom-shuttle.json";
@@ -39,6 +43,9 @@ import patienceShadeData from "../data/enemies/patience-shade.json";
 import patienceTurretData from "../data/enemies/patience-turret.json";
 import projectilesData from "../data/projectiles.json";
 import redKillerBeeData from "../data/enemies/red-killer-bee.json";
+import umiBossData from "../data/enemies/umi-boss.json";
+import umiControllerData from "../data/enemies/umi-controller.json";
+import umiLanternData from "../data/enemies/umi-lantern.json";
 import { reject } from "./validate/primitives";
 import smallWorkerBeeData from "../data/enemies/small-worker-bee.json";
 import { validateAppearances } from "./validate/appearance";
@@ -205,6 +212,13 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "orrery-lane-post-far": orreryLaneFarData,
   "orrery-moon": orreryMoonData,
   "orrery-traveller": orreryTravellerData,
+  "leucoryx-cylinder": leucoryxCylinderData,
+  "leucoryx-gun": leucoryxGunData,
+  "leucoryx-portal": leucoryxPortalData,
+  "leucoryx-tank-column": leucoryxTankColumnData,
+  "umi-controller": umiControllerData,
+  "umi-boss": umiBossData,
+  "umi-lantern": umiLanternData,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(

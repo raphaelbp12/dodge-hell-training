@@ -73,7 +73,15 @@ describe("validateAppearances", () => {
     },
   );
 
-  test.each(["AB", "aB", "Ab", "1"])("rejects the palette key %p", (key) => {
+  test("accepts lowercase and digit palette keys and row characters", () => {
+    const data = clone(appearancesData) as Json;
+    data.templates["loom-dart"].rows = ["a0....", "......"];
+    data.appearances["loom-dart"].palette.a = "#123456";
+    data.appearances["loom-dart"].palette["0"] = "#234567";
+    expect(() => validateAppearances(data)).not.toThrow();
+  });
+
+  test.each(["AB", "aB", "Ab", "1a", "-", "_"])("rejects the palette key %p", (key) => {
     expectRejectedAt(
       appearances((data) => {
         data.appearances[pixelsAppearanceId].palette[key] = "#123456";
@@ -189,10 +197,10 @@ describe("validateAppearances", () => {
       );
     });
 
-    test("rejects a row with a character that is not a palette letter or dot", () => {
+    test("rejects a row with a character that is not a palette letter, digit or dot", () => {
       expectRejectedAt(
         appearances((data) => {
-          data.templates["stinger-small"].rows = ["AAABCDe"];
+          data.templates["stinger-small"].rows = ["AAABCD-"];
         }),
         `${path}.rows[0]`,
       );

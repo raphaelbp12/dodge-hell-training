@@ -76,6 +76,86 @@ test("validateArenaMap rejects an empty arena map and a malformed single arena",
   expect(() => validateArenaMap(octagonArenaWith({}))).not.toThrow();
 });
 
+function rectangleArenaWith(overrides: Record<string, unknown>) {
+  return {
+    arenas: {
+      a: {
+        kind: "rectangle",
+        centerTiles: { x: 0, y: 0 },
+        halfWidthTiles: 10,
+        halfHeightTiles: 11,
+        hazards: [],
+        ...overrides,
+      },
+    },
+  };
+}
+
+test("validateArenaMap accepts a rectangle arena and rejects non-positive half extents", () => {
+  const rectangle = validateArenaMap(rectangleArenaWith({})).a;
+  expect(rectangle.shape).toEqual({
+    kind: "rectangle",
+    centerTiles: { x: 0, y: 0 },
+    halfWidthTiles: 10,
+    halfHeightTiles: 11,
+  });
+  for (const bad of [
+    rectangleArenaWith({ halfWidthTiles: 0 }),
+    rectangleArenaWith({ halfWidthTiles: -1 }),
+    rectangleArenaWith({ halfHeightTiles: 0 }),
+    rectangleArenaWith({ halfHeightTiles: -1 }),
+    rectangleArenaWith({ halfWidthTiles: Number.NaN }),
+    rectangleArenaWith({ halfHeightTiles: Number.POSITIVE_INFINITY }),
+  ]) {
+    expect(() => validateArenaMap(bad), JSON.stringify(bad)).toThrow(RangeError);
+  }
+});
+
+test("validateArenaMap uses the smaller rectangle half extent as the hazard inradius", () => {
+  expect(() =>
+    validateArenaMap(
+      rectangleArenaWith({
+        hazards: [
+          {
+            kind: "honey",
+            region: { shape: "annulus", innerRadiusTiles: 0, outerRadiusTiles: 10 },
+          },
+        ],
+      }),
+    ),
+  ).not.toThrow();
+  expect(() =>
+    validateArenaMap(
+      rectangleArenaWith({
+        hazards: [
+          {
+            kind: "honey",
+            region: { shape: "annulus", innerRadiusTiles: 0, outerRadiusTiles: 10.1 },
+          },
+        ],
+      }),
+    ),
+  ).toThrow(RangeError);
+  // A tall, narrow rectangle where the 8-tile width is the limiting extent.
+  const tall = {
+    arenas: {
+      a: {
+        kind: "rectangle",
+        centerTiles: { x: 0, y: 0 },
+        halfWidthTiles: 8,
+        halfHeightTiles: 15,
+        hazards: [
+          {
+            kind: "honey",
+            region: { shape: "annulus", innerRadiusTiles: 0, outerRadiusTiles: 8.1 },
+          },
+        ],
+      },
+    },
+  };
+  expect(() => validateArenaMap(tall)).toThrow(RangeError);
+});
+
 test("validateArenaMap validates the nest-boss-room's hazards", () => {
   expect(() =>
     validateArenaMap(

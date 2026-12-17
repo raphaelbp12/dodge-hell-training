@@ -794,6 +794,30 @@
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 21 }
     },
+    "leucoryx-tank": {
+      "source": "docs/leucoryx-encounter.md v7",
+      "damageHp": 193.75,
+      "speedTilesPerSecond": 5.5,
+      "armorPiercing": false,
+      "conditions": [{ "key": "paralyzed", "seconds": 0.4 }],
+      "body": { "shape": "beveled-octagon", "widthTiles": 1, "heightTiles": 1 },
+      "appearance": "leucoryx-tank",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 27.5 }
+    },
+    "leucoryx-gun-bullet": {
+      "source": "docs/leucoryx-encounter.md v7",
+      "damageHp": 77.5,
+      "speedTilesPerSecond": 8,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 1, "heightTiles": 1 },
+      "appearance": "leucoryx-gun-bullet",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 40 }
+    },
     "orrery-lane-near": {
       "source": "trainer-authored, plan V59 DC-V59-27",
       "damageHp": 100,
@@ -877,6 +901,539 @@
         "accelerationTilesPerSecondSquared": 8,
         "finalSpeedTilesPerSecond": 3.8
       }
+    },
+    "umi-foxfire-slow": {
+      "source": "RealmEye wiki, Kitsune Umi, Procession (read 2026-12-17): 50 damage, Exposed 4 s, 0 to 3.5 tiles/s at 1.8 tiles/s^2 after 0.4 s, range 19.7 tiles",
+      "damageHp": 50,
+      "speedTilesPerSecond": 0,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 4 }],
+      "appearance": "umi-foxfire",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "accelerating",
+        "rangeTiles": 19.7,
+        "delaySeconds": 0.4,
+        "accelerationTilesPerSecondSquared": 1.8,
+        "finalSpeedTilesPerSecond": 3.5
+      }
+    },
+    "umi-foxfire": {
+      "source": "Umi Practice, Rage flame wave ring (read 2026-12-17): 60 damage, no effect, 2 to 4 tiles/s at 1 tile/s^2 after 0.75 s, lifetime 6 s, which is 20.5 tiles. The RealmEye wiki describes the ring and has no row for its shot",
+      "damageHp": 60,
+      "speedTilesPerSecond": 2,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-foxfire",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "accelerating",
+        "rangeTiles": 20.5,
+        "delaySeconds": 0.75,
+        "accelerationTilesPerSecondSquared": 1,
+        "finalSpeedTilesPerSecond": 4
+      }
+    },
+    "umi-cage-9": {
+      "source": "RealmEye wiki, Kitsune Umi, Rage (read 2026-12-17): 70 damage, 4 tiles/s, range 12.6 tiles, turning -45 deg. Drawn as a quarter circle of radius 9 tiles (Umi Practice's ring) in the wiki's 3.14 s, counter-clockwise",
+      "damageHp": 70,
+      "speedTilesPerSecond": 4.502282465335691,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 14.137166941154069,
+        "turnRateDegreesPerSecond": -28.662420382165603
+      }
+    },
+    "umi-cage-10": {
+      "source": "RealmEye wiki, Kitsune Umi, Rage (read 2026-12-17): 100 damage, 4 tiles/s, range 14.1 tiles, turning 45 deg. Drawn as a quarter circle of radius 10 tiles (Umi Practice's ring) in the wiki's 3.534 s, clockwise",
+      "damageHp": 100,
+      "speedTilesPerSecond": 4.44481133784634,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 15.707963267948966,
+        "turnRateDegreesPerSecond": 25.466893039049236
+      }
+    },
+    "umi-cage-11": {
+      "source": "RealmEye wiki, Kitsune Umi, Rage (read 2026-12-17): 100 damage, 4 tiles/s, range 15.7 tiles, turning -45 deg. Drawn as a quarter circle of radius 11 tiles (Umi Practice's ring) in the wiki's 3.927 s, counter-clockwise",
+      "damageHp": 100,
+      "speedTilesPerSecond": 4.399989710910074,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 17.27875959474386,
+        "turnRateDegreesPerSecond": -22.91825821237586
+      }
+    },
+    "umi-cage-12-5": {
+      "source": "Umi Simulator Rage objOtherShit2 Step objProj4 radius 12.5 tiles, counter-clockwise 30 deg/s, lifetime 3 s",
+      "damageHp": 100,
+      "speedTilesPerSecond": 6.544984694978735,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 19.634954084936204,
+        "turnRateDegreesPerSecond": -30
+      }
+    },
+    "umi-cage-13-5": {
+      "source": "trainer-authored: the Rage cage carried on past its outermost ring (12.5 tiles), radius 13.5 tiles, clockwise 30 deg/s, lifetime 3 s; not in the fan game",
+      "damageHp": 100,
+      "speedTilesPerSecond": 7.0685834705770345,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 21.205750411731103,
+        "turnRateDegreesPerSecond": 30
+      }
+    },
+    "umi-cage-14-5": {
+      "source": "trainer-authored: the Rage cage carried on past its outermost ring (12.5 tiles), radius 14.5 tiles, counter-clockwise 30 deg/s, lifetime 3 s; not in the fan game",
+      "damageHp": 100,
+      "speedTilesPerSecond": 7.592182246175334,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 22.776546738526,
+        "turnRateDegreesPerSecond": -30
+      }
+    },
+    "umi-cage-15-5": {
+      "source": "trainer-authored: the Rage cage carried on past its outermost ring (12.5 tiles), radius 15.5 tiles, clockwise 30 deg/s, lifetime 3 s; not in the fan game. Added when the 2026-12-16 hitbox cut let the player press deeper into the room's far corner",
+      "damageHp": 100,
+      "speedTilesPerSecond": 8.115781021773632,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 24.347343065320896,
+        "turnRateDegreesPerSecond": 30
+      }
+    },
+    "umi-marker-6": {
+      "source": "Umi Simulator Rage objUmi deathring Ring(6, 0) objProj5 marker, stationary 2 s then objProj6",
+      "damageHp": 0,
+      "speedTilesPerSecond": 0,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-marker",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 2,
+        "nextProjectileId": "umi-mine"
+      }
+    },
+    "umi-marker-8": {
+      "source": "Umi Simulator Rage objUmi deathring Ring(8, 0.15) objProj5 marker, 1.125 tiles/s for 2 s then objProj6",
+      "damageHp": 0,
+      "speedTilesPerSecond": 1.125,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-marker",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 2,
+        "nextProjectileId": "umi-mine"
+      }
+    },
+    "umi-marker-12": {
+      "source": "Umi Simulator Rage objUmi deathring Ring(12, 0.3) objProj5 marker, 2.25 tiles/s for 2 s then objProj6",
+      "damageHp": 0,
+      "speedTilesPerSecond": 2.25,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-marker",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 2,
+        "nextProjectileId": "umi-mine"
+      }
+    },
+    "umi-marker-16": {
+      "source": "Umi Simulator Rage objUmi deathring Ring(16, 0.45) objProj5 marker, 3.375 tiles/s for 2 s then objProj6",
+      "damageHp": 0,
+      "speedTilesPerSecond": 3.375,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-marker",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 2,
+        "nextProjectileId": "umi-mine"
+      }
+    },
+    "umi-marker-32": {
+      "source": "Umi Simulator Rage objUmi deathring Ring(32, 0.6) objProj5 marker, 4.5 tiles/s for 2 s then objProj6",
+      "damageHp": 0,
+      "speedTilesPerSecond": 4.5,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-marker",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 2,
+        "nextProjectileId": "umi-mine"
+      }
+    },
+    "umi-marker-48": {
+      "source": "Umi Simulator Rage objUmi deathring Ring(48, 0.75) objProj5 marker, 5.625 tiles/s for 2 s then objProj6",
+      "damageHp": 0,
+      "speedTilesPerSecond": 5.625,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-marker",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 2,
+        "nextProjectileId": "umi-mine"
+      }
+    },
+    "umi-mine": {
+      "source": "RealmEye wiki, Kitsune Umi, Rage (read 2026-12-17): 40 damage, Exposed 5 s, 0.5 tiles/s, range 2.5 tiles. Spin from Umi Simulator (1 deg a step, counter-clockwise)",
+      "damageHp": 40,
+      "speedTilesPerSecond": 0.5,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 5 }],
+      "appearance": "umi-mine",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 2.5, "spinDegreesPerSecond": -60 }
+    },
+    "umi-fourway": {
+      "source": "RealmEye wiki, Kitsune Umi, Rage (read 2026-12-17): 60 damage, 3.5 tiles/s, range 19.9 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3.5,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-fourway",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 19.9 }
+    },
+    "umi-curse": {
+      "source": "RealmEye wiki, Kitsune Umi, Rage (read 2026-12-17): 50 damage, Curse 4 s, 3.5 tiles/s, range 17.5 tiles",
+      "damageHp": 50,
+      "speedTilesPerSecond": 3.5,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 4 }],
+      "appearance": "umi-curse",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 17.5 }
+    },
+    "umi-foxfire-fast": {
+      "source": "RealmEye wiki, Kitsune Umi, Procession (read 2026-12-17): 60 damage, Exposed 4 s, 0 to 4 tiles/s at 3 tiles/s^2 after 0.2 s, range 20.5 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 0,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 4 }],
+      "appearance": "umi-foxfire",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "accelerating",
+        "rangeTiles": 20.5,
+        "delaySeconds": 0.2,
+        "accelerationTilesPerSecondSquared": 3,
+        "finalSpeedTilesPerSecond": 4
+      }
+    },
+    "umi-wall": {
+      "source": "RealmEye wiki, Kitsune Umi, Procession (read 2026-12-17): 80 damage, 3.5 tiles/s. The wiki's range is 21 tiles; 22.5 is trainer-authored, so a wall crosses this 22-tile room. Spin from Umi Simulator (1 deg a step, counter-clockwise)",
+      "damageHp": 80,
+      "speedTilesPerSecond": 3.5,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-wall",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 22.5, "spinDegreesPerSecond": -60 }
+    },
+    "umi-rain-slow": {
+      "source": "RealmEye wiki, Kitsune Umi, Procession (read 2026-12-17): 60 damage, Curse 2.4 s, 2 tiles/s. The wiki's range is 20 tiles; 22 is trainer-authored, so the rain crosses this 22-tile room",
+      "damageHp": 60,
+      "speedTilesPerSecond": 2,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "appearance": "umi-rain",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 22 }
+    },
+    "umi-rain-fast": {
+      "source": "RealmEye wiki, Kitsune Umi, Procession (read 2026-12-17): 60 damage, Curse 2.4 s, 3.5 tiles/s. The wiki's range is 20 tiles; 22 is trainer-authored, so the rain crosses this 22-tile room",
+      "damageHp": 60,
+      "speedTilesPerSecond": 3.5,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "appearance": "umi-rain-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 22 }
+    },
+    "umi-spiral-five": {
+      "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 50 damage, Curse 2.4 s, 1.3 tiles/s, range 13 tiles, turning 65 deg. Umi Practice reads that turn as the whole sweep over the 10 s, seen from where the shot left, which a heading turning 13 deg/s gives",
+      "damageHp": 50,
+      "speedTilesPerSecond": 1.3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "appearance": "umi-cage-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "turning", "rangeTiles": 13, "turnRateDegreesPerSecond": 13 }
+    },
+    "umi-spiral-six": {
+      "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 50 damage, Curse 2.4 s, 1.5 tiles/s, range 15 tiles, turning -65 deg, read as umi-spiral-five's",
+      "damageHp": 50,
+      "speedTilesPerSecond": 1.5,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "appearance": "umi-cage-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "turning", "rangeTiles": 15, "turnRateDegreesPerSecond": -13 }
+    },
+    "umi-fence": {
+      "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 60 damage, Curse 1 s, 4 tiles/s. The wiki's range is 12 tiles; 15 is Umi Simulator's, whose lanes need it to meet at the sides",
+      "damageHp": 60,
+      "speedTilesPerSecond": 4,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 1 }],
+      "appearance": "umi-cage-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 15 }
+    },
+    "umi-explosion-slow": {
+      "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 50 damage, 2.5 to 0 tiles/s at -1 tile/s^2 after 0.1 s, range 3.4 tiles, 3 s in Umi Practice. A final 0.05 tiles/s stands in for 0, so the shot still ends at its range",
+      "damageHp": 50,
+      "speedTilesPerSecond": 2.5,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-foxfire",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "accelerating",
+        "rangeTiles": 3.39625,
+        "delaySeconds": 0.1,
+        "accelerationTilesPerSecondSquared": 1,
+        "finalSpeedTilesPerSecond": 0.05
+      }
+    },
+    "umi-explosion-fast": {
+      "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 50 damage, 3 to 0 tiles/s at -0.7 tiles/s^2 after 0.2 s, range 6.3 tiles, 3 s in Umi Practice; it ends before it stops",
+      "damageHp": 50,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-foxfire",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "accelerating",
+        "rangeTiles": 6.256,
+        "delaySeconds": 0.2,
+        "accelerationTilesPerSecondSquared": 0.7,
+        "finalSpeedTilesPerSecond": 0.05
+      }
+    },
+    "umi-explosion-rainbow": {
+      "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 50 damage, Exposed 2 s, 2.2 tiles/s, range 12 tiles; the rainbow ring the explosions add in the third stage",
+      "damageHp": 50,
+      "speedTilesPerSecond": 2.2,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 2 }],
+      "appearance": "umi-curse",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 12 }
+    },
+    "umi-flame-12": {
+      "source": "Umi Simulator Finale objProj10 radius 12 tiles, clockwise 24 deg/s; its 60 s life is split into 3 s stretches (trainer-authored) so a looped drill never shows an old flame beside the new one",
+      "damageHp": 100,
+      "speedTilesPerSecond": 5.026548245743669,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "turning", "rangeTiles": 15.079644737231007, "turnRateDegreesPerSecond": 24 }
+    },
+    "umi-flame-10": {
+      "source": "Umi Simulator Finale objProj10 radius 10 tiles, clockwise 24 deg/s; its 60 s life is split into 3 s stretches (trainer-authored) so a looped drill never shows an old flame beside the new one",
+      "damageHp": 100,
+      "speedTilesPerSecond": 4.1887902047863905,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-cage",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "turning", "rangeTiles": 12.566370614359172, "turnRateDegreesPerSecond": 24 }
+    },
+    "umi-star-fast": {
+      "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 30 damage, Exposed 3 s, 2.3 tiles/s, range 24 tiles. Spin from Umi Simulator (1 deg a step, counter-clockwise)",
+      "damageHp": 30,
+      "speedTilesPerSecond": 2.3,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 3 }],
+      "appearance": "umi-star",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 24, "spinDegreesPerSecond": -60 }
+    },
+    "umi-star-middle": {
+      "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 30 damage, Exposed 3 s, 2 tiles/s, range 24 tiles. Spin from Umi Simulator (1 deg a step, counter-clockwise)",
+      "damageHp": 30,
+      "speedTilesPerSecond": 2,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 3 }],
+      "appearance": "umi-star",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 24, "spinDegreesPerSecond": -60 }
+    },
+    "umi-star-slow": {
+      "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 30 damage, Exposed 3 s, 1.7 tiles/s, range 24.1 tiles. Spin from Umi Simulator (1 deg a step, counter-clockwise)",
+      "damageHp": 30,
+      "speedTilesPerSecond": 1.7,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 3 }],
+      "appearance": "umi-star",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 24.1, "spinDegreesPerSecond": -60 }
+    },
+    "umi-star-spiral": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 40 damage, Exposed 4 s, 2.7 tiles/s, range 12 tiles. Spin from Umi Simulator's mines (1 deg a step, counter-clockwise)",
+      "damageHp": 40,
+      "speedTilesPerSecond": 2.7,
+      "armorPiercing": true,
+      "conditions": [{ "key": "exposed", "seconds": 4 }],
+      "appearance": "umi-star",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 12, "spinDegreesPerSecond": -60 }
+    },
+    "umi-wave": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, Curse 2.4 s, 1.2 tiles/s, range 10 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 1.2,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "appearance": "umi-cage-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 10 }
+    },
+    "umi-wave-short-wait": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, Curse 2.4 s, 0 to 1.2 tiles/s at 100 tiles/s^2 after 1.25 s, range 10 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 0,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "appearance": "umi-cage-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "accelerating", "rangeTiles": 10, "delaySeconds": 1.25, "accelerationTilesPerSecondSquared": 100, "finalSpeedTilesPerSecond": 1.2 }
+    },
+    "umi-wave-long-wait": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, Curse 2.4 s, 0 to 1.2 tiles/s at 100 tiles/s^2 after 2.5 s, range 10 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 0,
+      "armorPiercing": true,
+      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "appearance": "umi-cage-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "accelerating", "rangeTiles": 10, "delaySeconds": 2.5, "accelerationTilesPerSecondSquared": 100, "finalSpeedTilesPerSecond": 1.2 }
+    },
+    "umi-scythe": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 80 damage, 3 to 0 tiles/s at -1 tile/s^2, range 3.6 tiles; it ends before it stops",
+      "damageHp": 80,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-scythe",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "accelerating", "rangeTiles": 3.6, "delaySeconds": 0, "accelerationTilesPerSecondSquared": 1, "finalSpeedTilesPerSecond": 0.05 }
+    },
+    "umi-spirit-13": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, 1 tile/s, range 13 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 1,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-rain-small",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 13 }
+    },
+    "umi-spirit-12": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, 1 tile/s, range 12 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 1,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-rain",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 12 }
+    },
+    "umi-spirit-11": {
+      "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, 1 tile/s, range 11 tiles",
+      "damageHp": 60,
+      "speedTilesPerSecond": 1,
+      "armorPiercing": true,
+      "conditions": [],
+      "appearance": "umi-rain",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 11 }
     },
     "orrery-curtain": {
       "source": "trainer-authored, plan V59 DC-V59-31: a cell of the central band, from the line 11.1 tiles north or south to the line opposite",

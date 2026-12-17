@@ -37,6 +37,16 @@
       "heightPixels": 3,
       "rows": ["AABBC.", "ABCCDC", "AABBC."]
     },
+    "leucoryx-tank": {
+      "widthPixels": 4,
+      "heightPixels": 4,
+      "rows": ["AAAA", "ABBA", "ABBA", "AAAA"]
+    },
+    "leucoryx-gun-shot": {
+      "widthPixels": 5,
+      "heightPixels": 5,
+      "rows": ["..A..", ".ABA.", "ABCBA", ".ABA.", "..A.."]
+    },
     "stinger-small": {
       "widthPixels": 7,
       "heightPixels": 1,
@@ -188,6 +198,122 @@
       "widthPixels": 8,
       "heightPixels": 6,
       "rows": ["AA.AA...", "AABCA...", ".DBD....", "...AA.AA", "...AABCA", "....DBD."]
+    },
+    "umi-foxfire": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": [
+        "..CCDA..",
+        ".CBDAAE.",
+        "BB..DAAA",
+        "...DDDAD",
+        "...DD.DC",
+        "..C...BC",
+        ".B...BC.",
+        ".....B.."
+      ]
+    },
+    "umi-cage": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": [
+        ".BCCAA..",
+        "BCCAAAA.",
+        "...CAAAA",
+        ".....AAA",
+        ".BC..CAC",
+        "..CC..CC",
+        "...B..CB",
+        "......B."
+      ]
+    },
+    "umi-marker": {
+      "widthPixels": 6,
+      "heightPixels": 6,
+      "rows": [
+        "...A..",
+        "..AA..",
+        "..ABA.",
+        ".ABBA.",
+        ".BCCB.",
+        "..CC.."
+      ]
+    },
+    "umi-mine": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": [
+        "..A.....",
+        ".BB.CCB.",
+        ".CBCDBBA",
+        ".CDEEC..",
+        "..CEEDC.",
+        "ABBDCBC.",
+        ".BCC.BB.",
+        ".....A.."
+      ]
+    },
+    "umi-fourway": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": [
+        "....BCC.",
+        "...CEEDC",
+        "...DEEDC",
+        "..BDDDDB",
+        "..CDDDC.",
+        ".ACCB...",
+        ".BA.....",
+        "A......."
+      ]
+    },
+    "umi-curse": {
+      "widthPixels": 13,
+      "heightPixels": 13,
+      "rows": [
+        ".........BBB.",
+        "........BBBCC",
+        "........BBCCC",
+        "......B.BBCCA",
+        ".........BBA.",
+        ".............",
+        "....A...C....",
+        "......BC.....",
+        "......BB.....",
+        "..AB.........",
+        "..AA.........",
+        ".............",
+        "A............"
+      ]
+    },
+    "umi-wall": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": [
+        "..ABCCB.",
+        ".BBCCDCB",
+        "ABCCDDDC",
+        "ABCCDDDC",
+        "ABCA.DC.",
+        "AAAE...E",
+        ".ABAAAE.",
+        "..AAAE.."
+      ]
+    },
+    "umi-rain": {
+      "widthPixels": 4,
+      "heightPixels": 6,
+      "rows": [".A..", ".AA.", ".BA.", "ABBA", "BCCB", ".CC."]
+    },
+    "umi-star": {
+      "widthPixels": 6,
+      "heightPixels": 6,
+      "rows": ["....A.", "ABBAB.", ".ACCB.", ".BCCA.", ".BABBA", ".A...."]
+    },
+    "umi-scythe": {
+      "widthPixels": 7,
+      "heightPixels": 8,
+      "rows": ["..CEEC.", ".BDEEDB", "BCDDDDC", "CCC..BC", "CC.....", "BC.....", ".BB....", "..AAA.."]
     },
     "bomb-explosion": {
       "frameOuterPixels": [4, 5, 7, 9, 13],
@@ -497,6 +623,104 @@
       "template": "orrery-meteor",
       "palette": { "A": "#3B2A7A", "B": "#8E7BFF", "C": "#D9D0FF", "D": "#FFFFFF" },
       "source": "trainer-authored, plan V59"
+    },
+    "umi-foxfire": {
+      "template": "umi-foxfire",
+      "pixelsPerTile": 8,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#F7FF71", "B": "#FF0000", "C": "#FF7426", "D": "#FFBC38", "E": "#FFFFFF" },
+      "source": "RealmEye Kitsune Umi page, MV Flame Spear, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly"
+    },
+    "umi-cage": {
+      "template": "umi-cage",
+      "pixelsPerTile": 8,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#F7FF71", "B": "#FF7426", "C": "#FFBC38" },
+      "source": "RealmEye Kitsune Umi page, MV Flame Wave, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly"
+    },
+    "umi-marker": {
+      "template": "umi-marker",
+      "pixelsPerTile": 8,
+      "rotatesWithHeading": false,
+      "palette": { "A": "#BB1F34", "B": "#C35125", "C": "#CC9610" },
+      "source": "RealmEye Kitsune Umi page, MV Spirit Projectile, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours at 0.8 brightness because the marker is harmless; silhouette from Umi Simulator sprite shot5"
+    },
+    "umi-mine": {
+      "template": "umi-mine",
+      "pixelsPerTile": 11.428571428571429,
+      "palette": { "A": "#FF0000", "B": "#FF7426", "C": "#FFBC38", "D": "#FFFF5E", "E": "#FFFFFF" },
+      "source": "RealmEye Kitsune Umi page, MV Flame Vortex, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly"
+    },
+    "umi-fourway": {
+      "template": "umi-fourway",
+      "pixelsPerTile": 8,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FF0000", "B": "#FF7426", "C": "#FFBC38", "D": "#FFFF5E", "E": "#FFFFFF" },
+      "source": "RealmEye Kitsune Umi page, MV Flame Bolt, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly"
+    },
+    "umi-curse": {
+      "template": "umi-curse",
+      "pixelsPerTile": 11.428571428571429,
+      "rotationOffsetDegrees": 45,
+      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
+      "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
+      "source": "RealmEye Kitsune Umi page, MV Firework Trail, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; its three shades in grey so that tintCycle colours them; silhouette from Umi Simulator sprite shot8"
+    },
+    "umi-wall": {
+      "template": "umi-wall",
+      "pixelsPerTile": 8,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FF7426", "B": "#FFBC38", "C": "#FFFF5E", "D": "#FFFFFF", "E": "#FF0000" },
+      "source": "RealmEye Kitsune Umi page, MV Flame Twirl, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly, after undoing the page's 45 degree turn"
+    },
+    "umi-rain": {
+      "template": "umi-rain",
+      "pixelsPerTile": 8,
+      "rotationOffsetDegrees": -90,
+      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
+      "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
+      "source": "RealmEye Kitsune Umi page, MV Spirit Projectile, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; pixel grid copied exactly; its three shades in grey so that tintCycle colours them, as the page calls these rainbow shots"
+    },
+    "umi-rain-small": {
+      "template": "umi-rain",
+      "pixelsPerTile": 11.428571428571429,
+      "rotationOffsetDegrees": -90,
+      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
+      "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
+      "source": "umi-rain at the Umi Simulator's image scale 0.7"
+    },
+    "umi-cage-small": {
+      "template": "umi-cage",
+      "pixelsPerTile": 10,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#F7FF71", "B": "#FF7426", "C": "#FFBC38" },
+      "source": "umi-cage at the Umi Simulator's image scale 0.8"
+    },
+    "umi-star": {
+      "template": "umi-star",
+      "pixelsPerTile": 8.88888888888889,
+      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
+      "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
+      "source": "RealmEye Kitsune Umi page, MV Firework Vortex, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; pixel grid copied exactly; its three shades in grey so that tintCycle colours them, as the page calls these colourful stars; at the Umi Simulator's image scale 0.9"
+    },
+    "umi-scythe": {
+      "template": "umi-scythe",
+      "pixelsPerTile": 8,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FF0000", "B": "#FF7426", "C": "#FFBC38", "D": "#FFFF5E", "E": "#FFFFFF" },
+      "source": "RealmEye Kitsune Umi page, MV Flame Scythe, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly, after undoing the page's 45 degree turn"
+    },
+    "leucoryx-tank": {
+      "template": "leucoryx-tank",
+      "pixelsPerTile": 4,
+      "palette": { "A": "#7A5A2E", "B": "#E8C98A" },
+      "source": "docs/leucoryx-encounter.md v7, authored placeholder"
+    },
+    "leucoryx-gun-bullet": {
+      "template": "leucoryx-gun-shot",
+      "pixelsPerTile": 5,
+      "palette": { "A": "#5B7A8C", "B": "#9CC8D8", "C": "#F2F7FA" },
+      "source": "docs/leucoryx-encounter.md v7, authored placeholder"
     }
   }
 }

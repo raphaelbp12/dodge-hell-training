@@ -45,7 +45,20 @@ function reachableArchetypeIds(config: EncounterConfig): Set<string> {
   return seen;
 }
 
+/**
+ * The loader checks shared archetypes against the largest minion cap of any
+ * encounter; this encounter's own cap may be smaller, and a wave over it would
+ * silently lose the last positions of every pattern.
+ */
+export function validateSpawnWaveCaps(config: EncounterConfig): void {
+  for (const id of reachableArchetypeIds(config))
+    for (const wave of config.archetypes[id]?.spawnWaves ?? [])
+      if (wave.maxConcurrent > config.maxConcurrentMinions)
+        throw new RangeError(`${id} spawn wave maxConcurrent must not exceed maxConcurrentMinions`);
+}
+
 export function validateEncounterConfig(config: EncounterConfig): void {
+  validateSpawnWaveCaps(config);
   if (config.rulesVersion.trim().length === 0)
     throw new RangeError("rulesVersion must not be empty");
   if (config.surviveSeconds !== undefined)
@@ -193,9 +206,12 @@ export function movementSpeedTilesPerSecond(movement: MovementSpec): number {
     case "move-to-point":
     case "wander":
     case "square-orbit":
+    case "waypoint-loop":
       return movement.speedTilesPerSecond;
     case "chase-return-cycle":
       return movement.chaseSpeedTilesPerSecond;
+    case "drift-rest-orbit-cycle":
+      return movement.driftSpeedTilesPerSecond;
     case "orbit":
       return movement.approachSpeedTilesPerSecond;
     case "stationary":
@@ -253,6 +269,21 @@ function validateMovementSpec(movement: MovementSpec): void {
     assertPositive(movement.stopSeconds, "stopSeconds");
     assertPositive(movement.chaseSpeedTilesPerSecond, "chaseSpeedTilesPerSecond");
     assertPositive(movement.chaseWithinTiles, "chaseWithinTiles");
+  } else if (movement.kind === "drift-rest-orbit-cycle") {
+    assertPositive(movement.driftSpeedTilesPerSecond, "driftSpeedTilesPerSecond");
+    assertPositive(movement.driftSeconds, "driftSeconds");
+    assertNonnegative(movement.restSeconds, "restSeconds");
+    assertPositive(movement.orbitSeconds, "orbitSeconds");
+    assertPositive(movement.orbitDegreesPerSecond, "orbitDegreesPerSecond");
+    assertPositive(movement.orbitRadiusTiles, "orbitRadiusTiles");
+    if (movement.direction !== "cw" && movement.direction !== "ccw")
+      throw new RangeError('drift-rest-orbit-cycle direction must be "cw" or "ccw"');
+    if (movement.holdSeconds !== undefined) assertNonnegative(movement.holdSeconds, "holdSeconds");
+  } else if (movement.kind === "waypoint-loop") {
+    assertPositive(movement.speedTilesPerSecond, "speedTilesPerSecond");
+    for (const offset of movement.offsetsTiles) validatePoint(offset);
+    if (!movement.offsetsTiles.some((offset) => offset.x !== 0 || offset.y !== 0))
+      throw new RangeError("waypoint-loop offsetsTiles must leave the spawn position");
   } else if (movement.kind !== "stationary") {
     throw new RangeError(
       `Unknown movement kind: ${(movement as { kind: string }).kind}`,

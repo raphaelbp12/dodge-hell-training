@@ -9,6 +9,8 @@ import { bombExplosionFrameIndex } from "./appearance-pixels";
 import { octagonStaircaseRows, staircaseRowBoundsPixels } from "./arena-staircase";
 import { drawGroundHazard } from "./ground-hazard";
 import { newParticleField, prefersReducedMotion } from "./survive-zone-particles";
+import { drawRectangleGround } from "./rectangle-ground";
+import { shardSpriteRotation, shardSpriteTint } from "./shard-sprite";
 import { drawSurviveZone } from "./survive-zone-ring";
 import { drawVolleyWarnings } from "./volley-warning";
 import { volleyWarningsOf } from "../simulation/volley-warnings";
@@ -18,7 +20,7 @@ import {
   destroyAppearanceTextures,
   type AppearanceTextureKeys,
 } from "./projectile-textures";
-import { pixelsPerTile, presentation } from "./presentation";
+import { PLAYER_DRAWN_VERTICES_TILES, pixelsPerTile, presentation } from "./presentation";
 import { tilesToPixelPoints } from "./tile-pixels";
 import { Backdrop } from "./fx/backdrop";
 import { EntityDecor } from "./fx/entity-decor";
@@ -258,6 +260,7 @@ export class ArenaRenderer {
     const { shape } = this.getState().config.arena;
     if (shape.kind === "circle") this.drawCircleGround(shape);
     else if (shape.kind === "square") this.drawSquareGround(shape);
+    else if (shape.kind === "rectangle") drawRectangleGround(this.ground, shape, (x, y) => this.drawHazards(x, y, this.getState().config.arena.hazards));
     else this.drawOctagonGround(shape);
     this.backdrop.drawStatic();
   }
@@ -417,7 +420,7 @@ export class ArenaRenderer {
     }
     draw(
       this.bodies,
-      state.config.player.verticesTiles,
+      PLAYER_DRAWN_VERTICES_TILES,
       player.positionTiles,
       presentation.player,
     );
@@ -503,10 +506,7 @@ export class ArenaRenderer {
     return uprightOrientation(this.cameraRotation, heading);
   }
 
-  private drawShardImage(
-    appearance: ProjectileAppearanceSpec,
-    shard: ShardState,
-  ): void {
+  private drawShardImage(appearance: ProjectileAppearanceSpec, shard: ShardState): void {
     const keys = this.appearanceTextures.get(appearance.id);
     if (!keys) return;
     const key = shard.hasHitPlayer ? keys.spent : keys.normal;
@@ -530,7 +530,8 @@ export class ArenaRenderer {
         shard.positionTiles.x * pixelsPerTile,
         shard.positionTiles.y * pixelsPerTile,
       )
-      .setRotation(this.uprightOrientation(shard.orientationRadians))
+      .setRotation(shardSpriteRotation(appearance, shard.orientationRadians, this.cameraRotation))
+      .setTint(shardSpriteTint(appearance, shard.ageSeconds))
       .setScale(pixelsPerTile / appearance.pixelsPerTile)
       .setVisible(true);
     this.shardImageUse.set(key, index + 1);

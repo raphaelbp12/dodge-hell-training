@@ -110,6 +110,47 @@ test("a ring advances by perBurstAdvanceDegrees per completed burst, not per sho
   });
 });
 
+test("perVolleyAdvanceDegrees advances per volley, independent of perBurstAdvanceDegrees", () => {
+  const advancing: RingPattern = {
+    ...RING,
+    clockwiseDegreesPerSecond: 0,
+    perVolleyAdvanceDegrees: -15,
+    perBurstAdvanceDegrees: 5,
+  };
+  const context: PatternContext = {
+    ...baseContext,
+    ringPhaseRadians: 0,
+    burstsFired: 2,
+    volleyIndex: 3,
+  };
+  const bearings = resolveBearings(advancing, context);
+  const baseBearings = resolveBearings(advancing, {
+    ...context,
+    burstsFired: 0,
+    volleyIndex: 0,
+  });
+  const shift = (2 * 5 - 3 * 15) * (Math.PI / 180);
+  bearings.forEach((bearing, arm) => {
+    expect(bearing.bearingRadians).toBeCloseTo(baseBearings[arm]!.bearingRadians + shift, 12);
+  });
+});
+
+test("shotHeadingOffsetDegrees turns each shot's heading away from its outward spawn bearing", () => {
+  const tangent: RingPattern = {
+    ...RING,
+    arms: 4,
+    clockwiseDegreesPerSecond: 0,
+    shotHeadingOffsetDegrees: 90,
+  };
+  const bearings = resolveBearings(tangent, baseContext);
+  expect(bearings).toHaveLength(4);
+  for (const bearing of bearings) {
+    expect(bearing.headingRadians).toBeCloseTo(bearing.bearingRadians + Math.PI / 2, 12);
+  }
+  const plain = resolveBearings({ ...tangent, shotHeadingOffsetDegrees: 0 }, baseContext);
+  for (const bearing of plain) expect(bearing.headingRadians).toBeUndefined();
+});
+
 test("a gap sector suppresses exactly the arms inside it and no others", () => {
   const gapped: RingPattern = {
     ...RING,
