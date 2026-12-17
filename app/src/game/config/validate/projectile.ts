@@ -354,7 +354,7 @@ export function validateProjectile(
   );
   const motion = validateProjectileMotion(projectile.motion, `${path}.motion`);
   const speedTilesPerSecond =
-    motion.kind === "staged"
+    motion.kind === "staged" || motion.kind === "accelerating"
       ? nonnegativeNumber(projectile.speedTilesPerSecond, `${path}.speedTilesPerSecond`)
       : positiveNumber(projectile.speedTilesPerSecond, `${path}.speedTilesPerSecond`);
   if (

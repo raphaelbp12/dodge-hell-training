@@ -243,6 +243,15 @@ test("validateProjectile accepts an accelerating entry", () => {
   ).not.toThrow();
 });
 
+test("only a bullet that speeds up by itself or is staged may start from rest", () => {
+  const atRest = (entry: object) => () => validateProjectile({ ...entry, speedTilesPerSecond: 0 }, "rest", TEST_STEP_SECONDS);
+  expect(atRest(VALID_ACCELERATING_PROJECTILE)).not.toThrow();
+  expect(atRest(VALID_PROJECTILE)).toThrow(/speedTilesPerSecond must be positive/);
+  expect(() =>
+    validateProjectile({ ...VALID_ACCELERATING_PROJECTILE, speedTilesPerSecond: -1 }, "rest", TEST_STEP_SECONDS),
+  ).toThrow(/speedTilesPerSecond must be/);
+});
+
 test.each([
   ["rangeTiles", 0, /motion\.rangeTiles must be positive/],
   ["delaySeconds", -0.1, /motion\.delaySeconds must be zero or more/],

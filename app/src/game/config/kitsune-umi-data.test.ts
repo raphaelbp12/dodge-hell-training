@@ -5,49 +5,19 @@ import projectilesData from "../data/projectiles.json";
 import umiController from "../data/enemies/umi-controller.json";
 import { encounterConfigOf as configOf } from "./encounter/authored";
 
-// Umi Simulator Rage mode, decoded from game.unx (8 px per tile, 60 steps per second).
+// The RealmEye wiki's Kitsune Umi tables (read 2026-12-17); rows with another `from` come from a fan game.
 const SHEET = {
-  "umi-foxfire-opening": {
-    damage: 60,
-    speed: 0.45,
-    conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "step", rangeTiles: 21.6, stepAfterSeconds: 0.5, speedAfterTilesPerSecond: 2.25 },
-    appearance: "umi-foxfire",
-    rotationOffset: 45,
-  },
   "umi-foxfire": {
+    from: "Umi Practice, Rage",
     damage: 60,
-    speed: 0.6,
-    conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "step", rangeTiles: 28.8, stepAfterSeconds: 0.5, speedAfterTilesPerSecond: 3 },
+    speed: 2,
+    conditions: [],
+    motion: { kind: "accelerating", rangeTiles: 20.5, delaySeconds: 0.75, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 4 },
     appearance: "umi-foxfire",
-    rotationOffset: 45,
-  },
-  "umi-cage-9-5": {
-    damage: 100,
-    speed: 4.974188368183839,
-    conditions: [],
-    motion: { kind: "turning", rangeTiles: 14.922565104551516, turnRateDegreesPerSecond: 30 },
-    appearance: "umi-cage",
-    rotationOffset: 45,
-  },
-  "umi-cage-10-5": {
-    damage: 100,
-    speed: 5.497787143782138,
-    conditions: [],
-    motion: { kind: "turning", rangeTiles: 16.493361431346415, turnRateDegreesPerSecond: -30 },
-    appearance: "umi-cage",
-    rotationOffset: 45,
-  },
-  "umi-cage-11-5": {
-    damage: 100,
-    speed: 6.021385919380436,
-    conditions: [],
-    motion: { kind: "turning", rangeTiles: 18.06415775814131, turnRateDegreesPerSecond: 30 },
-    appearance: "umi-cage",
     rotationOffset: 45,
   },
   "umi-cage-12-5": {
+    from: "Umi Simulator Rage",
     damage: 100,
     speed: 6.544984694978735,
     conditions: [],
@@ -55,123 +25,160 @@ const SHEET = {
     appearance: "umi-cage",
     rotationOffset: 45,
   },
-  "umi-marker-6": { damage: 0, speed: 0, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
-  "umi-marker-8": { damage: 0, speed: 1.125, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
-  "umi-marker-12": { damage: 0, speed: 2.25, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
-  "umi-marker-16": { damage: 0, speed: 3.375, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
-  "umi-marker-32": { damage: 0, speed: 4.5, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
-  "umi-marker-48": { damage: 0, speed: 5.625, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
+  "umi-marker-6": { from: "Umi Simulator Rage", damage: 0, speed: 0, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
+  "umi-marker-8": { from: "Umi Simulator Rage", damage: 0, speed: 1.125, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
+  "umi-marker-12": { from: "Umi Simulator Rage", damage: 0, speed: 2.25, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
+  "umi-marker-16": { from: "Umi Simulator Rage", damage: 0, speed: 3.375, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
+  "umi-marker-32": { from: "Umi Simulator Rage", damage: 0, speed: 4.5, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
+  "umi-marker-48": { from: "Umi Simulator Rage", damage: 0, speed: 5.625, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
   "umi-mine": {
+    from: "RealmEye wiki, Kitsune Umi, Rage",
     damage: 40,
-    speed: 0.375,
-    conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 1.875, spinDegreesPerSecond: -60 },
+    speed: 0.5,
+    conditions: [{ key: "exposed", seconds: 5 }],
+    motion: { kind: "linear", rangeTiles: 2.5, spinDegreesPerSecond: -60 },
     appearance: "umi-mine",
   },
   "umi-fourway": {
+    from: "RealmEye wiki, Kitsune Umi, Rage",
     damage: 60,
-    speed: 0.75,
+    speed: 3.5,
     conditions: [],
-    motion: { kind: "step", rangeTiles: 36, stepAfterSeconds: 0.5, speedAfterTilesPerSecond: 3.75 },
+    motion: { kind: "linear", rangeTiles: 19.9 },
     appearance: "umi-fourway",
     rotationOffset: 45,
   },
   "umi-curse": {
+    from: "RealmEye wiki, Kitsune Umi, Rage",
     damage: 50,
-    speed: 0.75,
-    conditions: [{ key: "cursed", seconds: 3 }],
-    motion: { kind: "step", rangeTiles: 36, stepAfterSeconds: 0.5, speedAfterTilesPerSecond: 3.75 },
+    speed: 3.5,
+    conditions: [{ key: "cursed", seconds: 4 }],
+    motion: { kind: "linear", rangeTiles: 17.5 },
     appearance: "umi-curse",
     rotationOffset: 45,
   },
   "umi-foxfire-fast": {
-    phase: "Procession",
+    from: "RealmEye wiki, Kitsune Umi, Procession",
     damage: 60,
-    speed: 0.9,
-    conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "step", rangeTiles: 43.2, stepAfterSeconds: 0.5, speedAfterTilesPerSecond: 4.5 },
+    speed: 0,
+    conditions: [{ key: "exposed", seconds: 4 }],
+    motion: { kind: "accelerating", rangeTiles: 20.5, delaySeconds: 0.2, accelerationTilesPerSecondSquared: 3, finalSpeedTilesPerSecond: 4 },
+    appearance: "umi-foxfire",
+    rotationOffset: 45,
+  },
+  "umi-foxfire-slow": {
+    from: "RealmEye wiki, Kitsune Umi, Procession",
+    damage: 50,
+    speed: 0,
+    conditions: [{ key: "exposed", seconds: 4 }],
+    motion: { kind: "accelerating", rangeTiles: 19.7, delaySeconds: 0.4, accelerationTilesPerSecondSquared: 1.8, finalSpeedTilesPerSecond: 3.5 },
     appearance: "umi-foxfire",
     rotationOffset: 45,
   },
   "umi-wall": {
-    phase: "Procession",
-    damage: 100,
-    speed: 3.75,
+    from: "RealmEye wiki, Kitsune Umi, Procession",
+    damage: 80,
+    speed: 3.5,
     conditions: [],
     motion: { kind: "linear", rangeTiles: 22.5, spinDegreesPerSecond: -60 },
     appearance: "umi-wall",
     rotationOffset: 45,
   },
   "umi-rain-slow": {
-    phase: "Procession",
+    from: "RealmEye wiki, Kitsune Umi, Procession",
     damage: 60,
-    speed: 2.25,
-    conditions: [{ key: "cursed", seconds: 3 }],
+    speed: 2,
+    conditions: [{ key: "cursed", seconds: 2.4 }],
     motion: { kind: "linear", rangeTiles: 22 },
     appearance: "umi-rain",
     rotationOffset: -90,
   },
   "umi-rain-fast": {
-    phase: "Procession",
+    from: "RealmEye wiki, Kitsune Umi, Procession",
     damage: 60,
-    speed: 3.75,
-    conditions: [{ key: "cursed", seconds: 3 }],
+    speed: 3.5,
+    conditions: [{ key: "cursed", seconds: 2.4 }],
     motion: { kind: "linear", rangeTiles: 22 },
     appearance: "umi-rain-small",
     rotationOffset: -90,
   },
-  "umi-spiral": {
-    phase: "Finale",
-    damage: 60,
-    speed: 2.25,
-    conditions: [],
-    motion: { kind: "linear", rangeTiles: 9 },
+  "umi-spiral-five": {
+    from: "RealmEye wiki, Kitsune Umi, Finale",
+    damage: 50,
+    speed: 1.3,
+    conditions: [{ key: "cursed", seconds: 2.4 }],
+    motion: { kind: "turning", rangeTiles: 13, turnRateDegreesPerSecond: 13 },
+    appearance: "umi-cage-small",
+    rotationOffset: 45,
+  },
+  "umi-spiral-six": {
+    from: "RealmEye wiki, Kitsune Umi, Finale",
+    damage: 50,
+    speed: 1.5,
+    conditions: [{ key: "cursed", seconds: 2.4 }],
+    motion: { kind: "turning", rangeTiles: 15, turnRateDegreesPerSecond: -13 },
     appearance: "umi-cage-small",
     rotationOffset: 45,
   },
   "umi-fence": {
-    phase: "Finale",
+    from: "RealmEye wiki, Kitsune Umi, Finale",
     damage: 60,
-    speed: 3.75,
-    conditions: [],
+    speed: 4,
+    conditions: [{ key: "cursed", seconds: 1 }],
     motion: { kind: "linear", rangeTiles: 15 },
     appearance: "umi-cage-small",
     rotationOffset: 45,
   },
   "umi-explosion-slow": {
-    phase: "Finale",
-    damage: 60,
-    speed: 1.5,
-    conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 3.75 },
+    from: "RealmEye wiki, Kitsune Umi, Finale",
+    damage: 50,
+    speed: 2.5,
+    conditions: [],
+    motion: { kind: "accelerating", rangeTiles: 3.39625, delaySeconds: 0.1, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 0.05 },
     appearance: "umi-foxfire",
     rotationOffset: 45,
   },
   "umi-explosion-fast": {
-    phase: "Finale",
-    damage: 60,
+    from: "RealmEye wiki, Kitsune Umi, Finale",
+    damage: 50,
     speed: 3,
-    conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 7.5 },
+    conditions: [],
+    motion: { kind: "accelerating", rangeTiles: 6.256, delaySeconds: 0.2, accelerationTilesPerSecondSquared: 0.7, finalSpeedTilesPerSecond: 0.05 },
     appearance: "umi-foxfire",
     rotationOffset: 45,
   },
-  "umi-curse-steady": {
-    phase: "Finale",
+  "umi-explosion-rainbow": {
+    from: "RealmEye wiki, Kitsune Umi, Finale",
     damage: 50,
-    speed: 3.75,
-    conditions: [{ key: "cursed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 37.5 },
+    speed: 2.2,
+    conditions: [{ key: "exposed", seconds: 2 }],
+    motion: { kind: "linear", rangeTiles: 12 },
     appearance: "umi-curse",
     rotationOffset: 45,
   },
-  "umi-flame-mine": {
-    phase: "Finale",
-    damage: 40,
-    speed: 3.75,
+  "umi-star-fast": {
+    from: "RealmEye wiki, Kitsune Umi, Finale",
+    damage: 30,
+    speed: 2.3,
     conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 18.75, spinDegreesPerSecond: -60 },
-    appearance: "umi-flame-mine",
+    motion: { kind: "linear", rangeTiles: 24, spinDegreesPerSecond: -60 },
+    appearance: "umi-star",
+  },
+  "umi-star-middle": {
+    from: "RealmEye wiki, Kitsune Umi, Finale",
+    damage: 30,
+    speed: 2,
+    conditions: [{ key: "exposed", seconds: 3 }],
+    motion: { kind: "linear", rangeTiles: 24, spinDegreesPerSecond: -60 },
+    appearance: "umi-star",
+  },
+  "umi-star-slow": {
+    from: "RealmEye wiki, Kitsune Umi, Finale",
+    damage: 30,
+    speed: 1.7,
+    conditions: [{ key: "exposed", seconds: 3 }],
+    motion: { kind: "linear", rangeTiles: 24.1, spinDegreesPerSecond: -60 },
+    appearance: "umi-star",
   },
 } as const;
 
@@ -181,14 +188,14 @@ const PIXELS_PER_TILE: Record<string, number> = {
   "umi-curse": 8 / 0.7,
   "umi-rain-small": 8 / 0.7,
   "umi-cage-small": 8 / 0.8,
-  "umi-flame-mine": 8 / 0.9,
+  "umi-star": 8 / 0.9,
 };
 
-test.each(Object.entries(SHEET))("%s matches the decoded projectile", (id, row) => {
+test.each(Object.entries(SHEET))("%s matches its source", (id, row) => {
   const projectile = AUTHORED_PROJECTILES[id]!;
   expect(projectile.type).toBe("bullet");
   if (projectile.type !== "bullet") return;
-  expect(projectile.source).toContain(`Umi Simulator ${"phase" in row ? row.phase : "Rage"}`);
+  expect(projectile.source.startsWith(row.from)).toBe(true);
   expect(projectile.damageHp).toBe(row.damage);
   expect(projectile.speedTilesPerSecond).toBe(row.speed);
   expect(projectile.armorPiercing).toBe(true);
@@ -216,6 +223,23 @@ test.each(Object.entries(SHEET))("%s matches the decoded projectile", (id, row) 
   expect(copied === undefined ? source : AUTHORED_APPEARANCES.appearances[copied]!.source).toContain("realmeye.com/wiki/kitsune-umi");
 });
 
+// The wiki gives 4 tiles/s, a 45 degree turn and these damages and ranges; a range is the straight line from start to end.
+test.each([
+  ["umi-cage-9", 9, 70, 12.6, -1],
+  ["umi-cage-10", 10, 100, 14.1, 1],
+  ["umi-cage-11", 11, 100, 15.7, -1],
+] as const)("%s runs a quarter circle of its radius in the wiki's lifetime", (id, radius, damage, wikiRange, direction) => {
+  const projectile = AUTHORED_PROJECTILES[id]!;
+  if (projectile.type !== "bullet" || projectile.motion.kind !== "turning") throw new Error("a cage shot must turn");
+  expect(projectile.source.startsWith("RealmEye wiki, Kitsune Umi, Rage")).toBe(true);
+  expect(projectile.damageHp).toBe(damage);
+  expect(projectile.conditions).toEqual([]);
+  expect(projectile.motion.rangeTiles).toBeCloseTo((radius * Math.PI) / 2, 9);
+  expect(Math.abs(projectile.motion.rangeTiles / projectile.speedTilesPerSecond - wikiRange / 4)).toBeLessThan(0.02);
+  expect(projectile.motion.turnRateDegreesPerSecond * (projectile.motion.rangeTiles / projectile.speedTilesPerSecond)).toBeCloseTo(90 * direction, 6);
+  expect(Math.abs(radius * Math.SQRT2 - wikiRange)).toBeLessThan(0.2);
+});
+
 test.each([["umi-flame-12", 12], ["umi-flame-10", 10]] as const)("%s circles at its radius, 24 deg/s clockwise, for 3 s", (id, radius) => {
   const projectile = AUTHORED_PROJECTILES[id]!;
   if (projectile.type !== "bullet" || projectile.motion.kind !== "turning") throw new Error("a flame must turn");
@@ -240,12 +264,12 @@ test("the lanes that close a safe place in Procession and Finale are labelled as
   ]);
 });
 
-test("the three cage rings past the fan game's four are labelled as ours", () => {
+test("the three cage rings past the sources' four are labelled as ours", () => {
   const cage = umiController.phases[1]!.attacks.filter((attack) => attack.id.startsWith("cage-"));
   expect(cage.map((attack) => [attack.pattern.emitterRadiusTiles, attack.tuningSource])).toEqual([
-    [9.5, "fan-game-extracted"],
-    [10.5, "fan-game-extracted"],
-    [11.5, "fan-game-extracted"],
+    [9, "fan-game-extracted"],
+    [10, "fan-game-extracted"],
+    [11, "fan-game-extracted"],
     [12.5, "fan-game-extracted"],
     [13.5, "trainer-authored"],
     [14.5, "trainer-authored"],

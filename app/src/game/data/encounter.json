@@ -205,7 +205,7 @@
       }
     },
     "kitsune-umi": {
-      "rulesVersion": "kitsune-umi-paladin-v3",
+      "rulesVersion": "kitsune-umi-paladin-v4",
       "displayName": "Kitsune Umi",
       "primaryArchetype": "umi-controller",
       "arenaId": "umi-room",

@@ -75,7 +75,7 @@ describe("appearanceOptions", () => {
       "umi-rain",
       "umi-rain-small",
       "umi-cage-small",
-      "umi-flame-mine",
+      "umi-star",
     ]);
     for (const option of options) expect(option.spec.id).toBe(option.id);
   });
