@@ -258,6 +258,25 @@ test("portal waves arrive at steps 60..3600, cycle the three exact patterns, cap
   expect(state.randomSeed).toBe(initialSeed);
 }, 60_000);
 
+// Issue #177: the phase-0 drill (Practice > Phase 1, and the phase preview) entered the opening
+// phase twice, so 32 guns and 50 tanks filled the minion cap and every third wave lost its
+// bottom rows (95 of 136 portals). The drill must lay every row of every wave.
+test("a looped phase-0 drill starts like the full fight and lays all 136 portals of every wave", () => {
+  const state = createSimulation(CONFIG, 7, { drill: { phaseIndices: [0], loop: true } });
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  expect(of(state, "leucoryx-gun")).toHaveLength(16);
+  expect(of(state, "leucoryx-tank-column")).toHaveLength(25);
+  const seen = new Set<number>();
+  const waveSizes: number[] = [];
+  for (let step = 1; step <= 360; step++) {
+    tick(state);
+    const fresh = of(state, "leucoryx-portal").filter((portal) => !seen.has(portal.id));
+    for (const portal of fresh) seen.add(portal.id);
+    if (fresh.length > 0) waveSizes.push(fresh.length);
+  }
+  expect(waveSizes).toEqual(Array.from({ length: 6 }, () => 136));
+}, 60_000);
+
 test("portals stay harmless for 85 steps, damage for 10 at 232.5 HP at most once, fade and vanish at 132 steps", () => {
   const portalArchetype = CONFIG.archetypes["leucoryx-portal"];
   const state = start(3, false, WAVES_ONLY);

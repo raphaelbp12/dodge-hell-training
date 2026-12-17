@@ -1,19 +1,19 @@
 {
   "celestial": {
-    "rulesVersion": "celestial-paladin-v3",
-    "sha256": "ecc4ffdcf3486684338f5b6052faa9ede33ef3c0dbcce4d0f579493141a9f3f0"
+    "rulesVersion": "celestial-paladin-v4",
+    "sha256": "f761e0a482c31068b6c28bcc47c0f683b1eb32164e8581667746abb52dbf8d69"
   },
   "crystal-worm": {
     "rulesVersion": "crystal-worm-child-solo-paladin-v4",
     "sha256": "0e2b33062ab4cacdd5df3a198b617c722495282b96d31e4b17a05e3f6fcc3171"
   },
   "killer-bee-queen": {
-    "rulesVersion": "killer-bee-queen-nest-paladin-v25",
-    "sha256": "ec60d75fb501c6ae43e1e84a55a1995af485840abe1d8dd55cd7a00c209253a2"
+    "rulesVersion": "killer-bee-queen-nest-paladin-v26",
+    "sha256": "4da8272f8a2c849168200966fd29ebe6057ed56fb14d817916914afe8701c694"
   },
   "leucoryx": {
-    "rulesVersion": "leucoryx-paladin-v8",
-    "sha256": "e2951f0dc700d232b2dbb162d95b4f5c1ed91893e0852ab267186cbe3e0c8d23"
+    "rulesVersion": "leucoryx-paladin-v9",
+    "sha256": "228b4e7575e9a69c9d06f270bf98d20b840b190287b59f54bf1fef7d9f5c2000"
   },
   "loom": {
     "rulesVersion": "loom-paladin-v2",
@@ -28,11 +28,11 @@
     "sha256": "0fe2893c652708ef627ad77ceafb16bae78ebf25c4a72981cbabceb7380ccab4"
   },
   "kitsune-umi": {
-    "rulesVersion": "kitsune-umi-paladin-v3",
-    "sha256": "8219b57d284063dd84ad934f26b2ca62b270b82e8f1a57d1b0a782c4f2014d7e"
+    "rulesVersion": "kitsune-umi-paladin-v4",
+    "sha256": "5e8a71d7044159fb06fdbc60ca4e03bf8d0567c1d03ab295957c48871dd24f49"
   },
   "orrery": {
-    "rulesVersion": "orrery-paladin-v3",
-    "sha256": "768e1771e83645bc3a4964d0a05671a1b668c7e2d563b280053bc60578cb8a28"
+    "rulesVersion": "orrery-paladin-v4",
+    "sha256": "2b7cf2c52f9b6035b8999ce458f62a57adb2bf8b5f923b337ff345e3b9002efd"
   }
 }
