@@ -28,7 +28,7 @@ Drawn exactly at the hitbox: the white body fill is the hitbox polygon, and ever
 | ------ | --------- |
 | Dark body (`carapaceBody`) | The octagon inset by 12%, leaving a white rim that marks the hitbox edge. |
 | Two teal wing cases (`carapace`) with light ridges (`carapaceRidge`) | Split by a seam that opens while moving. Each step lifts one case and lowers the other; level while standing. They lean slightly toward vertical movement. |
-| Pale gold diamond emblem | On the seam; shifts toward the movement (at most 0.1 half extents). |
+| Gold diamond emblem (`gold`, not `paleGold`, which is one step from an Orrery shot colour) | On the seam; shifts toward the movement (at most 0.1 half extents). |
 
 The gait phase (`PlayerPose.stride`) advances with distance walked, not time: half a turn per 1.25 tiles (`STEP_TILES` in `entity-decor.ts`). It stops when the player stops and is not advanced by a backward replay seek. The colours are in `fx/decor/palette.ts`, whose tests keep them clear of the shot and telegraph colours.
 

@@ -81,5 +81,6 @@ export function drawCarapace(pen: Pen, pose: PlayerPose): void {
     eu *= EMBLEM_SHIFT / reach;
     ev *= EMBLEM_SHIFT / reach;
   }
-  pen.quad(eu, ev - 0.2, eu + 0.14, ev, eu, ev + 0.2, eu - 0.14, ev, c.paleGold);
+  // Not paleGold: it is one step from an Orrery shot colour, and CI's renderer drew it as that shot (PR #185).
+  pen.quad(eu, ev - 0.2, eu + 0.14, ev, eu, ev + 0.2, eu - 0.14, ev, c.gold);
 }
