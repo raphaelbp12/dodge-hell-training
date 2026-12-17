@@ -16,7 +16,7 @@ What Orrery took from the reference is the kind of mechanic and the damage level
 | --- | --- | --- |
 | RealmEye page `https://www.realmeye.com/wiki/kitsune-umi`, read 2026-12-15 (page dated Exalt 5.2.0.0) | Per shot: damage, condition and its duration, speed, range, turn rate. Every shot ignores defence. | Timings, cadences, positions, how many shots per volley, how the zone works. |
 | Fan game "Umi Simulator", `https://gx.games/games/va7hsb/umi-simulator/`, mode Rage, decoded 2026-12-15 | Structure and timing of one mode: clock, zone, cage, rings, mines, movement. | The real game's values. Its numbers differ from the wiki in several places. |
-| Fan game "Umi Practice", `https://umipractice.pages.dev/`, by another author, who sent the code; the owner confirmed the permission on 2026-12-17 | All four danmaku phases, Remembrance included, with positions, cadences and the wiki's value for nearly every shot. Kitsune Umi takes its Rage ring, its cage radii and its Finale spiral's cadence from it. | Where its timings were measured: the code does not say. |
+| Fan game "Umi Practice", `https://umipractice.pages.dev/`, by another author, who sent the code; the owner confirmed the permission on 2026-12-17 | All four danmaku phases, Remembrance included, with positions, cadences and the wiki's value for nearly every shot. Kitsune Umi takes its whole Remembrance phase, its Rage ring, its cage radii and its Finale spiral's cadence from it. | Where its timings were measured: the code does not say. |
 | The owner's description of the cage, 2026-12-15 | Three rings and their directions. | Radii, cadence. |
 | Footage | Not studied. | This is the only source that can settle timings and positions. |
 
