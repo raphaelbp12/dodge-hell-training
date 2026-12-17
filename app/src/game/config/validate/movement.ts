@@ -1,8 +1,11 @@
+import type { Vector2 } from "../../models";
 import {
   finiteNumber,
+  frozenList,
   nonnegativeNumber,
   optionalField,
   positiveNumber,
+  readPoint,
   record,
   reject,
 } from "./primitives";
@@ -58,6 +61,14 @@ export type AuthoredMovement =
       orbitDegreesPerSecond: number;
       direction: "cw" | "ccw";
       orbitRadiusTiles: number;
+      /** Waits this long at its spawn position before the drift; absent means it drifts at once. */
+      holdSeconds?: number;
+    }>
+  | Readonly<{
+      kind: "waypoint-loop";
+      speedTilesPerSecond: number;
+      /** Corners of a closed path, relative to the spawn position, which is its first and last corner. */
+      offsetsTiles: readonly Vector2[];
     }>;
 
 export function validateMovement(value: unknown, path: string): AuthoredMovement {
@@ -187,6 +198,28 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
         movement.orbitRadiusTiles,
         `${path}.orbitRadiusTiles`,
       ),
+      ...optionalField(movement, "holdSeconds", path, nonnegativeNumber),
+    });
+  }
+  if (movement.kind === "waypoint-loop") {
+    const offsetsPath = `${path}.offsetsTiles`;
+    const offsetsReason = "must be a nonempty array of points";
+    const offsetsTiles = frozenList(
+      movement.offsetsTiles,
+      offsetsPath,
+      offsetsReason,
+      offsetsReason,
+      readPoint,
+    );
+    if (!offsetsTiles.some((offset) => offset.x !== 0 || offset.y !== 0))
+      reject(offsetsPath, "must leave the spawn position");
+    return Object.freeze({
+      kind: "waypoint-loop",
+      speedTilesPerSecond: positiveNumber(
+        movement.speedTilesPerSecond,
+        `${path}.speedTilesPerSecond`,
+      ),
+      offsetsTiles,
     });
   }
   if (movement.kind === "wander") {
@@ -205,6 +238,6 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
   }
   reject(
     `${path}.kind`,
-    'must be "chase", "stationary", "move-to-point", "orbit", "wander", "square-orbit", "square-loop", "chase-return-cycle" or "drift-rest-orbit-cycle"',
+    'must be "chase", "stationary", "move-to-point", "orbit", "wander", "square-orbit", "square-loop", "chase-return-cycle", "drift-rest-orbit-cycle" or "waypoint-loop"',
   );
 }

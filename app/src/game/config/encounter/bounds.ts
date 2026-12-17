@@ -95,7 +95,13 @@ export function attackShardBound(
   attack: AttackSpec,
 ): number {
   const { pattern, cadence } = attack;
-  const originCount = attack.volleyOrigins?.companion === undefined ? 1 : 2;
+  const origins = attack.volleyOrigins;
+  const originCount =
+    origins?.randomSets !== undefined
+      ? Math.max(...origins.randomSets.map((set) => set.indices.length))
+      : origins?.companion === undefined
+        ? 1
+        : 2;
   if (cadence?.kind === "probabilistic") {
     // DC-V47-11: assume every attempt succeeds; the pending emission adds one volley.
     return (

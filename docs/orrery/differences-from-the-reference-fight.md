@@ -21,7 +21,7 @@ What Orrery took from the reference is the kind of mechanic and the damage level
 
 Units used for the fan game below: it runs 60 steps per second, and 8 pixels are taken as one tile. That scale is an assumption, so every fan-game distance and speed below carries it.
 
-The fan game's mode Finale and the wiki's account of the last phase are compared with Orrery's second phase in "Eclipse And The Last Phase" below. The mode Procession was decoded but not analysed.
+The fan game's mode Finale and the wiki's account of the last phase are compared with Orrery's second phase in "Eclipse And The Last Phase" below. The mode Procession was analysed on 2026-12-16 for the Kitsune Umi encounter, which ships all three modes; [the mechanics reference](../mechanics.md) describes them.
 
 ## Part By Part
 

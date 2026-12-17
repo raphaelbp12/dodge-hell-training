@@ -30,7 +30,7 @@ const RING: AttackPattern = {
   clockwiseDegreesPerSecond: 0,
 };
 
-type Origins = Readonly<{ positionsTiles: readonly { x: number; y: number }[]; jitterTiles: number; jitterSteps: number }>;
+type Origins = NonNullable<CadencedAttackSpec["volleyOrigins"]>;
 
 function configWith(volleyOrigins?: Origins): EncounterConfig {
   const attack: CadencedAttackSpec = {
@@ -69,6 +69,28 @@ test("volleys cycle through the origin list and wrap after the last entry", () =
       expect(spawn).toEqual({ x: CENTRE.x + POSITIONS[index].x, y: CENTRE.y + POSITIONS[index].y }),
     ),
   );
+});
+
+test("random sets fire from every position of one set, drawn in proportion to its weight", () => {
+  const config = configWith({
+    positionsTiles: POSITIONS,
+    jitterTiles: 0,
+    jitterSteps: 1,
+    randomSets: [{ weight: 2, indices: [0] }, { weight: 1, indices: [1, 2] }, { weight: 1, indices: [2] }],
+  });
+  const counts = { "0": 0, "1,2": 0, "2": 0 };
+  for (const seed of [1, 2, 3, 4, 5])
+    for (const spawns of volleys(config, 80, seed).result) {
+      const fired = POSITIONS.flatMap((position, index) =>
+        spawns.filter((spawn) => spawn.x === CENTRE.x + position.x && spawn.y === CENTRE.y + position.y).length === RING.arms ? [index] : [],
+      );
+      expect(spawns).toHaveLength(fired.length * RING.arms);
+      counts[fired.join() as keyof typeof counts]++;
+    }
+  expect(counts["0"] + counts["1,2"] + counts["2"]).toBe(400);
+  expect(Math.abs(counts["0"] - 200)).toBeLessThan(30);
+  expect(Math.abs(counts["1,2"] - 100)).toBeLessThan(30);
+  expect(Math.abs(counts["2"] - 100)).toBeLessThan(30);
 });
 
 test("every shot of one volley shares one origin", () => {

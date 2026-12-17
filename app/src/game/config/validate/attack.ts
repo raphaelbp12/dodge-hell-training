@@ -99,6 +99,12 @@ export type AuthoredVolleyOrigins = Readonly<{
   selection?: "cycle" | "random";
   /** With random selection, may add a second origin a fixed number of positions further round. */
   companion?: Readonly<{ chance: number; stepChoices: readonly number[] }>;
+  /**
+   * One set is drawn per burst group, in proportion to `weight`, and its volleys fire from every
+   * position the set lists (indices into `positionsTiles`). Replaces `selection`, `companion` and
+   * `warningSeconds`.
+   */
+  randomSets?: readonly Readonly<{ weight: number; indices: readonly number[] }>[];
 }>;
 
 type AuthoredAttackBase = Readonly<{
@@ -334,19 +340,51 @@ function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrig
     );
     companion = Object.freeze({ chance, stepChoices: steps });
   }
+  const positionsTiles = frozenList(
+    origins.positionsTiles,
+    `${path}.positionsTiles`,
+    "must be a nonempty array of points",
+    "must be a nonempty array of points",
+    readPoint,
+  );
+  let randomSets: AuthoredVolleyOrigins["randomSets"];
+  if ("randomSets" in origins) {
+    for (const key of ["selection", "companion", "warningSeconds"])
+      if (key in origins) reject(`${path}.${key}`, "must be absent with randomSets");
+    const setsReason = "must be a nonempty array of weighted index lists";
+    randomSets = frozenList(
+      origins.randomSets,
+      `${path}.randomSets`,
+      setsReason,
+      setsReason,
+      (entry, setPath) => {
+        const set = record(entry, setPath);
+        const indicesReason = "must be a nonempty array of position indices";
+        return Object.freeze({
+          weight: positiveNumber(set.weight, `${setPath}.weight`),
+          indices: frozenList(
+            set.indices,
+            `${setPath}.indices`,
+            indicesReason,
+            indicesReason,
+            (value, indexPath) => {
+              const index = finiteNumber(value, indexPath);
+              if (positionsTiles[index] === undefined) reject(indexPath, "must index positionsTiles");
+              return index;
+            },
+          ),
+        });
+      },
+    );
+  }
   return Object.freeze({
-    positionsTiles: frozenList(
-      origins.positionsTiles,
-      `${path}.positionsTiles`,
-      "must be a nonempty array of points",
-      "must be a nonempty array of points",
-      readPoint,
-    ),
+    positionsTiles,
     jitterTiles,
     jitterSteps: safeCount(origins.jitterSteps, `${path}.jitterSteps`),
     ...warning,
     ...(selection === undefined ? {} : { selection }),
     ...(companion === undefined ? {} : { companion }),
+    ...(randomSets === undefined ? {} : { randomSets }),
   });
 }
 

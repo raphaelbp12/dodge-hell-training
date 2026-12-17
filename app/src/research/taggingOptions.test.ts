@@ -21,9 +21,9 @@ const shape = {
 } as const;
 
 describe("appearanceOptions", () => {
-  test("lists exactly the forty-eight catalog appearances in catalog order", () => {
+  test("lists exactly the fifty-three catalog appearances in catalog order", () => {
     const options = appearanceOptions();
-    expect(options).toHaveLength(48);
+    expect(options).toHaveLength(53);
     expect(options.map((option) => option.id)).toEqual([
       "red-stinger-small",
       "red-stinger-large",
@@ -71,6 +71,11 @@ describe("appearanceOptions", () => {
       "umi-mine",
       "umi-fourway",
       "umi-curse",
+      "umi-wall",
+      "umi-rain",
+      "umi-rain-small",
+      "umi-cage-small",
+      "umi-flame-mine",
       "leucoryx-tank",
       "leucoryx-gun-bullet",
     ]);
@@ -85,7 +90,7 @@ describe("appearanceOptions", () => {
       "blue-bomb",
       "miasma-yellow-aoe",
     ]);
-    expect(options.filter((option) => !option.isBomb)).toHaveLength(44);
+    expect(options.filter((option) => !option.isBomb)).toHaveLength(49);
   });
 });
 
