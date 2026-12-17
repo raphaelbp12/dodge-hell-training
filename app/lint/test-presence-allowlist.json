@@ -20,7 +20,7 @@
   "src/game/simulation/phase-queries.ts": "split out of phases.ts (phase 129); tested through advanceSimulation by phases.test.ts and drill.test.ts",
   "src/game/simulation/spawning.ts": "split out of simulation.ts (phase 129); tested through advanceSimulation by simulation.test.ts and respawn-on-death.test.ts",
   "src/game/simulation/state.ts": "split out of simulation.ts (phase 129); simulation state types and helpers, tested through advanceSimulation by simulation.test.ts",
-  "src/game/simulation/test-support.ts": "test support: the projectile catalog for property tests",
+  "src/game/simulation/test-support.ts": "test support: the projectile catalog for property tests and the Leucoryx sheet values shared by its tests",
   "src/research/TaggerRoute.tsx": "tested through TaggerRoute.flows.test.tsx, whose name is not a sibling form",
   "src/research/stepGuide.ts": "static guide copy, exercised by StepGuidePanel.test.tsx",
   "src/test/encounter-view.ts": "test support: an EncounterView builder",

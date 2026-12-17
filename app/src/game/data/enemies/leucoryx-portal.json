@@ -1,0 +1,61 @@
+{
+  "comment": "Leucoryx counter value sheet (docs/leucoryx-encounter.md v7), sections 5 and 8: an unkillable, non-blocking ground-hazard portal spawned by the cylinder's endlessly repeating waves. Just Dodge provenance; all values are from the value sheet and are not ROTMG fidelity claims. Idle/harmless for 85 steps (1.4166666666666667 s), damaging (232.5 HP contact) for 10 steps (0.16666666666666666 s), fading for 37 steps (0.6166666666666666 s), then removed at age 132 steps (2.2 s). The contact cooldown of 0.5 s exceeds the damaging window, so a portal hits at most once. The portal is circular (owner requirement 2026-12-15): the shared ground-hazard renderer draws its 1.35-tile beveled-octagon body as the equal-area circle, 1.461 tiles across, as it does Celestial's. On the 1.47 x 1.5-tile grid neither the bodies nor the drawn circles overlap, and no player position escapes all three phases.",
+  "drawAs": "ground-hazard",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 1.35,
+    "heightTiles": 1.35
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0.5,
+  "blocksPlayer": false,
+  "despawnAfterSeconds": 2.2,
+  "phases": [
+    {
+      "id": "idle",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": 1.4166666666666667,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "red",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": []
+    },
+    {
+      "id": "damaging",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": 0.16666666666666666,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "contactDamageHp": 232.5,
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": []
+    },
+    {
+      "id": "fading",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": 0.6166666666666666,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": []
+    }
+  ]
+}

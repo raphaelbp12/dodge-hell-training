@@ -91,4 +91,5 @@ Fit with our schema, as of plan V39: the cube rings map onto two `ring` attacks 
 
 - `lvlO3Celestial` ("O3: Celestial"): `oPrism`, 4 `oSpaceGunner`, `oPortalSpawner`, `oRotmgComplicator`, 4 exit points. Same goals as Miasma.
 - `lvlShattersPatience`: 4928 × 4928 px with 139 `oDiamondTurrel`. Each turret has its own `PreCreate` entry, so its settings are per instance.
-- Related practice rooms in `Levels.gml`: `lvlSpaceDiamond`, `lvlSpaceCube`, `lvlSpaceCylinder`, `lvlSpacePrism`, `lvlO3LeucCounter`.
+- `lvlO3LeucCounter` ("O3: Leucoryx counter"): a counter-practice room with a cylinder, 16 guns, deterministic 65-portal waves and three tank-row templates; its values and adaptations are extracted in [docs/leucoryx-encounter.md](../leucoryx-encounter.md).
+- Related practice rooms in `Levels.gml`: `lvlSpaceDiamond`, `lvlSpaceCube`, `lvlSpaceCylinder`, `lvlSpacePrism`.

@@ -125,6 +125,51 @@ describe("Loom square floor", () => {
   });
 });
 
+test("a rectangular arena fills, grids and outlines its independent width and height", () => {
+  const base = encounterConfigOf("loom");
+  const shape = {
+    kind: "rectangle" as const,
+    centerTiles: { x: 0, y: 0 },
+    halfWidthTiles: 12,
+    halfHeightTiles: 8,
+  };
+  const state = createSimulation(
+    { ...base, arena: { shape, hazards: [] } },
+    1,
+  );
+  const { scene, calls: raw } = recordingScene();
+  new ArenaRenderer(scene as never, () => state).drawGround();
+  const calls = raw.filter((call) => call.method !== "setDepth");
+  const halfWidth = 12 * pixelsPerTile;
+  const halfHeight = 8 * pixelsPerTile;
+  const fills = calls.filter((call) => call.method === "fillRect");
+  expect(fills).toHaveLength(1);
+  expect(fills[0].args).toEqual([
+    -halfWidth,
+    -halfHeight,
+    2 * halfWidth,
+    2 * halfHeight,
+  ]);
+  const gridLines = calls.filter((call) => call.method === "lineBetween");
+  expect(gridLines).toHaveLength(23 + 15);
+  for (const call of gridLines) {
+    const [x1, y1, x2, y2] = call.args;
+    expect(Math.abs(x1)).toBeLessThanOrEqual(halfWidth);
+    expect(Math.abs(x2)).toBeLessThanOrEqual(halfWidth);
+    expect(Math.abs(y1)).toBeLessThanOrEqual(halfHeight);
+    expect(Math.abs(y2)).toBeLessThanOrEqual(halfHeight);
+  }
+  const boundary = calls.filter((call) => call.method === "strokeRect");
+  expect(boundary).toHaveLength(1);
+  expect(boundary[0].args).toEqual([
+    -halfWidth,
+    -halfHeight,
+    2 * halfWidth,
+    2 * halfHeight,
+  ]);
+  expect(calls.some((call) => call.method === "fillPoints")).toBe(false);
+});
+
 test("Celestial's ground hazards are circles under every body, and its hidden spawner is not drawn", () => {
   const state = createSimulation(encounterConfigOf("celestial"), 1);
   const idle = { north: false, south: false, east: false, west: false };

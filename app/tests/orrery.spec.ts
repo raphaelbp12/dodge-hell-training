@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import arenaData from "../src/game/data/arena.json" with { type: "json" };
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
 import coreData from "../src/game/data/enemies/orrery-core.json" with { type: "json" };
-import { enableGodMode, finishCountdown, inspect, installControlledClock, seededUrl, startFromHome, stepUntil, trackGames } from "./helpers.ts";
+import { enableGodMode, finishCountdown, inspect, installControlledClock, seededUrl, setSurviveClock, startFromHome, stepUntil, trackGames } from "./helpers.ts";
 
 const orrery = encounterData.encounters.orrery;
 const zone = orrery.surviveZone;
@@ -21,15 +21,6 @@ async function editSimulation(page: Page, position: { x: number; y: number }) {
 
 /** How far short of a threshold `setSurviveClock` leaves the clock, in clock seconds. */
 const SECONDS_BEFORE = 2;
-
-/** The same seam: moves the survive clock, which the goal and each phase's exit read, to `seconds`. */
-async function setSurviveClock(page: Page, seconds: number) {
-  await page.evaluate((target) => {
-    const games = (window as unknown as { trackedGames: { scene: { scenes: { session: { simulation: any } }[] } }[] }).trackedGames;
-    const simulation = games.at(-1)!.scene.scenes[0].session.simulation;
-    simulation.surviveClockTicks = Math.round(target / simulation.config.simulation.fixedStepSeconds);
-  }, seconds);
-}
 
 /** Standing on the zone's enemy keeps the player inside its radius, whatever the enemy's own motion. */
 async function standOnLamp(page: Page) {
