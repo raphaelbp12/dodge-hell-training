@@ -1,8 +1,21 @@
-import { ENCOUNTER_CONFIG } from "../config/encounter";
+import { loadOutline } from "../config/data";
+import { ENCOUNTER_CONFIG, scaleBody } from "../config/encounter";
 import { hexToNumber, palette } from "../config/palette";
 import type { Vector2 } from "../models";
 import { BOMB_EXPLOSION_FRAME_SECONDS } from "./appearance-pixels";
 
+/**
+ * The box the player's health bar, hit numbers and time counter are placed
+ * around, in tiles: the size the player was drawn at until 2026-12-17. The
+ * player itself is drawn at its hitbox (`config.player.verticesTiles`).
+ */
+export const PLAYER_DRAWN_WIDTH_TILES = 0.556;
+export const PLAYER_DRAWN_HEIGHT_TILES = 0.778;
+export const PLAYER_DRAWN_VERTICES_TILES = scaleBody(
+  loadOutline("beveled-octagon"),
+  PLAYER_DRAWN_WIDTH_TILES,
+  PLAYER_DRAWN_HEIGHT_TILES,
+);
 
 /** Wall-clock time per frame the replay scan may use; the rest of the frame is left to drawing. */
 export const REPLAY_SCAN_BUDGET_MILLISECONDS = 4;

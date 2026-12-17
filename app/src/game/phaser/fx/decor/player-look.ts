@@ -2,10 +2,10 @@ import { decorColours as c } from "./palette";
 import type { Pen } from "./pen";
 
 /**
- * Player facing in its drawn frame (unit, or zero), how fast it moves (0..1),
- * the decor clock and the gait phase (radians, half a turn per step).
+ * Player facing in its drawn frame (unit, or zero), how fast it moves (0..1)
+ * and the gait phase (radians, one turn per step).
  */
-export type PlayerPose = { facingX: number; facingY: number; motion: number; t: number; stride: number };
+export type PlayerPose = { facingX: number; facingY: number; motion: number; stride: number };
 
 /** The beveled-octagon hitbox in half-extent units, corner by corner: |u|, |v| <= 1 and |u| + |v| <= 1.6. */
 const OCTAGON = [1, -0.6, 1, 0.6, 0.6, 1, -0.6, 1, -1, 0.6, -1, -0.6, -0.6, -1, 0.6, -1] as const;
@@ -69,7 +69,7 @@ export function drawCarapace(pen: Pen, pose: PlayerPose): void {
   const fu = length < 0.01 ? 0 : pose.facingX / length;
   const fv = length < 0.01 ? 1 : pose.facingY / length;
   const m = pose.motion;
-  const swing = Math.sin(pose.stride * 2) * m;
+  const swing = Math.sin(pose.stride) * m;
   const gap = SEAM_REST + SEAM_OPEN * m * (0.5 + 0.5 * Math.abs(swing));
   fan(pen, OCTAGON, 1 - RIM, c.carapaceBody);
   plate(pen, -1, gap, -swing * FLUTTER + fv * LEAN * m);
@@ -81,6 +81,6 @@ export function drawCarapace(pen: Pen, pose: PlayerPose): void {
     eu *= EMBLEM_SHIFT / reach;
     ev *= EMBLEM_SHIFT / reach;
   }
-  // Not paleGold: it is one step from an Orrery shot colour, and CI's renderer drew it as that shot (PR #185).
+  // Not paleGold: it is one step from an Orrery shot colour.
   pen.quad(eu, ev - 0.2, eu + 0.14, ev, eu, ev + 0.2, eu - 0.14, ev, c.gold);
 }

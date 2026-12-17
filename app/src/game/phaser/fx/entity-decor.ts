@@ -15,9 +15,9 @@ const UNDER_DEPTH = 0.5;
 const OVER_DEPTH = 1.5;
 /** A body smaller than this (tiles) has nothing worth dressing. */
 const MIN_DECORATED_HALF_EXTENT_TILES = 0.05;
-/** Player speed (tiles per second) at which the cape trails fully. */
+/** Player speed (tiles per second) at which the Carapace's wing cases move fully. */
 const FULL_MOTION_TILES_PER_SECOND = 6;
-/** Share of the new facing taken each frame, so the visor and cape turn smoothly. */
+/** Share of the new facing taken each frame, so the Carapace turns smoothly. */
 const FACING_EASE = 0.25;
 /** Distance per step of the gait (tiles): between five and six steps a second at the Paladin's 7 tiles/s. */
 const STEP_TILES = 1.25;
@@ -35,7 +35,7 @@ export class EntityDecor {
   private readonly clock = new DecorClock();
   private readonly extents = new WeakMap<readonly Vector2[], BodyExtents>();
   private readonly ctx: DecorContext = { t: 0, lookX: 0, lookY: 0, accent: 0, seed: 0 };
-  private readonly pose: PlayerPose = { facingX: 0, facingY: 1, motion: 0, t: 0, stride: 0 };
+  private readonly pose: PlayerPose = { facingX: 0, facingY: 1, motion: 0, stride: 0 };
   private readonly direction = { x: 0, y: 0 };
   private lastPlayerX = Number.NaN;
   private lastPlayerY = Number.NaN;
@@ -77,8 +77,7 @@ export class EntityDecor {
       drawing.under(this.framed(this.under, enemy.positionTiles, orientation, body, false), ctx);
       drawing.over(this.framed(this.over, enemy.positionTiles, orientation, body, true), ctx);
     }
-    this.updatePose(state, orientation, t);
-    // Hull frame, not the detail box: the Carapace keeps its shapes inside the hitbox itself.
+    this.updatePose(state, orientation);
     const body = this.extentsOf(state.config.player.verticesTiles);
     drawCarapace(this.framed(this.over, player.positionTiles, orientation, body, false), this.pose);
   }
@@ -110,18 +109,16 @@ export class EntityDecor {
   }
 
   /** Facing and motion from the player's position change since the last frame that advanced the simulation. */
-  private updatePose(state: SimulationState, orientation: number, t: number): void {
+  private updatePose(state: SimulationState, orientation: number): void {
     const { x, y } = state.player.positionTiles;
     const stepSeconds = state.elapsedSeconds - this.lastElapsedSeconds;
     const pose = this.pose;
-    pose.t = t;
     if (stepSeconds > 0 && Number.isFinite(this.lastPlayerX)) {
       const dx = x - this.lastPlayerX;
       const dy = y - this.lastPlayerY;
       const speed = Math.hypot(dx, dy) / stepSeconds;
       localDirection(dx, dy, orientation, this.direction);
-      // Wrapped so a long run keeps the phase precise.
-      pose.stride = (pose.stride + (Math.hypot(dx, dy) / STEP_TILES) * Math.PI) % (Math.PI * 2);
+      pose.stride = (pose.stride + (Math.hypot(dx, dy) / STEP_TILES) * Math.PI * 2) % (Math.PI * 2);
       if (speed > 0) {
         pose.facingX += (this.direction.x - pose.facingX) * FACING_EASE;
         pose.facingY += (this.direction.y - pose.facingY) * FACING_EASE;

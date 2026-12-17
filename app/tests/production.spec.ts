@@ -244,7 +244,8 @@ for (const width of [1440, 390]) {
       ),
     ).toBeGreaterThan(5);
     const pixels = await renderedPixels(page);
-    expect(pixels.player).toBeGreaterThan(10);
+    // Read before the first volley, which covers the whole player. The time counter's digits alone count about 15.
+    expect(restartedPixels.player).toBeGreaterThan(30); // measured: 55
     expect(pixels.healthBar).toBeGreaterThan(150);
     expect(pixels.ground).toBeGreaterThan(1000);
     const layout = await page.evaluate(() => {
