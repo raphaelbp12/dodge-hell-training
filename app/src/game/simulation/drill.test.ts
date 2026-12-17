@@ -362,11 +362,11 @@ test("a phase-driven minion in the same fight still advances monotonically", () 
   expect(minion.phaseIndex).toBe(0);
   runUntil(state, () => minion.phaseIndex === 1, 200);
   expect(minion.phaseIndex).toBe(1);
-  // The primary loops phase 0 every 5s; the minion must not be reset with it.
+  // The primary loops phase 0 every 5s. Its loop restart replaces the phase's
+  // entry minion with a fresh one (issue #177 follow-up, owner decision 2026-12-17).
   runUntil(state, () => state.elapsedSeconds >= 6, 500);
-  expect(minion.phaseIndex).toBe(1);
-  // A non-despawnOnExit minion survives the primary's drill jump.
-  expect(state.enemies.some((enemy) => enemy.id === minion.id)).toBe(true);
+  expect(state.enemies.some((enemy) => enemy.id === minion.id)).toBe(false);
+  expect(state.enemies.filter((enemy) => enemy.spawnedByEnemyId !== null)).toHaveLength(1);
 });
 
 /** A primary whose phase 0 exits by duration while a spawned minion drains to zero. */
