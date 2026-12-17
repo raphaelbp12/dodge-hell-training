@@ -48,6 +48,21 @@ test("a square arena is outlined as four corners at its full width", () => {
   ]);
 });
 
+test("a rectangle arena is outlined as four corners at its independent width and height", () => {
+  const points = outlineOf({
+    kind: "rectangle",
+    centerTiles: { x: 0, y: 0 },
+    halfWidthTiles: 12,
+    halfHeightTiles: 8,
+  });
+  expect(points).toEqual([
+    { x: 0, y: 80 },
+    { x: CANVAS, y: 80 },
+    { x: CANVAS, y: 400 },
+    { x: 0, y: 400 },
+  ]);
+});
+
 test("an octagon arena is still outlined by its own eight vertices", () => {
   const points = outlineOf(
     {

@@ -14,7 +14,7 @@ const shapes: ArenaShape[] = [
   { kind: "octagon", centerTiles: c, flatHalfWidthTiles: 12, cornerSumTiles: 18 },
   { kind: "rectangle", centerTiles: c, halfWidthTiles: 12, halfHeightTiles: 14 },
 ];
-const ids = ["killer-bee-queen", "crystal-worm-child-head", "loom-core", "miasma-cube", "patience-king", "celestial-prism", "orrery-core"];
+const ids = ["killer-bee-queen", "crystal-worm-child-head", "loom-core", "miasma-cube", "patience-king", "celestial-prism", "orrery-core", "leucoryx-cylinder"];
 
 describe("backdrop layout", () => {
   it("seeds deterministically", () => {
@@ -23,7 +23,7 @@ describe("backdrop layout", () => {
     expect([a(), a(), a()]).toEqual([b(), b(), b()]);
   });
   it("maps ids to themes with a neutral default", () => {
-    expect(ids.map(themeFor)).toEqual(["hive", "crystal", "loom", "miasma", "patience", "celestial", "orrery"]);
+    expect(ids.map(themeFor)).toEqual(["hive", "crystal", "loom", "miasma", "patience", "celestial", "orrery", "celestial"]);
     expect(themeFor("nope")).toBe("patience");
   });
   it("uses no reserved colour", () => {

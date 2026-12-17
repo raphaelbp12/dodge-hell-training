@@ -37,6 +37,16 @@
       "heightPixels": 3,
       "rows": ["AABBC.", "ABCCDC", "AABBC."]
     },
+    "leucoryx-tank": {
+      "widthPixels": 4,
+      "heightPixels": 4,
+      "rows": ["AAAA", "ABBA", "ABBA", "AAAA"]
+    },
+    "leucoryx-gun-shot": {
+      "widthPixels": 5,
+      "heightPixels": 5,
+      "rows": ["..A..", ".ABA.", "ABCBA", ".ABA.", "..A.."]
+    },
     "stinger-small": {
       "widthPixels": 7,
       "heightPixels": 1,
@@ -681,6 +691,18 @@
       "pixelsPerTile": 8.88888888888889,
       "palette": { "A": "#FF0000", "B": "#FF7426", "C": "#FFBC38", "D": "#FFFF5E", "E": "#FFFFFF" },
       "source": "umi-mine at the Umi Simulator's image scale 0.9"
+    },
+    "leucoryx-tank": {
+      "template": "leucoryx-tank",
+      "pixelsPerTile": 4,
+      "palette": { "A": "#7A5A2E", "B": "#E8C98A" },
+      "source": "docs/leucoryx-encounter.md v7, authored placeholder"
+    },
+    "leucoryx-gun-bullet": {
+      "template": "leucoryx-gun-shot",
+      "pixelsPerTile": 5,
+      "palette": { "A": "#5B7A8C", "B": "#9CC8D8", "C": "#F2F7FA" },
+      "source": "docs/leucoryx-encounter.md v7, authored placeholder"
     }
   }
 }

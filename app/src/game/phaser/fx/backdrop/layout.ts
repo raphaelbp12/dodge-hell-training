@@ -24,6 +24,7 @@ const THEME_BY_ARCHETYPE: Readonly<Record<string, ThemeId>> = {
   "patience-king": "patience",
   "celestial-prism": "celestial",
   "orrery-core": "orrery",
+  "leucoryx-cylinder": "celestial",
 };
 
 /** Unknown ids get the stone hall: neutral and dark. */
