@@ -175,7 +175,12 @@ export type Inspection = {
 
 type Scene = {
   session: {
-    simulation: { debugSettings: unknown; surviveClockTicks: number; config: { simulation: { fixedStepSeconds: number } } };
+    simulation: {
+      debugSettings: unknown;
+      surviveClockTicks: number;
+      enemies: { archetypeId: string; healthHp: number | null; maxHealthHp: number | null }[];
+      config: { primaryArchetypeId: string; simulation: { fixedStepSeconds: number } };
+    };
   };
 };
 type TrackedWindow = { trackedGames?: { scene: { scenes: Scene[] } }[] };
@@ -221,6 +226,18 @@ export async function setSurviveClock(page: Page, seconds: number) {
     const simulation = (window as TrackedWindow).trackedGames!.at(-1)!.scene.scenes[0].session.simulation;
     simulation.surviveClockTicks = Math.round(target / simulation.config.simulation.fixedStepSeconds);
   }, seconds);
+}
+
+/**
+ * Cuts the newest tracked game's boss to `fraction` of its health, as the weapon would, so a spec
+ * can end a phase without playing it; needs `trackGames` first.
+ */
+export async function cutBossHealth(page: Page, fraction: number) {
+  await page.evaluate((target) => {
+    const { simulation } = (window as TrackedWindow).trackedGames!.at(-1)!.scene.scenes[0].session;
+    const boss = simulation.enemies.find((enemy) => enemy.archetypeId === simulation.config.primaryArchetypeId)!;
+    boss.healthHp = boss.maxHealthHp! * target;
+  }, fraction);
 }
 
 export async function inspect(page: Page): Promise<Inspection> {
@@ -279,10 +296,24 @@ export async function stepUntil<T>(
 /** One 60 Hz simulation step in milliseconds, for specs that advance the controlled clock a step at a time. */
 export const ONE_STEP_MILLISECONDS = 1000 / 60;
 
+/** Oryx 3's card holds three encounters; its phase picker names them. */
+const ORYX_3_FIGHTS: Readonly<Record<string, string>> = {
+  [encounterData.encounters.miasma.displayName]: "Miasma",
+  [encounterData.encounters.leucoryx.displayName]: "Leucoryx",
+  [encounterData.encounters.celestial.displayName]: "Celestial",
+};
+
+/** Picks an encounter on the Training page by its display name. */
+export async function selectEncounter(page: Page, displayName: string) {
+  const fight = ORYX_3_FIGHTS[displayName];
+  if (fight) await page.getByRole("radio", { name: "Oryx 3", exact: true }).check();
+  await page.getByRole("radio", { name: fight ?? displayName, exact: true }).check();
+}
+
 /** Opens Home, picks the encounter by its display name, starts it and finishes the countdown. */
 export async function startFromHome(page: Page, displayName: string, resumeClock = true) {
   await page.goto(seededUrl());
-  await page.getByRole("radio", { name: displayName }).check();
+  await selectEncounter(page, displayName);
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await finishCountdown(page, resumeClock);
 }

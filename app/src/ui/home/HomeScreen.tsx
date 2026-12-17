@@ -7,17 +7,16 @@ import { MedalCase } from "../achievements/MedalCase";
 import { History } from "../History";
 import { PageFooter } from "../PageFooter";
 import { PhaseDossier } from "../PhaseDossier";
-import { motionAllowed } from "../PhasePreview";
 import { PhaseSelector, type PhaseOption } from "../PhaseSelector";
 import { BossSelect } from "./BossSelect";
-import { BOSS_ACCENTS } from "./bossCards";
+import { cardOf } from "./bossCards";
+import { FightPicker } from "./FightPicker";
 import { PaladinCard } from "./PaladinCard";
 import { PreviewWindow } from "./PreviewWindow";
 import styles from "./Home.module.css";
 
 type Props = Readonly<{
   encounterId: string;
-  displayName: string;
   config: EncounterConfig;
   phases: readonly PhaseOption[];
   shownPhaseIndex: number;
@@ -32,74 +31,70 @@ type Props = Readonly<{
   onStart: () => void;
 }>;
 
-/** The Training page: boss select, phase practice, preview and records, shown before an attempt. */
+/** The Training page: the arena stage with Start and the phases on it, the boss portals, then intel and records. */
 export function HomeScreen(props: Props) {
   const { config, phases, shownPhaseIndex, startButton } = props;
-  const accent = BOSS_ACCENTS[props.encounterId];
+  const card = cardOf(props.encounterId);
   return (
     <div
       className={styles.home}
       // The selected boss lends the whole screen its accent.
-      style={accent ? ({ "--accent": accent } as CSSProperties) : undefined}
+      style={{ "--accent": card.accent } as CSSProperties}
     >
       <section className={styles.hero} aria-label="Encounter selection">
+        <div className={styles.stage}>
+          <PreviewWindow config={config} phaseIndex={shownPhaseIndex} />
+          <div className={styles.stageLead}>
+            <h1 className={styles.bossName}>{card.displayName}</h1>
+            {card.unpolished && (
+              <p className={styles.note}>
+                <span className={styles.tag}>Unpolished</span> This fight still needs tuning.
+              </p>
+            )}
+            <div className={styles.cta}>
+              <button
+                ref={startButton}
+                className={styles.start}
+                type="button"
+                onClick={props.onStart}
+              >
+                Start
+              </button>
+              <span className={styles.keyHint} aria-hidden="true">
+                <kbd>Enter</kbd>
+              </span>
+            </div>
+          </div>
+          <div className={styles.stagePicks}>
+            {card.encounterIds.length > 1 ? (
+              <FightPicker
+                encounterIds={card.encounterIds}
+                selectedId={props.encounterId}
+                onSelect={props.onSelectEncounter}
+              />
+            ) : (
+              <PhaseSelector
+                mode="home"
+                phases={phases}
+                drill={props.drill}
+                onChange={props.onDrillChange}
+                onPreviewPhase={props.onPreviewPhase}
+              />
+            )}
+          </div>
+        </div>
         <BossSelect
           selectedId={props.encounterId}
           records={props.historySnapshot.records}
           onSelect={props.onSelectEncounter}
         />
-        <div className={styles.briefing}>
-          <p className={styles.kicker}>Choose your torment</p>
-          <h1 className={styles.bossName}>{props.displayName}</h1>
-          <p className={styles.tagline}>
-            A fixed Paladin, one arena, and another attempt whenever you are
-            ready.
-          </p>
-          <div className={styles.cta}>
-            <button
-              ref={startButton}
-              className={styles.start}
-              type="button"
-              onClick={props.onStart}
-            >
-              Start
-            </button>
-            <span className={styles.keyHint} aria-hidden="true">
-              <kbd>Enter</kbd>
-            </span>
-          </div>
-          <div className={styles.practice}>
-            <p className={styles.practiceTitle} aria-hidden="true">
-              Practice a phase
-            </p>
-            <PhaseSelector
-              mode="home"
-              phases={phases}
-              drill={props.drill}
-              onChange={props.onDrillChange}
-              onPreviewPhase={props.onPreviewPhase}
-            />
-          </div>
-        </div>
-        <div className={styles.stage}>
-          <PreviewWindow
+        <div className={styles.intel}>
+          <p className={styles.panelKicker}>Boss intel</p>
+          <PhaseDossier
             config={config}
             phaseIndex={shownPhaseIndex}
-            caption={phases[shownPhaseIndex].label}
+            label={phases[shownPhaseIndex].label}
           />
-          {motionAllowed() && (
-            <p className={styles.previewNote}>
-              Live preview. The Paladin stands still here.
-            </p>
-          )}
-          <div className={styles.intel}>
-            <p className={styles.panelKicker}>Boss intel</p>
-            <PhaseDossier
-              config={config}
-              phaseIndex={shownPhaseIndex}
-              label={phases[shownPhaseIndex].label}
-            />
-          </div>
         </div>
       </section>
       <div className={styles.lower}>

@@ -2,6 +2,7 @@ import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
+import { encounterConfigOf } from "./game/config/encounter";
 import type { EncounterView } from "./game/phaser/encounter";
 import { encounterView } from "./test/encounter-view";
 
@@ -68,6 +69,28 @@ test("an encounter link opens Training with that boss selected and Start focused
   expect(screen.getByRole("button", { name: "Start" })).toHaveFocus();
 });
 
+test("a link to one of Oryx 3's fights opens its card on that fight, and the picker changes the fight", async () => {
+  const user = userEvent.setup();
+  window.history.pushState({}, "", "/?encounter=leucoryx");
+  render(<App />);
+  expect(screen.getByRole("radio", { name: "Oryx 3" })).toBeChecked();
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Oryx 3");
+  expect(screen.getByRole("radio", { name: "Leucoryx" })).toBeChecked();
+  await user.click(screen.getByRole("radio", { name: "Celestial" }));
+  expect(screen.getByRole("radio", { name: "Oryx 3" })).toBeChecked();
+  await user.click(screen.getByRole("button", { name: "Start" }));
+  expect(adapter.config).toBe(encounterConfigOf("celestial"));
+});
+
+test("only the Queen's page says it is unpolished", async () => {
+  const user = userEvent.setup();
+  window.history.pushState({}, "", "/?encounter=killer-bee-queen");
+  render(<App />);
+  expect(screen.getByText("This fight still needs tuning.")).toBeVisible();
+  await user.click(screen.getByRole("radio", { name: "Loom" }));
+  expect(screen.queryByText("This fight still needs tuning.")).not.toBeInTheDocument();
+});
+
 test("a drill link opens Training, and an unknown encounter id opens Challenge", () => {
   window.history.pushState({}, "", "/?phase=1");
   const { unmount } = render(<App />);
@@ -115,7 +138,7 @@ test("Start run plays the selected difficulty; quitting returns to the landing w
   await user.click(screen.getByRole("button", { name: "Start run" }));
   expect(adapter.created).toBe(1);
   act(() => adapter.publish!(encounterView({ status: "running" })));
-  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 1 of 6, Hard");
+  expect(screen.getByLabelText("Challenge entry")).toHaveTextContent("Fight 1 of 7, Hard");
   // A run takes the whole window: the navbar comes back when the run is left.
   expect(screen.queryByRole("navigation", { name: "Pages" })).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Quit run" }));

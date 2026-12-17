@@ -3,7 +3,19 @@ import { expect, test, vi } from "vitest";
 import { encounterConfigOf } from "../../game/config/encounter";
 import { BossSelect } from "./BossSelect";
 
-test("each card is a radio named by the boss alone, showing phases and the best time", () => {
+test("the cards are grouped as RotMG and Custom, and the selected boss stands in front of its portal", () => {
+  const { container, rerender } = render(<BossSelect selectedId="celestial" onSelect={vi.fn()} records={[]} />);
+  expect(screen.getAllByRole("heading").map((heading) => heading.textContent)).toEqual(["RotMG", "Custom"]);
+  expect(screen.getAllByRole("radio")).toHaveLength(7);
+  expect(screen.getByRole("radio", { name: "Oryx 3" })).toBeChecked();
+  const art = () => [...container.querySelectorAll("[data-art]")].map((svg) => svg.getAttribute("data-art"));
+  expect(art()).toContain("celestial");
+  rerender(<BossSelect selectedId="loom" onSelect={vi.fn()} records={[]} />);
+  expect(screen.getByRole("radio", { name: "Loom" })).toBeChecked();
+  expect(art()).not.toContain("celestial");
+});
+
+test("each card is a radio named by the boss alone, showing its dungeon, label and best time", () => {
   const onSelect = vi.fn();
   render(
     <BossSelect
@@ -22,8 +34,10 @@ test("each card is a radio named by the boss alone, showing phases and the best 
   );
   const queen = screen.getByRole("radio", { name: "Killer Bee Queen" });
   expect(queen).toBeChecked();
-  expect(screen.getByText("8 phases")).toBeVisible();
+  expect(queen).toHaveAccessibleDescription(/The Nest.*Unpolished.*Best 42\.3 s/);
   expect(screen.getByText("Best 42.3 s")).toBeVisible();
   fireEvent.click(screen.getByRole("radio", { name: "Crystal Worm" }));
   expect(onSelect).toHaveBeenCalledWith("crystal-worm");
+  fireEvent.click(screen.getByRole("radio", { name: "Oryx 3" }));
+  expect(onSelect).toHaveBeenLastCalledWith("miasma");
 });

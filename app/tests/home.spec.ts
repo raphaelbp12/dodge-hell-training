@@ -29,9 +29,6 @@ test("the Challenge landing fits the itch.io overlay and the navbar stays one ro
   };
   expect(await bottomOf(page.getByRole("button", { name: "Start run", exact: true }))).toBeLessThanOrEqual(START_RUN_MAX_BOTTOM);
   expect(await bottomOf(page.locator("[data-phase-preview]"))).toBeLessThanOrEqual(ITCH_OVERLAY_HEIGHT);
-  expect(
-    await bottomOf(page.getByText("Found a bug or have a suggestion? Tell us on Discord.")),
-  ).toBeLessThanOrEqual(ITCH_OVERLAY_HEIGHT);
   await page.setViewportSize({ width: 1024, height: 700 });
   // The header sits inside <main>, so it has no banner role; select the element.
   const banner = (await page.locator("header").first().boundingBox())!;

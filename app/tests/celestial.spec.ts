@@ -12,6 +12,7 @@ import {
   installControlledClock,
   openingView,
   seededUrl,
+  selectEncounter,
   startFromHome,
   stepUntil,
   trackGames,
@@ -207,7 +208,7 @@ test("the player is held inside the octagon: flat sides at 18.5 tiles and corner
   test.setTimeout(300_000);
   await page.goto(seededUrl());
   await trackGames(page);
-  await page.getByRole("radio", { name: celestial.displayName }).check();
+  await selectEncounter(page, celestial.displayName);
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await finishCountdown(page, false);
   await enableGodMode(page);

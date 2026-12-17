@@ -1,12 +1,11 @@
 import { BOSS_EMBLEMS, FALLBACK_EMBLEM } from "./bossEmblems";
 
 /** Draws an encounter's emblem from its path data in `currentColor`. */
-export function BossEmblem({ id }: { id: string }) {
+export function BossEmblem({ id, className }: { id: string; className?: string }) {
   return (
     <svg
+      className={className}
       viewBox="0 0 64 64"
-      width="56"
-      height="56"
       stroke="currentColor"
       strokeLinecap="square"
       aria-hidden="true"
@@ -18,7 +17,6 @@ export function BossEmblem({ id }: { id: string }) {
           fill={path.filled ? "currentColor" : "none"}
           strokeWidth={path.strokeWidth}
           opacity={path.opacity}
-          strokeLinejoin={path.miterJoin ? "miter" : undefined}
         />
       ))}
     </svg>

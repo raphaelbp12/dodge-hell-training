@@ -11,6 +11,7 @@ import {
   installControlledClock,
   openingView,
   seededUrl,
+  selectEncounter,
   setSurviveClock,
   startFromHome,
   stepUntil,
@@ -82,7 +83,7 @@ test("the normal fight shows the survive goal and clears at 60 s with the player
   test.setTimeout(120_000);
   await page.goto(seededUrl());
   await trackGames(page);
-  await page.getByRole("radio", { name: leucoryx.displayName }).check();
+  await selectEncounter(page, leucoryx.displayName);
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await finishCountdown(page, false);
   await enableGodMode(page);

@@ -257,7 +257,6 @@ export default function App() {
           ) : (
             <HomeScreen
               encounterId={selectedEncounterId}
-              displayName={selectedEncounter.displayName}
               config={selectedConfig}
               phases={phases}
               shownPhaseIndex={shownPhaseIndex}

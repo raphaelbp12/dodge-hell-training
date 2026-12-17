@@ -34,7 +34,7 @@ Run all of them from `app/`.
 | Purpose | Command |
 | --- | --- |
 | Unit tests (about 8 s) | `npx vitest run --project node src/game/bot` |
-| All three playlists, one run each (about 2 min) | `npx vitest run --project soak src/game/bot/bot.soak.test.ts` |
+| All three playlists, one run each (about 5 min) | `npx vitest run --project soak src/game/bot` |
 | Tuning bench, one line per run | `BOT_LAB=1 BOT_PLAYLIST=hard BOT_ENCOUNTER=celestial BOT_SEEDS=10 npx vitest run --project node src/game/bot/bot.lab.test.ts` |
 | Replay files for the app's "Load replay" | `BOT_REPLAY_DIR=test-results/bot-replays npx vitest run --project node src/game/bot/bot.lab.test.ts` |
 
@@ -57,8 +57,9 @@ Levels cleared out of seeds tried, with the final code. The table was measured o
 
 - Every survive level on easy and normal ended at full health with no hit. On hard, Miasma took 2 hits on one seed and Celestial took 2 and 3 hits on two seeds.
 - The Queen's hit count (19 to 52) is her armour-breaking glaive wave, which takes no HP and cannot be dodged at sword range. She dies in 43 s, 56 s and 78 s on easy, normal and hard.
-- All three playlists clear in one run each from seed 1 (`bot.soak.test.ts`).
-- The Queen's fourth phase (the glaive circle, phase index 3), which no playlist drills, clears as a drill without a hit on easy, normal and hard, in 54 s, 86 s and 171 s (rules v24).
+- All three seven-fight playlists clear in one run each from seed 1 (`bot.soak.test.ts`, `bot-hard.soak.test.ts`; 2026-12-17). The two new survive fights took no hit on easy and normal; on hard Leucoryx took none and Kitsune Umi's Rage took 1.
+- Leucoryx needs its own profile (horizon 120 steps, 3,000 expansions, 16 directions): with the defaults the bot died at 13.5 s on hard. The fight has no random draws, so one seed settles it.
+- The Queen's fourth phase (the glaive circle, phase index 3), the second fight of every playlist since 2026-12-16, clears as a drill without a hit on easy, normal and hard, in 54 s, 86 s and 171 s (rules v24).
 - The full Queen fight from the Home screen (all eight phases) is won on 3 seeds of 3, in 602 s to 625 s of fight and about 2 minutes of wall time, ending at full health (rules v24). No test runs it: it is too slow for the soak job.
 
 ## Known limits

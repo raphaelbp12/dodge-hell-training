@@ -1,34 +1,51 @@
+/* RotMG and Custom side by side, each as wide as its number of portals. */
 .select {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
+  display: flex;
+  gap: 28px;
   margin: 0;
   padding: 0;
   border: 0;
   min-width: 0;
+}
+.group {
+  flex: var(--cards) 1 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.group h2 {
+  margin: 0 0 6px;
+  font: 700 22px / 1 var(--display);
+  color: var(--wax);
+}
+.row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cards), minmax(0, 1fr));
+  gap: 8px;
 }
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
   min-width: 0;
-  padding: 14px 8px 10px;
+  padding: 12px 6px 10px;
   text-align: center;
   color: var(--smoke);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--card-accent) 7%, transparent), transparent 70%),
+    radial-gradient(70% 34% at 50% 46%, color-mix(in srgb, var(--card-accent) 22%, transparent), transparent),
     color-mix(in srgb, var(--comb) 88%, transparent);
   border: 1px solid var(--seam);
   /* Clipped corners instead of rounded ones: the hive is cut, not moulded. */
   clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%, 0 10px);
   cursor: pointer;
-  transition: transform 160ms ease-out, background-color 160ms, color 160ms;
+  transition: background-color 160ms, color 160ms;
 }
-/* Visually hidden but focusable and checkable (not display: none). */
+/* Visually hidden but focusable and checkable (not display: none); above the art, so it takes the click. */
 .card input {
   position: absolute;
+  z-index: 1;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -40,25 +57,44 @@
   color: var(--wax);
   border-color: color-mix(in srgb, var(--card-accent) 45%, var(--seam));
 }
-.emblem {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  color: color-mix(in srgb, var(--card-accent) 55%, var(--seam));
-  transition: color 160ms, filter 160ms;
+.art {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+  color: color-mix(in srgb, var(--card-accent) 70%, var(--seam));
+}
+.portal {
+  display: block;
+  width: 96px;
+  height: clamp(64px, 10svh, 88px);
+  filter: brightness(0.72) saturate(0.85);
+  transition: filter 160ms;
+}
+.card:hover .portal {
+  filter: none;
+}
+.boss {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 80px;
+  height: 84%;
+  filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 8px #000);
 }
 .name {
-  font: 700 22px / 1.05 var(--display);
+  font: 700 20px / 1.1 var(--display);
   color: var(--wax);
   overflow-wrap: anywhere;
 }
 .meta {
   display: flex;
   flex-direction: column;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.unpolished {
+  color: var(--warning);
 }
 .best {
   color: var(--card-accent);
@@ -68,14 +104,19 @@
   color: var(--wax);
   border-color: var(--card-accent);
   background:
-    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--card-accent) 22%, transparent), transparent 70%),
+    radial-gradient(80% 60% at 50% 44%, color-mix(in srgb, var(--card-accent) 42%, transparent), transparent),
     var(--comb-raised);
   box-shadow: inset 0 -3px 0 var(--card-accent);
-  transform: translateY(-4px);
 }
-.card:has(input:checked) .emblem {
+.card:has(input:checked) .art {
   color: var(--card-accent);
-  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--card-accent) 60%, transparent));
+}
+.card:has(input:checked) .portal {
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--card-accent) 65%, transparent));
+}
+/* The portal makes room for the boss stepping out of it. */
+.portal:has(+ .boss) {
+  transform: translateX(-26px);
 }
 .card:has(input:checked) .name {
   color: var(--card-accent);
@@ -87,19 +128,15 @@
 
 @media (max-width: 900px) {
   .select {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 600px) {
-  .select {
+  .row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .emblem {
-    width: 44px;
-    height: 44px;
-  }
-  .emblem svg {
-    width: 40px;
-    height: 40px;
   }
 }
