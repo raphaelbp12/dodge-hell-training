@@ -16,7 +16,8 @@ function stateOf(index: number, filled: number): "done" | "head" | "ahead" {
 export function PhaseCounter({ view }: { view: EncounterView }) {
   if (view.phaseClockSeconds === null) return null;
   const filled = filledSegments(view.phaseProgress);
-  const lit = view.surviveZone?.lit === true;
+  // Training lights the zone but does not speed the clock, so the counter follows the clock, not the zone.
+  const lit = view.surviveClockMultiplier > 1;
   return (
     <div className={styles.counter} aria-hidden="true" data-lit={lit ? "true" : undefined}>
       <div className={styles.name}>{phaseNameOf(view.phaseLabel)}</div>
@@ -30,7 +31,7 @@ export function PhaseCounter({ view }: { view: EncounterView }) {
           Phase {view.phaseIndex + 1} of {view.phaseCount}
         </span>
         <span>
-          {lit && <b>x2</b>}
+          {lit && <b>x{view.surviveClockMultiplier}</b>}
           {formatSeconds((1 - view.phaseProgress) * view.phaseClockSeconds, 1)}
         </span>
       </div>

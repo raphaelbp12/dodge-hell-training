@@ -104,19 +104,20 @@ describe("existing encounter bounds", () => {
     // Phase 151 repair: the prism's wiki ranges (3 s instead of 5 s) lowered its own bound from 312 to 192, and so every figure below.
     // Phase 165: the eight Orrery archetypes and five projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Plan V59 DC-V59-27: the three Eclipse archetypes and six projectiles join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
+    // Plan V59 DC-V59-31: the Traveller and the twelve curtain projectiles of Transit join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
     // Kitsune Umi: its three archetypes and seventeen projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // The 2026-12-16 hitbox cut: Kitsune Umi's 15.5-tile cage ring joins the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
     // Umi's Procession and Finale: their twelve projectiles and two phases join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
     // Kitsune Umi's shots take the RealmEye wiki's speeds and ranges, which lowered every figure below; no other encounter's data or behaviour changed.
     // Leucoryx: the four Leucoryx archetypes and two projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed. Its three sweeping 136-portal row patterns (live cap 408) set leucoryx's own figures.
-    loom: [89890, 5213620],
-    miasma: [233736, 13556688],
-    patience: [545040, 31612320],
-    "killer-bee-queen": [24078, 1396524],
-    celestial: [156792, 9093936],
-    orrery: [194086, 11256988],
-    "kitsune-umi": [8680, 503440],
-    leucoryx: [2039358, 118282764],
+    loom: [95330, 5529140],
+    miasma: [247880, 14377040],
+    patience: [577680, 33505440],
+    "killer-bee-queen": [27342, 1585836],
+    celestial: [166584, 9661872],
+    orrery: [196938, 11422404],
+    "kitsune-umi": [9224, 534992],
+    leucoryx: [2161486, 125366188],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

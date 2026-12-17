@@ -33,6 +33,7 @@ import orreryMoonData from "../data/enemies/orrery-moon.json";
 import orreryRimPostData from "../data/enemies/orrery-rim-post.json";
 import orrerySkyData from "../data/enemies/orrery-sky.json";
 import orreryStarData from "../data/enemies/orrery-star.json";
+import orreryTravellerData from "../data/enemies/orrery-traveller.json";
 import orreryWandererData from "../data/enemies/orrery-wanderer.json";
 import miasmaCubeData from "../data/enemies/miasma-cube.json";
 import miasmaPortalData from "../data/enemies/miasma-portal.json";
@@ -210,6 +211,7 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "orrery-lane-post-near": orreryLaneNearData,
   "orrery-lane-post-far": orreryLaneFarData,
   "orrery-moon": orreryMoonData,
+  "orrery-traveller": orreryTravellerData,
   "leucoryx-cylinder": leucoryxCylinderData,
   "leucoryx-gun": leucoryxGunData,
   "leucoryx-portal": leucoryxPortalData,

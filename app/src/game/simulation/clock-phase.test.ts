@@ -110,6 +110,27 @@ test("the live view reports clock progress through the phase and the phase's clo
   expect(phaseViewOf(state).phaseClockSeconds).toBeNull();
 });
 
+test("the live view has no countdown for a last clock phase that ends nothing: no drill and no survive goal", () => {
+  const view = (config: EncounterConfig, drill?: { phaseIndices: number[]; loop: boolean }) => {
+    const state = createSimulation(config, SEED, drill && { drill });
+    core(state).phaseIndex = 1;
+    return phaseViewOf(state).phaseClockSeconds;
+  };
+  expect(view(configWith([1, 1]))).toBeNull();
+  expect(view(configWith([1, 1]), { phaseIndices: [1], loop: true })).toBe(1);
+  expect(view(configWith([1, 1], { surviveSeconds: 1000 }))).toBe(1);
+});
+
+test("the live view's clock multiplier follows the clock, which a lit zone speeds only under a survive goal", () => {
+  const lit = Math.round(ZONE.chargeSeconds / STEP);
+  const training = run(startGodMode(configWith([100, undefined]), SEED), lit, onLamp);
+  expect(phaseViewOf(training).surviveClockMultiplier).toBe(1);
+  const challenge = run(startGodMode(configWith([100, undefined], { surviveSeconds: 1000 }), SEED), lit, onLamp);
+  expect(phaseViewOf(challenge).surviveClockMultiplier).toBe(ZONE.clockMultiplier);
+  run(challenge, lit + 1);
+  expect(phaseViewOf(challenge).surviveClockMultiplier).toBe(1);
+});
+
 test("the runtime validator rejects a clock exit that is not positive or that joins a timed exit", () => {
   // The debug-tunable config validates as a whole; a shipped one shares every archetype and stops earlier.
   const primary = ENCOUNTER_CONFIG.archetypes[ENCOUNTER_CONFIG.primaryArchetypeId];

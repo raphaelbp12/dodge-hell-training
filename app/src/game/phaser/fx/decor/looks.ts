@@ -65,6 +65,8 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "orrery-moon": { kind: "planet", accent: c.moonBlue },
   "orrery-lane-post-near": { kind: "none", accent: c.ink },
   "orrery-lane-post-far": { kind: "none", accent: c.ink },
+  // DC-V59-31, Transit: the Traveller is dressed like the Wanderer.
+  "orrery-traveller": { kind: "planet", accent: c.moonBlue },
   // Leucoryx counter (docs/leucoryx-encounter.md v7): authored placeholder looks.
   "leucoryx-cylinder": { kind: "cube", accent: c.leucoryxSteel },
   "leucoryx-gun": { kind: "turret", accent: c.leucoryxSteel },

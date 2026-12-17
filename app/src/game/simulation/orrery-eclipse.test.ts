@@ -12,7 +12,9 @@ import { IDLE_INPUT as idle } from "./test-support";
 const CONFIG = encounterConfigOf("orrery");
 const STEP = CONFIG.simulation.fixedStepSeconds;
 const SEED = 20261215;
-const ECLIPSE = 1;
+/** DC-V59-30: Transit comes between Clockwork and Eclipse. */
+const TRANSIT = 1;
+const ECLIPSE = 2;
 const CAGE_RING_TILES = 9.75;
 const ARENA_RADIUS_TILES = 11.5;
 /** Eclipse's own attacks wait this long after the phase is entered (its `telegraphSeconds`). */
@@ -73,27 +75,28 @@ const ECLIPSE_MINIONS = {
   "orrery-core": 1,
   "orrery-lamp": 1,
   "orrery-cage-post-inner": 6,
+  "orrery-cage-post-outer": 6,
   "orrery-lane-post-near": 8,
   "orrery-lane-post-far": 8,
   "orrery-moon": 2,
 };
 
-test("the fight enters Eclipse on the step the clock reaches 90 s, and Clockwork's minions leave", () => {
-  const state = createSimulation(CONFIG, SEED);
+test("the fight enters Eclipse when Transit's 60 s of the clock have run, and Transit's minions leave", () => {
+  const state = createSimulation(CONFIG, SEED, { startPhaseIndex: TRANSIT });
   state.debugSettings = { ...state.debugSettings, godMode: true };
   const core = () => of(state, "orrery-core")[0];
   // Far from the Lamp, so the clock adds one tick a step.
   const hold = () => {
-    state.player.positionTiles = { x: 0, y: -8 };
+    state.player.positionTiles = { x: 0, y: -9 };
     tick(state);
   };
-  for (let i = 0; i < 5399; i++) hold();
-  expect(core().phaseIndex).toBe(0);
-  expect(phaseViewOf(state)).toMatchObject({ phaseLabel: "Phase 1 - Clockwork", phaseClockSeconds: 90 });
+  for (let i = 0; i < 3599; i++) hold();
+  expect(core().phaseIndex).toBe(TRANSIT);
+  expect(phaseViewOf(state)).toMatchObject({ phaseLabel: "Phase 2 - Transit", phaseClockSeconds: 60 });
   hold();
   expect(core().phaseIndex).toBe(ECLIPSE);
   expect(countsOf(state)).toEqual(ECLIPSE_MINIONS);
-  expect(phaseViewOf(state)).toMatchObject({ phaseLabel: "Phase 2 - Eclipse", phaseClockSeconds: 60, phaseProgress: 0 });
+  expect(phaseViewOf(state)).toMatchObject({ phaseLabel: "Phase 3 - Eclipse", phaseClockSeconds: 60, phaseProgress: 0 });
   expect(state.phase).toBe("playing");
 }, 120_000);
 
@@ -237,6 +240,31 @@ describe("the stages", () => {
       speeds.add(Number(radius(shard.velocityTilesPerSecond).toFixed(6)));
     }
     expect([...speeds].sort()).toEqual([2, 2.6, 3.2]);
+  });
+});
+
+// DC-V59-33: Transit has no cage, so a player can be outside the inner ring when Eclipse begins.
+describe("the strip outside the inner cage ring", () => {
+  test("the outer cage ring starts 3 s after entry, so a player at the rim has time to run in", () => {
+    const fresh = record(startEclipse(), EPOCH_STEPS + 30);
+    const first = stepsOf(fresh, "orrery-cage-outer")[0];
+    expect(Math.abs(first - EPOCH_STEPS)).toBeLessThanOrEqual(1);
+    expect(firedAt(fresh, "orrery-cage-outer", first)).toHaveLength(6);
+  });
+
+  // The spot of the review of PR #173, two that took no damage before the outer ring, and the one it hits least.
+  test.each([
+    { x: -4.7, y: -9.75 },
+    { x: 7.6, y: 7.6 },
+    { x: 7.78, y: 7.78 },
+    { x: 9.9, y: -2.65 },
+  ])("a player who stands still at ($x, $y) does not live through the phase", (spot) => {
+    const state = startEclipse();
+    state.debugSettings = { ...state.debugSettings, godMode: false };
+    state.player.positionTiles = { ...spot };
+    for (let i = 0; i < 3599 && state.phase === "playing"; i++) tick(state);
+    expect(state.phase).not.toBe("playing");
+    expect(state.player.healthHp).toBeLessThanOrEqual(0);
   });
 });
 

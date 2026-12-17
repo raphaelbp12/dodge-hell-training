@@ -76,36 +76,42 @@ test("in the normal fight the Lamp doubles the survive clock and the fight clear
   const view = await inspect(page);
   const dropped = before.shown - (await seconds());
   expect(dropped / (view.elapsedSeconds - before.elapsed)).toBeCloseTo(zone.clockMultiplier, 0);
-  // The counter in the playfield's corner names the phase; the second phase starts when the clock has run the first one's seconds.
+  // The counter in the playfield's corner names the phase; each phase starts when the clock has run the earlier ones' seconds.
   // The clock is set just short of each threshold, so the test plays seconds of the fight and not all of it; the
   // simulation tests play it whole. Each wait below is about 1 s of lit clock, 4 frames of 250 ms; the bound is 20.
   await expect(page.getByText(`Phase 1 of ${phases.length}`)).toBeVisible();
   expect((await inspect(page)).enemyPhaseIds[0]).toBe(phases[0].id);
-  await setSurviveClock(page, phases[0].exitAfterClockSeconds - SECONDS_BEFORE);
-  const second = await stepUntil(
-    page,
-    async () => {
-      await standOnLamp(page);
-      return inspect(page);
-    },
-    (value) => value.enemyPhaseIds[0] === phases[1].id,
-    20,
-  );
-  expect(second.enemyPhaseIds[0]).toBe(phases[1].id);
-  expect(second.result).toBeNull();
-  // The HUD is published on its own interval, so it can trail the simulation by a frame, and the clock is paused:
-  // step until the counter shows the phase. One or two frames; the bound is 20.
-  const counter = page.getByText(`Phase 2 of ${phases.length}`);
-  const shown = await stepUntil(
-    page,
-    async () => {
-      await standOnLamp(page);
-      return counter.count();
-    },
-    (count) => count > 0,
-    20,
-  );
-  expect(shown).toBe(1);
+  let threshold = 0;
+  for (let next = 1; next < phases.length; next++) {
+    threshold += phases[next - 1].exitAfterClockSeconds!;
+    await setSurviveClock(page, threshold - SECONDS_BEFORE);
+    const entered = await stepUntil(
+      page,
+      async () => {
+        await standOnLamp(page);
+        return inspect(page);
+      },
+      (value) => value.enemyPhaseIds[0] === phases[next].id,
+      20,
+    );
+    expect(entered.enemyPhaseIds[0]).toBe(phases[next].id);
+    expect(entered.result).toBeNull();
+    // The HUD is published on its own interval, so it can trail the simulation by a frame, and the clock is paused:
+    // step until the counter shows the phase. One or two frames; the bound is 20.
+    const counter = page.getByText(`Phase ${next + 1} of ${phases.length}`);
+    const shown = await stepUntil(
+      page,
+      async () => {
+        await standOnLamp(page);
+        return counter.count();
+      },
+      (count) => count > 0,
+      20,
+    );
+    expect(shown).toBe(1);
+  }
+  // The goal is the phases' clock seconds together.
+  expect(threshold + phases.at(-1)!.exitAfterClockSeconds!).toBe(goal);
   await setSurviveClock(page, goal - SECONDS_BEFORE);
   const ended = await stepUntil(
     page,

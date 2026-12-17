@@ -94,6 +94,7 @@ export type EncounterView = {
   phaseEndsAtFraction: PhaseView["phaseEndsAtFraction"];
   phaseTimedSeconds: PhaseView["phaseTimedSeconds"];
   phaseClockSeconds: PhaseView["phaseClockSeconds"];
+  surviveClockMultiplier: PhaseView["surviveClockMultiplier"];
   subPhaseId: PhaseView["subPhaseId"];
   /** The player's visible conditions, for the HUD list. */
   conditions: readonly VisibleCondition[];

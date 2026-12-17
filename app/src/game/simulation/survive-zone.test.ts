@@ -71,7 +71,7 @@ test("only Orrery and Kitsune Umi ship zones, and they are their own carriers'",
 test("only Orrery, Kitsune Umi and Leucoryx carry their own normal-fight survive goals", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
     expect(config.surviveSeconds, id).toBe(
-      id === "orrery" ? 150 : id === "kitsune-umi" ? 240 : id === "leucoryx" ? 60 : undefined,
+      id === "orrery" ? 210 : id === "kitsune-umi" ? 240 : id === "leucoryx" ? 60 : undefined,
     );
 });
 
