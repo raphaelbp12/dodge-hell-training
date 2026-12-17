@@ -1,7 +1,17 @@
 import { describe, expect, test } from "vitest";
 import { ENCOUNTER_CONFIG } from "../config/encounter";
 import { bodyExtentsOf } from "./fx/decor/geometry";
-import { PLAYER_DRAWN_VERTICES_TILES } from "./presentation";
+import { PLAYER_DRAWN_VERTICES_TILES, playerDrawnVerticesOf } from "./presentation";
+
+describe("the player's drawn body per skin", () => {
+  const hitbox = ENCOUNTER_CONFIG.player.verticesTiles;
+  test("the Scout is drawn 1:1 with the hitbox", () => {
+    expect(playerDrawnVerticesOf("scout", hitbox)).toBe(hitbox);
+  });
+  test("the Paladin keeps its taller figure", () => {
+    expect(playerDrawnVerticesOf("paladin", hitbox)).toBe(PLAYER_DRAWN_VERTICES_TILES);
+  });
+});
 
 describe("the drawn player", () => {
   test("keeps its 0.556 x 0.778-tile figure while the hitbox is 60% of that height", () => {

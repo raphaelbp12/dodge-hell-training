@@ -307,6 +307,25 @@
   letter-spacing: 0.06em;
   color: var(--smoke);
 }
+.skins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.skins label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.skins small {
+  color: var(--smoke);
+}
+
 .slots {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

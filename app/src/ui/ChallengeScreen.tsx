@@ -16,6 +16,7 @@ import type { EncounterHandle } from "../game/phaser/encounter";
 import type { AttemptHistory, HistorySnapshot } from "../storage/attempts";
 import type { ChallengeBestStore } from "../storage/challenge";
 import type { ZoomPreference } from "../storage/zoom";
+import type { PlayerSkinId } from "../game/config/skins";
 import { RunPips } from "./challenge/ChallengeHud";
 import { challengeGoalOf, encounterName, playlistDifficultyLines } from "./challenge/goal";
 import { RunTrail } from "./challenge/RunTrail";
@@ -64,7 +65,9 @@ export function ChallengeScreen({
   sessionTools,
   onRunChange = noop,
   startButton,
+  skin,
 }: {
+  skin?: PlayerSkinId;
   zoomPreference: RefObject<number>;
   overlaysPreference: RefObject<boolean>;
   zoomStorage: ZoomPreference;
@@ -259,6 +262,7 @@ export function ChallengeScreen({
       zoomPreference={zoomPreference}
       overlaysPreference={overlaysPreference}
       zoomStorage={zoomStorage}
+      skin={skin}
       muted={muted}
       music={music}
       debugSettings={DEFAULT_DEBUG_SETTINGS}

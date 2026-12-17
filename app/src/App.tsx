@@ -9,6 +9,8 @@ import { ladderPhasesOf } from "./ui/phaseLadderModel";
 import { AttemptHistory, type HistorySnapshot } from "./storage/attempts";
 import styles from "./App.module.css";
 import { ZoomPreference } from "./storage/zoom";
+import { SkinPreference } from "./storage/skin";
+import type { PlayerSkinId } from "./game/config/skins";
 import { ChallengeBestStore } from "./storage/challenge";
 import { ChallengeScreen } from "./ui/ChallengeScreen";
 import { parseDrillFromLocation } from "./game/config/drill";
@@ -116,6 +118,14 @@ export default function App() {
     () => new ZoomPreference(() => window.localStorage),
   );
   const zoomPreference = useRef<number>(zoomStorage.get());
+  const [skinStorage] = useState(
+    () => new SkinPreference(() => window.localStorage),
+  );
+  const [skin, setSkin] = useState(() => skinStorage.get());
+  const chooseSkin = (next: PlayerSkinId) => {
+    skinStorage.set(next);
+    setSkin(next);
+  };
   const overlaysPreference = useRef(true);
   // A fight takes the whole window: no navbar, no page scroll.
   const inFight = launched || runEncounterId !== null;
@@ -208,6 +218,7 @@ export default function App() {
             <EncounterScreen
               key={replayKey}
               library={library}
+              skin={skin}
               onWatchReplay={watch}
               zoomPreference={zoomPreference}
               overlaysPreference={overlaysPreference}
@@ -247,6 +258,7 @@ export default function App() {
               historySnapshot={historySnapshot}
               onHistoryChange={onHistoryChange}
               bests={bests}
+              skin={skin}
               library={library}
               sessionTools={audioControls}
               startButton={startButton}
@@ -265,6 +277,8 @@ export default function App() {
               earnedMedals={medals.earned}
               rulesVersion={rulesVersion}
               startButton={startButton}
+              skin={skin}
+              onSkinChange={chooseSkin}
               onSelectEncounter={(id) => {
                 setSelectedEncounterId(id);
                 setDrill(null);

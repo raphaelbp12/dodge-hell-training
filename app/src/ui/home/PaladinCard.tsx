@@ -1,4 +1,9 @@
 import { PALADIN_DERIVED_STATS, PALADIN_STATS } from "../../game/config/stats";
+import {
+  PLAYER_SKIN_IDS,
+  PLAYER_SKINS,
+  type PlayerSkinId,
+} from "../../game/config/skins";
 import styles from "./Home.module.css";
 
 /** The Paladin's authored equipment, matching `PALADIN_EQUIPMENT_BONUSES`. */
@@ -9,7 +14,12 @@ const PALADIN_EQUIPMENT = [
   ["Ring", "Ring of Paramount Health"],
 ] as const;
 
-export function PaladinCard() {
+type Props = Readonly<{
+  skin: PlayerSkinId;
+  onSkinChange: (skin: PlayerSkinId) => void;
+}>;
+
+export function PaladinCard({ skin, onSkinChange }: Props) {
   const stats = [
     [PALADIN_STATS.healthHp, "HP"],
     [PALADIN_STATS.vitality, "VIT"],
@@ -37,6 +47,22 @@ export function PaladinCard() {
           </li>
         ))}
       </ul>
+      <fieldset className={styles.skins}>
+        <legend>Look</legend>
+        {PLAYER_SKIN_IDS.map((id) => (
+          <label key={id}>
+            <input
+              type="radio"
+              name="skin"
+              value={id}
+              checked={id === skin}
+              onChange={() => onSkinChange(id)}
+            />
+            {PLAYER_SKINS[id].label}
+            <small>{PLAYER_SKINS[id].description}</small>
+          </label>
+        ))}
+      </fieldset>
     </section>
   );
 }

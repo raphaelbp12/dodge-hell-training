@@ -1,5 +1,6 @@
 import type { CSSProperties, RefObject } from "react";
 import type { EncounterConfig } from "../../game/config/encounter";
+import type { PlayerSkinId } from "../../game/config/skins";
 import type { DrillSelection } from "../../game/models";
 import type { HistorySnapshot } from "../../storage/attempts";
 import type { EarnedMedal } from "../../storage/achievements";
@@ -29,6 +30,8 @@ type Props = Readonly<{
   onDrillChange: (drill: DrillSelection | null) => void;
   onPreviewPhase: (index: number | null) => void;
   onStart: () => void;
+  skin: PlayerSkinId;
+  onSkinChange: (skin: PlayerSkinId) => void;
 }>;
 
 /** The Training page: the arena stage with Start and the phases on it, the boss portals, then intel and records. */
@@ -98,7 +101,7 @@ export function HomeScreen(props: Props) {
         </div>
       </section>
       <div className={styles.lower}>
-        <PaladinCard />
+        <PaladinCard skin={props.skin} onSkinChange={props.onSkinChange} />
         <section
           className={`${styles.panel} ${styles.record}`}
           aria-labelledby="record-title"

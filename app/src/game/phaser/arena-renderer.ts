@@ -15,12 +15,9 @@ import { drawSurviveZone } from "./survive-zone-ring";
 import { drawVolleyWarnings } from "./volley-warning";
 import { volleyWarningsOf } from "../simulation/volley-warnings";
 import { hazardOutlinesOf } from "./terrain-art";
-import {
-  createAppearanceTextures,
-  destroyAppearanceTextures,
-  type AppearanceTextureKeys,
-} from "./projectile-textures";
-import { PLAYER_DRAWN_VERTICES_TILES, pixelsPerTile, presentation } from "./presentation";
+import { createAppearanceTextures, destroyAppearanceTextures, type AppearanceTextureKeys } from "./projectile-textures";
+import { DEFAULT_PLAYER_SKIN, type PlayerSkinId } from "../config/skins";
+import { pixelsPerTile, playerDrawnVerticesOf, presentation } from "./presentation";
 import { tilesToPixelPoints } from "./tile-pixels";
 import { Backdrop } from "./fx/backdrop";
 import { EntityDecor } from "./fx/entity-decor";
@@ -74,13 +71,15 @@ export class ArenaRenderer {
   private fallbackShardDraws = 0;
   private backdrop: Backdrop;
   private decor: EntityDecor;
+  private readonly skin: PlayerSkinId;
   private readonly zoneField = newParticleField();
   private readonly reducedMotion = prefersReducedMotion();
 
   // tsconfig sets erasableSyntaxOnly, so fields are assigned by hand.
-  constructor(scene: Phaser.Scene, getState: () => SimulationState) {
+  constructor(scene: Phaser.Scene, getState: () => SimulationState, skin: PlayerSkinId = DEFAULT_PLAYER_SKIN) {
     this.scene = scene;
     this.getState = getState;
+    this.skin = skin;
     this.ground = scene.add.graphics().setDepth(0);
     this.bodies = scene.add.graphics().setDepth(1);
     this.projectiles = scene.add.graphics().setDepth(2);
@@ -89,7 +88,7 @@ export class ArenaRenderer {
       projectileAppearances(getState().config),
     );
     this.backdrop = new Backdrop(scene, getState);
-    this.decor = new EntityDecor(scene, getState);
+    this.decor = new EntityDecor(scene, getState, skin);
   }
 
   get counters() {
@@ -420,7 +419,7 @@ export class ArenaRenderer {
     }
     draw(
       this.bodies,
-      PLAYER_DRAWN_VERTICES_TILES,
+      playerDrawnVerticesOf(this.skin, state.config.player.verticesTiles),
       player.positionTiles,
       presentation.player,
     );

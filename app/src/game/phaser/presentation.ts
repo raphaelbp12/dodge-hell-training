@@ -1,6 +1,7 @@
 import { loadOutline } from "../config/data";
 import { ENCOUNTER_CONFIG, scaleBody } from "../config/encounter";
 import { hexToNumber, palette } from "../config/palette";
+import type { PlayerSkinId } from "../config/skins";
 import type { Vector2 } from "../models";
 import { BOMB_EXPLOSION_FRAME_SECONDS } from "./appearance-pixels";
 
@@ -17,6 +18,14 @@ export const PLAYER_DRAWN_VERTICES_TILES = scaleBody(
   PLAYER_DRAWN_WIDTH_TILES,
   PLAYER_DRAWN_HEIGHT_TILES,
 );
+
+/** The player's drawn body for a skin (omitted means the Paladin): the Scout is drawn exactly at the hitbox, the Paladin keeps its taller figure. */
+export function playerDrawnVerticesOf(
+  skin: PlayerSkinId | undefined,
+  hitboxVerticesTiles: readonly Vector2[],
+): readonly Vector2[] {
+  return skin === "scout" ? hitboxVerticesTiles : PLAYER_DRAWN_VERTICES_TILES;
+}
 
 /** Wall-clock time per frame the replay scan may use; the rest of the frame is left to drawing. */
 export const REPLAY_SCAN_BUDGET_MILLISECONDS = 4;

@@ -70,6 +70,8 @@ interface TimeCounterView {
   zoom: number;
   cameraRotation: number;
   overlaysVisible?: boolean;
+  /** The player's drawn body for the chosen skin; omitted means the Paladin's. */
+  playerVerticesTiles?: readonly Vector2[];
 }
 
 const counters = new WeakMap<Phaser.Scene, TimeCounterText>();
@@ -79,10 +81,10 @@ export function attachTimeCounter(scene: Phaser.Scene, view: () => TimeCounterVi
   const counter = new TimeCounterText(scene);
   counters.set(scene, counter);
   const refresh = () => {
-    const { state, zoom, cameraRotation, overlaysVisible } = view();
+    const { state, zoom, cameraRotation, overlaysVisible, playerVerticesTiles } = view();
     const { x, y } = state.player.positionTiles;
     const anchor = { x: x * pixelsPerTile, y: y * pixelsPerTile };
-    counter.update(state.elapsedSeconds, anchor, PLAYER_DRAWN_VERTICES_TILES, zoom, cameraRotation, overlaysVisible);
+    counter.update(state.elapsedSeconds, anchor, playerVerticesTiles ?? PLAYER_DRAWN_VERTICES_TILES, zoom, cameraRotation, overlaysVisible);
   };
   scene.events.on(Phaser.Scenes.Events.POST_UPDATE, refresh);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.POST_UPDATE, refresh));

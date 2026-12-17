@@ -12,6 +12,7 @@ const ENTRIES: readonly ChangelogEntry[] = [
     date: "2026-12-17",
     label: "17 Dec 2026",
     items: [
+      "Choose your look on the Home page: the classic Paladin, or the new Scout, drawn exactly at your hitbox so every pixel of it can be hit. The Scout steps as it moves. Looks change nothing else.",
       "The Training page has a new look: bosses are dungeon portals, grouped as RotMG and Custom. Oryx 3's three fights are now the phases of one boss.",
       "The Killer Bee Queen is marked Unpolished: all her phases are there, but they still need tuning.",
       "Challenges are now seven fights: the Queen's Pond Barrage and Glaive Circle, Oryx 3's three phases, Patience and Kitsune Umi's Rage. Crystal Worm and Loom stay in Training. Best runs start again from zero, because the fights are different.",
