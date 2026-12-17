@@ -107,15 +107,16 @@ describe("existing encounter bounds", () => {
     // Kitsune Umi: its three archetypes and seventeen projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // The 2026-12-16 hitbox cut: Kitsune Umi's 15.5-tile cage ring joins the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
     // Umi's Procession and Finale: their twelve projectiles and two phases join the shared catalog, which raised every figure below; no other encounter's data or behaviour changed.
+    // Kitsune Umi's shots take the RealmEye wiki's speeds and ranges, which lowered every figure below; no other encounter's data or behaviour changed.
     // Leucoryx: the four Leucoryx archetypes and two projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed. Its three sweeping 136-portal row patterns (live cap 408) set leucoryx's own figures.
-    loom: [91970, 5334260],
-    miasma: [239144, 13870352],
-    patience: [557520, 32336160],
-    "killer-bee-queen": [25326, 1468908],
-    celestial: [160536, 9311088],
-    orrery: [198662, 11522396],
-    "kitsune-umi": [8868, 514344],
-    leucoryx: [2086054, 120991132],
+    loom: [89890, 5213620],
+    miasma: [233736, 13556688],
+    patience: [545040, 31612320],
+    "killer-bee-queen": [24078, 1396524],
+    celestial: [156792, 9093936],
+    orrery: [194086, 11256988],
+    "kitsune-umi": [8680, 503440],
+    leucoryx: [2039358, 118282764],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

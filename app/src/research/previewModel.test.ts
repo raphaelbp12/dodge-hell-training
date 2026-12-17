@@ -129,5 +129,5 @@ test("poseAtAge spins a spinning bullet from world angle 0 and leaves its path a
   const pose = poseAtAge(mine, { x: 1, y: 2 }, Math.PI / 2, 1)!;
   expect(pose.orientationRadians).toBeCloseTo(-Math.PI / 3, 9);
   expect(pose.positionTiles.x).toBeCloseTo(1, 9);
-  expect(pose.positionTiles.y).toBeCloseTo(2.375, 9);
+  expect(pose.positionTiles.y).toBeCloseTo(2.5, 9);
 });

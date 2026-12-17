@@ -38,10 +38,10 @@ test("a tint cycle takes its colours in turn and starts again; without one the s
 
 // The fan game's art is drawn turned from its heading, and the mine spins: what hits must be what is drawn.
 test.each([
-  "umi-foxfire-opening",
+  "umi-foxfire-slow",
   "umi-foxfire",
-  "umi-cage-9-5",
-  "umi-cage-10-5",
+  "umi-cage-9",
+  "umi-cage-10",
   "umi-cage-14-5",
   "umi-mine",
   "umi-fourway",
@@ -50,14 +50,15 @@ test.each([
   "umi-wall",
   "umi-rain-slow",
   "umi-rain-fast",
-  "umi-spiral",
+  "umi-spiral-five",
+  "umi-spiral-six",
   "umi-fence",
   "umi-explosion-slow",
   "umi-explosion-fast",
-  "umi-curse-steady",
+  "umi-explosion-rainbow",
   "umi-flame-12",
   "umi-flame-10",
-  "umi-flame-mine",
+  "umi-star-fast",
 ])("%s hits exactly where its pixels are drawn", (id) => {
   const umi = encounterConfigOf("kitsune-umi");
   const projectile = bulletOf(umi, id);

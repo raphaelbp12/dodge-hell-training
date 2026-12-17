@@ -16,6 +16,7 @@ What Orrery took from the reference is the kind of mechanic and the damage level
 | --- | --- | --- |
 | RealmEye page `https://www.realmeye.com/wiki/kitsune-umi`, read 2026-12-15 (page dated Exalt 5.2.0.0) | Per shot: damage, condition and its duration, speed, range, turn rate. Every shot ignores defence. | Timings, cadences, positions, how many shots per volley, how the zone works. |
 | Fan game "Umi Simulator", `https://gx.games/games/va7hsb/umi-simulator/`, mode Rage, decoded 2026-12-15 | Structure and timing of one mode: clock, zone, cage, rings, mines, movement. | The real game's values. Its numbers differ from the wiki in several places. |
+| Fan game "Umi Practice", `https://umipractice.pages.dev/`, by another author, who sent the code; the owner confirmed the permission on 2026-12-17 | All four danmaku phases, Remembrance included, with positions, cadences and the wiki's value for nearly every shot. Kitsune Umi takes its Rage ring, its cage radii and its Finale spiral's cadence from it. | Where its timings were measured: the code does not say. |
 | The owner's description of the cage, 2026-12-15 | Three rings and their directions. | Radii, cadence. |
 | Footage | Not studied. | This is the only source that can settle timings and positions. |
 
@@ -53,7 +54,7 @@ Engine: data only. A `turning` bullet whose turn rate is `speed / radius` (in ra
 
 Open points to settle from footage:
 
-- The wiki lists a turn rate of 45 degrees per second. At 4 tiles/s that is a circle of radius 5.1 tiles, which does not agree with its own ranges (radius 8, 9, 10 need 28.6, 25.5 and 22.9 degrees per second). One of the two is not what it seems.
+- The wiki lists a turn rate of 45 degrees per second. At 4 tiles/s that is a circle of radius 5.1 tiles, which does not agree with its own ranges (radius 8, 9, 10 need 28.6, 25.5 and 22.9 degrees per second). One of the two is not what it seems. **Update 2026-12-17:** Umi Practice reads the 45 degrees as the whole sweep over the shot's life, seen from where it left, which a quarter circle gives. It places the rings at 9, 10 and 11 tiles; the ranges alone fit 8, 9 and 10. Kitsune Umi uses Umi Practice's radii. The radius still needs footage.
 - Which ring carries the 70-damage shot.
 - The cadence of each start point.
 
@@ -167,7 +168,7 @@ Engine: data only. The random timing is a side effect of the engine, not a choic
 | Warning | A warning sign. Its length is not given. | Not recorded in this comparison. | A red spot on the floor for 1.5 s, growing more opaque, with a ring closing on it (`warningSeconds`, DC-V59-29). |
 | The burst | A double ring of spear shots, 50 damage, that slow to a stop after 6.3 and 3.4 tiles. A third, faster ring joins later. | From 30 s the bursts come with curse rings. | Two rings of eight, 50 damage, that do the opposite: they hang at 0.3 tiles/s for 0.8 s and then speed up, to 4.5 and 6 tiles. From 24 s eight `orrery-comet` (60 damage and `exposed` for 4 s) join each flare. |
 
-Engine: a shot that slows to a stop cannot be authored. The `accelerating` kind needs a final speed above zero, and whether it accepts a falling speed at all was not checked. The warning is data only on an attack with fixed origins and one fixed cooldown; a random origin (the fan game's mine field in Rage) could not be announced without storing the drawn position first.
+Engine: the `accelerating` kind accepts a falling speed but needs a final speed above zero, so Kitsune Umi's explosion shots end at 0.05 tiles/s instead of stopping. The warning is data only on an attack with fixed origins and one fixed cooldown; a random origin (the fan game's mine field in Rage) could not be announced without storing the drawn position first.
 
 ### Display
 

@@ -75,7 +75,7 @@ describe("appearanceOptions", () => {
       "umi-rain",
       "umi-rain-small",
       "umi-cage-small",
-      "umi-flame-mine",
+      "umi-star",
       "leucoryx-tank",
       "leucoryx-gun-bullet",
     ]);

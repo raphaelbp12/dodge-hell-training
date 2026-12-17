@@ -45,7 +45,7 @@ export type AuthoredAppearances = Readonly<{
 }>;
 
 const expectedAppearanceCount = 53;
-const expectedAppearanceTemplateCount = 29;
+const expectedAppearanceTemplateCount = 30;
 
 function positiveSafeInteger(value: unknown, path: string): number {
   const number = positiveNumber(value, path);
