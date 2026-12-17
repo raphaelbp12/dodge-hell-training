@@ -409,6 +409,8 @@ export type SpawnWaveSpec = Readonly<{
   patterns: readonly (readonly Vector2[])[];
   /** Live wave minions of `archetypeId` this spawner may own. */
   maxConcurrent: number;
+  /** How a wave picks its pattern: `random` (default) draws seeded; `cycle` takes pattern k % patterns.length without consuming the seed. */
+  patternSelection?: "random" | "cycle";
 }>;
 
 export type EnemyArchetype = Readonly<{

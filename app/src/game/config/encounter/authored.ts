@@ -169,6 +169,9 @@ export function archetypeFromAuthored(authored: AuthoredArchetype): EnemyArchety
                 everySeconds: wave.everySeconds,
                 patterns: wave.patterns,
                 maxConcurrent: wave.maxConcurrent,
+                ...(wave.patternSelection === undefined
+                  ? {}
+                  : { patternSelection: wave.patternSelection }),
               }),
             ),
           ),

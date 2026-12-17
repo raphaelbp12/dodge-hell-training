@@ -133,3 +133,46 @@ export function startGodMode(config: EncounterConfig, seed = 1, godMode = true) 
 export function advanceIdle(state: Parameters<typeof advanceSimulation>[0], stepSeconds: number, count = 1): void {
   for (let i = 0; i < count; i++) advanceSimulation(state, stepSeconds, IDLE_INPUT);
 }
+
+// Leucoryx counter values from docs/leucoryx-encounter.md v7, shared by its data, simulation and soak tests.
+
+/** Converts a raw source pixel to arena tiles: playable rectangle centre (1632, 1536), 64 px per tile. */
+export const leucoryxTiles = (rawX: number, rawY: number) => ({ x: (rawX - 1632) / 64, y: (rawY - 1536) / 64 });
+
+/** Sheet section 3: the 16 guns as raw pixel x, y and heading in degrees, in table order. */
+export const LEUCORYX_RAW_GUNS = [
+  [864, 832, 0],
+  [864, 704, 0],
+  [864, 576, 0],
+  [864, 448, 0],
+  [2400, 896, 180],
+  [2400, 768, 180],
+  [2400, 640, 180],
+  [2400, 512, 180],
+  [864, 2560, 0],
+  [864, 2432, 0],
+  [864, 2304, 0],
+  [864, 2176, 0],
+  [2400, 2624, 180],
+  [2400, 2496, 180],
+  [2400, 2368, 180],
+  [2400, 2240, 180],
+] as const;
+
+/** Sheet section 5: the three 25-bit tank templates, indexed i + 12 for i = -12..12. */
+export const LEUCORYX_TANK_TEMPLATES = [
+  "1 1 1 1 1 1 0 0 1 1 1 0 0 0 1 1 1 0 0 1 1 1 1 1 1",
+  "1 1 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 1 1",
+  "0 0 0 1 1 1 1 1 0 0 1 1 1 1 1 0 0 1 1 1 1 1 0 0 0",
+].map((row) => row.split(" ").map(Number));
+
+/** Sheet section 5: 17 portal columns x = -11.76 + 1.47i, two decimals as authored (`+ 0` turns -0 into 0). */
+export const LEUCORYX_PORTAL_COLUMNS = Array.from({ length: 17 }, (_, i) => Number((-11.76 + 1.47 * i).toFixed(2)) + 0);
+/** Sheet section 5: 24 portal rows y = -17.25 + 1.5k. */
+export const LEUCORYX_PORTAL_ROWS = Array.from({ length: 24 }, (_, k) => -17.25 + 1.5 * k);
+/** Sheet section 5: phase p takes the rows with k mod 3 = p, top row first and x ascending. */
+export const LEUCORYX_PORTAL_PATTERNS = [0, 1, 2].map((phase) =>
+  LEUCORYX_PORTAL_ROWS.filter((_, k) => k % 3 === phase).flatMap((y) =>
+    LEUCORYX_PORTAL_COLUMNS.map((x) => ({ x, y })),
+  ),
+);

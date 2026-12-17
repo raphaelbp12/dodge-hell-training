@@ -21,9 +21,9 @@ const shape = {
 } as const;
 
 describe("appearanceOptions", () => {
-  test("lists exactly the fifty-two catalog appearances in catalog order", () => {
+  test("lists exactly the fifty-four catalog appearances in catalog order", () => {
     const options = appearanceOptions();
-    expect(options).toHaveLength(52);
+    expect(options).toHaveLength(54);
     expect(options.map((option) => option.id)).toEqual([
       "red-stinger-small",
       "red-stinger-large",
@@ -77,6 +77,8 @@ describe("appearanceOptions", () => {
       "umi-cage-small",
       "umi-star",
       "umi-scythe",
+      "leucoryx-tank",
+      "leucoryx-gun-bullet",
     ]);
     for (const option of options) expect(option.spec.id).toBe(option.id);
   });
@@ -89,7 +91,7 @@ describe("appearanceOptions", () => {
       "blue-bomb",
       "miasma-yellow-aoe",
     ]);
-    expect(options.filter((option) => !option.isBomb)).toHaveLength(48);
+    expect(options.filter((option) => !option.isBomb)).toHaveLength(50);
   });
 });
 

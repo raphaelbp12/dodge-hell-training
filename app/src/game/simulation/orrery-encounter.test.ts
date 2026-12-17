@@ -56,6 +56,10 @@ const onlyAttacking = (archetypeId: string): EncounterConfig => ({
 
 type Fresh = { step: number; shard: ShardState };
 /** Runs `count` steps and returns each shard of `projectileId` with the step in which it first appeared. */
+const withoutSpawnWaves = (config: EncounterConfig): EncounterConfig => ({
+  ...config,
+  archetypes: Object.fromEntries(Object.entries(config.archetypes).map(([id, archetype]) => [id, { ...archetype, spawnWaves: undefined }])),
+});
 function newShards(state: Sim, count: number, projectileId: string, each?: (step: number) => void): Fresh[] {
   const seen = new Set(state.shards.map((s) => s.id));
   const found: Fresh[] = [];
@@ -73,7 +77,7 @@ function newShards(state: Sim, count: number, projectileId: string, each?: (step
 const steps = (fresh: Fresh[]) => [...new Set(fresh.map((f) => f.step))];
 
 test("the arena, the player, the rules version and the 28 enemies after the first step", () => {
-  expect(CONFIG.rulesVersion).toBe("orrery-paladin-v3");
+  expect(CONFIG.rulesVersion).toBe("orrery-paladin-v4");
   expect(CONFIG.arena.shape).toMatchObject({ kind: "circle", radiusTiles: 11.5 });
   const state = createSimulation(CONFIG, SEED);
   expect(state.player.positionTiles).toEqual({ x: 0, y: 5.5 });
@@ -227,7 +231,7 @@ describe("the rim posts", () => {
   test("a decision every 180 steps from step 360, a success fires five shots 30 steps later toward the centre, about one in ten", () => {
     // 18000 steps is 300 s: the goal (DC-V59-25) would end the run and the first phase's clock exit
     // (DC-V59-26) would remove the posts after 90 s, so both are removed here.
-    const quiet = onlyAttacking("orrery-rim-post");
+    const quiet = withoutSpawnWaves(onlyAttacking("orrery-rim-post"));
     const core = quiet.archetypes["orrery-core"];
     const state = start(SEED, true, {
       ...quiet,
@@ -398,5 +402,5 @@ test("no existing encounter's rules version changed", () => {
     "killer-bee-queen": undefined,
   });
   expect(encounterConfigOf("loom").rulesVersion).toBe("loom-paladin-v2");
-  expect(encounterConfigOf("celestial").rulesVersion).toBe("celestial-paladin-v3");
+  expect(encounterConfigOf("celestial").rulesVersion).toBe("celestial-paladin-v4");
 });

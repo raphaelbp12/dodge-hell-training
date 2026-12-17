@@ -146,7 +146,9 @@ export function createSimulation(
   // The opening enemy is schedule index 0, created through the same routine as
   // every later spawn, so there is no special-cased initial enemy (G18).
   const enemy = spawnEnemy(state);
-  if (enemy && startPhaseIndex !== undefined)
+  // spawnEnemy already entered the opening phase and resolved its spawns;
+  // re-entering it would spawn them twice (issue #177).
+  if (enemy && startPhaseIndex !== undefined && startPhaseIndex !== enemy.phaseIndex)
     enterDrillPhase(
       state,
       enemy,
