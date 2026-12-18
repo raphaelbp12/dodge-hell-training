@@ -17,6 +17,7 @@ import hashlib
 import json
 import re
 import sys
+from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
 ARCHIVE_ROOT = Path(__file__).resolve().parent.parent
@@ -51,6 +52,7 @@ REQUIRED_JSON_FILES = (
     "data/coverage.json",
     "conflicts.json",
     "transposition-gaps.json",
+    "unparsed.json",
 )
 
 COUNT_KEYS = (
@@ -68,9 +70,1256 @@ HEX64 = re.compile(r"^[0-9a-f]{64}$")
 REASON = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FORBIDDEN_TEXT = re.compile(r"://|[A-Za-z]:[\\/]|\\\\")
 
+COMBAT_OBJECT_CLASSES = {
+    "Character",
+    "GameObject",
+    "Projectile",
+    "Wall",
+    "Portal",
+    "Summon",
+    "ConnectedWall",
+    "CaveWall",
+    "SpiderWeb",
+    "Stalagmite",
+    "BloodRitualSwitcher",
+    None,
+}
+
+OBJECT_STAT_TAGS = {
+    "MaxHitPoints": "maxHitPoints",
+    "Defense": "defense",
+    "Size": "size",
+    "MinSize": "minSize",
+    "MaxSize": "maxSize",
+    "SizeStep": "sizeStep",
+    "ShadowSize": "shadowSize",
+    "Exp": "exp",
+    "BXP": "bxp",
+    "XpMult": "xpMult",
+    "RealmScore": "realmScore",
+    "Level": "level",
+    "Speed": "speed",
+    "Attack": "attack",
+    "Dexterity": "dexterity",
+    "HpRegen": "hpRegen",
+    "MpRegen": "mpRegen",
+    "MaxMagicPoints": "maxMagicPoints",
+    "SpawnProb": "spawnProb",
+    "PerRealmMax": "perRealmMax",
+    "AliveMax": "aliveMax",
+    "BloodProb": "bloodProb",
+    "AngleCorrection": "angleCorrection",
+    "Rotation": "rotation",
+    "HealthBar": "healthBar",
+    "DungeonDifficulty": "dungeonDifficulty",
+}
+
+OBJECT_NUMERIC_OR_STRUCTURAL = set(OBJECT_STAT_TAGS) | {
+    "Class",
+    "Group",
+    "DisplayId",
+    "DisplayID",
+    "Labels",
+    "Texture",
+    "AnimatedTexture",
+    "RandomTexture",
+    "AltTexture",
+    "RemoteTexture",
+    "Animation",
+    "Projectile",
+    "CustomHitbox",
+    "SpecialSpawn",
+    "Spawn",
+    "Presentation",
+    "Portrait",
+    "Top",
+    "Description",
+    "DungeonName",
+    "HelperDialog",
+    "ExtraTooltipData",
+    "SoulboundDust",
+    "LevelIncrease",
+    "KillStat",
+    "DeathSound",
+    "HitSound",
+    "Sound",
+    "Model",
+    "Effect",
+    "Equipment",
+    "SlotTypes",
+    "Activate",
+    "ArcaneStyle",
+    "GuildItemParam",
+    "Z",
+    "UnlockLevel",
+}
+
+PROJECTILE_NUMERIC_FIELDS = {
+    "Acceleration": "acceleration",
+    "AccelerationDelay": "accelerationDelay",
+    "SpeedClamp": "speedClamp",
+    "CircleTurnAngle": "circleTurnAngle",
+    "CircleTurnDelay": "circleTurnDelay",
+    "TurnRate": "turnRate",
+    "TurnRateDelay": "turnRateDelay",
+    "TurnStopTime": "turnStopTime",
+    "TurnClamp": "turnClamp",
+    "Amplitude": "amplitude",
+    "Frequency": "frequency",
+    "Magnitude": "magnitude",
+    "CollisionMult": "collisionMult",
+    "Laser": "laser",
+    "MinDamage": "minDamage",
+    "MaxDamage": "maxDamage",
+}
+
+PROJECTILE_FLAG_FIELDS = {
+    "PassesCover": "passesCover",
+    "ParticleTrail": "particleTrail",
+    "ProtectFromSink": "protectFromSink",
+    "Boomerang": "boomerang",
+    "Wavy": "wavy",
+    "Parametric": "parametric",
+}
+
+PROJECTILE_REQUIRED_NUMERIC = (
+    "damage",
+    "speed",
+    "lifetimeMs",
+    "size",
+    "turnRate",
+    "amplitude",
+    "frequency",
+    "angleCorrection",
+    "rotation",
+)
+
+
+def parse_scalar(text: str | None) -> object:
+    """Parse an XML scalar, preserving ints, floats, booleans and raw strings."""
+    if text is None:
+        return None
+    raw = text.strip()
+    if raw == "":
+        return ""
+    low = raw.lower()
+    if low in ("true", "false"):
+        return low == "true"
+    sign = 1
+    body = raw
+    if body.startswith("-"):
+        sign = -1
+        body = body[1:]
+    elif body.startswith("+"):
+        body = body[1:]
+    if re.fullmatch(r"0[xX][0-9a-fA-F]+", body):
+        return sign * int(body, 16)
+    if re.fullmatch(r"\d+", body):
+        return sign * int(body, 10)
+    if re.fullmatch(r"(?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?", body):
+        return sign * float(body)
+    return raw
+
 
 class ArchiveError(Exception):
     """A deterministic, user-readable archive error."""
+
+
+class CsParseError(Exception):
+    """Raised when a C# fragment cannot be parsed deterministically."""
+
+
+class _NoValue:
+    pass
+
+
+NO_VALUE = _NoValue()
+
+
+@dataclass
+class CsToken:
+    kind: str
+    text: str
+    value: object
+    line: int
+    start: int
+    end: int
+
+
+@dataclass
+class Ast:
+    kind: str
+    value: object = None
+    children: list = field(default_factory=list)
+    line: int = 0
+    start: int = 0
+    end: int = 0
+
+
+CS_MULTI_SYMBOLS = (
+    "=>", "==", "!=", "<=", ">=", "&&", "||", "??", "?.", "??=",
+    "++", "--", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<", ">>",
+    "::",
+)
+CS_KEYWORDS = {
+    "if", "else", "for", "foreach", "while", "do", "switch", "case",
+    "default", "break", "continue", "return", "using", "namespace", "class",
+    "interface", "struct", "enum", "record", "new", "null", "true", "false",
+    "this", "base", "public", "private", "protected", "internal", "static",
+    "readonly", "const", "void", "var", "ref", "out", "params", "in",
+}
+
+
+def _decode_cs_string(raw: str, verbatim: bool) -> str:
+    if verbatim:
+        return raw.replace('""', '"')
+    out: list[str] = []
+    i = 0
+    while i < len(raw):
+        ch = raw[i]
+        if ch != "\\":
+            out.append(ch)
+            i += 1
+            continue
+        i += 1
+        if i >= len(raw):
+            break
+        esc = raw[i]
+        i += 1
+        mapping = {
+            "n": "\n", "t": "\t", "r": "\r", "0": "\0", "\\": "\\",
+            '"': '"', "'": "'", "a": "\a", "b": "\b", "f": "\f", "v": "\v",
+        }
+        if esc in mapping:
+            out.append(mapping[esc])
+        elif esc == "u" and i + 4 <= len(raw):
+            try:
+                out.append(chr(int(raw[i:i + 4], 16)))
+                i += 4
+            except ValueError:
+                out.append("\\u")
+        elif esc == "x":
+            j = i
+            while j < len(raw) and j < i + 4 and raw[j] in "0123456789abcdefABCDEF":
+                j += 1
+            if j > i:
+                try:
+                    out.append(chr(int(raw[i:j], 16)))
+                except ValueError:
+                    out.append(raw[i:j])
+                i = j
+            else:
+                out.append("\\x")
+        else:
+            out.append(esc)
+    return "".join(out)
+
+
+def _parse_cs_number(raw: str) -> object:
+    text = raw.replace("_", "")
+    suffix = ""
+    while text and text[-1] in "fFdDmMuUlL":
+        suffix = text[-1].lower() + suffix
+        text = text[:-1]
+    low = text.lower()
+    if low.startswith("0x"):
+        return int(text, 16)
+    if "." in text or "e" in low or "f" in suffix or "d" in suffix or "m" in suffix:
+        return float(text)
+    return int(text, 10)
+
+
+def tokenize_csharp(source: str) -> list[CsToken]:
+    tokens: list[CsToken] = []
+    i = 0
+    n = len(source)
+    line = 1
+    at_line_start = True
+    while i < n:
+        ch = source[i]
+        if ch in " \t\r\f\v":
+            i += 1
+            continue
+        if ch == "\n":
+            line += 1
+            i += 1
+            at_line_start = True
+            continue
+        if ch == "#" and at_line_start:
+            while i < n and source[i] != "\n":
+                i += 1
+            continue
+        at_line_start = False
+        if ch == "/" and i + 1 < n and source[i + 1] == "/":
+            while i < n and source[i] != "\n":
+                i += 1
+            continue
+        if ch == "/" and i + 1 < n and source[i + 1] == "*":
+            i += 2
+            while i + 1 < n and not (source[i] == "*" and source[i + 1] == "/"):
+                if source[i] == "\n":
+                    line += 1
+                i += 1
+            i = min(n, i + 2)
+            continue
+        start = i
+        start_line = line
+        # Verbatim or interpolated string prefixes.
+        verbatim = False
+        string_prefix = ""
+        if ch in "$@":
+            j = i
+            prefix_chars = ""
+            while j < n and source[j] in "$@":
+                prefix_chars += source[j]
+                j += 1
+            if j < n and source[j] == '"' and len(prefix_chars) <= 2:
+                string_prefix = prefix_chars
+                verbatim = "@" in prefix_chars
+                i = j
+                ch = '"'
+            else:
+                string_prefix = ""
+        if ch == '"':
+            i += 1
+            if verbatim:
+                raw_chars: list[str] = []
+                while i < n:
+                    if source[i] == '"':
+                        if i + 1 < n and source[i + 1] == '"':
+                            raw_chars.append('""')
+                            i += 2
+                            continue
+                        i += 1
+                        break
+                    if source[i] == "\n":
+                        line += 1
+                    raw_chars.append(source[i])
+                    i += 1
+                raw = "".join(raw_chars)
+                text = source[start:i]
+                tokens.append(CsToken("STRING", text, _decode_cs_string(raw, True),
+                                      start_line, start, i))
+            else:
+                raw_chars = []
+                while i < n:
+                    c = source[i]
+                    if c == "\\" and i + 1 < n:
+                        raw_chars.append(c)
+                        raw_chars.append(source[i + 1])
+                        i += 2
+                        continue
+                    if c == '"':
+                        i += 1
+                        break
+                    if c == "\n":
+                        line += 1
+                    raw_chars.append(c)
+                    i += 1
+                raw = "".join(raw_chars)
+                text = source[start:i]
+                tokens.append(CsToken("STRING", text, _decode_cs_string(raw, False),
+                                      start_line, start, i))
+            continue
+        if ch == "'":
+            i += 1
+            raw_chars = []
+            while i < n:
+                c = source[i]
+                if c == "\\" and i + 1 < n:
+                    raw_chars.append(c)
+                    raw_chars.append(source[i + 1])
+                    i += 2
+                    continue
+                if c == "'":
+                    i += 1
+                    break
+                raw_chars.append(c)
+                i += 1
+            value = _decode_cs_string("".join(raw_chars), False)
+            tokens.append(CsToken("CHAR", source[start:i], value, start_line, start, i))
+            continue
+        if ch.isdigit() or (ch == "." and i + 1 < n and source[i + 1].isdigit()):
+            j = i
+            if source[j:j + 2].lower() == "0x":
+                j += 2
+                while j < n and source[j] in "0123456789abcdefABCDEF_":
+                    j += 1
+                while j < n and source[j] in "uUlL":
+                    j += 1
+            else:
+                while j < n and (source[j].isdigit() or source[j] == "_"):
+                    j += 1
+                if j < n and source[j] == ".":
+                    j += 1
+                    while j < n and (source[j].isdigit() or source[j] == "_"):
+                        j += 1
+                if j < n and source[j] in "eE":
+                    k = j + 1
+                    if k < n and source[k] in "+-":
+                        k += 1
+                    if k < n and source[k].isdigit():
+                        j = k
+                        while j < n and source[j].isdigit():
+                            j += 1
+                while j < n and source[j] in "fFdDmMuUlL":
+                    j += 1
+            text = source[start:j]
+            try:
+                value = _parse_cs_number(text)
+            except ValueError:
+                value = 0
+            tokens.append(CsToken("NUMBER", text, value, start_line, start, j))
+            i = j
+            continue
+        if ch.isalpha() or ch == "_" or (ch == "@" and i + 1 < n and
+                                         (source[i + 1].isalpha() or source[i + 1] == "_")):
+            j = i + 1
+            while j < n and (source[j].isalnum() or source[j] == "_"):
+                j += 1
+            text = source[start:j]
+            ident = text[1:] if text.startswith("@") else text
+            tokens.append(CsToken("IDENT", ident, ident, start_line, start, j))
+            i = j
+            continue
+        matched = None
+        for symbol in CS_MULTI_SYMBOLS:
+            if source.startswith(symbol, i):
+                matched = symbol
+                break
+        if matched is not None:
+            tokens.append(CsToken("SYMBOL", matched, matched, start_line, start,
+                                  i + len(matched)))
+            i += len(matched)
+            continue
+        tokens.append(CsToken("SYMBOL", ch, ch, start_line, start, i + 1))
+        i += 1
+    return tokens
+
+
+def _matching(tokens: list[CsToken], open_index: int) -> int:
+    pairs = {"(": ")", "{": "}", "[": "]"}
+    opener = tokens[open_index].text
+    closer = pairs[opener]
+    depth = 0
+    for index in range(open_index, len(tokens)):
+        text = tokens[index].text
+        if text == opener:
+            depth += 1
+        elif text == closer:
+            depth -= 1
+            if depth == 0:
+                return index
+    raise CsParseError(f"unbalanced {opener!r} starting at line {tokens[open_index].line}")
+
+
+def _split_top_level(tokens: list[CsToken], separator: str = ",") -> list[list[CsToken]]:
+    parts: list[list[CsToken]] = []
+    current: list[CsToken] = []
+    depth = 0
+    for token in tokens:
+        text = token.text
+        if text in ("(", "{", "["):
+            depth += 1
+        elif text in (")", "}", "]"):
+            depth -= 1
+        if text == separator and depth == 0:
+            parts.append(current)
+            current = []
+            continue
+        current.append(token)
+    if current or parts:
+        parts.append(current)
+    return parts
+
+
+class ExprParser:
+    def __init__(self, tokens: list[CsToken]):
+        self.tokens = tokens
+        self.pos = 0
+
+    def peek(self, offset: int = 0) -> CsToken | None:
+        idx = self.pos + offset
+        if 0 <= idx < len(self.tokens):
+            return self.tokens[idx]
+        return None
+
+    def take(self) -> CsToken:
+        token = self.peek()
+        if token is None:
+            raise CsParseError("unexpected end of expression")
+        self.pos += 1
+        return token
+
+    def expect(self, text: str) -> CsToken:
+        token = self.take()
+        if token.text != text:
+            raise CsParseError(f"expected {text!r}, got {token.text!r}")
+        return token
+
+    def parse(self) -> Ast:
+        node = self.parse_conditional()
+        if self.pos != len(self.tokens):
+            token = self.tokens[self.pos]
+            raise CsParseError(f"unexpected token {token.text!r} at line {token.line}")
+        return node
+
+    def _make(self, kind: str, value: object, children: list, start_tok: CsToken,
+              end_tok: CsToken) -> Ast:
+        return Ast(kind, value, children, start_tok.line, start_tok.start, end_tok.end)
+
+    def parse_conditional(self) -> Ast:
+        tok = self.peek()
+        nxt = self.peek(1)
+        if tok is not None and tok.kind == "IDENT" and nxt is not None and nxt.text == "=>":
+            self.take()
+            self.take()
+            if self.peek() is not None and self.peek().text == "{":
+                open_idx = self.pos
+                close_idx = _matching(self.tokens, open_idx)
+                self.pos = close_idx + 1
+                return Ast("lambda", [tok.text], [], tok.line, tok.start,
+                           self.tokens[close_idx].end)
+            body = self.parse_conditional()
+            return Ast("lambda", [tok.text], [body], tok.line, tok.start, _ast_end(body).end)
+        if tok is not None and tok.text == "(":
+            close_idx = None
+            depth = 0
+            for idx in range(self.pos, len(self.tokens)):
+                t = self.tokens[idx].text
+                if t == "(":
+                    depth += 1
+                elif t == ")":
+                    depth -= 1
+                    if depth == 0:
+                        close_idx = idx
+                        break
+            if (close_idx is not None and close_idx + 1 < len(self.tokens)
+                    and self.tokens[close_idx + 1].text == "=>"):
+                param_tokens = self.tokens[self.pos + 1:close_idx]
+                params: list[str] = []
+                for part in _split_top_level(param_tokens, ","):
+                    idents = [t.text for t in part if t.kind == "IDENT"]
+                    if idents:
+                        params.append(idents[-1])
+                self.pos = close_idx + 2
+                if self.peek() is not None and self.peek().text == "{":
+                    open_idx = self.pos
+                    body_close = _matching(self.tokens, open_idx)
+                    self.pos = body_close + 1
+                    return Ast("lambda", params, [], tok.line, tok.start,
+                               self.tokens[body_close].end)
+                body = self.parse_conditional()
+                return Ast("lambda", params, [body], tok.line, tok.start,
+                           _ast_end(body).end)
+        cond = self.parse_coalesce()
+        tok = self.peek()
+        if tok is not None and tok.text == "?":
+            self.take()
+            a = self.parse_conditional()
+            self.expect(":")
+            b = self.parse_conditional()
+            start_tok = _ast_start(cond)
+            return Ast("cond", None, [cond, a, b], start_tok.line,
+                       start_tok.start, _ast_end(b).end)
+        return cond
+
+    def _bin(self, ops: tuple[str, ...], next_fn):
+        left = next_fn()
+        while True:
+            tok = self.peek()
+            if tok is None or tok.text not in ops:
+                break
+            op = self.take()
+            right = next_fn()
+            start_tok = _ast_start(left)
+            left = Ast("bin", op.text, [left, right], start_tok.line,
+                       start_tok.start, _ast_end(right).end)
+        return left
+
+    def parse_coalesce(self) -> Ast:
+        return self._bin(("??",), self.parse_logical_or)
+
+    def parse_logical_or(self) -> Ast:
+        return self._bin(("||",), self.parse_logical_and)
+
+    def parse_logical_and(self) -> Ast:
+        return self._bin(("&&",), self.parse_equality)
+
+    def parse_equality(self) -> Ast:
+        return self._bin(("==", "!="), self.parse_relational)
+
+    def parse_relational(self) -> Ast:
+        return self._bin(("<", ">", "<=", ">=", "as", "is"), self.parse_additive)
+
+    def parse_additive(self) -> Ast:
+        return self._bin(("+", "-"), self.parse_multiplicative)
+
+    def parse_multiplicative(self) -> Ast:
+        return self._bin(("*", "/", "%"), self.parse_unary)
+
+    def parse_unary(self) -> Ast:
+        tok = self.peek()
+        if tok is not None and tok.text in ("-", "+", "!", "~", "++", "--"):
+            op = self.take()
+            operand = self.parse_unary()
+            return Ast("unary", op.text, [operand], op.line, op.start, _ast_end(operand).end)
+        return self.parse_postfix()
+
+    def parse_postfix(self) -> Ast:
+        node = self.parse_primary()
+        while True:
+            tok = self.peek()
+            if tok is None:
+                break
+            if tok.text in (".", "?."):
+                sep = self.take()
+                name_tok = self.take()
+                if name_tok.kind != "IDENT":
+                    raise CsParseError(f"expected member name, got {name_tok.text!r}")
+                start_tok = _ast_start(node)
+                node = Ast("member", name_tok.text, [node], start_tok.line,
+                           start_tok.start, name_tok.end)
+                continue
+            if tok.text == "(":
+                self.take()
+                args = self.parse_args(")")
+                close = self.tokens[self.pos - 1]
+                start_tok = _ast_start(node)
+                node = Ast("call", None, [node, Ast("args", args, [],
+                                                     start_tok.line, tok.start, close.end)],
+                           start_tok.line, start_tok.start, close.end)
+                continue
+            if tok.text == "[":
+                self.take()
+                idx = self.parse_conditional()
+                close = self.expect("]")
+                start_tok = _ast_start(node)
+                node = Ast("index", None, [node, idx], start_tok.line,
+                           start_tok.start, close.end)
+                continue
+            if tok.text in ("++", "--"):
+                op = self.take()
+                start_tok = _ast_start(node)
+                node = Ast("postfix", op.text, [node], start_tok.line,
+                           start_tok.start, op.end)
+                continue
+            break
+        return node
+
+    def parse_args(self, closer: str) -> list[tuple[str | None, Ast]]:
+        args: list[tuple[str | None, Ast]] = []
+        if self.peek() is not None and self.peek().text == closer:
+            self.take()
+            return args
+        while True:
+            name = None
+            tok = self.peek()
+            nxt = self.peek(1)
+            if tok is not None and tok.kind == "IDENT" and nxt is not None and nxt.text == ":":
+                name = tok.text
+                self.take()
+                self.take()
+            expr = self.parse_conditional()
+            args.append((name, expr))
+            tok = self.peek()
+            if tok is None:
+                raise CsParseError(f"expected {closer!r}")
+            if tok.text == ",":
+                self.take()
+                continue
+            if tok.text == closer:
+                self.take()
+                break
+            raise CsParseError(f"expected comma or {closer!r}, got {tok.text!r}")
+        return args
+
+    def parse_primary(self) -> Ast:
+        tok = self.peek()
+        if tok is None:
+            raise CsParseError("unexpected end of expression")
+        if tok.kind in ("NUMBER", "STRING", "CHAR"):
+            self.take()
+            return Ast("lit", tok.value, [], tok.line, tok.start, tok.end)
+        if tok.kind == "IDENT":
+            if tok.text in ("true", "false"):
+                self.take()
+                return Ast("lit", tok.text == "true", [], tok.line, tok.start, tok.end)
+            if tok.text == "null":
+                self.take()
+                return Ast("lit", None, [], tok.line, tok.start, tok.end)
+            if tok.text == "new":
+                return self.parse_new()
+            if tok.text in ("ref", "out", "in"):
+                self.take()
+                return self.parse_unary()
+            self.take()
+            return Ast("name", tok.text, [], tok.line, tok.start, tok.end)
+        if tok.text == "(":
+            close_idx = None
+            depth = 0
+            for idx in range(self.pos, len(self.tokens)):
+                t = self.tokens[idx].text
+                if t == "(":
+                    depth += 1
+                elif t == ")":
+                    depth -= 1
+                    if depth == 0:
+                        close_idx = idx
+                        break
+            if close_idx is not None and close_idx + 1 < len(self.tokens):
+                inner = self.tokens[self.pos + 1:close_idx]
+                nxt = self.tokens[close_idx + 1]
+                type_ok = bool(inner) and all(
+                    t.kind == "IDENT" or t.text in (".", "[", "]", "?", "*", ",")
+                    for t in inner
+                )
+                operand_start = (
+                    nxt.kind in ("IDENT", "NUMBER", "STRING", "CHAR")
+                    or nxt.text in ("(", "new", "-", "+", "!", "~")
+                )
+                if type_ok and operand_start and nxt.text not in (".", "?.", "=>"):
+                    type_text = "".join(t.text for t in inner)
+                    self.pos = close_idx + 1
+                    operand = self.parse_unary()
+                    return Ast("cast", type_text, [operand], tok.line, tok.start,
+                               _ast_end(operand).end)
+            self.take()
+            saved = self.pos
+            try:
+                inner_expr = self.parse_conditional()
+                self.expect(")")
+                return inner_expr
+            except CsParseError:
+                self.pos = saved
+                # Cast such as (int)x or (float)(a + b).
+                type_tokens: list[CsToken] = []
+                while self.peek() is not None and self.peek().text != ")":
+                    type_tokens.append(self.take())
+                if not type_tokens or self.peek() is None:
+                    raise
+                self.expect(")")
+                operand = self.parse_unary()
+                type_text = "".join(t.text for t in type_tokens)
+                start_tok = type_tokens[0]
+                return Ast("cast", type_text, [operand], start_tok.line,
+                           tok.start, _ast_end(operand).end)
+        if tok.text == "{":
+            self.take()
+            values: list[tuple[str | None, Ast]] = []
+            if self.peek() is not None and self.peek().text == "}":
+                self.take()
+                return Ast("array", [], [], tok.line, tok.start, self.tokens[self.pos - 1].end)
+            while True:
+                name = None
+                nt = self.peek()
+                nxt = self.peek(1)
+                if nt is not None and nt.kind == "IDENT" and nxt is not None and nxt.text == "=":
+                    name = nt.text
+                    self.take()
+                    self.take()
+                expr = self.parse_conditional()
+                values.append((name, expr))
+                cur = self.peek()
+                if cur is not None and cur.text == ",":
+                    self.take()
+                    if self.peek() is not None and self.peek().text == "}":
+                        pass
+                    else:
+                        continue
+                if self.peek() is not None and self.peek().text == "}":
+                    self.take()
+                    break
+                raise CsParseError("expected , or } in initializer")
+            return Ast("array", values, [], tok.line, tok.start,
+                       self.tokens[self.pos - 1].end)
+        if tok.text == "[":
+            self.take()
+            items = []
+            if self.peek() is not None and self.peek().text == "]":
+                self.take()
+                return Ast("array", [], [], tok.line, tok.start, self.tokens[self.pos - 1].end)
+            while True:
+                items.append((None, self.parse_conditional()))
+                cur = self.peek()
+                if cur is not None and cur.text == ",":
+                    self.take()
+                    continue
+                self.expect("]")
+                break
+            return Ast("array", items, [], tok.line, tok.start,
+                       self.tokens[self.pos - 1].end)
+        if tok.text in ("+", "-", "!", "~"):
+            self.take()
+            operand = self.parse_unary()
+            return Ast("unary", tok.text, [operand], tok.line, tok.start, _ast_end(operand).end)
+        raise CsParseError(f"unexpected token {tok.text!r} at line {tok.line}")
+
+    def parse_new(self) -> Ast:
+        new_tok = self.expect("new")
+        type_tokens: list[CsToken] = []
+        angle_depth = 0
+        while True:
+            tok = self.peek()
+            if tok is None:
+                raise CsParseError("unterminated new expression")
+            if tok.text == "(" or tok.text == "{" or tok.text == ")":
+                if angle_depth == 0:
+                    break
+            if tok.text == "[":
+                # Array suffix [], with optional rank/size inside brackets.
+                depth = 0
+                while self.peek() is not None:
+                    t = self.take()
+                    type_tokens.append(t)
+                    if t.text == "[":
+                        depth += 1
+                    elif t.text == "]":
+                        depth -= 1
+                        if depth == 0:
+                            break
+                continue
+            if tok.text == "<":
+                angle_depth += 1
+            elif tok.text == ">":
+                angle_depth -= 1
+            if not (tok.kind == "IDENT" or tok.text in (".", "?", "::")):
+                if angle_depth == 0:
+                    break
+            type_tokens.append(self.take())
+        if not type_tokens:
+            raise CsParseError("new expression without type")
+        type_text = "".join(t.text for t in type_tokens)
+        args: list[tuple[str | None, Ast]] = []
+        init: list[tuple[str | None, Ast]] | None = None
+        if self.peek() is not None and self.peek().text == "(":
+            self.take()
+            args = self.parse_args(")")
+        tok = self.peek()
+        if tok is not None and tok.text == "{":
+            self.take()
+            init = []
+            if self.peek() is not None and self.peek().text == "}":
+                self.take()
+            else:
+                while True:
+                    name = None
+                    nt = self.peek()
+                    nxt = self.peek(1)
+                    if nt is not None and nt.kind == "IDENT" and nxt is not None and nxt.text == "=":
+                        name = nt.text
+                        self.take()
+                        self.take()
+                    expr = self.parse_conditional()
+                    init.append((name, expr))
+                    cur = self.peek()
+                    if cur is not None and cur.text == ",":
+                        self.take()
+                        if self.peek() is not None and self.peek().text == "}":
+                            self.take()
+                            break
+                        continue
+                    if cur is not None and cur.text == "}":
+                        self.take()
+                        break
+                    raise CsParseError("expected , or } in object initializer")
+        end_tok = self.tokens[self.pos - 1]
+        node = Ast("new", type_text, [],
+                   new_tok.line, new_tok.start, end_tok.end)
+        node.children = [
+            Ast("args", args, [], new_tok.line, new_tok.start, end_tok.end),
+            Ast("init", init, [], new_tok.line, new_tok.start, end_tok.end),
+        ]
+        return node
+
+
+def _ast_start(node: Ast) -> CsToken:
+    # Synthesize a token-like object using the AST span.
+    return CsToken("SYN", "", None, node.line, node.start, node.start)
+
+
+def _ast_end(node: Ast) -> CsToken:
+    return CsToken("SYN", "", None, node.line, node.end, node.end)
+
+
+def _dotted_name(node: Ast) -> str | None:
+    if node.kind == "name" and isinstance(node.value, str):
+        return node.value
+    if node.kind == "member" and isinstance(node.value, str) and node.children:
+        base = _dotted_name(node.children[0])
+        if base is not None:
+            return f"{base}.{node.value}"
+    return None
+
+
+def parse_ast(tokens: list[CsToken]) -> Ast:
+    if not tokens:
+        raise CsParseError("empty expression")
+    return ExprParser(tokens).parse()
+
+
+def _split_param_list(tokens: list[CsToken], source: str) -> list[dict[str, object]]:
+    if not tokens:
+        return []
+    params: list[dict[str, object]] = []
+    for part in _split_top_level(tokens, ","):
+        if not part:
+            continue
+        default_eq = None
+        depth = 0
+        for idx, tok in enumerate(part):
+            if tok.text in ("(", "{", "["):
+                depth += 1
+            elif tok.text in (")", "}", "]"):
+                depth -= 1
+            elif tok.text == "=" and depth == 0:
+                default_eq = idx
+                break
+        head = part if default_eq is None else part[:default_eq]
+        default_text = None
+        if default_eq is not None and default_eq + 1 < len(part):
+            default_text = source[part[default_eq + 1].start:part[-1].end].strip()
+        name_idx = None
+        for idx in range(len(head) - 1, -1, -1):
+            if head[idx].kind == "IDENT":
+                name_idx = idx
+                break
+        if name_idx is None:
+            continue
+        name = str(head[name_idx].value)
+        type_text = "".join(t.text for t in head[:name_idx])
+        is_params = any(t.text == "params" for t in head[:name_idx])
+        entry: dict[str, object] = {
+            "name": name,
+            "type": type_text,
+        }
+        if is_params:
+            entry["params"] = True
+        if default_text is not None:
+            entry["default"] = default_text
+        params.append(entry)
+    return params
+
+
+def _method_body(tokens: list[CsToken], source: str) -> tuple[str, Ast | None, str]:
+    """Classify a method body after the parameter list."""
+    if not tokens:
+        return "abstract", None, ""
+    if tokens[0].text == "=>":
+        semi = None
+        depth = 0
+        for idx in range(1, len(tokens)):
+            t = tokens[idx].text
+            if t in ("(", "{", "["):
+                depth += 1
+            elif t in (")", "}", "]"):
+                depth -= 1
+            elif t == ";" and depth == 0:
+                semi = idx
+                break
+        if semi is None:
+            raise CsParseError("unterminated expression-bodied member")
+        body_tokens = tokens[1:semi]
+        ast = parse_ast(body_tokens)
+        snippet = source[tokens[0].start:tokens[semi].end]
+        return "expression", ast, snippet
+    if tokens[0].text == "{":
+        try:
+            close = _matching(tokens, 0)
+        except CsParseError:
+            close = len(tokens) - 1
+        inner = tokens[1:close]
+        snippet = source[tokens[0].start:tokens[close].end]
+        # Simple block: return <expr>;
+        if (len(inner) >= 3 and inner[0].text == "return"
+                and inner[-1].text == ";" and
+                sum(1 for t in inner if t.text == "return") == 1):
+            # Ensure the semicolon is at top level and is the final token.
+            depth = 0
+            top_semis = 0
+            for t in inner[:-1]:
+                if t.text in ("(", "{", "["):
+                    depth += 1
+                elif t.text in (")", "}", "]"):
+                    depth -= 1
+                elif t.text == ";" and depth == 0:
+                    top_semis += 1
+            if top_semis == 0:
+                try:
+                    ast = parse_ast(inner[1:-1])
+                    return "return", ast, snippet
+                except CsParseError:
+                    return "unparsed", None, snippet
+        return "imperative", None, snippet
+    if tokens[0].text == ";":
+        return "abstract", None, ""
+    return "unparsed", None, ""
+
+
+def _scan_members(tokens: list[CsToken], start: int, end: int,
+                  source: str, class_name: str | None = None) -> tuple[list[dict[str, object]], list[dict[str, object]], list[dict[str, object]]]:
+    """Scan class body tokens for constructors/methods and constants."""
+    constructors: list[dict[str, object]] = []
+    methods: list[dict[str, object]] = []
+    constants: list[dict[str, object]] = []
+    i = start
+    while i < end:
+        tok = tokens[i]
+        # Constant declarations (const or static readonly).
+        if tok.kind == "IDENT" and tok.text in ("const", "readonly"):
+            if tok.text == "readonly":
+                prev = tokens[i - 1].text if i > 0 else ""
+                if prev != "static":
+                    i += 1
+                    continue
+            # Find '=' then declaration list up to ';' at top level.
+            j = i + 1
+            eq_idx = None
+            depth = 0
+            while j < end:
+                t = tokens[j].text
+                if t in ("(", "{", "["):
+                    depth += 1
+                elif t in (")", "}", "]"):
+                    depth -= 1
+                elif t == "=" and depth == 0:
+                    eq_idx = j
+                    break
+                elif t == ";" and depth == 0:
+                    break
+                j += 1
+            if eq_idx is None:
+                i = j + 1
+                continue
+            semi = eq_idx
+            depth = 0
+            while semi < end:
+                t = tokens[semi].text
+                if t in ("(", "{", "["):
+                    depth += 1
+                elif t in (")", "}", "]"):
+                    depth -= 1
+                elif t == ";" and depth == 0:
+                    break
+                semi += 1
+            decl_tokens = tokens[i + 1:semi]
+            for part in _split_top_level(decl_tokens, ","):
+                if not part:
+                    continue
+                eq = None
+                depth = 0
+                for idx, t in enumerate(part):
+                    if t.text in ("(", "{", "["):
+                        depth += 1
+                    elif t.text in (")", "}", "]"):
+                        depth -= 1
+                    elif t.text == "=" and depth == 0:
+                        eq = idx
+                        break
+                if eq is None or eq == 0:
+                    continue
+                name_tok = part[eq - 1]
+                if name_tok.kind != "IDENT":
+                    continue
+                expr_tokens = part[eq + 1:]
+                try:
+                    expr = parse_ast(expr_tokens)
+                except CsParseError:
+                    expr = None
+                constants.append({
+                    "name": name_tok.text,
+                    "ast": expr,
+                    "line": name_tok.line,
+                    "snippet": source[part[0].start:part[-1].end],
+                })
+            i = semi + 1
+            continue
+        # Methods/constructors: scan a possible parameter list after an IDENT.
+        if tok.kind == "IDENT" and tok.text not in CS_KEYWORDS and i + 1 < end and tokens[i + 1].text == "(":
+            name_tok = tok
+            open_idx = i + 1
+            try:
+                close_idx = _matching(tokens, open_idx)
+            except CsParseError:
+                i += 1
+                continue
+            if close_idx >= end:
+                i += 1
+                continue
+            after = close_idx + 1
+            if after < end and tokens[after].text == ":":
+                j = after + 1
+                depth = 0
+                while j < end:
+                    t = tokens[j].text
+                    if t in ("(", "[", "{"):
+                        if t == "{" and depth == 0:
+                            break
+                        depth += 1
+                    elif t in (")", "]", "}"):
+                        depth -= 1
+                    elif t in ("=>", ";") and depth == 0:
+                        break
+                    j += 1
+                after = j
+            if after >= end:
+                i = close_idx + 1
+                continue
+            nxt = tokens[after]
+            if nxt.text not in ("{", "=>", ";"):
+                i += 1
+                continue
+            if nxt.text == ";":
+                body_kind, body_ast, body_snippet = "abstract", None, ""
+                body_end = after
+            else:
+                # Find body end.
+                if nxt.text == "{":
+                    try:
+                        body_close = _matching(tokens, after)
+                    except CsParseError:
+                        body_close = end - 1
+                    body_end = body_close
+                else:
+                    body_end = after
+                    depth = 0
+                    while body_end < end:
+                        t = tokens[body_end].text
+                        if t in ("(", "{", "["):
+                            depth += 1
+                        elif t in (")", "}", "]"):
+                            if depth == 0 and t == "}":
+                                break
+                            depth -= 1
+                        elif t == ";" and depth == 0:
+                            break
+                        body_end += 1
+                    if body_end >= end:
+                        body_end = end - 1
+                try:
+                    body_kind, body_ast, body_snippet = _method_body(tokens[after:body_end + 1], source)
+                except CsParseError:
+                    body_kind, body_ast = "unparsed", None
+                    safe_body_end = min(body_end, len(tokens) - 1)
+                    safe_after = min(after, safe_body_end)
+                    body_snippet = source[tokens[safe_after].start:tokens[safe_body_end].end]
+            params = _split_param_list(tokens[open_idx + 1:close_idx], source)
+            # Determine modifiers and return type tokens back to previous boundary.
+            back = i - 1
+            decl_start = i
+            while back >= start and tokens[back].text not in (";", "{", "}"):
+                decl_start = back
+                back -= 1
+            prefix = tokens[decl_start:i]
+            modifiers = {t.text for t in prefix if t.text in (
+                "public", "private", "protected", "internal", "static",
+                "virtual", "override", "abstract", "sealed", "async", "extern",
+                "unsafe", "new", "partial",
+            )}
+            type_tokens = [t for t in prefix if t.text not in modifiers]
+            return_type = "".join(t.text for t in type_tokens)
+            prev_text = tokens[i - 1].text if i > 0 else ""
+            if prev_text in (".", "?.", "=", ",", "(", "return", "new", "+", "-",
+                             "*", "/", "?", ":", "=>"):
+                i += 1
+                continue
+            if any(t.text == "=" for t in prefix):
+                i += 1
+                continue
+            is_constructor = bool(class_name) and name_tok.text == class_name and return_type == ""
+            if not is_constructor and not return_type:
+                i += 1
+                continue
+            member: dict[str, object] = {
+                "name": name_tok.text,
+                "line": name_tok.line,
+                "parameters": params,
+                "returnType": None if is_constructor else return_type,
+                "modifiers": sorted(modifiers),
+                "bodyKind": body_kind,
+                "bodyAst": body_ast,
+                "bodySnippet": body_snippet,
+            }
+            if is_constructor:
+                constructors.append(member)
+            else:
+                methods.append(member)
+            i = body_end + 1
+            continue
+        i += 1
+    return constructors, methods, constants
+
+
+def parse_csharp_file(rel: str, source: str) -> dict[str, object]:
+    """Parse classes (constructors/methods) and top-level helpers from one file."""
+    tokens = tokenize_csharp(source)
+    classes: list[dict[str, object]] = []
+    top_methods: list[dict[str, object]] = []
+    top_constants: list[dict[str, object]] = []
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        if tok.kind == "IDENT" and tok.text in ("class", "interface", "struct", "enum", "record"):
+            kind = tok.text
+            if i + 1 >= len(tokens) or tokens[i + 1].kind != "IDENT":
+                i += 1
+                continue
+            name_tok = tokens[i + 1]
+            j = i + 2
+            # Skip generic parameters.
+            if j < len(tokens) and tokens[j].text == "<":
+                depth = 1
+                j += 1
+                while j < len(tokens) and depth > 0:
+                    if tokens[j].text == "<":
+                        depth += 1
+                    elif tokens[j].text == ">":
+                        depth -= 1
+                    j += 1
+            base_text = None
+            if j < len(tokens) and tokens[j].text == ":":
+                j += 1
+                base_tokens: list[CsToken] = []
+                while j < len(tokens) and tokens[j].text not in ("{", ";"):
+                    base_tokens.append(tokens[j])
+                    j += 1
+                base_text = "".join(t.text for t in base_tokens)
+            while j < len(tokens) and tokens[j].text not in ("{", ";"):
+                j += 1
+            if j >= len(tokens) or tokens[j].text != "{":
+                i += 1
+                continue
+            open_idx = j
+            try:
+                close_idx = _matching(tokens, open_idx)
+            except CsParseError:
+                i += 1
+                continue
+            constructors, methods, constants = _scan_members(tokens, open_idx + 1, close_idx, source, name_tok.text)
+            classes.append({
+                "kind": kind,
+                "name": name_tok.text,
+                "base": base_text,
+                "line": name_tok.line,
+                "open": open_idx,
+                "close": close_idx,
+                "constructors": constructors,
+                "methods": methods,
+                "constants": constants,
+            })
+            # Continue inside the class so nested classes are discovered too.
+            i = open_idx + 1
+            continue
+        i += 1
+    _, top_meths, top_consts = _scan_members(tokens, 0, len(tokens), source, None)
+    return {
+        "rel": rel,
+        "tokens": tokens,
+        "source": source,
+        "classes": classes,
+        "topMethods": top_meths,
+        "topConstants": top_consts,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -319,6 +1568,1799 @@ def write_text(path: Path, text: str) -> None:
     path.write_bytes(text.encode("utf-8"))
 
 
+def _child_text(node: dict[str, object], tag: str) -> str | None:
+    for child in node.get("children", []) or []:
+        if child.get("tag") == tag and "text" in child:
+            return child.get("text")
+    return None
+
+
+def _texture_ref(node: dict[str, object]) -> dict[str, object] | None:
+    file_name = _child_text(node, "File")
+    index_text = _child_text(node, "Index")
+    if file_name is None and index_text is None:
+        return None
+    index = parse_scalar(index_text)
+    return {"file": file_name, "index": index}
+
+
+def _walk_textures(node: dict[str, object], out: list[tuple[str, int | None]]) -> None:
+    for child in node.get("children", []) or []:
+        tag = child.get("tag")
+        if tag in ("Texture", "AnimatedTexture"):
+            ref = _texture_ref(child)
+            if ref is not None:
+                out.append((str(ref["file"]), ref["index"]))
+            continue
+        _walk_textures(child, out)
+
+
+def _typed_attributes(attrs: dict[str, str] | None) -> dict[str, object]:
+    return {key: parse_scalar(value) for key, value in sorted((attrs or {}).items())}
+
+
+def _normalize_object(
+    obj: dict[str, object],
+    rel: str,
+) -> tuple[dict[str, object] | None, object, list[tuple[str, str | None, list[tuple[str, list[str]]]]]]:
+    """Normalize one inline XML Object node.
+
+    Returns (record, class, nested_projectile_nodes). record is None when the
+    class is outside the combat-relevant set.
+    """
+    attrs = obj.get("attrs", {}) or {}
+    ident = attrs.get("id")
+    obj_type = attrs.get("type")
+    children = obj.get("children", []) or []
+    cls = None
+    for child in children:
+        if child.get("tag") == "Class":
+            cls = child.get("text")
+            break
+    if cls not in COMBAT_OBJECT_CLASSES:
+        return None, cls, []
+
+    texture = None
+    for child in children:
+        if child.get("tag") in ("Texture", "AnimatedTexture"):
+            texture = _texture_ref(child)
+            break
+
+    stats: dict[str, object] = {}
+    flags: list[str] = []
+    display_id = None
+    labels: list[str] = []
+    group = None
+    terrain = None
+    custom_hitbox: object | None = None
+    special_spawns: list[dict[str, object]] = []
+    nested: list[tuple[str, str | None, list[tuple[str, list[str]]]]] = []
+
+    for child in children:
+        tag = child.get("tag")
+        text = child.get("text")
+        if tag == "Class":
+            continue
+        if tag == "DisplayId" or tag == "DisplayID":
+            if display_id is None and text is not None:
+                display_id = text
+            continue
+        if tag == "Labels":
+            if text:
+                labels = [part.strip() for part in text.split(",") if part.strip()]
+            continue
+        if tag == "Group":
+            group = text
+            continue
+        if tag == "Terrain":
+            terrain = text
+            continue
+        if tag == "CustomHitbox":
+            attrs_map = child.get("attrs")
+            custom_hitbox = _typed_attributes(attrs_map) if attrs_map else True
+            continue
+        if tag == "SpecialSpawn":
+            entry: dict[str, object] = {"objectId": text}
+            if child.get("attrs"):
+                entry["attributes"] = _typed_attributes(child.get("attrs"))
+            special_spawns.append(entry)
+            continue
+        if tag in ("Texture", "AnimatedTexture", "RandomTexture", "AltTexture",
+                   "RemoteTexture", "Animation", "Projectile", "Spawn", "Presentation",
+                   "Portrait", "Top", "Description", "DungeonName", "HelperDialog",
+                   "ExtraTooltipData", "SoulboundDust", "LevelIncrease", "KillStat",
+                   "DeathSound", "HitSound", "Sound", "Model", "Effect", "Equipment",
+                   "SlotTypes", "Activate", "ArcaneStyle", "GuildItemParam", "Z",
+                   "UnlockLevel"):
+            continue
+        if tag in OBJECT_STAT_TAGS:
+            stats[OBJECT_STAT_TAGS[tag]] = parse_scalar(text)
+            continue
+        if text is None:
+            if not child.get("children"):
+                flags.append(str(tag))
+            continue
+        if child.get("attrs"):
+            # Unknown attributed text elements are recorded as metadata only
+            # when they are combat-relevant; none are expected here.
+            continue
+
+    for ordinal, child in enumerate(c for c in children if c.get("tag") == "Projectile"):
+        nested.append((ident, child.get("attrs", {}).get("id") if child.get("attrs") else None,
+                       [(child.get("attrs", {}).get("id") or "", [str(ordinal)])]))
+
+    record: dict[str, object] = {
+        "type": obj_type,
+        "class": cls,
+        "displayId": display_id,
+        "stats": stats,
+        "texture": texture,
+        "labels": labels,
+        "flags": flags,
+        "customHitbox": custom_hitbox,
+        "source": f"extract/{rel}#{ident}",
+    }
+    if group is not None:
+        record["group"] = group
+    if terrain is not None:
+        record["terrain"] = terrain
+    return record, cls, []
+
+
+def _iter_xml_roots(extract_root: Path, rel_paths: list[str]):
+    """Yield (relative json path, parsed document, root node) deterministically."""
+    for rel in rel_paths:
+        if not rel.startswith("data/") or not rel.endswith(".json"):
+            continue
+        if not (rel.startswith("data/exalt-templates/data/")
+                or rel.startswith("data/server/db/data/")):
+            continue
+        path = extract_root / rel
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise ArchiveError(f"cannot parse extract JSON {rel}: {exc}") from exc
+        if not isinstance(doc, dict):
+            continue
+        root = doc.get("xml")
+        if isinstance(root, dict):
+            yield rel, doc, root
+
+
+def collect_xml_catalogues(extract_root: Path, rel_paths: list[str]) -> dict[str, object]:
+    """Normalize inline XML objects, projectile slots and texture references."""
+    objects: dict[str, object] = {}
+    object_nodes: dict[str, tuple[dict[str, object], str, str]] = {}
+    projectiles: dict[str, object] = {}
+    textures: dict[str, object] = {}
+    texture_refs: list[tuple[str, object]] = []
+    external: dict[str, list[dict[str, object]]] = {}
+    conflicts: list[dict[str, object]] = []
+
+    for rel, doc, root in _iter_xml_roots(extract_root, rel_paths):
+        origin = doc.get("origin")
+        for entry in doc.get("external_entries", []) or []:
+            if not isinstance(entry, dict):
+                continue
+            eid = entry.get("id")
+            if not isinstance(eid, str):
+                continue
+            stored = dict(entry)
+            stored["_source"] = (
+                f"extract/{rel}#external/{entry.get('kind')}/{eid}"
+            )
+            stored["_rel"] = rel
+            external.setdefault(eid, []).append(stored)
+
+        for node in root.get("children", []) or []:
+            if not isinstance(node, dict) or node.get("tag") != "Object":
+                continue
+            record, cls, _ = _normalize_object(node, rel)
+            if record is None:
+                continue
+            ident = node.get("attrs", {}).get("id")
+            if not isinstance(ident, str):
+                continue
+            if ident in objects:
+                conflicts.append({
+                    "kind": "duplicate-xml-object-id",
+                    "sourceA": str(objects[ident].get("source")),
+                    "sourceB": str(record.get("source")),
+                    "chosen": "first",
+                    "note": f"Object id {ident!r} appears in more than one XML object node",
+                })
+                continue
+            objects[ident] = record
+            object_nodes[ident] = (node, rel, str(origin or rel))
+
+            tex_refs_here: list[tuple[str, object]] = []
+            _walk_textures(node, tex_refs_here)  # type: ignore[arg-type]
+            for file_name, index in tex_refs_here:
+                texture_refs.append((file_name, index))
+
+            # Nested projectile slots, in XML order.
+            slot_ordinal = 0
+            missing_ordinal = 0
+            nested_children = [
+                c for c in (node.get("children", []) or [])
+                if isinstance(c, dict) and c.get("tag") == "Projectile"
+            ]
+            for child in nested_children:
+                pattrs = child.get("attrs", {}) or {}
+                raw_id = pattrs.get("id")
+                if raw_id is None:
+                    bullet_type = 0
+                    missing = True
+                    missing_ordinal += 1
+                    suffix = "0"
+                    if any(f"{ident}#{suffix}" == k for k in projectiles):
+                        # Defensive: duplicate default id in one owner.
+                        suffix = f"slot{slot_ordinal}"
+                else:
+                    parsed_id = parse_scalar(raw_id)
+                    bullet_type = parsed_id
+                    missing = False
+                    suffix = str(parsed_id)
+                key = f"{ident}#{suffix}"
+                if key in projectiles:
+                    conflicts.append({
+                        "kind": "duplicate-projectile-slot",
+                        "sourceA": str(projectiles[key].get("source")),
+                        "sourceB": f"extract/{rel}#{ident}/projectile[{slot_ordinal}]",
+                        "chosen": "first",
+                        "note": "Duplicate projectile id within one owner object",
+                    })
+                    slot_ordinal += 1
+                    continue
+                pfields: dict[str, object] = {}
+                conditions: list[dict[str, object]] = []
+                object_id = None
+                for pchild in child.get("children", []) or []:
+                    if not isinstance(pchild, dict):
+                        continue
+                    tag = pchild.get("tag")
+                    text = pchild.get("text")
+                    if tag == "ObjectId":
+                        object_id = text
+                    elif tag == "Damage":
+                        pfields["damage"] = parse_scalar(text)
+                    elif tag == "Speed":
+                        pfields["speed"] = parse_scalar(text)
+                    elif tag == "LifetimeMS":
+                        pfields["lifetimeMs"] = parse_scalar(text)
+                    elif tag == "Size":
+                        pfields["size"] = parse_scalar(text)
+                    elif tag == "ConditionEffect":
+                        cattrs = pchild.get("attrs", {}) or {}
+                        target = "pet" if cattrs.get("target") == "1" else "player"
+                        cond: dict[str, object] = {
+                            "effect": text,
+                            "target": target,
+                            "durationSeconds": parse_scalar(cattrs.get("duration")),
+                        }
+                        if "range" in cattrs:
+                            cond["rangeTiles"] = parse_scalar(cattrs.get("range"))
+                        conditions.append(cond)
+                    elif tag == "ArmorPiercing":
+                        pfields["armorPiercing"] = True
+                    elif tag == "MultiHit":
+                        pfields["multiHit"] = True
+                    elif tag == "FaceDir":
+                        pfields["faceDir"] = True
+                    elif tag in ("TurnRate", "Amplitude", "Frequency"):
+                        pfields[{
+                            "TurnRate": "turnRate",
+                            "Amplitude": "amplitude",
+                            "Frequency": "frequency",
+                        }[tag]] = parse_scalar(text)
+                    elif tag in PROJECTILE_NUMERIC_FIELDS:
+                        pfields[PROJECTILE_NUMERIC_FIELDS[tag]] = parse_scalar(text)
+                    elif tag in PROJECTILE_FLAG_FIELDS:
+                        pfields[PROJECTILE_FLAG_FIELDS[tag]] = True
+                    else:
+                        # Preserve any unknown XML field without dropping it.
+                        pfields.setdefault("extraFields", {})[str(tag)] = parse_scalar(text)
+
+                p_record: dict[str, object] = {
+                    "owner": ident,
+                    "objectId": object_id,
+                    "xmlId": raw_id,
+                    "conditions": conditions,
+                    "armorPiercing": bool(pfields.pop("armorPiercing", False)),
+                    "multiHit": bool(pfields.pop("multiHit", False)),
+                    "faceDir": bool(pfields.pop("faceDir", False)),
+                    "source": f"extract/{rel}#{ident}/projectile[{slot_ordinal}]",
+                }
+                if missing:
+                    conflicts.append({
+                        "kind": "projectile-id-omitted",
+                        "sourceA": p_record["source"],
+                        "sourceB": "server/db Descriptors.cs ProjectileDesc",
+                        "chosen": "runtime-default-0",
+                        "note": (
+                            "XML Projectile element has no id attribute; descriptor "
+                            "BulletType defaults to 0, so the slot is keyed as #0 and "
+                            "projectileId is null"
+                        ),
+                    })
+                for field in PROJECTILE_REQUIRED_NUMERIC:
+                    p_record[field] = pfields.pop(field, None)
+                for field in sorted(pfields):
+                    p_record[field] = pfields[field]
+                p_record["projectileIndex"] = bullet_type
+                projectiles[key] = p_record
+                slot_ordinal += 1
+
+    # Resolve projectile sprite objects: keep external stubs for referenced ids.
+    referenced_object_ids = {
+        entry.get("objectId")
+        for entry in projectiles.values()
+        if isinstance(entry.get("objectId"), str)
+    }
+
+    def add_external_stub(ident: str, preferred_kind: str = "Object") -> bool:
+        entries = external.get(ident)
+        if not entries:
+            return False
+        candidates = [e for e in entries if e.get("kind") == preferred_kind]
+        if not candidates:
+            candidates = entries
+        entry = sorted(candidates, key=lambda e: (str(e.get("_source")), str(e.get("type"))))[0]
+        if len(entries) > 1:
+            distinct = sorted({
+                (str(e.get("kind")), str(e.get("type")), str(e.get("from")), str(e.get("sha")))
+                for e in entries
+            })
+            if len(distinct) > 1 or len(entries) > 1:
+                conflicts.append({
+                    "kind": "duplicate-external-entry",
+                    "sourceA": entries[0]["_source"],
+                    "sourceB": entry["_source"],
+                    "chosen": entry["_source"],
+                    "note": (
+                        f"External marker id {ident!r} occurs {len(entries)} times; "
+                        "the lexicographically first marker supplies type metadata"
+                    ),
+                })
+        objects[ident] = {
+            "type": entry.get("type"),
+            "class": None,
+            "displayId": None,
+            "stats": None,
+            "texture": None,
+            "labels": [],
+            "flags": [],
+            "customHitbox": None,
+            "external": {
+                "kind": entry.get("kind"),
+                "from": entry.get("from"),
+                "sha": entry.get("sha"),
+            },
+            "source": entry["_source"],
+        }
+        conflicts.append({
+            "kind": "external-object-stats-unavailable",
+            "sourceA": entry["_source"],
+            "sourceB": "extract game client (not present)",
+            "chosen": "stub-without-stats",
+            "note": (
+                "Only the @exalt marker (kind, id, type, from, sha) is in the extract; "
+                "stats, texture and nested projectiles live in the client data and are omitted"
+            ),
+        })
+        return True
+
+    for ident in sorted(referenced_object_ids):
+        if ident in objects:
+            continue
+        add_external_stub(ident, "Object")
+
+    # External Enemy markers that are not inline carry combat ids without stats.
+    for ident in sorted(external):
+        if ident in objects:
+            continue
+        if any(e.get("kind") == "Enemy" for e in external[ident]):
+            add_external_stub(ident, "Enemy")
+
+    # Resolve projectile sprite references and cross-file consistency.
+    for key in sorted(projectiles):
+        entry = projectiles[key]
+        object_id = entry.get("objectId")
+        if not isinstance(object_id, str) or object_id not in objects:
+            conflicts.append({
+                "kind": "projectile-object-unresolved",
+                "sourceA": str(entry.get("source")),
+                "sourceB": str(object_id),
+                "chosen": "null",
+                "note": (
+                    f"Projectile {key!r} references ObjectId {object_id!r}, which is "
+                    "neither an inline XML object nor an external Object/Enemy marker"
+                ),
+            })
+            entry["texture"] = None
+            entry["angleCorrection"] = None
+            entry["rotation"] = None
+            continue
+        target = objects[object_id]
+        entry["texture"] = target.get("texture")
+        tstats = target.get("stats")
+        entry["angleCorrection"] = (
+            tstats.get("angleCorrection") if isinstance(tstats, dict) else None
+        )
+        entry["rotation"] = (
+            tstats.get("rotation") if isinstance(tstats, dict) else None
+        )
+
+    # Check inline vs external marker type disagreements for non-stub objects.
+    for ident in sorted(objects):
+        record = objects[ident]
+        if record.get("external") is not None:
+            continue
+        entries = external.get(ident)
+        if not entries:
+            continue
+        inline_type = record.get("type")
+        for entry in entries:
+            etype = entry.get("type")
+            if etype and inline_type and str(etype).lower() != str(inline_type).lower():
+                conflicts.append({
+                    "kind": "object-type-mismatch",
+                    "sourceA": str(record.get("source")),
+                    "sourceB": str(entry.get("_source")),
+                    "chosen": "inline-xml",
+                    "note": (
+                        f"Inline XML type {inline_type!r} disagrees with external "
+                        f"marker type {etype!r} for object {ident!r}; XML is authoritative"
+                    ),
+                })
+
+    # Texture catalogue: deterministic sheet -> referenced indices.
+    texture_cells: dict[str, set[int | None]] = {}
+    for file_name, index in texture_refs:
+        texture_cells.setdefault(str(file_name), set()).add(
+            index if isinstance(index, int) and not isinstance(index, bool) else None
+        )
+    for file_name in sorted(texture_cells):
+        values = texture_cells[file_name]
+        numeric = sorted(v for v in values if isinstance(v, int))
+        has_unknown = any(v is None for v in values)
+        entry = {"file": file_name, "indices": numeric}
+        if has_unknown:
+            entry["hasUnparsedIndex"] = True
+        textures[file_name] = entry
+
+    return {
+        "objects": objects,
+        "projectiles": projectiles,
+        "textures": textures,
+        "external": external,
+        "conflicts": conflicts,
+    }
+
+
+class UnparsedCollector:
+    """Deterministic registry of source fragments that could not be parsed."""
+
+    def __init__(self) -> None:
+        self.records: list[dict[str, object]] = []
+        self._by_key: dict[tuple[str, str, str], str] = {}
+
+    def add(self, source: str, kind: str, message: str, snippet: str) -> str:
+        key = (source, kind, snippet)
+        existing = self._by_key.get(key)
+        if existing is not None:
+            return existing
+        ident = f"U{len(self.records) + 1:04d}"
+        self._by_key[key] = ident
+        self.records.append({
+            "id": ident,
+            "kind": kind,
+            "message": message,
+            "source": source,
+            "snippet": snippet,
+        })
+        return ident
+
+
+@dataclass
+class BehaviorSource:
+    rel: str
+    source: str
+    tokens: list[CsToken]
+    methods: dict[str, list[dict[str, object]]]
+    constants: dict[str, dict[str, object]]
+    classes: list[dict[str, object]]
+
+
+def _load_behavior_source(rel: str, source: str) -> BehaviorSource:
+    parsed = parse_csharp_file(rel, source)
+    classes = parsed["classes"]
+    methods: dict[str, list[dict[str, object]]] = {}
+    constants: dict[str, dict[str, object]] = {}
+    for cls in classes:
+        for method in cls.get("methods", []) or []:
+            methods.setdefault(str(method["name"]), []).append(method)
+        for const in cls.get("constants", []) or []:
+            constants.setdefault(str(const["name"]), const)
+    for method in parsed.get("topMethods", []) or []:
+        key = str(method["name"])
+        existing = methods.get(key, [])
+        if not any(m.get("line") == method.get("line") for m in existing):
+            existing.append(method)
+            methods[key] = existing
+    for const in parsed.get("topConstants", []) or []:
+        constants.setdefault(str(const["name"]), const)
+    return BehaviorSource(rel, source, parsed["tokens"], methods, constants, classes)
+
+
+def _classifier_behavior_names(class_records: list[tuple[str, dict[str, object]]]) -> tuple[set[str], set[str], dict[str, list[dict[str, object]]]]:
+    """Derive behavior/transition class names and constructor signatures."""
+    class_map: dict[str, list[tuple[str, dict[str, object]]]] = {}
+    for rel, cls in class_records:
+        class_map.setdefault(str(cls["name"]), []).append((rel, cls))
+    behavior_names: set[str] = set()
+    transition_names: set[str] = set()
+    signatures: dict[str, list[dict[str, object]]] = {}
+    for rel, cls in class_records:
+        name = str(cls["name"])
+        base = str(cls.get("base") or "")
+        base_first = base.split(",")[0].split(".")[-1] if base else ""
+        if rel.startswith("source-text/server/wServer/logic/transitions/") or name.endswith("Transition"):
+            transition_names.add(name)
+        if base_first in ("Behavior", "CycleBehavior", "ConditionalBehavior", "State",
+                          "Transition", "BehaviorBase") or any(
+            token in base for token in ("Behavior", "Transition")):
+            behavior_names.add(name)
+        if rel.startswith("source-text/server/wServer/logic/behaviors/"):
+            kind = str(cls.get("kind", ""))
+            if kind not in ("interface", "enum"):
+                if base_first in ("Behavior", "CycleBehavior", "ConditionalBehavior") or not base_first:
+                    # Some helper classes are data/static helpers rather than behaviors;
+                    # classes whose constructor signatures are empty or non-Behavior base
+                    # stay value constructors unless referenced as state children.
+                    if base_first != "" or cls.get("constructors"):
+                        behavior_names.add(name)
+        if name in ("State",):
+            behavior_names.add(name)
+        if name not in signatures:
+            signatures[name] = []
+        for ctor in cls.get("constructors", []) or []:
+            signatures.setdefault(name, []).append({
+                "parameters": ctor.get("parameters", []),
+                "source": f"extract/{rel}:{ctor.get('line')}",
+            })
+        for method in cls.get("methods", []) or []:
+            if method.get("returnType") is None:
+                continue
+            signatures.setdefault(f"{name}.{method.get('name')}", []).append({
+                "parameters": method.get("parameters", []),
+                "source": f"extract/{rel}:{method.get('line')}",
+                "method": True,
+            })
+    # Propagate behavior subclassing through known behavior names.
+    changed = True
+    while changed:
+        changed = False
+        for name, defs in class_map.items():
+            if name in behavior_names:
+                continue
+            for _rel, cls in defs:
+                base = str(cls.get("base") or "")
+                base_first = base.split(",")[0].split(".")[-1] if base else ""
+                if base_first in behavior_names:
+                    behavior_names.add(name)
+                    changed = True
+                    break
+    behavior_names.discard("State")
+    return behavior_names, transition_names, signatures
+
+
+def _param_default_value(param: dict[str, object]) -> object:
+    raw = param.get("default")
+    if raw is None:
+        return None
+    try:
+        tokens = tokenize_csharp(str(raw))
+        ast = parse_ast(tokens)
+        return _literal_ast_value(ast)
+    except CsParseError:
+        return str(raw)
+
+
+def _literal_ast_value(node: Ast) -> object:
+    if node.kind == "lit":
+        return node.value
+    if node.kind == "name":
+        return node.value
+    if node.kind == "member":
+        dotted = _dotted_name(node)
+        if dotted is not None:
+            return dotted
+    if node.kind == "array":
+        return [value for _name, child in node.value or [] for value in [_literal_ast_value(child)]]
+    if node.kind == "new":
+        return {"kind": "constructor", "type": node.value, "arguments": {}}
+    raise CsParseError("default expression is not a simple literal")
+
+
+def _bind_params_array(bound: dict[str, object], params: list[dict[str, object]] | None,
+                       positional_values: list[object]) -> None:
+    """Map positional values, collecting a params-array tail into one list."""
+    if not params:
+        for index, value in enumerate(positional_values):
+            bound[f"arg{index}"] = value
+        return
+    pos = 0
+    for param in params:
+        pname = str(param["name"])
+        if param.get("params"):
+            if pname not in bound:
+                bound[pname] = []
+            if isinstance(bound[pname], list):
+                while pos < len(positional_values):
+                    bound[pname].append(positional_values[pos])
+                    pos += 1
+            else:
+                bound[pname] = [bound[pname]]
+                while pos < len(positional_values):
+                    bound[pname].append(positional_values[pos])
+                    pos += 1
+            break
+        if pos < len(positional_values):
+            bound.setdefault(pname, positional_values[pos])
+            pos += 1
+    while pos < len(positional_values):
+        bound[f"arg{pos}"] = positional_values[pos]
+        pos += 1
+    for param in params:
+        pname = str(param["name"])
+        if pname not in bound and "default" in param:
+            bound[pname] = _param_default_value(param)
+
+
+PROSE_BEHAVIOR_TYPES = {"Taunt", "Speak", "Say", "Talk"}
+
+
+class _Lambda:
+    def __init__(self, evaluator: "BehaviorEvaluator", env: dict[str, object], node: Ast):
+        self.evaluator = evaluator
+        self.env = dict(env)
+        self.node = node
+
+    def call(self, args: list[object], ctx: str) -> object:
+        params = [str(p) for p in (self.node.value or [])]
+        if not self.node.children:
+            return self.evaluator._unparsed(
+                self.node, "lambda-block",
+                "block-bodied lambda expression cannot be evaluated statically",
+            )
+        bound = dict(self.env)
+        for index, name in enumerate(params):
+            bound[name] = args[index] if index < len(args) else None
+        return self.evaluator.eval_safe(self.node.children[0], bound, ctx)
+
+
+class BehaviorEvaluator:
+    def __init__(
+        self,
+        behavior_source: BehaviorSource,
+        behavior_names: set[str],
+        transition_names: set[str],
+        signatures: dict[str, list[dict[str, object]]],
+        unparsed: UnparsedCollector,
+        all_sources: dict[str, BehaviorSource] | None = None,
+        global_methods: dict[str, list[tuple[str, dict[str, object]]]] | None = None,
+        global_constants: dict[str, list[tuple[str, dict[str, object]]]] | None = None,
+    ) -> None:
+        self.file = behavior_source
+        self.rel = behavior_source.rel
+        self.source = behavior_source.source
+        self.behavior_names = behavior_names
+        self.transition_names = transition_names
+        self.signatures = signatures
+        self.unparsed = unparsed
+        self.all_sources = all_sources or {}
+        self.global_methods = global_methods or {}
+        self.global_constants = global_constants or {}
+        self._constant_cache: dict[str, object] = {}
+        self._constant_active: set[str] = set()
+
+    def source_ref(self, line: int) -> str:
+        return f"extract/{self.rel}:{line}"
+
+    def _unparsed(self, node: Ast, kind: str, message: str) -> dict[str, object]:
+        snippet = self.source[node.start:node.end].strip()
+        if not snippet:
+            snippet = str(node.value)
+        ref = self.unparsed.add(self.source_ref(node.line), kind, message, snippet)
+        return {"kind": "unparsed", "ref": ref, "source": self.source_ref(node.line)}
+
+    def _bind_arguments(self, node: Ast, env: dict[str, object],
+                        params: list[dict[str, object]] | None) -> dict[str, object]:
+        args_ast = node.children[1] if node.kind == "call" else node.children[0]
+        pairs: list[tuple[str | None, Ast]] = args_ast.value or []
+        bound: dict[str, object] = {}
+        positional_values: list[object] = []
+        for name, expr in pairs:
+            value = self._sanitize(self.eval_safe(expr, env, "value"))
+            if name is None:
+                positional_values.append(value)
+            else:
+                bound[name] = value
+        _bind_params_array(bound, params, positional_values)
+        return bound
+
+    def _redact_prose_arguments(self, type_name: str, args: dict[str, object]) -> dict[str, object]:
+        base = type_name.split(".")[-1]
+        if not any(token in base for token in ("Taunt", "Speak", "Say", "Talk")):
+            return args
+        redacted: list[str] = []
+        for key in sorted(args):
+            value = args[key]
+            if _contains_value(value, lambda _s: True):
+                args[key] = None
+                redacted.append(key)
+        if redacted:
+            args["redactedDialogueFields"] = redacted
+        return args
+
+    def _is_script_helper_dotted(self, dotted: str) -> bool:
+        base = dotted.rsplit(".", 1)[0] if "." in dotted else dotted
+        return dotted in self.signatures and base in self.signatures
+
+    def _signature_params(self, type_name: str, arg_count: int) -> list[dict[str, object]] | None:
+        candidates = self.signatures.get(type_name)
+        if not candidates:
+            return None
+        best = None
+        for entry in candidates:
+            params = entry.get("parameters") or []
+            required = sum(1 for p in params if "default" not in p and not p.get("params"))
+            has_params = any(p.get("params") for p in params)
+            if len(params) >= arg_count and required <= arg_count:
+                if best is None:
+                    best = params
+                if len(params) == arg_count:
+                    return params
+            if has_params and arg_count >= required:
+                if best is None:
+                    best = params
+        return best
+
+    def _eval_constant(self, name: str) -> object:
+        if name in self._constant_cache:
+            return self._constant_cache[name]
+        const = self.file.constants.get(name)
+        owner_rel = self.rel
+        if const is None:
+            candidates = self.global_constants.get(name) or []
+            if not candidates:
+                raise CsParseError(f"unknown constant {name}")
+            owner_rel, const = candidates[0]
+        if name in self._constant_active:
+            raise CsParseError(f"recursive constant {name}")
+        ast = const.get("ast")
+        if ast is None:
+            raise CsParseError(f"unparsed constant {name}")
+        self._constant_active.add(name)
+        try:
+            owner = self.all_sources.get(owner_rel, self.file)
+            if owner.rel == self.rel:
+                value = self.eval_safe(ast, {}, "value")  # type: ignore[arg-type]
+            else:
+                sub = BehaviorEvaluator(
+                    owner, self.behavior_names, self.transition_names,
+                    self.signatures, self.unparsed, self.all_sources,
+                    self.global_methods, self.global_constants,
+                )
+                value = sub.eval_safe(ast, {}, "value")  # type: ignore[arg-type]
+        finally:
+            self._constant_active.discard(name)
+        self._constant_cache[name] = value
+        return value
+
+    def call_method(self, method: dict[str, object], args_ast: Ast,
+                    env: dict[str, object], ctx: str) -> object:
+        body_kind = str(method.get("bodyKind"))
+        body_ast = method.get("bodyAst")
+        line = int(method.get("line", 0))
+        if body_kind not in ("expression", "return") or not isinstance(body_ast, Ast):
+            snippet = str(method.get("bodySnippet") or "")
+            ref = self.unparsed.add(
+                self.source_ref(line),
+                f"helper-{body_kind}",
+                f"helper method {method.get('name')} has a {body_kind} body",
+                snippet,
+            )
+            return {"kind": "unparsed", "ref": ref, "source": self.source_ref(line)}
+        owner_rel = str(method.get("_file") or self.rel)
+        sub = self
+        if owner_rel != self.rel and owner_rel in self.all_sources:
+            sub = BehaviorEvaluator(
+                self.all_sources[owner_rel], self.behavior_names,
+                self.transition_names, self.signatures, self.unparsed,
+                self.all_sources, self.global_methods, self.global_constants,
+            )
+        params = method.get("parameters") or []
+        bound: dict[str, object] = {}
+        positional_values: list[object] = []
+        for name, expr in args_ast.value or []:
+            try:
+                value = self.eval(expr, env, "value")
+            except CsParseError as exc:
+                value = self._unparsed(expr, "expression-unparsed", str(exc))
+            if name is None:
+                positional_values.append(value)
+            else:
+                bound[name] = value
+        _bind_params_array(bound, params, positional_values)
+        result = sub.eval_safe(body_ast, bound, ctx)
+        return result
+
+    def _sanitize(self, value: object) -> object:
+        if isinstance(value, _Lambda):
+            return self._unparsed(
+                value.node, "lambda-expression",
+                "lambda expression is not normalized beyond its source fragment",
+            )
+        if isinstance(value, list):
+            return [self._sanitize(item) for item in value]
+        if isinstance(value, dict):
+            return {key: self._sanitize(child) for key, child in value.items()}
+        return value
+
+    def eval_safe(self, node: Ast, env: dict[str, object], ctx: str) -> object:
+        try:
+            return self.eval(node, env, ctx)
+        except CsParseError as exc:
+            return self._unparsed(node, "expression-unparsed", str(exc))
+
+    def _eval_builtin_math(self, dotted: str, values: list[object]) -> object | None:
+        if dotted == "Math.Max" and len(values) == 2:
+            return max(values)  # type: ignore[type-var]
+        if dotted == "Math.Min" and len(values) == 2:
+            return min(values)  # type: ignore[type-var]
+        if dotted == "Math.Abs" and len(values) == 1 and isinstance(values[0], (int, float)):
+            return abs(values[0])
+        if dotted == "Math.Floor" and len(values) == 1 and isinstance(values[0], (int, float)):
+            return int(values[0] // 1)
+        if dotted == "Math.Ceiling" and len(values) == 1 and isinstance(values[0], (int, float)):
+            import math
+            return int(math.ceil(values[0]))
+        if dotted == "Math.Round" and len(values) == 1 and isinstance(values[0], (int, float)):
+            return round(values[0])
+        if dotted == "Math.Sqrt" and len(values) == 1 and isinstance(values[0], (int, float)):
+            import math
+            return math.sqrt(values[0])
+        if dotted == "Math.Pow" and len(values) == 2:
+            return values[0] ** values[1]  # type: ignore[operator]
+        return None
+
+    def eval(self, node: Ast, env: dict[str, object], ctx: str) -> object:
+        kind = node.kind
+        if kind == "lit":
+            return node.value
+        if kind == "lambda":
+            return _Lambda(self, env, node)
+        if kind == "name":
+            name = str(node.value)
+            if name in env:
+                return env[name]
+            if name in self.file.constants:
+                return self._eval_constant(name)
+            if name in ("true", "false"):
+                return name == "true"
+            if name == "null":
+                return None
+            if name == "Math.PI":
+                import math
+                return math.pi
+            if ctx in ("child", "root"):
+                # A bare identifier used where a state/behavior is required.
+                return self._unparsed(node, "bare-identifier", f"bare identifier {name!r} in state")
+            if name and name[0].isupper():
+                # Static/enum-like name not captured as a local constant.
+                return name
+            raise CsParseError(f"unknown identifier {name}")
+        if kind == "member":
+            dotted = _dotted_name(node)
+            if dotted is not None:
+                if dotted == "Math.PI":
+                    import math
+                    return math.pi
+                if dotted in ("int.MaxValue", "int.MinValue"):
+                    return 2147483647 if dotted == "int.MaxValue" else -2147483648
+                return dotted
+            base = self.eval_safe(node.children[0], env, "value")
+            if isinstance(base, dict) and isinstance(node.value, str):
+                return base.get(node.value)
+            return f"{base}.{node.value}"
+        if kind == "unary":
+            value = self.eval_safe(node.children[0], env, "value")
+            op = str(node.value)
+            if op == "-" and isinstance(value, (int, float)):
+                return -value
+            if op == "+" and isinstance(value, (int, float)):
+                return value
+            if op == "!" and isinstance(value, bool):
+                return not value
+            if op == "~" and isinstance(value, int):
+                return ~value
+            if op in ("++", "--") and isinstance(value, (int, float)):
+                return value + 1 if op == "++" else value - 1
+            raise CsParseError(f"unsupported unary operation {op}")
+        if kind == "cast":
+            value = self.eval_safe(node.children[0], env, "value")
+            cast_type = str(node.value)
+            if cast_type in ("int", "short", "byte", "long") and isinstance(value, (int, float)):
+                return int(value)
+            if cast_type in ("float", "double", "decimal") and isinstance(value, (int, float)):
+                return float(value)
+            return value
+        if kind == "bin":
+            op = str(node.value)
+            left = self.eval_safe(node.children[0], env, "value")
+            right = self.eval_safe(node.children[1], env, "value")
+            if op == "as":
+                return left
+            if op == "is":
+                return left is not None
+            if op == "??":
+                return left if left is not None else right
+            if op == "+" and isinstance(left, str) and isinstance(right, str):
+                return left + right
+            if not isinstance(left, (int, float)) or not isinstance(right, (int, float)):
+                if op in ("==", "!=") and isinstance(left, (str, bool, type(None))) and isinstance(right, (str, bool, type(None))):
+                    return (left == right) if op == "==" else (left != right)
+                raise CsParseError(f"non-numeric operands for {op}")
+            if op == "+":
+                return left + right
+            if op == "-":
+                return left - right
+            if op == "*":
+                return left * right
+            if op == "/":
+                return left / right if right != 0 else 0
+            if op == "%":
+                return left % right if right != 0 else 0
+            if op == "<":
+                return left < right
+            if op == ">":
+                return left > right
+            if op == "<=":
+                return left <= right
+            if op == ">=":
+                return left >= right
+            if op == "==":
+                return left == right
+            if op == "!=":
+                return left != right
+            raise CsParseError(f"unsupported binary operator {op}")
+        if kind == "cond":
+            test = self.eval_safe(node.children[0], env, "value")
+            if isinstance(test, bool):
+                return self.eval_safe(node.children[1] if test else node.children[2], env, ctx)
+            raise CsParseError("non-constant conditional expression")
+        if kind == "index":
+            base = self.eval_safe(node.children[0], env, "value")
+            index = self.eval_safe(node.children[1], env, "value")
+            if isinstance(base, list) and isinstance(index, int) and 0 <= index < len(base):
+                return base[index]
+            raise CsParseError("unsupported index expression")
+        if kind == "postfix":
+            value = self.eval_safe(node.children[0], env, "value")
+            if isinstance(value, (int, float)):
+                return value + 1 if node.value == "++" else value - 1
+            raise CsParseError("unsupported postfix expression")
+        if kind == "array":
+            items = node.value or []
+            result = []
+            for name, expr in items:
+                value = self.eval_safe(expr, env, "value")
+                if name is not None:
+                    result.append({name: value})
+                else:
+                    result.append(value)
+            return result
+        if kind == "call":
+            callee = node.children[0]
+            args_ast = node.children[1]
+            dotted = _dotted_name(callee)
+            arg_values: list[object] = []
+            for _name, expr in args_ast.value or []:
+                arg_values.append(self.eval_safe(expr, env, "value"))
+            if dotted:
+                if dotted in ("int.Parse", "Convert.ToInt32") and len(arg_values) == 1:
+                    try:
+                        return int(arg_values[0])
+                    except (TypeError, ValueError) as exc:
+                        raise CsParseError("cannot parse int") from exc
+                if dotted in ("Convert.ToDouble", "double.Parse") and len(arg_values) == 1:
+                    try:
+                        return float(arg_values[0])
+                    except (TypeError, ValueError) as exc:
+                        raise CsParseError("cannot parse double") from exc
+                math_result = self._eval_builtin_math(dotted, arg_values)
+                if math_result is not None:
+                    return math_result
+            if callee.kind == "name":
+                name = str(callee.value)
+                if name == "nameof":
+                    arg0 = (args_ast.value or [(None, None)])[0][1]
+                    return _dotted_name(arg0) or ""
+                if isinstance(env.get(name), _Lambda):
+                    lam = env[name]
+                    return lam.call(arg_values, ctx)  # type: ignore[union-attr]
+                methods = self.file.methods.get(name)
+                if not methods:
+                    global_candidates = self.global_methods.get(name) or []
+                    methods = [m for _rel, m in global_candidates]
+                if methods:
+                    method = self._select_method(methods, len(args_ast.value or []))
+                    if method is None:
+                        raise CsParseError(f"no overload of {name} accepts {len(args_ast.value or [])} args")
+                    return self.call_method(method, args_ast, env, ctx)
+                if ctx in ("child", "root"):
+                    # Function-style behavior call not defined in this BehaviorDb file.
+                    return self._unparsed(node, "unknown-helper-call", f"unknown helper call {name}")
+                raise CsParseError(f"unknown function {name}")
+            if callee.kind == "member" and dotted:
+                if self._is_script_helper_dotted(dotted):
+                    bound_args = self._redact_prose_arguments(
+                        dotted, self._bind_arguments(
+                            node, env, self._signature_params(dotted, len(args_ast.value or []))
+                        )
+                    )
+                    if ctx in ("child", "root"):
+                        return {
+                            "kind": "behavior",
+                            "type": dotted,
+                            "arguments": bound_args,
+                            "source": self.source_ref(node.line),
+                        }
+                    return {
+                        "kind": "call",
+                        "type": dotted,
+                        "arguments": bound_args,
+                        "source": self.source_ref(node.line),
+                    }
+                return self._unparsed(
+                    node, "unknown-call", f"call to external helper {dotted}"
+                )
+            raise CsParseError("unsupported call target")
+        if kind == "new":
+            type_name = str(node.value)
+            args_ast = node.children[0]
+            init_ast = node.children[1]
+            is_array = type_name.endswith("[]")
+            if type_name == "State":
+                raw_pairs: list[tuple[str | None, Ast]] = args_ast.value or []
+                state_name = ""
+                children_specs = raw_pairs
+                if raw_pairs:
+                    first = raw_pairs[0][1]
+                    first_name = raw_pairs[0][0]
+                    if first_name is None and self._is_string_literal(first, env):
+                        state_name = str(self.eval_safe(first, env, "value"))
+                        children_specs = raw_pairs[1:]
+                children: list[object] = []
+                for _name, expr in children_specs:
+                    value = self._sanitize(self.eval_safe(expr, env, "child"))
+                    if isinstance(value, dict) and value.get("kind") in (
+                        "state", "behavior", "transition", "unparsed",
+                        "constructor", "call",
+                    ):
+                        children.append(value)
+                    elif isinstance(value, list):
+                        children.extend(value)
+                    elif value is not None:
+                        children.append({
+                            "kind": "expression",
+                            "source": self.source_ref(expr.line),
+                            "value": value,
+                        })
+                return {
+                    "kind": "state",
+                    "name": state_name,
+                    "children": children,
+                    "source": self.source_ref(node.line),
+                }
+            if is_array:
+                values: list[object] = []
+                items = init_ast.value or []
+                for _name, expr in items:
+                    values.append(self.eval_safe(expr, env, "value"))
+                return values
+            arg_count = len(args_ast.value or [])
+            params = self._signature_params(type_name, arg_count)
+            if type_name in self.transition_names or type_name.endswith("Transition"):
+                return {
+                    "kind": "transition",
+                    "type": type_name,
+                    "arguments": self._redact_prose_arguments(
+                        type_name, self._bind_arguments(node, env, params)
+                    ),
+                    "source": self.source_ref(node.line),
+                }
+            if type_name in self.behavior_names:
+                return {
+                    "kind": "behavior",
+                    "type": type_name,
+                    "arguments": self._redact_prose_arguments(
+                        type_name, self._bind_arguments(node, env, params)
+                    ),
+                    "source": self.source_ref(node.line),
+                }
+            # Value constructor (Cooldown, Position, Volley, Mode, ...).
+            result: dict[str, object] = {
+                "kind": "constructor",
+                "type": type_name,
+                "arguments": self._bind_arguments(node, env, params),
+                "source": self.source_ref(node.line),
+            }
+            if init_ast.value:
+                initializer = {}
+                for prop_name, expr in init_ast.value:
+                    initializer[str(prop_name)] = self.eval_safe(expr, env, "value")
+                result["initializer"] = initializer
+            if ctx in ("child", "root"):
+                # A constructor placed directly in a state is still preserved as a
+                # behavior node so it is not dropped.
+                return {
+                    "kind": "behavior",
+                    "type": type_name,
+                    "arguments": result["arguments"],
+                    "source": result["source"],
+                }
+            return result
+        raise CsParseError(f"unsupported AST node {kind}")
+
+    def _is_string_literal(self, node: Ast, env: dict[str, object]) -> bool:
+        if node.kind == "lit" and isinstance(node.value, str):
+            return True
+        if node.kind == "name" and node.value in env and isinstance(env[str(node.value)], str):
+            return True
+        return False
+
+    def _select_method(self, methods: list[dict[str, object]],
+                       arg_count: int) -> dict[str, object] | None:
+        for method in methods:
+            params = method.get("parameters") or []
+            required = sum(1 for p in params if "default" not in p and not p.get("params"))
+            has_params = any(p.get("params") for p in params)
+            if (len(params) >= arg_count and required <= arg_count) or (
+                has_params and arg_count >= required
+            ):
+                return method
+        return methods[0] if methods else None
+
+
+def _parse_registration_calls(behavior_source: BehaviorSource) -> list[dict[str, object]]:
+    """Find .Init/.Rework/.AddLoot/.SameLootAs chain calls with token spans."""
+    tokens = behavior_source.tokens
+    calls: list[dict[str, object]] = []
+    names = {"Init", "InitMany", "Rework", "AddLoot", "SameLootAs"}
+    i = 0
+    while i + 2 < len(tokens):
+        tok = tokens[i]
+        if tok.text == "." and tokens[i + 1].kind == "IDENT" and tokens[i + 1].text in names:
+            name = tokens[i + 1].text
+            if i + 2 < len(tokens) and tokens[i + 2].text == "(":
+                open_idx = i + 2
+                try:
+                    close_idx = _matching(tokens, open_idx)
+                except CsParseError:
+                    i += 1
+                    continue
+                arg_tokens = tokens[open_idx + 1:close_idx]
+                args = _split_top_level(arg_tokens, ",")
+                calls.append({
+                    "name": name,
+                    "line": tokens[i + 1].line,
+                    "start": open_idx + 1,
+                    "end": close_idx,
+                    "args": args,
+                })
+                i = close_idx + 1
+                continue
+        i += 1
+    return calls
+
+
+def _arg_string(args: list[list[CsToken]], index: int) -> str | None:
+    if index >= len(args):
+        return None
+    toks = args[index]
+    if len(toks) == 1 and toks[0].kind == "STRING":
+        return str(toks[0].value)
+    return None
+
+
+def _arg_or_none(args: list[list[CsToken]], index: int) -> list[CsToken] | None:
+    return args[index] if index < len(args) else None
+
+
+def _is_behavior_node(value: object) -> bool:
+    return isinstance(value, dict) and value.get("kind") in (
+        "state", "behavior", "transition", "unparsed"
+    )
+
+
+def build_behavior_archive(
+    extract_root: Path,
+    rel_paths: list[str],
+    worlds: list[str],
+    xml_objects: dict[str, object],
+    xml_projectiles: dict[str, object],
+    external: dict[str, list[dict[str, object]]],
+) -> dict[str, object]:
+    behavior_files = sorted(
+        rel for rel in rel_paths
+        if rel.startswith("source-text/server/wServer/logic/db/BehaviorDb")
+        and rel.endswith(".cs.txt")
+    )
+    vocab_prefixes = (
+        "source-text/server/wServer/logic/behaviors/",
+        "source-text/server/wServer/logic/transitions/",
+    )
+    core_names = {
+        "Behavior.cs.txt", "BehaviorDb.cs.txt", "BehaviorMath.cs.txt",
+        "ConditionalBehavior.cs.txt", "Cooldown.cs.txt", "CycleBehavior.cs.txt",
+        "State.cs.txt", "Transition.cs.txt", "DamageCounter.cs.txt",
+        "ModSpawnOnDeath.cs.txt",
+    }
+    vocab_files = sorted(
+        rel for rel in rel_paths
+        if rel.startswith(vocab_prefixes) and rel.endswith(".cs.txt")
+        or (rel.startswith("source-text/server/wServer/logic/")
+            and rel[len("source-text/server/wServer/logic/"):] in core_names)
+    )
+
+    # Load every BehaviorDb file once so partial-class helpers and local
+    # behavior classes can be shared across the vocabulary index.
+    behavior_sources: dict[str, BehaviorSource] = {}
+    for rel in behavior_files:
+        source = (extract_root / rel).read_text(encoding="utf-8")
+        behavior_sources[rel] = _load_behavior_source(rel, source)
+
+    class_records: list[tuple[str, dict[str, object]]] = []
+    class_texts: dict[str, str] = {}
+    parsed_sources: dict[str, dict[str, object]] = {}
+    for rel in vocab_files:
+        text = (extract_root / rel).read_text(encoding="utf-8")
+        class_texts[rel] = text
+        parsed = parse_csharp_file(rel, text)
+        parsed_sources[rel] = parsed
+        for cls in parsed["classes"]:
+            class_records.append((rel, cls))
+    for rel in behavior_files:
+        for cls in behavior_sources[rel].classes:
+            if str(cls.get("name")) != "BehaviorDb":
+                class_records.append((rel, cls))
+    behavior_names, transition_names, signatures = _classifier_behavior_names(class_records)
+
+    # Shared behavior vocabulary (class/constructor/method signatures only).
+    shared_helpers: dict[str, object] = {}
+    for rel in vocab_files:
+        parsed = parsed_sources[rel]
+        for cls in parsed["classes"]:
+            name = str(cls["name"])
+            entry = shared_helpers.setdefault(name, {
+                "kind": str(cls["kind"]),
+                "base": cls.get("base"),
+                "sources": [],
+                "constructors": [],
+                "methods": [],
+            })
+            entry["sources"].append(f"extract/{rel}:{cls['line']}")
+            for ctor in cls.get("constructors", []) or []:
+                entry["constructors"].append({
+                    "parameters": [
+                        {k: v for k, v in p.items() if k in ("name", "type", "default", "params")}
+                        for p in (ctor.get("parameters") or [])
+                    ],
+                    "source": f"extract/{rel}:{ctor.get('line')}",
+                })
+            for method in cls.get("methods", []) or []:
+                entry["methods"].append({
+                    "name": method.get("name"),
+                    "returnType": method.get("returnType"),
+                    "parameters": [
+                        {k: v for k, v in p.items() if k in ("name", "type", "default", "params")}
+                        for p in (method.get("parameters") or [])
+                    ],
+                    "source": f"extract/{rel}:{method.get('line')}",
+                })
+
+    unparsed = UnparsedCollector()
+    conflicts: list[dict[str, object]] = []
+    gaps: list[dict[str, object]] = []
+    archetypes_raw: dict[str, list[dict[str, object]]] = {}
+    registration_archetype_refs: list[dict[str, object]] = []
+
+    def add_external_stub(ident: str) -> bool:
+        entries = external.get(ident)
+        if not entries:
+            return False
+        entry = sorted(entries, key=lambda e: (str(e.get("_source")), str(e.get("type"))))[0]
+        xml_objects[ident] = {
+            "type": entry.get("type"),
+            "class": None,
+            "displayId": None,
+            "stats": None,
+            "texture": None,
+            "labels": [],
+            "flags": [],
+            "customHitbox": None,
+            "external": {
+                "kind": entry.get("kind"),
+                "from": entry.get("from"),
+                "sha": entry.get("sha"),
+            },
+            "source": entry["_source"],
+        }
+        conflicts.append({
+            "kind": "behavior-object-external-stub",
+            "sourceA": entry["_source"],
+            "sourceB": "extract game client (not present)",
+            "chosen": "stub-without-stats",
+            "note": (
+                "Behavior registration names an object id absent from inline XML; "
+                "an external marker supplies type metadata and stats/texture are omitted"
+            ),
+        })
+        return True
+
+    global_methods: dict[str, list[tuple[str, dict[str, object]]]] = {}
+    global_constants: dict[str, list[tuple[str, dict[str, object]]]] = {}
+    for rel in behavior_files:
+        bsource = behavior_sources[rel]
+        for method_name, method_list in bsource.methods.items():
+            for method in method_list:
+                method["_file"] = rel
+                global_methods.setdefault(method_name, []).append((rel, method))
+        for const_name, const in bsource.constants.items():
+            const["_file"] = rel
+            global_constants.setdefault(const_name, []).append((rel, const))
+
+    # Parse every BehaviorDb file.
+    for rel in behavior_files:
+        source = (extract_root / rel).read_text(encoding="utf-8")
+        bsource = behavior_sources[rel]
+        evaluator = BehaviorEvaluator(
+            bsource, behavior_names, transition_names, signatures, unparsed,
+            behavior_sources, global_methods, global_constants,
+        )
+        calls = _parse_registration_calls(bsource)
+        # Script helper methods from this file in shared vocabulary.
+        for method_name, method_list in sorted(bsource.methods.items()):
+            for method in method_list:
+                helpers_list = shared_helpers.setdefault("scriptHelpers", {})
+                key = f"{rel.split('/')[-1]}#{method_name}:{method.get('line')}"
+                helpers_list[key] = {
+                    "name": method_name,
+                    "returnType": method.get("returnType"),
+                    "parameters": [
+                        {k: v for k, v in p.items() if k in ("name", "type", "default", "params")}
+                        for p in (method.get("parameters") or [])
+                    ],
+                    "bodyKind": method.get("bodyKind"),
+                    "source": f"extract/{rel}:{method.get('line')}",
+                }
+        for call in calls:
+            kind = str(call["name"])
+            line = int(call["line"])
+            args: list[list[CsToken]] = call["args"]
+            source_ref = f"extract/{rel}:{line}"
+            target = _arg_string(args, 0)
+            if target is None and args and args[0]:
+                try:
+                    target_ast = parse_ast(args[0])
+                    target_value = evaluator.eval_safe(target_ast, {}, "value")
+                    if isinstance(target_value, str) and not target_value.startswith("extract/"):
+                        target = target_value
+                except CsParseError:
+                    target = None
+            if target is None:
+                snippet = source[bsource.tokens[int(call["start"])].start:
+                                 bsource.tokens[int(call["end"]) - 1].end]
+                ref = unparsed.add(source_ref, "registration-target",
+                                   f"{kind} first argument is not a string literal", snippet)
+                conflicts.append({
+                    "kind": "behavior-registration-unparsed",
+                    "sourceA": source_ref,
+                    "sourceB": kind,
+                    "chosen": "unparsed",
+                    "note": f"Registration target could not be parsed ({ref})",
+                })
+                continue
+            if kind in ("Init", "Rework"):
+                if len(args) < 2:
+                    ref = unparsed.add(source_ref, "registration-root-missing",
+                                       f"{kind} has no root state argument",
+                                       source[bsource.tokens[int(call["start"])].start:
+                                              bsource.tokens[int(call["end"]) - 1].end])
+                    conflicts.append({
+                        "kind": "behavior-registration-unparsed",
+                        "sourceA": source_ref,
+                        "sourceB": target,
+                        "chosen": "unparsed",
+                        "note": f"Registration has no parseable root state ({ref})",
+                    })
+                    continue
+                root_tokens = args[1]
+                try:
+                    root_ast = parse_ast(root_tokens)
+                    root_value = evaluator.eval_safe(root_ast, {}, "root")
+                    root_value = evaluator._sanitize(root_value)
+                except CsParseError as exc:
+                    snippet = source[root_tokens[0].start:root_tokens[-1].end]
+                    ref = unparsed.add(source_ref, "registration-root-unparsed",
+                                       str(exc), snippet)
+                    root_value = {"kind": "unparsed", "ref": ref, "source": source_ref}
+                if not _is_behavior_node(root_value):
+                    ref = unparsed.add(source_ref, "registration-root-nonstate",
+                                       "root argument did not evaluate to a state/behavior",
+                                       source[root_tokens[0].start:root_tokens[-1].end])
+                    root_value = {"kind": "unparsed", "ref": ref, "source": source_ref}
+                registration: dict[str, object] = {
+                    "kind": kind,
+                    "source": source_ref,
+                    "lootArgumentsOmitted": max(0, len(args) - 2),
+                    "root": root_value,
+                }
+                if kind == "Rework":
+                    registration["replacesPriorStates"] = True
+                archetypes_raw.setdefault(target, []).append(registration)
+            elif kind == "InitMany":
+                snippet = source[bsource.tokens[int(call["start"])].start:
+                                 bsource.tokens[int(call["end"]) - 1].end]
+                ref = unparsed.add(source_ref, "initmany-unsupported",
+                                   "InitMany range registration requires range expansion",
+                                   snippet)
+                conflicts.append({
+                    "kind": "behavior-registration-unparsed",
+                    "sourceA": source_ref,
+                    "sourceB": target,
+                    "chosen": "unparsed",
+                    "note": f"InitMany registration preserved as unparsed record {ref}",
+                })
+            elif kind == "AddLoot":
+                archetypes_raw.setdefault(target, []).append({
+                    "kind": "AddLoot",
+                    "source": source_ref,
+                    "lootArgumentsOmitted": max(0, len(args) - 1),
+                })
+            elif kind == "SameLootAs":
+                source_obj = _arg_string(args, 1)
+                archetypes_raw.setdefault(target, []).append({
+                    "kind": "SameLootAs",
+                    "source": source_ref,
+                    "sourceObjectId": source_obj,
+                })
+
+    # Resolve object ids, script helpers, and projectile slots.
+    def walk_nodes(value: object, owner: str, registration_source: str) -> None:
+        if isinstance(value, list):
+            for item in value:
+                walk_nodes(item, owner, registration_source)
+            return
+        if not isinstance(value, dict):
+            return
+        if value.get("kind") == "behavior":
+            type_name = str(value.get("type", ""))
+            base_type = type_name.split(".")[0]
+            if base_type not in behavior_names and base_type not in transition_names and base_type not in shared_helpers:
+                conflicts.append({
+                    "kind": "behavior-class-unresolved",
+                    "sourceA": str(value.get("source", registration_source)),
+                    "sourceB": type_name,
+                    "chosen": "unparsed-reference",
+                    "note": (
+                        f"Behavior class or helper {type_name!r} is not defined in the "
+                        "normalized shared behavior vocabulary"
+                    ),
+                })
+            args = value.get("arguments")
+            if isinstance(args, dict):
+                for key in ("projectileIndex", "projectileId"):
+                    if key in args:
+                        idx = args[key]
+                        if isinstance(idx, (int, float)) and not isinstance(idx, bool):
+                            slot = str(int(idx))
+                        elif isinstance(idx, str):
+                            slot = idx
+                        else:
+                            slot = None
+                        if slot is None:
+                            conflicts.append({
+                                "kind": "behavior-projectile-unresolved",
+                                "sourceA": str(value.get("source", registration_source)),
+                                "sourceB": f"{owner}#{idx}",
+                                "chosen": "unresolved",
+                                "note": "Projectile index is not a literal integer",
+                            })
+                        else:
+                            key = f"{owner}#{slot}"
+                            if key not in xml_projectiles:
+                                conflicts.append({
+                                    "kind": "behavior-projectile-unresolved",
+                                    "sourceA": str(value.get("source", registration_source)),
+                                    "sourceB": key,
+                                    "chosen": "unresolved",
+                                    "note": (
+                                        f"Behavior {type_name} names projectile slot {key!r}, "
+                                        "which is absent from the owner's XML Projectile elements"
+                                    ),
+                                })
+        for key in sorted(value):
+            if key in ("source", "kind", "type"):
+                continue
+            walk_nodes(value[key], owner, registration_source)
+
+    archetypes: dict[str, object] = {}
+    for object_id in sorted(set(archetypes_raw) | set(xml_objects)):
+        regs = archetypes_raw.get(object_id)
+        if not regs:
+            continue
+        if object_id not in xml_objects:
+            if not add_external_stub(object_id):
+                for reg in regs:
+                    conflicts.append({
+                        "kind": "behavior-object-unresolved",
+                        "sourceA": str(reg.get("source")),
+                        "sourceB": object_id,
+                        "chosen": "unresolved",
+                        "note": (
+                            "Behavior registration names an object id absent from both "
+                            "inline XML and external markers"
+                        ),
+                    })
+        init_regs = [r for r in regs if r.get("kind") == "Init"]
+        rework_regs = [r for r in regs if r.get("kind") == "Rework"]
+        if len(init_regs) > 1:
+            conflicts.append({
+                "kind": "duplicate-behavior-registration",
+                "sourceA": str(init_regs[0].get("source")),
+                "sourceB": str(init_regs[1].get("source")),
+                "chosen": "all-recorded",
+                "note": f"Object {object_id!r} has multiple Init registrations",
+            })
+        for rework in rework_regs:
+            if init_regs:
+                conflicts.append({
+                    "kind": "rework-overrides-init",
+                    "sourceA": str(init_regs[0].get("source")),
+                    "sourceB": str(rework.get("source")),
+                    "chosen": "rework",
+                    "note": (
+                        "Runtime post-pass Rework replaces the Init state machine for "
+                        f"{object_id!r}; both stanzas are preserved"
+                    ),
+                })
+        for reg in regs:
+            walk_nodes(reg.get("root"), object_id, str(reg.get("source")))
+            if "sourceObjectId" in reg and reg["sourceObjectId"] is not None:
+                src = reg["sourceObjectId"]
+                if src not in archetypes_raw:
+                    conflicts.append({
+                        "kind": "behavior-loot-source-unresolved",
+                        "sourceA": str(reg.get("source")),
+                        "sourceB": str(src),
+                        "chosen": "unresolved",
+                        "note": "SameLootAs references an object id with no registration",
+                    })
+        entry: dict[str, object] = {"registrations": regs}
+        entry["sources"] = sorted({str(r.get("source")) for r in regs})
+        archetypes[object_id] = entry
+
+    # Add external stubs for every object referenced by normalized behavior
+    # arguments that is not an XML object nor registration owner.
+    referenced_ids: set[str] = set()
+    def collect_string_ids(value: object) -> None:
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key in ("target", "child", "protectee", "anchor", "thrown",
+                           "picture", "obj", "group") and isinstance(child, str):
+                    referenced_ids.add(child)
+                else:
+                    collect_string_ids(child)
+        elif isinstance(value, list):
+            for item in value:
+                collect_string_ids(item)
+    for entry in archetypes.values():
+        if isinstance(entry, dict):
+            collect_string_ids(entry.get("registrations"))
+    for ident in sorted(referenced_ids):
+        if ident not in xml_objects:
+            if not add_external_stub(ident):
+                conflicts.append({
+                    "kind": "behavior-object-unresolved",
+                    "sourceA": "data/archetypes.json",
+                    "sourceB": ident,
+                    "chosen": "unresolved",
+                    "note": "Behavior argument names an unreferenced object id",
+                })
+
+    # Transposition gaps: record custom/non-core behavior classes and unparsed
+    # fragments as mechanics needing a future generic primitive.
+    used_behavior_types: set[str] = set()
+    def collect_types(value: object) -> None:
+        if isinstance(value, dict):
+            if value.get("kind") == "behavior" and isinstance(value.get("type"), str):
+                used_behavior_types.add(str(value["type"]).split(".")[0])
+            for child in value.values():
+                collect_types(child)
+        elif isinstance(value, list):
+            for item in value:
+                collect_types(item)
+    for entry in archetypes.values():
+        if isinstance(entry, dict):
+            collect_types(entry.get("registrations"))
+    core_behavior_vocabulary = {
+        "Shoot", "ShootTurning", "ShootSwing", "ShootVolleys", "ShootToward",
+        "ShapeModes", "AimedLaser", "BombPattern", "Grenade", "Wander", "Follow",
+        "Orbit", "OrbitSlots", "Swirl", "Charge", "StayBack", "StayCloseToSpawn",
+        "ReturnToSpawn", "MoveTo", "BackAndForth", "Buzz", "CornerHop", "Protect",
+        "StayAbove", "Prioritize", "Sequence", "Timed", "ChooseRandom", "If",
+        "Spawn", "SpawnGroup", "SpawnPack", "Reproduce", "TossObject", "InvisiToss",
+        "Transform", "TransformOnDeath", "SpawnOnDeath", "Decay", "Suicide",
+        "RemoveEntity", "OnDeath", "OnDeathBehavior", "ApplySetpiece", "Speak",
+        "ConditionalEffect", "ChangeSize", "SetAltTexture", "SetStyle", "Flash",
+        "FlashRepeat", "PlaySound", "SwitchMusic",
+    }
+    for type_name in sorted(used_behavior_types):
+        if type_name not in core_behavior_vocabulary and type_name in behavior_names:
+            gaps.append({
+                "kind": "custom-behavior-class",
+                "description": (
+                    f"Behavior class {type_name} is a dungeon-specific helper "
+                    "requiring a dedicated generic primitive or script-aware engine"
+                ),
+            })
+    for record in unparsed.records:
+        gaps.append({
+            "kind": "unparsed-behavior-fragment",
+            "description": (
+                f"Source fragment {record['id']} at {record['source']} "
+                f"({record['kind']}) could not be normalized"
+            ),
+        })
+
+    # Dialogue calls and prose string literals inside unparsed code fragments are
+    # truncated to an exact source prefix so no dialogue/prose text is retained.
+    prose_call_marker = re.compile(r"\b(?:Taunt|Speak|SayLine|TavernSay|Say|Talk)\s*\(")
+    prose_property_marker = re.compile(
+        r"\b[A-Za-z_]*(?:Line|Text|Message|Chat|Dialog|Speech|Taunt|Say)\w*\s*=\s*\""
+    )
+    literal_pattern = re.compile(r'"(?:[^"\\]|\\.)*"')
+    for record in unparsed.records:
+        snippet = str(record["snippet"])
+        cut = None
+        for marker in (prose_call_marker, prose_property_marker):
+            match = marker.search(snippet)
+            if match is not None and (cut is None or match.start() < cut):
+                cut = match.start()
+        for match in literal_pattern.finditer(snippet):
+            inner = match.group(0)[1:-1]
+            words = [w for w in re.split(r"\s+", inner) if w]
+            if len(words) >= 3 and " " in inner and re.search(r"[.!?,]", inner):
+                if cut is None or match.start() < cut:
+                    cut = match.start()
+        if cut is not None:
+            trimmed = snippet[:cut].rstrip()
+            record["snippet"] = trimmed if trimmed else snippet[:1]
+            record["dialogueCallOmitted"] = True
+
+    # World index across all extract worlds.
+    world_index: dict[str, object] = {}
+    for slug in worlds:
+        doc_rel = f"extract/dungeons/{slug}.md"
+        world_index[slug] = {
+            "behaviorFile": f"behaviors/{slug}.json",
+            "sourceDocument": doc_rel,
+        }
+
+    # Remove any remaining dialogue-like prose from behavior arguments while
+    # retaining ids that resolve to known object/projectile records.
+    known_ids = set(xml_objects) | {
+        str(entry.get("objectId"))
+        for entry in xml_projectiles.values()
+        if isinstance(entry.get("objectId"), str)
+    }
+    for entry in archetypes.values():
+        if isinstance(entry, dict):
+            _redact_tree_dialogue(entry.get("registrations"), known_ids)
+
+    return {
+        "archetypes": archetypes,
+        "sharedHelpers": shared_helpers,
+        "worldIndex": world_index,
+        "conflicts": conflicts,
+        "gaps": gaps,
+        "unparsed": unparsed.records,
+    }
+
+
+def _looks_like_prose(value: str) -> bool:
+    if " " not in value and "," not in value:
+        return False
+    if value.startswith("extract/") or "://" in value:
+        return False
+    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*", value):
+        return False
+    words = [word for word in re.split(r"\s+", value) if word]
+    if len(words) >= 3 and re.search(r"[.!?,;]", value):
+        return True
+    if len(words) >= 5 and len(value) >= 30:
+        return True
+    return False
+
+
+def _contains_value(value: object, predicate) -> bool:
+    if isinstance(value, str):
+        return bool(predicate(value))
+    if isinstance(value, list):
+        return any(_contains_value(item, predicate) for item in value)
+    if isinstance(value, dict):
+        return any(_contains_value(item, predicate) for item in value.values())
+    return False
+
+
+def _redact_tree_dialogue(value: object, known_ids: set[str]) -> None:
+    if isinstance(value, list):
+        for item in value:
+            _redact_tree_dialogue(item, known_ids)
+        return
+    if not isinstance(value, dict):
+        return
+    if value.get("kind") in ("behavior", "transition", "call", "constructor"):
+        args = value.get("arguments")
+        if isinstance(args, dict):
+            redacted: list[str] = []
+            for key in sorted(args):
+                child = args[key]
+                preserve_keys = {
+                    "targetState", "nextState", "target", "child", "children",
+                    "obj", "protectee", "anchor", "thrown", "picture", "group",
+                    "effect", "style",
+                }
+                if key in preserve_keys:
+                    continue
+                if isinstance(child, str) and child not in known_ids and _looks_like_prose(child):
+                    args[key] = None
+                    redacted.append(key)
+                elif not isinstance(child, (str, dict)) and _contains_value(
+                    child, lambda s: s not in known_ids and _looks_like_prose(s)
+                ):
+                    args[key] = None
+                    redacted.append(key)
+            if redacted:
+                existing = args.get("redactedDialogueFields")
+                names = set(existing) if isinstance(existing, list) else set()
+                names.update(redacted)
+                args["redactedDialogueFields"] = sorted(str(n) for n in names)
+    for key in sorted(value):
+        _redact_tree_dialogue(value[key], known_ids)
+
+
+def _sorted_conflicts(records: list[dict[str, object]]) -> list[dict[str, object]]:
+    ordered = sorted(
+        records,
+        key=lambda r: (
+            str(r.get("kind", "")),
+            str(r.get("sourceA", "")),
+            str(r.get("sourceB", "")),
+            str(r.get("chosen", "")),
+            str(r.get("note", "")),
+        ),
+    )
+    return [
+        {key: record[key] for key in sorted(record)}
+        for record in ordered
+    ]
+
+
 def build_archive_files(extract_root: Path) -> dict[str, str]:
     rel_paths, hashes, worlds = read_extract(extract_root)
 
@@ -357,12 +3399,41 @@ def build_archive_files(extract_root: Path) -> dict[str, str]:
         "files": manifest_files,
     }
 
-    objects = {"objects": {}}
-    projectiles = {"projectiles": {}}
-    textures = {"textures": {}}
-    archetypes = {"archetypes": {}}
-    conflicts = {"conflicts": []}
-    gaps = {"gaps": []}
+    xml_catalogue = collect_xml_catalogues(extract_root, rel_paths)
+    behavior_archive = build_behavior_archive(
+        extract_root,
+        rel_paths,
+        worlds,
+        xml_catalogue["objects"],
+        xml_catalogue["projectiles"],
+        xml_catalogue["external"],
+    )
+    objects = {"objects": xml_catalogue["objects"]}
+    projectiles = {"projectiles": xml_catalogue["projectiles"]}
+    textures = {"textures": xml_catalogue["textures"]}
+    archetypes = {
+        "archetypes": behavior_archive["archetypes"],
+        "sharedHelpers": behavior_archive["sharedHelpers"],
+        "worldIndex": behavior_archive["worldIndex"],
+    }
+    all_conflicts = _sorted_conflicts(
+        list(xml_catalogue["conflicts"]) + list(behavior_archive["conflicts"])
+    )
+    conflicts = {"conflicts": all_conflicts}
+    gap_records = list(behavior_archive["gaps"])
+    for entry in xml_catalogue["objects"].values():
+        if isinstance(entry, dict) and entry.get("external") is not None:
+            pass
+    unique_gaps: list[dict[str, object]] = []
+    seen_gaps: set[tuple[str, str]] = set()
+    for record in gap_records:
+        key = (str(record.get("kind")), str(record.get("description")))
+        if key in seen_gaps:
+            continue
+        seen_gaps.add(key)
+        unique_gaps.append({"kind": key[0], "description": key[1]})
+    gaps = {"gaps": sorted(unique_gaps, key=lambda r: (r["kind"], r["description"]))}
+    unparsed = {"unparsed": behavior_archive["unparsed"]}
 
     coverage_worlds: dict[str, dict[str, object]] = {}
     behavior_files: dict[str, str] = {}
@@ -372,7 +3443,12 @@ def build_archive_files(extract_root: Path) -> dict[str, str]:
     for slug in worlds:
         behavior_file = f"behaviors/{slug}.json"
         behavior_files[f"data/{behavior_file}"] = canonical_json(
-            {"world": slug, "behaviors": []}
+            {
+                "world": slug,
+                "schema": "exalted-sanctum-behavior-v1",
+                "behaviors": [],
+                "sources": [],
+            }
         )
         encounter_files[f"data/encounters/{slug}.json"] = canonical_json(
             {
@@ -394,11 +3470,21 @@ def build_archive_files(extract_root: Path) -> dict[str, str]:
         }
 
     coverage = {"worlds": coverage_worlds, "totals": total_counts}
-    conflicts_md = (
-        "# Exalted Sanctum Combat Data Conflicts\n\n"
-        "Generated index of script-vs-XML conflicts and ambiguities.\n\n"
-        "No conflicts recorded yet.\n"
-    )
+    conflicts_lines = [
+        "# Exalted Sanctum Combat Data Conflicts",
+        "",
+        "Generated index of script-vs-XML conflicts and ambiguities.",
+        "",
+        f"Recorded conflicts: {len(all_conflicts)}.",
+        "",
+    ]
+    for entry in all_conflicts:
+        conflicts_lines.append(
+            f"- `{entry.get('kind')}`: `{entry.get('sourceA')}` vs "
+            f"`{entry.get('sourceB')}`; chosen `{entry.get('chosen')}` — "
+            f"{entry.get('note')}"
+        )
+    conflicts_md = "\n".join(conflicts_lines) + "\n"
 
     generated: dict[str, str] = {
         "source-manifest.json": canonical_json(manifest),
@@ -411,6 +3497,7 @@ def build_archive_files(extract_root: Path) -> dict[str, str]:
         "conflicts.json": canonical_json(conflicts),
         "CONFLICTS.md": conflicts_md,
         "transposition-gaps.json": canonical_json(gaps),
+        "unparsed.json": canonical_json(unparsed),
     }
     generated.update(behavior_files)
     generated.update(encounter_files)
@@ -541,6 +3628,88 @@ def require_nonneg_int(value: object, where: str) -> int:
     return value
 
 
+def require_source_ref(value: object, where: str) -> str:
+    text = require_str(value, where)
+    if not text.startswith("extract/") or "\\" in text:
+        raise ArchiveError(f"{where}: source must be a snapshot-relative extract/ reference: {text!r}")
+    return text
+
+
+def require_scalar(value: object, where: str) -> object:
+    if isinstance(value, (dict, list)):
+        raise ArchiveError(f"{where}: expected scalar value")
+    if isinstance(value, float) and (value != value or value in (float("inf"), float("-inf"))):
+        raise ArchiveError(f"{where}: non-finite number")
+    return value
+
+
+def check_texture_ref(
+    texture: object,
+    where: str,
+    textures: dict[str, object],
+) -> None:
+    if texture is None:
+        return
+    tex = require_dict(texture, where)
+    file_name = require_str(tex.get("file"), f"{where}.file")
+    if file_name not in textures:
+        raise ArchiveError(f"{where}.file references missing texture {file_name!r}")
+    entry = require_dict(textures[file_name], f"textures[{file_name!r}]")
+    indices = require_list(entry.get("indices"), f"textures[{file_name!r}].indices")
+    index = tex.get("index")
+    if index is not None:
+        if not isinstance(index, int) or isinstance(index, bool):
+            raise ArchiveError(f"{where}.index: expected integer or null")
+        if index not in indices:
+            raise ArchiveError(
+                f"{where}.index {index} is not listed for texture {file_name!r}"
+            )
+
+
+def validate_behavior_value(
+    value: object,
+    where: str,
+    unparsed_ids: set[str],
+) -> None:
+    if isinstance(value, dict):
+        kind = value.get("kind")
+        if kind is not None:
+            if not isinstance(kind, str):
+                raise ArchiveError(f"{where}.kind: expected string")
+            if "source" in value:
+                require_source_ref(value["source"], f"{where}.source")
+            if kind == "unparsed":
+                ref = require_str(value.get("ref"), f"{where}.ref")
+                if ref not in unparsed_ids:
+                    raise ArchiveError(f"{where}.ref references missing unparsed record {ref!r}")
+            elif kind == "state":
+                require_str(value.get("name", ""), f"{where}.name", non_empty=False)
+                children = require_list(value.get("children"), f"{where}.children")
+                for index, child in enumerate(children):
+                    validate_behavior_value(child, f"{where}.children[{index}]", unparsed_ids)
+            elif kind in ("behavior", "transition", "call", "constructor"):
+                require_str(value.get("type"), f"{where}.type")
+                args = require_dict(value.get("arguments", {}), f"{where}.arguments")
+                for key, child in args.items():
+                    validate_behavior_value(child, f"{where}.arguments.{key}", unparsed_ids)
+            elif kind == "expression":
+                nested = value.get("value")
+                if isinstance(nested, (dict, list)):
+                    validate_behavior_value(nested, f"{where}.value", unparsed_ids)
+                else:
+                    require_scalar(nested, f"{where}.value")
+            else:
+                raise ArchiveError(f"{where}.kind: unknown behavior node kind {kind!r}")
+        for key, child in value.items():
+            if key in ("contents",):
+                validate_behavior_value(child, f"{where}.{key}", unparsed_ids)
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            validate_behavior_value(item, f"{where}[{index}]", unparsed_ids)
+    else:
+        require_scalar(value, where)
+
+
 def check_references(
     node: object,
     pointer: str,
@@ -548,18 +3717,19 @@ def check_references(
     objects: dict[str, object],
     projectiles: dict[str, object],
     archetypes: dict[str, object],
+    allowed_missing_objects: set[str] | None = None,
 ) -> None:
     if isinstance(node, dict):
         for key in sorted(node):
             child = node[key]
             child_pointer = f"{pointer}.{key}"
-            if key == "objectId":
+            if key == "objectId" and isinstance(child, str):
                 ident = require_str(child, child_pointer)
-                if ident not in objects:
+                if ident not in objects and ident not in (allowed_missing_objects or set()):
                     raise ArchiveError(
                         f"{pointer}.objectId references missing object id {ident!r}"
                     )
-            elif key == "projectileId":
+            elif key == "projectileId" and isinstance(child, str):
                 ident = require_str(child, child_pointer)
                 if ident not in projectiles:
                     raise ArchiveError(
@@ -585,6 +3755,7 @@ def check_references(
                 objects,
                 projectiles,
                 archetypes,
+                allowed_missing_objects,
             )
     elif isinstance(node, list):
         for index, item in enumerate(node):
@@ -595,6 +3766,7 @@ def check_references(
                 objects,
                 projectiles,
                 archetypes,
+                allowed_missing_objects,
             )
 
 
@@ -647,6 +3819,64 @@ def check_archive(archive: Path) -> None:
     gaps_doc = require_dict(
         loaded["transposition-gaps.json"], "transposition-gaps.json"
     )
+    unparsed_doc = require_dict(loaded["unparsed.json"], "unparsed.json")
+
+    if set(conflicts_doc) != {"conflicts"}:
+        raise ArchiveError("conflicts.json: expected top-level key 'conflicts'")
+    conflicts = require_list(conflicts_doc["conflicts"], "conflicts.json:conflicts")
+    conflict_kinds: set[str] = set()
+    unresolved_projectiles: set[tuple[object, object]] = set()
+    unresolved_objects: set[str] = set()
+    for index, entry in enumerate(conflicts):
+        where = f"conflicts.json:conflicts[{index}]"
+        entry_dict = require_dict(entry, where)
+        for key in ("kind", "sourceA", "sourceB", "chosen", "note"):
+            if key not in entry_dict:
+                raise ArchiveError(f"{where}: missing required field {key!r}")
+        for key in ("kind", "sourceA", "sourceB", "note"):
+            require_str(entry_dict[key], f"{where}.{key}")
+        kind = str(entry_dict["kind"])
+        conflict_kinds.add(kind)
+        if kind == "projectile-object-unresolved":
+            unresolved_projectiles.add((entry_dict["sourceA"], entry_dict["sourceB"]))
+        elif kind == "behavior-object-unresolved":
+            unresolved_objects.add(str(entry_dict["sourceB"]))
+    conflict_order = [
+        (
+            str(r.get("kind", "")),
+            str(r.get("sourceA", "")),
+            str(r.get("sourceB", "")),
+            str(r.get("chosen", "")),
+            str(r.get("note", "")),
+        )
+        for r in conflicts
+    ]
+    if conflict_order != sorted(conflict_order):
+        raise ArchiveError("conflicts.json: conflicts must be deterministically sorted")
+
+    if set(unparsed_doc) != {"unparsed"}:
+        raise ArchiveError("unparsed.json: expected top-level key 'unparsed'")
+    unparsed_records = require_list(unparsed_doc["unparsed"], "unparsed.json:unparsed")
+    unparsed_ids: set[str] = set()
+    for index, entry in enumerate(unparsed_records):
+        where = f"unparsed.json:unparsed[{index}]"
+        entry_dict = require_dict(entry, where)
+        if not {"id", "kind", "message", "snippet", "source"} <= set(entry_dict) or not set(entry_dict) <= {
+            "id", "kind", "message", "snippet", "source", "dialogueCallOmitted"
+        }:
+            raise ArchiveError(
+                f"{where}: expected id, kind, message, snippet and source"
+            )
+        ident = require_str(entry_dict["id"], f"{where}.id")
+        if ident in unparsed_ids:
+            raise ArchiveError(f"{where}: duplicate unparsed id {ident!r}")
+        unparsed_ids.add(ident)
+        require_str(entry_dict["kind"], f"{where}.kind")
+        require_str(entry_dict["message"], f"{where}.message")
+        require_str(entry_dict["snippet"], f"{where}.snippet")
+        if "dialogueCallOmitted" in entry_dict and not isinstance(entry_dict["dialogueCallOmitted"], bool):
+            raise ArchiveError(f"{where}.dialogueCallOmitted: expected boolean")
+        require_source_ref(entry_dict["source"], f"{where}.source")
 
     # --- inventory ---
     if inventory.get("scope") != "extract/":
@@ -753,10 +3983,13 @@ def check_archive(archive: Path) -> None:
         (objects_doc, "objects", "data/objects.json"),
         (projectiles_doc, "projectiles", "data/projectiles.json"),
         (textures_doc, "textures", "data/textures.json"),
-        (archetypes_doc, "archetypes", "data/archetypes.json"),
     ):
         if set(doc) != {doc_key}:
             raise ArchiveError(f"{name}: expected top-level key {doc_key!r}")
+    if set(archetypes_doc) != {"archetypes", "sharedHelpers", "worldIndex"}:
+        raise ArchiveError(
+            "data/archetypes.json: expected archetypes, sharedHelpers and worldIndex"
+        )
     objects = require_dict(objects_doc["objects"], "data/objects.json:objects")
     projectiles = require_dict(
         projectiles_doc["projectiles"], "data/projectiles.json:projectiles"
@@ -765,33 +3998,49 @@ def check_archive(archive: Path) -> None:
     archetypes = require_dict(
         archetypes_doc["archetypes"], "data/archetypes.json:archetypes"
     )
+    shared_helpers = require_dict(
+        archetypes_doc["sharedHelpers"], "data/archetypes.json:sharedHelpers"
+    )
+    world_index = require_dict(
+        archetypes_doc["worldIndex"], "data/archetypes.json:worldIndex"
+    )
+
+    for ident, entry in textures.items():
+        where = f"data/textures.json:textures[{ident!r}]"
+        entry_dict = require_dict(entry, where)
+        if entry_dict.get("file") != ident:
+            raise ArchiveError(f"{where}.file must equal its sheet key {ident!r}")
+        indices = require_list(entry_dict.get("indices"), f"{where}.indices")
+        check_ints = []
+        for index, value in enumerate(indices):
+            check_ints.append(require_nonneg_int(value, f"{where}.indices[{index}]"))
+        if check_ints != sorted(set(check_ints)):
+            raise ArchiveError(f"{where}.indices must be sorted unique integers")
+        for key in set(entry_dict) - {"file", "indices", "hasUnparsedIndex"}:
+            raise ArchiveError(f"{where}: unexpected texture key {key!r}")
 
     for ident, entry in objects.items():
         where = f"data/objects.json:objects[{ident!r}]"
         entry_dict = require_dict(entry, where)
-        for key in ("stats", "texture"):
+        for key in ("stats", "texture", "customHitbox", "external"):
             if key in entry_dict and entry_dict[key] is not None:
+                if key == "customHitbox" and entry_dict[key] is True:
+                    continue
                 require_dict(entry_dict[key], f"{where}.{key}")
         for key in ("labels", "flags"):
             if key in entry_dict and entry_dict[key] is not None:
-                require_list(entry_dict[key], f"{where}.{key}")
-        for key in ("type", "class", "displayId", "source"):
+                values = require_list(entry_dict[key], f"{where}.{key}")
+                for index, value in enumerate(values):
+                    require_str(value, f"{where}.{key}[{index}]")
+        for key in ("type", "class", "displayId", "source", "group", "terrain"):
             if key in entry_dict and entry_dict[key] is not None:
                 require_str(entry_dict[key], f"{where}.{key}")
-        texture = entry_dict.get("texture")
-        if isinstance(texture, dict):
-            texture_file = texture.get("file")
-            if texture_file is not None:
-                texture_file = require_str(texture_file, f"{where}.texture.file")
-                if texture_file not in textures:
-                    raise ArchiveError(
-                        f"{where}.texture.file references missing texture {texture_file!r}"
-                    )
-            if "index" in texture and texture["index"] is not None:
-                if not isinstance(texture["index"], int) or isinstance(
-                    texture["index"], bool
-                ):
-                    raise ArchiveError(f"{where}.texture.index: expected integer")
+        require_source_ref(entry_dict.get("source"), f"{where}.source")
+        stats = entry_dict.get("stats")
+        if isinstance(stats, dict):
+            for key, value in stats.items():
+                require_scalar(value, f"{where}.stats.{key}")
+        check_texture_ref(entry_dict.get("texture"), f"{where}.texture", textures)
 
     for ident, entry in projectiles.items():
         where = f"data/projectiles.json:projectiles[{ident!r}]"
@@ -799,29 +4048,90 @@ def check_archive(archive: Path) -> None:
         if "objectId" not in entry_dict:
             raise ArchiveError(f"{where}: missing objectId")
         object_id = require_str(entry_dict["objectId"], f"{where}.objectId")
-        if object_id not in objects:
+        if object_id not in objects and (entry_dict.get("source"), object_id) not in unresolved_projectiles:
             raise ArchiveError(
-                f"{where}.objectId references missing object id {object_id!r}"
+                f"{where}.objectId references missing unresolved object id {object_id!r}"
             )
-        for key in ("damage", "speed", "lifetimeMs", "size"):
+        for key in ("damage", "speed", "lifetimeMs", "size", "turnRate",
+                    "amplitude", "frequency", "angleCorrection", "rotation",
+                    "acceleration", "accelerationDelay", "speedClamp",
+                    "circleTurnAngle", "circleTurnDelay", "turnRateDelay",
+                    "turnStopTime", "turnClamp", "magnitude", "collisionMult",
+                    "laser", "minDamage", "maxDamage", "projectileIndex"):
             if key in entry_dict and entry_dict[key] is not None:
                 if not isinstance(entry_dict[key], (int, float)) or isinstance(
                     entry_dict[key], bool
                 ):
                     raise ArchiveError(f"{where}.{key}: expected number")
-        for key in ("armorPiercing", "multiHit"):
+        for key in ("armorPiercing", "multiHit", "faceDir", "passesCover",
+                    "particleTrail", "protectFromSink", "boomerang", "wavy",
+                    "parametric"):
             if key in entry_dict and entry_dict[key] is not None:
                 if not isinstance(entry_dict[key], bool):
                     raise ArchiveError(f"{where}.{key}: expected boolean")
-        if "conditions" in entry_dict and entry_dict["conditions"] is not None:
-            require_list(entry_dict["conditions"], f"{where}.conditions")
-        if "source" in entry_dict and entry_dict["source"] is not None:
-            require_str(entry_dict["source"], f"{where}.source")
+        conditions = require_list(entry_dict.get("conditions"), f"{where}.conditions")
+        for index, condition in enumerate(conditions):
+            cond_where = f"{where}.conditions[{index}]"
+            cond = require_dict(condition, cond_where)
+            require_str(cond.get("effect"), f"{cond_where}.effect")
+            if cond.get("target") not in ("player", "pet"):
+                raise ArchiveError(f"{cond_where}.target: expected 'player' or 'pet'")
+            duration = cond.get("durationSeconds")
+            if duration is not None and (
+                not isinstance(duration, (int, float)) or isinstance(duration, bool)
+            ):
+                raise ArchiveError(f"{cond_where}.durationSeconds: expected number or null")
+        require_source_ref(entry_dict.get("source"), f"{where}.source")
+        check_texture_ref(entry_dict.get("texture"), f"{where}.texture", textures)
 
-    for ident, entry in textures.items():
-        require_dict(entry, f"data/textures.json:textures[{ident!r}]")
+    for ident, entry in shared_helpers.items():
+        where = f"data/archetypes.json:sharedHelpers[{ident!r}]"
+        entry_dict = require_dict(entry, where)
+        if ident == "scriptHelpers":
+            for key, helper in entry_dict.items():
+                helper_where = f"{where}.{key}"
+                helper_dict = require_dict(helper, helper_where)
+                require_str(helper_dict.get("name"), f"{helper_where}.name")
+                require_source_ref(helper_dict.get("source"), f"{helper_where}.source")
+                require_list(helper_dict.get("parameters"), f"{helper_where}.parameters")
+            continue
+        require_str(entry_dict.get("kind"), f"{where}.kind")
+        require_list(entry_dict.get("sources"), f"{where}.sources")
+        require_list(entry_dict.get("constructors"), f"{where}.constructors")
+        require_list(entry_dict.get("methods"), f"{where}.methods")
+
+    if sorted(world_index) != world_names:
+        raise ArchiveError(
+            "data/archetypes.json: worldIndex must list exactly the inventory worlds"
+        )
+    for slug, entry in world_index.items():
+        where = f"data/archetypes.json:worldIndex[{slug!r}]"
+        entry_dict = require_dict(entry, where)
+        expected_file = f"behaviors/{slug}.json"
+        if entry_dict.get("behaviorFile") != expected_file:
+            raise ArchiveError(f"{where}.behaviorFile must be {expected_file!r}")
+        doc_rel = entry_dict.get("sourceDocument")
+        if doc_rel != f"extract/dungeons/{slug}.md":
+            raise ArchiveError(f"{where}.sourceDocument must reference the world document")
+
     for ident, entry in archetypes.items():
-        require_dict(entry, f"data/archetypes.json:archetypes[{ident!r}]")
+        where = f"data/archetypes.json:archetypes[{ident!r}]"
+        entry_dict = require_dict(entry, where)
+        if ident not in objects and ident not in unresolved_objects:
+            raise ArchiveError(f"{where}: object id is unresolved and not recorded in conflicts.json")
+        registrations = require_list(entry_dict.get("registrations"), f"{where}.registrations")
+        if not registrations:
+            raise ArchiveError(f"{where}: registrations must not be empty")
+        for index, registration in enumerate(registrations):
+            reg_where = f"{where}.registrations[{index}]"
+            reg = require_dict(registration, reg_where)
+            require_str(reg.get("kind"), f"{reg_where}.kind")
+            require_source_ref(reg.get("source"), f"{reg_where}.source")
+            if "root" in reg:
+                validate_behavior_value(reg["root"], f"{reg_where}.root", unparsed_ids)
+        sources = require_list(entry_dict.get("sources"), f"{where}.sources")
+        for index, source in enumerate(sources):
+            require_source_ref(source, f"{where}.sources[{index}]")
 
     # --- per-world behavior and encounter files ---
     behavior_dir = archive / "data" / "behaviors"
@@ -850,7 +4160,12 @@ def check_archive(archive: Path) -> None:
         encounter = require_dict(loaded.get(encounter_rel), encounter_rel)
         if behavior.get("world") != slug:
             raise ArchiveError(f"{behavior_rel}: world must be {slug!r}")
+        if behavior.get("schema") != "exalted-sanctum-behavior-v1":
+            raise ArchiveError(f"{behavior_rel}: unexpected behavior schema")
         behaviors_list = require_list(behavior.get("behaviors"), f"{behavior_rel}:behaviors")
+        behavior_sources = require_list(behavior.get("sources"), f"{behavior_rel}:sources")
+        for index, source in enumerate(behavior_sources):
+            require_source_ref(source, f"{behavior_rel}:sources[{index}]")
         if encounter.get("world") != slug:
             raise ArchiveError(f"{encounter_rel}: world must be {slug!r}")
         expected_behavior = f"behaviors/{slug}.json"
@@ -942,28 +4257,24 @@ def check_archive(archive: Path) -> None:
             )
 
     # --- conflicts and transposition gaps ---
-    if set(conflicts_doc) != {"conflicts"}:
-        raise ArchiveError("conflicts.json: expected top-level key 'conflicts'")
-    conflicts = require_list(conflicts_doc["conflicts"], "conflicts.json:conflicts")
-    for index, entry in enumerate(conflicts):
-        where = f"conflicts.json:conflicts[{index}]"
-        entry_dict = require_dict(entry, where)
-        for key in ("kind", "sourceA", "sourceB", "chosen", "note"):
-            if key not in entry_dict:
-                raise ArchiveError(f"{where}: missing required field {key!r}")
-        for key in ("kind", "sourceA", "sourceB", "note"):
-            require_str(entry_dict[key], f"{where}.{key}")
-
     if set(gaps_doc) != {"gaps"}:
         raise ArchiveError("transposition-gaps.json: expected top-level key 'gaps'")
     gaps = require_list(gaps_doc["gaps"], "transposition-gaps.json:gaps")
+    gap_keys = []
     for index, entry in enumerate(gaps):
         where = f"transposition-gaps.json:gaps[{index}]"
         entry_dict = require_dict(entry, where)
         for key in ("kind", "description"):
             require_str(entry_dict.get(key), f"{where}.{key}")
+        gap_keys.append((entry_dict["kind"], entry_dict["description"]))
+    if gap_keys != sorted(set(gap_keys)):
+        raise ArchiveError("transposition-gaps.json: gaps must be sorted unique entries")
 
     # --- cross references across every generated JSON document ---
+    allowed_missing_objects = set(unresolved_objects) | {
+        str(source_b) for _source_a, source_b in unresolved_projectiles
+        if isinstance(source_b, str)
+    }
     for rel in sorted(loaded):
         check_references(
             loaded[rel],
@@ -972,6 +4283,7 @@ def check_archive(archive: Path) -> None:
             objects,
             projectiles,
             archetypes,
+            allowed_missing_objects,
         )
 
 

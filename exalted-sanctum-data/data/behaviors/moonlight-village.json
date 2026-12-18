@@ -1,4 +1,6 @@
 {
   "behaviors": [],
+  "schema": "exalted-sanctum-behavior-v1",
+  "sources": [],
   "world": "moonlight-village"
 }

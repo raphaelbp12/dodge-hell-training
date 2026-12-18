@@ -38,3 +38,36 @@ No app changes; no test files (DC-V62-8).
 **Focused checks:** all 55 extract worlds appear in the behavior index; every registration's object/projectile/behavior id resolves or has a conflict/unparsed record; `--check` passes; deterministic two-run hash comparison; no prose/dialogue/URLs/binary files.
 
 **Acceptance:** behavior registrations and shared behavior schema are normalized across all worlds with explicit gaps/conflicts and deterministic output.
+
+## Execution Record
+
+Date: 2026-12-18. Implemented steps 174.1 and 174.2 only; statuses left pending.
+
+### Changed files
+
+- Extended `exalted-sanctum-data/scripts/normalize.py`: XML catalogue normalization (`--extract` writes `data/objects.json`, `data/projectiles.json`, `data/textures.json`, `conflicts.json`, `CONFLICTS.md`), C# behavior registration parser/normalizer (`data/archetypes.json`, `unparsed.json`, `transposition-gaps.json`), shared helper vocabulary, 55-world index and per-world `data/behaviors/<world>.json` schema; expanded `--check` validation to the new schemas, references and unresolved-conflict records.
+- Regenerated archive data with the script: `data/objects.json`, `data/projectiles.json`, `data/textures.json`, `data/archetypes.json`, all 55 `data/behaviors/<world>.json`, `conflicts.json`, `CONFLICTS.md`, `transposition-gaps.json`, and new `unparsed.json`; no hand edits to generated JSON.
+- Updated only this execution record; no file under `app/` changed and no test files were added.
+
+### Checks run
+
+- `python exalted-sanctum-data/scripts/normalize.py --extract <snapshot>` (fresh temp output) and `--check` passed; two fresh runs produced 121 byte-identical generated files each, matching the committed generated files.
+- `python exalted-sanctum-data/scripts/normalize.py --check` passed on the committed archive.
+- All generated JSON parses canonically; all 118 texture sheets and object texture indices resolve; 0 unreported projectile ObjectId references; 1,244 unparsed references resolve; all 55 worlds appear in `worldIndex`, inventory, coverage and behavior files.
+- Source counts verified: 979 inventory files / category sum 979 / 55 worlds; 1,157 XML projectile slots normalized; 1,381 inline XML objects scanned (1,334 combat-class objects retained, non-combat Player/Container/merchant/item classes excluded, plus external/behavior stubs).
+- Audits found no binary files, no absolute paths/URLs in generated data, no dialogue/prose strings in behavior arguments or unparsed snippets, and `git diff -- app/` was empty.
+- `npm run verify` and mutation commands were not run because only non-app archive files and this execution record changed.
+
+### Choices made
+
+- XML objects use snapshot-relative JSON path + `#<id>` anchors (the sanitized XML JSON has no line metadata); script references use `extract/source-text/...:line`.
+- XML `Object` classes are filtered to combat classes; external marker stubs retain `type`/marker metadata and leave stats/texture `null`, with conflicts. Projectile slots missing `@id` are keyed as `#0` (descriptor default) while recording `projectileId: null` and a conflict.
+- `textures.json` is keyed by sheet file with sorted referenced indices; object `texture` is the primary Texture/AnimatedTexture (or `null`), while all nested texture references are still collected.
+- Behavior registrations preserve nested State/behavior/transition/call structures with constructor parameter names, raw numeric units, source lines, script helper inlining for simple expression/return methods, shared helper vocabulary, and structured `unparsed` records for imperative/block-lambda fragments. `AddLoot` loot arguments are omitted per DC-V62-3.
+- Dialogue arguments and dialogue-bearing fragments are redacted/truncated from normalized outputs while preserving source references; per-world behavior files carry the established schema/skeleton and global registration/world indexes live in `data/archetypes.json`.
+
+### Findings
+
+- 1,157 projectile slots normalized; 110 projectile ObjectId references have no inline or external marker and are explicitly recorded as `projectile-object-unresolved`; 25 slots omit `Projectile/@id` and are recorded in conflicts.
+- 1,864 objects are minimal external/behavior stubs because the extract contains only `@exalt` markers without client stats; 2,179 object ids have behavior registrations; 578 unparsed source fragments and 3,976 conflicts/gaps records document remaining non-normalizable/imperative helpers and unresolved references.
+- No blockers. `npm run verify` was intentionally skipped per plan V62 review gate.
