@@ -1,8 +1,11 @@
 import { expect, test } from "vitest";
 import { AUTHORED_MONSTER_FILES, AUTHORED_PROJECTILES } from "../config/data";
 import { ENCOUNTER_CONFIG, encounterConfigOf, validateEncounterConfig, type EncounterConfig, type PhaseSpec } from "../config/encounter";
+import { archetypeFromAuthored } from "../config/encounter/authored";
 import { validateArchetypes } from "../config/validate/monster";
 import { phaseViewOf } from "../phaser/view";
+import type { SimulationInput } from "../models";
+import { weaponTouchesEnemy } from "./combat";
 import { advanceSimulation, createSimulation } from "./simulation";
 import { IDLE_INPUT as idle, STEP_SECONDS as STEP, startGodMode } from "./test-support";
 
@@ -187,4 +190,143 @@ test("authored data rejects a phase with both a timed and a clock exit", () => {
       phases[0].exitAfterSeconds = 90;
     }),
   ).toThrow(/exitAfterClockSeconds/);
+});
+
+// Plan V61 step 174.1 (DC-V61-6 to DC-V61-8): striking the primary enemy speeds the survive clock.
+const aimed = { ...idle, aimRadians: 0 };
+
+/** The core's phases with `strike` on each, no zone unless given, and a survive goal unless `goal` is false. */
+function strikeConfig(
+  strike: number | undefined,
+  clock: number | undefined,
+  extra: { zone?: EncounterConfig["surviveZone"]; goal?: boolean } = {},
+): EncounterConfig {
+  const { surviveZone: _zone, ...rest } = configWith(clock === undefined ? [clock] : [clock, undefined], extra.goal === false ? {} : { surviveSeconds: 1000 });
+  const phases = rest.archetypes[CORE.id].phases.map((spec) => ({ ...spec, strikeClockMultiplier: strike }));
+  return {
+    ...rest,
+    ...(extra.zone === undefined ? {} : { surviveZone: extra.zone }),
+    archetypes: { ...rest.archetypes, [CORE.id]: { ...CORE, phases } },
+  };
+}
+
+const onCore = (state: State) => {
+  state.player.positionTiles = { ...core(state).positionTiles };
+};
+
+/** Runs `steps` steps with the player on the core, aiming at it, and returns the clock ticks they added. */
+function strikeTicks(state: State, steps: number, input: SimulationInput = aimed, place = onCore): number {
+  const before = state.surviveClockTicks;
+  for (let i = 0; i < steps; i++) {
+    place(state);
+    advanceSimulation(state, STEP, input);
+  }
+  return state.surviveClockTicks - before;
+}
+
+test("a strike on a boss without health adds two clock seconds a second, and a second without contact adds one", () => {
+  const state = startGodMode(strikeConfig(2, undefined), SEED);
+  expect(core(state).healthHp).toBeNull();
+  expect(strikeTicks(state, 60)).toBe(120);
+  expect(strikeTicks(state, 60, idle)).toBe(60);
+  expect(state.strikeClockMultiplier).toBe(1);
+});
+
+test("a clock-timed phase ends in half the time under constant contact", () => {
+  const state = startGodMode(strikeConfig(2, 4), SEED);
+  strikeTicks(state, 119);
+  expect(core(state).phaseIndex).toBe(0);
+  strikeTicks(state, 1);
+  expect(core(state).phaseIndex).toBe(1);
+  const slow = startGodMode(strikeConfig(2, 4), SEED);
+  strikeTicks(slow, 239, idle);
+  expect(core(slow).phaseIndex).toBe(0);
+});
+
+test("a strike has no effect without the field, without an aim, out of reach, while invulnerable, or without a survive goal", () => {
+  expect(strikeTicks(startGodMode(strikeConfig(undefined, undefined), SEED), 30)).toBe(30);
+  expect(strikeTicks(startGodMode(strikeConfig(2, undefined), SEED), 30, idle)).toBe(30);
+  const far = (state: State) => {
+    state.player.positionTiles = { x: core(state).positionTiles.x, y: core(state).positionTiles.y - 8 };
+  };
+  expect(strikeTicks(startGodMode(strikeConfig(2, undefined), SEED), 30, aimed, far)).toBe(30);
+  const guarded = startGodMode(strikeConfig(2, undefined), SEED);
+  core(guarded).invulnerableUntilSeconds = 1000;
+  expect(strikeTicks(guarded, 30)).toBe(30);
+  const training = startGodMode(strikeConfig(2, undefined, { goal: false }), SEED);
+  expect(strikeTicks(training, 30)).toBe(30);
+  expect(phaseViewOf(training).surviveClockMultiplier).toBe(1);
+});
+
+test.each([
+  [2, 3],
+  [3, 2],
+])("a lit zone of %i and a strike of %i on the same step apply the larger multiplier, never both", (zoneMultiplier, strike) => {
+  const zone = { archetype: CORE.id, radiusTiles: 2.5, chargeSeconds: 5 * STEP, maxChargeSeconds: 10 * STEP, clockMultiplier: zoneMultiplier };
+  const state = startGodMode(strikeConfig(strike, undefined, { zone }), SEED);
+  // The zone charges one step per step inside it and is lit from the fifth, so steps 1 to 4 are strike only.
+  expect(strikeTicks(state, 4)).toBe(4 * strike);
+  expect(strikeTicks(state, 1)).toBe(Math.max(zoneMultiplier, strike));
+  expect(strikeTicks(state, 1)).toBe(Math.max(zoneMultiplier, strike));
+  // Out of reach but still inside the zone, only the zone applies.
+  const aside = (s: State) => {
+    s.player.positionTiles = { x: core(s).positionTiles.x, y: core(s).positionTiles.y + 2 };
+  };
+  expect(strikeTicks(state, 1, idle, aside)).toBe(zoneMultiplier);
+});
+
+test("touching a minion does not count as a strike", () => {
+  const state = startGodMode(strikeConfig(2, undefined), SEED);
+  const minion = state.enemies.find((enemy) => enemy.archetypeId !== CORE.id)!;
+  minion.invulnerableUntilSeconds = 0;
+  const onMinion = (s: State) => {
+    s.player.positionTiles = { ...minion.positionTiles };
+  };
+  onMinion(state);
+  expect(weaponTouchesEnemy(state, minion, 0)).toBe(true);
+  expect(weaponTouchesEnemy(state, core(state), 0)).toBe(false);
+  expect(strikeTicks(state, 30, aimed, onMinion)).toBe(30);
+});
+
+test("the live view reports the strike multiplier", () => {
+  const state = startGodMode(strikeConfig(3, undefined), SEED);
+  strikeTicks(state, 1);
+  expect(phaseViewOf(state).surviveClockMultiplier).toBe(3);
+  strikeTicks(state, 1, idle);
+  expect(phaseViewOf(state).surviveClockMultiplier).toBe(1);
+});
+
+test.each([1, 1.5, 0, "2", null])("authored data rejects the strike multiplier %j", (value) => {
+  expect(
+    authoredCore((phases) => {
+      phases[0].exitAfterClockSeconds = 90;
+      phases[0].strikeClockMultiplier = value;
+    }),
+  ).toThrow(/strikeClockMultiplier/);
+});
+
+test.each([2, 3])("authored data reads the strike multiplier %i, even without a zone, and the runtime keeps it only where authored", (value) => {
+  const read = authoredCore((phases) => {
+    phases[0].exitAfterClockSeconds = 90;
+    phases[0].strikeClockMultiplier = value;
+  })();
+  expect(read["orrery-core"].phases[0].strikeClockMultiplier).toBe(value);
+  expect("strikeClockMultiplier" in read["orrery-core"].phases[1]).toBe(false);
+  const runtime = archetypeFromAuthored(read["orrery-core"]);
+  expect(runtime.phases[0].strikeClockMultiplier).toBe(value);
+  expect("strikeClockMultiplier" in runtime.phases[1]).toBe(false);
+});
+
+test("the runtime validator accepts a strike multiplier of 2 or 3 and rejects 1, 1.5 and text, with or without a zone", () => {
+  const primary = ENCOUNTER_CONFIG.archetypes[ENCOUNTER_CONFIG.primaryArchetypeId];
+  expect(ENCOUNTER_CONFIG.surviveZone).toBeUndefined();
+  const withStrike = (value: unknown): EncounterConfig => ({
+    ...ENCOUNTER_CONFIG,
+    archetypes: {
+      ...ENCOUNTER_CONFIG.archetypes,
+      [primary.id]: { ...primary, phases: [{ ...primary.phases[0], strikeClockMultiplier: value as number }, ...primary.phases.slice(1)] },
+    },
+  });
+  for (const ok of [2, 3]) expect(() => validateEncounterConfig(withStrike(ok))).not.toThrow();
+  for (const bad of [1, 1.5, 0, "2", Number.NaN]) expect(() => validateEncounterConfig(withStrike(bad))).toThrow(/strikeClockMultiplier/);
 });

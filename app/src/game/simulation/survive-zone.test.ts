@@ -4,7 +4,7 @@ import { validateEncounterData } from "../config/data";
 import { ENCOUNTER_CONFIGS, encounterConfigOf, validateEncounterConfig, type EncounterConfig } from "../config/encounter";
 import { cloneSimulation } from "../bot/bot";
 import { advanceSimulation } from "./simulation";
-import { isSurviveZoneLit } from "./survive-zone";
+import { isSurviveZoneLit, surviveClockStepTicks } from "./survive-zone";
 import { IDLE_INPUT as idle, STEP_SECONDS as STEP, startGodMode } from "./test-support";
 
 // Plan V59 step 164.1: the survive clock and its optional zone (DC-V59-13 to DC-V59-15).
@@ -230,4 +230,18 @@ test("without a survive goal (Training) the zone charges and lights but the cloc
 test("isSurviveZoneLit is true from the threshold step on", () => {
   expect(isSurviveZoneLit(ZONE, LIT_STEPS - 1, STEP)).toBe(false);
   expect(isSurviveZoneLit(ZONE, LIT_STEPS, STEP)).toBe(true);
+});
+
+// Plan V61 DC-V61-7, DC-V61-8: a strike multiplier and the zone's never multiply; the larger applies.
+test("surviveClockStepTicks returns the larger of the strike multiplier and a lit zone's, and 1 without a goal", () => {
+  expect(surviveClockStepTicks(NO_ZONE, 0, 1)).toBe(1);
+  expect(surviveClockStepTicks(NO_ZONE, 0, 3)).toBe(3);
+  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS - 1, 1)).toBe(1);
+  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS - 1, 3)).toBe(3);
+  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS, 1)).toBe(2);
+  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS, 3)).toBe(3);
+  expect(surviveClockStepTicks({ ...WITH_ZONE, surviveZone: { ...ZONE, clockMultiplier: 4 } }, LIT_STEPS, 3)).toBe(4);
+  const training: EncounterConfig = { ...BASE, surviveZone: ZONE };
+  expect(surviveClockStepTicks(training, LIT_STEPS, 3)).toBe(1);
+  expect(surviveClockStepTicks(BASE, 0, 3)).toBe(1);
 });

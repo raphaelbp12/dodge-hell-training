@@ -19,6 +19,7 @@ import {
 } from "./validate-attack";
 import type { Vector2 } from "../../models";
 import { validatePermanentConditions } from "../validate/projectile";
+import { clockMultiplier } from "../validate/primitives";
 
 function assertBodyInsideArena(
   vertices: Parameters<typeof transformBodyVertices>[0],
@@ -378,6 +379,8 @@ function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
     if (phase.exitAfterSeconds !== null)
       throw new RangeError("exitAfterClockSeconds must be absent on a phase with exitAfterSeconds");
   }
+  if (phase.strikeClockMultiplier !== undefined)
+    clockMultiplier(phase.strikeClockMultiplier, "strikeClockMultiplier");
   if (!TELEGRAPH_COLOR_NAMES.includes(phase.telegraphColor))
     throw new RangeError(`Unknown telegraph colour: ${phase.telegraphColor}`);
   if (phase.subPhases !== null) {

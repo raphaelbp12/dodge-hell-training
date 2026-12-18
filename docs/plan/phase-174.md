@@ -31,3 +31,11 @@ Add the optional phase field `strikeClockMultiplier` (DC-V61-6 to DC-V61-8). Fol
 Run those files, the combat tests, `view.test.ts` and `npx tsc -b`.
 
 **Acceptance:** striking speeds the clock exactly as DC-V61-6 to DC-V61-8 say, weapon damage is unchanged, and no existing encounter's rules version or fingerprint changes.
+
+**Execution record (step 174.1, implementer)**
+
+- Changed: `config/validate/primitives.ts` (shared `clockMultiplier` check, now used by `surviveZone.clockMultiplier` and the phase field), `config/validate/monster.ts`, `config/encounter/types.ts`, `authored.ts`, `validate.ts`, `simulation/combat.ts` (exported `weaponTouchesEnemy`, used by `applyWeaponDamage`), `survive-zone.ts` (third parameter, larger of the two multipliers, 1 without `surviveSeconds`), `state.ts` and `simulation.ts` (`strikeClockMultiplier`, set before the zone early return from the primary's phase), `phaser/view.ts`.
+- Tests: `clock-phase.test.ts` (strike clock, half-time exit, no-effect cases, both orders, minion, view, authored and runtime validators), `survive-zone.test.ts` (`surviveClockStepTicks`), `weapon-damage.test.ts` (`weaponTouchesEnemy`, damage unchanged). Each behavioural test was seen failing first; the negative and regression cases (no effect, unchanged damage) pass by design.
+- Checks run: the files above, `src/game/config`, `src/game/bot`, orrery, kitsune and view tests (1575 passed), `npx tsc -b` clean. No data, `rulesVersion` or fingerprint changed.
+- Choices: `applyWeaponDamage` keeps its own aim early return (it also skips the post-loop cleanup); the strike multiplier is a required third argument; the runtime validator reuses the authored `clockMultiplier` check, so its message starts "Authored data strikeClockMultiplier".
+- Status unchanged: step 174.1 stays pending.

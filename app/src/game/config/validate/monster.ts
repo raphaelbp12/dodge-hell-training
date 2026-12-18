@@ -8,6 +8,7 @@ import type { ConditionApplication } from "../../simulation/conditions";
 import type { Vector2 } from "../../models";
 import {
   boolean,
+  clockMultiplier,
   finiteNumber,
   frozenList,
   nonnegativeNumber,
@@ -320,6 +321,8 @@ export type AuthoredPhase = Readonly<{
   exitAfterSeconds: number | null;
   /** DC-V59-26: seconds of the survive clock, counted from the phase's entry. Never with `exitAfterSeconds`. */
   exitAfterClockSeconds?: number;
+  /** DC-V61-6: while the sword touches the primary enemy in this phase, the survive clock runs this many times faster. */
+  strikeClockMultiplier?: number;
   /** DC-V60-2: the phase also ends when every enemy of its own `spawns` is destroyed. Needs `exitAfterSeconds`. */
   exitWhenSpawnsDestroyed?: true;
   telegraphSeconds: number;
@@ -371,6 +374,7 @@ function validatePhase(
     enterAtHpFraction,
     exitAfterSeconds,
     ...optionalField(phase, "exitAfterClockSeconds", path, positiveNumber),
+    ...optionalField(phase, "strikeClockMultiplier", path, clockMultiplier),
     ...(phase.exitWhenSpawnsDestroyed === undefined ? {} : { exitWhenSpawnsDestroyed: true as const }),
     ...validateTelegraphTimes(phase, path),
     telegraphColor: validateTelegraphColor(

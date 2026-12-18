@@ -18,7 +18,7 @@ import { ENCOUNTER_CONFIG, PRIMARY_ARCHETYPE_ID } from "../config/encounter/buil
 import type { EncounterConfig } from "../config/encounter/types";
 import { HONEY_DAMAGE_HP, HONEY_DAMAGE_INTERVAL_SECONDS, honeyAt } from "./terrain";
 import { PALADIN_STATS, assertNonnegative } from "../config/stats";
-import { activeAttacks } from "./phase-queries";
+import { activeAttacks, currentPhaseOf } from "./phase-queries";
 import { applyPhaseTransitions, enterDrillPhase } from "./phases";
 import {
   advanceProjectiles,
@@ -27,6 +27,7 @@ import {
   applyWeaponDamage,
   registerShardHit,
   resolveEnemyContact,
+  weaponTouchesEnemy,
 } from "./combat";
 import { arbitrarySeed, assertSeed } from "./random";
 import { archetypeOf, bulletOf } from "../config/encounter/lookup";
@@ -141,6 +142,7 @@ export function createSimulation(
     elapsedSeconds: 0,
     surviveClockTicks: 0,
     surviveZoneChargeSteps: 0,
+    strikeClockMultiplier: 1,
     accumulatorSeconds: 0,
   };
   // The opening enemy is schedule index 0, created through the same routine as
@@ -245,11 +247,23 @@ export function setDebugSettings(
   );
 }
 
-/** Plan V59 DC-V59-13/15: charges or drains the zone by one step, then adds 1 (or the multiplier while lit) to the survive clock. */
-function advanceSurviveClock(state: SimulationState): void {
+/** Plan V61 DC-V61-6: the primary enemy's phase multiplier while the sword touches it this step, else 1. */
+function strikeMultiplierOf(state: SimulationState, aimRadians: number | null | undefined): number {
+  const primary = state.enemies.find((enemy) => enemy.archetypeId === state.config.primaryArchetypeId);
+  if (primary === undefined) return 1;
+  const multiplier = currentPhaseOf(archetypeOf(state.config, primary.archetypeId), primary).strikeClockMultiplier;
+  return multiplier !== undefined && weaponTouchesEnemy(state, primary, aimRadians) ? multiplier : 1;
+}
+
+/**
+ * Plan V59 DC-V59-13/15, plan V61 DC-V61-6 to DC-V61-8: charges or drains the zone by one step, then adds 1 (or the
+ * larger of the lit zone's and the strike multiplier) to the survive clock.
+ */
+function advanceSurviveClock(state: SimulationState, aimRadians: number | null | undefined): void {
+  state.strikeClockMultiplier = strikeMultiplierOf(state, aimRadians);
   const zone = state.config.surviveZone;
   if (zone === undefined) {
-    state.surviveClockTicks++;
+    state.surviveClockTicks += surviveClockStepTicks(state.config, 0, state.strikeClockMultiplier);
     return;
   }
   const { fixedStepSeconds } = state.config.simulation;
@@ -269,7 +283,7 @@ function advanceSurviveClock(state: SimulationState): void {
     maxSteps,
     Math.max(0, state.surviveZoneChargeSteps + (inside ? 1 : -1)),
   );
-  state.surviveClockTicks += surviveClockStepTicks(state.config, state.surviveZoneChargeSteps);
+  state.surviveClockTicks += surviveClockStepTicks(state.config, state.surviveZoneChargeSteps, state.strikeClockMultiplier);
 }
 
 export function advanceSimulation(
@@ -325,7 +339,7 @@ export function advanceSimulation(
     updateMovement(state, input);
     state.ticksElapsed++;
     state.elapsedSeconds = state.ticksElapsed * fixedStepSeconds;
-    advanceSurviveClock(state);
+    advanceSurviveClock(state, input.aimRadians);
     despawnAgedEnemies(state);
     // Honey occupancy is evaluated AFTER movement finalises this step's
     // position, so the speed multiplier a step uses reflects contact

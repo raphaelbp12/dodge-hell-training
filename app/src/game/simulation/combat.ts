@@ -157,6 +157,30 @@ export function advanceProjectiles(
 }
 
 /**
+ * Plan V61 DC-V61-6: whether the sword's hit zone for this aim overlaps the enemy's body. False without a
+ * finite aim and while the enemy is invulnerable. Needs no health: weapon damage and the strike clock share it.
+ */
+export function weaponTouchesEnemy(
+  state: SimulationState,
+  enemy: EnemyState,
+  aimRadians: number | null | undefined,
+): boolean {
+  if (aimRadians === null || aimRadians === undefined) return false;
+  if (!Number.isFinite(aimRadians)) return false;
+  if (state.elapsedSeconds < enemy.invulnerableUntilSeconds) return false;
+  const zone = weaponHitZone(
+    state.player.positionTiles,
+    aimRadians,
+    state.config.player.weapon.lengthTiles,
+    WEAPON_HIT_ZONE_WIDTH_TILES,
+  );
+  return weaponHitZoneOverlapsBody(
+    zone,
+    transformBodyVertices(archetypeOf(state.config, enemy.archetypeId).verticesTiles, enemy.positionTiles),
+  );
+}
+
+/**
  * Plan V31 D-31-3 to D-31-5: while the aim is a finite angle, every enemy with
  * health that is not invulnerable and whose body overlaps the weapon hit zone
  * loses `dps x step`. At zero HP the primary enemy clears the run, as the former progression drain did;
@@ -171,23 +195,10 @@ export function applyWeaponDamage(
   if (aimRadians === null || aimRadians === undefined) return;
   if (!Number.isFinite(aimRadians)) return;
   const { weapon } = state.config.player;
-  const zone = weaponHitZone(
-    state.player.positionTiles,
-    aimRadians,
-    weapon.lengthTiles,
-    WEAPON_HIT_ZONE_WIDTH_TILES,
-  );
   for (const enemy of state.enemies) {
     if (enemy.healthHp === null || enemy.healthHp === 0) continue;
-    if (state.elapsedSeconds < enemy.invulnerableUntilSeconds) continue;
+    if (!weaponTouchesEnemy(state, enemy, aimRadians)) continue;
     const archetype = archetypeOf(state.config, enemy.archetypeId);
-    if (
-      !weaponHitZoneOverlapsBody(
-        zone,
-        transformBodyVertices(archetype.verticesTiles, enemy.positionTiles),
-      )
-    )
-      continue;
     const healthBeforeHp = enemy.healthHp;
     enemy.healthHp = Math.max(0, enemy.healthHp - weapon.dpsHpPerSecond * stepSeconds);
     // Emitted before any removal or replacement below, so a killing blow always emits.
