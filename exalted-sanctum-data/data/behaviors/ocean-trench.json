@@ -1113,7 +1113,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0227",
+          "ref": "U0226",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:189"
         }
       ]
@@ -1270,7 +1270,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0231",
+          "ref": "U0230",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
         }
       ]
@@ -1396,15 +1396,15 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0191",
+          "ref": "U0190",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:58"
         },
         {
-          "ref": "U0192",
+          "ref": "U0191",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:60"
         },
         {
-          "ref": "U0193",
+          "ref": "U0192",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:61"
         }
       ]
@@ -1695,31 +1695,31 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0197",
+          "ref": "U0196",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:78"
         },
         {
-          "ref": "U0198",
+          "ref": "U0197",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:79"
         },
         {
-          "ref": "U0199",
+          "ref": "U0198",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:80"
         },
         {
-          "ref": "U0200",
+          "ref": "U0199",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:81"
         },
         {
-          "ref": "U0201",
+          "ref": "U0200",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:82"
         },
         {
-          "ref": "U0202",
+          "ref": "U0201",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:83"
         },
         {
-          "ref": "U0203",
+          "ref": "U0202",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:88"
         }
       ]
@@ -1815,15 +1815,15 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0194",
+          "ref": "U0193",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:68"
         },
         {
-          "ref": "U0195",
+          "ref": "U0194",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:69"
         },
         {
-          "ref": "U0196",
+          "ref": "U0195",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:70"
         }
       ]
@@ -1927,7 +1927,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0204",
+          "ref": "U0203",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:268"
         }
       ]
@@ -2007,7 +2007,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0219",
+          "ref": "U0218",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:276"
         }
       ]
@@ -2087,7 +2087,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0229",
+          "ref": "U0228",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:209"
         }
       ]
@@ -2180,7 +2180,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0231",
+          "ref": "U0230",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
         }
       ]
@@ -2274,27 +2274,27 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0220",
+          "ref": "U0219",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:167"
         },
         {
-          "ref": "U0221",
+          "ref": "U0220",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:168"
         },
         {
-          "ref": "U0222",
+          "ref": "U0221",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:169"
         },
         {
-          "ref": "U0223",
+          "ref": "U0222",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:170"
         },
         {
-          "ref": "U0224",
+          "ref": "U0223",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:171"
         },
         {
-          "ref": "U0225",
+          "ref": "U0224",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:173"
         }
       ]
@@ -2387,7 +2387,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0231",
+          "ref": "U0230",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
         }
       ]
@@ -2758,7 +2758,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0218",
+          "ref": "U0217",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:148"
         }
       ]
@@ -2840,19 +2840,19 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0205",
+          "ref": "U0204",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:104"
         },
         {
-          "ref": "U0206",
+          "ref": "U0205",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:105"
         },
         {
-          "ref": "U0207",
+          "ref": "U0206",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:106"
         },
         {
-          "ref": "U0208",
+          "ref": "U0207",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:106"
         }
       ]
@@ -2989,7 +2989,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0231",
+          "ref": "U0230",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
         }
       ]
@@ -3041,7 +3041,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0226",
+          "ref": "U0225",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:181"
         }
       ]
@@ -3134,7 +3134,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0231",
+          "ref": "U0230",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
         }
       ]
@@ -3227,7 +3227,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0231",
+          "ref": "U0230",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
         }
       ]
@@ -3665,39 +3665,39 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0209",
+          "ref": "U0208",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:131"
         },
         {
-          "ref": "U0210",
+          "ref": "U0209",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:132"
         },
         {
-          "ref": "U0211",
+          "ref": "U0210",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:133"
         },
         {
-          "ref": "U0212",
+          "ref": "U0211",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:134"
         },
         {
-          "ref": "U0213",
+          "ref": "U0212",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:135"
         },
         {
-          "ref": "U0214",
+          "ref": "U0213",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:136"
         },
         {
-          "ref": "U0215",
+          "ref": "U0214",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:137"
         },
         {
-          "ref": "U0216",
+          "ref": "U0215",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:138"
         },
         {
-          "ref": "U0217",
+          "ref": "U0216",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:139"
         }
       ]
@@ -4008,7 +4008,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0231",
+          "ref": "U0230",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
         }
       ]
@@ -4060,7 +4060,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0228",
+          "ref": "U0227",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:201"
         }
       ]
@@ -4153,7 +4153,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0231",
+          "ref": "U0230",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:301"
         }
       ]
@@ -4492,7 +4492,8 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:22",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:23",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:41",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:70"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [
         {
@@ -4529,8 +4530,8 @@
       ],
       "unparsed": [
         {
-          "ref": "U0190",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -5063,7 +5064,8 @@
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:93",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:95",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:96",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:97"
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt:97",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
   ],
   "units": {
     "angles": "degrees",

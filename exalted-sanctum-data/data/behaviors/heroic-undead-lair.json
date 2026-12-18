@@ -460,7 +460,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0023",
+          "ref": "U0022",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456"
         }
       ]
@@ -532,7 +532,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0023",
+          "ref": "U0022",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456"
         }
       ]
@@ -727,7 +727,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0023",
+          "ref": "U0022",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456"
         }
       ]
@@ -2629,6 +2629,7 @@
         }
       ],
       "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:100",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:102",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:103",
@@ -3070,8 +3071,8 @@
       ],
       "unparsed": [
         {
-          "ref": "U0020",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:107"
+          "ref": "U0001",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107"
         }
       ]
     },
@@ -3142,7 +3143,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0023",
+          "ref": "U0022",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456"
         }
       ]
@@ -3459,7 +3460,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0023",
+          "ref": "U0022",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456"
         }
       ]
@@ -3894,7 +3895,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0023",
+          "ref": "U0022",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456"
         }
       ]
@@ -4078,7 +4079,7 @@
         }
       ],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:258",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:260",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:261",
@@ -4143,8 +4144,8 @@
       ],
       "unparsed": [
         {
-          "ref": "U0020",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:107"
+          "ref": "U0001",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107"
         }
       ]
     },
@@ -7056,6 +7057,7 @@
         }
       ],
       "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:100",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:104",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:105",
@@ -7420,8 +7422,8 @@
       ],
       "unparsed": [
         {
-          "ref": "U0576",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:107"
+          "ref": "U0001",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107"
         }
       ]
     },
@@ -7668,6 +7670,7 @@
   ],
   "schema": "exalted-sanctum-behavior-v1",
   "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:100",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:102",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:103",

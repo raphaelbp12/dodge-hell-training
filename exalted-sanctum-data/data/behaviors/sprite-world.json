@@ -386,7 +386,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0478",
+          "ref": "U0454",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:60"
         }
       ]
@@ -777,7 +777,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0478",
+          "ref": "U0454",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:60"
         }
       ]
@@ -1168,7 +1168,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0478",
+          "ref": "U0454",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:60"
         }
       ]
@@ -1559,7 +1559,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0478",
+          "ref": "U0454",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:60"
         }
       ]
@@ -1822,11 +1822,11 @@
       ],
       "unparsed": [
         {
-          "ref": "U0476",
+          "ref": "U0452",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:29"
         },
         {
-          "ref": "U0477",
+          "ref": "U0453",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt:32"
         }
       ]

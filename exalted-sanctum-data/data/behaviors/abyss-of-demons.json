@@ -716,7 +716,6 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:102",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:103",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:104",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:107",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:109",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:115",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:120",
@@ -758,7 +757,8 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:90",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:93",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:97",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:99"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:99",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107"
       ],
       "spawns": [
         {
@@ -1005,7 +1005,7 @@
       "unparsed": [
         {
           "ref": "U0001",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:107"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107"
         }
       ]
     },
@@ -2225,7 +2225,6 @@
     "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:102",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:103",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:104",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:107",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:109",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:115",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:120",
@@ -2362,7 +2361,8 @@
     "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:90",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:93",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:97",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:99"
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:99",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107"
   ],
   "units": {
     "angles": "degrees",

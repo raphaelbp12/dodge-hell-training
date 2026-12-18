@@ -1392,7 +1392,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0247",
+          "ref": "U0245",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:444"
         }
       ]
@@ -2044,7 +2044,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0247",
+          "ref": "U0245",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:444"
         }
       ]
@@ -2696,7 +2696,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0247",
+          "ref": "U0245",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:444"
         }
       ]
@@ -3348,7 +3348,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0247",
+          "ref": "U0245",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:444"
         }
       ]
@@ -3881,7 +3881,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0248",
+          "ref": "U0246",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedGuardians.cs.txt:226"
         }
       ]
@@ -4014,7 +4014,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0248",
+          "ref": "U0246",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedGuardians.cs.txt:226"
         }
       ]
@@ -4537,7 +4537,6 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:128",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:130",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:131",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:235",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:236",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:237",
@@ -4572,7 +4571,8 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:94",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:96",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:97",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:99"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:99",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [
         {
@@ -4923,16 +4923,16 @@
       ],
       "unparsed": [
         {
-          "ref": "U0242",
+          "ref": "U0240",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:433"
         },
         {
-          "ref": "U0244",
+          "ref": "U0242",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:518"
         },
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -5021,7 +5021,6 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:313",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:314",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:320",
@@ -5034,7 +5033,8 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:358",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:359",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:370",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:378"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:378",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [
         {
@@ -5094,8 +5094,8 @@
       ],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -5629,15 +5629,15 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:37"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:37",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -5668,17 +5668,17 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:85"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -5709,17 +5709,17 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:83"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -6121,15 +6121,15 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:42"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -6222,7 +6222,6 @@
         }
       ],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:580",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:581",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:582",
@@ -6230,7 +6229,8 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:584",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:78"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [
@@ -6271,8 +6271,8 @@
       ],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -6303,17 +6303,17 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:77"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:77",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -6333,15 +6333,15 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:43"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -6372,17 +6372,17 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:89"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -6413,17 +6413,17 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:86"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -6516,7 +6516,6 @@
         }
       ],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:580",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:581",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:582",
@@ -6524,7 +6523,8 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:584",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:81"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:81",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [
@@ -6565,8 +6565,8 @@
       ],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -6597,17 +6597,17 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:82"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -6663,14 +6663,14 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:559",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:560",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:561",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:562",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:564",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:565",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:80"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [
@@ -6699,8 +6699,8 @@
       ],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -7235,17 +7235,17 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:50",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:571",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:574"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:574",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -7276,17 +7276,17 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:53",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:571",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:574"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:574",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -8034,7 +8034,7 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:71"
       ],
@@ -8042,8 +8042,8 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -8074,17 +8074,17 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:590",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:591",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:79"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [],
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0240",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -8423,7 +8423,6 @@
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:128",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:130",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:131",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:19",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:235",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:236",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt:237",
@@ -8636,6 +8635,7 @@
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:26",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:27",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt:28",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:14",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt:71"
   ],

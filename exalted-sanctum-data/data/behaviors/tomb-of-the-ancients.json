@@ -768,7 +768,7 @@
             "predictive": 0,
             "projectileIndex": 1,
             "radius": 14,
-            "shootAngle": 10.0
+            "shootAngle": 10
           },
           "behavior": "Shoot",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tomb.cs.txt:155"
@@ -1379,7 +1379,7 @@
             "predictive": 0,
             "projectileIndex": 0,
             "radius": 6.4,
-            "shootAngle": 120.0
+            "shootAngle": 120
           },
           "behavior": "Shoot",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tomb.cs.txt:269"
@@ -1432,7 +1432,7 @@
             "predictive": 0,
             "projectileIndex": 0,
             "radius": 7.2,
-            "shootAngle": 72.0
+            "shootAngle": 72
           },
           "behavior": "Shoot",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tomb.cs.txt:259"
@@ -1485,7 +1485,7 @@
             "predictive": 0,
             "projectileIndex": 0,
             "radius": 20,
-            "shootAngle": 90.0
+            "shootAngle": 90
           },
           "behavior": "Shoot",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tomb.cs.txt:279"
@@ -2778,7 +2778,7 @@
             "coolDownOffset": 0,
             "count": 5,
             "defaultAngle": null,
-            "fixedAngle": 72.0,
+            "fixedAngle": 72,
             "leadMs": 0,
             "predictive": 0,
             "projectileIndex": 3,
@@ -5052,7 +5052,7 @@
             "predictive": 0,
             "projectileIndex": 0,
             "radius": 12,
-            "shootAngle": 180.0
+            "shootAngle": 180
           },
           "behavior": "Shoot",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tomb.cs.txt:284"

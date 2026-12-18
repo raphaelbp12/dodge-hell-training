@@ -466,17 +466,17 @@
         {
           "name": "armed",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:459"
         },
         {
           "name": "lit",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:460"
         },
         {
           "name": "fire",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:461"
         }
       ],
       "registrations": [
@@ -488,10 +488,10 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:459",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:460",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:461",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:532"
       ],
       "spawns": [],
@@ -504,7 +504,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:459",
           "targetState": null,
           "type": "PlayerWithinTransition"
         },
@@ -516,15 +516,15 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:460",
           "targetState": null,
           "type": "TimedTransition"
         }
       ],
       "unparsed": [
         {
-          "ref": "U0577",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456"
+          "ref": "U0022",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456"
         }
       ]
     },
@@ -602,17 +602,17 @@
         {
           "name": "armed",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:459"
         },
         {
           "name": "lit",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:460"
         },
         {
           "name": "fire",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:461"
         }
       ],
       "registrations": [
@@ -624,10 +624,10 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:459",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:460",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:461",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:533"
       ],
       "spawns": [],
@@ -640,7 +640,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:459",
           "targetState": null,
           "type": "PlayerWithinTransition"
         },
@@ -652,15 +652,15 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:460",
           "targetState": null,
           "type": "TimedTransition"
         }
       ],
       "unparsed": [
         {
-          "ref": "U0577",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456"
+          "ref": "U0022",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456"
         }
       ]
     },
@@ -757,17 +757,17 @@
         {
           "name": "armed",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:459"
         },
         {
           "name": "lit",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:460"
         },
         {
           "name": "fire",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:461"
         }
       ],
       "registrations": [
@@ -779,10 +779,10 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:459",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:460",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:461",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:534"
       ],
       "spawns": [],
@@ -795,7 +795,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:459",
           "targetState": null,
           "type": "PlayerWithinTransition"
         },
@@ -807,15 +807,15 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:460",
           "targetState": null,
           "type": "TimedTransition"
         }
       ],
       "unparsed": [
         {
-          "ref": "U0577",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456"
+          "ref": "U0022",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456"
         }
       ]
     },
@@ -2213,17 +2213,17 @@
         {
           "name": "armed",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:459"
         },
         {
           "name": "lit",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:460"
         },
         {
           "name": "fire",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:461"
         }
       ],
       "registrations": [
@@ -2235,10 +2235,10 @@
       ],
       "rhythms": [],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:459",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:460",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:461",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:535"
       ],
       "spawns": [],
@@ -2251,7 +2251,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:459",
           "targetState": null,
           "type": "PlayerWithinTransition"
         },
@@ -2263,15 +2263,15 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:460",
           "targetState": null,
           "type": "TimedTransition"
         }
       ],
       "unparsed": [
         {
-          "ref": "U0577",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456"
+          "ref": "U0022",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456"
         }
       ]
     },
@@ -2759,7 +2759,7 @@
         }
       ],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:537",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:539",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:542",
@@ -2824,8 +2824,8 @@
       ],
       "unparsed": [
         {
-          "ref": "U0576",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:107"
+          "ref": "U0001",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107"
         }
       ]
     },
@@ -3589,6 +3589,7 @@
         }
       ],
       "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:100",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:104",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:105",
@@ -3953,14 +3954,19 @@
       ],
       "unparsed": [
         {
-          "ref": "U0576",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:107"
+          "ref": "U0001",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107"
         }
       ]
     }
   ],
   "schema": "exalted-sanctum-behavior-v1",
   "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:456",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:459",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:460",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt:461",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:100",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:104",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:105",
@@ -4104,11 +4110,8 @@
     "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:45",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:450",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:452",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:458",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:462",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:463",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:47",

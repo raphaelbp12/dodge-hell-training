@@ -2185,7 +2185,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -2240,7 +2240,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -3198,7 +3198,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0296",
+          "ref": "U0290",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryO3.cs.txt:380"
         }
       ]
@@ -4729,15 +4729,15 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         },
         {
-          "ref": "U0294",
+          "ref": "U0288",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryO3.cs.txt:308"
         },
         {
-          "ref": "U0295",
+          "ref": "U0289",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryO3.cs.txt:348"
         }
       ]
@@ -7479,11 +7479,11 @@
       ],
       "unparsed": [
         {
-          "ref": "U0301",
+          "ref": "U0293",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:63"
         },
         {
-          "ref": "U0302",
+          "ref": "U0294",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:38"
         }
       ]
@@ -7498,7 +7498,7 @@
             ]
           },
           "behavior": "ReefWave",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:117"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:117"
         },
         {
           "arguments": {
@@ -7507,7 +7507,7 @@
             ]
           },
           "behavior": "ReefPinkRing",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:138"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:138"
         },
         {
           "arguments": {
@@ -7517,7 +7517,7 @@
             ]
           },
           "behavior": "ReefPeachBomb",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:145"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:145"
         },
         {
           "arguments": {
@@ -7526,7 +7526,7 @@
             ]
           },
           "behavior": "ReefPinkRing",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:153"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:153"
         },
         {
           "arguments": {
@@ -7536,7 +7536,7 @@
             ]
           },
           "behavior": "ReefWave",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:167"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:167"
         },
         {
           "arguments": {
@@ -7545,7 +7545,7 @@
             ]
           },
           "behavior": "ReefLasers",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:181"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:181"
         },
         {
           "arguments": {
@@ -7555,7 +7555,7 @@
             ]
           },
           "behavior": "ReefPinkRing",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:186"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:186"
         },
         {
           "arguments": {
@@ -7566,7 +7566,7 @@
             ]
           },
           "behavior": "ReefWave",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:199"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:199"
         },
         {
           "arguments": {
@@ -7575,7 +7575,7 @@
             ]
           },
           "behavior": "ReefLasers",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:208"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:208"
         },
         {
           "arguments": {
@@ -7585,7 +7585,7 @@
             ]
           },
           "behavior": "ReefPeachBomb",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:221"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:221"
         },
         {
           "arguments": {
@@ -7595,7 +7595,7 @@
             ]
           },
           "behavior": "ReefRings",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:118"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:118"
         },
         {
           "arguments": {
@@ -7607,7 +7607,7 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:136"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:136"
         },
         {
           "arguments": {
@@ -7619,7 +7619,7 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:137"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:137"
         },
         {
           "arguments": {
@@ -7631,7 +7631,7 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:144"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:144"
         },
         {
           "arguments": {
@@ -7643,7 +7643,7 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:151"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:151"
         },
         {
           "arguments": {
@@ -7655,7 +7655,7 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:152"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:152"
         },
         {
           "arguments": {
@@ -7665,7 +7665,7 @@
             ]
           },
           "behavior": "ReefRings",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:168"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:168"
         },
         {
           "arguments": {
@@ -7678,7 +7678,7 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:169"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:169"
         },
         {
           "arguments": {
@@ -7688,7 +7688,7 @@
             ]
           },
           "behavior": "ReefRings",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:185"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:185"
         },
         {
           "arguments": {
@@ -7698,7 +7698,7 @@
             ]
           },
           "behavior": "ReefRings",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:200"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:200"
         },
         {
           "arguments": {
@@ -7710,19 +7710,19 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:219"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:219"
         }
       ],
       "customBehaviors": [
         {
           "arguments": {},
           "behavior": "ReefDeath",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:100"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:100"
         },
         {
           "arguments": {},
           "behavior": "ReefDeath",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:100"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:100"
         },
         {
           "arguments": {
@@ -7731,7 +7731,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:116"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:116"
         },
         {
           "arguments": {
@@ -7740,7 +7740,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:116"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:116"
         },
         {
           "arguments": {
@@ -7750,31 +7750,31 @@
             ]
           },
           "behavior": "ReefWave",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:117"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:117"
         },
         {
           "arguments": {
             "firstMs": 1410
           },
           "behavior": "ReefLightning",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:119"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:119"
         },
         {
           "arguments": {
             "firstMs": 1410
           },
           "behavior": "ReefLightning",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:119"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:119"
         },
         {
           "arguments": {},
           "behavior": "ReefFlashOff",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:124"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:124"
         },
         {
           "arguments": {},
           "behavior": "ReefFlashOff",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:124"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:124"
         },
         {
           "arguments": {
@@ -7783,7 +7783,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:125"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:125"
         },
         {
           "arguments": {
@@ -7792,17 +7792,17 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:125"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:125"
         },
         {
           "arguments": {},
           "behavior": "ReefLightning",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:130"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:130"
         },
         {
           "arguments": {},
           "behavior": "ReefLightning",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:130"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:130"
         },
         {
           "arguments": {
@@ -7811,7 +7811,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:133"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:133"
         },
         {
           "arguments": {
@@ -7820,7 +7820,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:133"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:133"
         },
         {
           "arguments": {
@@ -7829,7 +7829,7 @@
             ]
           },
           "behavior": "ReefPinkRing",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:138"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:138"
         },
         {
           "arguments": {
@@ -7838,7 +7838,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:143"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:143"
         },
         {
           "arguments": {
@@ -7847,7 +7847,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:143"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:143"
         },
         {
           "arguments": {
@@ -7857,7 +7857,7 @@
             ]
           },
           "behavior": "ReefPeachBomb",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:145"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:145"
         },
         {
           "arguments": {
@@ -7866,7 +7866,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:150"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:150"
         },
         {
           "arguments": {
@@ -7875,7 +7875,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:150"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:150"
         },
         {
           "arguments": {
@@ -7884,7 +7884,7 @@
             ]
           },
           "behavior": "ReefPinkRing",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:153"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:153"
         },
         {
           "arguments": {
@@ -7893,7 +7893,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:160"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:160"
         },
         {
           "arguments": {
@@ -7902,7 +7902,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:160"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:160"
         },
         {
           "arguments": {
@@ -7911,7 +7911,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:166"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:166"
         },
         {
           "arguments": {
@@ -7920,7 +7920,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:166"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:166"
         },
         {
           "arguments": {
@@ -7930,27 +7930,27 @@
             ]
           },
           "behavior": "ReefWave",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:167"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:167"
         },
         {
           "arguments": {},
           "behavior": "ReefLightning",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:170"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:170"
         },
         {
           "arguments": {},
           "behavior": "ReefLightning",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:170"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:170"
         },
         {
           "arguments": {},
           "behavior": "ReefFlashOff",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:175"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:175"
         },
         {
           "arguments": {},
           "behavior": "ReefFlashOff",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:175"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:175"
         },
         {
           "arguments": {
@@ -7959,7 +7959,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:177"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:177"
         },
         {
           "arguments": {
@@ -7968,7 +7968,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:177"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:177"
         },
         {
           "arguments": {
@@ -7977,7 +7977,7 @@
             ]
           },
           "behavior": "ReefLasers",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:181"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:181"
         },
         {
           "arguments": {
@@ -7986,7 +7986,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:182"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:182"
         },
         {
           "arguments": {
@@ -7995,7 +7995,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:182"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:182"
         },
         {
           "arguments": {
@@ -8005,7 +8005,7 @@
             ]
           },
           "behavior": "ReefPinkRing",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:186"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:186"
         },
         {
           "arguments": {
@@ -8014,7 +8014,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:192"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:192"
         },
         {
           "arguments": {
@@ -8023,7 +8023,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:192"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:192"
         },
         {
           "arguments": {
@@ -8032,7 +8032,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:198"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:198"
         },
         {
           "arguments": {
@@ -8041,7 +8041,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:198"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:198"
         },
         {
           "arguments": {
@@ -8052,7 +8052,7 @@
             ]
           },
           "behavior": "ReefWave",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:199"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:199"
         },
         {
           "arguments": {
@@ -8061,7 +8061,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:206"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:206"
         },
         {
           "arguments": {
@@ -8070,7 +8070,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:206"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:206"
         },
         {
           "arguments": {
@@ -8079,7 +8079,7 @@
             ]
           },
           "behavior": "ReefLasers",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:208"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:208"
         },
         {
           "arguments": {
@@ -8088,7 +8088,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:214"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:214"
         },
         {
           "arguments": {
@@ -8097,7 +8097,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:214"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:214"
         },
         {
           "arguments": {
@@ -8106,7 +8106,7 @@
             ]
           },
           "behavior": "ReefReinforce",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:215"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:215"
         },
         {
           "arguments": {
@@ -8115,21 +8115,21 @@
             ]
           },
           "behavior": "ReefReinforce",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:215"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:215"
         },
         {
           "arguments": {
             "continuous": true
           },
           "behavior": "ReefLightning",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:220"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:220"
         },
         {
           "arguments": {
             "continuous": true
           },
           "behavior": "ReefLightning",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:220"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:220"
         },
         {
           "arguments": {
@@ -8139,7 +8139,7 @@
             ]
           },
           "behavior": "ReefPeachBomb",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:221"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:221"
         },
         {
           "arguments": {
@@ -8148,7 +8148,7 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:227"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:227"
         },
         {
           "arguments": {
@@ -8157,17 +8157,17 @@
             ]
           },
           "behavior": "ReefOrder",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:227"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:227"
         },
         {
           "arguments": {},
           "behavior": "ReefClearMinions",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:229"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:229"
         },
         {
           "arguments": {},
           "behavior": "ReefClearMinions",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:229"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:229"
         },
         {
           "arguments": {
@@ -8177,7 +8177,7 @@
             ]
           },
           "behavior": "ReefRings",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:118"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:118"
         },
         {
           "arguments": {
@@ -8189,7 +8189,7 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:136"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:136"
         },
         {
           "arguments": {
@@ -8201,7 +8201,7 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:137"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:137"
         },
         {
           "arguments": {
@@ -8213,7 +8213,7 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:144"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:144"
         },
         {
           "arguments": {
@@ -8225,7 +8225,7 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:151"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:151"
         },
         {
           "arguments": {
@@ -8237,7 +8237,7 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:152"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:152"
         },
         {
           "arguments": {
@@ -8247,7 +8247,7 @@
             ]
           },
           "behavior": "ReefRings",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:168"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:168"
         },
         {
           "arguments": {
@@ -8260,7 +8260,7 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:169"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:169"
         },
         {
           "arguments": {
@@ -8270,7 +8270,7 @@
             ]
           },
           "behavior": "ReefRings",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:185"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:185"
         },
         {
           "arguments": {
@@ -8280,7 +8280,7 @@
             ]
           },
           "behavior": "ReefRings",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:200"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:200"
         },
         {
           "arguments": {
@@ -8289,7 +8289,7 @@
             ]
           },
           "behavior": "EncoreSpeed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:218"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:218"
         },
         {
           "arguments": {
@@ -8298,7 +8298,7 @@
             ]
           },
           "behavior": "EncoreSpeed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:218"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:218"
         },
         {
           "arguments": {
@@ -8310,7 +8310,7 @@
             ]
           },
           "behavior": "ReefAimed",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:219"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:219"
         }
       ],
       "heals": [],
@@ -8323,7 +8323,7 @@
             ]
           },
           "behavior": "Follow",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:218"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:218"
         }
       ],
       "objectId": "Reef.KoKing",
@@ -8331,167 +8331,167 @@
         {
           "name": "dormant",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:101"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:101"
         },
         {
           "name": "idle",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:105"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:105"
         },
         {
           "name": "i0",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:107"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:107"
         },
         {
           "name": "i1",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:108"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:108"
         },
         {
           "name": "i2",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:109"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:109"
         },
         {
           "name": "i3",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:110"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:110"
         },
         {
           "name": "i4",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:111"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:111"
         },
         {
           "name": "p1",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:113"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:113"
         },
         {
           "name": "p1end",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:122"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:122"
         },
         {
           "name": "p2",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:128"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:128"
         },
         {
           "name": "p2A",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:131"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:131"
         },
         {
           "name": "p2Ainv",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:134"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:134"
         },
         {
           "name": "p2Aon",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:135"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:135"
         },
         {
           "name": "p2B",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:141"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:141"
         },
         {
           "name": "p2A2",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:148"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:148"
         },
         {
           "name": "p2end",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:157"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:157"
         },
         {
           "name": "p3",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:163"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:163"
         },
         {
           "name": "p3end",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:173"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:173"
         },
         {
           "name": "p4",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:180"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:180"
         },
         {
           "name": "p4inv",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:183"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:183"
         },
         {
           "name": "p4on",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:184"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:184"
         },
         {
           "name": "p4end",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:189"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:189"
         },
         {
           "name": "p5",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:195"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:195"
         },
         {
           "name": "p5end",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:203"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:203"
         },
         {
           "name": "p5endA",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:207"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:207"
         },
         {
           "name": "p5endB",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:208"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:208"
         },
         {
           "name": "p6",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:211"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:211"
         },
         {
           "name": "p6inv",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:216"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:216"
         },
         {
           "name": "p6on",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:217"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:217"
         },
         {
           "name": "dying",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:224"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:224"
         },
         {
           "name": "d0",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:228"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:228"
         },
         {
           "name": "d1",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:229"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:229"
         },
         {
           "name": "d2",
           "parentState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:230"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:230"
         }
       ],
       "registrations": [
@@ -8507,103 +8507,103 @@
           "cycle": {
             "firstMs": 1410
           },
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:119"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:119"
         }
       ],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:100",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:101",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:103",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:105",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:107",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:108",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:109",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:11",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:110",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:111",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:113",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:116",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:117",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:118",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:119",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:120",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:122",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:124",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:125",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:126",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:128",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:129",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:130",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:131",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:133",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:134",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:135",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:136",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:137",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:138",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:139",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:141",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:143",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:144",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:145",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:146",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:148",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:150",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:151",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:152",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:153",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:154",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:157",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:160",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:161",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:163",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:166",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:167",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:168",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:169",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:170",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:171",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:173",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:175",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:177",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:178",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:180",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:181",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:182",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:183",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:184",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:185",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:186",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:187",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:189",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:192",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:193",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:195",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:198",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:199",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:200",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:201",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:203",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:206",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:207",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:208",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:209",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:211",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:214",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:215",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:216",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:217",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:218",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:219",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:220",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:221",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:222",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:224",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:227",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:228",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:229",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:230",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:96"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:100",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:101",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:105",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:108",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:110",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:111",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:118",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:120",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:129",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:139",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:143",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:144",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:153",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:154",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:157",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:160",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:161",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:163",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:168",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:175",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:177",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:181",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:182",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:184",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:186",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:187",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:192",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:193",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:200",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:206",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:207",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:208",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:209",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:214",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:215",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:216",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:217",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:218",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:219",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:220",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:222",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:227",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:228",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:229",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:230",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:11"
       ],
       "spawns": [],
       "transitions": [
@@ -8616,7 +8616,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:103",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:103",
           "targetState": null,
           "type": "PlayerWithinTransition"
         },
@@ -8628,7 +8628,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:107",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:107",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8640,7 +8640,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:108",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:108",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8652,7 +8652,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:109",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:109",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8664,7 +8664,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:110",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:110",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8676,7 +8676,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:111",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:111",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8687,7 +8687,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:120",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:120",
           "targetState": null,
           "type": "ReefGoldsGoneTransition"
         },
@@ -8699,7 +8699,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:126",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:126",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8711,7 +8711,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:129",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:129",
           "targetState": null,
           "type": "HpLessTransition"
         },
@@ -8723,7 +8723,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:134",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:134",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8735,7 +8735,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:139",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:139",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8747,7 +8747,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:146",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:146",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8759,7 +8759,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:154",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:154",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8771,7 +8771,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:161",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:161",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8782,7 +8782,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:171",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:171",
           "targetState": null,
           "type": "ReefGoldsGoneTransition"
         },
@@ -8794,7 +8794,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:178",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:178",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8806,7 +8806,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:183",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:183",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8818,7 +8818,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:187",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:187",
           "targetState": null,
           "type": "HpLessTransition"
         },
@@ -8830,7 +8830,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:193",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:193",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8841,7 +8841,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:201",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:201",
           "targetState": null,
           "type": "ReefGoldsGoneTransition"
         },
@@ -8853,7 +8853,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:207",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:207",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8865,7 +8865,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:209",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:209",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8877,7 +8877,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:216",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:216",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8889,7 +8889,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:222",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:222",
           "targetState": null,
           "type": "HpLessTransition"
         },
@@ -8901,7 +8901,7 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:228",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:228",
           "targetState": null,
           "type": "TimedTransition"
         },
@@ -8913,15 +8913,15 @@
             ]
           },
           "fromState": null,
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:229",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:229",
           "targetState": null,
           "type": "TimedTransition"
         }
       ],
       "unparsed": [
         {
-          "ref": "U0300",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:96"
+          "ref": "U0005",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:96"
         }
       ]
     },
@@ -9157,7 +9157,8 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:22",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:23",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:41",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:70"
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
       ],
       "spawns": [
         {
@@ -9194,8 +9195,8 @@
       ],
       "unparsed": [
         {
-          "ref": "U0190",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -12738,19 +12739,19 @@
       ],
       "unparsed": [
         {
-          "ref": "U0467",
+          "ref": "U0443",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SecludedThicket.cs.txt:588"
         },
         {
-          "ref": "U0468",
+          "ref": "U0444",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SecludedThicket.cs.txt:708"
         },
         {
-          "ref": "U0469",
+          "ref": "U0445",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SecludedThicket.cs.txt:595"
         },
         {
-          "ref": "U0470",
+          "ref": "U0446",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SecludedThicket.cs.txt:825"
         }
       ]
@@ -12758,6 +12759,98 @@
   ],
   "schema": "exalted-sanctum-behavior-v1",
   "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:100",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:101",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:105",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:153",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:154",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:157",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:160",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:161",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:163",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:175",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:181",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:182",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:184",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:185",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:187",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:192",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:193",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:206",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:207",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:208",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:209",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:214",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:215",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:216",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:217",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:218",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:219",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:220",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:222",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:227",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:229",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:230",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:96",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:121",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:123",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt:125",
@@ -12872,99 +12965,7 @@
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryO3.cs.txt:540",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryO3.cs.txt:541",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryO3.cs.txt:542",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:100",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:101",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:103",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:105",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:107",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:108",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:109",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:11",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:110",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:111",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:113",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:116",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:117",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:118",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:119",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:120",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:122",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:124",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:125",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:126",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:128",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:129",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:130",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:131",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:133",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:134",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:135",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:136",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:137",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:138",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:139",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:141",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:143",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:144",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:145",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:146",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:148",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:150",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:151",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:152",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:153",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:154",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:157",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:160",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:161",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:163",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:166",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:167",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:168",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:169",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:170",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:171",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:173",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:175",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:177",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:178",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:180",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:181",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:182",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:183",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:184",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:185",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:186",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:187",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:189",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:192",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:193",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:195",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:198",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:199",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:200",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:201",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:203",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:206",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:207",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:208",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:209",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:211",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:214",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:215",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:216",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:217",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:218",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:219",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:220",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:221",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:222",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:224",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:227",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:228",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:229",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:230",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt:96",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Crab.cs.txt:12",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Crab.cs.txt:14",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Crab.cs.txt:15",

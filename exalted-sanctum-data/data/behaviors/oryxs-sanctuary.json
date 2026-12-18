@@ -579,10 +579,10 @@
         }
       ],
       "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:100",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:15",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:173",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:67",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:72",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:73",
@@ -599,12 +599,12 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0293",
+          "ref": "U0287",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:67"
         },
         {
-          "ref": "U0289",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -1187,10 +1187,10 @@
         }
       ],
       "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:100",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:15",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:174",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:67",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:72",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:73",
@@ -1207,12 +1207,12 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0293",
+          "ref": "U0287",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:67"
         },
         {
-          "ref": "U0289",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -1795,10 +1795,10 @@
         }
       ],
       "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:100",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:15",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:175",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:67",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:72",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:73",
@@ -1815,12 +1815,12 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0293",
+          "ref": "U0287",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:67"
         },
         {
-          "ref": "U0289",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -2403,10 +2403,10 @@
         }
       ],
       "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:100",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:15",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:176",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:67",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:72",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:73",
@@ -2423,12 +2423,12 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0293",
+          "ref": "U0287",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:67"
         },
         {
-          "ref": "U0289",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:19"
+          "ref": "U0189",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
     },
@@ -2763,7 +2763,6 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:167",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:170",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:171",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:210",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:48",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:55"
@@ -2843,15 +2842,11 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         },
         {
-          "ref": "U0289",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:19"
-        },
-        {
-          "ref": "U0292",
+          "ref": "U0286",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:55"
         }
       ]
@@ -2897,7 +2892,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -2943,7 +2938,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -3020,7 +3015,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -3097,7 +3092,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -3218,7 +3213,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -3273,7 +3268,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -3390,7 +3385,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -3441,7 +3436,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -4399,7 +4394,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0296",
+          "ref": "U0290",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryO3.cs.txt:380"
         }
       ]
@@ -5701,7 +5696,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -5848,7 +5843,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -7256,7 +7251,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0255",
+          "ref": "U0252",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:259"
         }
       ]
@@ -7428,15 +7423,15 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         },
         {
-          "ref": "U0251",
+          "ref": "U0248",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:57"
         },
         {
-          "ref": "U0254",
+          "ref": "U0251",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:31"
         }
       ]
@@ -7502,7 +7497,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -8910,7 +8905,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0255",
+          "ref": "U0252",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:259"
         }
       ]
@@ -10318,7 +10313,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0255",
+          "ref": "U0252",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:259"
         }
       ]
@@ -10359,7 +10354,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -11316,7 +11311,6 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:155",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:156",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:166",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:210",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:217",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:220",
@@ -11521,15 +11515,11 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         },
         {
-          "ref": "U0256",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:19"
-        },
-        {
-          "ref": "U0257",
+          "ref": "U0253",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:68"
         }
       ]
@@ -12234,7 +12224,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -12274,7 +12264,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -12315,7 +12305,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -13526,7 +13516,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0258",
+          "ref": "U0254",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:91"
         }
       ]
@@ -14737,7 +14727,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0258",
+          "ref": "U0254",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:91"
         }
       ]
@@ -14989,7 +14979,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -15477,7 +15467,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -15565,7 +15555,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -15758,7 +15748,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -15865,7 +15855,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0299",
+          "ref": "U0292",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:169"
         }
       ]
@@ -15917,7 +15907,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -16010,7 +16000,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -16117,7 +16107,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0299",
+          "ref": "U0292",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:169"
         }
       ]
@@ -16169,7 +16159,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -16460,7 +16450,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0299",
+          "ref": "U0292",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:169"
         }
       ]
@@ -16512,7 +16502,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -16702,7 +16692,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -16767,7 +16757,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -16842,7 +16832,6 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:16",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:17",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:18",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:68",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:69",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:71"
@@ -16863,11 +16852,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0297",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:19"
-        },
-        {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -17061,7 +17046,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -17233,7 +17218,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -17318,7 +17303,6 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:16",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:17",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:18",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:61",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:62",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:63"
@@ -17339,11 +17323,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0297",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:19"
-        },
-        {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -17454,7 +17434,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -17587,7 +17567,6 @@
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:16",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:17",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:18",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:19",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:35",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:37",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:41",
@@ -17612,15 +17591,11 @@
       ],
       "unparsed": [
         {
-          "ref": "U0297",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:19"
-        },
-        {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         },
         {
-          "ref": "U0298",
+          "ref": "U0291",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:35"
         }
       ]
@@ -18086,15 +18061,15 @@
       ],
       "unparsed": [
         {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         },
         {
-          "ref": "U0294",
+          "ref": "U0288",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryO3.cs.txt:308"
         },
         {
-          "ref": "U0295",
+          "ref": "U0289",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryO3.cs.txt:348"
         }
       ]
@@ -18683,31 +18658,31 @@
       ],
       "unparsed": [
         {
-          "ref": "U0259",
+          "ref": "U0255",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:91"
+        },
+        {
+          "ref": "U0256",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:91"
+        },
+        {
+          "ref": "U0257",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:92"
+        },
+        {
+          "ref": "U0258",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:92"
+        },
+        {
+          "ref": "U0259",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:93"
         },
         {
           "ref": "U0260",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:91"
-        },
-        {
-          "ref": "U0261",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:92"
-        },
-        {
-          "ref": "U0262",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:92"
-        },
-        {
-          "ref": "U0263",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:93"
         },
         {
-          "ref": "U0264",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:93"
-        },
-        {
-          "ref": "U0249",
+          "ref": "U0189",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt:19"
         }
       ]
@@ -18819,7 +18794,6 @@
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:155",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:156",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:166",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:19",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:210",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:217",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt:220",
@@ -18939,7 +18913,6 @@
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:187",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:188",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:189",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:19",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:190",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:195",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt:198",
@@ -19082,7 +19055,6 @@
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:18",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:186",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:188",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:19",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:35",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:37",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt:41",

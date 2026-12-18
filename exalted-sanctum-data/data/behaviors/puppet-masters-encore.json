@@ -2151,7 +2151,7 @@
             ]
           },
           "behavior": "EncoreVolley",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:286"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Puppet.cs.txt:286"
         }
       ],
       "customBehaviors": [
@@ -2299,7 +2299,7 @@
             ]
           },
           "behavior": "EncoreVolley",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:286"
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Puppet.cs.txt:286"
         }
       ],
       "heals": [],
@@ -2530,8 +2530,8 @@
         }
       ],
       "sources": [
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:280",
-        "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:286",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Puppet.cs.txt:280",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Puppet.cs.txt:286",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:351",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:354",
         "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:355",
@@ -2654,8 +2654,8 @@
       ],
       "unparsed": [
         {
-          "ref": "U0303",
-          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:280"
+          "ref": "U0295",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Puppet.cs.txt:280"
         }
       ]
     },
@@ -5844,11 +5844,11 @@
       ],
       "unparsed": [
         {
-          "ref": "U0301",
+          "ref": "U0293",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:63"
         },
         {
-          "ref": "U0302",
+          "ref": "U0294",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:38"
         }
       ]
@@ -5857,6 +5857,8 @@
   "schema": "exalted-sanctum-behavior-v1",
   "sources": [
     "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Puppet.cs.txt:28",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Puppet.cs.txt:280",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Puppet.cs.txt:286",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:100",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:102",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:103",
@@ -5937,10 +5939,8 @@
     "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:250",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:251",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:253",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:280",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:283",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:285",
-    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:286",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:287",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:288",
     "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt:29",

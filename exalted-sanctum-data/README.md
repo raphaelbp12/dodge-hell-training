@@ -17,6 +17,7 @@ exalted-sanctum-data/
   conflicts.json            script-vs-XML, missing-data and ambiguity records
   CONFLICTS.md              human-readable index generated from conflicts.json
   transposition-gaps.json   combat mechanics that need future generic engine primitives
+  unparsed.json             unparsed construct and expression records referenced by behaviors
   data/
     objects.json            combat object definitions and stats
     projectiles.json        projectile definitions and exact fields
@@ -79,13 +80,13 @@ python exalted-sanctum-data/scripts/normalize.py --check <archive-dir>
 
 ## Schema contract
 
-Top-level catalogue files have one matching object key: `{"objects": {...}}`, `{"projectiles": {...}}`, `{"textures": {...}}`, `{"archetypes": {...}}`. Entries are keyed by id. Object entries may carry `type`, `class`, `displayId`, `stats`, `texture`, `labels`, `flags` and `source`; missing fields stay omitted or `null`. Projectile entries have `objectId` and may carry `damage`, `speed`, `lifetimeMs`, `size`, `conditions`, `armorPiercing`, `multiHit` and `source`.
+`data/objects.json`, `data/projectiles.json` and `data/textures.json` each have one matching top-level key (`{"objects": {...}}`, `{"projectiles": {...}}`, `{"textures": {...}}`), with entries keyed by id. `data/archetypes.json` has exactly three top-level keys: `archetypes` (registrations and source lists keyed by object id), `sharedHelpers` (shared helper definitions keyed by name, plus `scriptHelpers` keyed by `<file>#<name>:<line>` with `name`, `parameters`, `returnType`, `bodyKind` and `source`) and `worldIndex` (per-world `behaviorFile` and `sourceDocument`). Object entries may carry `type`, `class`, `displayId`, `stats`, `texture`, `labels`, `flags` and `source`; missing fields stay omitted or `null`. Projectile entries have `objectId` and may carry `damage`, `speed`, `lifetimeMs`, `size`, `conditions`, `armorPiercing`, `multiHit` and `source`; `objectId` may name an unresolved external object id only when recorded by a `projectile-object-unresolved` conflict.
 
 Cross-references checked by `--check`:
 
-- Projectile `objectId` and encounter `bosses` must name an entry in `data/objects.json`.
+- Projectile `objectId` and encounter `bosses` must name an entry in `data/objects.json`, except unresolved external ids explicitly recorded in `conflicts.json`: `projectile-object-unresolved` for projectile `objectId`, and `behavior-object-unresolved` or `world-object-unresolved` for object references and `bosses`.
 - Object `texture.file` must name an entry in `data/textures.json`.
-- Recursive `objectId`, `projectileId` and `archetypeId` fields must resolve to the matching catalogue.
+- Recursive `objectId`, `projectileId` and `archetypeId` fields must resolve to the matching catalogue (with the same recorded unresolved-object exception for `objectId`).
 - `behaviorFile` must be a relative path resolving under `data/`; encounters reference `behaviors/<world>.json`.
 
 Per-world files exist for every inventory world slug:

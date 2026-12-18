@@ -727,23 +727,23 @@
       ],
       "unparsed": [
         {
-          "ref": "U0421",
+          "ref": "U0400",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:271"
         },
         {
-          "ref": "U0422",
+          "ref": "U0401",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:275"
         },
         {
-          "ref": "U0423",
+          "ref": "U0402",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:277"
         },
         {
-          "ref": "U0424",
+          "ref": "U0403",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:279"
         },
         {
-          "ref": "U0425",
+          "ref": "U0404",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:281"
         }
       ]
@@ -1082,23 +1082,23 @@
       ],
       "unparsed": [
         {
-          "ref": "U0416",
+          "ref": "U0395",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:239"
         },
         {
-          "ref": "U0417",
+          "ref": "U0396",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:261"
         },
         {
-          "ref": "U0418",
+          "ref": "U0397",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:262"
         },
         {
-          "ref": "U0419",
+          "ref": "U0398",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:264"
         },
         {
-          "ref": "U0420",
+          "ref": "U0399",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:265"
         }
       ]
@@ -1645,7 +1645,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0412",
+          "ref": "U0391",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:15"
         }
       ]
@@ -1935,7 +1935,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0414",
+          "ref": "U0393",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:92"
         }
       ]
@@ -2225,7 +2225,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0415",
+          "ref": "U0394",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:149"
         }
       ]
@@ -2515,7 +2515,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0414",
+          "ref": "U0393",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:92"
         }
       ]
@@ -2805,7 +2805,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0415",
+          "ref": "U0394",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:149"
         }
       ]
@@ -3095,7 +3095,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0414",
+          "ref": "U0393",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:92"
         }
       ]
@@ -3385,7 +3385,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0415",
+          "ref": "U0394",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:149"
         }
       ]
@@ -3675,7 +3675,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0414",
+          "ref": "U0393",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:92"
         }
       ]
@@ -3965,7 +3965,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0415",
+          "ref": "U0394",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt:149"
         }
       ]
@@ -4590,7 +4590,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]
@@ -4670,7 +4670,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]
@@ -4750,7 +4750,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]
@@ -4830,7 +4830,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]
@@ -4910,7 +4910,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]
@@ -4990,7 +4990,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]
@@ -5070,7 +5070,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]
@@ -5150,7 +5150,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]
@@ -5230,7 +5230,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]
@@ -5310,7 +5310,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]
@@ -5390,7 +5390,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]
@@ -5911,7 +5911,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]
@@ -5991,7 +5991,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]
@@ -6071,7 +6071,7 @@
       ],
       "unparsed": [
         {
-          "ref": "U0471",
+          "ref": "U0447",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt:178"
         }
       ]

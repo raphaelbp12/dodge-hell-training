@@ -32178,7 +32178,7 @@
     {
       "chosen": "unparsed",
       "kind": "behavior-registration-unparsed",
-      "note": "Registration target could not be parsed (U0140)",
+      "note": "Registration target could not be parsed (U0139)",
       "objectId": null,
       "sourceA": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconis.cs.txt:18",
       "sourceB": "Init",
@@ -32187,7 +32187,7 @@
     {
       "chosen": "unparsed",
       "kind": "behavior-registration-unparsed",
-      "note": "Registration target could not be parsed (U0157)",
+      "note": "Registration target could not be parsed (U0156)",
       "objectId": null,
       "sourceA": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisLoot.cs.txt:46",
       "sourceB": "AddLoot",
@@ -32196,7 +32196,7 @@
     {
       "chosen": "unparsed",
       "kind": "behavior-registration-unparsed",
-      "note": "Registration target could not be parsed (U0160)",
+      "note": "Registration target could not be parsed (U0159)",
       "objectId": null,
       "sourceA": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisLoot.cs.txt:48",
       "sourceB": "AddLoot",
@@ -32205,7 +32205,7 @@
     {
       "chosen": "unparsed",
       "kind": "behavior-registration-unparsed",
-      "note": "Registration target could not be parsed (U0163)",
+      "note": "Registration target could not be parsed (U0162)",
       "objectId": null,
       "sourceA": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisLoot.cs.txt:50",
       "sourceB": "AddLoot",
@@ -32214,7 +32214,7 @@
     {
       "chosen": "unparsed",
       "kind": "behavior-registration-unparsed",
-      "note": "Registration target could not be parsed (U0166)",
+      "note": "Registration target could not be parsed (U0165)",
       "objectId": null,
       "sourceA": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisLoot.cs.txt:52",
       "sourceB": "AddLoot",
@@ -32223,7 +32223,7 @@
     {
       "chosen": "unparsed",
       "kind": "behavior-registration-unparsed",
-      "note": "Registration target could not be parsed (U0275)",
+      "note": "Registration target could not be parsed (U0270)",
       "objectId": null,
       "sourceA": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:168",
       "sourceB": "Init",
@@ -32232,7 +32232,7 @@
     {
       "chosen": "unparsed",
       "kind": "behavior-registration-unparsed",
-      "note": "Registration target could not be parsed (U0277)",
+      "note": "Registration target could not be parsed (U0272)",
       "objectId": null,
       "sourceA": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:169",
       "sourceB": "Init",
@@ -32241,7 +32241,7 @@
     {
       "chosen": "unparsed",
       "kind": "behavior-registration-unparsed",
-      "note": "Registration target could not be parsed (U0279)",
+      "note": "Registration target could not be parsed (U0274)",
       "objectId": null,
       "sourceA": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:170",
       "sourceB": "Init",
@@ -32250,7 +32250,7 @@
     {
       "chosen": "unparsed",
       "kind": "behavior-registration-unparsed",
-      "note": "Registration target could not be parsed (U0281)",
+      "note": "Registration target could not be parsed (U0276)",
       "objectId": null,
       "sourceA": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:171",
       "sourceB": "Init",
@@ -32259,7 +32259,7 @@
     {
       "chosen": "unparsed",
       "kind": "behavior-registration-unparsed",
-      "note": "Registration target could not be parsed (U0283)",
+      "note": "Registration target could not be parsed (U0278)",
       "objectId": null,
       "sourceA": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:172",
       "sourceB": "Init",
@@ -32268,7 +32268,7 @@
     {
       "chosen": "unparsed",
       "kind": "behavior-registration-unparsed",
-      "note": "Registration target could not be parsed (U0285)",
+      "note": "Registration target could not be parsed (U0280)",
       "objectId": null,
       "sourceA": "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt:173",
       "sourceB": "Init",

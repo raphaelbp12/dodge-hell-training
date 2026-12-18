@@ -226,11 +226,11 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0169",
+          "ref": "U0168",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisNikao.cs.txt:211"
         },
         {
-          "ref": "U0170",
+          "ref": "U0169",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisNikao.cs.txt:17"
         }
       ]
@@ -561,19 +561,19 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0175",
+          "ref": "U0174",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisPyyr.cs.txt:177"
         },
         {
-          "ref": "U0176",
+          "ref": "U0175",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisPyyr.cs.txt:178"
         },
         {
-          "ref": "U0177",
+          "ref": "U0176",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisPyyr.cs.txt:179"
         },
         {
-          "ref": "U0178",
+          "ref": "U0177",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisPyyr.cs.txt:180"
         }
       ]
@@ -635,7 +635,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0180",
+          "ref": "U0179",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisWyvern.cs.txt:215"
         }
       ]
@@ -1967,7 +1967,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0141",
+          "ref": "U0140",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:30"
         }
       ]
@@ -2219,7 +2219,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0179",
+          "ref": "U0178",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisWyvern.cs.txt:73"
         }
       ]
@@ -2281,7 +2281,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0180",
+          "ref": "U0179",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisWyvern.cs.txt:215"
         }
       ]
@@ -3204,7 +3204,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0150",
+          "ref": "U0149",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisLimoz.cs.txt:41"
         }
       ]
@@ -3294,7 +3294,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0180",
+          "ref": "U0179",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisWyvern.cs.txt:215"
         }
       ]
@@ -4380,11 +4380,11 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0167",
+          "ref": "U0166",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisNikao.cs.txt:19"
         },
         {
-          "ref": "U0168",
+          "ref": "U0167",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisNikao.cs.txt:15"
         }
       ]
@@ -4632,19 +4632,19 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0146",
+          "ref": "U0145",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:160"
         },
         {
-          "ref": "U0147",
+          "ref": "U0146",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:161"
         },
         {
-          "ref": "U0148",
+          "ref": "U0147",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:162"
         },
         {
-          "ref": "U0149",
+          "ref": "U0148",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:163"
         }
       ]
@@ -4706,7 +4706,7 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0180",
+          "ref": "U0179",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisWyvern.cs.txt:215"
         }
       ]
@@ -5374,19 +5374,19 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0171",
+          "ref": "U0170",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisPyyr.cs.txt:27"
         },
         {
-          "ref": "U0172",
+          "ref": "U0171",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisPyyr.cs.txt:16"
         },
         {
-          "ref": "U0173",
+          "ref": "U0172",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisPyyr.cs.txt:17"
         },
         {
-          "ref": "U0174",
+          "ref": "U0173",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisPyyr.cs.txt:18"
         }
       ]
@@ -5804,19 +5804,19 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0142",
+          "ref": "U0141",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:150"
         },
         {
-          "ref": "U0143",
+          "ref": "U0142",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:151"
         },
         {
-          "ref": "U0144",
+          "ref": "U0143",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:152"
         },
         {
-          "ref": "U0145",
+          "ref": "U0144",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:153"
         }
       ]
@@ -6077,19 +6077,19 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0142",
+          "ref": "U0141",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:150"
         },
         {
-          "ref": "U0143",
+          "ref": "U0142",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:151"
         },
         {
-          "ref": "U0144",
+          "ref": "U0143",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:152"
         },
         {
-          "ref": "U0145",
+          "ref": "U0144",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:153"
         }
       ]
@@ -6378,19 +6378,19 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0142",
+          "ref": "U0141",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:150"
         },
         {
-          "ref": "U0143",
+          "ref": "U0142",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:151"
         },
         {
-          "ref": "U0144",
+          "ref": "U0143",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:152"
         },
         {
-          "ref": "U0145",
+          "ref": "U0144",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:153"
         }
       ]
@@ -6651,19 +6651,19 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0142",
+          "ref": "U0141",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:150"
         },
         {
-          "ref": "U0143",
+          "ref": "U0142",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:151"
         },
         {
-          "ref": "U0144",
+          "ref": "U0143",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:152"
         },
         {
-          "ref": "U0145",
+          "ref": "U0144",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt:153"
         }
       ]
@@ -6863,19 +6863,19 @@
       "transitions": [],
       "unparsed": [
         {
-          "ref": "U0151",
+          "ref": "U0150",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisLimoz.cs.txt:24"
         },
         {
-          "ref": "U0152",
+          "ref": "U0151",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisLimoz.cs.txt:25"
         },
         {
-          "ref": "U0153",
+          "ref": "U0152",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisLimoz.cs.txt:26"
         },
         {
-          "ref": "U0154",
+          "ref": "U0153",
           "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisLimoz.cs.txt:27"
         }
       ]

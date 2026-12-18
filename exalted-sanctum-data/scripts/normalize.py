@@ -2183,6 +2183,71 @@ def _literal_ast_value(node: Ast) -> object:
     raise CsParseError("default expression is not a simple literal")
 
 
+class _CsharpDoubleInt(int):
+    """Integral value with C# double arithmetic semantics, serialized as an int."""
+
+    def _wrap(self, result: object) -> object:
+        if isinstance(result, int) and not isinstance(result, bool):
+            return _CsharpDoubleInt(result)
+        return result
+
+    def __add__(self, other: object) -> object:
+        return self._wrap(int(self) + other)  # type: ignore[operator]
+
+    def __radd__(self, other: object) -> object:
+        return self._wrap(other + int(self))  # type: ignore[operator]
+
+    def __sub__(self, other: object) -> object:
+        return self._wrap(int(self) - other)  # type: ignore[operator]
+
+    def __rsub__(self, other: object) -> object:
+        return self._wrap(other - int(self))  # type: ignore[operator]
+
+    def __mul__(self, other: object) -> object:
+        return self._wrap(int(self) * other)  # type: ignore[operator]
+
+    def __rmul__(self, other: object) -> object:
+        return self._wrap(other * int(self))  # type: ignore[operator]
+
+    def __truediv__(self, other: object) -> object:
+        if other == 0:
+            return 0
+        return int(self) / other  # type: ignore[operator]
+
+    def __rtruediv__(self, other: object) -> object:
+        if int(self) == 0:
+            return 0
+        return other / int(self)  # type: ignore[operator]
+
+    def __mod__(self, other: object) -> object:
+        if other == 0:
+            return 0
+        import math
+        return math.fmod(int(self), float(other))  # type: ignore[arg-type]
+
+    def __rmod__(self, other: object) -> object:
+        if int(self) == 0:
+            return 0
+        import math
+        return math.fmod(float(other), int(self))  # type: ignore[arg-type]
+
+    def __neg__(self) -> "_CsharpDoubleInt":
+        return _CsharpDoubleInt(-int(self))
+
+    def __pos__(self) -> "_CsharpDoubleInt":
+        return _CsharpDoubleInt(int(self))
+
+
+def _coerce_param_value(param: dict[str, object], value: object) -> object:
+    ptype = str(param.get("type") or "").strip().rsplit(".", 1)[-1]
+    if ptype.endswith("[]") and isinstance(value, list):
+        item_param = {"type": ptype[:-2]}
+        return [_coerce_param_value(item_param, item) for item in value]
+    if ptype in ("double", "float", "decimal") and isinstance(value, int) and not isinstance(value, bool):
+        return value if isinstance(value, _CsharpDoubleInt) else _CsharpDoubleInt(value)
+    return value
+
+
 def _bind_params_array(bound: dict[str, object], params: list[dict[str, object]] | None,
                        positional_values: list[object]) -> None:
     """Map positional values, collecting a params-array tail into one list."""
@@ -2364,16 +2429,16 @@ class BehaviorEvaluator:
         body_kind = str(method.get("bodyKind"))
         body_ast = method.get("bodyAst")
         line = int(method.get("line", 0))
+        owner_rel = str(method.get("_file") or self.rel)
         if body_kind not in ("expression", "return") or not isinstance(body_ast, Ast):
             snippet = str(method.get("bodySnippet") or "")
             ref = self.unparsed.add(
-                self.source_ref(line),
+                f"extract/{owner_rel}:{line}",
                 f"helper-{body_kind}",
                 f"helper method {method.get('name')} has a {body_kind} body",
                 snippet,
             )
-            return {"kind": "unparsed", "ref": ref, "source": self.source_ref(line)}
-        owner_rel = str(method.get("_file") or self.rel)
+            return {"kind": "unparsed", "ref": ref, "source": f"extract/{owner_rel}:{line}"}
         sub = self
         if owner_rel != self.rel and owner_rel in self.all_sources:
             sub = BehaviorEvaluator(
@@ -2394,6 +2459,10 @@ class BehaviorEvaluator:
             else:
                 bound[name] = value
         _bind_params_array(bound, params, positional_values)
+        for param in params:
+            pname = str(param.get("name"))
+            if pname in bound:
+                bound[pname] = _coerce_param_value(param, bound[pname])
         result = sub.eval_safe(body_ast, bound, ctx)
         return result
 
@@ -2520,9 +2589,22 @@ class BehaviorEvaluator:
             if op == "*":
                 return left * right
             if op == "/":
-                return left / right if right != 0 else 0
+                if right == 0:
+                    return 0
+                if type(left) is int and type(right) is int:
+                    quotient = abs(left) // abs(right)
+                    return -quotient if (left < 0) != (right < 0) else quotient
+                return left / right
             if op == "%":
-                return left % right if right != 0 else 0
+                if right == 0:
+                    return 0
+                if type(left) is int and type(right) is int:
+                    quotient = abs(left) // abs(right)
+                    if (left < 0) != (right < 0):
+                        quotient = -quotient
+                    return left - quotient * right
+                import math
+                return math.fmod(left, right)
             if op == "<":
                 return left < right
             if op == ">":
