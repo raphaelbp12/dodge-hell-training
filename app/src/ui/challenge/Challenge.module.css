@@ -375,7 +375,7 @@
 /* The pause card is a fixed plate in the centre: the goal hangs under it instead of stretching it. */
 .underPlate {
   position: absolute;
-  top: calc(50% + 108px);
+  top: calc(50% + var(--plate-height) / 2 + 13px);
   margin: 0;
 }
 .goalKicker {

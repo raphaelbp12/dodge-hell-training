@@ -169,17 +169,17 @@ export function SessionRail({
                 disabled={view.status !== "paused"}
                 onClick={onResume}
               >
-                Resume
+                Resume <kbd aria-hidden="true">Esc</kbd>
               </button>
               {/* A challenge has no retry of one fight: both leave the run (DC-V54-16). */}
               <button type="button" onClick={onRetry}>
-                {challenge ? "Restart run" : "Retry"}
+                {challenge ? "Restart run" : "Retry"} <kbd aria-hidden="true">R</kbd>
               </button>
               <button type="button" onClick={onHome}>
                 {challenge ? "Quit run" : "Home"}
               </button>
               <button type="button" onClick={onControls}>
-                Controls
+                Controls <kbd aria-hidden="true">K</kbd>
               </button>
               <FullscreenButton onDone={onFullscreenDone} />
             </>

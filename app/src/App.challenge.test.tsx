@@ -53,7 +53,7 @@ const tab = (name: string) =>
 test("Challenge is the landing page: its tab is current and Start run has focus", () => {
   render(<App />);
   const tabs = within(screen.getByRole("navigation", { name: "Pages" })).getAllByRole("button");
-  expect(tabs.map((button) => button.textContent)).toEqual(["Challenge", "Training", "Replays"]);
+  expect(tabs.map((button) => button.textContent)).toEqual(["Challenge", "Training", "Replays", "Help"]);
   expect(tab("Challenge")).toHaveAttribute("aria-current", "page");
   expect(tab("Training")).not.toHaveAttribute("aria-current");
   expect(tab("Replays")).not.toHaveAttribute("aria-current");

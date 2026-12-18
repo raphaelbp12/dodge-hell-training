@@ -1,12 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeAll, expect, test, vi } from "vitest";
-import {
-  CONDITION_DESCRIPTIONS,
-  CONDITION_KEYS,
-  CONDITION_LABELS,
-  INERT_CONDITIONS,
-} from "../game/simulation/conditions";
 import { ControlsDialog } from "./ControlsDialog";
 
 beforeAll(() => {
@@ -23,52 +17,16 @@ test("opens as a modal dialog titled Controls and lists the keys", () => {
   render(<ControlsDialog onClose={vi.fn()} />);
   const dialog = screen.getByRole("dialog", { name: "Controls" });
   expect(dialog).toHaveAttribute("open");
-  expect(screen.getByText("WASD")).toBeInTheDocument();
-  expect(screen.getByText("Immediate retry")).toBeInTheDocument();
-  expect(screen.getByText("Challenge page: start the run")).toBeInTheDocument();
-  expect(screen.getByText(/Challenge page: change the difficulty/)).toBeInTheDocument();
 });
 
-test("lists the replay playback shortcuts", () => {
+test("lists keys only: no buttons, no browser focus keys, and the status effects live on the Help page", () => {
   render(<ControlsDialog onClose={vi.fn()} />);
-  expect(screen.getByRole("heading", { name: "Replay playback" })).toBeInTheDocument();
-  expect(screen.getByText("Space / K")).toBeInTheDocument();
-  expect(screen.getByText("Previous / next hit")).toBeInTheDocument();
-  expect(screen.getByText("Previous / next frame")).toBeInTheDocument();
-  expect(screen.getByText("Replays page: best runs, saved replays and loading a file")).toBeInTheDocument();
-});
-
-test("lists the camera rotation keys", () => {
-  render(<ControlsDialog onClose={vi.fn()} />);
-  expect(screen.getByText("Q")).toBeInTheDocument();
-  expect(screen.getByText("Rotate camera counter-clockwise")).toBeInTheDocument();
-  expect(screen.getByText("E")).toBeInTheDocument();
-  expect(screen.getByText("Rotate camera clockwise")).toBeInTheDocument();
-  expect(screen.getByText("Z")).toBeInTheDocument();
-  expect(screen.getByText("Reset camera angle")).toBeInTheDocument();
-  expect(screen.getByText("H")).toBeInTheDocument();
-  expect(screen.getByText("Hide / show hit zone, status chips and time")).toBeInTheDocument();
-});
-
-test("describes every status effect, marking inert ones", () => {
-  render(<ControlsDialog onClose={vi.fn()} />);
-  for (const key of CONDITION_KEYS) {
-    const inert = (INERT_CONDITIONS as readonly string[]).includes(key);
-    expect(
-      screen.getByText(inert ? `${CONDITION_LABELS[key]} (inert)` : CONDITION_LABELS[key]),
-    ).toBeInTheDocument();
-  }
-});
-
-test("describes permanent-capable conditions as Until death, but not timed-only Bleeding", () => {
-  render(<ControlsDialog onClose={vi.fn()} />);
-  for (const key of ["sick", "silenced", "drought"] as const) {
-    expect(
-      screen.getAllByText(`${CONDITION_DESCRIPTIONS[key]} Duration when permanent: Until death.`)
-        .length,
-    ).toBeGreaterThan(0);
-  }
-  expect(screen.getByText(CONDITION_DESCRIPTIONS.bleeding)).toBeInTheDocument();
+  const dialog = screen.getByRole("dialog", { name: "Controls" });
+  for (const group of ["Fight", "Camera and view", "Menus", "Replay playback"])
+    expect(screen.getByRole("heading", { name: group, level: 3 })).toBeInTheDocument();
+  for (const gone of ["Screen actions", "Move focus", "Hit audio checkbox", "Status effects"])
+    expect(dialog).not.toHaveTextContent(gone);
+  expect(dialog).toHaveTextContent("The Help page explains every status effect.");
 });
 
 test("Close calls onClose", async () => {
