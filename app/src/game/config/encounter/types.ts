@@ -485,6 +485,10 @@ export type SurviveZone = Readonly<{
   maxChargeSeconds: number;
   /** An integer of at least 2. */
   clockMultiplier: number;
+  /** Plan V61 DC-V61-9/10: HP per second a lit zone heals, even while Sick. Positive. */
+  healHpPerSecond?: number;
+  /** Plan V61 DC-V61-9: a lit zone ends Bleeding on every step. Only `true` is authored. */
+  curesBleeding?: true;
 }>;
 
 export type EncounterConfig = Readonly<{

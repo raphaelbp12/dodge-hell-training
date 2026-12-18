@@ -33,3 +33,11 @@ Sick stops `regeneratePlayer` and does not stop the zone's healing.
 Run that file, the health and conditions tests, the Orrery and Kitsune Umi encounter tests and `npx tsc -b`.
 
 **Acceptance:** the lamp can heal and cure as DC-V61-9 and DC-V61-10 say, and no existing encounter's behaviour, rules version or fingerprint changes.
+
+**Execution record (Step 175.1)**
+
+- Changed: `config/encounter/types.ts` (`SurviveZone.healHpPerSecond?`, `curesBleeding?: true`), `config/validate/encounter-data.ts` (`validateSurviveZone`, new `onlyTrue`), `config/encounter/validate.ts`, `simulation/health.ts` (`healPlayer`, used by `regeneratePlayer`), `simulation/conditions.ts` (`cureBleeding`), `simulation/simulation.ts` (`applySurviveZoneRecovery`, called right after `regeneratePlayer` inside the same living-and-playing block, using `isSurviveZoneLit`).
+- Tests (written first, each seen failing): `survive-zone.test.ts` (heal amount over one second on top of natural healing, nothing before lit, keeps healing until charge falls below `chargeSeconds`, max cap, Sick, no survive goal, same-step death, cure on the lit step and a new Bleeding hit, each field alone, both validators), `health.test.ts` (`healPlayer`), `conditions.test.ts` (`cureBleeding`). The unlit-no-cure and same-step-death tests passed before the code by design (they pin existing behaviour).
+- Checks: survive-zone, health, conditions, Orrery and Kitsune Umi encounter tests, config tests and `npx tsc -b` pass. No gameplay data, rules version or fingerprint changed.
+- Choice: hand-built validator tests use `ENCOUNTER_CONFIG` as the base, because loom and the other shipped configurations do not pass `validateEncounterConfig` on their own (pre-existing).
+- Pre-existing: oxlint reports `phases.test.ts` over 1000 lines; untouched here.

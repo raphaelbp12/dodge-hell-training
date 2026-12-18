@@ -90,6 +90,12 @@ function hasTimedCondition(player: PlayerState, key: ConditionKey): boolean {
   return player.conditionSeconds[key] > 0;
 }
 
+/** Plan V61 DC-V61-9: ends Bleeding at once, clearing its seconds and its tick state. */
+export function cureBleeding(player: PlayerState): void {
+  player.conditionSeconds.bleeding = 0;
+  player.bleeding = null;
+}
+
 /**
  * One fixed effect update. Returns the raw damage of a Bleeding tick that
  * falls due on this update (to be applied through the shared damage rules), or

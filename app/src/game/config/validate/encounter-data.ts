@@ -193,6 +193,11 @@ function validateSpawns(value: unknown, path: string): AuthoredSpawns {
   });
 }
 
+function onlyTrue(value: unknown, path: string): true {
+  if (value !== true) reject(path, "must be true when present");
+  return true;
+}
+
 function validateSurviveZone(value: unknown, path: string): SurviveZone {
   const zone = record(value, path);
   const chargeSeconds = positiveNumber(zone.chargeSeconds, `${path}.chargeSeconds`);
@@ -205,6 +210,8 @@ function validateSurviveZone(value: unknown, path: string): SurviveZone {
     chargeSeconds,
     maxChargeSeconds,
     clockMultiplier: clockMultiplier(zone.clockMultiplier, `${path}.clockMultiplier`),
+    ...optionalField(zone, "healHpPerSecond", path, positiveNumber),
+    ...optionalField(zone, "curesBleeding", path, onlyTrue),
   });
 }
 

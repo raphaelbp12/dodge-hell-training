@@ -21,6 +21,12 @@ export function applyPlayerHit(
   return damageHp;
 }
 
+/** Heals a living player by `hp`, up to the maximum (plan V61 DC-V61-9). */
+export function healPlayer(player: PlayerState, hp: number): void {
+  if (player.healthHp <= 0) return;
+  player.healthHp = Math.min(PALADIN_STATS.healthHp, player.healthHp + hp);
+}
+
 export function regeneratePlayer(
   player: PlayerState,
   elapsedSeconds: number,
@@ -30,10 +36,9 @@ export function regeneratePlayer(
   if (!hasCondition(player, "sick")) {
     const combatSeconds = Math.min(player.combatRemainingSeconds, elapsedSeconds);
     const normalSeconds = elapsedSeconds - combatSeconds;
-    player.healthHp = Math.min(
-      PALADIN_STATS.healthHp,
-      player.healthHp +
-        combatSeconds * PALADIN_DERIVED_STATS.inCombatRegenerationHpPerSecond +
+    healPlayer(
+      player,
+      combatSeconds * PALADIN_DERIVED_STATS.inCombatRegenerationHpPerSecond +
         normalSeconds * PALADIN_DERIVED_STATS.regenerationHpPerSecond,
     );
   }

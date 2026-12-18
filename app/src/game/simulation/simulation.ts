@@ -35,13 +35,13 @@ import { boundingRadiusTiles } from "./enemies";
 import { constrainBodyToArena } from "./geometry";
 import { roundingToleranceSeconds } from "./float-tolerance";
 import { updateMovement } from "./movement";
-import { createConditionSeconds, tickConditions } from "./conditions";
+import { createConditionSeconds, cureBleeding, tickConditions } from "./conditions";
 import { drillRulesVersion, normalizeDrillSelection } from "../config/drill";
-import { regeneratePlayer } from "./health";
+import { healPlayer, regeneratePlayer } from "./health";
 import { restampLiveShards, shardOverlapsPlayer } from "./projectiles";
 import { despawnAgedEnemies, spawnEnemy, updateSpawns, updateSpawnWaves } from "./spawning";
 import { updateAttacks } from "./attacks";
-import { surviveClockStepTicks } from "./survive-zone";
+import { isSurviveZoneLit, surviveClockStepTicks } from "./survive-zone";
 export {
   pushSimulationEvent,
 } from "./state";
@@ -286,6 +286,15 @@ function advanceSurviveClock(state: SimulationState, aimRadians: number | null |
   state.surviveClockTicks += surviveClockStepTicks(state.config, state.surviveZoneChargeSteps, state.strikeClockMultiplier);
 }
 
+/** Plan V61 DC-V61-9/10: a lit zone heals and cures on this step, Sick or not, with or without a survive goal. */
+function applySurviveZoneRecovery(state: SimulationState): void {
+  const zone = state.config.surviveZone;
+  const { fixedStepSeconds } = state.config.simulation;
+  if (zone === undefined || !isSurviveZoneLit(zone, state.surviveZoneChargeSteps, fixedStepSeconds)) return;
+  if (zone.healHpPerSecond !== undefined) healPlayer(state.player, zone.healHpPerSecond * fixedStepSeconds);
+  if (zone.curesBleeding) cureBleeding(state.player);
+}
+
 export function advanceSimulation(
   state: SimulationState,
   elapsedSeconds: number,
@@ -404,6 +413,7 @@ export function advanceSimulation(
         if (state.player.healthHp === 0) break;
       }
       regeneratePlayer(state.player, fixedStepSeconds);
+      applySurviveZoneRecovery(state);
     }
     stepsExecuted++;
     // Plan V54 survive goal: a death on this step has already ended the attempt, so it wins.

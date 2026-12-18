@@ -66,6 +66,10 @@ export function validateEncounterConfig(config: EncounterConfig): void {
     assertPositive(config.surviveSeconds, "surviveSeconds");
   if (config.surviveZone && !reachableArchetypeIds(config).has(config.surviveZone.archetype))
     throw new RangeError("surviveZone.archetype must name an archetype of the encounter");
+  if (config.surviveZone?.healHpPerSecond !== undefined)
+    assertPositive(config.surviveZone.healHpPerSecond, "surviveZone.healHpPerSecond");
+  if (config.surviveZone?.curesBleeding !== undefined && config.surviveZone.curesBleeding !== true)
+    throw new RangeError("surviveZone.curesBleeding must be true when present");
   const positiveValues = {
     fixedStepSeconds: config.simulation.fixedStepSeconds,
     maxStepsPerUpdate: config.simulation.maxStepsPerUpdate,

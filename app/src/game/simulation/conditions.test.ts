@@ -6,6 +6,7 @@ import { createShard } from "./projectiles";
 import {
   ACTIVE_CONDITIONS,
   applyConditions,
+  cureBleeding,
   createConditionSeconds,
   effectiveInput,
   hasCondition,
@@ -332,4 +333,21 @@ test("confused leaves an analogue moveVector alone (the input layer swaps it in 
   player.conditionSeconds.confused = 1;
   const out = effectiveInput(player, { ...idle, moveVector: { x: 1, y: 0 } });
   expect(out.moveVector).toEqual({ x: 1, y: 0 });
+});
+
+// Plan V61 DC-V61-9: a cure clears both the seconds and the tick state of Bleeding, and nothing else.
+test("cureBleeding ends Bleeding, seconds and tick state, and leaves other conditions", () => {
+  const player = createSimulation(ENCOUNTER_CONFIG, 123).player;
+  applyConditions(player, [
+    { key: "bleeding", seconds: 3, tickDamageHp: 10 },
+    { key: "sick", seconds: 5 },
+  ]);
+  expect(player.bleeding).not.toBeNull();
+  cureBleeding(player);
+  expect(player.conditionSeconds.bleeding).toBe(0);
+  expect(player.bleeding).toBeNull();
+  expect(player.conditionSeconds.sick).toBe(5);
+  applyConditions(player, [{ key: "bleeding", seconds: 3, tickDamageHp: 10 }]);
+  expect(player.bleeding).toEqual({ updatesProcessed: 0, tickDamageHp: 10 });
+  expect(player.conditionSeconds.bleeding).toBe(3);
 });

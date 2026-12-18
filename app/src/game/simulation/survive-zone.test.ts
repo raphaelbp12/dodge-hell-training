@@ -1,10 +1,12 @@
 import { expect, test } from "vitest";
 import encounterData from "../data/encounter.json";
 import { validateEncounterData } from "../config/data";
-import { ENCOUNTER_CONFIGS, encounterConfigOf, validateEncounterConfig, type EncounterConfig } from "../config/encounter";
+import { ENCOUNTER_CONFIG, ENCOUNTER_CONFIGS, encounterConfigOf, validateEncounterConfig, type EncounterConfig } from "../config/encounter";
 import { cloneSimulation } from "../bot/bot";
 import { advanceSimulation } from "./simulation";
 import { isSurviveZoneLit, surviveClockStepTicks } from "./survive-zone";
+import { PALADIN_STATS } from "../config/stats";
+import { applyConditions } from "./conditions";
 import { IDLE_INPUT as idle, STEP_SECONDS as STEP, startGodMode } from "./test-support";
 
 // Plan V59 step 164.1: the survive clock and its optional zone (DC-V59-13 to DC-V59-15).
@@ -244,4 +246,176 @@ test("surviveClockStepTicks returns the larger of the strike multiplier and a li
   const training: EncounterConfig = { ...BASE, surviveZone: ZONE };
   expect(surviveClockStepTicks(training, LIT_STEPS, 3)).toBe(1);
   expect(surviveClockStepTicks(BASE, 0, 3)).toBe(1);
+});
+
+// Plan V61 DC-V61-9, DC-V61-10: a lit zone heals and cures, with or without a survive goal.
+const HEAL_PER_SECOND = 30;
+const START_HP = 100;
+const SECOND_STEPS = Math.round(1 / STEP);
+
+/** Health after `steps` steps from `START_HP`, with `dxOf` placing the player and `setup` run once at the start. */
+function healthAfter(
+  config: EncounterConfig,
+  dxOf: (step: number) => number,
+  steps: number,
+  setup: (state: State) => void = () => undefined,
+): number {
+  const state = startGodMode(config, SEED);
+  state.player.healthHp = START_HP;
+  setup(state);
+  for (let i = 1; i <= steps; i++) stepAt(state, dxOf(i));
+  return state.player.healthHp;
+}
+
+const zoneWith = (patch: object): EncounterConfig => ({ ...WITH_ZONE, surviveZone: { ...ZONE, ...patch } });
+const HEALING = zoneWith({ healHpPerSecond: HEAL_PER_SECOND });
+
+test("a lit zone heals the authored amount over one second on top of natural healing", () => {
+  const steps = LIT_STEPS + SECOND_STEPS - 1;
+  const gain = healthAfter(HEALING, () => INSIDE, steps) - healthAfter(WITH_ZONE, () => INSIDE, steps);
+  expect(gain).toBeCloseTo(HEAL_PER_SECOND, 6);
+});
+
+test("the zone heals nothing before it is lit", () => {
+  expect(healthAfter(HEALING, () => INSIDE, LIT_STEPS - 1)).toBe(healthAfter(WITH_ZONE, () => INSIDE, LIT_STEPS - 1));
+});
+
+test("after the player leaves, the zone keeps healing until its charge falls below chargeSeconds", () => {
+  const dxOf = (step: number) => (step <= MAX_STEPS ? INSIDE : OUTSIDE);
+  const steps = MAX_STEPS + 100;
+  const litSteps = MAX_STEPS - LIT_STEPS + 1 + (MAX_STEPS - LIT_STEPS);
+  const gain = healthAfter(HEALING, dxOf, steps) - healthAfter(WITH_ZONE, dxOf, steps);
+  expect(gain).toBeCloseTo((HEAL_PER_SECOND * litSteps) / SECOND_STEPS, 6);
+});
+
+test("the zone never heals above the maximum", () => {
+  const huge = zoneWith({ healHpPerSecond: 1_000_000 });
+  expect(healthAfter(huge, () => INSIDE, LIT_STEPS)).toBe(PALADIN_STATS.healthHp);
+});
+
+test("the zone heals a Sick player by exactly the authored amount, and natural healing stays stopped", () => {
+  const sick = (state: State) => applyConditions(state.player, [{ key: "sick", seconds: 100 }]);
+  const steps = LIT_STEPS + SECOND_STEPS - 1;
+  expect(healthAfter(WITH_ZONE, () => INSIDE, steps, sick)).toBe(START_HP);
+  expect(healthAfter(HEALING, () => INSIDE, steps, sick)).toBeCloseTo(START_HP + HEAL_PER_SECOND, 6);
+});
+
+test("the zone heals without a survive goal", () => {
+  const training = (config: EncounterConfig): EncounterConfig => ({ ...config, surviveSeconds: undefined });
+  const steps = LIT_STEPS + SECOND_STEPS - 1;
+  const gain = healthAfter(training(HEALING), () => INSIDE, steps) - healthAfter(training(WITH_ZONE), () => INSIDE, steps);
+  expect(gain).toBeCloseTo(HEAL_PER_SECOND, 6);
+});
+
+test("a lit zone does not bring back a player who died on the same step", () => {
+  const state = run(zoneWith({ healHpPerSecond: HEAL_PER_SECOND, curesBleeding: true }), () => INSIDE, LIT_STEPS);
+  state.debugSettings = { ...state.debugSettings, godMode: false };
+  state.player.healthHp = 1;
+  state.shards.push({
+    id: 100,
+    projectileId: Object.keys(BASE.projectiles)[0],
+    damageHp: 10_000,
+    orientationRadians: 0,
+    positionTiles: { ...state.player.positionTiles },
+    velocityTilesPerSecond: { x: 0, y: 0 },
+    ageSeconds: 0,
+    reversalAgeSeconds: 1.2,
+    lifetimeSeconds: 2.4,
+    hasReversed: false,
+    hasHitPlayer: false,
+    spawnPositionTiles: { ...state.player.positionTiles },
+    spawnOrientationRadians: 0,
+  });
+  advanceSimulation(state, STEP, idle);
+  expect(state.player.healthHp).toBe(0);
+  expect(state.phase).toBe("ended");
+});
+
+const BLEED = { key: "bleeding", seconds: 3, tickDamageHp: 10 } as const;
+const CURING = zoneWith({ curesBleeding: true });
+
+test("a lit zone ends Bleeding on that step, and a new Bleeding hit can start again", () => {
+  const state = run(CURING, () => INSIDE, LIT_STEPS);
+  applyConditions(state.player, [BLEED]);
+  stepAt(state, INSIDE);
+  expect(state.player.conditionSeconds.bleeding).toBe(0);
+  expect(state.player.bleeding).toBeNull();
+  applyConditions(state.player, [BLEED]);
+  expect(state.player.bleeding).not.toBeNull();
+  stepAt(state, INSIDE);
+  expect(state.player.bleeding).toBeNull();
+});
+
+test("an unlit zone does not cure, so Bleeding keeps ticking", () => {
+  const state = run(CURING, () => INSIDE, LIT_STEPS - 2);
+  applyConditions(state.player, [BLEED]);
+  stepAt(state, INSIDE);
+  expect(state.player.conditionSeconds.bleeding).toBeGreaterThan(0);
+  expect(state.player.bleeding).not.toBeNull();
+});
+
+test("a cured Bleeding does no later tick damage, while a zone without the cure lets it hit", () => {
+  const hpAfterBleeding = (config: EncounterConfig): number => {
+    const state = startGodMode(config, SEED, false);
+    for (let i = 1; i <= LIT_STEPS; i++) stepAt(state, INSIDE);
+    state.player.healthHp = START_HP;
+    applyConditions(state.player, [BLEED]);
+    // Shards would add damage of their own: clear them so only Bleeding is measured.
+    for (let i = 1; i <= 2 * SECOND_STEPS; i++) {
+      state.shards.length = 0;
+      state.player.healthHp = Math.min(state.player.healthHp, START_HP);
+      stepAt(state, INSIDE);
+    }
+    return state.player.healthHp;
+  };
+  expect(hpAfterBleeding(CURING)).toBeGreaterThan(hpAfterBleeding(WITH_ZONE));
+});
+
+test("a zone without the new fields changes nothing, and each field works without the other", () => {
+  const steps = LIT_STEPS + SECOND_STEPS - 1;
+  const bled = (config: EncounterConfig) => {
+    const state = run(config, () => INSIDE, LIT_STEPS);
+    applyConditions(state.player, [BLEED]);
+    stepAt(state, INSIDE);
+    return state.player.bleeding !== null;
+  };
+  expect(bled(WITH_ZONE)).toBe(true);
+  expect(bled(HEALING)).toBe(true);
+  expect(bled(CURING)).toBe(false);
+  expect(healthAfter(CURING, () => INSIDE, steps)).toBe(healthAfter(WITH_ZONE, () => INSIDE, steps));
+});
+
+// Authored data and hand-built configurations: DC-V61-9 validation.
+test("an authored zone reads healHpPerSecond and curesBleeding, and leaves absent keys out", () => {
+  const read = validateEncounterData(dataWithZone({ ...goodZone, healHpPerSecond: 30, curesBleeding: true }));
+  expect(read.encounters.loom.surviveZone).toEqual({ ...goodZone, healHpPerSecond: 30, curesBleeding: true });
+  expect(Object.keys(validateEncounterData(dataWithZone(goodZone)).encounters.loom.surviveZone!)).not.toContain(
+    "healHpPerSecond",
+  );
+});
+
+test.each([
+  ["healHpPerSecond", { healHpPerSecond: 0 }],
+  ["healHpPerSecond", { healHpPerSecond: -5 }],
+  ["curesBleeding", { curesBleeding: false }],
+])("an authored zone with a bad %s is rejected", (field, patch) => {
+  expect(() => validateEncounterData(dataWithZone({ ...goodZone, ...patch }))).toThrow(field);
+});
+
+// Most shipped configurations do not pass the whole-configuration validator on their own; the default one does.
+const defaultZoneWith = (patch: object): EncounterConfig => ({
+  ...ENCOUNTER_CONFIG,
+  surviveZone: { ...ZONE, archetype: ENCOUNTER_CONFIG.primaryArchetypeId, ...patch },
+});
+
+test.each([
+  ["healHpPerSecond", { healHpPerSecond: 0 }],
+  ["healHpPerSecond", { healHpPerSecond: -5 }],
+  ["curesBleeding", { curesBleeding: false }],
+])("a hand-built zone with a bad %s is rejected", (field, patch) => {
+  expect(() => validateEncounterConfig(defaultZoneWith(patch))).toThrow(field);
+});
+
+test("a hand-built zone with valid healing and cure passes", () => {
+  expect(() => validateEncounterConfig(defaultZoneWith({ healHpPerSecond: 30, curesBleeding: true }))).not.toThrow();
 });
