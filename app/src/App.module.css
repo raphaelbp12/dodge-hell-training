@@ -154,18 +154,51 @@ kbd {
   margin: 0 0 10px;
   font-size: 16px;
 }
-.controls dl {
+.controls p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--smoke);
+}
+/* A term and its meaning on each row: the key lists and the status effects. */
+.defs {
   display: grid;
-  grid-template-columns: minmax(80px, 128px) minmax(0, 1fr);
-  gap: 10px 16px;
+  gap: 10px;
   font-size: 15px;
   margin: 0 0 24px;
 }
-.controls dt {
+.defs div {
+  display: grid;
+  grid-template-columns: minmax(80px, 128px) minmax(0, 1fr);
+  gap: 16px;
+}
+.defs dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px;
   font-weight: 600;
 }
-.controls dd {
+.defs dd {
   margin: 0;
+}
+
+/* ---------- Help page ---------- */
+.help {
+  width: 100%;
+  padding: 8px max(28px, calc((100% - 1100px) / 2)) 40px;
+}
+.help h2 {
+  margin: 0 0 24px;
+  font: 700 clamp(36px, 4vw, 52px) / 1 var(--display);
+}
+.help h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.helpColumns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 8px 56px;
 }
 
 /* ---------- Live session ---------- */
@@ -400,6 +433,12 @@ kbd {
 .actions button {
   padding: 5px 12px;
 }
+.actions button kbd {
+  margin-left: 6px;
+  padding: 0 5px;
+  font-size: 11px;
+  letter-spacing: 0;
+}
 .sessionTools {
   display: flex;
   align-items: center;
@@ -584,6 +623,18 @@ kbd {
     letter-spacing: 0.12em;
     text-transform: uppercase;
     text-align: left;
+  }
+  /* The key sits at the right edge; "Restart run" plus its key is wider than half the rail. */
+  .railFooter .actions button:has(kbd) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 8px 6px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .railFooter .actions button kbd {
+    margin-left: 4px;
   }
   .railFooter .actions button:hover:not(:disabled) {
     border-left-color: var(--honey);
@@ -827,11 +878,60 @@ kbd {
   color: var(--honey);
   font-size: 20px;
 }
-.countdown:not(.paused) small:last-child {
+/* The fight's keys, a list for each group: two lines along the bottom of the countdown, two columns when paused. */
+.keyHints {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.keyHints dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin: 0;
+}
+.keyHints dl div,
+.keyHints dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.keyHints dt {
+  gap: 3px;
+}
+.keyHints dd {
+  margin: 0;
+}
+.countdown:not(.paused) .keyHints {
   order: 3;
+  max-width: calc(100% - 32px);
   margin-top: auto;
-  padding: 4px 12px;
+  padding: 6px 14px;
   background: color-mix(in srgb, var(--night) 70%, transparent);
+}
+.paused .keyHints {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 26px;
+  margin: 14px 0 6px;
+  text-shadow: none;
+}
+.paused .keyHints dl {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+/* Keys right-aligned in a fixed gutter, so the actions line up down each column. */
+.paused .keyHints dt {
+  justify-content: flex-end;
+  min-width: 62px;
 }
 .countdown kbd {
   letter-spacing: 0;
@@ -851,6 +951,8 @@ kbd {
 }
 /* The pause card: the playfield blurs and dims behind a sharp panel. */
 .paused {
+  /* The goal of a challenge hangs under the plate and reads this height. */
+  --plate-height: 352px;
   isolation: isolate;
   justify-content: center;
   padding-top: 0;
@@ -861,8 +963,8 @@ kbd {
   content: "";
   position: absolute;
   z-index: -1;
-  width: min(360px, calc(100% - 32px));
-  height: 190px;
+  width: min(460px, calc(100% - 32px));
+  height: var(--plate-height);
   background: color-mix(in srgb, var(--comb) 92%, transparent);
   border-block: 2px solid var(--honey);
   clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
@@ -877,7 +979,7 @@ kbd {
   animation: none;
   text-shadow: 0 3px 0 var(--night);
 }
-.paused small:nth-last-child(-n + 2) {
+.paused small:not(:first-of-type) {
   color: var(--smoke);
   font-size: 13px;
 }

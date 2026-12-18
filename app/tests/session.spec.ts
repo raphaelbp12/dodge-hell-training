@@ -551,6 +551,38 @@ for (const failure of ["corrupt", "blocked", "quota"] as const) {
   });
 }
 
+for (const closeBy of ["Escape", "k"] as const) {
+  test(`Controls opened over the pause card closes with ${closeBy} and leaves the fight paused`, async ({
+    page,
+  }) => {
+    await launch(page, false);
+    const status = page.getByLabel("Session status");
+    const pauseCard = page.getByLabel("Paused overlay");
+    const dialog = page.getByRole("dialog", { name: "Controls", exact: true });
+    await page.keyboard.press("Escape");
+    await expect(pauseCard).toBeVisible();
+    const pausedTime = await page.getByLabel("Survival time").textContent();
+
+    await page.keyboard.press("k");
+    await expect(dialog).toBeVisible();
+    // The list opens on its first key, not scrolled to the Close button at its end.
+    await expect(dialog.getByRole("heading", { name: "Controls" })).toBeInViewport();
+
+    await page.keyboard.press(closeBy);
+    await expect(dialog).toHaveCount(0);
+    // The key closed the dialog only: the fight under it did not resume.
+    await expect(pauseCard).toBeVisible();
+    await expect(status).toHaveText("Paused");
+    await page.clock.runFor(200);
+    await expect(page.getByLabel("Survival time")).toHaveText(pausedTime!);
+
+    // With the dialog gone, Escape belongs to the fight again.
+    await page.keyboard.press("Escape");
+    await expect(pauseCard).toHaveCount(0);
+    await expect(status).toHaveText("Active");
+  });
+}
+
 test("focus loss freezes simulation until explicit resume and clears held input", async ({
   page,
 }) => {

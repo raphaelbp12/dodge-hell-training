@@ -138,13 +138,22 @@ test("debug deaths never write normal attempt history", async () => {
   expect(localStorage.getItem(HISTORY_STORAGE_KEY)).toBeNull();
 });
 
+test("K opens Home Controls and closes it again", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.keyboard("k");
+  expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
+  await user.keyboard("k");
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});
+
 test("Home Controls is labeled, lists actual bindings, closes and restores its opener without launching", async () => {
   const user = userEvent.setup();
   render(<App />);
   const controls = screen.getByRole("button", { name: "Controls" });
   await user.click(controls);
   const dialog = screen.getByRole("dialog", { name: "Controls" });
-  for (const binding of ["WASD", "R", "O / P", "Escape", "Mute", "Resume"])
+  for (const binding of ["WASD", "Mouse", "R", "O", "P", "Esc"])
     expect(within(dialog).getByText(binding, { exact: true })).toBeVisible();
   await user.click(within(dialog).getByRole("button", { name: "Close" }));
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -152,18 +161,18 @@ test("Home Controls is labeled, lists actual bindings, closes and restores its o
   expect(adapter.created).toBe(0);
 });
 
-test("Controls dialog lists all fifteen conditions and marks the seven inert ones", async () => {
+test("the Help page lists all fifteen conditions and marks the seven inert ones", async () => {
   const user = userEvent.setup();
   render(<App />);
-  await user.click(screen.getByRole("button", { name: "Controls" }));
-  const dialog = screen.getByRole("dialog", { name: "Controls" });
+  await user.click(within(screen.getByRole("navigation", { name: "Pages" })).getByRole("button", { name: "Help" }));
+  const help = screen.getByRole("heading", { name: "Help" }).parentElement!;
   for (const key of ACTIVE_CONDITIONS)
     expect(
-      within(dialog).getByText(CONDITION_LABELS[key], { exact: true }),
+      within(help).getByText(CONDITION_LABELS[key], { exact: true }),
     ).toBeVisible();
   for (const key of INERT_CONDITIONS)
     expect(
-      within(dialog).getByText(`${CONDITION_LABELS[key]} (inert)`, {
+      within(help).getByText(`${CONDITION_LABELS[key]} (inert)`, {
         exact: true,
       }),
     ).toBeVisible();

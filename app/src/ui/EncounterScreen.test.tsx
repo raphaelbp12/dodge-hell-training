@@ -104,8 +104,10 @@ test("creates the encounter in a labelled region and shares its handle", () => {
 
 test("starts on a countdown that names the phase and the controls", () => {
   mount();
-  const countdown = screen.getByText("to move").closest("div")!;
-  expect(countdown).toHaveTextContent(String(Math.ceil(config.session.startCountdownSeconds)));
+  const keys = screen.getByLabelText("Fight keys");
+  expect(keys.parentElement).toHaveTextContent(String(Math.ceil(config.session.startCountdownSeconds)));
+  for (const hint of ["WASDMove", "MouseAim weapon", "QERotate camera", "OPZoom", "HHide overlays", "RRetry", "EscPause", "KControls"])
+    expect(keys).toHaveTextContent(hint);
 });
 
 test("renders each published view in the HUD", () => {
@@ -114,7 +116,7 @@ test("renders each published view in the HUD", () => {
   expect(screen.getByRole("status", { name: "Session status" })).toHaveTextContent("Active");
   expect(screen.getByText(`300 / ${PALADIN_STATS.healthHp} HP`)).toBeInTheDocument();
   expect(screen.getByLabelText("Survival time")).toHaveTextContent("8.3 s");
-  expect(screen.queryByText("to move")).not.toBeInTheDocument();
+  expect(screen.queryByLabelText("Fight keys")).not.toBeInTheDocument();
 });
 
 test("a normal fight with a survive goal shows the survive clock against it and x2 while the zone is lit", () => {
@@ -139,6 +141,8 @@ test("a paused view shows the paused overlay", () => {
   publish(encounterView({ status: "paused" }));
   expect(screen.getByLabelText("Paused overlay")).toHaveTextContent("Press Esc to resume");
   expect(screen.getByLabelText("Paused overlay")).toHaveTextContent("Check the menu on the left");
+  for (const hint of ["WASDMove", "RRetry", "ZReset camera", "HHide overlays", "KControls"])
+    expect(screen.getByLabelText("Fight keys")).toHaveTextContent(hint);
 });
 
 test("health below a quarter of full marks the arena as dangerous", () => {
@@ -363,6 +367,44 @@ test("the ended section follows playback.atEnd, even with no result", async () =
   publish(encounterView({ status: "paused", result: null, playback }));
   expect(screen.queryByRole("region", { name: "Replay ended" })).toBeNull();
   expect(screen.getByRole("button", { name: "Stop" })).toBeInTheDocument();
+});
+
+test("K opens Controls and closes it again, telling the handle each time", async () => {
+  const user = userEvent.setup();
+  mount();
+  await user.keyboard("k");
+  expect(handle.setControlsOpen).toHaveBeenLastCalledWith(true);
+  expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
+  await user.keyboard("k");
+  expect(handle.setControlsOpen).toHaveBeenLastCalledWith(false);
+  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+});
+
+test("Escape on Controls opened over the pause card closes the dialog and resumes nothing", async () => {
+  const user = userEvent.setup();
+  mount();
+  publish(encounterView({ status: "paused" }));
+  await user.keyboard("k");
+  const dialog = screen.getByRole("dialog", { name: "Controls" });
+  // jsdom has no close watcher: the browser turns Escape on a modal dialog into this event.
+  act(() => void dialog.dispatchEvent(new Event("cancel", { cancelable: true })));
+  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  expect(handle.setControlsOpen).toHaveBeenLastCalledWith(false);
+  expect(screen.getByLabelText("Paused overlay")).toBeInTheDocument();
+  expect(handle.resume).not.toHaveBeenCalled();
+});
+
+test("K opens nothing in a replay, where it plays and pauses, or once the attempt has ended", async () => {
+  const user = userEvent.setup();
+  const replay = mount({ replayFile });
+  await user.keyboard("k");
+  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  replay.unmount();
+  mount();
+  const result = { attemptId: 1, rulesVersion: config.rulesVersion, elapsedSeconds: 5, hitsTaken: 0, outcome: "death" as const };
+  publish(encounterView({ status: "ended", result }));
+  await user.keyboard("k");
+  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
 });
 
 test("a replay never shows the paused overlay, a live attempt does", () => {

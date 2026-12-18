@@ -21,6 +21,8 @@ import type { DrillSelection } from "../game/models";
 import { DEBUG_RULES_VERSION, type DebugSettings } from "../game/config/debug";
 import { PhaseSelector } from "./PhaseSelector";
 import { ControlsDialog } from "./ControlsDialog";
+import { useControlsHotkey } from "./useControlsHotkey";
+import { KeyHints } from "./KeyHints";
 import { ResultsPanel } from "./ResultsPanel";
 import type { ReplayFile } from "../game/replay/replay";
 import type { ReplayLibrary } from "../storage/replays";
@@ -257,6 +259,13 @@ export function EncounterScreen({
   useEffect(() => {
     if (!initialChallenge) runtime.current?.setDebugSettings(debugSettings);
   }, [debugSettings, initialChallenge]);
+  const showControls = (open: boolean) => {
+    if (open) setPhaseOpen(false);
+    runtime.current?.setControlsOpen(open);
+    setControlsOpen(open);
+  };
+  // The same reach as the rail's Controls button: a live attempt that has not ended.
+  useControlsHotkey(() => showControls(!controlsOpen), replayFile === null && !view.result);
   const openPhasePanel = () => {
     runtime.current?.setControlsOpen(false);
     setControlsOpen(false);
@@ -303,11 +312,7 @@ export function EncounterScreen({
         onRetry={retryAttempt}
         onHome={onHome}
         replay={replayFile !== null}
-        onControls={() => {
-          setPhaseOpen(false);
-          runtime.current?.setControlsOpen(true);
-          setControlsOpen(true);
-        }}
+        onControls={() => showControls(true)}
         sessionTools={sessionTools}
         onFullscreenDone={() => {
           // Clicking the button blurred the host, which paused play. The layout just
@@ -372,9 +377,7 @@ export function EncounterScreen({
               </span>
               <small>{challenge ? challenge.entryLine : view.phaseLabel}</small>
               {challenge && <GoalCall goal={challenge.goal} />}
-              <small>
-                <kbd>WASD</kbd> to move
-              </small>
+              <KeyHints retryLabel={challenge ? "Restart run" : undefined} />
             </div>
           )}
           {view.status === "paused" && !replayFile && (
@@ -387,6 +390,7 @@ export function EncounterScreen({
               {challenge && <GoalCall goal={challenge.goal} underPlate />}
               <small>{challenge ? challenge.entryLine : view.phaseLabel}</small>
               <small>Press Esc to resume</small>
+              <KeyHints retryLabel={challenge ? "Restart run" : undefined} />
               {/* Shown only where the rail sits on the left (wide layout); the arrow is drawn in CSS. */}
               <small className={styles.railHint}>Check the menu on the left</small>
             </div>
@@ -472,12 +476,7 @@ export function EncounterScreen({
         )}
       </div>
       {controlsOpen && (
-        <ControlsDialog
-          onClose={() => {
-            runtime.current?.setControlsOpen(false);
-            setControlsOpen(false);
-          }}
-        />
+        <ControlsDialog onClose={() => showControls(false)} />
       )}
     </div>
   );

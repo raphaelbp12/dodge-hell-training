@@ -16,6 +16,8 @@ import type { DrillSelection } from "./game/models";
 import { DiscordLink } from "./ui/DiscordLink";
 import { DEFAULT_DEBUG_SETTINGS } from "./game/config/debug";
 import { ControlsDialog } from "./ui/ControlsDialog";
+import { useControlsHotkey } from "./ui/useControlsHotkey";
+import { HelpScreen } from "./ui/HelpScreen";
 import { selectedRulesVersion } from "./ui/historyModel";
 import { EncounterScreen } from "./ui/EncounterScreen";
 import { ReplayLibrary } from "./storage/replays";
@@ -31,12 +33,13 @@ import { TitleLogo } from "./ui/home/TitleLogo";
 import { MedalToast } from "./ui/achievements/MedalToast";
 import { useMedals } from "./ui/achievements/useMedals";
 
-type Page = "challenge" | "training" | "replays";
+type Page = "challenge" | "training" | "replays" | "help";
 
 const PAGES: readonly { id: Page; label: string }[] = [
   { id: "challenge", label: "Challenge" },
   { id: "training", label: "Training" },
   { id: "replays", label: "Replays" },
+  { id: "help", label: "Help" },
 ];
 
 /**
@@ -119,6 +122,7 @@ export default function App() {
   const overlaysPreference = useRef(true);
   // A fight takes the whole window: no navbar, no page scroll.
   const inFight = launched || runEncounterId !== null;
+  useControlsHotkey(() => setHomeControlsOpen((open) => !open), !inFight);
   // Only entering the page or leaving a fight focuses Start: a tab switch must not, or a held Enter starts a run.
   useEffect(() => {
     if (!inFight) startButton.current?.focus();
@@ -192,7 +196,7 @@ export default function App() {
           <div className={styles.headerTools}>
             {audioControls}
             <button type="button" onClick={() => setHomeControlsOpen(true)}>
-              Controls
+              Controls <kbd aria-hidden="true">K</kbd>
             </button>
             <DiscordLink />
           </div>
@@ -254,6 +258,8 @@ export default function App() {
             />
           ) : page === "replays" ? (
             <ReplaysScreen library={library} onWatch={watch} />
+          ) : page === "help" ? (
+            <HelpScreen />
           ) : (
             <HomeScreen
               encounterId={selectedEncounterId}

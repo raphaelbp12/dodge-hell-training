@@ -9,6 +9,15 @@ type ChangelogEntry = Readonly<{
 
 const ENTRIES: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-18",
+    label: "18 Dec 2026",
+    items: [
+      "The keys are easier to find: the countdown and the pause screen now list them, and the menu buttons show their key.",
+      "Press K to open Controls, and K or Esc to close it. The list is shorter, grouped by where each key works, and now names the mouse.",
+      "A new Help page lists every key and explains every status effect.",
+    ],
+  },
+  {
     date: "2026-12-17",
     label: "17 Dec 2026",
     items: [
