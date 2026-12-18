@@ -299,6 +299,7 @@ test("visibleConditions is empty for a fresh player", () => {
     honeyContactSeconds: 0,
     nextHoneyDamageAtSeconds: 0,
     permanentConditions: [],
+    phaseConditions: [],
     bleeding: null,
   };
   expect(visibleConditions(player)).toEqual([]);
@@ -313,6 +314,7 @@ test("visibleConditions orders active before inert, matching declaration order, 
     honeyContactSeconds: 0,
     nextHoneyDamageAtSeconds: 0,
     permanentConditions: [],
+    phaseConditions: [],
     bleeding: null,
   };
   player.conditionSeconds.sick = 2.34;

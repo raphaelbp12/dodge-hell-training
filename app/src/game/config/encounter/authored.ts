@@ -115,6 +115,7 @@ function phaseSpecFromAuthored(phase: AuthoredPhase): PhaseSpec {
     exitAfterSeconds: phase.exitAfterSeconds,
     ...(phase.exitAfterClockSeconds === undefined ? {} : { exitAfterClockSeconds: phase.exitAfterClockSeconds }),
     ...(phase.strikeClockMultiplier === undefined ? {} : { strikeClockMultiplier: phase.strikeClockMultiplier }),
+    ...(phase.playerConditions === undefined ? {} : { playerConditions: phase.playerConditions }),
     ...(phase.exitWhenSpawnsDestroyed === undefined ? {} : { exitWhenSpawnsDestroyed: phase.exitWhenSpawnsDestroyed }),
     telegraphSeconds: phase.telegraphSeconds,
     invulnerableOnEnterSeconds: phase.invulnerableOnEnterSeconds,

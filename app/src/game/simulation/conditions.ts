@@ -132,7 +132,9 @@ export function tickConditions(
 
 export function hasCondition(player: PlayerState, key: ConditionKey): boolean {
   return (
-    player.conditionSeconds[key] > 0 || player.permanentConditions.includes(key)
+    player.conditionSeconds[key] > 0 ||
+    player.permanentConditions.includes(key) ||
+    player.phaseConditions.includes(key)
   );
 }
 
@@ -142,9 +144,12 @@ export type VisibleCondition = Readonly<{
   inert: boolean;
   /** Present on a condition that lasts until death; its timed seconds are not shown. */
   permanent?: true;
+  /** Present on a condition that only the primary enemy's current phase gives and that is not permanent. */
+  phase?: true;
 }>;
 
 export const UNTIL_DEATH_LABEL = "Until death";
+export const THIS_PHASE_LABEL = "This phase";
 
 const INERT_CONDITION_SET = new Set<ConditionKey>(INERT_CONDITIONS);
 
@@ -162,6 +167,7 @@ export function visibleConditions(player: PlayerState): readonly VisibleConditio
           key,
           remainingSeconds: player.conditionSeconds[key],
           inert: INERT_CONDITION_SET.has(key),
+          ...(player.phaseConditions.includes(key) ? { phase: true as const } : {}),
         },
   );
 }
@@ -170,7 +176,9 @@ export function visibleConditions(player: PlayerState): readonly VisibleConditio
 export function conditionChipLabel(condition: VisibleCondition): string {
   const time = condition.permanent
     ? UNTIL_DEATH_LABEL
-    : condition.remainingSeconds.toFixed(1);
+    : condition.phase
+      ? THIS_PHASE_LABEL
+      : condition.remainingSeconds.toFixed(1);
   return `${CONDITION_LABELS[condition.key]} ${time}${condition.inert ? " (inert)" : ""}`;
 }
 

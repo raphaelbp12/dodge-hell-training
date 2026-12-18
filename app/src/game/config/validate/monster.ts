@@ -4,7 +4,7 @@ import { validateBody } from "./body";
 import type { AuthoredBody } from "./body";
 import { validateMovement } from "./movement";
 import type { AuthoredMovement } from "./movement";
-import type { ConditionApplication } from "../../simulation/conditions";
+import type { ConditionApplication, ConditionKey } from "../../simulation/conditions";
 import type { Vector2 } from "../../models";
 import {
   boolean,
@@ -23,7 +23,7 @@ import {
   safeNonnegativeCount,
   text,
 } from "./primitives";
-import { validateConditions } from "./projectile";
+import { validateConditions, validatePermanentConditions } from "./projectile";
 import { validateSpawnWaves } from "./spawn-wave";
 import type { AuthoredSpawnWave } from "./spawn-wave";
 
@@ -323,6 +323,7 @@ export type AuthoredPhase = Readonly<{
   exitAfterClockSeconds?: number;
   /** DC-V61-6: while the sword touches the primary enemy in this phase, the survive clock runs this many times faster. */
   strikeClockMultiplier?: number;
+  playerConditions?: readonly ConditionKey[];
   /** DC-V60-2: the phase also ends when every enemy of its own `spawns` is destroyed. Needs `exitAfterSeconds`. */
   exitWhenSpawnsDestroyed?: true;
   telegraphSeconds: number;
@@ -375,6 +376,7 @@ function validatePhase(
     exitAfterSeconds,
     ...optionalField(phase, "exitAfterClockSeconds", path, positiveNumber),
     ...optionalField(phase, "strikeClockMultiplier", path, clockMultiplier),
+    ...optionalField(phase, "playerConditions", path, validatePermanentConditions),
     ...(phase.exitWhenSpawnsDestroyed === undefined ? {} : { exitWhenSpawnsDestroyed: true as const }),
     ...validateTelegraphTimes(phase, path),
     telegraphColor: validateTelegraphColor(

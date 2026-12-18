@@ -407,6 +407,8 @@ export type PhaseSpec = Readonly<{
   exitAfterClockSeconds?: number;
   /** DC-V61-6 to DC-V61-8: while the sword touches the primary enemy in this phase, the survive clock runs this many times faster (an integer of at least 2). */
   strikeClockMultiplier?: number;
+  /** DC-V61-11: conditions the player has while the primary enemy is in this phase. */
+  playerConditions?: readonly ConditionKey[];
   /**
    * DC-V60-2: the phase also ends on the step the last enemy of its own `spawns` is destroyed, ignoring
    * the minimum dwell time. Needs `exitAfterSeconds` as its fallback, health on every spawned archetype,

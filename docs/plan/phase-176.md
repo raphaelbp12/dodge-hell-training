@@ -30,6 +30,14 @@ Run those files and `npx tsc -b`.
 
 **Acceptance:** a condition can belong to one phase, the HUD says so, and no existing encounter's rules version or fingerprint changes.
 
+**Execution record (Step 176.1)**
+
+- Changed: `config/encounter/types.ts` (`PhaseSpec.playerConditions?`), `config/validate/monster.ts` (`AuthoredPhase.playerConditions?`, read with `validatePermanentConditions`), `config/encounter/authored.ts` (key carried only when authored), `config/encounter/validate.ts`, `models.ts` (`PlayerState.phaseConditions`), `simulation/simulation.ts` (`phaseConditionsOf`, one assignment directly after `applyPhaseTransitions`, shared empty list `NO_PHASE_CONDITIONS`), `simulation/conditions.ts` (`hasCondition`, `VisibleCondition.phase`, `THIS_PHASE_LABEL`), `ui/ConditionList.tsx`. Fixtures that build a `PlayerState` gained `phaseConditions: []`.
+- Tests (written first, each seen failing; the two "accepts" validator tests and the "starts with none" assertions pass by design only where they pin existing behaviour): new `simulation/phase-conditions.test.ts` (starts empty, held during the phase and lost on the step the next phase begins, Sick stops and then resumes healing, timed same-kind condition keeps counting and outlasts the phase, chip label and Until death precedence, drill, minion and absent primary), new `config/validate/phase-conditions.test.ts` (both validators reject the `permanentConditions` lists and accept one and two keys, key left out when not authored), `ui/ConditionList.test.tsx` (This phase, Until death, seconds).
+- Choices: a phase condition that is also timed keeps its timed `remainingSeconds` in `VisibleCondition` and only adds `phase: true`; a permanent one stays `permanent: true` without `phase`.
+- Preliminary: `phases.test.ts` was over the 1000-line limit; its two walk-between-points tests moved unchanged to `simulation/walk-to-point.test.ts`, and the helpers they share (`ownerConfig`, `withWeaponDps`, `TEST_CONFIG`, `PRIMARY_ATTACK`, `STATIONARY_MOVEMENT`) moved to `simulation/test-support.ts`.
+- Checks: focused simulation, config and `ConditionList` tests, `npx tsc -b` and `npx oxlint` on the changed files pass. No gameplay data, rules version or fingerprint changed.
+
 ### Step 176.2 - Benchmark
 
 Status: pending. Dependencies: 172.1, 173.1, 174.1, 175.1, 176.1.

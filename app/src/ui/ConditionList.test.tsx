@@ -67,3 +67,20 @@ test("hints Bleeding as damage over time", () => {
   );
   expect(screen.getByText("Damage over time")).toBeInTheDocument();
 });
+
+test("shows This phase for a phase condition, Until death when it is also permanent, and seconds otherwise", () => {
+  render(
+    <ConditionList
+      conditions={[
+        { key: "sick", remainingSeconds: 0, inert: false, phase: true },
+        { key: "silenced", remainingSeconds: 0, inert: false, permanent: true },
+        { key: "paralyzed", remainingSeconds: 1.5, inert: false },
+      ]}
+    />,
+  );
+  const [sick, silenced, paralyzed] = screen.getAllByRole("listitem");
+  expect(sick).toHaveTextContent("SickThis phase");
+  expect(sick).not.toHaveTextContent("0.0 s");
+  expect(silenced).toHaveTextContent("SilencedUntil death");
+  expect(paralyzed).toHaveTextContent("Paralyzed1.5 s");
+});

@@ -385,6 +385,8 @@ function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
   }
   if (phase.strikeClockMultiplier !== undefined)
     clockMultiplier(phase.strikeClockMultiplier, "strikeClockMultiplier");
+  if (phase.playerConditions !== undefined)
+    validatePermanentConditions(phase.playerConditions, "playerConditions");
   if (!TELEGRAPH_COLOR_NAMES.includes(phase.telegraphColor))
     throw new RangeError(`Unknown telegraph colour: ${phase.telegraphColor}`);
   if (phase.subPhases !== null) {

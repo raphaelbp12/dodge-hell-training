@@ -35,7 +35,7 @@ import { boundingRadiusTiles } from "./enemies";
 import { constrainBodyToArena } from "./geometry";
 import { roundingToleranceSeconds } from "./float-tolerance";
 import { updateMovement } from "./movement";
-import { createConditionSeconds, cureBleeding, tickConditions } from "./conditions";
+import { createConditionSeconds, cureBleeding, tickConditions, type ConditionKey } from "./conditions";
 import { drillRulesVersion, normalizeDrillSelection } from "../config/drill";
 import { healPlayer, regeneratePlayer } from "./health";
 import { restampLiveShards, shardOverlapsPlayer } from "./projectiles";
@@ -131,6 +131,7 @@ export function createSimulation(
       combatRemainingSeconds: 0,
       conditionSeconds: createConditionSeconds(),
       permanentConditions: [...(config.permanentConditions ?? [])],
+      phaseConditions: NO_PHASE_CONDITIONS,
       bleeding: null,
       honeyContactSeconds: 0,
       nextHoneyDamageAtSeconds: 0,
@@ -245,6 +246,15 @@ export function setDebugSettings(
         .projectileId,
     ),
   );
+}
+
+const NO_PHASE_CONDITIONS: readonly ConditionKey[] = [];
+
+/** Plan V61 DC-V61-11: the conditions of the primary enemy's current phase, so a minion's phase never gives one. */
+function phaseConditionsOf(state: SimulationState): readonly ConditionKey[] {
+  const primary = state.enemies.find((enemy) => enemy.archetypeId === state.config.primaryArchetypeId);
+  if (primary === undefined) return NO_PHASE_CONDITIONS;
+  return currentPhaseOf(archetypeOf(state.config, primary.archetypeId), primary).playerConditions ?? NO_PHASE_CONDITIONS;
 }
 
 /** Plan V61 DC-V61-6: the primary enemy's phase multiplier while the sword touches it this step, else 1. */
@@ -377,6 +387,7 @@ export function advanceSimulation(
     }
     applyWeaponDamage(state, input.aimRadians, fixedStepSeconds, events);
     applyPhaseTransitions(state, events);
+    state.player.phaseConditions = phaseConditionsOf(state);
     if (state.player.healthHp > 0 && currentPhase(state) === "playing")
       resolveEnemyContact(
         state,

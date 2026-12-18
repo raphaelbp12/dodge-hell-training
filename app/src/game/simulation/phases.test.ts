@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { cadenced } from "./test-support";
+import { ownerConfig, PRIMARY_ATTACK, STATIONARY_MOVEMENT, TEST_CONFIG, withWeaponDps } from "./test-support";
 import {
   archetypeOf,
   ENCOUNTER_CONFIG,
@@ -11,7 +11,6 @@ import {
   type HealthSpec,
   type PhaseSpec,
   type PhaseSpawnSpec,
-  type SubPhaseSpec,
 } from "../config/encounter";
 import type { EnemyState, SimulationInput } from "../models";
 import { unsafeFixture } from "../../test/fixture";
@@ -35,16 +34,6 @@ function withHealth(health: HealthSpec | undefined): EncounterConfig {
 function freshStateWith(health: HealthSpec | undefined) {
   return createSimulation(withHealth(health), TEST_SEED);
 }
-
-/** Test base config: the player's weapon deals 10 HP/s (D-31-19: damage comes through the weapon path). */
-const BASE_DPS = 10;
-function withWeaponDps(config: EncounterConfig, dps: number): EncounterConfig {
-  return {
-    ...config,
-    player: { ...config.player, weapon: { ...config.player.weapon, dpsHpPerSecond: dps } },
-  };
-}
-const TEST_CONFIG = withWeaponDps(ENCOUNTER_CONFIG, BASE_DPS);
 
 /** Puts the player in weapon reach of the primary enemy and returns the aim at it. */
 function aimAtPrimary(state: ReturnType<typeof createSimulation>): SimulationInput {
@@ -150,8 +139,6 @@ test("the drain is identical at 30, 60 and 120 Hz for the same elapsed time", ()
 
 // --- Step 22.3: the phase machine -----------------------------------------
 
-const PRIMARY_ATTACK = cadenced(PRIMARY.phases[0].attacks[0]);
-const STATIONARY_MOVEMENT = { kind: "stationary" as const };
 
 /** A fresh three-phase test archetype's config: p1 (1), p2 (0.5), p3 (0.2, scripted exit). */
 function threePhaseConfig(baseHpPerSecond = 10): EncounterConfig {
@@ -537,72 +524,6 @@ function minionArchetype(): EnemyArchetype {
   };
 }
 
-/**
- * An owner archetype with one phase that cycles between two sub-phases
- * (step 22.4). `sub0`/`sub1` overrides let each test tailor duration,
- * invulnerability, movement override and spawns independently.
- */
-function ownerConfig(
-  sub0: Partial<SubPhaseSpec> = {},
-  sub1: Partial<SubPhaseSpec> = {},
-  extraArchetypes: Readonly<Record<string, EnemyArchetype>> = {},
-  maxConcurrentMinions = ENCOUNTER_CONFIG.maxConcurrentMinions,
-): EncounterConfig {
-  const subPhases: SubPhaseSpec[] = [
-    {
-      id: "sub0",
-      durationSeconds: 2 * stepSeconds,
-      telegraphSeconds: 0,
-      invulnerableOnEnterSeconds: 0,
-      movement: null,
-      attacks: [{ ...PRIMARY_ATTACK, id: "sub0-attack" }],
-      spawns: null,
-      ...sub0,
-    },
-    {
-      id: "sub1",
-      durationSeconds: 2 * stepSeconds,
-      telegraphSeconds: 0,
-      invulnerableOnEnterSeconds: 0,
-      movement: null,
-      attacks: [{ ...PRIMARY_ATTACK, id: "sub1-attack" }],
-      spawns: null,
-      ...sub1,
-    },
-  ];
-  const phases: PhaseSpec[] = [
-    {
-      id: "p1",
-      enterAtHpFraction: 1,
-      exitAfterSeconds: null,
-      telegraphSeconds: 0,
-      invulnerableOnEnterSeconds: 0,
-      telegraphColor: "amber",
-      movement: STATIONARY_MOVEMENT,
-      progression: { kind: "none" },
-      subPhases,
-      spawns: null,
-      attacks: [{ ...PRIMARY_ATTACK, id: "owner-attack" }],
-    },
-  ];
-  const archetype: EnemyArchetype = {
-    ...PRIMARY,
-    health: {
-      maxHealthHp: 100000,
-      progression: { kind: "none" },
-    },
-    phases,
-  };
-  return withWeaponDps(
-    {
-      ...TEST_CONFIG,
-      maxConcurrentMinions,
-      archetypes: { [PRIMARY.id]: archetype, ...extraArchetypes },
-    },
-    1000,
-  );
-}
-
 function minionsOf(enemies: readonly EnemyState[]): readonly EnemyState[] {
   return enemies.filter((enemy) => enemy.spawnedByEnemyId !== null);
 }
@@ -645,102 +566,6 @@ test("a sub-phase movement override applies for its duration, and the phase's ow
   expect(state.enemies[0].positionTiles).toEqual(startPosition);
   runTicks(state, 1);
   expect(state.enemies[0].positionTiles).not.toEqual(startPosition);
-});
-
-/** `ownerConfig` with a one-second sub-phase per stop and a phase attack that waits 0.25 s before its one volley per sub-phase. */
-function stopsConfig(): EncounterConfig {
-  const config = ownerConfig(
-    { durationSeconds: 1, movement: { kind: "move-to-point", target: { x: 1.5, y: 0 }, speedTilesPerSecond: 3 } },
-    { durationSeconds: 1, movement: { kind: "move-to-point", target: { x: 0, y: 1.5 }, speedTilesPerSecond: 3 } },
-  );
-  const archetype = config.archetypes[PRIMARY.id];
-  const phaseAttack = {
-    ...PRIMARY_ATTACK,
-    id: "owner-attack",
-    cadence: {
-      shotsPerBurst: 1,
-      shotIntervalSeconds: 0.1,
-      cooldownAfterLastShotSeconds: 100,
-      initialDelaySeconds: 0.25,
-    },
-  };
-  return {
-    ...config,
-    archetypes: {
-      [PRIMARY.id]: { ...archetype, phases: [{ ...archetype.phases[0], attacks: [phaseAttack] }] },
-    },
-  };
-}
-
-test("a boss with two stops walks to each in turn, rests there, and its phase attack fires at the same moment of every stop", () => {
-  const state = createSimulation(stopsConfig(), TEST_SEED);
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  state.enemies[0].positionTiles = { x: 0, y: 0 };
-  const stopTicks = Math.round(1 / stepSeconds);
-  const firedAfterTicks: number[] = [];
-  let entryTick = 0;
-  let subPhase = 0;
-  const restingAt: { x: number; y: number }[] = [];
-  for (let tick = 1; tick <= 4 * stopTicks; tick++) {
-    advanceSimulation(state, stepSeconds, idle);
-    const enemy = state.enemies[0];
-    if (enemy.subPhaseIndex !== subPhase) {
-      subPhase = enemy.subPhaseIndex;
-      entryTick = tick;
-    }
-    if (enemy.attackClocks[0].volleysFired === 1 && firedAfterTicks.length === Math.floor((tick - 1) / stopTicks))
-      firedAfterTicks.push(tick - entryTick);
-    if (tick % stopTicks === stopTicks - 1) restingAt.push({ ...enemy.positionTiles });
-  }
-  // Stops: (1.5, 0), (0, 1.5), (1.5, 0), (0, 1.5), each reached before its sub-phase ends.
-  expect(restingAt[0].x).toBeCloseTo(1.5, 9);
-  expect(restingAt[0].y).toBeCloseTo(0, 9);
-  expect(restingAt[1].x).toBeCloseTo(0, 9);
-  expect(restingAt[1].y).toBeCloseTo(1.5, 9);
-  expect(restingAt[2]).toEqual(restingAt[0]);
-  expect(restingAt[3]).toEqual(restingAt[1]);
-  expect(firedAfterTicks).toHaveLength(4);
-  expect(new Set(firedAfterTicks).size).toBe(1);
-  expect(firedAfterTicks[0] * stepSeconds).toBeCloseTo(0.25, 1);
-});
-
-test("a new phase that begins between two points walks on from where the enemy stands", () => {
-  const phase = (id: string, enterAtHpFraction: number, exitAfterSeconds: number | null, target: { x: number; y: number }): PhaseSpec => ({
-    id,
-    enterAtHpFraction,
-    exitAfterSeconds,
-    telegraphSeconds: 0,
-    invulnerableOnEnterSeconds: 0,
-    telegraphColor: "amber",
-    movement: { kind: "move-to-point", target, speedTilesPerSecond: 3 },
-    progression: null,
-    subPhases: null,
-    spawns: null,
-    attacks: [],
-  });
-  const archetype: EnemyArchetype = {
-    ...PRIMARY,
-    health: { maxHealthHp: 100, progression: { kind: "none" } },
-    phases: [phase("first", 1, 0.5, { x: 3, y: 0 }), phase("second", 0.99, null, { x: 0, y: 3 })],
-  };
-  const state = createSimulation({ ...TEST_CONFIG, archetypes: { [PRIMARY.id]: archetype } }, TEST_SEED);
-  state.enemies[0].positionTiles = { x: 0, y: 0 };
-  const ticksBeforeExit = Math.round(0.5 / stepSeconds) - 1;
-  runTicksUnaimed(state, ticksBeforeExit);
-  expect(state.enemies[0].phaseIndex).toBe(0);
-  const between = { ...state.enemies[0].positionTiles };
-  expect(between.x).toBeGreaterThan(1);
-  expect(between.x).toBeLessThan(3);
-  runTicksUnaimed(state, 1);
-  expect(state.enemies[0].phaseIndex).toBe(1);
-  // The step that enters the phase still moves under the first phase's point;
-  // the next step moves under the second's, from where the enemy stands.
-  const atEntry = { ...state.enemies[0].positionTiles };
-  expect(Math.hypot(atEntry.x - between.x, atEntry.y - between.y)).toBeCloseTo(3 * stepSeconds, 9);
-  runTicksUnaimed(state, 1);
-  const after = state.enemies[0].positionTiles;
-  expect(Math.hypot(after.x - atEntry.x, after.y - atEntry.y)).toBeCloseTo(3 * stepSeconds, 9);
-  expect(after.y).toBeGreaterThan(atEntry.y);
 });
 
 test("a phase with no sub-phases behaves exactly as step 22.3 left it", () => {

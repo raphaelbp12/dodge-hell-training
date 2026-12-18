@@ -13,6 +13,7 @@ function player(): PlayerState {
     honeyContactSeconds: 0,
     nextHoneyDamageAtSeconds: 0,
     permanentConditions: [],
+    phaseConditions: [],
     bleeding: null,
   };
 }
