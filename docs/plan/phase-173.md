@@ -1,0 +1,35 @@
+# Phase 173: Archive Scaffold, Provenance And Deterministic Normalizer
+
+> Part of [plan V62](../plan-v62.md). [The implementation plan](../../implementation-plan.md) is the authority for how to work; plan V62 is the authority for what this phase builds. Decisions cited as `DC-V62-n` are in that file.
+
+### Step 173.1 - Archive Skeleton, Provenance, Inventory
+
+Status: pending. Dependencies: none.
+
+**Implementation prompt**
+
+Create the top-level `exalted-sanctum-data/` archive skeleton per DC-V62-1/2/3. Do not edit `app/`.
+
+- Add `README.md` describing neutral usage and folder layout, `PROVENANCE.md` recording the extract snapshot identity (tarball sha256 `9ce42cb183404394e4ca62a1d4bceb059234d14619603b4aa3ba16ddc6498a55`, client build `4cacd81d3`), the scope, source/license facts and the permission note; copy the extract's AGPL `LICENSE` and `NOTICE.txt` verbatim into the archive. Never claim this project authored imported material or omit notices.
+- Add `source-manifest.json` with snapshot identity, source-category counts and SHA-256/relative paths of the extract files used; use repo-relative/snapshot-relative paths only, never `C:\...` absolute paths.
+- Add `inventory.json` classifying every file in the extract snapshot into `combat-xml`, `combat-script`, `fixed-room-data`, `presentation-only`, `world-flow`, `meta` or `excluded-prose` with a short machine-readable reason; include counts and the exact set of worlds.
+- Add `scripts/normalize.py` (Python 3 standard library) with deterministic utilities, path handling, sorted-key JSON writing (2 spaces, LF, trailing newline) and argument parsing for `--extract <path>`/`--check`.
+- `README.md` and provenance docs may mention factual source identifiers needed for license/provenance, but normalized data must not carry author commentary, dialogue, URLs, or machine-specific paths.
+
+**Focused checks:** JSON files parse; `python exalted-sanctum-data/scripts/normalize.py --check` exits 0 for the scaffold; running it twice produces identical hashes; no file under `app/` changed; no binary files added; `LICENSE` and `NOTICE.txt` are present and non-empty.
+
+**Acceptance:** the archive skeleton exists with truthful provenance/license files, complete file classification and a deterministic CLI skeleton; `app/` is untouched.
+
+### Step 173.2 - Normalized Schema And `--check` Contract
+
+Status: pending. Dependencies: 173.1.
+
+**Implementation prompt**
+
+Define and implement the deterministic normalizer/checker contract in `scripts/normalize.py` and `README.md` for the schemas in plan V62's Target Data Shapes. `normalize.py --extract <snapshot>` writes `source-manifest.json`, `inventory.json`, `data/objects.json`, `data/projectiles.json`, `data/textures.json`, `data/archetypes.json`, `data/behaviors/*.json`, `data/encounters/*.json`, `data/coverage.json`, `conflicts.json`, `CONFLICTS.md`, `transposition-gaps.json`; `--check` reads the committed archive and revalidates structure, stable ordering, cross-references and required files without needing the extract at runtime.
+
+The script must fail clearly on malformed JSON, missing referenced ids, unsorted keys or nondeterministic output. No test files are added (DC-V62-8).
+
+**Focused checks:** run `normalize.py --extract <extract>` into a temp directory, then run `--check` on both temp and committed scaffold; compare hashes of two runs (byte-identical); malformed fixture cases produce nonzero exit with a readable error.
+
+**Acceptance:** the normalizer/checker contract is executable, documented and deterministic; `app/` remains untouched.
