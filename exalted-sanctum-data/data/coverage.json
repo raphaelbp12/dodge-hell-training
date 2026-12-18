@@ -1,617 +1,2442 @@
 {
+  "audit": {
+    "categories": {
+      "combat-script": {
+        "represented": 348,
+        "total": 361,
+        "unrepresented": 13
+      },
+      "combat-xml": {
+        "represented": 111,
+        "total": 155,
+        "unrepresented": 44
+      },
+      "excluded-prose": {
+        "represented": 57,
+        "total": 65,
+        "unrepresented": 8
+      },
+      "fixed-room-data": {
+        "represented": 42,
+        "total": 58,
+        "unrepresented": 16
+      },
+      "meta": {
+        "represented": 0,
+        "total": 8,
+        "unrepresented": 8
+      },
+      "presentation-only": {
+        "represented": 0,
+        "total": 73,
+        "unrepresented": 73
+      },
+      "world-flow": {
+        "represented": 163,
+        "total": 259,
+        "unrepresented": 96
+      }
+    },
+    "combatRelevant": {
+      "represented": 501,
+      "total": 574,
+      "unrepresented": 73
+    },
+    "inventoryFileCount": 979,
+    "manifestFileCount": 979,
+    "representedFileCount": 721,
+    "unrepresented": [
+      {
+        "category": "meta",
+        "path": "extract/MANIFEST.sha256",
+        "reason": "manifest-checksums"
+      },
+      {
+        "category": "meta",
+        "path": "extract/NOTICE.txt",
+        "reason": "extract-notice"
+      },
+      {
+        "category": "meta",
+        "path": "extract/README.txt",
+        "reason": "extract-documentation"
+      },
+      {
+        "category": "meta",
+        "path": "extract/SANITIZER_REPORT.json",
+        "reason": "sanitizer-report"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_abyss_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_ancient_ruins_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_boss_marks.xml.tpl.json",
+        "reason": "xml-template-non-object-elements"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_cave_treasures_extra_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_cave_treasures_tiles_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_cave_treasures_tiles_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/exalt-templates/data/exalt_chest_contents.xml.tpl.json",
+        "reason": "dungeon-flow-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_cnidarian_reef_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_crawling_depths_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_crystal_cave_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_cultist_hideout_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_cursed_library_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_deadwater_docks_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_deadwater_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_deadwater_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "excluded-prose",
+        "path": "extract/data/exalt-templates/data/exalt_dungeon_credits.xml.tpl.json",
+        "reason": "localized-text-template"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/exalt-templates/data/exalt_dungeon_mod_effects.xml.tpl.json",
+        "reason": "dungeon-flow-template"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/exalt-templates/data/exalt_dungeon_mod_rolls.xml.tpl.json",
+        "reason": "dungeon-flow-template"
+      },
+      {
+        "category": "excluded-prose",
+        "path": "extract/data/exalt-templates/data/exalt_dungeon_modifier_text.xml.tpl.json",
+        "reason": "localized-text-template"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/exalt-templates/data/exalt_dungeon_modifiers.xml.tpl.json",
+        "reason": "dungeon-flow-template"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/exalt-templates/data/exalt_enemy_realmscore.xml.tpl.json",
+        "reason": "dungeon-flow-template"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/exalt-templates/data/exalt_entrances.xml.tpl.json",
+        "reason": "dungeon-flow-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_forbidden_jungle_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_forestmaze_floor_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_forestmaze_walls_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_freed_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_fungal_cavern_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_haunted_cemetery_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_hero_helper_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_heroes_extra_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_heroic_udl_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_heroic_udl_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_hidden_interregnum_map_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_hidden_interregnum_map_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_hive_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_icecitadel_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_infernal_abyss_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_inner_workings_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_kogbold_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_lod_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_lost_halls_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_lost_halls_keys_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_mad_lab_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_magicwoods_fountain_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_magicwoods_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_moonlight_village_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_ocean_trench_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_oryx_sanctuary_barriers.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_oryx_sanctuary_doors_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_oryx_sanctuary_east_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_oryx_sanctuary_east_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_oryx_sanctuary_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_oryx_sanctuary_north_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_oryx_sanctuary_south_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_oryx_sanctuary_south_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_oryx_wine_cellar_sanctuary_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_parasite_den_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_pirate_cave_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_puppet_encore_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_puppet_theatre_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/exalt-templates/data/exalt_quest_chests.xml.tpl.json",
+        "reason": "dungeon-flow-template"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/exalt-templates/data/exalt_realm_b26_behemoth.xml.tpl.json",
+        "reason": "realm-world-template"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/exalt-templates/data/exalt_realm_b26_goblin.xml.tpl.json",
+        "reason": "realm-world-template"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/exalt-templates/data/exalt_realm_b26_setpieces.xml.tpl.json",
+        "reason": "realm-world-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_bare_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_realm_bare_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_biomes_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_decor_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_realm_decor_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_event_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_event_ground_mega2.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_event_ground_monolith.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_events_mega2_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_realm_events_mega2_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/exalt-templates/data/exalt_realm_fishing.xml.tpl.json",
+        "reason": "realm-world-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_floral_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_floral_grove_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_realm_floral_grove_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_hallows_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_realm_hallows_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_heroes_alien_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_heroes_pieces_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_realm_heroes_pieces_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_lh_plaza_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_realm_lh_plaza_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_maze_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_realm_maze_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_mega_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_realm_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_risenhell_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_realm_roads_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_realm_roads_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_retro_forest_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_retro_pirate_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_retro_spiderden_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_secluded_thicket_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_shaitan_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_shatters_rework_bridge_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_shatters_rework_bullets_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_shatters_rework_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_shatters_rework_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_shot_start.xml.tpl.json",
+        "reason": "xml-template-non-object-elements"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_shot_start_volleys.xml.tpl.json",
+        "reason": "xml-template-non-object-elements"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_snakepit_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_snakepit_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/exalt-templates/data/exalt_special_spawns.xml.tpl.json",
+        "reason": "spawn-table-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_spiderden_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_spriteworld_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_the_machine_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_the_nest_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_the_tavern_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_the_void_floors_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_the_void_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_third_dimension_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_tomb_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_toxic_sewers_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_toxic_sewers_shots_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_undead_lair_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/exalt-templates/data/exalt_undead_lair_objects.xml.tpl.json",
+        "reason": "xml-template-external-placeholders-only"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_woodland_labyrinth_puke_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/exalt-templates/data/exalt_woodland_labyrinth_tiles_ground.xml.tpl.json",
+        "reason": "ground-texture-template"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/server/db/data/Shtrs tiles.xml.json",
+        "reason": "ground-tile-data"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/server/db/data/addition.xml.json",
+        "reason": "xml-no-object-nodes"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/server/db/data/dat2.xml.json",
+        "reason": "xml-non-combat-classes-excluded"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/server/db/data/dat24.xml.json",
+        "reason": "xml-no-object-nodes"
+      },
+      {
+        "category": "combat-xml",
+        "path": "extract/data/server/db/data/dat36.xml.json",
+        "reason": "xml-no-object-nodes"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/server/db/data/floors.xml.json",
+        "reason": "ground-tile-data"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/server/maps/realm.biomes.json",
+        "reason": "realm-map-data"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/server/maps/realm.decor.json",
+        "reason": "realm-map-data"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/server/maps/realm.events.json",
+        "reason": "realm-map-data"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/server/maps/realm.heroes.json",
+        "reason": "realm-map-data"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/server/maps/realm.prefabs.json",
+        "reason": "realm-map-data"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/data/server/maps/realm.setpieces.json",
+        "reason": "realm-map-data"
+      },
+      {
+        "category": "excluded-prose",
+        "path": "extract/data/server/wServer/realm/worlds/innerworkings.chatter.txt.txt",
+        "reason": "dialogue-prose"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/server/wServer/realm/worlds/kogbold-solo.show.txt.txt",
+        "reason": "scripted-show-text"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/server/wServer/realm/worlds/kogbold.show.txt.txt",
+        "reason": "scripted-show-text"
+      },
+      {
+        "category": "presentation-only",
+        "path": "extract/data/server/wServer/realm/worlds/moonlightvillage.floor.txt.txt",
+        "reason": "layout-text"
+      },
+      {
+        "category": "combat-script",
+        "path": "extract/data/server/wServer/realm/worlds/sanctuary_south_chaos.txt.txt",
+        "reason": "scripted-fight-text-not-normalized"
+      },
+      {
+        "category": "combat-script",
+        "path": "extract/data/server/wServer/realm/worlds/shaitan.floor.txt.txt",
+        "reason": "scripted-fight-text-not-normalized"
+      },
+      {
+        "category": "combat-script",
+        "path": "extract/data/server/wServer/realm/worlds/tomb.fight.txt.txt",
+        "reason": "scripted-fight-text-not-normalized"
+      },
+      {
+        "category": "excluded-prose",
+        "path": "extract/dungeons/INDEX.md",
+        "reason": "study-document-prose"
+      },
+      {
+        "category": "excluded-prose",
+        "path": "extract/dungeons/_framework-behaviors.md",
+        "reason": "study-document-prose"
+      },
+      {
+        "category": "excluded-prose",
+        "path": "extract/dungeons/_framework-loot.md",
+        "reason": "study-document-prose"
+      },
+      {
+        "category": "excluded-prose",
+        "path": "extract/dungeons/_framework-maps.md",
+        "reason": "study-document-prose"
+      },
+      {
+        "category": "excluded-prose",
+        "path": "extract/dungeons/_framework-projectiles-and-objects.md",
+        "reason": "study-document-prose"
+      },
+      {
+        "category": "meta",
+        "path": "extract/extract.py.txt",
+        "reason": "extract-tool-text"
+      },
+      {
+        "category": "meta",
+        "path": "extract/index.json",
+        "reason": "extract-index"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/maps/realm.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/dailyquest.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/exaltnexus.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/ghall1.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/ghall2.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/ghall3.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/ghall4.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/grandbazaar.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/nexusLimbo.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/petyard.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/petyard2.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/petyard3.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/petyard4.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/petyard5.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/vault.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "fixed-room-data",
+        "path": "extract/maps/server/wServer/realm/worlds/winternexus.jm.json",
+        "reason": "map-not-referenced-by-archive-world"
+      },
+      {
+        "category": "meta",
+        "path": "extract/sanitize.py.txt",
+        "reason": "extract-tool-text"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/client/Assets/Scripts/Protocol/ConditionWords.cs.txt",
+        "reason": "client-protocol-definition"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/client/Assets/Scripts/Protocol/DungeonEvents.cs.txt",
+        "reason": "client-protocol-definition"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/client/Assets/Scripts/Protocol/DungeonModList.cs.txt",
+        "reason": "client-protocol-definition"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/client/Assets/Scripts/Protocol/JmMap.cs.txt",
+        "reason": "client-protocol-definition"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/client/Assets/Scripts/Protocol/ProjectilePath.cs.txt",
+        "reason": "client-protocol-definition"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/client/Assets/Scripts/Protocol/ShotCover.cs.txt",
+        "reason": "client-protocol-definition"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/client/Assets/Scripts/Protocol/ShotRoll.cs.txt",
+        "reason": "client-protocol-definition"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/client/Assets/Scripts/Protocol/TickMotion.cs.txt",
+        "reason": "client-protocol-definition"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/db/Descriptors.cs.txt",
+        "reason": "dungeon-modifier-rule"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/db/DungeonModEffects.cs.txt",
+        "reason": "dungeon-modifier-rule"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/db/ProcEffect.cs.txt",
+        "reason": "dungeon-modifier-rule"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/logic/FameCounter.cs.txt",
+        "reason": "non-combat-fame-rule"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/logic/loot/GuaranteedLoot.cs.txt",
+        "reason": "non-combat-loot-rule"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/logic/loot/KilledLast.cs.txt",
+        "reason": "non-combat-loot-rule"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/logic/loot/LootBagPolicy.cs.txt",
+        "reason": "non-combat-loot-rule"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/logic/loot/LootDefs.cs.txt",
+        "reason": "non-combat-loot-rule"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/logic/loot/Loots.cs.txt",
+        "reason": "non-combat-loot-rule"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/logic/loot/MarkLoot.cs.txt",
+        "reason": "non-combat-loot-rule"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/logic/loot/OneOfLoot.cs.txt",
+        "reason": "non-combat-loot-rule"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/logic/loot/OneTierLoot.cs.txt",
+        "reason": "non-combat-loot-rule"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/logic/loot/PetEggLoot.cs.txt",
+        "reason": "non-combat-loot-rule"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/logic/loot/QuestChestLoot.cs.txt",
+        "reason": "non-combat-loot-rule"
+      },
+      {
+        "category": "combat-script",
+        "path": "extract/source-text/server/wServer/realm/Collision.cs.txt",
+        "reason": "engine-runtime-rule-not-world-data"
+      },
+      {
+        "category": "combat-script",
+        "path": "extract/source-text/server/wServer/realm/Entity.cs.txt",
+        "reason": "engine-runtime-rule-not-world-data"
+      },
+      {
+        "category": "combat-script",
+        "path": "extract/source-text/server/wServer/realm/Oryx.Encounters.cs.txt",
+        "reason": "engine-runtime-rule-not-world-data"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/Oryx.Events.cs.txt",
+        "reason": "world-runtime-script"
+      },
+      {
+        "category": "combat-script",
+        "path": "extract/source-text/server/wServer/realm/World.Shots.cs.txt",
+        "reason": "engine-runtime-rule-not-world-data"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/World.cs.txt",
+        "reason": "world-runtime-script"
+      },
+      {
+        "category": "combat-script",
+        "path": "extract/source-text/server/wServer/realm/entities/Character.cs.txt",
+        "reason": "engine-entity-rule-not-world-data"
+      },
+      {
+        "category": "combat-script",
+        "path": "extract/source-text/server/wServer/realm/entities/Enemy.cs.txt",
+        "reason": "engine-entity-rule-not-world-data"
+      },
+      {
+        "category": "combat-script",
+        "path": "extract/source-text/server/wServer/realm/entities/Portal.cs.txt",
+        "reason": "engine-entity-rule-not-world-data"
+      },
+      {
+        "category": "combat-script",
+        "path": "extract/source-text/server/wServer/realm/entities/Projectile.cs.txt",
+        "reason": "engine-entity-rule-not-world-data"
+      },
+      {
+        "category": "combat-script",
+        "path": "extract/source-text/server/wServer/realm/entities/StaticObject.cs.txt",
+        "reason": "engine-entity-rule-not-world-data"
+      },
+      {
+        "category": "combat-script",
+        "path": "extract/source-text/server/wServer/realm/entities/Trap.cs.txt",
+        "reason": "engine-entity-rule-not-world-data"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/ArchMage.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/Building.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/CapturedGroundSetPiece.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/CapturedSetPiece.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/Castle.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/ElderLichyTemple.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/ElderLostLands.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/ElderSkullShrine.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/EncounterSetPiece.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/Graveyard.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/Grove.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/ISetPiece.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/LavaFissure.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/MazeMinotaurSetPiece.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/Oasis.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/Pentaract.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/Pyre.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/SetPieces.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/Temple.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/TempleA.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/TempleB.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/setpieces/Tower.cs.txt",
+        "reason": "setpiece-layout-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/DailyQuestRoom.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/FolderDungeon.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/GameWorld.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/GuildHall.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/IUnderwater.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/LairOfDraconis.Feargus.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/LairOfDraconis.Limoz.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/LairOfDraconis.Nikao.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/LairOfDraconis.Pyyr.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/LairOfDraconis.Wyvern.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/Nexus.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/NexusLimbo.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/PetYard.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RandomRealm.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RealmBeacons.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RealmCityRat.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RealmMap.Decor.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RealmMap.Layer.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RealmMap.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.Beacons.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.Footprints.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.Heroes.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.NoSpawn.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.Prefabs.cs.txt",
+        "reason": "room-prefab-layout"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.Spawners.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RoomDungeon.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/RoomPrefab.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/Test.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/Vault.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/WinterNexus.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "world-flow",
+        "path": "extract/source-text/server/wServer/realm/worlds/market.cs.txt",
+        "reason": "world-definition-script"
+      },
+      {
+        "category": "meta",
+        "path": "extract/verify.py.txt",
+        "reason": "extract-tool-text"
+      }
+    ],
+    "unrepresentedFileCount": 258
+  },
+  "reportCounts": {
+    "conflicts": {
+      "byKind": {
+        "behavior-object-external-stub": 1596,
+        "behavior-object-unresolved": 51,
+        "behavior-projectile-unresolved": 1927,
+        "behavior-registration-unparsed": 12,
+        "decoded-map-unverified": 1,
+        "duplicate-external-entry": 34,
+        "external-object-stats-unavailable": 268,
+        "object-type-mismatch": 1,
+        "projectile-id-omitted": 25,
+        "projectile-object-unresolved": 110,
+        "rework-overrides-init": 33,
+        "unused-fixed-map": 1,
+        "world-map-branch": 2,
+        "world-object-unresolved": 1551
+      },
+      "global": 1823,
+      "total": 5612,
+      "worldScoped": 3789
+    },
+    "gaps": {
+      "byKind": {
+        "custom-behavior-class": 534,
+        "procedural-map-generator": 33,
+        "runtime-layout-mutation": 6,
+        "unparsed-behavior-fragment": 551
+      },
+      "total": 1124
+    },
+    "unparsed": {
+      "byKind": {
+        "expression-unparsed": 58,
+        "helper-imperative": 182,
+        "lambda-expression": 285,
+        "registration-target": 12,
+        "unknown-call": 14
+      },
+      "total": 551
+    }
+  },
   "totals": {
     "archetypes": 1629,
+    "attacks": 4542,
     "behaviors": 1629,
-    "fixedRooms": 78,
+    "fixedRooms": 45,
     "objects": 1838,
+    "proceduralRooms": 33,
     "projectiles": 1598,
+    "rooms": 78,
     "textures": 202
   },
   "worlds": {
     "abyss-of-demons": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 13,
+        "attacks": 33,
         "behaviors": 13,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 14,
+        "proceduralRooms": 1,
         "projectiles": 15,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 31,
+        "gaps": 10,
+        "unparsed": 1
+      },
+      "status": "procedural-only"
     },
     "ancient-ruins": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 15,
+        "attacks": 36,
         "behaviors": 15,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 16,
+        "proceduralRooms": 1,
         "projectiles": 23,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 48,
+        "gaps": 9,
+        "unparsed": 0
+      },
+      "status": "procedural-only"
     },
     "beachzone": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 1,
+        "attacks": 0,
         "behaviors": 1,
         "fixedRooms": 1,
         "objects": 3,
+        "proceduralRooms": 0,
         "projectiles": 0,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 0,
+        "gaps": 1,
+        "unparsed": 0
+      },
+      "status": "no-combat"
     },
     "candyland": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 18,
+        "attacks": 32,
         "behaviors": 18,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 20,
+        "proceduralRooms": 1,
         "projectiles": 29,
+        "rooms": 1,
         "textures": 4
-      }
+      },
+      "reports": {
+        "conflicts": 41,
+        "gaps": 9,
+        "unparsed": 0
+      },
+      "status": "procedural-only"
     },
     "cave-of-a-thousand-treasures": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 14,
+        "attacks": 12,
         "behaviors": 14,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 17,
+        "proceduralRooms": 1,
         "projectiles": 9,
+        "rooms": 1,
         "textures": 2
-      }
+      },
+      "reports": {
+        "conflicts": 25,
+        "gaps": 9,
+        "unparsed": 0
+      },
+      "status": "procedural-only"
     },
     "cnidarian-reef": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 6,
+        "attacks": 29,
         "behaviors": 6,
         "fixedRooms": 1,
         "objects": 8,
+        "proceduralRooms": 0,
         "projectiles": 1,
+        "rooms": 1,
         "textures": 2
-      }
+      },
+      "reports": {
+        "conflicts": 22,
+        "gaps": 9,
+        "unparsed": 2
+      },
+      "status": "fixed-room-only"
     },
     "crawling-depths": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 29,
+        "attacks": 60,
         "behaviors": 29,
-        "fixedRooms": 2,
+        "fixedRooms": 1,
         "objects": 33,
+        "proceduralRooms": 1,
         "projectiles": 15,
+        "rooms": 2,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 56,
+        "gaps": 22,
+        "unparsed": 3
+      },
+      "status": "normalized"
     },
     "cultist-hideout": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 23,
+        "attacks": 22,
         "behaviors": 23,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 24,
+        "proceduralRooms": 1,
         "projectiles": 16,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 44,
+        "gaps": 11,
+        "unparsed": 0
+      },
+      "status": "procedural-only"
     },
     "cursed-library": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 20,
+        "attacks": 38,
         "behaviors": 20,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 22,
+        "proceduralRooms": 1,
         "projectiles": 23,
+        "rooms": 1,
         "textures": 2
-      }
+      },
+      "reports": {
+        "conflicts": 45,
+        "gaps": 12,
+        "unparsed": 2
+      },
+      "status": "procedural-only"
     },
     "davy-jones-locker": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 13,
+        "attacks": 16,
         "behaviors": 13,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 49,
+        "proceduralRooms": 1,
         "projectiles": 13,
+        "rooms": 1,
         "textures": 7
-      }
+      },
+      "reports": {
+        "conflicts": 2,
+        "gaps": 14,
+        "unparsed": 0
+      },
+      "status": "procedural-only"
     },
     "deadwater-docks": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 33,
+        "attacks": 73,
         "behaviors": 33,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 34,
+        "proceduralRooms": 1,
         "projectiles": 49,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 94,
+        "gaps": 13,
+        "unparsed": 1
+      },
+      "status": "procedural-only"
     },
     "forbidden-jungle": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 13,
+        "attacks": 27,
         "behaviors": 13,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 21,
+        "proceduralRooms": 1,
         "projectiles": 20,
+        "rooms": 1,
         "textures": 9
-      }
+      },
+      "reports": {
+        "conflicts": 1,
+        "gaps": 7,
+        "unparsed": 4
+      },
+      "status": "procedural-only"
     },
     "forest-maze": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 6,
+        "attacks": 13,
         "behaviors": 6,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 7,
+        "proceduralRooms": 1,
         "projectiles": 8,
+        "rooms": 1,
         "textures": 2
-      }
+      },
+      "reports": {
+        "conflicts": 13,
+        "gaps": 8,
+        "unparsed": 0
+      },
+      "status": "procedural-only"
     },
     "fungal-cavern": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 45,
+        "attacks": 85,
         "behaviors": 45,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 46,
+        "proceduralRooms": 1,
         "projectiles": 53,
+        "rooms": 1,
         "textures": 3
-      }
+      },
+      "reports": {
+        "conflicts": 98,
+        "gaps": 23,
+        "unparsed": 1
+      },
+      "status": "procedural-only"
     },
     "haunted-cemetery": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 34,
+        "attacks": 92,
         "behaviors": 34,
         "fixedRooms": 1,
         "objects": 37,
+        "proceduralRooms": 0,
         "projectiles": 49,
+        "rooms": 1,
         "textures": 4
-      }
+      },
+      "reports": {
+        "conflicts": 94,
+        "gaps": 10,
+        "unparsed": 0
+      },
+      "status": "fixed-room-only"
     },
     "heroic-undead-lair": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 59,
+        "attacks": 102,
         "behaviors": 59,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 60,
+        "proceduralRooms": 1,
         "projectiles": 101,
+        "rooms": 1,
         "textures": 5
-      }
+      },
+      "reports": {
+        "conflicts": 57,
+        "gaps": 13,
+        "unparsed": 2
+      },
+      "status": "procedural-only"
     },
     "hidden-interregnum": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 20,
+        "attacks": 5,
         "behaviors": 20,
         "fixedRooms": 1,
         "objects": 20,
+        "proceduralRooms": 0,
         "projectiles": 0,
+        "rooms": 1,
         "textures": 0
-      }
+      },
+      "reports": {
+        "conflicts": 48,
+        "gaps": 128,
+        "unparsed": 110
+      },
+      "status": "fixed-room-only"
     },
     "ice-citadel": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 28,
+        "attacks": 64,
         "behaviors": 28,
         "fixedRooms": 1,
         "objects": 30,
+        "proceduralRooms": 0,
         "projectiles": 100,
+        "rooms": 1,
         "textures": 3
-      }
+      },
+      "reports": {
+        "conflicts": 201,
+        "gaps": 6,
+        "unparsed": 0
+      },
+      "status": "fixed-room-only"
     },
     "infernal-abyss": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 21,
+        "attacks": 64,
         "behaviors": 21,
-        "fixedRooms": 2,
+        "fixedRooms": 0,
         "objects": 23,
+        "proceduralRooms": 2,
         "projectiles": 16,
+        "rooms": 2,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 14,
+        "gaps": 23,
+        "unparsed": 1
+      },
+      "status": "procedural-only"
     },
     "infested-oryx": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 57,
+        "attacks": 80,
         "behaviors": 57,
         "fixedRooms": 3,
         "objects": 61,
+        "proceduralRooms": 0,
         "projectiles": 53,
+        "rooms": 3,
         "textures": 9
-      }
+      },
+      "reports": {
+        "conflicts": 140,
+        "gaps": 21,
+        "unparsed": 5
+      },
+      "status": "fixed-room-only"
     },
     "kogbold-steamworks": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 32,
+        "attacks": 12,
         "behaviors": 32,
         "fixedRooms": 2,
         "objects": 34,
+        "proceduralRooms": 0,
         "projectiles": 1,
+        "rooms": 2,
         "textures": 2
-      }
+      },
+      "reports": {
+        "conflicts": 151,
+        "gaps": 23,
+        "unparsed": 1
+      },
+      "status": "fixed-room-only"
     },
     "lair-of-draconis": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 45,
+        "attacks": 80,
         "behaviors": 45,
         "fixedRooms": 1,
         "objects": 47,
+        "proceduralRooms": 0,
         "projectiles": 0,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 71,
+        "gaps": 78,
+        "unparsed": 28
+      },
+      "status": "fixed-room-only"
     },
     "lair-of-shaitan": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 6,
+        "attacks": 0,
         "behaviors": 6,
         "fixedRooms": 1,
         "objects": 9,
+        "proceduralRooms": 0,
         "projectiles": 0,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 11,
+        "gaps": 4,
+        "unparsed": 0
+      },
+      "status": "fixed-room-only"
     },
     "legacy-heroic-dungeons": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 15,
+        "attacks": 34,
         "behaviors": 15,
         "fixedRooms": 2,
         "objects": 18,
+        "proceduralRooms": 0,
         "projectiles": 28,
+        "rooms": 2,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 49,
+        "gaps": 0,
+        "unparsed": 0
+      },
+      "status": "fixed-room-only"
     },
     "legacy-shatters": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 98,
+        "attacks": 846,
         "behaviors": 98,
         "fixedRooms": 2,
         "objects": 111,
+        "proceduralRooms": 0,
         "projectiles": 134,
+        "rooms": 2,
         "textures": 15
-      }
+      },
+      "reports": {
+        "conflicts": 190,
+        "gaps": 24,
+        "unparsed": 14
+      },
+      "status": "fixed-room-only"
     },
     "lost-halls": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 39,
+        "attacks": 55,
         "behaviors": 39,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 41,
+        "proceduralRooms": 1,
         "projectiles": 26,
+        "rooms": 1,
         "textures": 2
-      }
+      },
+      "reports": {
+        "conflicts": 90,
+        "gaps": 15,
+        "unparsed": 2
+      },
+      "status": "procedural-only"
     },
     "mad-lab": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 14,
+        "attacks": 18,
         "behaviors": 14,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 21,
+        "proceduralRooms": 1,
         "projectiles": 25,
+        "rooms": 1,
         "textures": 8
-      }
+      },
+      "reports": {
+        "conflicts": 5,
+        "gaps": 7,
+        "unparsed": 2
+      },
+      "status": "procedural-only"
     },
     "magic-woods": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 45,
+        "attacks": 43,
         "behaviors": 45,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 46,
+        "proceduralRooms": 1,
         "projectiles": 42,
+        "rooms": 1,
         "textures": 2
-      }
+      },
+      "reports": {
+        "conflicts": 77,
+        "gaps": 10,
+        "unparsed": 3
+      },
+      "status": "procedural-only"
     },
     "manor-of-the-immortals": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 14,
+        "attacks": 13,
         "behaviors": 14,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 24,
+        "proceduralRooms": 1,
         "projectiles": 14,
+        "rooms": 1,
         "textures": 7
-      }
+      },
+      "reports": {
+        "conflicts": 4,
+        "gaps": 10,
+        "unparsed": 1
+      },
+      "status": "procedural-only"
     },
     "marble-colossus": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 25,
+        "attacks": 0,
         "behaviors": 25,
         "fixedRooms": 1,
         "objects": 26,
+        "proceduralRooms": 0,
         "projectiles": 0,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 25,
+        "gaps": 20,
+        "unparsed": 0
+      },
+      "status": "fixed-room-only"
     },
     "moonlight-village": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 10,
+        "attacks": 0,
         "behaviors": 10,
         "fixedRooms": 1,
         "objects": 10,
+        "proceduralRooms": 0,
         "projectiles": 69,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 62,
+        "gaps": 22,
+        "unparsed": 0
+      },
+      "status": "fixed-room-only"
     },
     "ocean-trench": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 52,
+        "attacks": 36,
         "behaviors": 52,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 53,
+        "proceduralRooms": 1,
         "projectiles": 47,
+        "rooms": 1,
         "textures": 9
-      }
+      },
+      "reports": {
+        "conflicts": 45,
+        "gaps": 67,
+        "unparsed": 41
+      },
+      "status": "procedural-only"
     },
     "oryxmania": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 41,
+        "attacks": 183,
         "behaviors": 41,
         "fixedRooms": 7,
         "objects": 56,
+        "proceduralRooms": 0,
         "projectiles": 28,
+        "rooms": 7,
         "textures": 8
-      }
+      },
+      "reports": {
+        "conflicts": 114,
+        "gaps": 34,
+        "unparsed": 11
+      },
+      "status": "fixed-room-only"
     },
     "oryxs-castle-chamber-and-wine-cellar": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 43,
+        "attacks": 112,
         "behaviors": 43,
         "fixedRooms": 2,
         "objects": 50,
+        "proceduralRooms": 0,
         "projectiles": 99,
+        "rooms": 2,
         "textures": 18
-      }
+      },
+      "reports": {
+        "conflicts": 10,
+        "gaps": 3,
+        "unparsed": 2
+      },
+      "status": "fixed-room-only"
     },
     "oryxs-sanctuary": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 79,
+        "attacks": 277,
         "behaviors": 79,
         "fixedRooms": 4,
         "objects": 80,
+        "proceduralRooms": 0,
         "projectiles": 19,
+        "rooms": 4,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 826,
+        "gaps": 85,
+        "unparsed": 19
+      },
+      "status": "fixed-room-only"
     },
     "parasite-chambers": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 27,
+        "attacks": 13,
         "behaviors": 27,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 29,
+        "proceduralRooms": 1,
         "projectiles": 11,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 18,
+        "gaps": 24,
+        "unparsed": 1
+      },
+      "status": "procedural-only"
     },
     "pirate-cave": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 18,
+        "attacks": 30,
         "behaviors": 18,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 19,
+        "proceduralRooms": 1,
         "projectiles": 16,
+        "rooms": 1,
         "textures": 4
-      }
+      },
+      "reports": {
+        "conflicts": 7,
+        "gaps": 1,
+        "unparsed": 0
+      },
+      "status": "procedural-only"
     },
     "puppet-masters-encore": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 12,
+        "attacks": 114,
         "behaviors": 12,
         "fixedRooms": 1,
         "objects": 16,
+        "proceduralRooms": 0,
         "projectiles": 5,
+        "rooms": 1,
         "textures": 3
-      }
+      },
+      "reports": {
+        "conflicts": 8,
+        "gaps": 14,
+        "unparsed": 3
+      },
+      "status": "fixed-room-only"
     },
     "puppet-masters-theatre": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 32,
+        "attacks": 59,
         "behaviors": 32,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 36,
+        "proceduralRooms": 1,
         "projectiles": 47,
+        "rooms": 1,
         "textures": 2
-      }
+      },
+      "reports": {
+        "conflicts": 89,
+        "gaps": 13,
+        "unparsed": 5
+      },
+      "status": "procedural-only"
     },
     "secluded-thicket-and-xolotl": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 51,
+        "attacks": 162,
         "behaviors": 51,
         "fixedRooms": 2,
         "objects": 58,
+        "proceduralRooms": 0,
         "projectiles": 22,
+        "rooms": 2,
         "textures": 3
-      }
+      },
+      "reports": {
+        "conflicts": 67,
+        "gaps": 26,
+        "unparsed": 10
+      },
+      "status": "fixed-room-only"
     },
     "snake-pit": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 15,
+        "attacks": 40,
         "behaviors": 15,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 16,
+        "proceduralRooms": 1,
         "projectiles": 12,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 46,
+        "gaps": 7,
+        "unparsed": 0
+      },
+      "status": "procedural-only"
     },
     "spider-den": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 17,
+        "attacks": 12,
         "behaviors": 17,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 20,
+        "proceduralRooms": 1,
         "projectiles": 9,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 34,
+        "gaps": 11,
+        "unparsed": 2
+      },
+      "status": "procedural-only"
     },
     "sprite-world": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 21,
+        "attacks": 58,
         "behaviors": 21,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 22,
+        "proceduralRooms": 1,
         "projectiles": 18,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 58,
+        "gaps": 11,
+        "unparsed": 4
+      },
+      "status": "procedural-only"
     },
     "the-hive": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 11,
+        "attacks": 9,
         "behaviors": 11,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 12,
+        "proceduralRooms": 1,
         "projectiles": 8,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 20,
+        "gaps": 2,
+        "unparsed": 0
+      },
+      "status": "procedural-only"
     },
     "the-machine-and-inner-workings": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 35,
+        "attacks": 4,
         "behaviors": 35,
         "fixedRooms": 3,
         "objects": 36,
+        "proceduralRooms": 0,
         "projectiles": 0,
+        "rooms": 3,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 115,
+        "gaps": 229,
+        "unparsed": 73
+      },
+      "status": "fixed-room-only"
     },
     "the-nest": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 37,
+        "attacks": 52,
         "behaviors": 37,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 38,
+        "proceduralRooms": 1,
         "projectiles": 37,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 86,
+        "gaps": 18,
+        "unparsed": 0
+      },
+      "status": "procedural-only"
     },
     "the-shatters": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 77,
+        "attacks": 592,
         "behaviors": 77,
         "fixedRooms": 1,
         "objects": 84,
+        "proceduralRooms": 0,
         "projectiles": 70,
+        "rooms": 1,
         "textures": 14
-      }
+      },
+      "reports": {
+        "conflicts": 71,
+        "gaps": 23,
+        "unparsed": 1
+      },
+      "status": "fixed-room-only"
     },
     "the-tavern": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 27,
+        "attacks": 78,
         "behaviors": 27,
         "fixedRooms": 1,
         "objects": 28,
+        "proceduralRooms": 0,
         "projectiles": 0,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 117,
+        "gaps": 19,
+        "unparsed": 0
+      },
+      "status": "fixed-room-only"
     },
     "the-void": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 20,
+        "attacks": 306,
         "behaviors": 20,
         "fixedRooms": 1,
         "objects": 20,
+        "proceduralRooms": 0,
         "projectiles": 21,
+        "rooms": 1,
         "textures": 7
-      }
+      },
+      "reports": {
+        "conflicts": 14,
+        "gaps": 3,
+        "unparsed": 0
+      },
+      "status": "fixed-room-only"
     },
     "third-dimension": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 61,
+        "attacks": 164,
         "behaviors": 61,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 61,
+        "proceduralRooms": 1,
         "projectiles": 0,
+        "rooms": 1,
         "textures": 0
-      }
+      },
+      "reports": {
+        "conflicts": 61,
+        "gaps": 20,
+        "unparsed": 0
+      },
+      "status": "procedural-only"
     },
     "tomb-of-the-ancients": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 48,
+        "attacks": 66,
         "behaviors": 48,
-        "fixedRooms": 3,
+        "fixedRooms": 2,
         "objects": 51,
+        "proceduralRooms": 1,
         "projectiles": 75,
+        "rooms": 3,
         "textures": 11
-      }
+      },
+      "reports": {
+        "conflicts": 12,
+        "gaps": 5,
+        "unparsed": 0
+      },
+      "status": "normalized"
     },
     "toxic-sewers": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 30,
+        "attacks": 58,
         "behaviors": 30,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 32,
+        "proceduralRooms": 1,
         "projectiles": 31,
+        "rooms": 1,
         "textures": 2
-      }
+      },
+      "reports": {
+        "conflicts": 66,
+        "gaps": 10,
+        "unparsed": 1
+      },
+      "status": "procedural-only"
     },
     "tutorial-and-kitchen": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 11,
+        "attacks": 12,
         "behaviors": 11,
         "fixedRooms": 2,
         "objects": 34,
+        "proceduralRooms": 0,
         "projectiles": 7,
+        "rooms": 2,
         "textures": 7
-      }
+      },
+      "reports": {
+        "conflicts": 8,
+        "gaps": 0,
+        "unparsed": 0
+      },
+      "status": "fixed-room-only"
     },
     "undead-lair": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 38,
+        "attacks": 47,
         "behaviors": 38,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 39,
+        "proceduralRooms": 1,
         "projectiles": 51,
+        "rooms": 1,
         "textures": 4
-      }
+      },
+      "reports": {
+        "conflicts": 1,
+        "gaps": 7,
+        "unparsed": 2
+      },
+      "status": "procedural-only"
     },
     "woodland-labyrinth": {
-      "completeness": "partial",
       "counts": {
         "archetypes": 15,
+        "attacks": 74,
         "behaviors": 15,
-        "fixedRooms": 1,
+        "fixedRooms": 0,
         "objects": 16,
+        "proceduralRooms": 1,
         "projectiles": 33,
+        "rooms": 1,
         "textures": 1
-      }
+      },
+      "reports": {
+        "conflicts": 87,
+        "gaps": 9,
+        "unparsed": 0
+      },
+      "status": "procedural-only"
     }
   }
 }

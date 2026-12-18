@@ -38,5 +38,5 @@ The owner reported a message from RotMG Discord Staff ("Hi, I think this is real
 ## Plan and rule references
 
 - Plan: `docs/plan-v62.md` (Plan V62: Exalted Sanctum Combat Data Archive), decisions DC-V62-1 through DC-V62-10.
-- Phase 173 prompt: `docs/plan/phase-173.md`.
-- Deterministic rebuild and check commands are documented in [README.md](README.md). No new test files are added for this archive (DC-V62-8); acceptance uses `--check`, reference validation and byte-identical rebuild comparison.
+- Phase 173 prompt: `docs/plan/phase-173.md`; phase 176 prompt: `docs/plan/phase-176.md`.
+- Deterministic rebuild and check commands are documented in [README.md](README.md) and [INDEX.md](INDEX.md); the final handoff summary is in [HANDOFF.md](HANDOFF.md). No new test files are added for this archive (DC-V62-8); acceptance uses `--check`, reference validation and byte-identical rebuild comparison.

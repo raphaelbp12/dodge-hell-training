@@ -55,16 +55,43 @@ REQUIRED_JSON_FILES = (
     "unparsed.json",
 )
 
+REQUIRED_GENERATED_DOCS = ("CONFLICTS.md", "INDEX.md", "HANDOFF.md")
+
 COUNT_KEYS = (
     "archetypes",
+    "attacks",
     "behaviors",
     "fixedRooms",
     "objects",
+    "proceduralRooms",
     "projectiles",
+    "rooms",
     "textures",
 )
 
-COMPLETENESS_VALUES = ("scaffold", "partial", "complete")
+REPORT_KEYS = ("conflicts", "gaps", "unparsed")
+
+STATUS_VALUES = (
+    "normalized",
+    "fixed-room-only",
+    "procedural-only",
+    "no-combat",
+    "excluded",
+)
+
+COMBAT_SOURCE_CATEGORIES = ("combat-script", "combat-xml", "fixed-room-data")
+
+SOURCE_REFERENCE_KEYS = frozenset({
+    "source",
+    "sourceA",
+    "sourceB",
+    "sourceFiles",
+    "sources",
+    "mapFile",
+    "generator",
+    "unusedMapFiles",
+    "sourceDocument",
+})
 
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 REASON = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -5323,14 +5350,34 @@ def build_world_archive(
                 texture = entry.get("texture")
                 if isinstance(texture, dict) and texture.get("file"):
                     schemas.add(str(texture["file"]))
+        fixed_room_count = sum(
+            1 for room in fixed_rooms if room.get("layoutKind") == "fixed"
+        )
+        procedural_room_count = sum(
+            1 for room in fixed_rooms if room.get("layoutKind") == "procedural"
+        )
+        attack_count = sum(len(record["attacks"]) for record in behavior_records)
+        if not combat_relevant:
+            status = "no-combat"
+        elif fixed_room_count and procedural_room_count:
+            status = "normalized"
+        elif fixed_room_count:
+            status = "fixed-room-only"
+        elif procedural_room_count:
+            status = "procedural-only"
+        else:
+            status = "excluded"
         coverage_worlds[slug] = {
-            "completeness": "partial",
+            "status": status,
             "counts": {
                 "archetypes": len(behavior_oids),
+                "attacks": attack_count,
                 "behaviors": len(behavior_records),
-                "fixedRooms": len(fixed_rooms),
+                "fixedRooms": fixed_room_count,
                 "objects": len(world_object_ids),
+                "proceduralRooms": procedural_room_count,
                 "projectiles": len(referenced_projectiles),
+                "rooms": len(fixed_rooms),
                 "textures": len(schemas),
             },
         }
@@ -5573,6 +5620,542 @@ def _merge_gaps(
     return result
 
 
+def _snapshot_path_from_ref(value: object) -> str | None:
+    if not isinstance(value, str) or not value.startswith("extract/"):
+        return None
+    path = value
+    for separator in (":", "#"):
+        index = path.find(separator)
+        if index != -1:
+            path = path[:index]
+    return path or None
+
+
+def _collect_source_refs(value: object, out: set[str]) -> None:
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if key in SOURCE_REFERENCE_KEYS:
+                if isinstance(child, str):
+                    path = _snapshot_path_from_ref(child)
+                    if path:
+                        out.add(path)
+                elif isinstance(child, list):
+                    for item in child:
+                        path = _snapshot_path_from_ref(item)
+                        if path:
+                            out.add(path)
+            _collect_source_refs(child, out)
+    elif isinstance(value, list):
+        for item in value:
+            _collect_source_refs(item, out)
+
+
+def _collect_unparsed_refs(
+    value: object, unparsed_ids: set[str], out: set[str]
+) -> None:
+    if isinstance(value, dict):
+        ref = value.get("ref")
+        if isinstance(ref, str) and ref in unparsed_ids:
+            out.add(ref)
+        for child in value.values():
+            _collect_unparsed_refs(child, unparsed_ids, out)
+    elif isinstance(value, list):
+        for item in value:
+            _collect_unparsed_refs(item, unparsed_ids, out)
+
+
+def _world_status(encounter: dict[str, object]) -> str:
+    if not encounter.get("combatRelevant"):
+        return "no-combat"
+    rooms = encounter.get("fixedRooms")
+    kinds = {
+        room.get("layoutKind")
+        for room in (rooms if isinstance(rooms, list) else [])
+        if isinstance(room, dict)
+    }
+    if "fixed" in kinds and "procedural" in kinds:
+        return "normalized"
+    if "fixed" in kinds:
+        return "fixed-room-only"
+    if "procedural" in kinds:
+        return "procedural-only"
+    return "excluded"
+
+
+def _world_report_counts(
+    worlds: list[str],
+    encounters: dict[str, dict[str, object]],
+    behavior_docs: dict[str, dict[str, object]],
+    conflicts: list[dict[str, object]],
+    gaps: list[dict[str, object]],
+    unparsed_ids: set[str],
+) -> dict[str, dict[str, int]]:
+    world_set = set(worlds)
+    file_worlds: dict[str, set[str]] = {}
+    per_world: dict[str, dict[str, int]] = {
+        slug: {"conflicts": 0, "gaps": 0, "unparsed": 0} for slug in worlds
+    }
+    for slug in worlds:
+        refs: set[str] = set()
+        _collect_source_refs(encounters[slug], refs)
+        _collect_source_refs(behavior_docs[slug], refs)
+        for path in refs:
+            file_worlds.setdefault(path, set()).add(slug)
+        used_unparsed: set[str] = set()
+        _collect_unparsed_refs(behavior_docs[slug], unparsed_ids, used_unparsed)
+        per_world[slug]["unparsed"] = len(used_unparsed)
+    for entry in conflicts:
+        world = entry.get("world")
+        if isinstance(world, str) and world in world_set:
+            per_world[world]["conflicts"] += 1
+    for gap in gaps:
+        sources = gap.get("sources")
+        source_list = (
+            [item for item in sources if isinstance(item, str)]
+            if isinstance(sources, list)
+            else []
+        )
+        if not source_list and isinstance(gap.get("source"), str):
+            source_list = [str(gap["source"])]
+        gap_worlds: set[str] = set()
+        for source in source_list:
+            path = _snapshot_path_from_ref(source)
+            if path and path in file_worlds:
+                gap_worlds |= file_worlds[path]
+        for world in gap_worlds:
+            if world in world_set:
+                per_world[world]["gaps"] += 1
+    return per_world
+
+
+def _count_by_kind(records: list[dict[str, object]]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for record in records:
+        kind = str(record.get("kind"))
+        counts[kind] = counts.get(kind, 0) + 1
+    return {kind: counts[kind] for kind in sorted(counts)}
+
+
+def _combat_unrepresented_reason(
+    rel: str,
+    category: str,
+    inventory_reason: str,
+    extract_root: Path,
+) -> str:
+    if category == "combat-script":
+        if inventory_reason == "scripted-fight-text":
+            return "scripted-fight-text-not-normalized"
+        if inventory_reason == "combat-runtime-rule":
+            return "engine-runtime-rule-not-world-data"
+        if inventory_reason == "combat-entity-rule":
+            return "engine-entity-rule-not-world-data"
+        return "combat-script-not-normalized"
+    if category == "fixed-room-data":
+        return "map-not-referenced-by-archive-world"
+    if category == "combat-xml":
+        path = extract_root / rel[len("extract/"):]
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return "xml-unparseable"
+        root = doc.get("xml") if isinstance(doc, dict) else None
+        children = root.get("children", []) if isinstance(root, dict) else []
+        object_nodes = [
+            node
+            for node in children
+            if isinstance(node, dict) and node.get("tag") == "Object"
+        ]
+        if not object_nodes:
+            if children:
+                return "xml-template-non-object-elements"
+            if isinstance(doc, dict) and doc.get("external_entries"):
+                return "xml-template-external-placeholders-only"
+            return "xml-no-object-nodes"
+        classes = set()
+        for node in object_nodes:
+            for child in node.get("children", []) or []:
+                if isinstance(child, dict) and child.get("tag") == "Class":
+                    classes.add(child.get("text"))
+        if classes and not any(cls in COMBAT_OBJECT_CLASSES for cls in classes):
+            return "xml-non-combat-classes-excluded"
+        return "xml-not-referenced"
+    return inventory_reason
+
+
+def _build_source_audit(
+    inventory_files: dict[str, dict[str, str]],
+    manifest_file_count: int,
+    reference_docs: dict[str, object],
+    extract_root: Path,
+) -> dict[str, object]:
+    known_paths = set(inventory_files)
+    raw_refs: set[str] = set()
+    for rel in sorted(reference_docs):
+        _collect_source_refs(reference_docs[rel], raw_refs)
+    unknown = sorted(raw_refs - known_paths)
+    if unknown:
+        raise ArchiveError(
+            f"generated archive references path not in inventory: {unknown[0]}"
+        )
+    represented = raw_refs
+    unrepresented = sorted(known_paths - represented)
+    categories: dict[str, dict[str, int]] = {}
+    for category in sorted(ALLOWED_CATEGORIES):
+        paths = [
+            rel for rel, entry in inventory_files.items()
+            if entry["category"] == category
+        ]
+        rep = sum(1 for rel in paths if rel in represented)
+        categories[category] = {
+            "total": len(paths),
+            "represented": rep,
+            "unrepresented": len(paths) - rep,
+        }
+    entries: list[dict[str, str]] = []
+    for rel in unrepresented:
+        meta = inventory_files[rel]
+        category = meta["category"]
+        inventory_reason = meta["reason"]
+        if category in COMBAT_SOURCE_CATEGORIES:
+            reason = _combat_unrepresented_reason(
+                rel, category, inventory_reason, extract_root
+            )
+        else:
+            reason = inventory_reason
+        entries.append({
+            "category": category,
+            "path": rel,
+            "reason": reason,
+        })
+    combat_total = 0
+    combat_represented = 0
+    for category in COMBAT_SOURCE_CATEGORIES:
+        combat_total += categories[category]["total"]
+        combat_represented += categories[category]["represented"]
+    return {
+        "inventoryFileCount": len(inventory_files),
+        "manifestFileCount": manifest_file_count,
+        "representedFileCount": len(represented),
+        "unrepresentedFileCount": len(unrepresented),
+        "categories": categories,
+        "combatRelevant": {
+            "total": combat_total,
+            "represented": combat_represented,
+            "unrepresented": combat_total - combat_represented,
+        },
+        "unrepresented": entries,
+    }
+
+
+def render_conflicts_md(conflicts: list[dict[str, object]]) -> str:
+    lines = [
+        "# Exalted Sanctum Combat Data Conflicts",
+        "",
+        "Generated index of script-vs-XML conflicts and ambiguities.",
+        "",
+        f"Recorded conflicts: {len(conflicts)}.",
+        "",
+    ]
+    for entry in conflicts:
+        world_label = entry.get("world") or "-"
+        object_label = entry.get("objectId") or "-"
+        lines.append(
+            f"- `{entry.get('kind')}` (world `{world_label}`, object `{object_label}`): "
+            f"`{entry.get('sourceA')}` vs `{entry.get('sourceB')}`; chosen "
+            f"`{entry.get('chosen')}` — {entry.get('note')}"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def _status_counts(coverage: dict[str, object]) -> dict[str, int]:
+    counts = {status: 0 for status in STATUS_VALUES}
+    worlds = coverage["worlds"]
+    if isinstance(worlds, dict):
+        for slug in sorted(worlds):
+            entry = worlds[slug]
+            if isinstance(entry, dict) and entry.get("status") in counts:
+                counts[str(entry["status"])] += 1
+    return counts
+
+
+def _combat_unrepresented_reason_counts(
+    audit: dict[str, object],
+) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    entries = audit.get("unrepresented")
+    if isinstance(entries, list):
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            if entry.get("category") not in COMBAT_SOURCE_CATEGORIES:
+                continue
+            reason = str(entry.get("reason"))
+            counts[reason] = counts.get(reason, 0) + 1
+    return {key: counts[key] for key in sorted(counts)}
+
+
+def render_index_md(coverage: dict[str, object]) -> str:
+    worlds = coverage["worlds"]
+    totals = coverage["totals"]
+    reports = coverage["reportCounts"]
+    audit = coverage["audit"]
+    statuses = _status_counts(coverage)
+    world_count = len(worlds) if isinstance(worlds, dict) else 0
+    lines = [
+        "# Exalted Sanctum Combat Data Archive Index",
+        "",
+        "Neutral navigation for the archive. See [README.md](README.md) for usage and schema notes and [PROVENANCE.md](PROVENANCE.md) for source identity, license and permission notes.",
+        "",
+        "## Folder tree",
+        "",
+        "```text",
+        "exalted-sanctum-data/",
+        "  INDEX.md                  generated navigation index and commands",
+        "  HANDOFF.md                generated delivery summary and handoff notes",
+        "  README.md                 technical description and usage",
+        "  PROVENANCE.md             source snapshot identity, scope, license and permission notes",
+        "  LICENSE                   AGPL-3.0 text copied from the extract snapshot",
+        "  NOTICE.txt                notice and credits copied from the extract snapshot",
+        "  source-manifest.json      snapshot identity and SHA-256 hashes of extract files",
+        "  inventory.json            classification of every extract/ file",
+        "  conflicts.json            conflict and ambiguity records",
+        "  CONFLICTS.md              generated readable index of conflicts.json",
+        "  transposition-gaps.json   mechanics needing future generic engine primitives",
+        "  unparsed.json             unparsed construct summaries referenced by behaviors",
+        "  data/",
+        "    objects.json            object definitions and statistics",
+        "    projectiles.json        projectile definitions and exact fields",
+        "    textures.json           texture sheet and cell references only (no images)",
+        "    archetypes.json         behavior registrations and shared helpers",
+        f"    behaviors/<world>.json  normalized per-world behavior records ({world_count} files)",
+        f"    encounters/<world>.json per-world encounter and layout records ({world_count} files)",
+        "    coverage.json           per-world status, counts, report totals and source audit",
+        "  scripts/",
+        "    normalize.py            deterministic normalizer and checker",
+        "```",
+        "",
+        "## Commands",
+        "",
+        "Requires Python 3 and its standard library only.",
+        "",
+        "Rebuild generated files from an extract snapshot (a directory containing `extract/index.json`, or its `extract/` directory):",
+        "",
+        "```text",
+        "python exalted-sanctum-data/scripts/normalize.py --extract <snapshot>",
+        "python exalted-sanctum-data/scripts/normalize.py --extract <snapshot> --out <temp-archive>",
+        "```",
+        "",
+        "Validate the generated archive, including a temp output directory:",
+        "",
+        "```text",
+        "python exalted-sanctum-data/scripts/normalize.py --check",
+        "python exalted-sanctum-data/scripts/normalize.py --check <archive-dir>",
+        "```",
+        "",
+        "`--check` validates required generated JSON and markdown files, canonical JSON formatting, cross-references, coverage counts, report totals, source audit and generated markdown content. The static files `README.md`, `PROVENANCE.md`, `LICENSE` and `NOTICE.txt` are not generated by `--extract`.",
+        "",
+        "## Totals",
+        "",
+        f"- Worlds: {world_count}",
+        f"- Objects: {totals['objects']}",
+        f"- Projectiles: {totals['projectiles']}",
+        f"- Archetypes: {totals['archetypes']}",
+        f"- Behaviors: {totals['behaviors']}",
+        f"- Attacks: {totals['attacks']}",
+        f"- Rooms: {totals['rooms']} ({totals['fixedRooms']} fixed, {totals['proceduralRooms']} procedural)",
+        f"- Textures: {totals['textures']}",
+        f"- Conflicts: {reports['conflicts']['total']} ({reports['conflicts']['global']} global, {reports['conflicts']['worldScoped']} world-scoped)",
+        f"- Transposition gaps: {reports['gaps']['total']}",
+        f"- Unparsed records: {reports['unparsed']['total']}",
+        f"- Source inventory: {audit['inventoryFileCount']} files; {audit['representedFileCount']} represented; {audit['unrepresentedFileCount']} listed with an explicit reason",
+        f"- Combat-relevant source files: {audit['combatRelevant']['total']}; {audit['combatRelevant']['represented']} represented; {audit['combatRelevant']['unrepresented']} explicitly excluded with a reason",
+        "- World status counts: " + ", ".join(
+            f"`{status}` {statuses[status]}" for status in STATUS_VALUES
+        ),
+        "",
+        "## Worlds",
+        "",
+        "Status definitions: `normalized` means combat-relevant with both fixed-room and procedural layout records; `fixed-room-only` has fixed-room layout records only; `procedural-only` has procedural layout references only; `no-combat` has no hostile combat actions; `excluded` is reserved for worlds without combat archive records (none in this snapshot). Per-world `conflicts` counts records whose `world` is the world; `gaps` counts records whose source files map to the world (shared records may count for more than one world); `unparsed` counts distinct unparsed records referenced by the world's behavior records.",
+        "",
+        "| World | Status | Objects | Projectiles | Archetypes | Behaviors | Attacks | Rooms | Conflicts | Gaps | Unparsed |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for slug in sorted(worlds):
+        entry = worlds[slug]
+        counts = entry["counts"]
+        world_reports = entry["reports"]
+        lines.append(
+            f"| {slug} | {entry['status']} | {counts['objects']} | "
+            f"{counts['projectiles']} | {counts['archetypes']} | {counts['behaviors']} | "
+            f"{counts['attacks']} | {counts['rooms']} | {world_reports['conflicts']} | "
+            f"{world_reports['gaps']} | {world_reports['unparsed']} |"
+        )
+    lines.extend([
+        "",
+        "## Files",
+        "",
+        "- `source-manifest.json` and `inventory.json`: snapshot identity, hashes and per-file classification for every `extract/` file.",
+        "- `data/objects.json`, `data/projectiles.json`, `data/textures.json`: normalized combat catalogues and texture references only.",
+        "- `data/archetypes.json`: behavior registrations, shared helpers and the world index.",
+        "- `data/behaviors/<world>.json` and `data/encounters/<world>.json`: per-world normalized records linked from the table above.",
+        "- `data/coverage.json`: per-world status, counts, report totals and source audit entries.",
+        "- `conflicts.json`, `CONFLICTS.md`, `transposition-gaps.json`, `unparsed.json`: conflict, gap and unparsed reports.",
+        "- `HANDOFF.md`: delivery summary, counts by world and category, commands, provenance constraints and deferred items.",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def render_handoff_md(coverage: dict[str, object]) -> str:
+    worlds = coverage["worlds"]
+    totals = coverage["totals"]
+    reports = coverage["reportCounts"]
+    audit = coverage["audit"]
+    statuses = _status_counts(coverage)
+    category_counts = audit["categories"]
+    combat_reasons = _combat_unrepresented_reason_counts(audit)
+    lines = [
+        "# Exalted Sanctum Combat Data Archive Handoff",
+        "",
+        "## Scope delivered",
+        "",
+        "- Plan V62 (phases 173-176) delivered a build-independent archive of normalized combat data from the sanitized Exalted Sanctum study extract.",
+        "- Delivered: object, projectile and texture-reference catalogues; behavior registrations and shared helpers; per-world behavior timing, attacks, movements, spawns, heals, transitions, custom-behavior and unparsed records; per-world encounters with fixed-room geometry and procedural generator references; conflict, transposition-gap and unparsed reports; source inventory, manifest, provenance and license files.",
+        "- No file under `app/` was changed by this archive work. No test files were added for the archive (DC-V62-8); acceptance uses deterministic rebuild and `--check` validation. No app, runtime, UI or engine changes were made.",
+        "",
+        "## Counts",
+        "",
+        "### Totals",
+        "",
+        f"- Worlds: {len(worlds)}",
+        f"- Objects: {totals['objects']}",
+        f"- Projectiles: {totals['projectiles']}",
+        f"- Archetypes: {totals['archetypes']}",
+        f"- Behaviors: {totals['behaviors']}",
+        f"- Attacks: {totals['attacks']}",
+        f"- Rooms: {totals['rooms']} ({totals['fixedRooms']} fixed, {totals['proceduralRooms']} procedural)",
+        f"- Textures: {totals['textures']}",
+        f"- Conflicts: {reports['conflicts']['total']} ({reports['conflicts']['global']} global, {reports['conflicts']['worldScoped']} world-scoped)",
+        f"- Transposition gaps: {reports['gaps']['total']}",
+        f"- Unparsed records: {reports['unparsed']['total']}",
+        "",
+        "### World status counts",
+        "",
+        "| Status | Worlds |",
+        "| --- | ---: |",
+    ]
+    for status in STATUS_VALUES:
+        lines.append(f"| `{status}` | {statuses[status]} |")
+    lines.extend([
+        "",
+        "### Per-world counts",
+        "",
+        "| World | Status | Objects | Projectiles | Archetypes | Behaviors | Attacks | Rooms | Fixed rooms | Procedural rooms | Conflicts | Gaps | Unparsed |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ])
+    for slug in sorted(worlds):
+        entry = worlds[slug]
+        counts = entry["counts"]
+        world_reports = entry["reports"]
+        lines.append(
+            f"| {slug} | {entry['status']} | {counts['objects']} | "
+            f"{counts['projectiles']} | {counts['archetypes']} | {counts['behaviors']} | "
+            f"{counts['attacks']} | {counts['rooms']} | {counts['fixedRooms']} | "
+            f"{counts['proceduralRooms']} | {world_reports['conflicts']} | "
+            f"{world_reports['gaps']} | {world_reports['unparsed']} |"
+        )
+    lines.extend([
+        "",
+        "### Source categories",
+        "",
+        "| Category | Total | Represented | Unrepresented with explicit reason |",
+        "| --- | ---: | ---: | ---: |",
+    ])
+    for category in sorted(category_counts):
+        entry = category_counts[category]
+        lines.append(
+            f"| `{category}` | {entry['total']} | {entry['represented']} | "
+            f"{entry['unrepresented']} |"
+        )
+    lines.extend([
+        "",
+        f"Combat-relevant source categories (`combat-script`, `combat-xml`, `fixed-room-data`): {audit['combatRelevant']['total']} files; {audit['combatRelevant']['represented']} represented; {audit['combatRelevant']['unrepresented']} listed with an explicit exclusion reason. All {audit['inventoryFileCount']} inventory files match the {audit['manifestFileCount']} manifest entries.",
+        "",
+        "### Combat-relevant unrepresented reasons",
+        "",
+        "| Reason | Files |",
+        "| --- | ---: |",
+    ])
+    for reason in sorted(combat_reasons):
+        lines.append(f"| `{reason}` | {combat_reasons[reason]} |")
+    lines.extend([
+        "",
+        "### Report counts by kind",
+        "",
+        "#### Conflicts",
+        "",
+        "| Kind | Count |",
+        "| --- | ---: |",
+    ])
+    for kind, count in reports["conflicts"]["byKind"].items():
+        lines.append(f"| `{kind}` | {count} |")
+    lines.extend([
+        "",
+        "#### Transposition gaps",
+        "",
+        "| Kind | Count |",
+        "| --- | ---: |",
+    ])
+    for kind, count in reports["gaps"]["byKind"].items():
+        lines.append(f"| `{kind}` | {count} |")
+    lines.extend([
+        "",
+        "#### Unparsed records",
+        "",
+        "| Kind | Count |",
+        "| --- | ---: |",
+    ])
+    for kind, count in reports["unparsed"]["byKind"].items():
+        lines.append(f"| `{kind}` | {count} |")
+    lines.extend([
+        "",
+        "## Regenerate and validate",
+        "",
+        "Requires Python 3 and its standard library only.",
+        "",
+        "```text",
+        "python exalted-sanctum-data/scripts/normalize.py --extract <snapshot>",
+        "python exalted-sanctum-data/scripts/normalize.py --extract <snapshot> --out <temp-archive>",
+        "python exalted-sanctum-data/scripts/normalize.py --check",
+        "python exalted-sanctum-data/scripts/normalize.py --check <temp-archive>",
+        "```",
+        "",
+        "A fresh rebuild into a temp directory from the same snapshot must match the committed generated files byte-for-byte. Static files (`README.md`, `PROVENANCE.md`, `LICENSE`, `NOTICE.txt`) are not generated by `--extract`.",
+        "",
+        "## Known conflicts, gaps, unparsed entries and exclusions",
+        "",
+        "- Conflicts are in `conflicts.json` with a readable index in `CONFLICTS.md`; they include script-vs-XML disagreements, unresolved object/projectile references, unavailable external placeholder stats and map ambiguities.",
+        "- Mechanics needing future generic engine primitives are in `transposition-gaps.json`; unparsed construct summaries referenced by behavior records are in `unparsed.json`.",
+        "- Every inventory file is either referenced by a generated archive record or listed in `data/coverage.json` under `audit.unrepresented` with an explicit reason. Unrepresented combat-relevant files are listed in the table above; no unresolved coverage gap is left without a report.",
+        "- Procedural map generators are recorded as generator references only and are not ported. Some dungeon-specific helper worlds use custom behavior classes recorded as gaps with source references rather than guessed mechanics.",
+        "",
+        "## Provenance and license constraints",
+        "",
+        "- Source snapshot identity: repository `raymondbweaver/exalted-sanctum`, branch `main`, snapshot date `2026-12-18`, tarball SHA-256 `9ce42cb183404394e4ca62a1d4bceb059234d14619603b4aa3ba16ddc6498a55`, client build `4cacd81d3`. Details and hashes are in `PROVENANCE.md`, `LICENSE` and `NOTICE.txt`.",
+        "- The archive is a normalized derivative of AGPL-3.0 licensed source and of game content owned by DECA Games (Realm of the Mad God and Exalt). Nothing here claims authorship of imported material; attribution and notices must not be removed.",
+        "- `LICENSE` is the GNU Affero General Public License v3 text copied from the extract snapshot; `NOTICE.txt` is copied verbatim and retains the required Project B and Exalted Sanctum credits. Derived files remain under AGPL-3.0 and anyone sharing them must keep both files.",
+        "- The reported RotMG Discord Staff message and non-commercial fan-tool purpose are not a license, legal waiver or explicit written permission. No explicit written permission is recorded or relied on; any later permission record must be added to the archive before it is cited.",
+        "- No sprites, audio, images or other binary assets are included. `data/textures.json` contains sheet/cell references only. Generated data excludes author commentary, dialogue, external URLs and machine-specific paths.",
+        "",
+        "## Deferred",
+        "",
+        "- D81: sprites, audio and non-combat dungeon content (loot, dialogue, shops, quests, map generators, world flow and presentation) are deferred.",
+        "- D82: runtime transposition of the archive into app encounters and any new generic engine primitives are deferred to a later plan.",
+        "",
+    ])
+    return "\n".join(lines)
+
+
 def build_archive_files(extract_root: Path) -> dict[str, str]:
     rel_paths, hashes, worlds = read_extract(extract_root)
 
@@ -5658,7 +6241,17 @@ def build_archive_files(extract_root: Path) -> dict[str, str]:
         raw_unparsed_records,
     )
     gaps = {"gaps": merged_gaps}
-    unparsed = {"unparsed": _summarize_unparsed_records(raw_unparsed_records)}
+    unparsed_summaries = _summarize_unparsed_records(raw_unparsed_records)
+    unparsed = {"unparsed": unparsed_summaries}
+    unparsed_ids = {str(record.get("id")) for record in unparsed_summaries}
+    world_reports = _world_report_counts(
+        worlds,
+        world_archive["encounters"],
+        world_archive["behaviors"],
+        all_conflicts,
+        merged_gaps,
+        unparsed_ids,
+    )
 
     coverage_worlds: dict[str, dict[str, object]] = {}
     behavior_files: dict[str, str] = {}
@@ -5680,28 +6273,56 @@ def build_archive_files(extract_root: Path) -> dict[str, str]:
         for key in total_counts:
             total_counts[key] += world_counts[key]
         coverage_worlds[slug] = {
-            "completeness": world_archive["coverage"][slug]["completeness"],
+            "status": world_archive["coverage"][slug]["status"],
             "counts": world_counts,
+            "reports": world_reports[slug],
         }
 
-    coverage = {"worlds": coverage_worlds, "totals": total_counts}
-    conflicts_lines = [
-        "# Exalted Sanctum Combat Data Conflicts",
-        "",
-        "Generated index of script-vs-XML conflicts and ambiguities.",
-        "",
-        f"Recorded conflicts: {len(all_conflicts)}.",
-        "",
-    ]
-    for entry in all_conflicts:
-        world_label = entry.get("world") or "-"
-        object_label = entry.get("objectId") or "-"
-        conflicts_lines.append(
-            f"- `{entry.get('kind')}` (world `{world_label}`, object `{object_label}`): "
-            f"`{entry.get('sourceA')}` vs `{entry.get('sourceB')}`; chosen "
-            f"`{entry.get('chosen')}` — {entry.get('note')}"
-        )
-    conflicts_md = "\n".join(conflicts_lines) + "\n"
+    report_counts = {
+        "conflicts": {
+            "total": len(all_conflicts),
+            "global": sum(1 for entry in all_conflicts if entry.get("world") is None),
+            "worldScoped": sum(
+                1 for entry in all_conflicts if entry.get("world") is not None
+            ),
+            "byKind": _count_by_kind(all_conflicts),
+        },
+        "gaps": {
+            "total": len(merged_gaps),
+            "byKind": _count_by_kind(merged_gaps),
+        },
+        "unparsed": {
+            "total": len(unparsed_summaries),
+            "byKind": _count_by_kind(unparsed_summaries),
+        },
+    }
+    reference_docs: dict[str, object] = {
+        "data/objects.json": objects,
+        "data/projectiles.json": projectiles,
+        "data/textures.json": textures,
+        "data/archetypes.json": archetypes,
+        "conflicts.json": conflicts,
+        "transposition-gaps.json": gaps,
+        "unparsed.json": unparsed,
+    }
+    for slug in worlds:
+        reference_docs[f"data/behaviors/{slug}.json"] = world_archive["behaviors"][slug]
+        reference_docs[f"data/encounters/{slug}.json"] = world_archive["encounters"][slug]
+    audit = _build_source_audit(
+        inventory_files,
+        len(manifest_files),
+        reference_docs,
+        extract_root,
+    )
+    coverage = {
+        "worlds": coverage_worlds,
+        "totals": total_counts,
+        "reportCounts": report_counts,
+        "audit": audit,
+    }
+    conflicts_md = render_conflicts_md(all_conflicts)
+    index_md = render_index_md(coverage)
+    handoff_md = render_handoff_md(coverage)
 
     generated: dict[str, str] = {
         "source-manifest.json": canonical_json(manifest),
@@ -5713,6 +6334,8 @@ def build_archive_files(extract_root: Path) -> dict[str, str]:
         "data/coverage.json": canonical_json(coverage),
         "conflicts.json": canonical_json(conflicts),
         "CONFLICTS.md": conflicts_md,
+        "INDEX.md": index_md,
+        "HANDOFF.md": handoff_md,
         "transposition-gaps.json": canonical_json(gaps),
         "unparsed.json": canonical_json(unparsed),
     }
@@ -5997,20 +6620,25 @@ def check_archive(archive: Path) -> None:
         if not path.is_file():
             raise ArchiveError(f"missing required archive file: {rel}")
 
-    conflicts_md_path = archive / "CONFLICTS.md"
-    if not conflicts_md_path.is_file():
-        raise ArchiveError("missing required archive file: CONFLICTS.md")
-    conflicts_md_bytes = conflicts_md_path.read_bytes()
-    if not conflicts_md_bytes:
-        raise ArchiveError("CONFLICTS.md is empty")
-    try:
-        conflicts_md = conflicts_md_bytes.decode("utf-8")
-    except UnicodeDecodeError as exc:
-        raise ArchiveError(f"CONFLICTS.md: not valid UTF-8: {exc}") from exc
-    if "\r" in conflicts_md:
-        raise ArchiveError("CONFLICTS.md: must use LF line endings")
-    if not conflicts_md.endswith("\n"):
-        raise ArchiveError("CONFLICTS.md: missing trailing newline")
+    generated_docs: dict[str, str] = {}
+    for doc_rel in REQUIRED_GENERATED_DOCS:
+        doc_path = archive / doc_rel
+        if not doc_path.is_file():
+            raise ArchiveError(f"missing required archive file: {doc_rel}")
+        doc_bytes = doc_path.read_bytes()
+        if not doc_bytes:
+            raise ArchiveError(f"{doc_rel} is empty")
+        try:
+            doc_text = doc_bytes.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise ArchiveError(f"{doc_rel}: not valid UTF-8: {exc}") from exc
+        if "\r" in doc_text:
+            raise ArchiveError(f"{doc_rel}: must use LF line endings")
+        if not doc_text.endswith("\n"):
+            raise ArchiveError(f"{doc_rel}: missing trailing newline")
+        if FORBIDDEN_TEXT.search(doc_text):
+            raise ArchiveError(f"{doc_rel}: forbidden URL or machine path")
+        generated_docs[doc_rel] = doc_text
 
     # Every JSON file in the archive must be canonical and parseable.
     json_paths = sorted(
@@ -6215,6 +6843,12 @@ def check_archive(archive: Path) -> None:
             )
     if seen_manifest_paths != sorted(seen_manifest_paths):
         raise ArchiveError("source-manifest.json: files must be sorted by path")
+    if len(set(seen_manifest_paths)) != len(seen_manifest_paths):
+        raise ArchiveError("source-manifest.json: duplicate file path")
+    if set(seen_manifest_paths) != set(inv_files):
+        raise ArchiveError(
+            "source-manifest.json: files must list exactly the inventory files"
+        )
 
     # --- catalogues ---
     for doc, doc_key, name in (
@@ -6684,6 +7318,10 @@ def check_archive(archive: Path) -> None:
                 check_fixed_room_details(room_dict, room_where)
 
     # --- coverage ---
+    if set(coverage_doc) != {"worlds", "totals", "reportCounts", "audit"}:
+        raise ArchiveError(
+            "data/coverage.json: expected worlds, totals, reportCounts and audit"
+        )
     cov_worlds = require_dict(coverage_doc.get("worlds"), "data/coverage.json:worlds")
     if sorted(cov_worlds) != world_names:
         raise ArchiveError(
@@ -6694,10 +7332,12 @@ def check_archive(archive: Path) -> None:
     for slug in world_names:
         where = f"data/coverage.json:worlds[{slug!r}]"
         entry = require_dict(cov_worlds[slug], where)
-        completeness = require_str(entry.get("completeness"), f"{where}.completeness")
-        if completeness not in COMPLETENESS_VALUES:
+        if set(entry) != {"status", "counts", "reports"}:
+            raise ArchiveError(f"{where}: expected status, counts and reports")
+        status = require_str(entry.get("status"), f"{where}.status")
+        if status not in STATUS_VALUES:
             raise ArchiveError(
-                f"{where}.completeness: expected one of {', '.join(COMPLETENESS_VALUES)}"
+                f"{where}.status: expected one of {', '.join(STATUS_VALUES)}"
             )
         world_counts = require_dict(entry.get("counts"), f"{where}.counts")
         if set(world_counts) != set(COUNT_KEYS):
@@ -6707,20 +7347,56 @@ def check_archive(archive: Path) -> None:
         for key in COUNT_KEYS:
             value = require_nonneg_int(world_counts[key], f"{where}.counts.{key}")
             computed_totals[key] += value
+        world_reports = require_dict(entry.get("reports"), f"{where}.reports")
+        if set(world_reports) != set(REPORT_KEYS):
+            raise ArchiveError(
+                f"{where}.reports: expected keys {', '.join(REPORT_KEYS)}"
+            )
+        for key in REPORT_KEYS:
+            require_nonneg_int(world_reports[key], f"{where}.reports.{key}")
         encounter = require_dict(
             loaded[f"data/encounters/{slug}.json"], f"data/encounters/{slug}.json"
         )
         behavior = require_dict(
             loaded[f"data/behaviors/{slug}.json"], f"data/behaviors/{slug}.json"
         )
-        if world_counts["fixedRooms"] != len(encounter["fixedRooms"]):
+        if status != _world_status(encounter):
             raise ArchiveError(
-                f"{where}.counts.fixedRooms does not match encounter fixedRooms length"
+                f"{where}.status is {status!r}, expected {_world_status(encounter)!r} from the encounter record"
             )
-        if world_counts["behaviors"] != len(behavior["behaviors"]):
-            raise ArchiveError(
-                f"{where}.counts.behaviors does not match behavior list length"
-            )
+        fixed_rooms = encounter["fixedRooms"]
+        if not isinstance(fixed_rooms, list):
+            raise ArchiveError(f"data/encounters/{slug}.json: fixedRooms must be an array")
+        fixed_count = sum(
+            1
+            for room in fixed_rooms
+            if isinstance(room, dict) and room.get("layoutKind") == "fixed"
+        )
+        procedural_count = sum(
+            1
+            for room in fixed_rooms
+            if isinstance(room, dict) and room.get("layoutKind") == "procedural"
+        )
+        behavior_list = behavior["behaviors"]
+        if not isinstance(behavior_list, list):
+            raise ArchiveError(f"data/behaviors/{slug}.json: behaviors must be an array")
+        attack_count = sum(
+            len(record.get("attacks", []))
+            for record in behavior_list
+            if isinstance(record, dict) and isinstance(record.get("attacks"), list)
+        )
+        expected_counts = {
+            "fixedRooms": fixed_count,
+            "proceduralRooms": procedural_count,
+            "rooms": len(fixed_rooms),
+            "behaviors": len(behavior_list),
+            "attacks": attack_count,
+        }
+        for key, expected_value in expected_counts.items():
+            if world_counts[key] != expected_value:
+                raise ArchiveError(
+                    f"{where}.counts.{key} is {world_counts[key]}, expected {expected_value}"
+                )
     if set(totals) != set(COUNT_KEYS):
         raise ArchiveError(
             "data/coverage.json: totals must contain exactly the count keys"
@@ -6759,6 +7435,200 @@ def check_archive(archive: Path) -> None:
         gap_keys.append((entry_dict["kind"], entry_dict["description"]))
     if gap_keys != sorted(set(gap_keys)):
         raise ArchiveError("transposition-gaps.json: gaps must be sorted unique entries")
+
+    # --- coverage reports, source audit and generated markdown ---
+    encounter_docs: dict[str, dict[str, object]] = {}
+    behavior_docs: dict[str, dict[str, object]] = {}
+    for slug in world_names:
+        encounter_docs[slug] = require_dict(
+            loaded[f"data/encounters/{slug}.json"], f"data/encounters/{slug}.json"
+        )
+        behavior_docs[slug] = require_dict(
+            loaded[f"data/behaviors/{slug}.json"], f"data/behaviors/{slug}.json"
+        )
+    expected_world_reports = _world_report_counts(
+        world_names,
+        encounter_docs,
+        behavior_docs,
+        conflicts,
+        gaps,
+        unparsed_ids,
+    )
+    for slug in world_names:
+        entry = require_dict(cov_worlds[slug], f"data/coverage.json:worlds[{slug!r}]")
+        if entry["reports"] != expected_world_reports[slug]:
+            raise ArchiveError(
+                f"data/coverage.json:worlds[{slug!r}].reports does not match archive reports"
+            )
+    expected_report_counts = {
+        "conflicts": {
+            "total": len(conflicts),
+            "global": sum(1 for entry in conflicts if entry.get("world") is None),
+            "worldScoped": sum(
+                1 for entry in conflicts if entry.get("world") is not None
+            ),
+            "byKind": _count_by_kind(conflicts),
+        },
+        "gaps": {
+            "total": len(gaps),
+            "byKind": _count_by_kind(gaps),
+        },
+        "unparsed": {
+            "total": len(unparsed_records),
+            "byKind": _count_by_kind(unparsed_records),
+        },
+    }
+    if coverage_doc["reportCounts"] != expected_report_counts:
+        raise ArchiveError(
+            "data/coverage.json: reportCounts does not match the conflict, gap and unparsed reports"
+        )
+
+    audit_doc = require_dict(coverage_doc.get("audit"), "data/coverage.json:audit")
+    audit_keys = {
+        "inventoryFileCount",
+        "manifestFileCount",
+        "representedFileCount",
+        "unrepresentedFileCount",
+        "categories",
+        "combatRelevant",
+        "unrepresented",
+    }
+    if set(audit_doc) != audit_keys:
+        raise ArchiveError(
+            "data/coverage.json:audit must contain source audit counts and entries"
+        )
+    reference_docs = {
+        rel: loaded[rel]
+        for rel in sorted(loaded)
+        if rel not in ("inventory.json", "source-manifest.json", "data/coverage.json")
+    }
+    raw_refs: set[str] = set()
+    for rel in sorted(reference_docs):
+        _collect_source_refs(reference_docs[rel], raw_refs)
+    unknown_refs = sorted(raw_refs - set(inv_files))
+    if unknown_refs:
+        raise ArchiveError(
+            f"generated archive references path not in inventory: {unknown_refs[0]}"
+        )
+    unrepresented_paths = sorted(set(inv_files) - raw_refs)
+    expected_categories: dict[str, dict[str, int]] = {}
+    for category in sorted(ALLOWED_CATEGORIES):
+        paths = [
+            rel for rel, meta in inv_files.items()
+            if isinstance(meta, dict) and meta.get("category") == category
+        ]
+        represented_count = sum(1 for rel in paths if rel in raw_refs)
+        expected_categories[category] = {
+            "total": len(paths),
+            "represented": represented_count,
+            "unrepresented": len(paths) - represented_count,
+        }
+    if require_nonneg_int(
+        audit_doc["inventoryFileCount"], "data/coverage.json:audit.inventoryFileCount"
+    ) != len(inv_files):
+        raise ArchiveError("data/coverage.json:audit.inventoryFileCount mismatch")
+    if require_nonneg_int(
+        audit_doc["manifestFileCount"], "data/coverage.json:audit.manifestFileCount"
+    ) != len(manifest_files):
+        raise ArchiveError("data/coverage.json:audit.manifestFileCount mismatch")
+    if require_nonneg_int(
+        audit_doc["representedFileCount"], "data/coverage.json:audit.representedFileCount"
+    ) != len(raw_refs):
+        raise ArchiveError("data/coverage.json:audit.representedFileCount mismatch")
+    if require_nonneg_int(
+        audit_doc["unrepresentedFileCount"], "data/coverage.json:audit.unrepresentedFileCount"
+    ) != len(unrepresented_paths):
+        raise ArchiveError("data/coverage.json:audit.unrepresentedFileCount mismatch")
+    audit_categories = require_dict(
+        audit_doc["categories"], "data/coverage.json:audit.categories"
+    )
+    if set(audit_categories) != set(ALLOWED_CATEGORIES):
+        raise ArchiveError(
+            "data/coverage.json:audit.categories must list every allowed category"
+        )
+    for category in sorted(ALLOWED_CATEGORIES):
+        category_entry = require_dict(
+            audit_categories[category],
+            f"data/coverage.json:audit.categories[{category!r}]",
+        )
+        if set(category_entry) != {"total", "represented", "unrepresented"}:
+            raise ArchiveError(
+                f"data/coverage.json:audit.categories[{category!r}] expects total, represented and unrepresented"
+            )
+        for key in ("total", "represented", "unrepresented"):
+            require_nonneg_int(
+                category_entry[key],
+                f"data/coverage.json:audit.categories[{category!r}].{key}",
+            )
+        if category_entry != expected_categories[category]:
+            raise ArchiveError(
+                f"data/coverage.json:audit.categories[{category!r}] does not match archive references"
+            )
+    combat_audit = require_dict(
+        audit_doc["combatRelevant"], "data/coverage.json:audit.combatRelevant"
+    )
+    if set(combat_audit) != {"total", "represented", "unrepresented"}:
+        raise ArchiveError(
+            "data/coverage.json:audit.combatRelevant expects total, represented and unrepresented"
+        )
+    expected_combat = {
+        "total": sum(expected_categories[cat]["total"] for cat in COMBAT_SOURCE_CATEGORIES),
+        "represented": sum(
+            expected_categories[cat]["represented"] for cat in COMBAT_SOURCE_CATEGORIES
+        ),
+        "unrepresented": sum(
+            expected_categories[cat]["unrepresented"] for cat in COMBAT_SOURCE_CATEGORIES
+        ),
+    }
+    for key in ("total", "represented", "unrepresented"):
+        require_nonneg_int(
+            combat_audit[key], f"data/coverage.json:audit.combatRelevant.{key}"
+        )
+    if combat_audit != expected_combat:
+        raise ArchiveError(
+            "data/coverage.json:audit.combatRelevant does not match category counts"
+        )
+    audit_entries = require_list(
+        audit_doc["unrepresented"], "data/coverage.json:audit.unrepresented"
+    )
+    audit_paths: list[str] = []
+    for index, entry in enumerate(audit_entries):
+        where = f"data/coverage.json:audit.unrepresented[{index}]"
+        entry_dict = require_dict(entry, where)
+        if set(entry_dict) != {"category", "path", "reason"}:
+            raise ArchiveError(f"{where}: expected category, path and reason")
+        path = require_relative_path(entry_dict["path"], f"{where}.path")
+        category = require_str(entry_dict["category"], f"{where}.category")
+        reason = require_str(entry_dict["reason"], f"{where}.reason")
+        if not REASON.match(reason):
+            raise ArchiveError(f"{where}.reason: must be a kebab-case reason code")
+        if path not in inv_files:
+            raise ArchiveError(f"{where}.path: not listed in inventory.json")
+        if cat_meta := inv_files[path].get("category"):
+            if category != cat_meta:
+                raise ArchiveError(f"{where}.category disagrees with inventory.json")
+        if category not in ALLOWED_CATEGORIES:
+            raise ArchiveError(f"{where}.category: unknown category {category!r}")
+        if (
+            category not in COMBAT_SOURCE_CATEGORIES
+            and reason != inv_files[path].get("reason")
+        ):
+            raise ArchiveError(f"{where}.reason disagrees with inventory.json")
+        audit_paths.append(path)
+    if audit_paths != sorted(audit_paths) or len(set(audit_paths)) != len(audit_paths):
+        raise ArchiveError(
+            "data/coverage.json:audit.unrepresented must be sorted unique paths"
+        )
+    if audit_paths != unrepresented_paths:
+        raise ArchiveError(
+            "data/coverage.json:audit.unrepresented must list every unrepresented inventory file"
+        )
+    if generated_docs["CONFLICTS.md"] != render_conflicts_md(conflicts):
+        raise ArchiveError("CONFLICTS.md: does not match conflicts.json")
+    if generated_docs["INDEX.md"] != render_index_md(coverage_doc):
+        raise ArchiveError("INDEX.md: does not match generated archive summary")
+    if generated_docs["HANDOFF.md"] != render_handoff_md(coverage_doc):
+        raise ArchiveError("HANDOFF.md: does not match generated archive summary")
 
     # --- cross references across every generated JSON document ---
     allowed_missing_objects = set(unresolved_objects) | {
