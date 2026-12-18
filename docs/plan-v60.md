@@ -152,9 +152,10 @@ The unused block of DC-V60-4: fire rate, damage and health 0.75 on easy, 1 on no
 | Element | Design |
 | ------- | ------ |
 | Palette | soot `#17120F`, iron `#4A4540`, copper `#B4633A`, heat `#F0A04B`, pale heat `#FFE2B0`. A colour that fails the reserved-colour test is moved one step until it passes, and the change is recorded. |
-| Floor | Faint iron plates, with three round sockets under the furnace positions. Outside the arena: a few large, slowly turning gear outlines with blunt teeth. Still under reduced motion. |
+| Floor | The shared arena floor. Outside the arena: faint iron plates and four large, slowly drifting gear outlines with blunt teeth. Still under reduced motion. The first draft put three sockets under the furnaces and turned the gears; the arena floor is opaque and hides anything drawn under it, and the backdrop has no rotating animation, so neither was kept. |
 | Crucible (`crucible` look) | A copper ring round a heat-coloured disc, all inside the hull. |
-| Furnace (`furnace` look) | An iron disc with a heat-coloured core. |
+| Furnace (`furnace` look) | An iron disc with a grate of three heat-coloured slots, because one bright centre reads as an eye. |
+| Nudged colours | Copper `0xb4633b`, iron `0x4a4541`, soot `0x16120e` on bodies and `0x17120e` in the backdrop, each one step off a shot colour. Heat is `0xf0c04c` on bodies, because the sheet's tone blended over the floor is counted as an enemy colour. |
 | Home card | Accent `#E58B4A`. Emblem: one ring with three filled dots round it. |
 
 Projectile appearances (`pixelsPerTile` 9, `source: "trainer-authored, plan V60"`): `foundry-cog` copper with a pale centre, `foundry-rivet` iron with a heat edge, `foundry-ember` heat with a pale centre, and `foundry-slag` as a bomb frame in copper. The implementer draws symmetrical rows that match each body's size.

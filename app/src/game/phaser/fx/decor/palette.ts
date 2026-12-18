@@ -25,6 +25,12 @@ export const decorColours = {
   // Plan V59 Orrery: brass #B08D4A and pale gold #F3DFA2, each nudged one step off the shot colours they equal.
   brass: 0xb08d4b,
   paleGold: 0xf3dfa3,
+  // Plan V60 Foundry: copper #B4633A, iron #4A4540 and soot #17120F, each nudged one step off the shot colours they equal.
+  // Heat #F0A04B is moved to #F0C04C: any heat tint over the floor, with red above 200 and green below 160, is counted as an enemy.
+  copper: 0xb4633b,
+  heat: 0xf0c04c,
+  iron: 0x4a4541,
+  soot: 0x16120e,
   // DC-V59-24: the survive zone's disk, edge, particles and player glow.
   zoneGreen: 0x6fd08c,
   // A lighter tint of the zone green, so the icons and the player's glow stand out on the disk.

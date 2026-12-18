@@ -30,6 +30,11 @@ it("dresses the Sun, the Wanderer and the Lamp with their own looks", () => {
   expect(lookOf("orrery-star").kind).toBe("none");
 });
 
+it("dresses the Crucible and the Furnace with their own looks, not the shadow-only fallback", () => {
+  expect(lookOf("foundry-crucible").kind).toBe("crucible");
+  expect(lookOf("foundry-furnace").kind).toBe("furnace");
+});
+
 it("draws only the generic Umi boss; controller and lantern anchor are hidden", () => {
   expect(lookOf("umi-boss").kind).toBe("generic");
   expect(lookOf("umi-lantern").kind).toBe("none");

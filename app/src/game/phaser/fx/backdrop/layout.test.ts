@@ -14,7 +14,7 @@ const shapes: ArenaShape[] = [
   { kind: "octagon", centerTiles: c, flatHalfWidthTiles: 12, cornerSumTiles: 18 },
   { kind: "rectangle", centerTiles: c, halfWidthTiles: 12, halfHeightTiles: 14 },
 ];
-const ids = ["killer-bee-queen", "crystal-worm-child-head", "loom-core", "miasma-cube", "patience-king", "celestial-prism", "orrery-core", "leucoryx-cylinder"];
+const ids = ["killer-bee-queen", "crystal-worm-child-head", "loom-core", "miasma-cube", "patience-king", "celestial-prism", "orrery-core", "leucoryx-cylinder", "foundry-crucible"];
 
 describe("backdrop layout", () => {
   it("seeds deterministically", () => {
@@ -23,7 +23,7 @@ describe("backdrop layout", () => {
     expect([a(), a(), a()]).toEqual([b(), b(), b()]);
   });
   it("maps ids to themes with a neutral default", () => {
-    expect(ids.map(themeFor)).toEqual(["hive", "crystal", "loom", "miasma", "patience", "celestial", "orrery", "celestial"]);
+    expect(ids.map(themeFor)).toEqual(["hive", "crystal", "loom", "miasma", "patience", "celestial", "orrery", "celestial", "foundry"]);
     expect(themeFor("nope")).toBe("patience");
   });
   it("uses no reserved colour", () => {
@@ -90,6 +90,23 @@ describe("backdrop layout", () => {
       expect(scenery.animated.length).toBe(2);
       for (const prim of scenery.animated) {
         expect(prim.anim?.kind).toBe("drift");
+        expect(distanceOutsideArena(arena, prim.pts[0]!, prim.pts[1]!)).toBeGreaterThan(3);
+      }
+    });
+  });
+  describe("foundry scenery", () => {
+    const arena: ArenaShape = { kind: "octagon", centerTiles: { x: 0, y: 0 }, flatHalfWidthTiles: 12.5, cornerSumTiles: 17 };
+    const scenery = buildScenery(arena, "foundry-crucible");
+
+    it("is deterministic for the seed", () => {
+      expect(buildScenery(arena, "foundry-crucible")).toEqual(scenery);
+    });
+    it("draws only gear outlines in motion, far outside the floor, drifting slowly", () => {
+      expect(scenery.animated.length).toBeGreaterThanOrEqual(6);
+      for (const prim of scenery.animated) {
+        expect(prim.anim?.kind).toBe("drift");
+        expect(prim.anim!.periodSeconds).toBeGreaterThanOrEqual(60);
+        expect(prim.anim!.amountTiles).toBeLessThanOrEqual(1);
         expect(distanceOutsideArena(arena, prim.pts[0]!, prim.pts[1]!)).toBeGreaterThan(3);
       }
     });

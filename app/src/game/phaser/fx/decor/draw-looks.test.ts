@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import { type DecorContext, drawingOf } from "./draw-looks";
 import type { LookKind } from "./looks";
+import { decorColours as c } from "./palette";
 import type { Pen } from "./pen";
 import { drawCarapace } from "./player-look";
 
@@ -23,7 +24,7 @@ function recordingPen() {
 }
 
 const KINDS: Exclude<LookKind, "none">[] = [
-  "queen", "bee", "nest", "crystal", "portal", "cube", "king", "shade", "loom", "turret", "generic", "sun", "planet", "lamp",
+  "queen", "bee", "nest", "crystal", "portal", "cube", "king", "shade", "loom", "turret", "generic", "sun", "planet", "lamp", "crucible", "furnace",
 ];
 const context = (t: number): DecorContext => ({ t, lookX: 0.6, lookY: -0.8, accent: 0x123456, seed: 3 });
 
@@ -67,6 +68,40 @@ it("the Sun's arcs turn clockwise", () => {
   };
   // Screen y points down, so a clockwise turn increases the angle.
   expect(first(1)).toBeGreaterThan(first(0));
+});
+
+// Plan V60 "Look": no faces. A disc with a ring and a bright centre reads as an eye, so the Crucible's
+// disc is cut by radial vents with nothing at its centre, and the Furnace glows through a grate.
+it("the Crucible is a copper ring round a heat disc cut by six vents, with no circle at its centre", () => {
+  const circles: number[][] = [];
+  const lines: number[][] = [];
+  const pen = { circle: (...p: number[]) => (circles.push(p), pen), line: (...p: number[]) => (lines.push(p), pen) };
+  drawingOf("crucible").over(pen as unknown as Pen, context(1));
+  expect(circles.map((p) => p[3])).toEqual([context(1).accent, c.heat]);
+  expect(lines).toHaveLength(6);
+  for (const [fromU, fromV] of lines) expect(Math.hypot(fromU!, fromV!)).toBeGreaterThan(0.1);
+  for (const [u, v] of circles) expect([u, v]).toEqual([0, 0]);
+});
+
+it("the Furnace is an iron disc with a grate of three heat slots and no second circle at its centre", () => {
+  const circles: number[][] = [];
+  const quads: number[][] = [];
+  const pen = { circle: (...p: number[]) => (circles.push(p), pen), quad: (...p: number[]) => (quads.push(p), pen) };
+  drawingOf("furnace").over(pen as unknown as Pen, context(1));
+  expect(quads.map((p) => p[8])).toEqual([c.heat, c.heat, c.heat]);
+  for (let i = 1; i < quads.length; i++) expect(quads[i]![0]!).toBeGreaterThan(quads[i - 1]![2]!);
+  expect(circles.filter((p) => p[0] === 0 && p[1] === 0)).toHaveLength(1);
+});
+
+it("the Crucible and the Furnace stand still, whatever the time", () => {
+  for (const kind of ["crucible", "furnace"] as const) {
+    const shapes = (t: number) => {
+      const { pen, seen } = recordingPen();
+      drawingOf(kind).over(pen, context(t));
+      return seen.coordinates;
+    };
+    expect(shapes(0)).toEqual(shapes(7.3));
+  }
 });
 
 it("an unknown archetype gets no markings over its body", () => {
