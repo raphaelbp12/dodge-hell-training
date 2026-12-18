@@ -385,6 +385,12 @@ export type PhaseSpec = Readonly<{
    * together with `exitAfterSeconds`.
    */
   exitAfterClockSeconds?: number;
+  /**
+   * DC-V60-2: the phase also ends on the step the last enemy of its own `spawns` is destroyed, ignoring
+   * the minimum dwell time. Needs `exitAfterSeconds` as its fallback, health on every spawned archetype,
+   * and a following phase.
+   */
+  exitWhenSpawnsDestroyed?: true;
   telegraphSeconds: number;
   invulnerableOnEnterSeconds: number;
   telegraphColor: TelegraphColorName;

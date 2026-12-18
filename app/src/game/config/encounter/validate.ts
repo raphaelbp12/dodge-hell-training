@@ -382,6 +382,16 @@ function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
     for (const subPhase of phase.subPhases)
       validateSubPhaseSpec(config, subPhase);
   }
+  if (phase.exitWhenSpawnsDestroyed !== undefined) {
+    if (phase.exitWhenSpawnsDestroyed !== true)
+      throw new RangeError("exitWhenSpawnsDestroyed must be true when present");
+    if (phase.exitAfterSeconds === null)
+      throw new RangeError("exitWhenSpawnsDestroyed needs exitAfterSeconds as its time limit");
+    if (phase.spawns === null || phase.spawns.length === 0)
+      throw new RangeError("exitWhenSpawnsDestroyed needs phase-level spawns");
+    if (phase.spawns.some((spawn) => config.archetypes[spawn.archetypeId]?.health === undefined))
+      throw new RangeError("exitWhenSpawnsDestroyed needs every spawned archetype to have health");
+  }
   validateSpawnSpecs(config, phase.spawns);
 }
 
@@ -421,6 +431,8 @@ function validatePhases(
     previousPhase = phase;
     validatePhaseSpec(config, phase);
   }
+  if (phases[phases.length - 1].exitWhenSpawnsDestroyed !== undefined)
+    throw new RangeError("exitWhenSpawnsDestroyed must be absent on the last phase");
 }
 
 function validateArchetype(

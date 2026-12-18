@@ -320,6 +320,8 @@ export type AuthoredPhase = Readonly<{
   exitAfterSeconds: number | null;
   /** DC-V59-26: seconds of the survive clock, counted from the phase's entry. Never with `exitAfterSeconds`. */
   exitAfterClockSeconds?: number;
+  /** DC-V60-2: the phase also ends when every enemy of its own `spawns` is destroyed. Needs `exitAfterSeconds`. */
+  exitWhenSpawnsDestroyed?: true;
   telegraphSeconds: number;
   invulnerableOnEnterSeconds: number;
   telegraphColor: TelegraphColorName;
@@ -355,12 +357,21 @@ function validatePhase(
       : positiveNumber(phase.exitAfterSeconds, `${path}.exitAfterSeconds`);
   if (exitAfterSeconds !== null && phase.exitAfterClockSeconds !== undefined)
     reject(`${path}.exitAfterClockSeconds`, "must be absent on a phase with exitAfterSeconds");
+  if (phase.exitWhenSpawnsDestroyed !== undefined) {
+    if (phase.exitWhenSpawnsDestroyed !== true)
+      reject(`${path}.exitWhenSpawnsDestroyed`, "must be true when present");
+    if (exitAfterSeconds === null)
+      reject(`${path}.exitWhenSpawnsDestroyed`, "needs exitAfterSeconds as its time limit");
+    if (phase.spawns === undefined || phase.spawns === null)
+      reject(`${path}.exitWhenSpawnsDestroyed`, "needs phase-level spawns");
+  }
   const seenAttackIds = new Set<string>();
   return Object.freeze({
     id: text(phase.id, `${path}.id`),
     enterAtHpFraction,
     exitAfterSeconds,
     ...optionalField(phase, "exitAfterClockSeconds", path, positiveNumber),
+    ...(phase.exitWhenSpawnsDestroyed === undefined ? {} : { exitWhenSpawnsDestroyed: true as const }),
     ...validateTelegraphTimes(phase, path),
     telegraphColor: validateTelegraphColor(
       phase.telegraphColor,
@@ -428,6 +439,8 @@ function validatePhases(
         "must be strictly less than the previous phase's, unless the previous phase exits by duration",
       );
   }
+  if (phases[phases.length - 1].exitWhenSpawnsDestroyed)
+    reject(`${path}[${phases.length - 1}].exitWhenSpawnsDestroyed`, "must be absent on the last phase");
   return phases;
 }
 
@@ -542,6 +555,11 @@ export function validateArchetypes(
           reject(
             `enemies.archetypes.${id}.phases[${phaseIndex}].spawns`,
             "startPhaseIndex must be within the spawned archetype's phase count",
+          );
+        if (phase.exitWhenSpawnsDestroyed && spawned.health === undefined)
+          reject(
+            `enemies.archetypes.${id}.phases[${phaseIndex}].exitWhenSpawnsDestroyed`,
+            "needs every spawned archetype to have health, or the phase could never end early",
           );
       }
     }

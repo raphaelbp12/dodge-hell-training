@@ -30,3 +30,11 @@ Dead minions leave `state.enemies` in `applyWeaponDamage`, which runs before the
 Run that file, `clock-phase.test.ts`, `drill-entry-spawns.test.ts`, the validation suites and `npx tsc -b`.
 
 **Acceptance:** the field works as DC-V60-7 to DC-V60-9 describe, both validators reject every misuse, and no existing encounter's rules version or fingerprint changes.
+
+**Execution and verification**
+
+Added `exitWhenSpawnsDestroyed?: true` to `AuthoredPhase` and `PhaseSpec`, validated in `validate/monster.ts` and `encounter/validate.ts`, carried by `phaseSpecFromAuthored`, and read in `tryAdvancePhase`. Rejected, in both validators, with a message naming the field: a value other than `true`, a null `exitAfterSeconds`, absent or empty phase-level `spawns`, a spawned archetype without `health`, and the last phase. `tryAdvancePhase` ends the phase when no enemy owned by the boss has an archetype listed in the phase's own `spawns`; it ignores the dwell time and adds no state.
+
+Tests added in `app/src/game/simulation/spawns-destroyed-phase.test.ts` (19). Seen failing first: the early-exit, other-owner, other-archetype and both drill tests, and every validation test. Passed before the code and kept as guards: "ends at exitAfterSeconds with a spawn alive" and "without the field nothing changes". A kill is simulated by removing the minion from `state.enemies`, which is what `applyWeaponDamage` does.
+
+Checks: `spawns-destroyed-phase.test.ts`, `clock-phase.test.ts`, `drill-entry-spawns.test.ts` and `src/game/config`: 69 files, 1349 tests pass. `npx tsc -b`: no errors. Not run: `npm run verify`, mutation, browser and benchmark. No gameplay data, rules version or fingerprint changed.
