@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/ice-citadel.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "ice-citadel",
+  "worldClass": null
+}

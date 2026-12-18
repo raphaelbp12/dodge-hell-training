@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/cnidarian-reef.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "cnidarian-reef",
+  "worldClass": null
+}

@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/beachzone.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "beachzone",
+  "worldClass": null
+}

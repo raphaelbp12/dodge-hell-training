@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/infested-oryx.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "infested-oryx",
+  "worldClass": null
+}

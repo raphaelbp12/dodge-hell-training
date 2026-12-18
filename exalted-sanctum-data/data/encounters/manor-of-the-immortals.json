@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/manor-of-the-immortals.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "manor-of-the-immortals",
+  "worldClass": null
+}

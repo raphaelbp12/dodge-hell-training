@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/oryxmania.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "oryxmania",
+  "worldClass": null
+}

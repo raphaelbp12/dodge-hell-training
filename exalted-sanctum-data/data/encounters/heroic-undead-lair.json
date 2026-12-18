@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/heroic-undead-lair.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "heroic-undead-lair",
+  "worldClass": null
+}

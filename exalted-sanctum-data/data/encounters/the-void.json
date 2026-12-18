@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/the-void.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "the-void",
+  "worldClass": null
+}

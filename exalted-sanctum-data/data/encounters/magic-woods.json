@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/magic-woods.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "magic-woods",
+  "worldClass": null
+}

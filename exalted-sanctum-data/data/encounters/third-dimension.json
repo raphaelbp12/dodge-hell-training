@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/third-dimension.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "third-dimension",
+  "worldClass": null
+}

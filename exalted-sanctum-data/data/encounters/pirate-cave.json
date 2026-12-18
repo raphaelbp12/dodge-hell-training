@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/pirate-cave.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "pirate-cave",
+  "worldClass": null
+}

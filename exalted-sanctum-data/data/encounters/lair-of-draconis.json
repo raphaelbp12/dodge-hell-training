@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/lair-of-draconis.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "lair-of-draconis",
+  "worldClass": null
+}

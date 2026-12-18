@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/fungal-cavern.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "fungal-cavern",
+  "worldClass": null
+}

@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/oryxs-castle-chamber-and-wine-cellar.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "oryxs-castle-chamber-and-wine-cellar",
+  "worldClass": null
+}

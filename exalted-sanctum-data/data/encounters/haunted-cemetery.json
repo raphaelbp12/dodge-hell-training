@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/haunted-cemetery.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "haunted-cemetery",
+  "worldClass": null
+}

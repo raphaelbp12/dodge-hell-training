@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/the-shatters.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "the-shatters",
+  "worldClass": null
+}

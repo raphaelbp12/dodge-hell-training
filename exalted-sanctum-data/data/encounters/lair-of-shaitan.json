@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/lair-of-shaitan.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "lair-of-shaitan",
+  "worldClass": null
+}

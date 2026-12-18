@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/ocean-trench.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "ocean-trench",
+  "worldClass": null
+}

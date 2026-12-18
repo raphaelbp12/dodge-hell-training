@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/marble-colossus.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "marble-colossus",
+  "worldClass": null
+}

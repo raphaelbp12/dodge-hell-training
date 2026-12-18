@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/puppet-masters-encore.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "puppet-masters-encore",
+  "worldClass": null
+}

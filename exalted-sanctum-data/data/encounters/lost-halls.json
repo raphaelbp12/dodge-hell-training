@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/lost-halls.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "lost-halls",
+  "worldClass": null
+}

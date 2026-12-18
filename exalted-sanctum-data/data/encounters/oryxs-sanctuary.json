@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/oryxs-sanctuary.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "oryxs-sanctuary",
+  "worldClass": null
+}

@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/snake-pit.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "snake-pit",
+  "worldClass": null
+}

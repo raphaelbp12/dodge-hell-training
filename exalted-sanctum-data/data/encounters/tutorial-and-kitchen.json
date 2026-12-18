@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/tutorial-and-kitchen.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "tutorial-and-kitchen",
+  "worldClass": null
+}

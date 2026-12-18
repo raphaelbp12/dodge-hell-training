@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/cursed-library.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "cursed-library",
+  "worldClass": null
+}

@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/tomb-of-the-ancients.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "tomb-of-the-ancients",
+  "worldClass": null
+}

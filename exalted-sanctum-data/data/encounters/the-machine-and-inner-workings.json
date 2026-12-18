@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/the-machine-and-inner-workings.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "the-machine-and-inner-workings",
+  "worldClass": null
+}

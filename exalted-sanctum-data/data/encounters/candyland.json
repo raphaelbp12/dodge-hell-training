@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/candyland.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "candyland",
+  "worldClass": null
+}

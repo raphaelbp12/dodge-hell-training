@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/forest-maze.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "forest-maze",
+  "worldClass": null
+}

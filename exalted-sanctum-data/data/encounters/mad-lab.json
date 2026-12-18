@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/mad-lab.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "mad-lab",
+  "worldClass": null
+}

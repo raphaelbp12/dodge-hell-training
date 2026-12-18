@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/legacy-heroic-dungeons.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "legacy-heroic-dungeons",
+  "worldClass": null
+}

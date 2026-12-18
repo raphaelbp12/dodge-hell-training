@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/secluded-thicket-and-xolotl.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "secluded-thicket-and-xolotl",
+  "worldClass": null
+}

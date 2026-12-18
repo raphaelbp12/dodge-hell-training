@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/abyss-of-demons.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "abyss-of-demons",
+  "worldClass": null
+}

@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/ancient-ruins.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "ancient-ruins",
+  "worldClass": null
+}

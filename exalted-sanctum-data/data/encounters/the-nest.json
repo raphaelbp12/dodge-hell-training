@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/the-nest.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "the-nest",
+  "worldClass": null
+}

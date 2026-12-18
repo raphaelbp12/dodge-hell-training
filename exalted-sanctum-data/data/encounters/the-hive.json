@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/the-hive.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "the-hive",
+  "worldClass": null
+}

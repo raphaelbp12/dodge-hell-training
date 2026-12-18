@@ -33,3 +33,33 @@ The script must fail clearly on malformed JSON, missing referenced ids, unsorted
 **Focused checks:** run `normalize.py --extract <extract>` into a temp directory, then run `--check` on both temp and committed scaffold; compare hashes of two runs (byte-identical); malformed fixture cases produce nonzero exit with a readable error.
 
 **Acceptance:** the normalizer/checker contract is executable, documented and deterministic; `app/` remains untouched.
+
+## Execution Record
+
+Date: 2026-12-18. Implemented steps 173.1 and 173.2 only; status left pending.
+
+### Changed files
+
+- Added `exalted-sanctum-data/scripts/normalize.py` (Python 3 stdlib only; `--extract PATH [--out DIR]` and `--check [DIR]`).
+- Added `exalted-sanctum-data/README.md`, `PROVENANCE.md`, `LICENSE` and `NOTICE.txt` (license and notice copied verbatim; SHA-256 checked).
+- Added generated archive files: `source-manifest.json`, `inventory.json`, `conflicts.json`, `CONFLICTS.md`, `transposition-gaps.json`, `data/objects.json`, `data/projectiles.json`, `data/textures.json`, `data/archetypes.json`, `data/coverage.json`, and 55 `data/behaviors/<world>.json` plus 55 `data/encounters/<world>.json` scaffold files.
+- Updated only this execution record; no file under `app/` changed and no test files were added.
+
+### Checks run
+
+- `python exalted-sanctum-data/scripts/normalize.py --check` passed on the committed archive.
+- `--extract <snapshot> --out <temp>` ran twice into two temp dirs; both `--check` runs passed and all 120 generated files had identical SHA-256 hashes (and matched committed generated files).
+- All 119 archive JSON files parsed; `inventory.json` classifies all 979 files under `extract/` with 55 world slugs and category counts summing to 979; `source-manifest.json` verifies the extract `MANIFEST.sha256`.
+- Malformed fixtures rejected with nonzero exit and readable errors: truncated JSON, duplicate key, unsorted/non-canonical JSON, missing referenced object id, missing texture reference, missing required file, CRLF line endings, absolute machine path.
+- `LICENSE` (34,520 bytes) and `NOTICE.txt` (1,168 bytes) match the snapshot hashes; no binary files under `exalted-sanctum-data/`; `git diff -- app/` empty.
+
+### Choices made
+
+- Inventory scope is the snapshot's sanitized `extract/` subtree (979 files); snapshot tooling (`assets-tool/`, `tools/`, `.claude/` skills, top-level docs) is outside the archive input and not inventoried.
+- World set is the 55 sorted slugs from `extract/dungeons/*.md` excluding `INDEX.md` and `_framework-*.md`; scaffold per-world files have empty arrays and `null` for unknown `worldClass`/`combatRelevant`.
+- `--check` validates generated archive files (`README.md`/`PROVENANCE.md`/`LICENSE`/`NOTICE.txt` are reviewed separately), so a temp `--out` build passes `--check` without needing hand-authored docs.
+- Added `--out` to support deterministic temp rebuild checks; default output remains the archive root.
+
+### Findings
+
+- No blockers. `npm run verify` was not run because only non-app archive/docs files changed; per plan V62 review gate this is expected.

@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/hidden-interregnum.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "hidden-interregnum",
+  "worldClass": null
+}

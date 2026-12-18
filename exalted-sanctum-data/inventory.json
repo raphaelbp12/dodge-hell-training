@@ -1,0 +1,3991 @@
+{
+  "counts": {
+    "combat-script": 361,
+    "combat-xml": 155,
+    "excluded-prose": 65,
+    "fixed-room-data": 58,
+    "meta": 8,
+    "presentation-only": 73,
+    "world-flow": 259
+  },
+  "files": {
+    "extract/MANIFEST.sha256": {
+      "category": "meta",
+      "reason": "manifest-checksums"
+    },
+    "extract/NOTICE.txt": {
+      "category": "meta",
+      "reason": "extract-notice"
+    },
+    "extract/README.txt": {
+      "category": "meta",
+      "reason": "extract-documentation"
+    },
+    "extract/SANITIZER_REPORT.json": {
+      "category": "meta",
+      "reason": "sanitizer-report"
+    },
+    "extract/data/exalt-templates/data/exalt_abyss_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_abyss_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_ancient_ruins_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_ancient_ruins_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_behaviour_gaps_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_boss_gods_shots.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-shot-template"
+    },
+    "extract/data/exalt-templates/data/exalt_boss_marks.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_candyland_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_cave_treasures_extra_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_cave_treasures_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_cave_treasures_tiles_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_cave_treasures_tiles_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_chest_contents.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "dungeon-flow-template"
+    },
+    "extract/data/exalt-templates/data/exalt_cnidarian_reef_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_cnidarian_reef_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_crawling_depths_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_crawling_depths_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_creeps.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_crystal_cave_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_cultist_hideout_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_cultist_hideout_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_cursed_library_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_cursed_library_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_davy_jones_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_deadwater_docks_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_deadwater_docks_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_deadwater_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_deadwater_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_dungeon_credits.xml.tpl.json": {
+      "category": "excluded-prose",
+      "reason": "localized-text-template"
+    },
+    "extract/data/exalt-templates/data/exalt_dungeon_mod_effects.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "dungeon-flow-template"
+    },
+    "extract/data/exalt-templates/data/exalt_dungeon_mod_rolls.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "dungeon-flow-template"
+    },
+    "extract/data/exalt-templates/data/exalt_dungeon_modifier_text.xml.tpl.json": {
+      "category": "excluded-prose",
+      "reason": "localized-text-template"
+    },
+    "extract/data/exalt-templates/data/exalt_dungeon_modifiers.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "dungeon-flow-template"
+    },
+    "extract/data/exalt-templates/data/exalt_dungeon_portals.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "dungeon-flow-template"
+    },
+    "extract/data/exalt-templates/data/exalt_dungeon_shots.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-shot-template"
+    },
+    "extract/data/exalt-templates/data/exalt_encounters_b10.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-encounter-template"
+    },
+    "extract/data/exalt-templates/data/exalt_encounters_b24.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-encounter-template"
+    },
+    "extract/data/exalt-templates/data/exalt_encounters_heroes.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-encounter-template"
+    },
+    "extract/data/exalt-templates/data/exalt_encounters_new_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_enemy_exp.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "dungeon-flow-template"
+    },
+    "extract/data/exalt-templates/data/exalt_enemy_realmscore.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "dungeon-flow-template"
+    },
+    "extract/data/exalt-templates/data/exalt_enemy_shots_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_entrances.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "dungeon-flow-template"
+    },
+    "extract/data/exalt-templates/data/exalt_forbidden_jungle_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_forestmaze_floor_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_forestmaze_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_forestmaze_portal_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_forestmaze_shots_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_forestmaze_walls_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_freed_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_fungal_cavern_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_fungal_cavern_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_haunted_cemetery_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_haunted_cemetery_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_haunted_cemetery_portal_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_haunted_cemetery_shots_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_hero_helper_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_heroes_extra_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_heroic_udl_enemies_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_heroic_udl_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_heroic_udl_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_hidden_interregnum_map_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_hidden_interregnum_map_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_hidden_interregnum_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_hive_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_hive_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_ice_sculptor_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_icecitadel_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_icecitadel_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_infernal_abyss_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_infernal_abyss_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_inner_workings_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_inner_workings_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_key_fairies.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "dungeon-flow-template"
+    },
+    "extract/data/exalt-templates/data/exalt_kogbold_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_kogbold_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_legacy_heroic_abyss_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_legacy_heroic_udl_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_lod_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_lod_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_lost_halls_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_lost_halls_keys_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_lost_halls_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_mad_lab_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_magicwoods_fountain_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_magicwoods_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_magicwoods_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_manor_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_marble_colossus_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_moonlight_village_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_moonlight_village_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_ocean_trench_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_ocean_trench_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_infested_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_infested_shots_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_sanctuary_archbishop_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_sanctuary_archbishop_shots_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_sanctuary_barriers.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_sanctuary_doors_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_sanctuary_east_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_sanctuary_east_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_sanctuary_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_sanctuary_north_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_sanctuary_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_sanctuary_shots_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_sanctuary_south_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_sanctuary_south_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryx_wine_cellar_sanctuary_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryxmania_arena_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_oryxmania_crab_cnidaria_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_parasite_chambers_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_parasite_den_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_parasite_den_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_pirate_cave_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_pirate_cave_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_puppet_encore_enemies_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_puppet_encore_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_puppet_encore_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_puppet_theatre_enemies_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_puppet_theatre_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_puppet_theatre_projectiles_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_quest_chests.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "dungeon-flow-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_adept_veteran.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "realm-world-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_b26_behemoth.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "realm-world-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_b26_cityrat.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "realm-world-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_b26_goblin.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "realm-world-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_b26_mvshrine.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "realm-world-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_b26_setpieces.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "realm-world-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_b26_temple.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "realm-world-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_b37_heroes_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_bare_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_bare_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_beacons.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "realm-world-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_biomes_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_crystal_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_decor_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_decor_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_droppers.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "realm-world-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_encounters.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-encounter-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_event_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_event_ground_mega2.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_event_ground_monolith.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_event_spawners.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "realm-world-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_events_mega2_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_events_mega2_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_fishing.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "realm-world-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_floral_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_floral_grove_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_floral_grove_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_hallows_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_hallows_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_hero_bosses_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_heroes_alien_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_heroes_city_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_heroes_hallows_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_heroes_pieces_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_heroes_pieces_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_heroes_shots_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_jailers.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "realm-world-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_lh_plaza_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_lh_plaza_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_maze_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_maze_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_mega_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_risenhell_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_roads_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_roads_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_rookie_missing.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "realm-world-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_setpieces_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_realm_sinister_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_retro_forest_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_retro_pirate_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_retro_spiderden_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_secluded_thicket_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_secluded_thicket_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_shaitan_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_shaitan_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_shatters_rework_bridge_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_shatters_rework_bullets_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_shatters_rework_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_shatters_rework_live_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_shatters_rework_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_shot_start.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-shot-template"
+    },
+    "extract/data/exalt-templates/data/exalt_shot_start_volleys.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-shot-template"
+    },
+    "extract/data/exalt-templates/data/exalt_snakepit_enemies_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_snakepit_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_snakepit_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_special_spawns.xml.tpl.json": {
+      "category": "world-flow",
+      "reason": "spawn-table-template"
+    },
+    "extract/data/exalt-templates/data/exalt_spiderden_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_spiderden_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_spriteworld_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_spriteworld_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_spriteworld_portal_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_the_machine_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_the_machine_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_the_nest_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_the_nest_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_the_tavern_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_the_tavern_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_the_void_floors_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_the_void_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_the_void_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_third_dimension_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_third_dimension_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_tomb_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_tomb_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_toxic_sewers_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_toxic_sewers_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_toxic_sewers_shots_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_undead_lair_enemies_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_undead_lair_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_undead_lair_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_woodland_labyrinth_objects.xml.tpl.json": {
+      "category": "combat-xml",
+      "reason": "xml-object-template"
+    },
+    "extract/data/exalt-templates/data/exalt_woodland_labyrinth_puke_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/exalt-templates/data/exalt_woodland_labyrinth_tiles_ground.xml.tpl.json": {
+      "category": "presentation-only",
+      "reason": "ground-texture-template"
+    },
+    "extract/data/server/db/data/Shtrs mobs.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/Shtrs tiles.xml.json": {
+      "category": "presentation-only",
+      "reason": "ground-tile-data"
+    },
+    "extract/data/server/db/data/addition.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat15.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat17.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat18.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat19.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat2.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat21.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat24.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat25.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat26.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat28.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat3.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat30.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat31.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat33.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat34.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat35.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat36.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat4.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat5.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat6.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat7.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat8.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/dat9.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/floors.xml.json": {
+      "category": "presentation-only",
+      "reason": "ground-tile-data"
+    },
+    "extract/data/server/db/data/forbitten_jungle.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/highland.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/legacy_shatters_objects.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/mad_lab.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/midland.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/oryx_castle.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/db/data/projectiles.xml.json": {
+      "category": "combat-xml",
+      "reason": "xml-game-data"
+    },
+    "extract/data/server/maps/realm.biomes.json": {
+      "category": "world-flow",
+      "reason": "realm-map-data"
+    },
+    "extract/data/server/maps/realm.decor.json": {
+      "category": "world-flow",
+      "reason": "realm-map-data"
+    },
+    "extract/data/server/maps/realm.events.json": {
+      "category": "world-flow",
+      "reason": "realm-map-data"
+    },
+    "extract/data/server/maps/realm.heroes.json": {
+      "category": "world-flow",
+      "reason": "realm-map-data"
+    },
+    "extract/data/server/maps/realm.prefabs.json": {
+      "category": "world-flow",
+      "reason": "realm-map-data"
+    },
+    "extract/data/server/maps/realm.setpieces.json": {
+      "category": "world-flow",
+      "reason": "realm-map-data"
+    },
+    "extract/data/server/wServer/realm/worlds/innerworkings.chatter.txt.txt": {
+      "category": "excluded-prose",
+      "reason": "dialogue-prose"
+    },
+    "extract/data/server/wServer/realm/worlds/kogbold-solo.show.txt.txt": {
+      "category": "presentation-only",
+      "reason": "scripted-show-text"
+    },
+    "extract/data/server/wServer/realm/worlds/kogbold.show.txt.txt": {
+      "category": "presentation-only",
+      "reason": "scripted-show-text"
+    },
+    "extract/data/server/wServer/realm/worlds/moonlightvillage.floor.txt.txt": {
+      "category": "presentation-only",
+      "reason": "layout-text"
+    },
+    "extract/data/server/wServer/realm/worlds/sanctuary_south_chaos.txt.txt": {
+      "category": "combat-script",
+      "reason": "scripted-fight-text"
+    },
+    "extract/data/server/wServer/realm/worlds/shaitan.floor.txt.txt": {
+      "category": "combat-script",
+      "reason": "scripted-fight-text"
+    },
+    "extract/data/server/wServer/realm/worlds/tomb.fight.txt.txt": {
+      "category": "combat-script",
+      "reason": "scripted-fight-text"
+    },
+    "extract/dungeons/INDEX.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/_framework-behaviors.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/_framework-loot.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/_framework-maps.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/_framework-projectiles-and-objects.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/abyss-of-demons.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/ancient-ruins.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/beachzone.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/candyland.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/cave-of-a-thousand-treasures.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/cnidarian-reef.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/crawling-depths.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/cultist-hideout.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/cursed-library.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/davy-jones-locker.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/deadwater-docks.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/forbidden-jungle.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/forest-maze.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/fungal-cavern.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/haunted-cemetery.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/heroic-undead-lair.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/hidden-interregnum.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/ice-citadel.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/infernal-abyss.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/infested-oryx.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/kogbold-steamworks.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/lair-of-draconis.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/lair-of-shaitan.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/legacy-heroic-dungeons.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/legacy-shatters.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/lost-halls.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/mad-lab.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/magic-woods.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/manor-of-the-immortals.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/marble-colossus.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/moonlight-village.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/ocean-trench.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/oryxmania.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/oryxs-castle-chamber-and-wine-cellar.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/oryxs-sanctuary.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/parasite-chambers.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/pirate-cave.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/puppet-masters-encore.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/puppet-masters-theatre.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/secluded-thicket-and-xolotl.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/snake-pit.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/spider-den.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/sprite-world.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/the-hive.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/the-machine-and-inner-workings.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/the-nest.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/the-shatters.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/the-tavern.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/the-void.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/third-dimension.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/tomb-of-the-ancients.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/toxic-sewers.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/tutorial-and-kitchen.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/undead-lair.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/dungeons/woodland-labyrinth.md": {
+      "category": "excluded-prose",
+      "reason": "study-document-prose"
+    },
+    "extract/extract.py.txt": {
+      "category": "meta",
+      "reason": "extract-tool-text"
+    },
+    "extract/index.json": {
+      "category": "meta",
+      "reason": "extract-index"
+    },
+    "extract/maps/server/maps/pirate-cave.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/maps/realm.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/OryxCastle.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/Shatters.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/beachzone.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/castle_infested.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/cellar_infested.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/chamber_infested.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/cnidariaarena.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/cnidarianreef.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/crabarena.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/crawlingdepths.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/dailyquest.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/exaltnexus.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/ghall1.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/ghall2.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/ghall3.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/ghall4.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/grandbazaar.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/hauntedcemetery.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/icecitadel.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/innerworkings.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/interregnum.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/kitchen.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/kogbold-solo.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/kogbold.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/lairofdraconis.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/legacyheroicabyss.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/legacyheroicudl.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/legacyshatters.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/moonlightvillage.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/nexusLimbo.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/oryxchamber.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/oryxmaniasanctuary.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/oryxmaniatreasure.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/petyard.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/petyard2.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/petyard3.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/petyard4.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/petyard5.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/puppetarena.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/puppetencore.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/sanctuary.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/sanctuary_east.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/sanctuary_north.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/sanctuary_south.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/secludedthicket.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/shaitan.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/themachine.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/thessalarena.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/thetavern.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/thevoid.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/tomb1.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/tomb2.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/tutorial.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/vault.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/winternexus.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/maps/server/wServer/realm/worlds/xolotlarena.jm.json": {
+      "category": "fixed-room-data",
+      "reason": "decoded-fixed-map"
+    },
+    "extract/sanitize.py.txt": {
+      "category": "meta",
+      "reason": "extract-tool-text"
+    },
+    "extract/source-text/client/Assets/Scripts/Protocol/ConditionWords.cs.txt": {
+      "category": "world-flow",
+      "reason": "client-protocol-definition"
+    },
+    "extract/source-text/client/Assets/Scripts/Protocol/DungeonEvents.cs.txt": {
+      "category": "world-flow",
+      "reason": "client-protocol-definition"
+    },
+    "extract/source-text/client/Assets/Scripts/Protocol/DungeonModList.cs.txt": {
+      "category": "world-flow",
+      "reason": "client-protocol-definition"
+    },
+    "extract/source-text/client/Assets/Scripts/Protocol/JmMap.cs.txt": {
+      "category": "world-flow",
+      "reason": "client-protocol-definition"
+    },
+    "extract/source-text/client/Assets/Scripts/Protocol/ProjectilePath.cs.txt": {
+      "category": "world-flow",
+      "reason": "client-protocol-definition"
+    },
+    "extract/source-text/client/Assets/Scripts/Protocol/ShotCover.cs.txt": {
+      "category": "world-flow",
+      "reason": "client-protocol-definition"
+    },
+    "extract/source-text/client/Assets/Scripts/Protocol/ShotRoll.cs.txt": {
+      "category": "world-flow",
+      "reason": "client-protocol-definition"
+    },
+    "extract/source-text/client/Assets/Scripts/Protocol/TickMotion.cs.txt": {
+      "category": "world-flow",
+      "reason": "client-protocol-definition"
+    },
+    "extract/source-text/server/db/Descriptors.cs.txt": {
+      "category": "world-flow",
+      "reason": "dungeon-modifier-rule"
+    },
+    "extract/source-text/server/db/DungeonModEffects.cs.txt": {
+      "category": "world-flow",
+      "reason": "dungeon-modifier-rule"
+    },
+    "extract/source-text/server/db/ProcEffect.cs.txt": {
+      "category": "world-flow",
+      "reason": "dungeon-modifier-rule"
+    },
+    "extract/source-text/server/wServer/logic/Behavior.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-runtime-script"
+    },
+    "extract/source-text/server/wServer/logic/BehaviorDb.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-runtime-script"
+    },
+    "extract/source-text/server/wServer/logic/BehaviorMath.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-runtime-script"
+    },
+    "extract/source-text/server/wServer/logic/ConditionalBehavior.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-runtime-script"
+    },
+    "extract/source-text/server/wServer/logic/Cooldown.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-runtime-script"
+    },
+    "extract/source-text/server/wServer/logic/CycleBehavior.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-runtime-script"
+    },
+    "extract/source-text/server/wServer/logic/DamageCounter.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-runtime-script"
+    },
+    "extract/source-text/server/wServer/logic/FameCounter.cs.txt": {
+      "category": "world-flow",
+      "reason": "non-combat-fame-rule"
+    },
+    "extract/source-text/server/wServer/logic/ModSpawnOnDeath.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-runtime-script"
+    },
+    "extract/source-text/server/wServer/logic/State.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-runtime-script"
+    },
+    "extract/source-text/server/wServer/logic/Transition.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-runtime-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/AbyssTreasureSeal.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/AimedLaser.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Allies.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/AncientRuins.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ApplySetpieces.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/BackAndForth.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/BilgewaterGalleon.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/BombPattern.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Buzz.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Candyland.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/CaveTreasures.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ChangeGroundOnDeath.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ChangeSize.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Charge.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ChaseCrowd.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ChooseRandom.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/CnidarianReef.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ConditionalEffect.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/CopyDamageOnDeath.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/CornerHop.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/CrawlingDepths.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/CrystalPrisoner.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/CubeBrood.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/CubeDeityAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/CultistHideout.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/CursedLibrary.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/CursedLibraryMinions.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/DamageEnemy.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/DamageWindow.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/DammahAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/DavyJones.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/DeadwaterDocks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Decay.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/EntityCount.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Flash.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/FlashRepeat.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/FloralEncounters.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/FlyingBehemoth.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Follow.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Followers.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ForbiddenJungle.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ForestMazeAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/FungalCavern.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/GemsbokAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/GoblinPatriarch.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Grenade.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Hallows.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/HauntedCemetery.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Heal.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/HeroicUndeadLair.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/HiddenInterregnum.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/HiveAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/HpRules.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/IceCitadel.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/IceSculptor.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/If.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/InfernalAbyss.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/InfestedAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/InfestedOryxAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/InnerWorkings.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/InvisiToss.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/KeyFairyFlight.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Kogbold.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/KogboldRooms.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/LairOfDraconis.Feargus.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/LairOfDraconis.Limoz.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/LairOfDraconis.Nikao.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/LairOfDraconis.Pyyr.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/LairOfDraconis.Wyvern.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/LairOfDraconis.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/LavaBomb.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/LayGroundOnDeath.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/LeucoryxAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/LostHalls.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/MadLab.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/MagicWoodsAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Manor.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/MarbleColossus.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/MoonlightVillage.Festival.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/MoonlightVillage.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/MoveTo.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/NexusHealHp.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/O3BluePulse.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/O3EndAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/O3PhaseAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/OceanTrench.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/OceanTrenchDarts.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/OceanTrenchEnemies.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/OceanTrenchRooms.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/OnDeath.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/OnDeathBehavior.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Orbit.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/OrbitSlots.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Order.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Oryx2Moves.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/OryxEyeballs.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/OryxmaniaArena.Crab.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/OryxmaniaArena.O3.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/OryxmaniaArena.Puppet.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/OryxmaniaArena.Thessal.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/OryxmaniaArena.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ParasiteChambers.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/PassDamageOnDeath.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Pentaract.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/PhaseFloor.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/PlaySound.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Prioritize.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Protect.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/PuppetEncore.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/PuppetTheatre.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/RealmBeaconAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/RealmJailer.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/RealmVeteranCarbonBoss.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/RealmVeteranFloral.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/RealmVeteranSanguine.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/RealmVeteranSanguineBoss.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/RealmVeteranTundra.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/RemoveEntity.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Reproduce.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ReturnToSpawn.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SanctuaryAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SanctuaryAttacks2.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SanctuaryBeisa.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SanctuaryEffects.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SanctuaryTelegraphs.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SanctuaryWing.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SanctuaryWings2.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SecludedThicket.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SentientMonolith.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Sequence.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SetAltTexture.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SetStyle.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ShaitanFight.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ShapeModes.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ShattersEvents.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Shoot.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ShootSwing.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ShootToward.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ShootTurning.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ShootVolleys.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ShotStart.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SnakePitAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Spawn.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SpawnGroup.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SpawnOnDeath.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SpawnPack.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SpiderDen.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SpriteWorldAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/StayAbove.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/StayBack.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/StayCloseToSpawn.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Suicide.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Swirl.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/SwitchMusic.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Taunt.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/TheMachine.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/TheNest.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/TheTavern.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/TheVoid.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ThessalFight.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ThirdDimension.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Timed.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/TombFight.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/TossGift.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/TossObject.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/TowerAttacks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/ToxicSewers.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Transform.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/TransformOnDeath.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/UndeadLair.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/Wander.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/behaviors/WoodlandLabyrinth.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-implementation-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Allies.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Beachzone.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.BossGods.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CaveTreasures.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CrawlingDepths.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Crystal.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CursedLibrary.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CursedLibraryBosses.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Cyclops.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DeadwaterDocks.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Deathmage.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DungeonsBLootWiki.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DungeonsCLootWiki.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.EncountersLootWiki.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.EntAncient.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Events.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForbiddenJungle.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.FungalCavern.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.GhostKing.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Golems.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.GuildHall.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.HauntedCemetery.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.HeroicUndeadLair.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.HiddenInterregnum.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Highland.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCave.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceCitadel.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.IceSculptor.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.InfernalAbyss.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.InfestedLoot.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.InfestedLootWiki.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.InnerWorkings.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.JungleLootWiki.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.KeyFairy.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconis.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisFeargus.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisLimoz.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisLoot.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisNikao.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisPyyr.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LairOfDraconisWyvern.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyShatters.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LibraryLootWiki.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Lich.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LootDungeonsA.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Lowland.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Midland.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Misc.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MoonlightVillage.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Mountain.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Oasis.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Ocean.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OceanTrench.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Oryx.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxEyeballs.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfested.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedGuardians.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxInfestedHosts.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuary.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryDammah.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryGemsbok.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLeucoryx.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryLoot.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryO3.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxSanctuaryWing.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Cnidaria.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Crab.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.O3.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Puppet.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Thessal.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.Treasure.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.OryxmaniaArena.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ParasiteChambers.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PetFollowers.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Phoenix.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetEncore.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PuppetTheatre.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Realm2LootWiki.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmAdeptVeteran.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmAlienInvasion.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmB37Heroes.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmBeacons.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmDroppers.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersCarbon.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersChurch.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersCity.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersCityRat.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersCove.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersCubes.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersDark.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersFloral.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersGauntlet.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersHell.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersLegion.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersMega2A.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersMega2B.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersReefs.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersShatters.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersTundra.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmEncountersVeteran.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmHallows.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmHeroesCity.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmHeroesHallows.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmHeroesMega2.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmHeroesMega2Bosses.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmJailers.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmLootMega2.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmLootWiki.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmRework.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmSetpieces.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmSetpiecesHearths.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmSetpiecesHeroes.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RealmSetpiecesLegion.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RedDemon.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RestLootWiki.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.RookieMissing.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SecludedThicket.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Shatters.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersBlobombs.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ShattersVillage.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Shore.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheMachine.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheTavern.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheVoid.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ThirdDimension.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tomb.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ToxicSewers.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt": {
+      "category": "combat-script",
+      "reason": "behavior-definition-script"
+    },
+    "extract/source-text/server/wServer/logic/loot/GuaranteedLoot.cs.txt": {
+      "category": "world-flow",
+      "reason": "non-combat-loot-rule"
+    },
+    "extract/source-text/server/wServer/logic/loot/KilledLast.cs.txt": {
+      "category": "world-flow",
+      "reason": "non-combat-loot-rule"
+    },
+    "extract/source-text/server/wServer/logic/loot/LootBagPolicy.cs.txt": {
+      "category": "world-flow",
+      "reason": "non-combat-loot-rule"
+    },
+    "extract/source-text/server/wServer/logic/loot/LootDefs.cs.txt": {
+      "category": "world-flow",
+      "reason": "non-combat-loot-rule"
+    },
+    "extract/source-text/server/wServer/logic/loot/Loots.cs.txt": {
+      "category": "world-flow",
+      "reason": "non-combat-loot-rule"
+    },
+    "extract/source-text/server/wServer/logic/loot/MarkLoot.cs.txt": {
+      "category": "world-flow",
+      "reason": "non-combat-loot-rule"
+    },
+    "extract/source-text/server/wServer/logic/loot/OneOfLoot.cs.txt": {
+      "category": "world-flow",
+      "reason": "non-combat-loot-rule"
+    },
+    "extract/source-text/server/wServer/logic/loot/OneTierLoot.cs.txt": {
+      "category": "world-flow",
+      "reason": "non-combat-loot-rule"
+    },
+    "extract/source-text/server/wServer/logic/loot/PetEggLoot.cs.txt": {
+      "category": "world-flow",
+      "reason": "non-combat-loot-rule"
+    },
+    "extract/source-text/server/wServer/logic/loot/QuestChestLoot.cs.txt": {
+      "category": "world-flow",
+      "reason": "non-combat-loot-rule"
+    },
+    "extract/source-text/server/wServer/logic/transitions/AnyHitTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/ChatTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/ConditionalTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/DamageTakenTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/EntitiesNotExistsTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/EntityExistsTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/EntityNotExistsTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/EntityNotExistsTransition2.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/HpLessTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/NoPlayerWithinTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/PickUnusedTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/PlayerJoinedTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/PlayerWithinTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/RandomTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/logic/transitions/TimedTransition.cs.txt": {
+      "category": "combat-script",
+      "reason": "transition-rule-script"
+    },
+    "extract/source-text/server/wServer/realm/Collision.cs.txt": {
+      "category": "combat-script",
+      "reason": "combat-runtime-rule"
+    },
+    "extract/source-text/server/wServer/realm/Entity.cs.txt": {
+      "category": "combat-script",
+      "reason": "combat-runtime-rule"
+    },
+    "extract/source-text/server/wServer/realm/Oryx.Encounters.cs.txt": {
+      "category": "combat-script",
+      "reason": "combat-runtime-rule"
+    },
+    "extract/source-text/server/wServer/realm/Oryx.Events.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-runtime-script"
+    },
+    "extract/source-text/server/wServer/realm/World.Shots.cs.txt": {
+      "category": "combat-script",
+      "reason": "combat-runtime-rule"
+    },
+    "extract/source-text/server/wServer/realm/World.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-runtime-script"
+    },
+    "extract/source-text/server/wServer/realm/entities/Character.cs.txt": {
+      "category": "combat-script",
+      "reason": "combat-entity-rule"
+    },
+    "extract/source-text/server/wServer/realm/entities/Enemy.cs.txt": {
+      "category": "combat-script",
+      "reason": "combat-entity-rule"
+    },
+    "extract/source-text/server/wServer/realm/entities/Portal.cs.txt": {
+      "category": "combat-script",
+      "reason": "combat-entity-rule"
+    },
+    "extract/source-text/server/wServer/realm/entities/Projectile.cs.txt": {
+      "category": "combat-script",
+      "reason": "combat-entity-rule"
+    },
+    "extract/source-text/server/wServer/realm/entities/StaticObject.cs.txt": {
+      "category": "combat-script",
+      "reason": "combat-entity-rule"
+    },
+    "extract/source-text/server/wServer/realm/entities/Trap.cs.txt": {
+      "category": "combat-script",
+      "reason": "combat-entity-rule"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/ArchMage.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/Building.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/CapturedGroundSetPiece.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/CapturedSetPiece.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/Castle.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/ElderLichyTemple.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/ElderLostLands.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/ElderSkullShrine.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/EncounterSetPiece.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/Graveyard.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/Grove.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/ISetPiece.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/LavaFissure.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/MazeMinotaurSetPiece.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/Oasis.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/Pentaract.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/Pyre.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/SetPieces.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/Temple.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/TempleA.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/TempleB.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/setpieces/Tower.cs.txt": {
+      "category": "world-flow",
+      "reason": "setpiece-layout-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/Abyss.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/AbyssMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/AbyssPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/AncientRuins.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/AncientRuinsMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/AncientRuinsPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/Beachzone.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/Candyland.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CandylandMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CandylandPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CaveTreasures.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CaveTreasuresMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CaveTreasuresPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CnidariaArena.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CnidarianReef.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CrabArena.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CrawlingDepths.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CrawlingDepthsMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CrawlingDepthsPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CrawlingDepthsSpots.cs.txt": {
+      "category": "world-flow",
+      "reason": "spawn-spot-data"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CultistHideout.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CultistHideoutMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CultistHideoutPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CursedLibrary.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CursedLibraryMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/CursedLibraryPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/DailyQuestRoom.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/DavyJonesLocker.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/DavyJonesMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/DavyJonesPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/DavyPrefab.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/DeadwaterDocks.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/DeadwaterDocksMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/DeadwaterDocksPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/FolderDungeon.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ForbiddenJungle.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ForbiddenJungleMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ForbiddenJunglePrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ForestMaze.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ForestMazeMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ForestMazePrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/FungalCavern.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/FungalCavernMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/FungalCavernPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/GameWorld.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/GuildHall.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/HauntedCemetery.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/HeroicUndeadLair.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/HeroicUndeadLairMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/HeroicUndeadLairPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/HiddenInterregnum.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/Hive.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/HiveMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/HivePrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/IUnderwater.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/IceCitadel.Spawns.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/IceCitadel.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/InfernalAbyss.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/InfernalAbyssMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/InfernalAbyssPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/InnerWorkings.Chatter.cs.txt": {
+      "category": "excluded-prose",
+      "reason": "dialogue-prose"
+    },
+    "extract/source-text/server/wServer/realm/worlds/InnerWorkings.Panel.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/InnerWorkings.Run.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/InnerWorkings.Scenery.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/InnerWorkings.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/Kitchen.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/KogboldSteamworks.Core.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/KogboldSteamworks.Layout.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/KogboldSteamworks.SoloSpawns.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/KogboldSteamworks.Spawns.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/KogboldSteamworks.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/LairOfDraconis.Feargus.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/LairOfDraconis.Hall.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/LairOfDraconis.Limoz.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/LairOfDraconis.Nikao.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/LairOfDraconis.Pyyr.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/LairOfDraconis.Wyvern.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/LairOfDraconis.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/LegacyHeroicAbyss.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/LegacyHeroicUndeadLair.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/LegacyShatters.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/LostHalls.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/LostHallsMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/LostHallsPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/MadLab.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/MadLabMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/MadLabPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/MagicWoods.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/MagicWoodsMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/MagicWoodsPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/Manor.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ManorMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ManorPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/MarbleColossusRoom.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/MoonlightVillage.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/Nexus.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/NexusLimbo.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OceanTrench.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OceanTrenchMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OceanTrenchPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OryxCastle.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OryxSanctuary.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OryxSanctuaryArena.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OryxSanctuaryBenefactor.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OryxSanctuaryEast.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OryxSanctuaryNorth.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OryxSanctuarySouth.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OryxSanctuaryWing.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OryxmaniaRumble.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OryxmaniaSanctuary.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OryxmaniaSpectators.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/OryxmaniaTreasureRoom.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ParasiteChambers.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ParasiteChambersMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ParasiteChambersPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/PetYard.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/PirateCave.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/PirateCaveMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/PirateCavePrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/PuppetArena.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/PuppetEncore.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/PuppetTheatre.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/PuppetTheatreMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/PuppetTheatrePrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RandomRealm.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RealmBeacons.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RealmCityRat.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RealmEyeLore.cs.txt": {
+      "category": "excluded-prose",
+      "reason": "lore-prose"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RealmMap.Decor.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RealmMap.Layer.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RealmMap.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.Beacons.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.Footprints.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.Heroes.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.NoSpawn.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.Prefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.Spawners.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RealmSetpieces.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RoomDungeon.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/RoomPrefab.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/SecludedThicket.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/SewerPrefab.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/Shaitan.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/Shatters.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/SnakePit.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/SnakePitMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/SnakePitPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/SpiderDen.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/SpiderDenMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/SpiderDenPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/SpriteWorld.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/SpriteWorldMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/SpriteWorldPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/Test.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/TheMachine.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/TheNest.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/TheNestMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/TheNestPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/TheTavern.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/TheVoid.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/TheVoidFloors.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ThessalArena.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ThirdDimension.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ThirdDimensionMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ThirdDimensionPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/TombAncients.Spawns.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/TombAncients.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/TombAncientsMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/TombAncientsPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ToxicSewers.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ToxicSewersMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/ToxicSewersPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/Tutorial.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/UndeadLair.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/UndeadLairMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/UndeadLairPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/Vault.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/WineCellar.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/WinterNexus.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/WoodlandLabyrinth.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/WoodlandLabyrinthMapGenerator.cs.txt": {
+      "category": "world-flow",
+      "reason": "procedural-map-generator"
+    },
+    "extract/source-text/server/wServer/realm/worlds/WoodlandLabyrinthPrefabs.cs.txt": {
+      "category": "world-flow",
+      "reason": "room-prefab-layout"
+    },
+    "extract/source-text/server/wServer/realm/worlds/XolotlArena.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/XolotlRoom.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/source-text/server/wServer/realm/worlds/market.cs.txt": {
+      "category": "world-flow",
+      "reason": "world-definition-script"
+    },
+    "extract/verify.py.txt": {
+      "category": "meta",
+      "reason": "extract-tool-text"
+    }
+  },
+  "scope": "extract/",
+  "totalFiles": 979,
+  "worlds": {
+    "count": 55,
+    "names": [
+      "abyss-of-demons",
+      "ancient-ruins",
+      "beachzone",
+      "candyland",
+      "cave-of-a-thousand-treasures",
+      "cnidarian-reef",
+      "crawling-depths",
+      "cultist-hideout",
+      "cursed-library",
+      "davy-jones-locker",
+      "deadwater-docks",
+      "forbidden-jungle",
+      "forest-maze",
+      "fungal-cavern",
+      "haunted-cemetery",
+      "heroic-undead-lair",
+      "hidden-interregnum",
+      "ice-citadel",
+      "infernal-abyss",
+      "infested-oryx",
+      "kogbold-steamworks",
+      "lair-of-draconis",
+      "lair-of-shaitan",
+      "legacy-heroic-dungeons",
+      "legacy-shatters",
+      "lost-halls",
+      "mad-lab",
+      "magic-woods",
+      "manor-of-the-immortals",
+      "marble-colossus",
+      "moonlight-village",
+      "ocean-trench",
+      "oryxmania",
+      "oryxs-castle-chamber-and-wine-cellar",
+      "oryxs-sanctuary",
+      "parasite-chambers",
+      "pirate-cave",
+      "puppet-masters-encore",
+      "puppet-masters-theatre",
+      "secluded-thicket-and-xolotl",
+      "snake-pit",
+      "spider-den",
+      "sprite-world",
+      "the-hive",
+      "the-machine-and-inner-workings",
+      "the-nest",
+      "the-shatters",
+      "the-tavern",
+      "the-void",
+      "third-dimension",
+      "tomb-of-the-ancients",
+      "toxic-sewers",
+      "tutorial-and-kitchen",
+      "undead-lair",
+      "woodland-labyrinth"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/woodland-labyrinth.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "woodland-labyrinth",
+  "worldClass": null
+}

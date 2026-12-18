@@ -1,0 +1,16 @@
+This folder is a derived, text-only study extract of the "Exalted Sanctum" server source
+(GitHub: raymondbweaver/exalted-sanctum, branch main, snapshot taken 2026-12-18,
+source tarball sha256 9ce42cb183404394e4ca62a1d4bceb059234d14619603b4aa3ba16ddc6498a55).
+
+License of the original source: GNU Affero General Public License v3 (AGPL-3.0). The files under
+source-text/, maps/ and data/ are modified copies (sanitized, converted, some lines removed) of files from
+that source and remain under AGPL-3.0. Anyone who shares them must keep this notice and the license terms.
+
+Credits required by the original project:
+- Project B (itself based on the Seraphs Dominion source): Bledixon, Kithio, Travoos, Lunarshade, Club559,
+  Skilly, BLOODQWEEN, Miniguy, Arcanuo, Jade, ossimc82, and everyone who helped that project.
+- Exalted Sanctum: Raymond (raymondbweaver on GitHub).
+
+Realm of the Mad God and Exalt belong to DECA Games. The dungeon designs, names and numbers described here
+are DECA's game content as re-implemented by the project above. This extract contains no game art, audio
+or original client data files, and the AGPL does not grant rights to DECA's content.

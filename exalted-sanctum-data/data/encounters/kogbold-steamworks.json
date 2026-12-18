@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/kogbold-steamworks.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "kogbold-steamworks",
+  "worldClass": null
+}

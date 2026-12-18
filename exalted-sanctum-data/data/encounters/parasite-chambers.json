@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/parasite-chambers.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "parasite-chambers",
+  "worldClass": null
+}

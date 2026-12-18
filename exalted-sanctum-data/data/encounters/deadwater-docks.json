@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/deadwater-docks.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "deadwater-docks",
+  "worldClass": null
+}

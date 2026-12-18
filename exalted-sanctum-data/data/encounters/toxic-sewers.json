@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/toxic-sewers.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "toxic-sewers",
+  "worldClass": null
+}

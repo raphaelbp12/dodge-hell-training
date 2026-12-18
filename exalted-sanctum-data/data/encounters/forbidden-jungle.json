@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/forbidden-jungle.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "forbidden-jungle",
+  "worldClass": null
+}

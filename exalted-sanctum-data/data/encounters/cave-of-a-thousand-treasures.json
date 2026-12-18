@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/cave-of-a-thousand-treasures.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "cave-of-a-thousand-treasures",
+  "worldClass": null
+}

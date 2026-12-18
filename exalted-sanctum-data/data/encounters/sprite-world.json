@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/sprite-world.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "sprite-world",
+  "worldClass": null
+}

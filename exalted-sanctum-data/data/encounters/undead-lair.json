@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/undead-lair.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "undead-lair",
+  "worldClass": null
+}

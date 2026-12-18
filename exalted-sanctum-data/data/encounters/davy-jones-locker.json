@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/davy-jones-locker.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "davy-jones-locker",
+  "worldClass": null
+}

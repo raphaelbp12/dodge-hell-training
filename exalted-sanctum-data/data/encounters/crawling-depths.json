@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/crawling-depths.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "crawling-depths",
+  "worldClass": null
+}

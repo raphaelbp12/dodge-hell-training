@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/cultist-hideout.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "cultist-hideout",
+  "worldClass": null
+}

@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/moonlight-village.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "moonlight-village",
+  "worldClass": null
+}

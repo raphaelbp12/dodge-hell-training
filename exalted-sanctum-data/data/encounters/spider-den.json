@@ -1,0 +1,9 @@
+{
+  "behaviorFile": "behaviors/spider-den.json",
+  "bosses": [],
+  "combatRelevant": null,
+  "fixedRooms": [],
+  "sourceFiles": [],
+  "world": "spider-den",
+  "worldClass": null
+}
