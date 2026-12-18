@@ -82,7 +82,7 @@ export const themePalettes: Readonly<Record<ThemeId, Readonly<Record<string, num
   celestial: { base: 0x06050c, nebulaA: 0x241838, nebulaB: 0x162036, star: 0x9aa0c8, twinkle: 0xb4b8d8 },
   // Plan V59 "Look": night #0B1026, brass #B08D4A, moonlight #CFE3FF, each nudged one step where it equals a shot colour.
   orrery: { base: 0x0b1026, brass: 0xb08d4b, star: 0xcfe3fe, arc: 0x1b2650 },
-  // Plan V60 "Look": soot #17120F and iron #4A4540 (nudged one step off the rivet's exact colour). Dim on purpose: shots are copper and heat.
+  // Plan V60 "Look": soot #17120F and iron #4A4540 (nudged one step, with the body iron). Dim on purpose: shots are copper and heat.
   foundry: { base: 0x17120e, plate: 0x4a4541, gear: 0x2a2421 },
 };
 

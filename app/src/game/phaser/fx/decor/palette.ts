@@ -25,7 +25,7 @@ export const decorColours = {
   // Plan V59 Orrery: brass #B08D4A and pale gold #F3DFA2, each nudged one step off the shot colours they equal.
   brass: 0xb08d4b,
   paleGold: 0xf3dfa3,
-  // Plan V60 Foundry: copper #B4633A, iron #4A4540 and soot #17120F, each nudged one step off the shot colours they equal.
+  // Plan V60 Foundry: copper #B4633A, iron #4A4540 and soot #17120F, each nudged one step. Copper equals a shot colour; iron and soot did in the first draft.
   // Heat #F0A04B is moved to #F0C04C: any heat tint over the floor, with red above 200 and green below 160, is counted as an enemy.
   copper: 0xb4633b,
   heat: 0xf0c04c,
