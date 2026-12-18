@@ -49,3 +49,17 @@ Run `npm run bench` from `app/` on this branch and on the commit the branch star
 **Focused checks:** the benchmark gate.
 
 **Acceptance:** the gate passes and the figures are recorded in this file.
+
+**Execution record (Step 176.2)**
+
+Run on 2026-12-19 on the Windows host: base `d3cf229` in its own worktree against `33e2c46`, five alternating runs each, nothing else running. The gate passed (exit 0, threshold 20 percent).
+
+| Benchmark | Base ms | Head ms | Change | rme |
+| --- | --- | --- | --- | --- |
+| `advance-shard-x1000` | 14.7892 | 15.1328 | 2.3% | 6.4% |
+| `minion-encounter` | 4.7819 | 5.5844 | 16.8% | 3.3% |
+| `queen-densest-phase` | 18.8074 | 18.0522 | -4.0% | 4.8% |
+| `swept-overlap-x1000` | 60.7181 | 58.0270 | -4.4% | 4.3% |
+
+- The gate compares each side's best run, and one fast base run produces the 16.8 percent. The `minion-encounter` medians were 6.10, 4.78, 5.99, 6.01 and 6.10 ms on the base and 6.22, 6.15, 5.58, 6.11 and 6.11 ms on the branch: the middle run is about 2 percent slower.
+- The gate warned that `advance-shard-x1000` has an rme above 5 percent.
