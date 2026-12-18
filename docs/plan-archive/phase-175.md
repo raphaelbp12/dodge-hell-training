@@ -2,9 +2,11 @@
 
 > Part of [plan V62](../plan-v62.md). [The implementation plan](../../implementation-plan.md) is the authority for how to work; plan V62 is the authority for what this phase builds. Decisions cited as `DC-V62-n` are in that file.
 
+Outcome: normalized per-world encounters, fixed-room or procedural layout records, structured behaviors and conflict, transposition-gap and unparsed reports for all combat-relevant worlds.
+
 ### Step 175.1 - Fixed Boss Rooms And Encounter Records
 
-Status: pending. Dependencies: 174.2.
+Status: complete. Dependencies: 174.2.
 
 **Implementation prompt**
 
@@ -26,7 +28,7 @@ Do not edit `app/`; do not add tests (DC-V62-8).
 
 ### Step 175.2 - Conflict, Gap And Unparsed Reporting
 
-Status: pending. Dependencies: 175.1.
+Status: complete. Dependencies: 175.1.
 
 **Implementation prompt**
 

@@ -2,9 +2,11 @@
 
 > Part of [plan V62](../plan-v62.md). [The implementation plan](../../implementation-plan.md) is the authority for how to work; plan V62 is the authority for what this phase builds. Decisions cited as `DC-V62-n` are in that file.
 
+Outcome: completed the coverage and source audit, generated INDEX.md and HANDOFF.md with catalogue-accurate counts, and verified deterministic byte-identical rebuilds with no app changes.
+
 ### Step 176.1 - Completeness Audit And Archive Index
 
-Status: pending. Dependencies: 175.2.
+Status: complete. Dependencies: 175.2.
 
 **Implementation prompt**
 
@@ -22,7 +24,7 @@ Produce the final completeness audit for the archive:
 
 ### Step 176.2 - Handoff And Deferred Register
 
-Status: pending. Dependencies: 176.1.
+Status: complete. Dependencies: 176.1.
 
 **Implementation prompt**
 

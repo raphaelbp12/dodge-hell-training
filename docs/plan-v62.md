@@ -152,11 +152,11 @@ Review gate: after each phase, `python scripts/normalize.py --check` passes from
 
 ## Phase Index
 
-| Phase | Title | Status | Dependencies |
-| --- | --- | --- | --- |
-| 173 | Archive Scaffold, Provenance And Deterministic Normalizer | pending | — |
-| 174 | Core Combat Catalogues | pending | 173 |
-| 175 | Behaviour, Encounter And Fixed-Room Transposition | pending | 174 |
-| 176 | Coverage Audit, Conflict Reports And Deterministic Rebuild | pending | 175 |
+| Phase | Title | Status | Dependencies | Outcome |
+| --- | --- | --- | --- | --- |
+| 173 | Archive Scaffold, Provenance And Deterministic Normalizer | complete | — | Added the archive scaffold, provenance and license files, complete inventory/manifest, and deterministic normalizer/checker. |
+| 174 | Core Combat Catalogues | complete | 173 | Normalized combat objects, projectiles, texture references, archetypes and behavior registrations for all 55 extract worlds. |
+| 175 | Behaviour, Encounter And Fixed-Room Transposition | complete | 174 | Normalized per-world encounters, fixed-room or procedural layouts, structured behaviors and conflict, gap and unparsed reports. |
+| 176 | Coverage Audit, Conflict Reports And Deterministic Rebuild | complete | 175 | Completed the coverage and source audit, generated INDEX.md and HANDOFF.md, and verified byte-identical deterministic rebuilds. |
 
-Phase prompts live in `docs/plan/phase-173.md` through `docs/plan/phase-176.md`.
+Phase prompts and execution records live in `docs/plan-archive/phase-173.md` through `docs/plan-archive/phase-176.md`.

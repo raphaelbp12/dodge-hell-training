@@ -2,9 +2,11 @@
 
 > Part of [plan V62](../plan-v62.md). [The implementation plan](../../implementation-plan.md) is the authority for how to work; plan V62 is the authority for what this phase builds. Decisions cited as `DC-V62-n` are in that file.
 
+Outcome: added truthful provenance and license files, complete inventory/source manifest, and a deterministic stdlib normalizer/checker for the Exalted Sanctum archive.
+
 ### Step 173.1 - Archive Skeleton, Provenance, Inventory
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
@@ -22,7 +24,7 @@ Create the top-level `exalted-sanctum-data/` archive skeleton per DC-V62-1/2/3. 
 
 ### Step 173.2 - Normalized Schema And `--check` Contract
 
-Status: pending. Dependencies: 173.1.
+Status: complete. Dependencies: 173.1.
 
 **Implementation prompt**
 

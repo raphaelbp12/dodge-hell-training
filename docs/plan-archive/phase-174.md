@@ -2,9 +2,11 @@
 
 > Part of [plan V62](../plan-v62.md). [The implementation plan](../../implementation-plan.md) is the authority for how to work; plan V62 is the authority for what this phase builds. Decisions cited as `DC-V62-n` are in that file.
 
+Outcome: normalized the combat object, projectile and texture catalogues plus behavior registrations and archetypes for all 55 extract worlds, with conflicts and unparsed records.
+
 ### Step 174.1 - Objects, Projectiles And Texture References
 
-Status: pending. Dependencies: 173.2.
+Status: complete. Dependencies: 173.2.
 
 **Implementation prompt**
 
@@ -23,7 +25,7 @@ Implement the parsing in `scripts/normalize.py`; no hand-edited generated JSON. 
 
 ### Step 174.2 - Behavior Registrations And Normalized Archetypes
 
-Status: pending. Dependencies: 174.1.
+Status: complete. Dependencies: 174.1.
 
 **Implementation prompt**
 
