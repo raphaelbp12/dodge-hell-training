@@ -58,3 +58,10 @@ Status: pending. Dependencies: 171.1.
 - Screenshots retaken into `app/foundry-shots.local/` under their eight names, with `?effects=full` and a temporary spec that is deleted. They show the three-slot grate furnaces, the Crucible with its gear face and the Foundry home card.
 - Owner: paste the updated description into the itch.io page after merge (the deploy does not update it). The values are a first build awaiting their play test.
 
+## Review round 1
+
+- DC-V60-8 rule: both validators (`validate/monster.ts`, `encounter/validate.ts`) now reject `exitWhenSpawnsDestroyed` when the same boss also spawns a phase-spawn archetype from a sub-phase of the same phase, a spawn wave, or an earlier phase with `despawnOnExit: false`. Tests in `spawns-destroyed-phase.test.ts` (one per source, in each validator, plus an accepted `despawnOnExit: true` case). The runtime predicate is unchanged. `docs/mechanics.md` and DC-V60-8 in `docs/plan-v60.md` state the rule.
+- `foundry-rivet` colours changed to a pale heat body (`#FFE2B0`) with copper ends (`#B4633A`); size, rows and hitbox unchanged; the rules fingerprint did not change. The Look sentence in `docs/plan-v60.md` is updated.
+- `layout.test.ts` gained a foundry test that the gears hold one fixed pose at clock 0, which is what the shared renderer draws under reduced motion.
+- Screenshots `3`, `4b`, `5b` and `6` retaken. The unselected phase chips on the home card read normally once the page has settled; the earlier near-black text was a capture during the fade-in. `PhaseSelector` is unchanged.
+

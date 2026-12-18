@@ -110,6 +110,17 @@ describe("backdrop layout", () => {
         expect(distanceOutsideArena(arena, prim.pts[0]!, prim.pts[1]!)).toBeGreaterThan(3);
       }
     });
+    // The renderer draws every theme at clock 0 under reduced motion (backdrop.ts `draw`), so the gears hold one fixed pose.
+    it("holds one fixed pose inside its drift range at clock 0, which is what reduced motion draws", () => {
+      for (const prim of scenery.animated) {
+        const pose = animationAt(prim.anim!, 0);
+        expect(animationAt(prim.anim!, 0)).toEqual(pose);
+        expect(pose.alpha).toBe(1);
+        expect(Math.abs(pose.dx)).toBeLessThanOrEqual(prim.anim!.amountTiles);
+        expect(Math.abs(pose.dy)).toBeLessThanOrEqual(prim.anim!.amountTiles);
+        expect(animationAt(prim.anim!, prim.anim!.periodSeconds / 4)).not.toEqual(pose);
+      }
+    });
   });
   it("measures clearance by true distance", () => {
     expect(distanceOutsideArena(shapes[0]!, 10 + 15, 10)).toBeCloseTo(3);

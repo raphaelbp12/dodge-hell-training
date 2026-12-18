@@ -155,9 +155,48 @@ test("validateEncounterConfig accepts the field on a well-formed phase and rejec
   expect(() => validateEncounterConfig(validatorConfig({}, {}, true))).toThrow(/exitWhenSpawnsDestroyed/);
 });
 
+// DC-V60-8 (added after review): the early exit looks at owner and archetype only, so the validators refuse the
+// field when the same boss also spawns that archetype from a source the exit does not count and may leave alive.
+const subPhase = { id: "sub", durationSeconds: 1, telegraphSeconds: 0, invulnerableOnEnterSeconds: 0, movement: null, attacks: [], spawns: [workers()] };
+const wave = { archetypeId: "small-worker-bee", firstSpawnSeconds: 1, everySeconds: 1, patterns: [[CENTRE]], maxConcurrent: 1 };
+/** Earlier phase, the furnace phase with the field, then a last phase. */
+function threePhases(earlier: Partial<PhaseSpec>, furnace: Partial<PhaseSpec> = {}): EncounterConfig {
+  const [first, last] = phases(furnace, PRIMARY);
+  const config = validatorConfig();
+  return {
+    ...config,
+    archetypes: {
+      ...config.archetypes,
+      [PRIMARY.id]: { ...PRIMARY, phases: [{ ...last, id: "earlier", exitAfterSeconds: EXIT_SECONDS, spawns: [workers()], ...earlier }, first, last] },
+    },
+  };
+}
+
+test("validateEncounterConfig rejects exitWhenSpawnsDestroyed when the phase's own sub-phase spawns the archetype", () => {
+  expect(() => validateEncounterConfig(validatorConfig({ subPhases: [subPhase] }))).toThrow(/sub-phase/);
+});
+
+test("validateEncounterConfig rejects exitWhenSpawnsDestroyed when the archetype's spawn waves spawn the archetype", () => {
+  const config = validatorConfig();
+  const withWave = { ...config, archetypes: { ...config.archetypes, [PRIMARY.id]: { ...config.archetypes[PRIMARY.id], spawnWaves: [wave] } } };
+  expect(() => validateEncounterConfig(withWave)).toThrow(/spawn wave/);
+});
+
+test.each([
+  ["a phase-level spawn", { spawns: [workers(false)] }],
+  ["a sub-phase spawn", { spawns: null, subPhases: [{ ...subPhase, spawns: [workers(false)] }] }],
+] as const)("validateEncounterConfig rejects exitWhenSpawnsDestroyed after an earlier phase's %s kept on exit", (_name, earlier) => {
+  expect(() => validateEncounterConfig(threePhases(earlier as Partial<PhaseSpec>))).toThrow(/earlier phase/);
+});
+
+test("validateEncounterConfig accepts exitWhenSpawnsDestroyed after an earlier phase's spawn that despawns on exit", () => {
+  expect(() => validateEncounterConfig(threePhases({ spawns: [workers(true)] }))).not.toThrow();
+  expect(() => validateEncounterConfig(threePhases({ spawns: null, subPhases: [subPhase] }))).not.toThrow();
+});
+
 // Authored data.
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
-function authored(edit: (phases: Json[]) => void) {
+function authored(edit: (phases: Json[], archetype: Json) => void) {
   const files = structuredClone(AUTHORED_MONSTER_FILES) as Json;
   const source = files["killer-bee-queen"].phases[0] as Json;
   const base = { ...source, subPhases: null, attacks: [] };
@@ -173,7 +212,7 @@ function authored(edit: (phases: Json[]) => void) {
   ];
   files["killer-bee-queen"].phases = phases;
   delete files["killer-bee-queen"].spawnWaves;
-  edit(phases);
+  edit(phases, files["killer-bee-queen"]);
   return () => validateArchetypes({ archetypes: files }, new Set(Object.keys(AUTHORED_PROJECTILES)), 9999);
 }
 
@@ -197,4 +236,48 @@ test("authored data rejects the field without exitAfterSeconds, without spawns, 
     authored((phases) => Object.assign(phases[1], { exitAfterSeconds: EXIT_SECONDS, spawns: phases[0].spawns, exitWhenSpawnsDestroyed: true })),
   ).toThrow(/exitWhenSpawnsDestroyed/);
   expect(authored((phases) => (phases[0].spawns[0].archetype = "orrery-lamp"))).toThrow(/exitWhenSpawnsDestroyed/);
+});
+
+const authoredSpawn = (despawnOnExit: boolean): Json => ({
+  archetype: "small-worker-bee",
+  count: WORKERS,
+  despawnOnExit,
+  startPhaseIndex: 0,
+  placement: { kind: "ring-around-owner", radiusTiles: 3 },
+});
+const authoredSub = (despawnOnExit = true): Json => ({
+  id: "sub",
+  durationSeconds: 1,
+  telegraphSeconds: 0,
+  invulnerableOnEnterSeconds: 0,
+  movement: null,
+  attacks: [],
+  spawns: [authoredSpawn(despawnOnExit)],
+});
+/** Puts an earlier phase in front of the furnace phase; the old last phase stays last. */
+const withEarlier = (edit: (earlier: Json) => void) => (phases: Json[]) => {
+  const earlier = { ...phases[1], id: "earlier", exitAfterSeconds: EXIT_SECONDS, spawns: [authoredSpawn(true)] };
+  edit(earlier);
+  phases.unshift(earlier);
+};
+
+test("authored data rejects exitWhenSpawnsDestroyed when the phase's own sub-phase spawns the archetype", () => {
+  expect(authored((phases) => (phases[0].subPhases = [authoredSub()]))).toThrow(/sub-phase/);
+});
+
+test("authored data rejects exitWhenSpawnsDestroyed when the archetype's spawn waves spawn the archetype", () => {
+  const wave = { archetype: "small-worker-bee", firstSpawnSeconds: 1, everySeconds: 1, patterns: [[{ x: 0, y: 0 }]], maxConcurrent: 1 };
+  expect(authored((_phases, archetype) => (archetype.spawnWaves = [wave]))).toThrow(/spawn wave/);
+});
+
+test.each([
+  ["a phase-level spawn", (earlier: Json) => (earlier.spawns = [authoredSpawn(false)])],
+  ["a sub-phase spawn", (earlier: Json) => Object.assign(earlier, { spawns: null, subPhases: [authoredSub(false)] })],
+])("authored data rejects exitWhenSpawnsDestroyed after an earlier phase's %s kept on exit", (_name, edit) => {
+  expect(authored(withEarlier(edit))).toThrow(/earlier phase/);
+});
+
+test("authored data accepts exitWhenSpawnsDestroyed after an earlier phase's spawn that despawns on exit", () => {
+  expect(authored(withEarlier(() => {}))).not.toThrow();
+  expect(authored(withEarlier((earlier) => Object.assign(earlier, { spawns: null, subPhases: [authoredSub()] })))).not.toThrow();
 });

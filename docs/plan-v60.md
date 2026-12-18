@@ -55,7 +55,7 @@ Defaults proposed by the agent, confirmed by the owner's instruction to execute 
 - **DC-V60-5.** It is cleared by reducing the Crucible to zero health. It has no survive goal.
 - **DC-V60-6.** A furnace left burning stays in the finale. This needs no new rule: the furnaces are spawned with `despawnOnExit: false` and carry their own second phase, timed to begin when the Crucible's phase 3 times out.
 - **DC-V60-7.** `exitWhenSpawnsDestroyed: true` is allowed only on a phase that also has `exitAfterSeconds`, has at least one phase-level spawn, spawns only archetypes with `health`, and is not the last phase. The time limit stays as a fallback, so a player who ignores the furnaces is never stuck.
-- **DC-V60-8.** Only the phase's own `spawns` count. Sub-phase spawns, wave spawns and minions of earlier phases do not, and neither does anything a spawned enemy creates.
+- **DC-V60-8.** Only the phase's own `spawns` count. Sub-phase spawns, wave spawns and minions of earlier phases do not, and neither does anything a spawned enemy creates. Added after review: the check matches owner and archetype only, so both validators reject the field when the same boss also spawns that archetype from a sub-phase of the same phase, from a spawn wave, or from an earlier phase with `despawnOnExit: false`.
 - **DC-V60-9.** The early exit overrides the minimum dwell time that `exitAfterSeconds` otherwise imposes. In a drill it follows the same path as every other exit.
 - **DC-V60-10.** The reversing arms of Pendulum are two cycling sub-phases whose rings turn at opposite rates, the second starting at the angle where the first ends. No reversing ring pattern is built.
 - **DC-V60-11.** A drill of Last Heat alone starts with no furnaces, the easiest version. A drill of phases 3 and 4 together plays the choice in full.
@@ -158,7 +158,7 @@ The unused block of DC-V60-4: fire rate, damage and health 0.75 on easy, 1 on no
 | Nudged colours | Copper `0xb4633b`, iron `0x4a4541`, soot `0x16120e` on bodies and `0x17120e` in the backdrop, each one step off a shot colour. Heat is `0xf0c04c` on bodies, because the sheet's tone blended over the floor is counted as an enemy colour. |
 | Home card | Accent `#E58B4A`. Emblem: one ring with three filled dots round it. |
 
-Projectile appearances (`pixelsPerTile` 9, `source: "trainer-authored, plan V60"`): `foundry-cog` copper with a pale centre, `foundry-rivet` iron with a heat edge, `foundry-ember` heat with a pale centre, and `foundry-slag` as a bomb frame in copper. The implementer draws symmetrical rows that match each body's size.
+Projectile appearances (`pixelsPerTile` 9, `source: "trainer-authored, plan V60"`): `foundry-cog` copper with a pale centre, `foundry-rivet` a pale heat body with copper ends (changed after review: the first draft's iron body vanished on the dark floor), `foundry-ember` heat with a pale centre, and `foundry-slag` as a bomb frame in copper. The implementer draws symmetrical rows that match each body's size.
 
 ## Architecture
 

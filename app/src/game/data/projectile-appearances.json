@@ -748,7 +748,7 @@
     },
     "foundry-rivet": {
       "template": "foundry-rivet",
-      "palette": { "A": "#4A4540", "B": "#F0A04B" },
+      "palette": { "A": "#FFE2B0", "B": "#B4633A" },
       "source": "trainer-authored, plan V60"
     },
     "foundry-ember": {
