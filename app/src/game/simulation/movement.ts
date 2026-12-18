@@ -371,6 +371,12 @@ function advanceEnemyMovement(
     : phaseMovement;
   switch (movement.kind) {
     case "chase":
+      if (
+        movement.stopWithinTiles !== undefined &&
+        distanceBetween(enemy.positionTiles, state.player.positionTiles) <=
+          movement.stopWithinTiles
+      )
+        return enemy.positionTiles;
       return pursueBody(
         archetype.verticesTiles,
         enemy.positionTiles,
@@ -387,14 +393,31 @@ function advanceEnemyMovement(
         movement.speedTilesPerSecond * stepSeconds,
       );
     case "orbit":
-      // Held in place until whole fixed steps since spawn reach the start
-      // delay (step counting as in `chase-return-cycle`).
+      // Held in place until whole fixed steps since the active movement scope
+      // entered reach the start delay (phase entry for phase-level movement,
+      // sub-phase entry for a sub-phase override; step counting as in
+      // `chase-return-cycle`).
       if (
         movement.startAfterSeconds !== undefined &&
-        Math.round((state.elapsedSeconds - enemy.spawnedAtSeconds) / stepSeconds) <
+        Math.round((state.elapsedSeconds - enemy.subPhaseEnteredAtSeconds) / stepSeconds) <
           Math.round(movement.startAfterSeconds / stepSeconds)
       )
         return enemy.positionTiles;
+      if (movement.center === "owner") {
+        const owner =
+          enemy.spawnedByEnemyId === null
+            ? undefined
+            : state.enemies.find(
+                (candidate) => candidate.id === enemy.spawnedByEnemyId,
+              );
+        if (owner === undefined) return enemy.positionTiles;
+        return advanceOrbitMovement(
+          enemy,
+          movement,
+          owner.positionTiles,
+          stepSeconds,
+        );
+      }
       return advanceOrbitMovement(
         enemy,
         movement,

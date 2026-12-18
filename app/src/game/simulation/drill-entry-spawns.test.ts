@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { archetypeOf, ENCOUNTER_CONFIGS } from "../config/encounter";
 import type { EnemyState } from "../models";
 import { enterDrillPhase } from "./phases";
-import { createSimulation } from "./simulation";
+import { advanceSimulation, createSimulation } from "./simulation";
 
 const TEST_SEED = 20261028;
 
@@ -59,9 +59,22 @@ test("a Queen phase-6 drill loop re-entry replaces its nests and their workers",
   const archetype = archetypeOf(config, config.primaryArchetypeId);
   const state = createSimulation(config, TEST_SEED, { drill: { phaseIndices: [5], loop: true } });
   const boss = state.enemies[0];
+  const idle = { north: false, south: false, east: false, west: false };
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  // Plan V61: the hives spawn at 2.4 s, then their workers immediately after.
+  const spawnTicks = Math.ceil(2.6 / config.simulation.fixedStepSeconds);
+  for (let tick = 0; tick < spawnTicks && state.enemies.length === 1; tick++)
+    advanceSimulation(state, config.simulation.fixedStepSeconds, idle);
+  for (let tick = 0; tick < 3; tick++)
+    advanceSimulation(state, config.simulation.fixedStepSeconds, idle);
   const oldMinionIds = state.enemies.filter((enemy) => enemy !== boss).map((enemy) => enemy.id);
   expect(oldMinionIds.length).toBeGreaterThan(0);
   enterDrillPhase(state, boss, archetype, 5);
   const ids = state.enemies.map((enemy) => enemy.id);
   expect(ids.filter((id) => oldMinionIds.includes(id))).toEqual([]);
+  // The fresh phase spawns its hives and workers again on the 2.4 s schedule.
+  for (let tick = 0; tick < spawnTicks && state.enemies.length === 1; tick++)
+    advanceSimulation(state, config.simulation.fixedStepSeconds, idle);
+  expect(state.enemies.some((enemy) => enemy !== boss)).toBe(true);
+  expect(state.enemies.map((enemy) => enemy.id).filter((id) => oldMinionIds.includes(id))).toEqual([]);
 });

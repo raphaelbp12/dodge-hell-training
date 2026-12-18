@@ -525,9 +525,28 @@ describe("projectilesOfVolley: player-aimed ring", () => {
 });
 
 describe("projectilesOfVolley: a loaded study track with a player-aimed ring", () => {
-  const study = validateObservationExport(
+  // Plan V61's source-backed Queen has no player-aimed ring, so this test
+  // gives a loaded ring track that aim to keep exercising DC-V56-7.
+  const committed = validateObservationExport(
     JSON.parse(readFileSync(new URL("../../../docs/killer-bee-queen-study-TFclwuPtC94.json", import.meta.url), "utf8")),
   ) as StudyV6;
+  const ringIndex = committed.tracks.findIndex(
+    (track) => track.attack.pattern.kind === "ring" && track.attack.pattern.aim === undefined,
+  );
+  const study = validateObservationExport({
+    ...committed,
+    tracks: committed.tracks.map((track, index) =>
+      index === ringIndex
+        ? {
+            ...track,
+            attack: {
+              ...track.attack,
+              pattern: { ...(track.attack.pattern as Extract<typeof track.attack.pattern, { kind: "ring" }>), aim: "player" as const },
+            },
+          }
+        : track,
+    ),
+  }) as StudyV6;
   const windows = studyWindowsOfFile(study, AUTHORED_MONSTER_FILES["killer-bee-queen"]);
   const loaded = exportedTracksOf(study, windows).find(
     ({ track }) => track.attack.pattern.kind === "ring" && track.attack.pattern.aim === "player",

@@ -34,6 +34,7 @@ export function monstersOfEncounter(config: EncounterConfig): readonly string[] 
     for (const phase of config.archetypes[id]?.phases ?? []) {
       const spawns: readonly PhaseSpawnSpec[] = [
         ...(phase.spawns ?? []),
+        ...(phase.variants ?? []).flatMap((variant) => variant.spawns ?? []),
         ...(phase.subPhases ?? []).flatMap((sub) => sub.spawns ?? []),
       ];
       for (const spawn of spawns) visit(spawn.archetypeId);

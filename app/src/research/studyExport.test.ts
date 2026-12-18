@@ -34,14 +34,14 @@ type RawAttack = Record<string, unknown> & { id: string; projectile: string };
 type RawSegment = Record<string, unknown> & { id: string; attacks: RawAttack[] };
 type Raw = { phases: (RawSegment & { subPhases?: RawSegment[] | null })[] };
 
-const exported = (study: StudyV6, archetypeId = QUEEN) =>
+const exported = (study: StudyV6, archetypeId = QUEEN, cfg = config) =>
   JSON.parse(
     must(
       monsterFileTextFromStudy({
         archetypeId,
         study,
         currentRawFile: AUTHORED_MONSTER_FILES[archetypeId],
-        config,
+        config: cfg,
       }),
     ),
   ) as Raw;
@@ -137,7 +137,7 @@ describe("cadence export (plan V55 step 160.2)", () => {
 describe("monsterFileTextFromStudy: marks (plan V23 step 98.2)", () => {
   test("an untouched study exports every monster's file byte-identical", () => {
     const ids = Object.keys(AUTHORED_MONSTER_FILES);
-    expect(ids).toHaveLength(46);
+    expect(ids).toHaveLength(49);
     for (const id of ids)
       expect(
         must(
@@ -152,8 +152,15 @@ describe("monsterFileTextFromStudy: marks (plan V23 step 98.2)", () => {
       "machine-gun": { marks: volleys(11, 13, 13.1, 13.2, 15) },
     });
     const phase = phaseOf(exported(study), PHASE_6);
-    expect(phase.attacks.map((attack) => attack.id)).toEqual(["machine-gun"]);
-    const [attack] = phase.attacks;
+    expect(phase.attacks.map((attack) => attack.id)).toEqual([
+      "machine-gun-1-shot",
+      "machine-gun-3-shots",
+      "machine-gun-5-shots",
+      "machine-gun-7-shots",
+      "machine-gun-9-shots",
+      "machine-gun",
+    ]);
+    const attack = phase.attacks.find((entry) => entry.id === "machine-gun")!;
     expect(attack).not.toHaveProperty("cadence");
     // The mark at 11 s fires during the 2 s telegraph (Q03).
     expect(attack.marks).toEqual({ bursts: [[1], [3, 3.1, 3.2], [5]] });
@@ -163,7 +170,8 @@ describe("monsterFileTextFromStudy: marks (plan V23 step 98.2)", () => {
     const study = queenStudy([{ timeSeconds: 10, segmentId: PHASE_6 }], {
       "machine-gun": { marks: volleys(13, 13, 15) },
     });
-    expect(phaseOf(exported(study), PHASE_6).attacks[0].marks).toEqual({ bursts: [[3], [3], [5]] });
+    const attack = phaseOf(exported(study), PHASE_6).attacks.find((entry) => entry.id === "machine-gun")!;
+    expect(attack.marks).toEqual({ bursts: [[3], [3], [5]] });
   });
 
   test("a periodic track writes its period, and its stop when the end mark is in its first window", () => {
@@ -171,21 +179,24 @@ describe("monsterFileTextFromStudy: marks (plan V23 step 98.2)", () => {
     const stopped = queenStudy(boundaries, {
       "machine-gun": { marks: volleys(14.867, 15.067), periodSeconds: 4, endSeconds: 30 },
     });
-    expect(phaseOf(exported(stopped), PHASE_6).attacks[0].marks).toEqual({
+    const stoppedAttack = phaseOf(exported(stopped), PHASE_6).attacks.find((entry) => entry.id === "machine-gun")!;
+    expect(stoppedAttack.marks).toEqual({
       // One gap gives no split ratio, so each mark is its own burst (Q09).
       bursts: [[4.867], [5.067]],
       periodSeconds: 4,
       stopAfterSeconds: 20,
     });
     const open = queenStudy(boundaries, { "machine-gun": { marks: volleys(14.867), periodSeconds: 4 } });
-    expect(phaseOf(exported(open), PHASE_6).attacks[0].marks).toEqual({ bursts: [[4.867]], periodSeconds: 4 });
+    const openAttack = phaseOf(exported(open), PHASE_6).attacks.find((entry) => entry.id === "machine-gun")!;
+    expect(openAttack.marks).toEqual({ bursts: [[4.867]], periodSeconds: 4 });
   });
 
   test("a track that plays once exports no period and no stop, even with an end mark (Q07)", () => {
     const study = queenStudy([{ timeSeconds: 10, segmentId: PHASE_6 }], {
       "machine-gun": { marks: volleys(15), endSeconds: 30 },
     });
-    expect(phaseOf(exported(study), PHASE_6).attacks[0].marks).toEqual({ bursts: [[5]] });
+    const attack = phaseOf(exported(study), PHASE_6).attacks.find((entry) => entry.id === "machine-gun")!;
+    expect(attack.marks).toEqual({ bursts: [[5]] });
   });
 
   test("a track in two windows exports its first window's marks only (Q04)", () => {
@@ -197,7 +208,8 @@ describe("monsterFileTextFromStudy: marks (plan V23 step 98.2)", () => {
       ],
       { "machine-gun": { marks: volleys(15, 52, 53) } },
     );
-    expect(phaseOf(exported(study), PHASE_6).attacks[0].marks).toEqual({ bursts: [[5]] });
+    const attack = phaseOf(exported(study), PHASE_6).attacks.find((entry) => entry.id === "machine-gun")!;
+    expect(attack.marks).toEqual({ bursts: [[5]] });
   });
 
   test("a segment with no window keeps its shipped attacks and values byte-identical (Q16)", () => {
@@ -238,14 +250,14 @@ describe("monsterFileTextFromStudy: marks (plan V23 step 98.2)", () => {
 });
 
 describe("measured segment values (plan V23 step 98.3)", () => {
-  const SUB = "phase-7-beehemoths";
+  const FOUNDRY = "foundry-crucible";
+  const PENDULUM = "phase-2-pendulum";
 
-  test("each measured value is written: telegraph, invulnerable, sub-phase duration and exit time", () => {
+  test("each measured value is written: telegraph, invulnerable and exit time", () => {
     const study = queenStudy(
       [
         { timeSeconds: 10, segmentId: PHASE_6, telegraphEndSeconds: 14.0666 },
-        { timeSeconds: 43.1333, segmentId: `${SUB}/yellow`, telegraphEndSeconds: 44 },
-        { timeSeconds: 55.5, segmentId: `${SUB}/red` },
+        { timeSeconds: 43.1333, segmentId: "phase-7-beehemoths" },
         { timeSeconds: 70, segmentId: "phase-8-final" },
       ],
       {},
@@ -256,14 +268,29 @@ describe("measured segment values (plan V23 step 98.3)", () => {
     expect(phase6.telegraphSeconds).toBe(4.067);
     expect(phase6.invulnerableOnEnterSeconds).toBe(29.98);
     expect(phase6.exitAfterSeconds).toBe(33.133);
-    const phase7 = phaseOf(out, SUB);
-    // Yellow ends at red, a boundary of the same phase; red ends at another phase.
-    expect(phase7.subPhases![0].durationSeconds).toBe(12.367);
-    expect(phase7.subPhases![0].telegraphSeconds).toBe(0.867);
-    const shippedRed = (phaseOf(AUTHORED_MONSTER_FILES[QUEEN] as Raw, SUB).subPhases ?? []).find(
-      (sub) => sub.id === "red",
+  });
+
+  test("a sub-phase's duration and telegraph are written, and an unmeasured sub-phase keeps the shipped values", () => {
+    const study: StudyV6 = {
+      ...studyOf(FOUNDRY),
+      encounterId: "foundry",
+      boundaries: [
+        { timeSeconds: 10, segmentId: `${PENDULUM}/swing-out`, telegraphEndSeconds: 11.5 },
+        { timeSeconds: 22, segmentId: `${PENDULUM}/swing-back` },
+      ],
+    };
+    const out = exported(study, FOUNDRY, encounterConfigOf("foundry"));
+    const phase2 = phaseOf(out, PENDULUM);
+    // Swing-out ends at swing-back, a boundary of the same phase; swing-back is the last boundary.
+    expect(phase2.subPhases![0].durationSeconds).toBe(12);
+    expect(phase2.subPhases![0].telegraphSeconds).toBe(1.5);
+    const shippedBack = (phaseOf(AUTHORED_MONSTER_FILES[FOUNDRY] as Raw, PENDULUM).subPhases ?? []).find(
+      (sub) => sub.id === "swing-back",
     )!;
-    expect(phase7.subPhases!.find((sub) => sub.id === "red")!.durationSeconds).toBe(shippedRed.durationSeconds);
+    expect(phase2.subPhases!.find((sub) => sub.id === "swing-back")!.durationSeconds).toBe(shippedBack.durationSeconds);
+    expect(phase2.subPhases!.find((sub) => sub.id === "swing-back")!.telegraphSeconds).toBe(
+      shippedBack.telegraphSeconds,
+    );
   });
 
   test("a phase without exitAfterSeconds gains none, and a segment with no telegraph end keeps its telegraph", () => {
@@ -281,20 +308,21 @@ describe("measured segment values (plan V23 step 98.3)", () => {
   });
 
   test("a segment seen in several windows takes its first window's values, not the median (F100-2)", () => {
-    const study = queenStudy(
-      [
-        { timeSeconds: 10, segmentId: `${SUB}/blue`, telegraphEndSeconds: 15 },
-        { timeSeconds: 32, segmentId: `${SUB}/red`, telegraphEndSeconds: 33 },
-        { timeSeconds: 50, segmentId: `${SUB}/blue`, telegraphEndSeconds: 51 },
-        { timeSeconds: 60, segmentId: `${SUB}/red`, telegraphEndSeconds: 61 },
-        { timeSeconds: 61.5, segmentId: `${SUB}/blue`, telegraphEndSeconds: 62.5 },
-        { timeSeconds: 70, segmentId: `${SUB}/red` },
+    const study: StudyV6 = {
+      ...studyOf(FOUNDRY),
+      encounterId: "foundry",
+      boundaries: [
+        { timeSeconds: 10, segmentId: `${PENDULUM}/swing-out`, telegraphEndSeconds: 15 },
+        { timeSeconds: 32, segmentId: `${PENDULUM}/swing-back`, telegraphEndSeconds: 33 },
+        { timeSeconds: 50, segmentId: `${PENDULUM}/swing-out`, telegraphEndSeconds: 51 },
+        { timeSeconds: 60, segmentId: `${PENDULUM}/swing-back`, telegraphEndSeconds: 61 },
+        { timeSeconds: 61.5, segmentId: `${PENDULUM}/swing-out`, telegraphEndSeconds: 62.5 },
+        { timeSeconds: 70, segmentId: `${PENDULUM}/swing-back` },
       ],
-      {},
-    );
-    const blue = measuredSegmentValues(study, `${SUB}/blue`);
-    expect(blue.durationSeconds).toBe(22);
-    expect(blue.telegraphSeconds).toBe(5);
+    };
+    const swingOut = measuredSegmentValues(study, `${PENDULUM}/swing-out`);
+    expect(swingOut.durationSeconds).toBe(22);
+    expect(swingOut.telegraphSeconds).toBe(5);
   });
 
   test("a span away from every boundary is not attributed to the segment (E05)", () => {
@@ -304,13 +332,14 @@ describe("measured segment values (plan V23 step 98.3)", () => {
     expect(measuredSegmentValues(study, PHASE_6).invulnerableOnEnterSeconds).toBeNull();
   });
 
-  test("the committed study's phase 6 measures a 4.067 s telegraph and a 33.133 s exit", () => {
+  test("the committed study's phase 6 measures no telegraph and a 31.4 s invulnerable exit", () => {
     const committed = JSON.parse(
       readFileSync(new URL("../../../docs/killer-bee-queen-study-TFclwuPtC94.json", import.meta.url), "utf8"),
     ) as StudyV6;
     const measured = measuredSegmentValues(committed, PHASE_6);
-    expect(measured.telegraphSeconds).toBe(4.067);
-    expect(measured.exitAfterSeconds).toBe(33.133);
+    expect(measured.telegraphSeconds).toBeNull();
+    expect(measured.invulnerableOnEnterSeconds).toBe(31.4);
+    expect(measured.exitAfterSeconds).toBe(31.4);
   });
 });
 
@@ -349,12 +378,16 @@ describe("bombVariantOf (plan V23 Q14)", () => {
   });
 
   test("an exported bomb track fires its -measured projectile", () => {
-    const study = queenStudy([{ timeSeconds: 9, segmentId: "phase-1-honey-pond/circle-room" }], {
+    const study = queenStudy([{ timeSeconds: 9, segmentId: "phase-1-honey-pond" }], {
       "blue-bomb-ring": { marks: thrown },
     });
     const phase1 = phaseOf(exported(study), "phase-1-honey-pond");
     expect(phase1.attacks.map((attack) => [attack.id, attack.projectile])).toEqual([
+      ["red-stinger-spread", "red-stinger-large-v1"],
+      ["yellow-stinger-spread", "yellow-stinger-small-v1"],
+      ["blue-stinger-spread", "blue-stinger-large"],
       ["blue-bomb-ring", "blue-bomb-ring-measured"],
+      ["white-bomb-targeted", "white-bomb-targeted-v61"],
     ]);
   });
 });

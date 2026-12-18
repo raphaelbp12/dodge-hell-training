@@ -147,6 +147,14 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
       "foundry-rivet": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "foundry-ember": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "foundry-slag": { frameOuterPixels: [3], borderPixels: 1 },
+      "nest-queen-stinger-large": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "nest-queen-yellow-stinger-large": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "nest-red-ball": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "nest-blue-ball": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "nest-hive-shot": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "nest-hive-range-shot": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "nest-minion-stinger-small": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "nest-minion-stinger-large": { widthPixels: 1, heightPixels: 1, rows: ["."] },
     },
     appearances: Object.fromEntries(
       [

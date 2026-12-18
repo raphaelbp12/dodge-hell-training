@@ -173,7 +173,13 @@ export function liveShardBoundPerEnemy(
             ),
           )
         : 0;
-      return attackSetShardBound(config, phase.attacks) + subPhaseMax;
+      const phaseAttacksMax = Math.max(
+        attackSetShardBound(config, phase.attacks),
+        ...(phase.variants ?? []).map((variant) =>
+          attackSetShardBound(config, variant.attacks),
+        ),
+      );
+      return phaseAttacksMax + subPhaseMax;
     }),
   );
 }

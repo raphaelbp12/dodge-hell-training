@@ -110,10 +110,10 @@ export function effectiveMarkPeriods(
   attacks: readonly Readonly<{ marks?: AttackMarks }>[],
 ): (number | undefined)[] | undefined {
   const derived = derivedMarkPeriod(attacks);
-  if (derived === undefined) return undefined;
-  return attacks.map(({ marks }) =>
+  const periods = attacks.map(({ marks }) =>
     marks === undefined ? undefined : (marks.periodSeconds ?? derived),
   );
+  return periods.some((period) => period !== undefined) ? periods : undefined;
 }
 
 /** A player input with no key held. */

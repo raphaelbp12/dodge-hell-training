@@ -1,4 +1,5 @@
 import type {
+  AttackSpec,
   EncounterConfig,
   EnemyArchetype,
   HealthSpec,
@@ -19,6 +20,11 @@ import {
 } from "./validate-attack";
 import type { Vector2 } from "../../models";
 import { validatePermanentConditions } from "../validate/projectile";
+import {
+  validateHealPerLivingMinionSpec,
+  validatePhaseVariants,
+  validateSpawnSpecs,
+} from "./validate-phase-extras";
 
 function assertBodyInsideArena(
   vertices: Parameters<typeof transformBodyVertices>[0],
@@ -37,7 +43,11 @@ function reachableArchetypeIds(config: EncounterConfig): Set<string> {
     if (seen.has(id)) return;
     seen.add(id);
     for (const phase of config.archetypes[id]?.phases ?? [])
-      for (const spawn of [...(phase.spawns ?? []), ...(phase.subPhases ?? []).flatMap((sub) => sub.spawns ?? [])])
+      for (const spawn of [
+        ...(phase.spawns ?? []),
+        ...(phase.variants ?? []).flatMap((variant) => variant.spawns ?? []),
+        ...(phase.subPhases ?? []).flatMap((sub) => sub.spawns ?? []),
+      ])
         visit(spawn.archetypeId);
   };
   visit(config.primaryArchetypeId);
@@ -158,9 +168,22 @@ export function validateEncounterConfig(config: EncounterConfig): void {
   validateOwnerAimedAttacksAreAttached(config);
 }
 
-/** Every attack scope of one archetype: each phase, then its sub-phases. */
-function attackScopes(archetype: EnemyArchetype) {
-  return archetype.phases.flatMap((phase) => [phase, ...(phase.subPhases ?? [])]);
+type AttackScope = Readonly<{
+  attacks: readonly AttackSpec[];
+  spawns: readonly PhaseSpawnSpec[] | null;
+  movement?: MovementSpec | null;
+}>;
+
+/** Every attack scope of one archetype: each phase, its variants, then its sub-phases. */
+function attackScopes(archetype: EnemyArchetype): AttackScope[] {
+  return archetype.phases.flatMap((phase) => [
+    phase,
+    ...(phase.variants ?? []).map((variant) => ({
+      attacks: variant.attacks,
+      spawns: variant.spawns,
+    })),
+    ...(phase.subPhases ?? []),
+  ]);
 }
 
 /**
@@ -192,6 +215,12 @@ function validateOwnerAimedAttacksAreAttached(config: EncounterConfig): void {
       throw new RangeError(`Archetype ${id} has an owner-distance gate but is never spawned by an owner`);
     if (scopes.some((scope) => scope.movement?.kind === "square-loop"))
       throw new RangeError(`Archetype ${id} has a square-loop movement but is never spawned by an owner`);
+    if (
+      scopes.some(
+        (scope) => scope.movement?.kind === "orbit" && scope.movement.center === "owner",
+      )
+    )
+      throw new RangeError(`Archetype ${id} has an orbit centered on its owner but is never spawned by an owner`);
   }
 }
 
@@ -223,11 +252,18 @@ export function movementSpeedTilesPerSecond(movement: MovementSpec): number {
 
 /** Validates one archetype's authored movement kind and its own fields. */
 function validateMovementSpec(movement: MovementSpec): void {
+  const extra = movement as MovementSpec & { stopWithinTiles?: unknown; center?: unknown };
+  if (movement.kind !== "chase" && extra.stopWithinTiles !== undefined)
+    throw new RangeError('stopWithinTiles must only be authored when movement is "chase"');
+  if (movement.kind !== "orbit" && extra.center !== undefined)
+    throw new RangeError('orbit center must only be authored when movement is "orbit"');
   if (movement.kind === "chase" || movement.kind === "move-to-point") {
     // Nonnegative, not strictly positive: the debug panel's chase-speed
     // slider spans down to 0 (G: F3), and only the shipped encounter's own
     // rule (validateShippedEncounter) holds a chase speed below the Paladin's.
     assertNonnegative(movement.speedTilesPerSecond, "speedTilesPerSecond");
+    if (movement.kind === "chase" && movement.stopWithinTiles !== undefined)
+      assertNonnegative(movement.stopWithinTiles, "stopWithinTiles");
     if (movement.kind === "move-to-point" && movement.target !== "arena-center")
       throw new RangeError('move-to-point target must be "arena-center"');
   } else if (movement.kind === "orbit") {
@@ -246,6 +282,8 @@ function validateMovementSpec(movement: MovementSpec): void {
       !Number.isFinite(movement.initialPhaseDegrees)
     )
       throw new RangeError("orbitInitialPhaseDegrees must be finite");
+    if (movement.center !== undefined && movement.center !== "owner")
+      throw new RangeError('orbit center must be "owner" when present');
   } else if (movement.kind === "wander") {
     assertPositive(movement.speedTilesPerSecond, "speedTilesPerSecond");
     assertPositive(movement.retargetSeconds, "retargetSeconds");
@@ -307,42 +345,15 @@ function validateSubPhaseSpec(
   config: EncounterConfig,
   subPhase: SubPhaseSpec,
 ): void {
+  const stray = subPhase as unknown as Record<string, unknown>;
+  for (const field of ["variants", "retireOnEnter", "healPerLivingMinion"])
+    if (stray[field] !== undefined)
+      throw new RangeError(`${field} must only be authored on a top-level phase`);
   for (const attack of subPhase.attacks) validateAttackSpec(config, attack);
   if (subPhase.movement !== null) validateMovementSpec(subPhase.movement);
   assertPositive(subPhase.durationSeconds, "durationSeconds");
   validateTelegraphSpec(subPhase);
-  validateSpawnSpecs(config, subPhase.spawns);
-}
-
-function validateSpawnSpec(
-  config: EncounterConfig,
-  spawn: PhaseSpawnSpec,
-): void {
-  if (!Number.isSafeInteger(spawn.count) || spawn.count <= 0)
-    throw new RangeError("spawn count must be a positive safe integer");
-  if (spawn.count > config.maxConcurrentMinions)
-    throw new RangeError("spawn count must not exceed maxConcurrentMinions");
-  if (!config.archetypes[spawn.archetypeId])
-    throw new RangeError("spawn archetypeId must name a defined archetype");
-  const spawnedPhases = config.archetypes[spawn.archetypeId].phases;
-  if (
-    !Number.isSafeInteger(spawn.startPhaseIndex) ||
-    spawn.startPhaseIndex < 0 ||
-    spawn.startPhaseIndex >= spawnedPhases.length
-  )
-    throw new RangeError(
-      "spawn startPhaseIndex must index the spawned archetype's phases",
-    );
-  if (spawn.placement.kind === "offsets-from-owner") {
-    if (spawn.placement.instances.length !== spawn.count)
-      throw new RangeError("count must equal the number of placement instances");
-  } else if (spawn.placement.kind === "ring-around-owner")
-    assertPositive(spawn.placement.radiusTiles, "radiusTiles");
-  else {
-    assertPositive(spawn.placement.ringRadiusFraction, "ringRadiusFraction");
-    if (spawn.placement.ringRadiusFraction >= 1)
-      throw new RangeError("ringRadiusFraction must be inside the arena, below 1");
-  }
+  validateSpawnSpecs(config, subPhase.spawns, false);
 }
 
 function validateTelegraphSpec(scope: {
@@ -353,20 +364,13 @@ function validateTelegraphSpec(scope: {
   assertNonnegative(scope.invulnerableOnEnterSeconds, "invulnerableOnEnterSeconds");
 }
 
-function validateSpawnSpecs(
-  config: EncounterConfig,
-  spawns: readonly PhaseSpawnSpec[] | null,
-): void {
-  if (spawns === null) return;
-  if (spawns.length === 0) throw new RangeError("spawns must not be an empty array");
-  for (const spawn of spawns) validateSpawnSpec(config, spawn);
-}
-
 function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
   for (const attack of phase.attacks) validateAttackSpec(config, attack);
   validateMovementSpec(phase.movement);
   if (phase.progression !== null) validateProgressionSpec(phase.progression);
   validateTelegraphSpec(phase);
+  if (phase.retireOnEnter !== undefined && phase.retireOnEnter !== true)
+    throw new RangeError("retireOnEnter must be true when present");
   if (phase.exitAfterSeconds !== null)
     assertPositive(phase.exitAfterSeconds, "exitAfterSeconds");
   if (phase.exitAfterClockSeconds !== undefined) {
@@ -382,17 +386,35 @@ function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
     for (const subPhase of phase.subPhases)
       validateSubPhaseSpec(config, subPhase);
   }
+  validatePhaseVariants(config, phase);
+  validateHealPerLivingMinionSpec(config, phase);
   if (phase.exitWhenSpawnsDestroyed !== undefined) {
-    if (phase.exitWhenSpawnsDestroyed !== true)
-      throw new RangeError("exitWhenSpawnsDestroyed must be true when present");
+    const exit = phase.exitWhenSpawnsDestroyed;
+    if (exit !== true) {
+      if (typeof exit !== "object" || exit === null)
+        throw new RangeError("exitWhenSpawnsDestroyed must be true or an object with count and delaySeconds");
+      assertPositiveSafeInteger(exit.count, "exitWhenSpawnsDestroyed.count");
+      assertNonnegative(exit.delaySeconds, "exitWhenSpawnsDestroyed.delaySeconds");
+    }
     if (phase.exitAfterSeconds === null)
       throw new RangeError("exitWhenSpawnsDestroyed needs exitAfterSeconds as its time limit");
-    if (phase.spawns === null || phase.spawns.length === 0)
+    if (phase.spawns === null && phase.variants === undefined)
       throw new RangeError("exitWhenSpawnsDestroyed needs phase-level spawns");
-    if (phase.spawns.some((spawn) => config.archetypes[spawn.archetypeId]?.health === undefined))
+    if (
+      phase.spawns !== null &&
+      phase.spawns.length === 0
+    )
+      throw new RangeError("exitWhenSpawnsDestroyed needs phase-level spawns");
+    if (phase.variants?.some((variant) => variant.spawns === null || variant.spawns.length === 0))
+      throw new RangeError("exitWhenSpawnsDestroyed needs phase-level spawns in every variant");
+    const spawnedArchetypes = [
+      ...(phase.spawns ?? []),
+      ...(phase.variants ?? []).flatMap((variant) => variant.spawns ?? []),
+    ];
+    if (spawnedArchetypes.some((spawn) => config.archetypes[spawn.archetypeId]?.health === undefined))
       throw new RangeError("exitWhenSpawnsDestroyed needs every spawned archetype to have health");
   }
-  validateSpawnSpecs(config, phase.spawns);
+  validateSpawnSpecs(config, phase.spawns, true);
 }
 
 /**
@@ -409,6 +431,8 @@ function validatePhases(
     throw new RangeError("An archetype requires at least one phase");
   if (phases[0].enterAtHpFraction !== 1)
     throw new RangeError("The first phase must enter at HP fraction 1");
+  if (phases[0].variants !== undefined)
+    throw new RangeError("variants must only be authored on a non-first phase");
   let previousPhase: PhaseSpec | null = null;
   for (const phase of phases) {
     if (phase.enterAtHpFraction <= 0 || phase.enterAtHpFraction > 1)
@@ -441,16 +465,26 @@ function validatePhases(
  */
 function validateSpawnsDestroyedSources(archetype: EnemyArchetype): void {
   archetype.phases.forEach((phase, index) => {
-    if (phase.exitWhenSpawnsDestroyed !== true) return;
+    if (phase.exitWhenSpawnsDestroyed === undefined) return;
     // `validatePhaseSpec` has already refused the field without phase-level spawns.
-    for (const { archetypeId } of phase.spawns!) {
+    const spawnedIds = new Set(
+      [
+        ...(phase.spawns ?? []),
+        ...(phase.variants ?? []).flatMap((variant) => variant.spawns ?? []),
+      ].map((spawn) => spawn.archetypeId),
+    );
+    for (const archetypeId of spawnedIds) {
       const named = `exitWhenSpawnsDestroyed cannot be used when ${archetype.id} also spawns ${archetypeId}`;
       if (phase.subPhases?.some((sub) => sub.spawns?.some((spawn) => spawn.archetypeId === archetypeId)))
         throw new RangeError(`${named} from a sub-phase of the same phase`);
       if (archetype.spawnWaves?.some((wave) => wave.archetypeId === archetypeId))
         throw new RangeError(`${named} from a spawn wave`);
       const keptByEarlier = archetype.phases.slice(0, index).some((earlier) =>
-        [...(earlier.spawns ?? []), ...(earlier.subPhases ?? []).flatMap((sub) => sub.spawns ?? [])].some(
+        [
+          ...(earlier.spawns ?? []),
+          ...(earlier.variants ?? []).flatMap((variant) => variant.spawns ?? []),
+          ...(earlier.subPhases ?? []).flatMap((sub) => sub.spawns ?? []),
+        ].some(
           (spawn) => spawn.archetypeId === archetypeId && !spawn.despawnOnExit,
         ),
       );
@@ -482,6 +516,14 @@ function validateArchetype(
               (entry) => "aim" in entry && entry.aim === "front",
             ),
         ),
+      ) ||
+      (phase.variants ?? []).some((variant) =>
+        variant.attacks.some(
+          (attack) =>
+            (attack.pattern.kind === "one-of" ? attack.pattern.patterns : [attack.pattern]).some(
+              (entry) => "aim" in entry && entry.aim === "front",
+            ),
+        ),
       ),
     )
   )
@@ -489,6 +531,14 @@ function validateArchetype(
       "An archetype with a front-aimed attack must author initialHeadingDegrees",
     );
   if (archetype.health !== undefined) validateHealthSpec(archetype.health);
+  if (archetype.selfHeal !== undefined) {
+    assertPositive(archetype.selfHeal.amountHp, "selfHeal.amountHp");
+    if (!Array.isArray(archetype.selfHeal.atHpFractions) || archetype.selfHeal.atHpFractions.length === 0)
+      throw new RangeError("selfHeal.atHpFractions must not be empty");
+    for (const fraction of archetype.selfHeal.atHpFractions)
+      if (!Number.isFinite(fraction) || fraction <= 0 || fraction > 1)
+        throw new RangeError("selfHeal.atHpFractions must be finite values in (0, 1]");
+  }
   // Approved rules, asserted here rather than pinned in the structural type so
   // the type does not forbid the variation it appears to model (G: F10).
   // Contact damage is approved (K17); blocking is not (G16: enemies pass

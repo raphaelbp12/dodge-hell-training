@@ -6,10 +6,10 @@ const QUEEN = encounterConfigOf("killer-bee-queen");
 
 const expected = {
   "red-stinger-small": { width: 7 / 9, height: 1 / 9, parts: 1 },
-  "red-stinger-large-v1": { width: 8 / 9, height: 5 / 9, parts: 5 },
+  "red-stinger-large-v1": { width: 7 / 9, height: 5 / 9, parts: 5 },
   "red-ball": { width: 8 / 9, height: 8 / 9, parts: 8 },
   "red-glaive-v1": { width: 8 / 9, height: 8 / 9, parts: 14 },
-  "hive-spiral-shot-v1": { width: 49 / 36, height: 28 / 36, parts: 58 },
+  "hive-spiral-shot-v1": { width: 7 / 9, height: 8 / 9, parts: 9 },
   "bee-shot": { width: 8 / 9, height: 6 / 9, parts: 8 },
 } as const;
 
@@ -47,9 +47,9 @@ test("the opaque pixels are covered exactly once by the collision parts", () => 
     "bee-shot",
   ]) {
     const appearance = projectileOf(QUEEN, id).appearance!;
-    const scale = id === "hive-spiral-shot-v1" ? 36 : 9;
     const widthPixels = appearance.nativeWidthPixels;
     const heightPixels = appearance.nativeHeightPixels;
+    const scale = widthPixels / appearance.visualWidthTiles;
     const covered = Array.from({ length: heightPixels }, () =>
       Array<boolean>(widthPixels).fill(false),
     );
@@ -96,7 +96,7 @@ test("the body-part cap equals the largest authored compound body", () => {
     ),
   );
   expect(largest).toBe(MAXIMUM_BODY_PART_COUNT);
-  expect(largest).toBe(58);
+  expect(largest).toBe(22);
 });
 
 test("the small stinger is one exact 7 x 1 rectangle centred on the shard", () => {

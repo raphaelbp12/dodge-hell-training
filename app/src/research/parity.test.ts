@@ -58,7 +58,18 @@ describe("parityReport (plan V23 Q19)", () => {
   });
 
   test("lists the tracks export drops in an observed segment only", () => {
-    const report = reportOf(studyWith(boundaries, { "machine-gun": { marks: volleys(12) } }));
+    const withMark = studyWith(boundaries, { "machine-gun": { marks: volleys(12) } });
+    // Clearing a cadence-only track's export flag leaves it with no marks and
+    // no cadence export, so export drops it in the observed segment.
+    const study = {
+      ...withMark,
+      tracks: withMark.tracks.map((track) => {
+        if (track.id !== "machine-gun-9-shots") return track;
+        const { exportsCadence: _exportsCadence, ...withoutFlag } = track;
+        return withoutFlag;
+      }),
+    };
+    const report = reportOf(study);
     const droppedIds = report.dropped.map((track) => track.trackId);
     expect(droppedIds).toContain("machine-gun-9-shots");
     expect(droppedIds).not.toContain("machine-gun");

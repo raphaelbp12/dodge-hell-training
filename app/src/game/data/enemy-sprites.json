@@ -1,0 +1,1669 @@
+{
+  "comment": "Plan V61 original Exalted Sanctum enemy sprites as palette-indexed trimmed native pixel grids. Roles are stand, walk1, walk2, attack1, attack2; the empty walk3 cell and the unused reach frame are omitted. Each frame keeps offsetXPixels/offsetYPixels, its trim offset from the original square cell's top-left corner. No binary image or third-party image file is shipped. Provenance: Exalt client build 4cacd81d3, exalt_the_nest_objects.xml, sheets epicHiveChars16x16Embed_.png / epicHiveChars8x8Embed_.png; manifest summary and hashes in docs/nest-exalted-sanctum-source.md.",
+  "pixelsPerTile": 9,
+  "provenance": {
+    "sourceRecord": "docs/nest-exalted-sanctum-source.md (plan V61)",
+    "sheets": {
+      "epicHiveChars16x16": {
+        "file": "epicHiveChars16x16Embed_.png",
+        "size": [
+          112,
+          272
+        ],
+        "cell": [
+          16,
+          16
+        ],
+        "grid": [
+          7,
+          17
+        ],
+        "rawSha1": "d306a25d88f31c795338bd988a6174f6849cb04b"
+      },
+      "epicHiveChars8x8": {
+        "file": "epicHiveChars8x8Embed_.png",
+        "size": [
+          56,
+          176
+        ],
+        "cell": [
+          8,
+          8
+        ],
+        "grid": [
+          7,
+          22
+        ],
+        "rawSha1": "bd223c7606ecf9e5781df0a847acf03e669787ec"
+      }
+    },
+    "framesIncluded": [
+      "stand",
+      "walk1",
+      "walk2",
+      "attack1",
+      "attack2"
+    ],
+    "droppedEmptyFrames": [
+      "walk3 (empty in every row)"
+    ],
+    "omittedRoles": [
+      "reach (not in the requested frame role set)"
+    ],
+    "trimOffsets": "Each frame's offsetXPixels and offsetYPixels are its top-left trim offset inside the original square cell, recorded from the extraction manifest summarised in docs/nest-exalted-sanctum-source.md."
+  },
+  "sprites": {
+    "killer-bee-queen": {
+      "manifestKey": "entity:epicHiveChars16x16:0",
+      "sheet": "epicHiveChars16x16",
+      "sheetIndex": 0,
+      "objectIds": [
+        "EH King Bee"
+      ],
+      "displayId": "Killer Bee Queen",
+      "source": "original Exalted Sanctum epicHiveChars16x16 row 0 (EH King Bee) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars16x16Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#030307",
+        "B": "#0e1017",
+        "C": "#383f64",
+        "D": "#3c0501",
+        "E": "#761f02",
+        "F": "#7b8c8f",
+        "G": "#cc5c0c",
+        "H": "#ebf2f3",
+        "I": "#ff0040",
+        "J": "#ff9f19",
+        "K": "#fff200"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 16,
+          "heightPixels": 15,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "F............F..",
+            ".FHH.........H..",
+            "...FHH......HF..",
+            "....GFHEG..HF...",
+            "...GEJFFEJ.F....",
+            "..EJEGEABAB.....",
+            ".GDGDEDHFBCAF.C.",
+            ".EDEFHHFABACAF.C",
+            ".DFHHFCCABACK.KC",
+            ".FHD.CB.CAAACKK.",
+            "FH..CB.CB.AEICK.",
+            "....B.CB...AEIJ.",
+            "....B.B....A.EG.",
+            "......B...A.....",
+            ".......B........"
+          ]
+        },
+        "walk1": {
+          "widthPixels": 16,
+          "heightPixels": 12,
+          "offsetXPixels": 0,
+          "offsetYPixels": 4,
+          "rows": [
+            "....GEGEG.......",
+            "...GEJEJEJ..FHHF",
+            "FHHHHFEABAB.HH..",
+            ".FFHHHHHFBCA..C.",
+            ".EDEEDEDABACA..C",
+            ".DEDDDCCABACK.KC",
+            ".FDD.CB.CAAACKK.",
+            ".F..CB.CB.AEICK.",
+            "..F.B.CB...AEIJ.",
+            "....B.B....A.EG.",
+            "......B...A.....",
+            ".......B........"
+          ]
+        },
+        "walk2": {
+          "widthPixels": 16,
+          "heightPixels": 15,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "F............F..",
+            ".FHH.........H..",
+            "...FHH......HF..",
+            "....GFHEG..HF...",
+            "...GEJFFEJ.F....",
+            "..EJEGEABAB.....",
+            ".GDGDEDHFBCAF.C.",
+            ".EDEFHHFABACAF.C",
+            ".DFHHFCCABACK.KC",
+            ".FHD.CB.CAAACKK.",
+            "FH..CB.CB.AEICK.",
+            "....B.CB...AEIJ.",
+            "....B.B....A.EG.",
+            "......B...A.....",
+            ".......B........"
+          ]
+        },
+        "attack1": {
+          "widthPixels": 16,
+          "heightPixels": 14,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "F..DEJGE.....F..",
+            ".FHHGEEJG....H..",
+            ".BDFHHJEEG..HF..",
+            ".B.EGFHGJE.HF...",
+            "...DEGFFEG.F....",
+            "....DEEABAB.....",
+            ".....DDHFBAAF...",
+            "....FHHFABCAAFC.",
+            "..FHHFCBABACA.FC",
+            ".FH.CB.CCAACK.KC",
+            "FH.B..CB..AACKK.",
+            "..B..CB....EICK.",
+            "..B.B.......EIJB",
+            "....B........EG."
+          ]
+        },
+        "attack2": {
+          "widthPixels": 16,
+          "heightPixels": 15,
+          "offsetXPixels": 0,
+          "offsetYPixels": 1,
+          "rows": [
+            ".F.........C...C",
+            "..FH........C...",
+            "...FHHF.....CK.K",
+            ".....FHHFBABACKK",
+            ".......EBBBAEICK",
+            "..FHHCCCABBAAEIJ",
+            ".FH.CBBJACBAA.EG",
+            "F..BBJECCBAB.A..",
+            "..BEDECBBDE...A.",
+            ".B.DJCDDDD.....A",
+            "...ECJEED......A",
+            "...DBEDDD.......",
+            "....EJEDD.......",
+            ".....EGED.......",
+            "......DGJHH....."
+          ]
+        }
+      }
+    },
+    "small-worker-bee": {
+      "manifestKey": "entity:epicHiveChars8x8:11",
+      "sheet": "epicHiveChars8x8",
+      "sheetIndex": 11,
+      "objectIds": [
+        "EH Small Bees"
+      ],
+      "displayId": "Small Worker Bee",
+      "source": "original Exalted Sanctum epicHiveChars8x8 row 11 (EH Small Bees) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars8x8Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#0c0c0c",
+        "B": "#e57711",
+        "C": "#f2f2f2",
+        "D": "#ff9b18"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 5,
+          "heightPixels": 3,
+          "offsetXPixels": 1,
+          "offsetYPixels": 1,
+          "rows": [
+            "CC.CC",
+            "CCADC",
+            ".BAB."
+          ]
+        },
+        "walk1": {
+          "widthPixels": 5,
+          "heightPixels": 3,
+          "offsetXPixels": 1,
+          "offsetYPixels": 2,
+          "rows": [
+            ".DAD.",
+            "CCABC",
+            "CC.CC"
+          ]
+        },
+        "walk2": {
+          "widthPixels": 5,
+          "heightPixels": 3,
+          "offsetXPixels": 1,
+          "offsetYPixels": 1,
+          "rows": [
+            "CC.CC",
+            "CCADC",
+            ".BAB."
+          ]
+        },
+        "attack1": {
+          "widthPixels": 5,
+          "heightPixels": 3,
+          "offsetXPixels": 1,
+          "offsetYPixels": 2,
+          "rows": [
+            ".DAD.",
+            "CCABC",
+            "CC.CC"
+          ]
+        },
+        "attack2": {
+          "widthPixels": 5,
+          "heightPixels": 3,
+          "offsetXPixels": 1,
+          "offsetYPixels": 1,
+          "rows": [
+            "CC.CC",
+            "CCADC",
+            ".BAB."
+          ]
+        }
+      }
+    },
+    "yellow-killer-bee": {
+      "manifestKey": "entity:epicHiveChars8x8:2",
+      "sheet": "epicHiveChars8x8",
+      "sheetIndex": 2,
+      "objectIds": [
+        "EH Fat Bees",
+        "EH Secret Fat Bees"
+      ],
+      "displayId": "Yellow Killer Bee",
+      "source": "original Exalted Sanctum epicHiveChars8x8 row 2 (EH Fat Bees, EH Secret Fat Bees) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars8x8Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#0c0c0c",
+        "B": "#191919",
+        "C": "#992803",
+        "D": "#af3e07",
+        "E": "#af3f07",
+        "F": "#cc5c0c",
+        "G": "#e57b12",
+        "H": "#f2f2f2",
+        "I": "#ff9b18",
+        "J": "#ff9f19",
+        "K": "#ffe2b2"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 8,
+          "heightPixels": 8,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "..KK....",
+            "HH.KF.E.",
+            ".HHH.AJA",
+            "..EJEGGI",
+            "JGCGCB..",
+            "EC..K...",
+            ".K......",
+            "..H....."
+          ]
+        },
+        "walk1": {
+          "widthPixels": 8,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "....F.E.",
+            ".....AJA",
+            "..EHEGGI",
+            "FHHGCB..",
+            "DHH.K...",
+            ".K......",
+            "..H....."
+          ]
+        },
+        "walk2": {
+          "widthPixels": 8,
+          "heightPixels": 8,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "..KK....",
+            "HH.KF.E.",
+            ".HHH.AIA",
+            "..EJEGGI",
+            "JGCGCB..",
+            "EC..K...",
+            ".K......",
+            "..H....."
+          ]
+        },
+        "attack1": {
+          "widthPixels": 8,
+          "heightPixels": 4,
+          "offsetXPixels": 0,
+          "offsetYPixels": 2,
+          "rows": [
+            ".GJHF.D.",
+            "EHHJEAIA",
+            "KHHGCGGI",
+            ".H..KB.."
+          ]
+        },
+        "attack2": {
+          "widthPixels": 6,
+          "heightPixels": 7,
+          "offsetXPixels": 2,
+          "offsetYPixels": 0,
+          "rows": [
+            "H.KF.D",
+            "HHK.AI",
+            ".HHEGG",
+            "..JGCB",
+            "..ECK.",
+            "...JE.",
+            "...GCK"
+          ]
+        }
+      }
+    },
+    "red-killer-bee": {
+      "manifestKey": "entity:epicHiveChars8x8:1",
+      "sheet": "epicHiveChars8x8",
+      "sheetIndex": 1,
+      "objectIds": [
+        "EH Red Fat Bees",
+        "EH Secret Red Fat Bees"
+      ],
+      "displayId": "Red Killer Bee",
+      "source": "original Exalted Sanctum epicHiveChars8x8 row 1 (EH Red Fat Bees, EH Secret Red Fat Bees) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars8x8Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#191919",
+        "B": "#720404",
+        "C": "#720505",
+        "D": "#910a16",
+        "E": "#a60f0f",
+        "F": "#c32416",
+        "G": "#dd3e1f",
+        "H": "#f2f2f2",
+        "I": "#f75b28",
+        "J": "#fccbb7"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 8,
+          "heightPixels": 8,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "..JJ....",
+            "HH.JF.E.",
+            ".HHH.BIB",
+            "..EIEGGI",
+            "IGDGDA..",
+            "ED..J...",
+            ".J......",
+            "..H....."
+          ]
+        },
+        "walk1": {
+          "widthPixels": 8,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "....F.E.",
+            ".....BIB",
+            "..EHEGGI",
+            "EHHGDA..",
+            "DHH.J...",
+            ".J......",
+            "..H....."
+          ]
+        },
+        "walk2": {
+          "widthPixels": 8,
+          "heightPixels": 8,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "..JJ....",
+            "HH.JF.E.",
+            ".HHH.CIC",
+            "..EIEGGI",
+            "IGDGDA..",
+            "ED..J...",
+            ".J......",
+            "..H....."
+          ]
+        },
+        "attack1": {
+          "widthPixels": 8,
+          "heightPixels": 4,
+          "offsetXPixels": 0,
+          "offsetYPixels": 2,
+          "rows": [
+            ".GIHF.E.",
+            "EHHIECIC",
+            "JHHGDGGI",
+            ".H..JA.."
+          ]
+        },
+        "attack2": {
+          "widthPixels": 6,
+          "heightPixels": 7,
+          "offsetXPixels": 2,
+          "offsetYPixels": 0,
+          "rows": [
+            "H.JF.E",
+            "HHJ.CI",
+            ".HHEGG",
+            "..IGDA",
+            "..EDJ.",
+            "...IE.",
+            "...GDJ"
+          ]
+        }
+      }
+    },
+    "blue-killer-bee": {
+      "manifestKey": "entity:epicHiveChars8x8:0",
+      "sheet": "epicHiveChars8x8",
+      "sheetIndex": 0,
+      "objectIds": [
+        "EH Blue Fat Bees",
+        "EH Secret Blue Fat Bees"
+      ],
+      "displayId": "Blue Killer Bee",
+      "source": "original Exalted Sanctum epicHiveChars8x8 row 0 (EH Blue Fat Bees, EH Secret Blue Fat Bees) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars8x8Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#004c99",
+        "B": "#006599",
+        "C": "#009fbf",
+        "D": "#00d4ff",
+        "E": "#00e5e5",
+        "F": "#0bc1e5",
+        "G": "#191919",
+        "H": "#a5e1ff",
+        "I": "#e5e5e5",
+        "J": "#e5f6ff",
+        "K": "#ffffff"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 8,
+          "heightPixels": 8,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "..HH....",
+            "JJ.HC.B.",
+            ".JJJ.KDK",
+            "..ECBFFD",
+            "CBCBAG..",
+            "BA..I...",
+            ".H......",
+            "..J....."
+          ]
+        },
+        "walk1": {
+          "widthPixels": 8,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "....C.B.",
+            ".....KDK",
+            "..EJBFFD",
+            "CJJBAG..",
+            "BJJ.I...",
+            ".H......",
+            "..J....."
+          ]
+        },
+        "walk2": {
+          "widthPixels": 8,
+          "heightPixels": 8,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "..HH....",
+            "JJ.HC.B.",
+            ".JJJ.KDK",
+            "..ECBFFD",
+            "CBCBAG..",
+            "BA..I...",
+            ".H......",
+            "..J....."
+          ]
+        },
+        "attack1": {
+          "widthPixels": 8,
+          "heightPixels": 4,
+          "offsetXPixels": 0,
+          "offsetYPixels": 2,
+          "rows": [
+            ".BCJC.B.",
+            "AJJCBKDK",
+            "HJJBAFFD",
+            ".J..IG.."
+          ]
+        },
+        "attack2": {
+          "widthPixels": 6,
+          "heightPixels": 7,
+          "offsetXPixels": 2,
+          "offsetYPixels": 0,
+          "rows": [
+            "J.HC.B",
+            "JJH.KD",
+            ".JJBFF",
+            "..ECAG",
+            "..CBI.",
+            "...CB.",
+            "...BAH"
+          ]
+        }
+      }
+    },
+    "killer-bee-nest-blue": {
+      "manifestKey": "entity:epicHiveChars16x16:7",
+      "sheet": "epicHiveChars16x16",
+      "sheetIndex": 7,
+      "objectIds": [
+        "EH Queen Blue Hive",
+        "EH Queen Red Hive",
+        "EH Queen Yellow Hive"
+      ],
+      "displayId": "Killer Bee Nest",
+      "source": "original Exalted Sanctum epicHiveChars16x16 row 7 (EH Queen Blue Hive, EH Queen Red Hive, EH Queen Yellow Hive) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars16x16Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#000000",
+        "B": "#24150d",
+        "C": "#422b18",
+        "D": "#a32900",
+        "E": "#b05f1d",
+        "F": "#e34c00",
+        "G": "#ff7b00",
+        "H": "#ffba19"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        },
+        "walk1": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        },
+        "walk2": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        },
+        "attack1": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        },
+        "attack2": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        }
+      }
+    },
+    "killer-bee-nest-red": {
+      "manifestKey": "entity:epicHiveChars16x16:7",
+      "sheet": "epicHiveChars16x16",
+      "sheetIndex": 7,
+      "objectIds": [
+        "EH Queen Blue Hive",
+        "EH Queen Red Hive",
+        "EH Queen Yellow Hive"
+      ],
+      "displayId": "Killer Bee Nest",
+      "source": "original Exalted Sanctum epicHiveChars16x16 row 7 (EH Queen Blue Hive, EH Queen Red Hive, EH Queen Yellow Hive) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars16x16Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#000000",
+        "B": "#24150d",
+        "C": "#422b18",
+        "D": "#a32900",
+        "E": "#b05f1d",
+        "F": "#e34c00",
+        "G": "#ff7b00",
+        "H": "#ffba19"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        },
+        "walk1": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        },
+        "walk2": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        },
+        "attack1": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        },
+        "attack2": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        }
+      }
+    },
+    "killer-bee-nest-yellow": {
+      "manifestKey": "entity:epicHiveChars16x16:7",
+      "sheet": "epicHiveChars16x16",
+      "sheetIndex": 7,
+      "objectIds": [
+        "EH Queen Blue Hive",
+        "EH Queen Red Hive",
+        "EH Queen Yellow Hive"
+      ],
+      "displayId": "Killer Bee Nest",
+      "source": "original Exalted Sanctum epicHiveChars16x16 row 7 (EH Queen Blue Hive, EH Queen Red Hive, EH Queen Yellow Hive) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars16x16Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#000000",
+        "B": "#24150d",
+        "C": "#422b18",
+        "D": "#a32900",
+        "E": "#b05f1d",
+        "F": "#e34c00",
+        "G": "#ff7b00",
+        "H": "#ffba19"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        },
+        "walk1": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        },
+        "walk2": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        },
+        "attack1": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        },
+        "attack2": {
+          "widthPixels": 16,
+          "heightPixels": 13,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "....EHHHHHH.....",
+            "...EHECEHHEE....",
+            "..CEAAABCEAAB...",
+            ".CBHAAABEHAAB...",
+            ".CBHADFHEAHFAB..",
+            ".CBEGGDEAABEGF..",
+            ".CFCFGAHHEHAEG..",
+            "..DADFAHAAHAAF..",
+            "..DAADAEAAEADD..",
+            "..DAADAAAAAADD..",
+            "..FADHAAAAAADF..",
+            ".FGDFGADFADHDDG.",
+            "FDFGGGDFGFDGGFDD"
+          ]
+        }
+      }
+    },
+    "killer-bee-nest-corpse-blue": {
+      "manifestKey": "entity:epicHiveChars16x16:8",
+      "sheet": "epicHiveChars16x16",
+      "sheetIndex": 8,
+      "objectIds": [
+        "EH QBH Corpse",
+        "EH QH Fake Corpse",
+        "EH QRH Corpse",
+        "EH QYH Corpse"
+      ],
+      "displayId": "Killer Bee Nest",
+      "source": "original Exalted Sanctum epicHiveChars16x16 row 8 (EH QBH Corpse, EH QH Fake Corpse, EH QRH Corpse, EH QYH Corpse) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars16x16Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#000000",
+        "B": "#24150d",
+        "C": "#a32900",
+        "D": "#b05f1d",
+        "E": "#e34c00",
+        "F": "#ff7b00",
+        "G": "#ffba19"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        },
+        "walk1": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        },
+        "walk2": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        },
+        "attack1": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        },
+        "attack2": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        }
+      }
+    },
+    "killer-bee-nest-corpse-red": {
+      "manifestKey": "entity:epicHiveChars16x16:8",
+      "sheet": "epicHiveChars16x16",
+      "sheetIndex": 8,
+      "objectIds": [
+        "EH QBH Corpse",
+        "EH QH Fake Corpse",
+        "EH QRH Corpse",
+        "EH QYH Corpse"
+      ],
+      "displayId": "Killer Bee Nest",
+      "source": "original Exalted Sanctum epicHiveChars16x16 row 8 (EH QBH Corpse, EH QH Fake Corpse, EH QRH Corpse, EH QYH Corpse) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars16x16Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#000000",
+        "B": "#24150d",
+        "C": "#a32900",
+        "D": "#b05f1d",
+        "E": "#e34c00",
+        "F": "#ff7b00",
+        "G": "#ffba19"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        },
+        "walk1": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        },
+        "walk2": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        },
+        "attack1": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        },
+        "attack2": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        }
+      }
+    },
+    "killer-bee-nest-corpse-yellow": {
+      "manifestKey": "entity:epicHiveChars16x16:8",
+      "sheet": "epicHiveChars16x16",
+      "sheetIndex": 8,
+      "objectIds": [
+        "EH QBH Corpse",
+        "EH QH Fake Corpse",
+        "EH QRH Corpse",
+        "EH QYH Corpse"
+      ],
+      "displayId": "Killer Bee Nest",
+      "source": "original Exalted Sanctum epicHiveChars16x16 row 8 (EH QBH Corpse, EH QH Fake Corpse, EH QRH Corpse, EH QYH Corpse) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars16x16Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#000000",
+        "B": "#24150d",
+        "C": "#a32900",
+        "D": "#b05f1d",
+        "E": "#e34c00",
+        "F": "#ff7b00",
+        "G": "#ffba19"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        },
+        "walk1": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        },
+        "walk2": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        },
+        "attack1": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        },
+        "attack2": {
+          "widthPixels": 16,
+          "heightPixels": 7,
+          "offsetXPixels": 0,
+          "offsetYPixels": 8,
+          "rows": [
+            "..A.........A...",
+            ".CA....A....AAE.",
+            ".CA.A.AA..A.ACC.",
+            "..EACGAAAAAACCC.",
+            "..EBCGADAGAGEC..",
+            ".EFCEFDCEGCDCCF.",
+            "ECEFFFCEFECFFECC"
+          ]
+        }
+      }
+    },
+    "adolescent-yellow-beehemoth": {
+      "manifestKey": "entity:epicHiveChars16x16:10",
+      "sheet": "epicHiveChars16x16",
+      "sheetIndex": 10,
+      "objectIds": [
+        "EH QLB Yellow"
+      ],
+      "displayId": "Adolescent Yellow Beehemoth",
+      "source": "original Exalted Sanctum epicHiveChars16x16 row 10 (EH QLB Yellow) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars16x16Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#300d01",
+        "B": "#7b8c8f",
+        "C": "#992803",
+        "D": "#c90000",
+        "E": "#cc5c0c",
+        "F": "#e6880d",
+        "G": "#e6970d",
+        "H": "#ebf2f3",
+        "I": "#ff0000",
+        "J": "#ff7575",
+        "K": "#ffba19",
+        "L": "#ffd919"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 16,
+          "heightPixels": 16,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "H.............B.",
+            ".HH...........B.",
+            "..BHH.........B.",
+            "...BBH.......BB.",
+            "..ECBBHEC....BB.",
+            ".ECCEBBAAA..BB..",
+            "CECEECBBKCCBB...",
+            "CCCECAKKKKCE....",
+            "BCCCCAFKKFAA..AA",
+            "HB..AACFFALAGA.A",
+            ".H.A..ACCILLDJ..",
+            "...A.A...ILLDI..",
+            "..A..A..LEILLGC.",
+            "..A..AA.L..GGCC.",
+            ".A....A.GL....C.",
+            ".....A...G...C.."
+          ]
+        },
+        "walk1": {
+          "widthPixels": 16,
+          "heightPixels": 12,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "..ECCEEEC.......",
+            ".ECCEECAAA......",
+            "CECEECAKKCC.....",
+            "CCCECABBKKCEB...",
+            "BCCCCBHKKFAA.BAA",
+            "HB..HHHFFALAGA.A",
+            ".H.HHHACCILLDJB.",
+            "..HHHA...ILLDI.B",
+            ".HHH.A..LEILLGC.",
+            "HHA..AA.L..GGCC.",
+            ".A....A.GL....C.",
+            ".....A...G...C.."
+          ]
+        },
+        "walk2": {
+          "widthPixels": 16,
+          "heightPixels": 16,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "H.............B.",
+            ".HH...........B.",
+            "..BHH.........B.",
+            "...BBH.......BB.",
+            "..ECBBHEC....BB.",
+            ".ECCEBBAAA..BB..",
+            "CECEECBBKCCBB...",
+            "CCCECAKKKKCE....",
+            "BCCCCAFKKFAA..AA",
+            "HB..AACFFALAGA.A",
+            ".H.A..ACCILLDJ..",
+            "...A.A...ILLDI..",
+            "..A..A..LEILLGC.",
+            "..A..AA.L..GGCC.",
+            ".A....A.GL....C.",
+            ".....A...G...C.."
+          ]
+        },
+        "attack1": {
+          "widthPixels": 16,
+          "heightPixels": 14,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "BHH............B",
+            "..BHH..........B",
+            "...BBH........BB",
+            "....BBH......BB.",
+            "..ECCBBAC...BB..",
+            ".ECCEEBBKCAAB.AA",
+            "CECEEAKKKALAGA.A",
+            "CCCECAFKCILLDJ..",
+            "BCCCCACFCILLDI..",
+            "HB..A.AALCILLGC.",
+            ".H.AA.A.L..GGCC.",
+            "...A..AAGL....C.",
+            "..A....A.G...C..",
+            "......A........."
+          ]
+        },
+        "attack2": {
+          "widthPixels": 16,
+          "heightPixels": 16,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "..BH.........B..",
+            "...BHH.......B..",
+            ".....BH......B..",
+            ".....BH.....BB..",
+            "....CBBHE...BB..",
+            "..ECEEBBAA.BB...",
+            ".ECEECBBKCCB....",
+            "CECECAKKKKCE....",
+            "CCCCCAFKKFAA..AA",
+            "BCCCAACFFALAGA.A",
+            "HB.A..ACCILLDJ..",
+            ".H.A.A...ILLDI..",
+            "..A..A..GGILLGC.",
+            "..A..AA.GLGGGCC.",
+            ".A....A..GLLCC..",
+            ".....A.........."
+          ]
+        }
+      }
+    },
+    "adolescent-red-beehemoth": {
+      "manifestKey": "entity:epicHiveChars16x16:11",
+      "sheet": "epicHiveChars16x16",
+      "sheetIndex": 11,
+      "objectIds": [
+        "EH QLB Red"
+      ],
+      "displayId": "Adolescent Red Beehemoth",
+      "source": "original Exalted Sanctum epicHiveChars16x16 row 11 (EH QLB Red) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars16x16Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#009ec8",
+        "B": "#01ffd9",
+        "C": "#2f0101",
+        "D": "#7b8c8f",
+        "E": "#990b03",
+        "F": "#d82f00",
+        "G": "#db430b",
+        "H": "#ebf2f3",
+        "I": "#ec490d",
+        "J": "#ff5719",
+        "K": "#ff6219",
+        "L": "#ffffff"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 16,
+          "heightPixels": 16,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "H.............D.",
+            ".HH...........D.",
+            "..DHH.........D.",
+            "...DDH.......DD.",
+            "..FEDDHFE....DD.",
+            ".FEEFDDCCC..DD..",
+            "EFEFFEDDJEEDD...",
+            "EEEFECJJJJEF....",
+            "DEEEECGJJGCC..CC",
+            "HD..CCEGGCKCIC.C",
+            ".H.C..CEEBKKAL..",
+            "...C.C...BKKAB..",
+            "..C..C..KFBKKIE.",
+            "..C..CC.K..IIEE.",
+            ".C....C.IK....E.",
+            ".....C...I...E.."
+          ]
+        },
+        "walk1": {
+          "widthPixels": 16,
+          "heightPixels": 12,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "..FEEFFFE.......",
+            ".FEEFFECCC......",
+            "EFEFFECJJEE.....",
+            "EEEFECDDJJEFD...",
+            "DEEEEDHJJICC.DCC",
+            "HD..HHHIICKCFC.C",
+            ".H.HHHCEEBKKALD.",
+            "..HHHC...BKKAB.D",
+            ".HHH.C..KFBKKIE.",
+            "HHC..CC.K..IIEE.",
+            ".C....C.IK....E.",
+            ".....C...I...E.."
+          ]
+        },
+        "walk2": {
+          "widthPixels": 16,
+          "heightPixels": 16,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "H.............D.",
+            ".HH...........D.",
+            "..DHH.........D.",
+            "...DDH.......DD.",
+            "..FEDDHFE....DD.",
+            ".FEEFDDCCC..DD..",
+            "EFEFFEDDJEEDD...",
+            "EEEFECJJJJEF....",
+            "DEEEECGJJGCC..CC",
+            "HD..CCEGGCKCIC.C",
+            ".H.C..CEEBKKAL..",
+            "...C.C...BKKAB..",
+            "..C..C..KFBKKIE.",
+            "..C..CC.K..IIEE.",
+            ".C....C.IK....E.",
+            ".....C...I...E.."
+          ]
+        },
+        "attack1": {
+          "widthPixels": 16,
+          "heightPixels": 14,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "DHH............D",
+            "..DHH..........D",
+            "...DDH........DD",
+            "....DDH......DD.",
+            "..FEEDDCE...DD..",
+            ".FEEFFDDJECCD.CC",
+            "EFEFFCJJJCKCIC.C",
+            "EEEFECIJEBKKAL..",
+            "DEEEECEIEBKKAB..",
+            "HD..C.CCKEBKKIE.",
+            ".H.CC.C.K..IIEE.",
+            "...C..CCIK....E.",
+            "..C....C.I...E..",
+            "......C........."
+          ]
+        },
+        "attack2": {
+          "widthPixels": 16,
+          "heightPixels": 16,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "..DH.........D..",
+            "...DHH.......D..",
+            ".....DH......D..",
+            ".....DH.....DD..",
+            "....EDDHF...DD..",
+            "..FEFFDDCC.DD...",
+            ".FEFFEDDJEED....",
+            "EFEFECJJJJEF....",
+            "EEEEECFJJFCC..CC",
+            "DEEECCEFFCKCFC.C",
+            "HD.C..CEEBKKAL..",
+            ".H.C.C...BKKAB..",
+            "..C..C..FFBKKIE.",
+            "..C..CC.FKFFFEE.",
+            ".C....C..FKKEE..",
+            ".....C.........."
+          ]
+        }
+      }
+    },
+    "adolescent-blue-beehemoth": {
+      "manifestKey": "entity:epicHiveChars16x16:12",
+      "sheet": "epicHiveChars16x16",
+      "sheetIndex": 12,
+      "objectIds": [
+        "EH QLB Blue"
+      ],
+      "displayId": "Adolescent Blue Beehemoth",
+      "source": "original Exalted Sanctum epicHiveChars16x16 row 12 (EH QLB Blue) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveChars16x16Embed_.png; no image file shipped",
+      "palette": {
+        "A": "#007ed8",
+        "B": "#009cd9",
+        "C": "#03012f",
+        "D": "#033d99",
+        "E": "#0db9ec",
+        "F": "#19d1ff",
+        "G": "#19f4ff",
+        "H": "#3a828f",
+        "I": "#7469a6",
+        "J": "#bab5c8",
+        "K": "#ebf2f3",
+        "L": "#ffffff"
+      },
+      "frames": {
+        "stand": {
+          "widthPixels": 16,
+          "heightPixels": 16,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "K.............H.",
+            ".KK...........H.",
+            "..HKK.........H.",
+            "...HHK.......HH.",
+            "..ADHHKAD....HH.",
+            ".ADDAHHCCC..HH..",
+            "DADAADHHFDDHH...",
+            "DDDADCFFFFDA....",
+            "HDDDDCBFFBCC..CC",
+            "KH..CCDBBCGCAC.C",
+            ".K.C..CDDLGGIL..",
+            "...C.C...LGGIJ..",
+            "..C..C..GALGGED.",
+            "..C..CC.G..EEDD.",
+            ".C....C.EG....D.",
+            ".....C...E...D.."
+          ]
+        },
+        "walk1": {
+          "widthPixels": 16,
+          "heightPixels": 12,
+          "offsetXPixels": 0,
+          "offsetYPixels": 3,
+          "rows": [
+            "..ADDAAAD.......",
+            ".ADDAADCCC......",
+            "DADAADCFFDD.....",
+            "DDDADCHHFFDAH...",
+            "HDDDDHKFFBCC.HCC",
+            "KH..KKKBBCGCAC.C",
+            ".K.KKKCDDLGGILH.",
+            "..KKKC...LGGIJ.H",
+            ".KKK.C..GALGGED.",
+            "KKC..CC.G..EEDD.",
+            ".C....C.EG....D.",
+            ".....C...E...D.."
+          ]
+        },
+        "walk2": {
+          "widthPixels": 16,
+          "heightPixels": 16,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "K.............H.",
+            ".KK...........H.",
+            "..HKK.........H.",
+            "...HHK.......HH.",
+            "..ADHHKAD....HH.",
+            ".ADDAHHCCC..HH..",
+            "DADAADHHFDDHH...",
+            "DDDADCFFFFDA....",
+            "HDDDDCBFFBCC..CC",
+            "KH..CCDBBCGCAC.C",
+            ".K.C..CDDLGGIL..",
+            "...C.C...LGGIJ..",
+            "..C..C..GALGGED.",
+            "..C..CC.G..EEDD.",
+            ".C....C.EG....D.",
+            ".....C...E...D.."
+          ]
+        },
+        "attack1": {
+          "widthPixels": 16,
+          "heightPixels": 14,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "HKK............H",
+            "..HKK..........H",
+            "...HHK........HH",
+            "....HHK......HH.",
+            "..ADDHHCD...HH..",
+            ".ADDAAHHFDCCH.CC",
+            "DADAACFFFCGCAC.C",
+            "DDDADCBFDLGGIL..",
+            "HDDDDCDBDLGGIJ..",
+            "KH..C.CCGALGGED.",
+            ".K.CC.C.G..EEDD.",
+            "...C..CCEG....D.",
+            "..C....C.E...D..",
+            "......C........."
+          ]
+        },
+        "attack2": {
+          "widthPixels": 16,
+          "heightPixels": 16,
+          "offsetXPixels": 0,
+          "offsetYPixels": 0,
+          "rows": [
+            "..HK.........H..",
+            "...HKK.......H..",
+            ".....HK......H..",
+            ".....HK.....HH..",
+            "....DHHKA...HH..",
+            "..ADAAHHCC.HH...",
+            ".ADAADHHFDDH....",
+            "DADADCFFFFDA....",
+            "DDDDDCBFFBCC..CC",
+            "HDDDCCDBBCGCAC.C",
+            "KH.C..CDDLGGIL..",
+            ".K.C.C...LGGIJ..",
+            "..C..C..AALGGAD.",
+            "..C..CC.AGAAADD.",
+            ".C....C..AGGDD..",
+            ".....C.........."
+          ]
+        }
+      }
+    }
+  }
+}

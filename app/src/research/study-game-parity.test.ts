@@ -95,22 +95,35 @@ describe("study-game parity: telegraph", () => {
 
 // Findings F100-1 and F100-2 were resolved by the user on 2026-11-19: due
 // marks fire before a segment exits, and segment values follow the first
-// window instead of the median.
+// window instead of the median. A cycle starts at the first mark's offset,
+// which need not be at the segment's entry (phase 6's periodic late ring
+// starts at 5.8 s in a 0.2 s cycle).
+function offsetsInCycle(offsets: readonly number[], firstOffset: number, cycleSeconds: number, cycle: number): number[] {
+  const start = firstOffset + cycle * cycleSeconds;
+  return offsets.filter(
+    (offset) =>
+      offset >= start - TOLERANCE_SECONDS && offset < start + cycleSeconds - TOLERANCE_SECONDS,
+  );
+}
+
 function expectMarksFired(track: AttackTrack): void {
   const { spanSeconds, offsets } = markedOffsets(track);
   const { offsets: all, cycleSeconds } = gameOffsets(track, spanSeconds);
-  const game = all.filter((offset) => offset < cycleSeconds);
+  const game = Number.isFinite(cycleSeconds)
+    ? offsetsInCycle(all, offsets[0] ?? 0, cycleSeconds, 0)
+    : all;
   expect(firstMismatch(offsets, game, TOLERANCE_SECONDS), JSON.stringify({ marked: offsets, game })).toBeNull();
 }
 
 /** Game volleys after the first cycle, and the first cycle's, over one more cycle than the study window. */
 function repeatedVolleys(track: AttackTrack): Readonly<{ first: number[]; later: number[]; cycleSeconds: number }> {
-  const { spanSeconds } = markedOffsets(track);
+  const { spanSeconds, offsets: marked } = markedOffsets(track);
   const { cycleSeconds } = gameOffsets(track, spanSeconds);
   const { offsets } = gameOffsets(track, Number.isFinite(cycleSeconds) ? spanSeconds + 2 * cycleSeconds : spanSeconds);
+  const firstOffset = marked[0] ?? 0;
   return {
-    first: offsets.filter((offset) => offset < cycleSeconds),
-    later: offsets.filter((offset) => offset >= cycleSeconds && offset < 2 * cycleSeconds),
+    first: offsetsInCycle(offsets, firstOffset, cycleSeconds, 0),
+    later: offsetsInCycle(offsets, firstOffset, cycleSeconds, 1),
     cycleSeconds,
   };
 }
@@ -161,12 +174,30 @@ describe("study-game parity: cadence", () => {
       throw new Error("a cadence track fires on a fixed rhythm");
     const telegraphSeconds = segments.find((segment) => segment.id === segmentIdOf(track.location))!.telegraphSeconds;
     const period = (cadence.shotsPerBurst - 1) * cadence.shotIntervalSeconds + cooldownSeconds;
+    const phaseIndex = archetype.phases.findIndex((phase) => phase.id === track.location.phaseId);
+    const phaseDuration = archetype.phases[phaseIndex].exitAfterSeconds;
+    const dueAt = (index: number) =>
+      telegraphSeconds +
+      cadence.initialDelaySeconds +
+      Math.floor(index / cadence.shotsPerBurst) * period +
+      (index % cadence.shotsPerBurst) * cadence.shotIntervalSeconds;
+    // A finite attack whose next burst group is after the segment ends fires
+    // only its first burst group; a repeating cadence is checked across five.
+    if (phaseDuration !== null && dueAt(cadence.shotsPerBurst) >= phaseDuration) {
+      const times = gameVolleyTimes(track, phaseDuration);
+      const expectedCount = Array.from({ length: cadence.shotsPerBurst }, (_, index) => dueAt(index)).filter(
+        (time) => time < phaseDuration,
+      ).length;
+      expect(times).toHaveLength(expectedCount);
+      times.forEach((time, index) =>
+        expect(Math.abs(time - dueAt(index))).toBeLessThanOrEqual(TOLERANCE_SECONDS),
+      );
+      return;
+    }
     const times = gameVolleyTimes(track, telegraphSeconds + cadence.initialDelaySeconds + 5 * period + 1);
     expect(times.length).toBeGreaterThanOrEqual(5);
     times.slice(0, 5).forEach((time, index) =>
-      expect(Math.abs(time - (telegraphSeconds + cadence.initialDelaySeconds + index * period))).toBeLessThanOrEqual(
-        TOLERANCE_SECONDS,
-      ),
+      expect(Math.abs(time - dueAt(index))).toBeLessThanOrEqual(TOLERANCE_SECONDS),
     );
   });
 });

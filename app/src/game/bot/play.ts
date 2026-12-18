@@ -20,7 +20,11 @@ export function playEntry(
   limitSeconds: number = ENTRY_LIMIT_SECONDS,
 ): BotRun {
   const { config, drill } = resolveChallengeEntry(entry);
-  return runBot(createSimulation(config, seed, { drill }), limitSeconds, botOptionsFor(entry.encounterId));
+  return runBot(
+    createSimulation(config, seed, { drill }),
+    limitSeconds,
+    botOptionsFor(entry.encounterId, drill?.phaseIndices[0]),
+  );
 }
 
 /**

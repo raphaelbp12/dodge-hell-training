@@ -1,0 +1,54 @@
+{
+  "comment": "Plan V61 EH QBH Corpse (blue corpse archetype, source EH QBH Corpse): invincible (no health block), stationary, 15-shot fan fixed bearing 90 degrees arc 336 degrees (gap 24), cadence first 1.2 s then every 0.6 s, slot-0 ball projectile. Source: exalt_the_nest_objects.xml / TheNest.cs.",
+  "spawnTiles": {
+    "x": -14.7,
+    "y": 8.5
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 2,
+    "heightTiles": 2
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "sole",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "cyan",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "corpse-ball-fan",
+          "projectile": "nest-blue-ball",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "spread",
+            "shots": 15,
+            "arcDegrees": 336,
+            "aim": "fixed",
+            "emitterRadiusTiles": 0,
+            "fixedBearingDegrees": 90
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.6,
+            "initialDelaySeconds": 1.2
+          }
+        }
+      ],
+      "subPhases": null,
+      "spawns": null
+    }
+  ]
+}

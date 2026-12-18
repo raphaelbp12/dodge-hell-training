@@ -11,7 +11,12 @@ import {
 } from "./primitives";
 
 export type AuthoredMovement =
-  | Readonly<{ kind: "chase"; speedTilesPerSecond: number }>
+  | Readonly<{
+      kind: "chase";
+      speedTilesPerSecond: number;
+      /** Stops pursuing once the centre distance is at most this many tiles; absent means 0. */
+      stopWithinTiles?: number;
+    }>
   | Readonly<{ kind: "stationary" }>
   | Readonly<{
       kind: "move-to-point";
@@ -28,6 +33,8 @@ export type AuthoredMovement =
       startAfterSeconds?: number;
       /** The bearing the orbit starts from; a per-instance placement phase replaces it. */
       initialPhaseDegrees?: number;
+      /** Orbit the enemy's owner instead of the arena centre; requires an owner. */
+      center?: "owner";
     }>
   | Readonly<{
       kind: "wander";
@@ -78,7 +85,11 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
       reject(`${path}.startAfterSeconds`, 'must only be present when kind is "orbit"');
     if (movement.initialPhaseDegrees !== undefined)
       reject(`${path}.initialPhaseDegrees`, 'must only be present when kind is "orbit"');
+    if (movement.center !== undefined)
+      reject(`${path}.center`, 'must only be present when kind is "orbit"');
   }
+  if (movement.kind !== "chase" && movement.stopWithinTiles !== undefined)
+    reject(`${path}.stopWithinTiles`, 'must only be present when kind is "chase"');
   if (movement.kind === "chase") {
     return Object.freeze({
       kind: "chase",
@@ -86,6 +97,7 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
         movement.speedTilesPerSecond,
         `${path}.speedTilesPerSecond`,
       ),
+      ...optionalField(movement, "stopWithinTiles", path, nonnegativeNumber),
     });
   }
   if (movement.kind === "stationary") return Object.freeze({ kind: "stationary" });
@@ -113,6 +125,8 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
     );
     if (movement.direction !== "cw" && movement.direction !== "ccw")
       reject(`${path}.direction`, 'must be "cw" or "ccw"');
+    if (movement.center !== undefined && movement.center !== "owner")
+      reject(`${path}.center`, 'must be "owner" when present');
     return Object.freeze({
       kind: "orbit",
       radiusTiles,
@@ -121,6 +135,7 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
       approachSpeedTilesPerSecond,
       ...optionalField(movement, "startAfterSeconds", path, nonnegativeNumber),
       ...optionalField(movement, "initialPhaseDegrees", path, finiteNumber),
+      ...(movement.center === undefined ? {} : { center: "owner" as const }),
     });
   }
   if (movement.kind === "square-orbit") {

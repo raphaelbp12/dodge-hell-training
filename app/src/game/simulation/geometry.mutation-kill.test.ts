@@ -242,14 +242,14 @@ describe("transformBodyVertices", () => {
 describe("compound parts", () => {
   test("validateConvexParts bounds the part count", () => {
     expect(() => validateConvexParts([])).toThrow(/at least one part/);
-    expect(MAXIMUM_BODY_PART_COUNT).toBe(58);
+    expect(MAXIMUM_BODY_PART_COUNT).toBe(22);
     const part = square(1);
     expect(() =>
-      validateConvexParts(Array.from({ length: 58 }, () => part)),
+      validateConvexParts(Array.from({ length: 22 }, () => part)),
     ).not.toThrow();
     expect(() =>
-      validateConvexParts(Array.from({ length: 59 }, () => part)),
-    ).toThrow(/at most 58 parts/);
+      validateConvexParts(Array.from({ length: 23 }, () => part)),
+    ).toThrow(/at most 22 parts/);
     expect(() => validateConvexParts([part])).not.toThrow();
     expect(() => validateConvexParts([part, polygon(2)])).toThrow(/3 to 8/);
   });

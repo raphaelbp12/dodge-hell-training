@@ -183,6 +183,8 @@ export const MUTATION_SHARDS = {
       "src/game/simulation/attacks.ts",
       // Plan V59: the survive zone's charge and lit rules.
       "src/game/simulation/survive-zone.ts",
+      // Plan V61: enemy and phase healing rules split out of simulation.ts.
+      "src/game/simulation/healing.ts",
     ],
     break: 91,
   },
@@ -191,6 +193,8 @@ export const MUTATION_SHARDS = {
       "src/game/simulation/phases.ts",
       // Phase 129: the five phase queries split out of phases.ts.
       "src/game/simulation/phase-queries.ts",
+      // Plan V61: phase spawn, variant draw and despawn helpers split out of phases.ts.
+      "src/game/simulation/phase-spawns.ts",
       "src/game/simulation/projectiles.ts",
       "src/game/simulation/conditions.ts",
       "src/game/simulation/patterns.ts",

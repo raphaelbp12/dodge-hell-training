@@ -836,8 +836,8 @@ describe("validateAttackSpec: arm patterns", () => {
     attackAccepts(arm({ kind: "spread", shots: 2, arcDegrees: 30 }));
     attackRejects(arm({ kind: "spread", shots: 0, arcDegrees: 30 }));
     attackRejects(arm({ kind: "spread", shots: 2, arcDegrees: -1 }));
-    attackRejects(arm({ kind: "spread", shots: 2, arcDegrees: 360 }));
-    attackRejects(arm({ kind: "spread", shots: 2, arcDegrees: 400 }));
+    attackAccepts(arm({ kind: "spread", shots: 2, arcDegrees: 360 }));
+    attackAccepts(arm({ kind: "spread", shots: 2, arcDegrees: 400 }));
     attackAccepts(arm({ kind: "spread", shots: 2, arcDegrees: 359 }));
     attackAccepts(arm({ kind: "spread", shots: 2, arcDegrees: 0 }));
   });
@@ -856,8 +856,8 @@ describe("validateAttackSpec: spread and scatter", () => {
   test("spread", () => {
     attackRejects(spreadAttack({ emitterRadiusTiles: -1 }));
     attackRejects(spreadAttack({ arcDegrees: -1 }));
-    attackRejects(spreadAttack({ arcDegrees: 360 }));
-    attackRejects(spreadAttack({ arcDegrees: 500 }));
+    attackAccepts(spreadAttack({ arcDegrees: 360 }));
+    attackAccepts(spreadAttack({ arcDegrees: 500 }));
     attackAccepts(spreadAttack({ arcDegrees: 359 }));
     attackRejects(
       spreadAttack({ aim: "fixed", fixedBearingDegrees: Number.NaN }),

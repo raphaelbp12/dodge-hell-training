@@ -1,61 +1,113 @@
 {
-  "comment": "Code-generated pixel appearances transcribed from the RealmEye Killer Bee Queen projectile table. Provenance: docs/projectile-appearance-source.md. pixelsPerTile is derived in docs/killer-bee-queen-geometry-source.md: 8 native pixels over a measured 0.889-tile ball. No third-party image file is shipped.",
-  "pixelsPerTile": 9.0,
+  "comment": "Code-generated pixel appearances. The Nest appearances use the original Exalted Sanctum epicHiveObjects8x8 cells (plan V61; docs/nest-exalted-sanctum-source.md), with separate minion-* stinger appearances for the Fat Bee and Beehemoth cells; other appearances keep their prior sources (docs/projectile-appearance-source.md). pixelsPerTile is derived in docs/killer-bee-queen-geometry-source.md: 8 native pixels over a measured 0.889-tile ball. No third-party image file is shipped.",
+  "pixelsPerTile": 9,
   "templates": {
     "loom-orb": {
       "widthPixels": 5,
       "heightPixels": 5,
-      "rows": [".AAA.", "ABBBA", "ABCBA", "ABBBA", ".AAA."]
+      "rows": [
+        ".AAA.",
+        "ABBBA",
+        "ABCBA",
+        "ABBBA",
+        ".AAA."
+      ]
     },
     "loom-dart": {
       "widthPixels": 6,
       "heightPixels": 2,
-      "rows": ["AAAABC", "AAAABC"]
+      "rows": [
+        "AAAABC",
+        "AAAABC"
+      ]
     },
     "loom-bolt": {
       "widthPixels": 9,
       "heightPixels": 3,
-      "rows": ["AAAAAAAAA", "ABBBBBBBA", "AAAAAAAAA"]
+      "rows": [
+        "AAAAAAAAA",
+        "ABBBBBBBA",
+        "AAAAAAAAA"
+      ]
     },
     "orrery-cage": {
       "widthPixels": 6,
       "heightPixels": 3,
-      "rows": [".AAAA.", "ABBBBA", ".AAAA."]
+      "rows": [
+        ".AAAA.",
+        "ABBBBA",
+        ".AAAA."
+      ]
     },
     "orrery-spark": {
       "widthPixels": 5,
       "heightPixels": 5,
-      "rows": ["..A..", ".ABA.", "ABCBA", ".ABA.", "..A.."]
+      "rows": [
+        "..A..",
+        ".ABA.",
+        "ABCBA",
+        ".ABA.",
+        "..A.."
+      ]
     },
     "orrery-comet": {
       "widthPixels": 6,
       "heightPixels": 5,
-      "rows": ["...BB.", "AABCCB", "ABCDDC", "AABCCB", "...BB."]
+      "rows": [
+        "...BB.",
+        "AABCCB",
+        "ABCDDC",
+        "AABCCB",
+        "...BB."
+      ]
     },
     "orrery-meteor": {
       "widthPixels": 6,
       "heightPixels": 3,
-      "rows": ["AABBC.", "ABCCDC", "AABBC."]
+      "rows": [
+        "AABBC.",
+        "ABCCDC",
+        "AABBC."
+      ]
     },
     "leucoryx-tank": {
       "widthPixels": 4,
       "heightPixels": 4,
-      "rows": ["AAAA", "ABBA", "ABBA", "AAAA"]
+      "rows": [
+        "AAAA",
+        "ABBA",
+        "ABBA",
+        "AAAA"
+      ]
     },
     "leucoryx-gun-shot": {
       "widthPixels": 5,
       "heightPixels": 5,
-      "rows": ["..A..", ".ABA.", "ABCBA", ".ABA.", "..A.."]
+      "rows": [
+        "..A..",
+        ".ABA.",
+        "ABCBA",
+        ".ABA.",
+        "..A.."
+      ]
     },
     "stinger-small": {
       "widthPixels": 7,
       "heightPixels": 1,
-      "rows": ["AAABCDE"]
+      "rows": [
+        "AAABCDE"
+      ]
     },
     "stinger-large": {
       "widthPixels": 8,
       "heightPixels": 5,
-      "rows": ["AB......", ".CDEA...", "..CCDEAB", ".CDEA...", "AB......"]
+      "rows": [
+        "AB......",
+        ".CDEA...",
+        "..CCDEAB",
+        ".CDEA...",
+        "AB......"
+      ]
     },
     "ball": {
       "widthPixels": 8,
@@ -74,7 +126,15 @@
     "patience-chevron": {
       "widthPixels": 8,
       "heightPixels": 7,
-      "rows": [".ABBA...", "..ABBA..", "...CCCA.", "CCDDEDCA", "...CCCA.", "..ABBA..", ".ABBA..."]
+      "rows": [
+        ".ABBA...",
+        "..ABBA..",
+        "...CCCA.",
+        "CCDDEDCA",
+        "...CCCA.",
+        "..ABBA..",
+        ".ABBA..."
+      ]
     },
     "exalted-big-wave": {
       "widthPixels": 15,
@@ -197,7 +257,14 @@
     "bee-shot": {
       "widthPixels": 8,
       "heightPixels": 6,
-      "rows": ["AA.AA...", "AABCA...", ".DBD....", "...AA.AA", "...AABCA", "....DBD."]
+      "rows": [
+        "AA.AA...",
+        "AABCA...",
+        ".DBD....",
+        "...AA.AA",
+        "...AABCA",
+        "....DBD."
+      ]
     },
     "umi-foxfire": {
       "widthPixels": 8,
@@ -303,40 +370,185 @@
     "umi-rain": {
       "widthPixels": 4,
       "heightPixels": 6,
-      "rows": [".A..", ".AA.", ".BA.", "ABBA", "BCCB", ".CC."]
+      "rows": [
+        ".A..",
+        ".AA.",
+        ".BA.",
+        "ABBA",
+        "BCCB",
+        ".CC."
+      ]
     },
     "umi-star": {
       "widthPixels": 6,
       "heightPixels": 6,
-      "rows": ["....A.", "ABBAB.", ".ACCB.", ".BCCA.", ".BABBA", ".A...."]
+      "rows": [
+        "....A.",
+        "ABBAB.",
+        ".ACCB.",
+        ".BCCA.",
+        ".BABBA",
+        ".A...."
+      ]
     },
     "umi-scythe": {
       "widthPixels": 7,
       "heightPixels": 8,
-      "rows": ["..CEEC.", ".BDEEDB", "BCDDDDC", "CCC..BC", "CC.....", "BC.....", ".BB....", "..AAA.."]
+      "rows": [
+        "..CEEC.",
+        ".BDEEDB",
+        "BCDDDDC",
+        "CCC..BC",
+        "CC.....",
+        "BC.....",
+        ".BB....",
+        "..AAA.."
+      ]
     },
     "bomb-explosion": {
-      "frameOuterPixels": [4, 5, 7, 9, 13],
+      "frameOuterPixels": [
+        4,
+        5,
+        7,
+        9,
+        13
+      ],
       "borderPixels": 1
     },
     "foundry-cog": {
       "widthPixels": 4,
       "heightPixels": 4,
-      "rows": [".AA.", "ABBA", "ABBA", ".AA."]
+      "rows": [
+        ".AA.",
+        "ABBA",
+        "ABBA",
+        ".AA."
+      ]
     },
     "foundry-rivet": {
       "widthPixels": 5,
       "heightPixels": 3,
-      "rows": ["BAAAB", "BAAAB", "BAAAB"]
+      "rows": [
+        "BAAAB",
+        "BAAAB",
+        "BAAAB"
+      ]
     },
     "foundry-ember": {
       "widthPixels": 4,
       "heightPixels": 4,
-      "rows": [".AA.", "ABBA", "ABBA", ".AA."]
+      "rows": [
+        ".AA.",
+        "ABBA",
+        "ABBA",
+        ".AA."
+      ]
     },
     "foundry-slag": {
-      "frameOuterPixels": [4, 5, 7, 9, 13],
+      "frameOuterPixels": [
+        4,
+        5,
+        7,
+        9,
+        13
+      ],
       "borderPixels": 1
+    },
+    "nest-queen-stinger-large": {
+      "widthPixels": 7,
+      "heightPixels": 5,
+      "rows": [
+        "AB.....",
+        ".CDAE..",
+        "..CCDEB",
+        ".CDAE..",
+        "AB....."
+      ]
+    },
+    "nest-queen-yellow-stinger-large": {
+      "widthPixels": 7,
+      "heightPixels": 5,
+      "rows": [
+        "AB.....",
+        ".CDEA..",
+        "..CCDAB",
+        ".CDEA..",
+        "AB....."
+      ]
+    },
+    "nest-red-ball": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": [
+        "...AA...",
+        "..ABBA..",
+        ".ABCCBA.",
+        "ABCDEFBA",
+        "ABCGHFBA",
+        ".ABCCBA.",
+        "..ABBA..",
+        "...AA..."
+      ]
+    },
+    "nest-blue-ball": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": [
+        "...AB...",
+        "..BCCB..",
+        ".BCDDCB.",
+        "BCDEEDCB",
+        "BCFGGDCB",
+        ".BCFFCB.",
+        "..ACCB..",
+        "...BB..."
+      ]
+    },
+    "nest-hive-shot": {
+      "widthPixels": 7,
+      "heightPixels": 8,
+      "rows": [
+        "...AAA.",
+        "..ABBAA",
+        "..BBBBA",
+        ".ABCBBA",
+        "ABCABA.",
+        "B.AB...",
+        ".A.....",
+        "A......"
+      ]
+    },
+    "nest-hive-range-shot": {
+      "widthPixels": 7,
+      "heightPixels": 8,
+      "rows": [
+        "...AAA.",
+        "..ABBAA",
+        "..BBBBA",
+        ".ABCBBA",
+        "ABDABA.",
+        "B.AB...",
+        ".A.....",
+        "A......"
+      ]
+    },
+    "nest-minion-stinger-small": {
+      "widthPixels": 7,
+      "heightPixels": 1,
+      "rows": [
+        "AAAABBC"
+      ]
+    },
+    "nest-minion-stinger-large": {
+      "widthPixels": 7,
+      "heightPixels": 5,
+      "rows": [
+        "AA.....",
+        ".BCAA..",
+        "..BBCAA",
+        ".BCAA..",
+        "AA....."
+      ]
     }
   },
   "appearances": {
@@ -345,166 +557,171 @@
       "palette": {
         "A": "#191919",
         "B": "#333333",
-        "C": "#A60F0F",
-        "D": "#C32416",
-        "E": "#F75B28"
+        "C": "#a60f0f",
+        "D": "#c32416",
+        "E": "#f75b28"
       },
-      "source": "row 1; EH Queen Red Stinger Small; https://www.realmeye.com/wiki/killer-bee-queen"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 17 (EH Queen Red Stinger Small) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "red-stinger-large": {
-      "template": "stinger-large",
+      "template": "nest-queen-stinger-large",
       "palette": {
-        "A": "#C32416",
-        "B": "#F75B28",
+        "A": "#a60f0f",
+        "B": "#f75b28",
         "C": "#191919",
         "D": "#333333",
-        "E": "#A60F0F"
+        "E": "#c32416"
       },
-      "source": "rows 2, 21 and 23; EH Queen Red Stinger Large; https://www.realmeye.com/wiki/killer-bee-queen"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 18 (EH Queen Red Stinger Large) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "yellow-stinger-small": {
       "template": "stinger-small",
       "palette": {
         "A": "#191919",
         "B": "#333333",
-        "C": "#CC9220",
-        "D": "#FFCF3F",
-        "E": "#FFE9AA"
+        "C": "#cc9220",
+        "D": "#ffcf3f",
+        "E": "#ffe9aa"
       },
-      "source": "rows 3 and 22; EH Queen Yellow Stinger Small; https://www.realmeye.com/wiki/killer-bee-queen"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 14 (EH Queen Yellow Stinger Small) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "yellow-stinger-large": {
-      "template": "stinger-large",
+      "template": "nest-queen-yellow-stinger-large",
       "palette": {
-        "A": "#FFCF3F",
-        "B": "#FFE9AA",
+        "A": "#ffcf3f",
+        "B": "#ffe9aa",
         "C": "#191919",
         "D": "#333333",
-        "E": "#E5B42D"
+        "E": "#e5b42d"
       },
-      "source": "row 4; EH Queen Yellow Stinger Large; https://www.realmeye.com/wiki/killer-bee-queen"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 15 (EH Queen Yellow Stinger Large) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "blue-stinger-small": {
       "template": "stinger-small",
       "palette": {
         "A": "#191919",
         "B": "#333333",
-        "C": "#002E8C",
-        "D": "#004C99",
+        "C": "#002e8c",
+        "D": "#004c99",
         "E": "#006599"
       },
-      "source": "rows 5 and 18; EH Queen Blue Stinger Small; https://www.realmeye.com/wiki/killer-bee-queen"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 19 (EH Queen Blue Stinger Small) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "blue-stinger-large": {
-      "template": "stinger-large",
+      "template": "nest-queen-stinger-large",
       "palette": {
-        "A": "#004C99",
+        "A": "#002e8c",
         "B": "#006599",
         "C": "#191919",
         "D": "#333333",
-        "E": "#002E8C"
+        "E": "#004c99"
       },
-      "source": "row 6; EH Queen Blue Stinger Large; https://www.realmeye.com/wiki/killer-bee-queen"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 20 (EH Queen Blue Stinger Large) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "red-ball": {
-      "template": "ball",
+      "template": "nest-red-ball",
       "palette": {
-        "A": "#84000B",
-        "B": "#BE000E",
-        "C": "#F1442E",
-        "D": "#EE773D"
+        "A": "#84000b",
+        "B": "#be000e",
+        "C": "#f1442d",
+        "D": "#ee7739",
+        "E": "#ed7842",
+        "F": "#f1442e",
+        "G": "#ed7840",
+        "H": "#ee773d"
       },
-      "source": "row 14; EH Red Ball; https://www.realmeye.com/wiki/killer-bee-queen"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 21 (EH Red Ball) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "yellow-ball": {
       "template": "ball",
       "palette": {
-        "A": "#FFE97F",
-        "B": "#FFE9AA",
-        "C": "#FFBA20",
-        "D": "#FFFFFF"
+        "A": "#ffdf7f",
+        "B": "#ffe9aa",
+        "C": "#ffba20",
+        "D": "#ffffff"
       },
-      "source": "rows 10 and 19; EH Yellow Ball; https://www.realmeye.com/wiki/killer-bee-queen"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 23 (EH Yellow Ball) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "blue-ball": {
-      "template": "ball",
+      "template": "nest-blue-ball",
       "palette": {
-        "A": "#00143C",
-        "B": "#0025B4",
-        "C": "#157EA2",
-        "D": "#1EAAA1"
+        "A": "#08143d",
+        "B": "#00143c",
+        "C": "#0025b4",
+        "D": "#157ea2",
+        "E": "#1eaaa1",
+        "F": "#147da2",
+        "G": "#1ea9a1"
       },
-      "source": "rows 8, 9 and 20; EH Blue Ball; https://www.realmeye.com/wiki/killer-bee-queen"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 22 (EH Blue Ball) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "red-glaive": {
       "template": "glaive",
       "palette": {
-        "A": "#84000B",
-        "B": "#F1442E",
-        "C": "#BE000E",
-        "D": "#FFCEC9"
+        "A": "#84000b",
+        "B": "#f1442e",
+        "C": "#be000e",
+        "D": "#ffcec9"
       },
-      "source": "rows 7 and 12; EH Red Glaive; https://www.realmeye.com/wiki/killer-bee-queen"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 26 (EH Red Glaive) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "yellow-glaive": {
       "template": "glaive",
       "palette": {
-        "A": "#FFBA20",
-        "B": "#FFE9AA",
-        "C": "#FFDF7F",
-        "D": "#FFFFFF"
+        "A": "#ffba20",
+        "B": "#ffe9aa",
+        "C": "#ffdf7f",
+        "D": "#ffffff"
       },
-      "source": "row 11; EH Yellow Glaive; https://www.realmeye.com/wiki/killer-bee-queen"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 16 (EH Yellow Glaive) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "blue-glaive": {
       "template": "glaive",
       "palette": {
-        "A": "#00143C",
-        "B": "#157EA2",
-        "C": "#0025B4",
-        "D": "#CCF2FF"
+        "A": "#00143c",
+        "B": "#157ea2",
+        "C": "#0025b4",
+        "D": "#ccf2ff"
       },
-      "source": "row 13; EH Blue Glaive; https://www.realmeye.com/wiki/killer-bee-queen"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 25 (EH Blue Glaive) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "hive-spiral-shot": {
-      "template": "hive-shot",
+      "template": "nest-hive-shot",
       "palette": {
-        "A": "#84000B",
-        "B": "#F1442E",
-        "C": "#ED7842"
+        "A": "#84000b",
+        "B": "#f1442e",
+        "C": "#ed7842"
       },
-      "sourceUpscale": 4,
-      "source": "row 15; EH Hive Spiral Shot; https://www.realmeye.com/wiki/killer-bee-queen; grid is a 4x render, see docs/killer-bee-queen-geometry-source.md"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 27 (EH Hive Spiral Shot) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "hive-range-shot": {
-      "template": "hive-shot",
+      "template": "nest-hive-range-shot",
       "palette": {
-        "A": "#00143C",
-        "B": "#004F9F",
-        "C": "#1EA9A1"
+        "A": "#00143c",
+        "B": "#004f9f",
+        "C": "#1eaaa1",
+        "D": "#1ea9a1"
       },
-      "sourceUpscale": 4,
-      "source": "row 16; EH Hive Range Shot; https://www.realmeye.com/wiki/killer-bee-queen; grid is a 4x render, see docs/killer-bee-queen-geometry-source.md"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 28 (EH Hive Range Shot) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "hive-shot": {
-      "template": "hive-shot",
+      "template": "nest-hive-shot",
       "palette": {
-        "A": "#FFBA20",
-        "B": "#FFDF7F",
-        "C": "#FFFFFF"
+        "A": "#ffba20",
+        "B": "#ffdf7f",
+        "C": "#ffffff"
       },
-      "sourceUpscale": 4,
-      "source": "row 17; EH Hive Shot; https://www.realmeye.com/wiki/killer-bee-queen; grid is a 4x render, see docs/killer-bee-queen-geometry-source.md"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 29 (EH Hive Shot) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "bee-shot": {
       "template": "bee-shot",
       "palette": {
-        "A": "#F2F2F2",
-        "B": "#0C0C0C",
-        "C": "#FF9B18",
-        "D": "#E57711"
+        "A": "#f2f2f2",
+        "B": "#0c0c0c",
+        "C": "#ff9b18",
+        "D": "#e57711"
       },
-      "source": "row 24; EH Bee Shot; https://www.realmeye.com/wiki/killer-bee-queen"
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 113 (EH Bee Shot) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     },
     "red-bomb": {
       "template": "bomb-explosion",
@@ -535,232 +752,495 @@
     },
     "loom-orb": {
       "template": "loom-orb",
-      "palette": { "A": "#5B2A9E", "B": "#9B5CE0", "C": "#E6D0FF" },
+      "palette": {
+        "A": "#5B2A9E",
+        "B": "#9B5CE0",
+        "C": "#E6D0FF"
+      },
       "source": "trainer-authored, plan V40 DC-V40-20"
     },
     "loom-dart": {
       "template": "loom-dart",
-      "palette": { "A": "#2E9E3F", "B": "#B8FF9A", "C": "#FFFFFF" },
+      "palette": {
+        "A": "#2E9E3F",
+        "B": "#B8FF9A",
+        "C": "#FFFFFF"
+      },
       "source": "trainer-authored, plan V40 DC-V40-20"
     },
     "loom-bolt": {
       "template": "loom-bolt",
-      "palette": { "A": "#E08A00", "B": "#FFC24D" },
+      "palette": {
+        "A": "#E08A00",
+        "B": "#FFC24D"
+      },
       "source": "trainer-authored, plan V40 DC-V40-20"
     },
     "miasma-grey": {
       "template": "glaive",
-      "palette": { "A": "#1A1A1A", "B": "#4A4A4A", "C": "#2E2E2E", "D": "#9A9A9A" },
+      "palette": {
+        "A": "#1A1A1A",
+        "B": "#4A4A4A",
+        "C": "#2E2E2E",
+        "D": "#9A9A9A"
+      },
       "source": "docs/miasma-encounter.md v2, authored placeholder: a black spinner"
     },
     "miasma-green": {
       "template": "stinger-large",
-      "palette": { "A": "#4FD060", "B": "#D8FFD8", "C": "#1F6B2A", "D": "#2F8F3A", "E": "#3FB04A" },
+      "palette": {
+        "A": "#4FD060",
+        "B": "#D8FFD8",
+        "C": "#1F6B2A",
+        "D": "#2F8F3A",
+        "E": "#3FB04A"
+      },
       "source": "docs/miasma-encounter.md v2, authored placeholder: a green spear"
     },
     "miasma-blue": {
       "template": "ball",
-      "palette": { "A": "#1F3F9E", "B": "#2F5FC8", "C": "#4F7FE0", "D": "#D0E0FF" },
+      "palette": {
+        "A": "#1F3F9E",
+        "B": "#2F5FC8",
+        "C": "#4F7FE0",
+        "D": "#D0E0FF"
+      },
       "source": "docs/miasma-encounter.md v2, authored placeholder: a blue fireball"
     },
     "miasma-orange": {
       "template": "stinger-large",
-      "palette": { "A": "#F07A1E", "B": "#FFD08A", "C": "#7A2A0A", "D": "#B0400F", "E": "#D85A14" },
+      "palette": {
+        "A": "#F07A1E",
+        "B": "#FFD08A",
+        "C": "#7A2A0A",
+        "D": "#B0400F",
+        "E": "#D85A14"
+      },
       "source": "docs/miasma-encounter.md v2, authored placeholder: an orange spear"
     },
     "miasma-yellow-aoe": {
       "template": "bomb-explosion",
-      "palette": { "A": "#000000", "B": "#FFD800" },
+      "palette": {
+        "A": "#000000",
+        "B": "#FFD800"
+      },
       "bodyColor": "#FFD800",
       "source": "docs/miasma-encounter.md v2, authored placeholder: the yellow AoE"
     },
     "patience-turret-red": {
       "template": "patience-chevron",
-      "palette": { "A": "#991054", "B": "#D41B3A", "C": "#000000", "D": "#3B0D2C", "E": "#E56DFF" },
+      "palette": {
+        "A": "#991054",
+        "B": "#D41B3A",
+        "C": "#000000",
+        "D": "#3B0D2C",
+        "E": "#E56DFF"
+      },
       "source": "docs/patience-encounter.md v1, owner-supplied table image (Desperation Void Tendrils projectiles), pixel layout transcribed by hand; no image file shipped"
     },
     "patience-turret-blue": {
       "template": "patience-chevron",
-      "palette": { "A": "#4C29EE", "B": "#3E5DFF", "C": "#000000", "D": "#181653", "E": "#E56DFF" },
+      "palette": {
+        "A": "#4C29EE",
+        "B": "#3E5DFF",
+        "C": "#000000",
+        "D": "#181653",
+        "E": "#E56DFF"
+      },
       "source": "docs/patience-encounter.md v1, owner-supplied table image (Desperation Void Tendrils projectiles), pixel layout transcribed by hand; no image file shipped"
     },
     "patience-shade-red": {
       "template": "patience-chevron",
-      "palette": { "A": "#991054", "B": "#D41B3A", "C": "#000000", "D": "#3B0D2C", "E": "#E56DFF" },
+      "palette": {
+        "A": "#991054",
+        "B": "#D41B3A",
+        "C": "#000000",
+        "D": "#3B0D2C",
+        "E": "#E56DFF"
+      },
       "source": "docs/patience-encounter.md v1, owner-supplied table image (Desperation Void Tendrils projectiles), pixel layout transcribed by hand; no image file shipped"
     },
     "patience-shade-blue": {
       "template": "patience-chevron",
-      "palette": { "A": "#4C29EE", "B": "#3E5DFF", "C": "#000000", "D": "#181653", "E": "#E56DFF" },
+      "palette": {
+        "A": "#4C29EE",
+        "B": "#3E5DFF",
+        "C": "#000000",
+        "D": "#181653",
+        "E": "#E56DFF"
+      },
       "source": "docs/patience-encounter.md v1, owner-supplied table image (Desperation Void Tendrils projectiles), pixel layout transcribed by hand; no image file shipped"
     },
     "celestial-prism-large": {
       "template": "exalted-big-wave",
       "pixelsPerTile": 14.4,
-      "palette": { "A": "#F3C449", "B": "#FFEE59", "C": "#FFFFFF" },
+      "palette": {
+        "A": "#F3C449",
+        "B": "#FFEE59",
+        "C": "#FFFFFF"
+      },
       "source": "docs/celestial-encounter.md v1 section 6, RealmEye Oryx the Mad God 3 table (O3 Exalted Big Wave), native pixels transcribed; no image file shipped"
     },
     "celestial-prism-medium": {
       "template": "exalted-big-bash",
       "pixelsPerTile": 14.4,
-      "palette": { "A": "#F3C449", "B": "#FFEE59", "C": "#FFFFFF" },
+      "palette": {
+        "A": "#F3C449",
+        "B": "#FFEE59",
+        "C": "#FFFFFF"
+      },
       "source": "docs/celestial-encounter.md v1 section 6, RealmEye Oryx the Mad God 3 table (O3 Exalted Big Bash), native pixels transcribed; no image file shipped"
     },
     "celestial-prism-small": {
       "template": "exalted-big-spear",
       "pixelsPerTile": 14.4,
-      "palette": { "A": "#F3C449", "B": "#FFEE59", "C": "#FFFFFF" },
+      "palette": {
+        "A": "#F3C449",
+        "B": "#FFEE59",
+        "C": "#FFFFFF"
+      },
       "source": "docs/celestial-encounter.md v1 section 6, RealmEye Oryx the Mad God 3 table (O3 Exalted Big Spear), native pixels transcribed; no image file shipped"
     },
     "celestial-gunner": {
       "template": "big-blast",
       "pixelsPerTile": 14.4,
-      "palette": { "A": "#EB0000", "B": "#FF830F", "C": "#FFEA8A" },
+      "palette": {
+        "A": "#EB0000",
+        "B": "#FF830F",
+        "C": "#FFEA8A"
+      },
       "source": "docs/celestial-encounter.md v1 section 6, RealmEye Oryx the Mad God 3 table (O3 Red Big Blast), native pixels transcribed; no image file shipped"
     },
     "orrery-cage-inner": {
       "template": "orrery-cage",
-      "palette": { "A": "#8A6A2F", "B": "#F3DFA2" },
+      "palette": {
+        "A": "#8A6A2F",
+        "B": "#F3DFA2"
+      },
       "source": "trainer-authored, plan V59"
     },
     "orrery-cage-outer": {
       "template": "orrery-cage",
-      "palette": { "A": "#4E6FB8", "B": "#CFE3FF" },
+      "palette": {
+        "A": "#4E6FB8",
+        "B": "#CFE3FF"
+      },
       "source": "trainer-authored, plan V59"
     },
     "orrery-spark": {
       "template": "orrery-spark",
-      "palette": { "A": "#B08D4A", "B": "#F3DFA2", "C": "#FFFFFF" },
+      "palette": {
+        "A": "#B08D4A",
+        "B": "#F3DFA2",
+        "C": "#FFFFFF"
+      },
       "source": "trainer-authored, plan V59"
     },
     "orrery-comet": {
       "template": "orrery-comet",
-      "palette": { "A": "#27408B", "B": "#5B8DEF", "C": "#CFE3FF", "D": "#FFFFFF" },
+      "palette": {
+        "A": "#27408B",
+        "B": "#5B8DEF",
+        "C": "#CFE3FF",
+        "D": "#FFFFFF"
+      },
       "source": "trainer-authored, plan V59"
     },
     "orrery-meteor": {
       "template": "orrery-meteor",
-      "palette": { "A": "#3B2A7A", "B": "#8E7BFF", "C": "#D9D0FF", "D": "#FFFFFF" },
+      "palette": {
+        "A": "#3B2A7A",
+        "B": "#8E7BFF",
+        "C": "#D9D0FF",
+        "D": "#FFFFFF"
+      },
       "source": "trainer-authored, plan V59"
     },
     "umi-foxfire": {
       "template": "umi-foxfire",
       "pixelsPerTile": 8,
       "rotationOffsetDegrees": 45,
-      "palette": { "A": "#F7FF71", "B": "#FF0000", "C": "#FF7426", "D": "#FFBC38", "E": "#FFFFFF" },
+      "palette": {
+        "A": "#F7FF71",
+        "B": "#FF0000",
+        "C": "#FF7426",
+        "D": "#FFBC38",
+        "E": "#FFFFFF"
+      },
       "source": "RealmEye Kitsune Umi page, MV Flame Spear, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly"
     },
     "umi-cage": {
       "template": "umi-cage",
       "pixelsPerTile": 8,
       "rotationOffsetDegrees": 45,
-      "palette": { "A": "#F7FF71", "B": "#FF7426", "C": "#FFBC38" },
+      "palette": {
+        "A": "#F7FF71",
+        "B": "#FF7426",
+        "C": "#FFBC38"
+      },
       "source": "RealmEye Kitsune Umi page, MV Flame Wave, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly"
     },
     "umi-marker": {
       "template": "umi-marker",
       "pixelsPerTile": 8,
       "rotatesWithHeading": false,
-      "palette": { "A": "#BB1F34", "B": "#C35125", "C": "#CC9610" },
+      "palette": {
+        "A": "#BB1F34",
+        "B": "#C35125",
+        "C": "#CC9610"
+      },
       "source": "RealmEye Kitsune Umi page, MV Spirit Projectile, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours at 0.8 brightness because the marker is harmless; silhouette from Umi Simulator sprite shot5"
     },
     "umi-mine": {
       "template": "umi-mine",
       "pixelsPerTile": 11.428571428571429,
-      "palette": { "A": "#FF0000", "B": "#FF7426", "C": "#FFBC38", "D": "#FFFF5E", "E": "#FFFFFF" },
+      "palette": {
+        "A": "#FF0000",
+        "B": "#FF7426",
+        "C": "#FFBC38",
+        "D": "#FFFF5E",
+        "E": "#FFFFFF"
+      },
       "source": "RealmEye Kitsune Umi page, MV Flame Vortex, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly"
     },
     "umi-fourway": {
       "template": "umi-fourway",
       "pixelsPerTile": 8,
       "rotationOffsetDegrees": 45,
-      "palette": { "A": "#FF0000", "B": "#FF7426", "C": "#FFBC38", "D": "#FFFF5E", "E": "#FFFFFF" },
+      "palette": {
+        "A": "#FF0000",
+        "B": "#FF7426",
+        "C": "#FFBC38",
+        "D": "#FFFF5E",
+        "E": "#FFFFFF"
+      },
       "source": "RealmEye Kitsune Umi page, MV Flame Bolt, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly"
     },
     "umi-curse": {
       "template": "umi-curse",
       "pixelsPerTile": 11.428571428571429,
       "rotationOffsetDegrees": 45,
-      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
-      "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
+      "tintCycle": {
+        "secondsPerColor": 0.5,
+        "colors": [
+          "#E8FF7F",
+          "#FF7F8E",
+          "#D97FFF",
+          "#7FBBFF",
+          "#7FFFAC"
+        ]
+      },
+      "palette": {
+        "A": "#A0A0A0",
+        "B": "#D6D6D6",
+        "C": "#FFFFFF"
+      },
       "source": "RealmEye Kitsune Umi page, MV Firework Trail, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; its three shades in grey so that tintCycle colours them; silhouette from Umi Simulator sprite shot8"
     },
     "umi-wall": {
       "template": "umi-wall",
       "pixelsPerTile": 8,
       "rotationOffsetDegrees": 45,
-      "palette": { "A": "#FF7426", "B": "#FFBC38", "C": "#FFFF5E", "D": "#FFFFFF", "E": "#FF0000" },
+      "palette": {
+        "A": "#FF7426",
+        "B": "#FFBC38",
+        "C": "#FFFF5E",
+        "D": "#FFFFFF",
+        "E": "#FF0000"
+      },
       "source": "RealmEye Kitsune Umi page, MV Flame Twirl, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly, after undoing the page's 45 degree turn"
     },
     "umi-rain": {
       "template": "umi-rain",
       "pixelsPerTile": 8,
       "rotationOffsetDegrees": -90,
-      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
-      "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
+      "tintCycle": {
+        "secondsPerColor": 0.5,
+        "colors": [
+          "#E8FF7F",
+          "#FF7F8E",
+          "#D97FFF",
+          "#7FBBFF",
+          "#7FFFAC"
+        ]
+      },
+      "palette": {
+        "A": "#A0A0A0",
+        "B": "#D6D6D6",
+        "C": "#FFFFFF"
+      },
       "source": "RealmEye Kitsune Umi page, MV Spirit Projectile, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; pixel grid copied exactly; its three shades in grey so that tintCycle colours them, as the page calls these rainbow shots"
     },
     "umi-rain-small": {
       "template": "umi-rain",
       "pixelsPerTile": 11.428571428571429,
       "rotationOffsetDegrees": -90,
-      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
-      "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
+      "tintCycle": {
+        "secondsPerColor": 0.5,
+        "colors": [
+          "#E8FF7F",
+          "#FF7F8E",
+          "#D97FFF",
+          "#7FBBFF",
+          "#7FFFAC"
+        ]
+      },
+      "palette": {
+        "A": "#A0A0A0",
+        "B": "#D6D6D6",
+        "C": "#FFFFFF"
+      },
       "source": "umi-rain at the Umi Simulator's image scale 0.7"
     },
     "umi-cage-small": {
       "template": "umi-cage",
       "pixelsPerTile": 10,
       "rotationOffsetDegrees": 45,
-      "palette": { "A": "#F7FF71", "B": "#FF7426", "C": "#FFBC38" },
+      "palette": {
+        "A": "#F7FF71",
+        "B": "#FF7426",
+        "C": "#FFBC38"
+      },
       "source": "umi-cage at the Umi Simulator's image scale 0.8"
     },
     "umi-star": {
       "template": "umi-star",
       "pixelsPerTile": 8.88888888888889,
-      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
-      "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
+      "tintCycle": {
+        "secondsPerColor": 0.5,
+        "colors": [
+          "#E8FF7F",
+          "#FF7F8E",
+          "#D97FFF",
+          "#7FBBFF",
+          "#7FFFAC"
+        ]
+      },
+      "palette": {
+        "A": "#A0A0A0",
+        "B": "#D6D6D6",
+        "C": "#FFFFFF"
+      },
       "source": "RealmEye Kitsune Umi page, MV Firework Vortex, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; pixel grid copied exactly; its three shades in grey so that tintCycle colours them, as the page calls these colourful stars; at the Umi Simulator's image scale 0.9"
     },
     "umi-scythe": {
       "template": "umi-scythe",
       "pixelsPerTile": 8,
       "rotationOffsetDegrees": 45,
-      "palette": { "A": "#FF0000", "B": "#FF7426", "C": "#FFBC38", "D": "#FFFF5E", "E": "#FFFFFF" },
+      "palette": {
+        "A": "#FF0000",
+        "B": "#FF7426",
+        "C": "#FFBC38",
+        "D": "#FFFF5E",
+        "E": "#FFFFFF"
+      },
       "source": "RealmEye Kitsune Umi page, MV Flame Scythe, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly, after undoing the page's 45 degree turn"
     },
     "leucoryx-tank": {
       "template": "leucoryx-tank",
       "pixelsPerTile": 4,
-      "palette": { "A": "#7A5A2E", "B": "#E8C98A" },
+      "palette": {
+        "A": "#7A5A2E",
+        "B": "#E8C98A"
+      },
       "source": "docs/leucoryx-encounter.md v7, authored placeholder"
     },
     "leucoryx-gun-bullet": {
       "template": "leucoryx-gun-shot",
       "pixelsPerTile": 5,
-      "palette": { "A": "#5B7A8C", "B": "#9CC8D8", "C": "#F2F7FA" },
+      "palette": {
+        "A": "#5B7A8C",
+        "B": "#9CC8D8",
+        "C": "#F2F7FA"
+      },
       "source": "docs/leucoryx-encounter.md v7, authored placeholder"
     },
     "foundry-cog": {
       "template": "foundry-cog",
-      "palette": { "A": "#B4633A", "B": "#FFE2B0" },
+      "palette": {
+        "A": "#B4633A",
+        "B": "#FFE2B0"
+      },
       "source": "trainer-authored, plan V60"
     },
     "foundry-rivet": {
       "template": "foundry-rivet",
-      "palette": { "A": "#FFE2B0", "B": "#B4633A" },
+      "palette": {
+        "A": "#FFE2B0",
+        "B": "#B4633A"
+      },
       "source": "trainer-authored, plan V60"
     },
     "foundry-ember": {
       "template": "foundry-ember",
-      "palette": { "A": "#F0A04B", "B": "#FFE2B0" },
+      "palette": {
+        "A": "#F0A04B",
+        "B": "#FFE2B0"
+      },
       "source": "trainer-authored, plan V60"
     },
     "foundry-slag": {
       "template": "foundry-slag",
-      "palette": { "A": "#17120F", "B": "#B4633A" },
+      "palette": {
+        "A": "#17120F",
+        "B": "#B4633A"
+      },
       "bodyColor": "#B4633A",
       "source": "trainer-authored, plan V60"
+    },
+    "minion-red-stinger-small": {
+      "template": "nest-minion-stinger-small",
+      "palette": {
+        "A": "#84000b",
+        "B": "#f1442d",
+        "C": "#ed7842"
+      },
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 6 (EH Red Stinger Small) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
+    },
+    "minion-blue-stinger-small": {
+      "template": "nest-minion-stinger-small",
+      "palette": {
+        "A": "#00143c",
+        "B": "#004f9f",
+        "C": "#1ea9a1"
+      },
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 4 (EH Blue Stinger Small) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
+    },
+    "minion-yellow-stinger-small": {
+      "template": "nest-minion-stinger-small",
+      "palette": {
+        "A": "#ffdf7f",
+        "B": "#ffe9aa",
+        "C": "#ffffff"
+      },
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 8 (EH Yellow Stinger Small) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
+    },
+    "minion-red-stinger-large": {
+      "template": "nest-minion-stinger-large",
+      "palette": {
+        "A": "#84000b",
+        "B": "#f1442d",
+        "C": "#ee773d"
+      },
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 7 (EH Red Stinger Large) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
+    },
+    "minion-blue-stinger-large": {
+      "template": "nest-minion-stinger-large",
+      "palette": {
+        "A": "#00143c",
+        "B": "#004f9f",
+        "C": "#1ea9a1"
+      },
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 5 (EH Blue Stinger Large) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
+    },
+    "minion-yellow-stinger-large": {
+      "template": "nest-minion-stinger-large",
+      "palette": {
+        "A": "#ffdf7f",
+        "B": "#ffe9aa",
+        "C": "#ffffff"
+      },
+      "source": "original Exalted Sanctum epicHiveObjects8x8 cell 9 (EH Yellow Stinger Large) from exalt_the_nest_objects.xml; Exalt client build 4cacd81d3; extracted from epicHiveObjects8x8Embed_.png; no image file shipped"
     }
   }
 }

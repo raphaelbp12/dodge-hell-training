@@ -3,7 +3,6 @@ import { cadenced } from "./test-support";
 import {
   archetypeOf,
   ENCOUNTER_CONFIG,
-  encounterConfigOf,
   primaryArchetype,
   validateEncounterConfig,
   type EncounterConfig,
@@ -841,22 +840,24 @@ test("validateEncounterConfig rejects a startPhaseIndex beyond the spawned arche
   ).toThrow(RangeError);
 });
 
-test("forceNextSubPhase advances a Queen drill's sub-phase", () => {
-  const config = encounterConfigOf("killer-bee-queen");
+test("forceNextSubPhase advances a drill's sub-phase", () => {
+  // Plan V61 removed the Queen's sub-phases, so exercise the debug action on
+  // the two-sub-phase fixture used by the other sub-phase tests.
+  const config = ownerConfig();
   const archetype = primaryArchetype(config);
   const state = createSimulation(config, TEST_SEED, {
-    drill: { phaseIndices: [1], loop: true },
+    drill: { phaseIndices: [0], loop: true },
   });
   const enemy = state.enemies.find(
     (candidate) => candidate.archetypeId === config.primaryArchetypeId,
   )!;
-  expect(enemy.phaseIndex).toBe(1);
-  expect(archetype.phases[1].subPhases).toHaveLength(3);
+  expect(enemy.phaseIndex).toBe(0);
+  expect(archetype.phases[0].subPhases).toHaveLength(2);
   expect(enemy.subPhaseIndex).toBe(0);
 
   forceNextSubPhase(state, enemy, archetype);
 
-  expect(enemy.phaseIndex).toBe(1);
+  expect(enemy.phaseIndex).toBe(0);
   expect(enemy.subPhaseIndex).toBe(1);
 });
 

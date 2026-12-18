@@ -117,12 +117,12 @@ function project(
 
 /**
  * Fixed validation ceiling for a compound projectile body. The largest
- * authored template currently produces 58 parts (the hive); a focused test
- * asserts the catalog never exceeds this value. It is not recomputed at
- * runtime, so changing the templates requires updating the ceiling and its
- * assertion together.
+ * authored template currently produces 22 parts (celestial-prism-large); a
+ * focused test asserts the catalog never exceeds this value. It is not
+ * recomputed at runtime, so changing the templates requires updating the
+ * ceiling and its assertion together.
  */
-export const MAXIMUM_BODY_PART_COUNT = 58;
+export const MAXIMUM_BODY_PART_COUNT = 22;
 
 export type ConvexPart = readonly Vector2[];
 

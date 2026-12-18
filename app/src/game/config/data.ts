@@ -15,6 +15,9 @@ import encounterData from "../data/encounter.json";
 import foundryCrucibleData from "../data/enemies/foundry-crucible.json";
 import foundryFurnaceData from "../data/enemies/foundry-furnace.json";
 import killerBeeNestBlueData from "../data/enemies/killer-bee-nest-blue.json";
+import killerBeeNestCorpseBlueData from "../data/enemies/killer-bee-nest-corpse-blue.json";
+import killerBeeNestCorpseRedData from "../data/enemies/killer-bee-nest-corpse-red.json";
+import killerBeeNestCorpseYellowData from "../data/enemies/killer-bee-nest-corpse-yellow.json";
 import killerBeeNestRedData from "../data/enemies/killer-bee-nest-red.json";
 import killerBeeNestYellowData from "../data/enemies/killer-bee-nest-yellow.json";
 import killerBeeQueenData from "../data/enemies/killer-bee-queen.json";
@@ -131,10 +134,13 @@ export {
 export type {
   AuthoredProgression,
   AuthoredHealth,
+  AuthoredSelfHeal,
   TelegraphColorName,
   AuthoredSubPhase,
   AuthoredSpawnPlacement,
   AuthoredPhaseSpawn,
+  AuthoredPhaseVariant,
+  AuthoredPhaseHealPerLivingMinion,
   AuthoredPhase,
   AuthoredArchetype,
 } from "./validate/monster";
@@ -186,6 +192,9 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "killer-bee-nest-red": killerBeeNestRedData,
   "killer-bee-nest-blue": killerBeeNestBlueData,
   "killer-bee-nest-yellow": killerBeeNestYellowData,
+  "killer-bee-nest-corpse-blue": killerBeeNestCorpseBlueData,
+  "killer-bee-nest-corpse-red": killerBeeNestCorpseRedData,
+  "killer-bee-nest-corpse-yellow": killerBeeNestCorpseYellowData,
   "adolescent-red-beehemoth": adolescentRedBeehemothData,
   "adolescent-blue-beehemoth": adolescentBlueBeehemothData,
   "adolescent-yellow-beehemoth": adolescentYellowBeehemothData,

@@ -6,6 +6,7 @@ import { currentPhaseOf } from "../simulation/phases";
 import type { DetonationEvent, SimulationState } from "../simulation/simulation";
 import type { ShardState, Vector2 } from "../models";
 import { bombExplosionFrameIndex } from "./appearance-pixels";
+import { hasEnemySprite } from "./enemy-sprites";
 import { octagonStaircaseRows, staircaseRowBoundsPixels } from "./arena-staircase";
 import { drawGroundHazard } from "./ground-hazard";
 import { newParticleField, prefersReducedMotion } from "./survive-zone-particles";
@@ -24,29 +25,11 @@ import { pixelsPerTile, presentation } from "./presentation";
 import { tilesToPixelPoints } from "./tile-pixels";
 import { Backdrop } from "./fx/backdrop";
 import { EntityDecor } from "./fx/entity-decor";
-
-function hexColourToNumber(hex: string): number {
-  return Phaser.Display.Color.HexStringToColor(hex).color;
-}
-
-function projectileBodyColor(
-  appearance: ProjectileAppearanceSpec | null | undefined,
-  hasHitPlayer: boolean,
-): number {
-  if (appearance?.bomb) return hexColourToNumber(appearance.bomb.bodyColor);
-  return hasHitPlayer ? presentation.spentShard : presentation.shard;
-}
-
-function projectileAppearances(
-  config: EncounterConfig,
-): readonly ProjectileAppearanceSpec[] {
-  const appearances = new Map<string, ProjectileAppearanceSpec>();
-  for (const projectile of Object.values(config.projectiles)) {
-    if (projectile.appearance)
-      appearances.set(projectile.appearance.id, projectile.appearance);
-  }
-  return [...appearances.values()];
-}
+import {
+  hexColourToNumber,
+  projectileAppearances,
+  projectileBodyColor,
+} from "./arena-projectile-appearance";
 
 /**
  * Draws the arena floor, bodies, projectiles and bomb explosions for one
@@ -405,6 +388,8 @@ export class ArenaRenderer {
     for (const enemy of enemies) {
       const archetype = archetypeOf(state.config, enemy.archetypeId);
       if (archetype.drawAs) continue;
+      // Original pixel-grid enemies are drawn by EntityDecor; no flat body polygon hides them.
+      if (hasEnemySprite(enemy.archetypeId)) continue;
       const phase = currentPhaseOf(archetype, enemy);
       const isTelegraphing =
         state.elapsedSeconds <

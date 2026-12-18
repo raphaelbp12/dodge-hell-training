@@ -190,7 +190,9 @@ function fireTargetedWhiteBomb() {
   for (let step = 0; step < 600; step++) {
     advanceSimulation(state, queen.simulation.fixedStepSeconds, idle);
     state.shards = [];
-    const bomb = state.bombs.find((entry) => entry.projectileId === "white-bomb-v3");
+    const bomb = state.bombs.find(
+      (entry) => entry.projectileId === "white-bomb-targeted-v61",
+    );
     if (bomb) {
       state.bombs = [bomb];
       return { state, bombId: bomb.id, queen, idle };
@@ -199,7 +201,7 @@ function fireTargetedWhiteBomb() {
   throw new Error("the targeted white bomb never fired");
 }
 
-/** Fixed steps to outlast the shipped bomb's travel time (white-bomb-v3, plan DC-V56-6), read from the bomb itself. */
+/** Fixed steps to outlast the shipped bomb's travel time (white-bomb-targeted-v61, plan V61), read from the bomb itself. */
 function travelSteps(state: { bombs: { id: number; lifetimeSeconds: number }[] }, bombId: number, stepSeconds: number) {
   const bomb = state.bombs.find((entry) => entry.id === bombId)!;
   return Math.ceil(bomb.lifetimeSeconds / stepSeconds) + 5;

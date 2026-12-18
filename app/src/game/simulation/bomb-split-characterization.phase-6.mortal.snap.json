@@ -1,16 +1,16 @@
 [
  {
   "second": 1,
-  "digest": "a9061c1f",
+  "digest": "1c1b4ffa",
   "hits": 2,
   "detonations": 0,
-  "live": 7
+  "live": 1
  },
  {
   "second": 2,
-  "digest": "887e0098",
+  "digest": "906c829c",
   "hits": 9,
   "detonations": 0,
-  "live": 15
+  "live": 9
  }
 ]

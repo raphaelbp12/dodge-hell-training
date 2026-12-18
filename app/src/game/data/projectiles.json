@@ -1,5 +1,5 @@
 {
-  "comment": "Projectile catalog shared by every archetype's weapon. Provenance docs/mechanics.md.",
+  "comment": "Projectile catalog shared by every archetype's weapon. Provenance docs/mechanics.md; The Nest entries updated from plan V61 (Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml).",
   "projectiles": {
     "crystal-worm-child-shard": {
       "source": "docs/mechanics.md approved v3 tuning",
@@ -21,55 +21,92 @@
       }
     },
     "red-stinger-large-v1": {
-      "source": "killer-bee-queen-source.md row 2",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 130,
       "speedTilesPerSecond": 7.5,
       "armorPiercing": true,
-      "conditions": [{ "key": "exposed", "seconds": 4 }],
+      "conditions": [
+        {
+          "key": "exposed",
+          "seconds": 4
+        }
+      ],
       "appearance": "red-stinger-large",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9.75 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9.75
+      }
     },
     "blue-stinger-large": {
-      "source": "killer-bee-queen-source.md row 6",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 120,
       "speedTilesPerSecond": 8,
       "armorPiercing": false,
-      "conditions": [{ "key": "petStasis", "seconds": 4 }],
+      "conditions": [
+        {
+          "key": "petStasis",
+          "seconds": 4
+        }
+      ],
       "appearance": "blue-stinger-large",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10.4 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10.4
+      }
     },
     "yellow-stinger-small-v1": {
-      "source": "killer-bee-queen-source.md row 3",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 100,
       "speedTilesPerSecond": 7.5,
       "armorPiercing": false,
-      "conditions": [{ "key": "paralyzed", "seconds": 1.4 }],
+      "conditions": [
+        {
+          "key": "paralyzed",
+          "seconds": 1.4
+        }
+      ],
       "appearance": "yellow-stinger-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9.75 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9.75
+      }
     },
     "yellow-stinger-small-v2": {
-      "source": "killer-bee-queen-source.md row 22",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 100,
       "speedTilesPerSecond": 4.5,
       "armorPiercing": false,
-      "conditions": [{ "key": "paralyzed", "seconds": 1.4 }],
+      "conditions": [
+        {
+          "key": "paralyzed",
+          "seconds": 1.4
+        }
+      ],
       "appearance": "yellow-stinger-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9
+      }
     },
     "white-bomb-v1": {
       "type": "bomb",
       "source": "killer-bee-queen-source.md row 27",
       "damageHp": 100,
       "armorPiercing": false,
-      "conditions": [{ "key": "dazed", "seconds": 2 }],
+      "conditions": [
+        {
+          "key": "dazed",
+          "seconds": 2
+        }
+      ],
       "appearance": "white-bomb",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
@@ -79,19 +116,24 @@
     },
     "blue-bomb": {
       "type": "bomb",
-      "source": "killer-bee-queen-source.md row 30; travel time 1.6 s from plan V56 DC-V56-4 and the user's timings in deferred-work D73 (1.63, 1.60 and 1.63 s in m5gZVbJv8R8)",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 80,
       "armorPiercing": false,
-      "conditions": [{ "key": "quiet", "seconds": 1 }],
+      "conditions": [
+        {
+          "key": "quiet",
+          "seconds": 1
+        }
+      ],
       "appearance": "blue-bomb",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "rangeTiles": 1.8,
+      "rangeTiles": 0,
       "travelSeconds": 1.6,
       "detonationRadiusTiles": 2
     },
     "red-stinger-small": {
-      "source": "killer-bee-queen-source.md row 1",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 100,
       "speedTilesPerSecond": 8.5,
       "armorPiercing": true,
@@ -99,14 +141,22 @@
       "appearance": "red-stinger-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9.503
+      }
     },
     "red-bomb-v1": {
       "type": "bomb",
       "source": "killer-bee-queen-source.md row 25",
       "damageHp": 80,
       "armorPiercing": false,
-      "conditions": [{ "key": "confused", "seconds": 3 }],
+      "conditions": [
+        {
+          "key": "confused",
+          "seconds": 3
+        }
+      ],
       "appearance": "red-bomb",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
@@ -115,156 +165,252 @@
       "detonationRadiusTiles": 2
     },
     "blue-stinger-small-v1": {
-      "source": "killer-bee-queen-source.md row 5",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 100,
       "speedTilesPerSecond": 8.5,
       "armorPiercing": false,
-      "conditions": [{ "key": "silenced", "seconds": 4 }],
+      "conditions": [
+        {
+          "key": "silenced",
+          "seconds": 4
+        }
+      ],
       "appearance": "blue-stinger-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 11.05 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 11.05
+      }
     },
     "blue-ball-v2": {
-      "source": "killer-bee-queen-source.md row 9",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 90,
       "speedTilesPerSecond": 6,
       "armorPiercing": false,
-      "conditions": [{ "key": "petStasis", "seconds": 4 }],
+      "conditions": [
+        {
+          "key": "petStasis",
+          "seconds": 4
+        }
+      ],
       "appearance": "blue-ball",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10.5
+      }
     },
     "yellow-stinger-large": {
       "source": "killer-bee-queen-source.md row 4",
       "damageHp": 140,
       "speedTilesPerSecond": 5.5,
       "armorPiercing": true,
-      "conditions": [{ "key": "dazed", "seconds": 3 }],
+      "conditions": [
+        {
+          "key": "dazed",
+          "seconds": 3
+        }
+      ],
       "appearance": "yellow-stinger-large",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 7.15 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 7.15
+      }
     },
     "yellow-ball-v1": {
-      "source": "killer-bee-queen-source.md row 10",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 90,
       "speedTilesPerSecond": 4.5,
       "armorPiercing": false,
-      "conditions": [{ "key": "paralyzed", "seconds": 0.8 }],
+      "conditions": [
+        {
+          "key": "paralyzed",
+          "seconds": 0.8
+        }
+      ],
       "appearance": "yellow-ball",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9
+      }
     },
     "red-killer-bee-stinger": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Red Killer Bee",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 80,
       "speedTilesPerSecond": 7,
       "armorPiercing": true,
       "conditions": [],
-      "appearance": "red-stinger-small",
+      "appearance": "minion-red-stinger-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10.5
+      }
     },
     "blue-killer-bee-stinger": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Blue Killer Bee",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 100,
       "speedTilesPerSecond": 7.5,
       "armorPiercing": false,
-      "conditions": [{ "key": "silenced", "seconds": 3 }],
-      "appearance": "blue-stinger-small",
+      "conditions": [
+        {
+          "key": "silenced",
+          "seconds": 3
+        }
+      ],
+      "appearance": "minion-blue-stinger-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9.75 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9.75
+      }
     },
     "yellow-killer-bee-stinger": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Yellow Killer Bee",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 130,
       "speedTilesPerSecond": 6,
       "armorPiercing": false,
       "conditions": [],
-      "appearance": "yellow-stinger-small",
+      "appearance": "minion-yellow-stinger-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10.5
+      }
     },
     "red-ball": {
-      "source": "killer-bee-queen-source.md row 14",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 80,
       "speedTilesPerSecond": 5.5,
       "armorPiercing": false,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
       "appearance": "red-ball",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 11 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 11
+      }
     },
     "bee-shot": {
-      "source": "killer-bee-queen-source.md row 24",
-      "damageHp": 130,
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
+      "damageHp": 80,
       "speedTilesPerSecond": 5,
       "armorPiercing": true,
-      "conditions": [{ "key": "slowed", "seconds": 0.8 }],
+      "conditions": [
+        {
+          "key": "slowed",
+          "seconds": 0.8
+        }
+      ],
       "appearance": "bee-shot",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10
+      }
     },
     "red-glaive-v1": {
-      "source": "killer-bee-queen-source.md row 7",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 0,
       "speedTilesPerSecond": 14,
       "armorPiercing": false,
-      "conditions": [{ "key": "armorBroken", "seconds": 7 }],
+      "conditions": [
+        {
+          "key": "armorBroken",
+          "seconds": 7
+        }
+      ],
       "appearance": "red-glaive",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9.8 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9.8
+      }
     },
     "yellow-glaive-v1": {
-      "source": "killer-bee-queen-source.md row 11",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 70,
       "speedTilesPerSecond": 2.5,
       "armorPiercing": false,
       "conditions": [
-        { "key": "paralyzed", "seconds": 0.8 },
-        { "key": "dazed", "seconds": 3 }
+        {
+          "key": "paralyzed",
+          "seconds": 0.8
+        },
+        {
+          "key": "dazed",
+          "seconds": 3
+        }
       ],
       "appearance": "yellow-glaive",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10.63 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10.625
+      }
     },
     "red-glaive-v2": {
-      "source": "killer-bee-queen-source.md row 12",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 90,
       "speedTilesPerSecond": 4,
       "armorPiercing": true,
-      "conditions": [{ "key": "armorBroken", "seconds": 3 }],
+      "conditions": [
+        {
+          "key": "armorBroken",
+          "seconds": 3
+        }
+      ],
       "appearance": "red-glaive",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9
+      }
     },
     "blue-glaive-v1": {
-      "source": "killer-bee-queen-source.md row 13",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 80,
       "speedTilesPerSecond": 6,
       "armorPiercing": false,
       "conditions": [
-        { "key": "quiet", "seconds": 2 },
-        { "key": "petStasis", "seconds": 6 }
+        {
+          "key": "quiet",
+          "seconds": 2
+        },
+        {
+          "key": "petStasis",
+          "seconds": 6
+        }
       ],
       "appearance": "blue-glaive",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9.54 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9.54
+      }
     },
     "hive-spiral-shot-v1": {
-      "source": "killer-bee-queen-source.md row 15",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 200,
       "speedTilesPerSecond": 8,
       "armorPiercing": true,
@@ -272,7 +418,10 @@
       "appearance": "hive-spiral-shot",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9.6 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9.6
+      }
     },
     "hive-range-shot-v1": {
       "source": "killer-bee-queen-source.md row 16",
@@ -280,60 +429,101 @@
       "speedTilesPerSecond": 4,
       "armorPiercing": false,
       "conditions": [
-        { "key": "petStasis", "seconds": 5 },
-        { "key": "weak", "seconds": 3 }
+        {
+          "key": "petStasis",
+          "seconds": 5
+        },
+        {
+          "key": "weak",
+          "seconds": 3
+        }
       ],
       "appearance": "hive-range-shot",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10
+      }
     },
     "hive-shot-v1": {
       "source": "killer-bee-queen-source.md row 17",
       "damageHp": 150,
       "speedTilesPerSecond": 8,
       "armorPiercing": false,
-      "conditions": [{ "key": "dazed", "seconds": 3 }],
+      "conditions": [
+        {
+          "key": "dazed",
+          "seconds": 3
+        }
+      ],
       "appearance": "hive-shot",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9.6 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9.6
+      }
     },
     "blue-stinger-small-v2": {
       "source": "killer-bee-queen-source.md row 18",
       "damageHp": 100,
       "speedTilesPerSecond": 7,
       "armorPiercing": false,
-      "conditions": [{ "key": "silenced", "seconds": 4 }],
+      "conditions": [
+        {
+          "key": "silenced",
+          "seconds": 4
+        }
+      ],
       "appearance": "blue-stinger-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9.1 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9.1
+      }
     },
     "blue-ball-v3": {
       "source": "killer-bee-queen-source.md row 20",
       "damageHp": 90,
       "speedTilesPerSecond": 4,
       "armorPiercing": true,
-      "conditions": [{ "key": "petStasis", "seconds": 4 }],
+      "conditions": [
+        {
+          "key": "petStasis",
+          "seconds": 4
+        }
+      ],
       "appearance": "blue-ball",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 6 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 6
+      }
     },
     "red-stinger-large-v2": {
-      "source": "killer-bee-queen-source.md row 21",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 130,
       "speedTilesPerSecond": 3.5,
       "armorPiercing": true,
-      "conditions": [{ "key": "exposed", "seconds": 4 }],
+      "conditions": [
+        {
+          "key": "exposed",
+          "seconds": 4
+        }
+      ],
       "appearance": "red-stinger-large",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10.5
+      }
     },
     "nest-hive-spiral-shot-red": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Killer Bee Nest (Queen), red nest only row",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 100,
       "speedTilesPerSecond": 5,
       "armorPiercing": true,
@@ -341,80 +531,136 @@
       "appearance": "hive-spiral-shot",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 7 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 7
+      }
     },
     "nest-hive-range-shot-blue": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Killer Bee Nest (Queen), blue nest only row",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 120,
       "speedTilesPerSecond": 5.5,
       "armorPiercing": false,
-      "conditions": [{ "key": "weak", "seconds": 2 }],
+      "conditions": [
+        {
+          "key": "weak",
+          "seconds": 2
+        }
+      ],
       "appearance": "hive-range-shot",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 7.15 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 7.15
+      }
     },
     "nest-hive-shot-yellow": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Killer Bee Nest (Queen), yellow nest only row",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 120,
       "speedTilesPerSecond": 4.5,
       "armorPiercing": false,
-      "conditions": [{ "key": "dazed", "seconds": 2 }],
+      "conditions": [
+        {
+          "key": "dazed",
+          "seconds": 2
+        }
+      ],
       "appearance": "hive-shot",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 6.75 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 6.75
+      }
     },
     "nest-red-ball": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Killer Bee Nest (Queen), red nest corpse only row",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 45,
       "speedTilesPerSecond": 2.5,
       "armorPiercing": false,
-      "conditions": [{ "key": "cursed", "seconds": 2 }],
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 2
+        }
+      ],
       "appearance": "red-ball",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 1.875 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 1.875
+      }
     },
     "nest-blue-ball": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Killer Bee Nest (Queen), blue nest corpse only row",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 45,
       "speedTilesPerSecond": 2.5,
       "armorPiercing": false,
-      "conditions": [{ "key": "petStasis", "seconds": 4 }],
+      "conditions": [
+        {
+          "key": "petStasis",
+          "seconds": 4
+        }
+      ],
       "appearance": "blue-ball",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 1.875 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 1.875
+      }
     },
     "nest-yellow-ball": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Killer Bee Nest (Queen), yellow nest corpse only row",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 45,
       "speedTilesPerSecond": 2.5,
       "armorPiercing": false,
-      "conditions": [{ "key": "dazed", "seconds": 2 }],
+      "conditions": [
+        {
+          "key": "dazed",
+          "seconds": 2
+        }
+      ],
       "appearance": "yellow-ball",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 1.875 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 1.875
+      }
     },
     "yellow-ball-v2": {
       "source": "killer-bee-queen-source.md row 19",
       "damageHp": 90,
       "speedTilesPerSecond": 5,
       "armorPiercing": false,
-      "conditions": [{ "key": "paralyzed", "seconds": 0.6 }],
+      "conditions": [
+        {
+          "key": "paralyzed",
+          "seconds": 0.6
+        }
+      ],
       "appearance": "yellow-ball",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10
+      }
     },
     "white-bomb-v2": {
       "type": "bomb",
       "source": "killer-bee-queen-source.md row 28",
       "damageHp": 120,
       "armorPiercing": false,
-      "conditions": [{ "key": "dazed", "seconds": 2 }],
+      "conditions": [
+        {
+          "key": "dazed",
+          "seconds": 2
+        }
+      ],
       "appearance": "white-bomb",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
@@ -424,120 +670,195 @@
     },
     "white-bomb-v3": {
       "type": "bomb",
-      "source": "plan V53 (D-53-2) from deferred-work D73: phase-3 compass-ring throw checked frame by frame in the solo-nest video; 1.6 s and 4.5 tiles, the midpoint of the 4-5 tiles seen; copies white-bomb-v1",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 100,
       "armorPiercing": false,
-      "conditions": [{ "key": "dazed", "seconds": 2 }],
+      "conditions": [
+        {
+          "key": "dazed",
+          "seconds": 2
+        }
+      ],
       "appearance": "white-bomb",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "rangeTiles": 4.5,
+      "rangeTiles": 0,
       "travelSeconds": 1.6,
-      "detonationRadiusTiles": 2
+      "detonationRadiusTiles": 2.5
     },
     "red-stinger-large-v3": {
-      "source": "killer-bee-queen-source.md row 23",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 100,
       "speedTilesPerSecond": 5,
       "armorPiercing": false,
-      "conditions": [{ "key": "exposed", "seconds": 4 }],
+      "conditions": [
+        {
+          "key": "exposed",
+          "seconds": 4
+        }
+      ],
       "appearance": "red-stinger-large",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 11 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 11
+      }
     },
     "red-bomb-v2": {
       "type": "bomb",
-      "source": "killer-bee-queen-source.md row 26",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 80,
       "armorPiercing": false,
-      "conditions": [{ "key": "armorBroken", "seconds": 3 }],
+      "conditions": [
+        {
+          "key": "armorBroken",
+          "seconds": 3
+        }
+      ],
       "appearance": "red-bomb",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "rangeTiles": 1.8,
-      "travelSeconds": 0.6,
+      "rangeTiles": 0,
+      "travelSeconds": 1.6,
       "detonationRadiusTiles": 2
     },
     "blue-ball-v1": {
-      "source": "killer-bee-queen-source.md row 8",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 0,
       "speedTilesPerSecond": 3,
       "armorPiercing": false,
-      "conditions": [{ "key": "petStasis", "seconds": 3 }],
+      "conditions": [
+        {
+          "key": "petStasis",
+          "seconds": 3
+        }
+      ],
       "appearance": "blue-ball",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10.5
+      }
     },
     "beehemoth-red-stinger-large": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Adolescent Red Beehemoth, EH Red Stinger Large row",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 100,
       "speedTilesPerSecond": 6,
       "armorPiercing": false,
-      "conditions": [{ "key": "armorBroken", "seconds": 4 }],
-      "appearance": "red-stinger-large",
+      "conditions": [
+        {
+          "key": "armorBroken",
+          "seconds": 4
+        }
+      ],
+      "appearance": "minion-red-stinger-large",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10.5
+      }
     },
     "beehemoth-red-ball": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Adolescent Red Beehemoth, EH Red Ball row",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 60,
       "speedTilesPerSecond": 7,
       "armorPiercing": false,
-      "conditions": [{ "key": "cursed", "seconds": 2 }],
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 2
+        }
+      ],
       "appearance": "red-ball",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10.5
+      }
     },
     "beehemoth-blue-stinger-large": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Adolescent Blue Beehemoth, EH Blue Stinger Large row",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 120,
       "speedTilesPerSecond": 6.5,
       "armorPiercing": false,
       "conditions": [
-        { "key": "weak", "seconds": 2 },
-        { "key": "petStasis", "seconds": 3 }
+        {
+          "key": "weak",
+          "seconds": 2
+        },
+        {
+          "key": "petStasis",
+          "seconds": 3
+        }
       ],
-      "appearance": "blue-stinger-large",
+      "appearance": "minion-blue-stinger-large",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9.75 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9.75
+      }
     },
     "beehemoth-blue-glaive": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Adolescent Blue Beehemoth, EH Blue Glaive row",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 60,
       "speedTilesPerSecond": 7.5,
       "armorPiercing": false,
-      "conditions": [{ "key": "quiet", "seconds": 3 }],
+      "conditions": [
+        {
+          "key": "quiet",
+          "seconds": 3
+        }
+      ],
       "appearance": "blue-glaive",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10.5
+      }
     },
     "beehemoth-yellow-stinger-large": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Adolescent Yellow Beehemoth, EH Yellow Stinger Large row",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 150,
       "speedTilesPerSecond": 7,
       "armorPiercing": false,
-      "conditions": [{ "key": "dazed", "seconds": 2 }],
-      "appearance": "yellow-stinger-large",
+      "conditions": [
+        {
+          "key": "dazed",
+          "seconds": 2
+        }
+      ],
+      "appearance": "minion-yellow-stinger-large",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9.8 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9.8
+      }
     },
     "beehemoth-yellow-glaive": {
-      "source": "killer-bee-queen-source.md Minion Source Extracts - Adolescent Yellow Beehemoth, EH Yellow Glaive row",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
       "damageHp": 80,
       "speedTilesPerSecond": 5,
       "armorPiercing": false,
-      "conditions": [{ "key": "paralyzed", "seconds": 0.8 }],
+      "conditions": [
+        {
+          "key": "paralyzed",
+          "seconds": 0.8
+        }
+      ],
       "appearance": "yellow-glaive",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 8.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 8.5
+      }
     },
     "loom-orb": {
       "source": "trainer-authored, plan V40 DC-V40-4",
@@ -545,11 +866,18 @@
       "speedTilesPerSecond": 3,
       "armorPiercing": false,
       "conditions": [],
-      "body": { "shape": "beveled-octagon", "widthTiles": 0.6, "heightTiles": 0.6 },
+      "body": {
+        "shape": "beveled-octagon",
+        "widthTiles": 0.6,
+        "heightTiles": 0.6
+      },
       "appearance": "loom-orb",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 14 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 14
+      }
     },
     "loom-dart": {
       "source": "trainer-authored, plan V40 DC-V40-4",
@@ -557,11 +885,18 @@
       "speedTilesPerSecond": 4.5,
       "armorPiercing": false,
       "conditions": [],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.2 },
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.2
+      },
       "appearance": "loom-dart",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 20 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 20
+      }
     },
     "loom-bolt": {
       "source": "trainer-authored, plan V40 DC-V40-4",
@@ -569,59 +904,115 @@
       "speedTilesPerSecond": 12,
       "armorPiercing": false,
       "conditions": [],
-      "body": { "shape": "rectangle", "widthTiles": 1.0, "heightTiles": 0.35 },
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 1,
+        "heightTiles": 0.35
+      },
       "appearance": "loom-bolt",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 23 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 23
+      }
     },
     "miasma-grey": {
       "source": "docs/miasma-encounter.md v2",
       "damageHp": 120,
       "speedTilesPerSecond": 3,
       "armorPiercing": false,
-      "conditions": [{ "key": "silenced", "seconds": 5 }],
-      "body": { "shape": "beveled-octagon", "widthTiles": 1, "heightTiles": 1 },
+      "conditions": [
+        {
+          "key": "silenced",
+          "seconds": 5
+        }
+      ],
+      "body": {
+        "shape": "beveled-octagon",
+        "widthTiles": 1,
+        "heightTiles": 1
+      },
       "appearance": "miasma-grey",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 21 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 21
+      }
     },
     "miasma-green": {
       "source": "docs/miasma-encounter.md v2",
       "damageHp": 180,
       "speedTilesPerSecond": 3,
       "armorPiercing": false,
-      "conditions": [{ "key": "sick", "seconds": 4 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.8, "heightTiles": 0.35 },
+      "conditions": [
+        {
+          "key": "sick",
+          "seconds": 4
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.8,
+        "heightTiles": 0.35
+      },
       "appearance": "miasma-green",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 45 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 45
+      }
     },
     "miasma-blue": {
       "source": "docs/miasma-encounter.md v2",
       "damageHp": 150,
       "speedTilesPerSecond": 2,
       "armorPiercing": false,
-      "conditions": [{ "key": "petStasis", "seconds": 5 }],
-      "body": { "shape": "beveled-octagon", "widthTiles": 0.7, "heightTiles": 0.7 },
+      "conditions": [
+        {
+          "key": "petStasis",
+          "seconds": 5
+        }
+      ],
+      "body": {
+        "shape": "beveled-octagon",
+        "widthTiles": 0.7,
+        "heightTiles": 0.7
+      },
       "appearance": "miasma-blue",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "boomerang", "reversalAgeSeconds": 0.75, "lifetimeSeconds": 1.5 }
+      "motion": {
+        "kind": "boomerang",
+        "reversalAgeSeconds": 0.75,
+        "lifetimeSeconds": 1.5
+      }
     },
     "miasma-orange": {
       "source": "docs/miasma-encounter.md v2",
       "damageHp": 100,
       "speedTilesPerSecond": 2,
       "armorPiercing": false,
-      "conditions": [{ "key": "armorBroken", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.75, "heightTiles": 0.35 },
+      "conditions": [
+        {
+          "key": "armorBroken",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.75,
+        "heightTiles": 0.35
+      },
       "appearance": "miasma-orange",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 7 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 7
+      }
     },
     "miasma-yellow-aoe": {
       "type": "bomb",
@@ -641,12 +1032,25 @@
       "damageHp": 20,
       "speedTilesPerSecond": 2,
       "armorPiercing": true,
-      "conditions": [{ "key": "bleeding", "seconds": 3, "tickDamageHp": 20 }],
-      "body": { "shape": "beveled-octagon", "widthTiles": 0.6, "heightTiles": 0.6 },
+      "conditions": [
+        {
+          "key": "bleeding",
+          "seconds": 3,
+          "tickDamageHp": 20
+        }
+      ],
+      "body": {
+        "shape": "beveled-octagon",
+        "widthTiles": 0.6,
+        "heightTiles": 0.6
+      },
       "appearance": "patience-turret-red",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 36 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 36
+      }
     },
     "patience-turret-blue": {
       "source": "docs/patience-encounter.md v1 (owner decisions 2026-12-10)",
@@ -654,23 +1058,43 @@
       "speedTilesPerSecond": 2,
       "armorPiercing": true,
       "conditions": [],
-      "body": { "shape": "beveled-octagon", "widthTiles": 0.6, "heightTiles": 0.6 },
+      "body": {
+        "shape": "beveled-octagon",
+        "widthTiles": 0.6,
+        "heightTiles": 0.6
+      },
       "appearance": "patience-turret-blue",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 36 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 36
+      }
     },
     "patience-shade-red": {
       "source": "docs/patience-encounter.md v1 (owner decisions 2026-12-10)",
       "damageHp": 20,
       "speedTilesPerSecond": 4,
       "armorPiercing": true,
-      "conditions": [{ "key": "bleeding", "seconds": 3, "tickDamageHp": 20 }],
-      "body": { "shape": "beveled-octagon", "widthTiles": 0.8, "heightTiles": 0.8 },
+      "conditions": [
+        {
+          "key": "bleeding",
+          "seconds": 3,
+          "tickDamageHp": 20
+        }
+      ],
+      "body": {
+        "shape": "beveled-octagon",
+        "widthTiles": 0.8,
+        "heightTiles": 0.8
+      },
       "appearance": "patience-shade-red",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 36 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 36
+      }
     },
     "patience-shade-blue": {
       "source": "docs/patience-encounter.md v1 (owner decisions 2026-12-10)",
@@ -678,11 +1102,18 @@
       "speedTilesPerSecond": 4,
       "armorPiercing": true,
       "conditions": [],
-      "body": { "shape": "beveled-octagon", "widthTiles": 0.8, "heightTiles": 0.8 },
+      "body": {
+        "shape": "beveled-octagon",
+        "widthTiles": 0.8,
+        "heightTiles": 0.8
+      },
       "appearance": "patience-shade-blue",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 36 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 36
+      }
     },
     "celestial-prism-large": {
       "source": "docs/celestial-encounter.md v1",
@@ -693,7 +1124,10 @@
       "appearance": "celestial-prism-large",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 27 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 27
+      }
     },
     "celestial-prism-medium": {
       "source": "docs/celestial-encounter.md v1",
@@ -704,7 +1138,10 @@
       "appearance": "celestial-prism-medium",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 21 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 21
+      }
     },
     "celestial-prism-small": {
       "source": "docs/celestial-encounter.md v1",
@@ -715,7 +1152,10 @@
       "appearance": "celestial-prism-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 15 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 15
+      }
     },
     "celestial-gunner": {
       "source": "docs/celestial-encounter.md v1",
@@ -726,7 +1166,10 @@
       "appearance": "celestial-gunner",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 20 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 20
+      }
     },
     "orrery-cage-inner": {
       "source": "trainer-authored, plan V59",
@@ -734,11 +1177,19 @@
       "speedTilesPerSecond": 4,
       "armorPiercing": true,
       "conditions": [],
-      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.6,
+        "heightTiles": 0.3
+      },
       "appearance": "orrery-cage-inner",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "turning", "rangeTiles": 10.2102, "turnRateDegreesPerSecond": 23.5059 }
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 10.2102,
+        "turnRateDegreesPerSecond": 23.5059
+      }
     },
     "orrery-cage-outer": {
       "source": "trainer-authored, plan V59",
@@ -746,11 +1197,19 @@
       "speedTilesPerSecond": 4,
       "armorPiercing": true,
       "conditions": [],
-      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.6,
+        "heightTiles": 0.3
+      },
       "appearance": "orrery-cage-outer",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "turning", "rangeTiles": 11.2574, "turnRateDegreesPerSecond": -21.3194 }
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 11.2574,
+        "turnRateDegreesPerSecond": -21.3194
+      }
     },
     "orrery-spark": {
       "source": "trainer-authored, plan V59",
@@ -758,19 +1217,35 @@
       "speedTilesPerSecond": 3.5,
       "armorPiercing": true,
       "conditions": [],
-      "body": { "shape": "shard-hexagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "body": {
+        "shape": "shard-hexagon",
+        "widthTiles": 0.45,
+        "heightTiles": 0.45
+      },
       "appearance": "orrery-spark",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 9.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 9.5
+      }
     },
     "orrery-comet": {
       "source": "trainer-authored, plan V59",
       "damageHp": 60,
       "speedTilesPerSecond": 0.8,
       "armorPiercing": true,
-      "conditions": [{ "key": "exposed", "seconds": 4 }],
-      "body": { "shape": "shard-hexagon", "widthTiles": 0.5, "heightTiles": 0.5 },
+      "conditions": [
+        {
+          "key": "exposed",
+          "seconds": 4
+        }
+      ],
+      "body": {
+        "shape": "shard-hexagon",
+        "widthTiles": 0.5,
+        "heightTiles": 0.5
+      },
       "appearance": "orrery-comet",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
@@ -787,24 +1262,48 @@
       "damageHp": 50,
       "speedTilesPerSecond": 3.5,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 4 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 4
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 21 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 21
+      }
     },
     "leucoryx-tank": {
       "source": "docs/leucoryx-encounter.md v7",
       "damageHp": 193.75,
       "speedTilesPerSecond": 5.5,
       "armorPiercing": false,
-      "conditions": [{ "key": "paralyzed", "seconds": 0.4 }],
-      "body": { "shape": "beveled-octagon", "widthTiles": 1, "heightTiles": 1 },
+      "conditions": [
+        {
+          "key": "paralyzed",
+          "seconds": 0.4
+        }
+      ],
+      "body": {
+        "shape": "beveled-octagon",
+        "widthTiles": 1,
+        "heightTiles": 1
+      },
       "appearance": "leucoryx-tank",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 27.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 27.5
+      }
     },
     "leucoryx-gun-bullet": {
       "source": "docs/leucoryx-encounter.md v7",
@@ -812,11 +1311,18 @@
       "speedTilesPerSecond": 8,
       "armorPiercing": false,
       "conditions": [],
-      "body": { "shape": "beveled-octagon", "widthTiles": 1, "heightTiles": 1 },
+      "body": {
+        "shape": "beveled-octagon",
+        "widthTiles": 1,
+        "heightTiles": 1
+      },
       "appearance": "leucoryx-gun-bullet",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 40 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 40
+      }
     },
     "orrery-lane-near": {
       "source": "trainer-authored, plan V59 DC-V59-27",
@@ -824,11 +1330,18 @@
       "speedTilesPerSecond": 4,
       "armorPiercing": true,
       "conditions": [],
-      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.6,
+        "heightTiles": 0.3
+      },
       "appearance": "orrery-cage-inner",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 13.7886 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 13.7886
+      }
     },
     "orrery-lane-far": {
       "source": "trainer-authored, plan V59 DC-V59-27",
@@ -836,35 +1349,66 @@
       "speedTilesPerSecond": 4,
       "armorPiercing": true,
       "conditions": [],
-      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.6,
+        "heightTiles": 0.3
+      },
       "appearance": "orrery-cage-outer",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10.2042 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10.2042
+      }
     },
     "orrery-ember": {
       "source": "trainer-authored, plan V59 DC-V59-27",
       "damageHp": 50,
       "speedTilesPerSecond": 2.2,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 7 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 7
+      }
     },
     "orrery-moonstar": {
       "source": "trainer-authored, plan V59 DC-V59-27",
       "damageHp": 40,
       "speedTilesPerSecond": 2.6,
       "armorPiercing": true,
-      "conditions": [{ "key": "exposed", "seconds": 4 }],
-      "body": { "shape": "shard-hexagon", "widthTiles": 0.5, "heightTiles": 0.5 },
+      "conditions": [
+        {
+          "key": "exposed",
+          "seconds": 4
+        }
+      ],
+      "body": {
+        "shape": "shard-hexagon",
+        "widthTiles": 0.5,
+        "heightTiles": 0.5
+      },
       "appearance": "orrery-comet",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 20 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 20
+      }
     },
     "orrery-flare-slow": {
       "source": "trainer-authored, plan V59 DC-V59-27",
@@ -872,7 +1416,11 @@
       "speedTilesPerSecond": 0.3,
       "armorPiercing": true,
       "conditions": [],
-      "body": { "shape": "shard-hexagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "body": {
+        "shape": "shard-hexagon",
+        "widthTiles": 0.45,
+        "heightTiles": 0.45
+      },
       "appearance": "orrery-spark",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
@@ -890,7 +1438,11 @@
       "speedTilesPerSecond": 0.3,
       "armorPiercing": true,
       "conditions": [],
-      "body": { "shape": "shard-hexagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "body": {
+        "shape": "shard-hexagon",
+        "widthTiles": 0.45,
+        "heightTiles": 0.45
+      },
       "appearance": "orrery-spark",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
@@ -907,7 +1459,12 @@
       "damageHp": 50,
       "speedTilesPerSecond": 0,
       "armorPiercing": true,
-      "conditions": [{ "key": "exposed", "seconds": 4 }],
+      "conditions": [
+        {
+          "key": "exposed",
+          "seconds": 4
+        }
+      ],
       "appearance": "umi-foxfire",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
@@ -1136,11 +1693,20 @@
       "damageHp": 40,
       "speedTilesPerSecond": 0.5,
       "armorPiercing": true,
-      "conditions": [{ "key": "exposed", "seconds": 5 }],
+      "conditions": [
+        {
+          "key": "exposed",
+          "seconds": 5
+        }
+      ],
       "appearance": "umi-mine",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 2.5, "spinDegreesPerSecond": -60 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 2.5,
+        "spinDegreesPerSecond": -60
+      }
     },
     "umi-fourway": {
       "source": "RealmEye wiki, Kitsune Umi, Rage (read 2026-12-17): 60 damage, 3.5 tiles/s, range 19.9 tiles",
@@ -1151,25 +1717,41 @@
       "appearance": "umi-fourway",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 19.9 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 19.9
+      }
     },
     "umi-curse": {
       "source": "RealmEye wiki, Kitsune Umi, Rage (read 2026-12-17): 50 damage, Curse 4 s, 3.5 tiles/s, range 17.5 tiles",
       "damageHp": 50,
       "speedTilesPerSecond": 3.5,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 4 }],
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 4
+        }
+      ],
       "appearance": "umi-curse",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 17.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 17.5
+      }
     },
     "umi-foxfire-fast": {
       "source": "RealmEye wiki, Kitsune Umi, Procession (read 2026-12-17): 60 damage, Exposed 4 s, 0 to 4 tiles/s at 3 tiles/s^2 after 0.2 s, range 20.5 tiles",
       "damageHp": 60,
       "speedTilesPerSecond": 0,
       "armorPiercing": true,
-      "conditions": [{ "key": "exposed", "seconds": 4 }],
+      "conditions": [
+        {
+          "key": "exposed",
+          "seconds": 4
+        }
+      ],
       "appearance": "umi-foxfire",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
@@ -1190,62 +1772,108 @@
       "appearance": "umi-wall",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 22.5, "spinDegreesPerSecond": -60 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 22.5,
+        "spinDegreesPerSecond": -60
+      }
     },
     "umi-rain-slow": {
       "source": "RealmEye wiki, Kitsune Umi, Procession (read 2026-12-17): 60 damage, Curse 2.4 s, 2 tiles/s. The wiki's range is 20 tiles; 22 is trainer-authored, so the rain crosses this 22-tile room",
       "damageHp": 60,
       "speedTilesPerSecond": 2,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 2.4
+        }
+      ],
       "appearance": "umi-rain",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 22 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 22
+      }
     },
     "umi-rain-fast": {
       "source": "RealmEye wiki, Kitsune Umi, Procession (read 2026-12-17): 60 damage, Curse 2.4 s, 3.5 tiles/s. The wiki's range is 20 tiles; 22 is trainer-authored, so the rain crosses this 22-tile room",
       "damageHp": 60,
       "speedTilesPerSecond": 3.5,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 2.4
+        }
+      ],
       "appearance": "umi-rain-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 22 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 22
+      }
     },
     "umi-spiral-five": {
       "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 50 damage, Curse 2.4 s, 1.3 tiles/s, range 13 tiles, turning 65 deg. Umi Practice reads that turn as the whole sweep over the 10 s, seen from where the shot left, which a heading turning 13 deg/s gives",
       "damageHp": 50,
       "speedTilesPerSecond": 1.3,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 2.4
+        }
+      ],
       "appearance": "umi-cage-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "turning", "rangeTiles": 13, "turnRateDegreesPerSecond": 13 }
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 13,
+        "turnRateDegreesPerSecond": 13
+      }
     },
     "umi-spiral-six": {
       "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 50 damage, Curse 2.4 s, 1.5 tiles/s, range 15 tiles, turning -65 deg, read as umi-spiral-five's",
       "damageHp": 50,
       "speedTilesPerSecond": 1.5,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 2.4
+        }
+      ],
       "appearance": "umi-cage-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "turning", "rangeTiles": 15, "turnRateDegreesPerSecond": -13 }
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 15,
+        "turnRateDegreesPerSecond": -13
+      }
     },
     "umi-fence": {
       "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 60 damage, Curse 1 s, 4 tiles/s. The wiki's range is 12 tiles; 15 is Umi Simulator's, whose lanes need it to meet at the sides",
       "damageHp": 60,
       "speedTilesPerSecond": 4,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 1 }],
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 1
+        }
+      ],
       "appearance": "umi-cage-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 15 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 15
+      }
     },
     "umi-explosion-slow": {
       "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 50 damage, 2.5 to 0 tiles/s at -1 tile/s^2 after 0.1 s, range 3.4 tiles, 3 s in Umi Practice. A final 0.05 tiles/s stands in for 0, so the shot still ends at its range",
@@ -1286,11 +1914,19 @@
       "damageHp": 50,
       "speedTilesPerSecond": 2.2,
       "armorPiercing": true,
-      "conditions": [{ "key": "exposed", "seconds": 2 }],
+      "conditions": [
+        {
+          "key": "exposed",
+          "seconds": 2
+        }
+      ],
       "appearance": "umi-curse",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 12 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 12
+      }
     },
     "umi-flame-12": {
       "source": "Umi Simulator Finale objProj10 radius 12 tiles, clockwise 24 deg/s; its 60 s life is split into 3 s stretches (trainer-authored) so a looped drill never shows an old flame beside the new one",
@@ -1301,7 +1937,11 @@
       "appearance": "umi-cage",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "turning", "rangeTiles": 15.079644737231007, "turnRateDegreesPerSecond": 24 }
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 15.079644737231007,
+        "turnRateDegreesPerSecond": 24
+      }
     },
     "umi-flame-10": {
       "source": "Umi Simulator Finale objProj10 radius 10 tiles, clockwise 24 deg/s; its 60 s life is split into 3 s stretches (trainer-authored) so a looped drill never shows an old flame beside the new one",
@@ -1312,84 +1952,154 @@
       "appearance": "umi-cage",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "turning", "rangeTiles": 12.566370614359172, "turnRateDegreesPerSecond": 24 }
+      "motion": {
+        "kind": "turning",
+        "rangeTiles": 12.566370614359172,
+        "turnRateDegreesPerSecond": 24
+      }
     },
     "umi-star-fast": {
       "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 30 damage, Exposed 3 s, 2.3 tiles/s, range 24 tiles. Spin from Umi Simulator (1 deg a step, counter-clockwise)",
       "damageHp": 30,
       "speedTilesPerSecond": 2.3,
       "armorPiercing": true,
-      "conditions": [{ "key": "exposed", "seconds": 3 }],
+      "conditions": [
+        {
+          "key": "exposed",
+          "seconds": 3
+        }
+      ],
       "appearance": "umi-star",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 24, "spinDegreesPerSecond": -60 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 24,
+        "spinDegreesPerSecond": -60
+      }
     },
     "umi-star-middle": {
       "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 30 damage, Exposed 3 s, 2 tiles/s, range 24 tiles. Spin from Umi Simulator (1 deg a step, counter-clockwise)",
       "damageHp": 30,
       "speedTilesPerSecond": 2,
       "armorPiercing": true,
-      "conditions": [{ "key": "exposed", "seconds": 3 }],
+      "conditions": [
+        {
+          "key": "exposed",
+          "seconds": 3
+        }
+      ],
       "appearance": "umi-star",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 24, "spinDegreesPerSecond": -60 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 24,
+        "spinDegreesPerSecond": -60
+      }
     },
     "umi-star-slow": {
       "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 30 damage, Exposed 3 s, 1.7 tiles/s, range 24.1 tiles. Spin from Umi Simulator (1 deg a step, counter-clockwise)",
       "damageHp": 30,
       "speedTilesPerSecond": 1.7,
       "armorPiercing": true,
-      "conditions": [{ "key": "exposed", "seconds": 3 }],
+      "conditions": [
+        {
+          "key": "exposed",
+          "seconds": 3
+        }
+      ],
       "appearance": "umi-star",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 24.1, "spinDegreesPerSecond": -60 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 24.1,
+        "spinDegreesPerSecond": -60
+      }
     },
     "umi-star-spiral": {
       "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 40 damage, Exposed 4 s, 2.7 tiles/s, range 12 tiles. Spin from Umi Simulator's mines (1 deg a step, counter-clockwise)",
       "damageHp": 40,
       "speedTilesPerSecond": 2.7,
       "armorPiercing": true,
-      "conditions": [{ "key": "exposed", "seconds": 4 }],
+      "conditions": [
+        {
+          "key": "exposed",
+          "seconds": 4
+        }
+      ],
       "appearance": "umi-star",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 12, "spinDegreesPerSecond": -60 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 12,
+        "spinDegreesPerSecond": -60
+      }
     },
     "umi-wave": {
       "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, Curse 2.4 s, 1.2 tiles/s, range 10 tiles",
       "damageHp": 60,
       "speedTilesPerSecond": 1.2,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 2.4
+        }
+      ],
       "appearance": "umi-cage-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10
+      }
     },
     "umi-wave-short-wait": {
       "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, Curse 2.4 s, 0 to 1.2 tiles/s at 100 tiles/s^2 after 1.25 s, range 10 tiles",
       "damageHp": 60,
       "speedTilesPerSecond": 0,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 2.4
+        }
+      ],
       "appearance": "umi-cage-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "accelerating", "rangeTiles": 10, "delaySeconds": 1.25, "accelerationTilesPerSecondSquared": 100, "finalSpeedTilesPerSecond": 1.2 }
+      "motion": {
+        "kind": "accelerating",
+        "rangeTiles": 10,
+        "delaySeconds": 1.25,
+        "accelerationTilesPerSecondSquared": 100,
+        "finalSpeedTilesPerSecond": 1.2
+      }
     },
     "umi-wave-long-wait": {
       "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, Curse 2.4 s, 0 to 1.2 tiles/s at 100 tiles/s^2 after 2.5 s, range 10 tiles",
       "damageHp": 60,
       "speedTilesPerSecond": 0,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 2.4 }],
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 2.4
+        }
+      ],
       "appearance": "umi-cage-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "accelerating", "rangeTiles": 10, "delaySeconds": 2.5, "accelerationTilesPerSecondSquared": 100, "finalSpeedTilesPerSecond": 1.2 }
+      "motion": {
+        "kind": "accelerating",
+        "rangeTiles": 10,
+        "delaySeconds": 2.5,
+        "accelerationTilesPerSecondSquared": 100,
+        "finalSpeedTilesPerSecond": 1.2
+      }
     },
     "umi-scythe": {
       "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 80 damage, 3 to 0 tiles/s at -1 tile/s^2, range 3.6 tiles; it ends before it stops",
@@ -1400,7 +2110,13 @@
       "appearance": "umi-scythe",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "accelerating", "rangeTiles": 3.6, "delaySeconds": 0, "accelerationTilesPerSecondSquared": 1, "finalSpeedTilesPerSecond": 0.05 }
+      "motion": {
+        "kind": "accelerating",
+        "rangeTiles": 3.6,
+        "delaySeconds": 0,
+        "accelerationTilesPerSecondSquared": 1,
+        "finalSpeedTilesPerSecond": 0.05
+      }
     },
     "umi-spirit-13": {
       "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, 1 tile/s, range 13 tiles",
@@ -1411,7 +2127,10 @@
       "appearance": "umi-rain-small",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 13 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 13
+      }
     },
     "umi-spirit-12": {
       "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, 1 tile/s, range 12 tiles",
@@ -1422,7 +2141,10 @@
       "appearance": "umi-rain",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 12 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 12
+      }
     },
     "umi-spirit-11": {
       "source": "RealmEye wiki, Kitsune Umi, Remembrance (read 2026-12-17): 60 damage, 1 tile/s, range 11 tiles",
@@ -1433,151 +2155,298 @@
       "appearance": "umi-rain",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 11 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 11
+      }
     },
     "orrery-curtain": {
       "source": "trainer-authored, plan V59 DC-V59-31: a cell of the central band, from the line 11.1 tiles north or south to the line opposite",
       "damageHp": 60,
       "speedTilesPerSecond": 3,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 22.2 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 22.2
+      }
     },
     "orrery-curtain-1": {
       "source": "trainer-authored, plan V59 DC-V59-31: side lane 1 (x = 3.375), rim to rim",
       "damageHp": 60,
       "speedTilesPerSecond": 3,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 21.9 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 21.9
+      }
     },
     "orrery-curtain-2": {
       "source": "trainer-authored, plan V59 DC-V59-31: side lane 2 (x = 4.125), rim to rim",
       "damageHp": 60,
       "speedTilesPerSecond": 3,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 21.3 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 21.3
+      }
     },
     "orrery-curtain-3": {
       "source": "trainer-authored, plan V59 DC-V59-31: side lane 3 (x = 4.875), rim to rim",
       "damageHp": 60,
       "speedTilesPerSecond": 3,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 20.7 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 20.7
+      }
     },
     "orrery-curtain-4": {
       "source": "trainer-authored, plan V59 DC-V59-31: side lane 4 (x = 5.625), rim to rim",
       "damageHp": 60,
       "speedTilesPerSecond": 3,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 19.8 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 19.8
+      }
     },
     "orrery-curtain-5": {
       "source": "trainer-authored, plan V59 DC-V59-31: side lane 5 (x = 6.375), rim to rim",
       "damageHp": 60,
       "speedTilesPerSecond": 3,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 18.9 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 18.9
+      }
     },
     "orrery-curtain-6": {
       "source": "trainer-authored, plan V59 DC-V59-31: side lane 6 (x = 7.125), rim to rim",
       "damageHp": 60,
       "speedTilesPerSecond": 3,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 17.7 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 17.7
+      }
     },
     "orrery-curtain-7": {
       "source": "trainer-authored, plan V59 DC-V59-31: side lane 7 (x = 7.875), rim to rim",
       "damageHp": 60,
       "speedTilesPerSecond": 3,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 16.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 16.5
+      }
     },
     "orrery-curtain-8": {
       "source": "trainer-authored, plan V59 DC-V59-31: side lane 8 (x = 8.625), rim to rim",
       "damageHp": 60,
       "speedTilesPerSecond": 3,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 15 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 15
+      }
     },
     "orrery-curtain-9": {
       "source": "trainer-authored, plan V59 DC-V59-31: side lane 9 (x = 9.375), rim to rim",
       "damageHp": 60,
       "speedTilesPerSecond": 3,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 12.9 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 12.9
+      }
     },
     "orrery-curtain-10": {
       "source": "trainer-authored, plan V59 DC-V59-31: side lane 10 (x = 10.125), rim to rim",
       "damageHp": 60,
       "speedTilesPerSecond": 3,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 10.5 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 10.5
+      }
     },
     "orrery-curtain-11": {
       "source": "trainer-authored, plan V59 DC-V59-31: side lane 11 (x = 10.875), rim to rim",
       "damageHp": 60,
       "speedTilesPerSecond": 3,
       "armorPiercing": true,
-      "conditions": [{ "key": "cursed", "seconds": 3 }],
-      "body": { "shape": "rectangle", "widthTiles": 0.7, "heightTiles": 0.25 },
+      "conditions": [
+        {
+          "key": "cursed",
+          "seconds": 3
+        }
+      ],
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.7,
+        "heightTiles": 0.25
+      },
       "appearance": "orrery-meteor",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 6.9 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 6.9
+      }
     },
     "foundry-cog": {
       "source": "trainer-authored, plan V60",
@@ -1585,11 +2454,18 @@
       "speedTilesPerSecond": 4,
       "armorPiercing": false,
       "conditions": [],
-      "body": { "shape": "shard-hexagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "body": {
+        "shape": "shard-hexagon",
+        "widthTiles": 0.45,
+        "heightTiles": 0.45
+      },
       "appearance": "foundry-cog",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 11 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 11
+      }
     },
     "foundry-rivet": {
       "source": "trainer-authored, plan V60",
@@ -1597,11 +2473,18 @@
       "speedTilesPerSecond": 6,
       "armorPiercing": false,
       "conditions": [],
-      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "body": {
+        "shape": "rectangle",
+        "widthTiles": 0.6,
+        "heightTiles": 0.3
+      },
       "appearance": "foundry-rivet",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 14 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 14
+      }
     },
     "foundry-ember": {
       "source": "trainer-authored, plan V60",
@@ -1609,11 +2492,18 @@
       "speedTilesPerSecond": 3,
       "armorPiercing": false,
       "conditions": [],
-      "body": { "shape": "shard-hexagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "body": {
+        "shape": "shard-hexagon",
+        "widthTiles": 0.45,
+        "heightTiles": 0.45
+      },
       "appearance": "foundry-ember",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 8 }
+      "motion": {
+        "kind": "linear",
+        "rangeTiles": 8
+      }
     },
     "foundry-slag": {
       "type": "bomb",
@@ -1627,6 +2517,42 @@
       "rangeTiles": 0,
       "travelSeconds": 1.2,
       "detonationRadiusTiles": 1.5
+    },
+    "white-bomb-targeted-v61": {
+      "type": "bomb",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
+      "damageHp": 120,
+      "armorPiercing": false,
+      "conditions": [
+        {
+          "key": "dazed",
+          "seconds": 2
+        }
+      ],
+      "appearance": "white-bomb",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "rangeTiles": 1,
+      "travelSeconds": 1.6,
+      "detonationRadiusTiles": 3
+    },
+    "red-bomb-unstable-v61": {
+      "type": "bomb",
+      "source": "fan-game-extracted, Exalted Sanctum TheNest.cs / exalt_the_nest_objects.xml",
+      "damageHp": 80,
+      "armorPiercing": false,
+      "conditions": [
+        {
+          "key": "unstable",
+          "seconds": 1
+        }
+      ],
+      "appearance": "red-bomb",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "rangeTiles": 0,
+      "travelSeconds": 1.6,
+      "detonationRadiusTiles": 2
     }
   }
 }

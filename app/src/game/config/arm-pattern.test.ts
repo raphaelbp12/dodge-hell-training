@@ -44,6 +44,13 @@ test("every arm pattern kind is accepted", () => {
     expect(validate(ring(armPattern)).pattern).toMatchObject({ armPattern });
 });
 
+test("an inner spread accepts any nonnegative arc, including a full circle and past it", () => {
+  for (const arcDegrees of [0, 359, 360, 400, 720])
+    expect(
+      validate(ring({ kind: "spread", shots: 3, arcDegrees })).pattern,
+    ).toMatchObject({ armPattern: { kind: "spread", shots: 3, arcDegrees } });
+});
+
 test("three levels of nesting are accepted, with no depth limit (N10)", () => {
   const nested = {
     kind: "ring",
@@ -64,7 +71,6 @@ test.each([
   ["a spread with zero shots", { kind: "spread", shots: 0, arcDegrees: 10 }],
   ["a fractional spread count", { kind: "spread", shots: 1.5, arcDegrees: 10 }],
   ["a negative arc", { kind: "spread", shots: 2, arcDegrees: -1 }],
-  ["a full-circle arc", { kind: "spread", shots: 2, arcDegrees: 360 }],
   ["a spread aim", { kind: "spread", shots: 2, arcDegrees: 10, aim: "player" }],
   ["a spread fixedBearingDegrees", { kind: "spread", shots: 2, arcDegrees: 10, fixedBearingDegrees: 0 }],
   ["a spread emitterRadiusTiles", { kind: "spread", shots: 2, arcDegrees: 10, emitterRadiusTiles: 1 }],
@@ -102,31 +108,32 @@ test.each([
   ).toThrow(/armPattern/);
 });
 
-// The solo-nest video study the user approved on 2026-11-18 gave phase 6 six
-// machine-gun rings with a scatter per arm; every other phase-level ring
-// still loads without an armPattern.
-test("only the phase 3 bee burst, the phase 4 glaive rings and the phase 6 machine-gun rings ship a phase-level armPattern", () => {
+// Plan V61 (Value Sheet): the phase 3 blue/red fans, phase 4 glaive rings,
+// phase 6 machine-gun rings and phase 7 spin fans are rings with an inner
+// fan; every other attack loads without an armPattern.
+test("only the phase 3, 4, 6 and 7 fan rings ship a phase-level armPattern", () => {
   const withArmPattern = queen.archetypes[queen.primaryArchetypeId].phases.flatMap((phase) =>
     phase.attacks
       .filter((attack) => "armPattern" in attack.pattern)
       .map((attack) => `${phase.id}/${attack.id}`),
   );
   expect(withArmPattern).toEqual([
-    // Plan V56 phase 161 (DC-V56-8): the player-aimed stinger rings.
-    "phase-1-honey-pond/red-stinger-spread",
-    "phase-1-honey-pond/yellow-stinger-spread",
-    "phase-3-pond-barrage/bee-shot-burst-occasional",
+    "phase-3-pond-barrage/blue-ball-fan-a",
+    "phase-3-pond-barrage/blue-ball-fan-b-0",
+    "phase-3-pond-barrage/blue-ball-fan-b-1",
+    "phase-3-pond-barrage/blue-ball-fan-b-3",
+    "phase-3-pond-barrage/red-ball-fan-spin",
     "phase-4-glaive-circle/yellow-glaive-spread-ring",
     "phase-4-glaive-circle/red-glaive-spread-ring",
     "phase-4-glaive-circle/blue-glaive-spread-ring",
-    ...[
-      "machine-gun",
-      "machine-gun-9-shots",
-      "machine-gun-5-shots",
-      "machine-gun-7-shots",
-      "machine-gun-9true-shots",
-      "machine-gun-10-shots",
-    ].map((id) => `phase-6-nests/${id}`),
+    "phase-6-nests/machine-gun-1-shot",
+    "phase-6-nests/machine-gun-3-shots",
+    "phase-6-nests/machine-gun-5-shots",
+    "phase-6-nests/machine-gun-7-shots",
+    "phase-6-nests/machine-gun-9-shots",
+    "phase-6-nests/machine-gun",
+    "phase-7-beehemoths/hive-spiral-fan-spin",
+    "phase-7-beehemoths/red-ball-fan-spin",
   ]);
 });
 

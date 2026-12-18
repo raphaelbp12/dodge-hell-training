@@ -355,6 +355,32 @@ test("a 1-shot spread fires exactly on the aim bearing regardless of arcDegrees"
   expect(bearings[0].bearingRadians).toBeCloseTo(0, 9);
 });
 
+test("a spread arc of 360 degrees or more uses start = centre - arc/2 and step = arc/(shots-1)", () => {
+  const bearings = resolveBearings(
+    { ...PLAYER_AIMED_SPREAD, shots: 3, arcDegrees: 720 },
+    movingPlayerContext,
+  );
+  expect(bearings.map((bearing) => bearing.bearingRadians)).toEqual(
+    expect.arrayContaining([
+      expect.closeTo(degrees(-360), 9),
+      expect.closeTo(0, 9),
+      expect.closeTo(degrees(360), 9),
+    ]),
+  );
+  const inner = resolveBearings(
+    {
+      ...RING,
+      arms: 1,
+      armPattern: { kind: "spread", shots: 3, arcDegrees: 720 },
+    },
+    baseContext,
+  );
+  expect(inner).toHaveLength(3);
+  expect(inner[0]!.bearingRadians).toBeCloseTo(baseContext.ringPhaseRadians + degrees(-360), 9);
+  expect(inner[1]!.bearingRadians).toBeCloseTo(baseContext.ringPhaseRadians, 9);
+  expect(inner[2]!.bearingRadians).toBeCloseTo(baseContext.ringPhaseRadians + degrees(360), 9);
+});
+
 test("an even shot count stays symmetric about the centre", () => {
   const bearings = resolveBearings(
     { ...PLAYER_AIMED_SPREAD, shots: 4, arcDegrees: 30 },
