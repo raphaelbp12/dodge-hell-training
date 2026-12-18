@@ -200,6 +200,18 @@ test("a waypoint loop needs a speed and finite corners away from its spawn, and 
     expect(loop({ offsetsTiles })).toThrow("must leave the spawn position");
 });
 
+test("move-to-point targets the arena centre or a finite point, and nothing else", () => {
+  const toward = (target: unknown) => () =>
+    validateEncounterConfig(withMovement({ kind: "move-to-point", target, speedTilesPerSecond: 2 }));
+  expect(toward("arena-center")).not.toThrow();
+  expect(toward({ x: 6, y: -3 })).not.toThrow();
+  expect(toward("player")).toThrow('move-to-point target must be "arena-center" or a point');
+  expect(toward(undefined)).toThrow('move-to-point target must be "arena-center" or a point');
+  expect(toward(null)).toThrow('move-to-point target must be "arena-center" or a point');
+  expect(toward({ x: Number.NaN, y: 0 })).toThrow("Tile coordinates must be finite");
+  expect(toward({ x: 0, y: Number.POSITIVE_INFINITY })).toThrow("Tile coordinates must be finite");
+});
+
 describe("square-loop movement", () => {
   test("its first turn must come after movement starts", () => {
     const loop = (startAfterSeconds: number, firstTurnAfterSeconds: number) =>

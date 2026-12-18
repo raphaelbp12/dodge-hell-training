@@ -247,7 +247,8 @@ export type MovementSpec =
   | Readonly<{ kind: "stationary" }>
   | Readonly<{
       kind: "move-to-point";
-      target: "arena-center";
+      /** The arena centre, or a point in tiles from it (DC-V61-5). */
+      target: "arena-center" | Vector2;
       speedTilesPerSecond: number;
     }>
   | Readonly<{

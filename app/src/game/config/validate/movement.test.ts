@@ -3,7 +3,12 @@ import { validateMovement } from "../data";
 import { rejection } from "./test-support";
 
 test.each([
-  [{ kind: "move-to-point", target: "player", speedTilesPerSecond: 1 }, "m.target", 'must be "arena-center"'],
+  [{ kind: "move-to-point", target: "player", speedTilesPerSecond: 1 }, "m.target", 'must be "arena-center" or a point with x and y'],
+  [{ kind: "move-to-point", speedTilesPerSecond: 1 }, "m.target", 'must be "arena-center" or a point with x and y'],
+  [{ kind: "move-to-point", target: 3, speedTilesPerSecond: 1 }, "m.target", 'must be "arena-center" or a point with x and y'],
+  [{ kind: "move-to-point", target: { x: 1 }, speedTilesPerSecond: 1 }, "m.target.y", "must be a finite number"],
+  [{ kind: "move-to-point", target: { x: Number.NaN, y: 0 }, speedTilesPerSecond: 1 }, "m.target.x", "must be a finite number"],
+  [{ kind: "move-to-point", target: { x: 0, y: Number.POSITIVE_INFINITY }, speedTilesPerSecond: 1 }, "m.target.y", "must be a finite number"],
   [{ kind: "orbit", radiusTiles: 8, degreesPerSecond: 20, direction: "up", approachSpeedTilesPerSecond: 3 }, "m.direction", 'must be "cw" or "ccw"'],
   [{ kind: "teleport" }, "m.kind", 'must be "chase", "stationary", "move-to-point", "orbit", "wander", "square-orbit", "square-loop", "chase-return-cycle", "drift-rest-orbit-cycle" or "waypoint-loop"'],
   [{ kind: "waypoint-loop", speedTilesPerSecond: 1 }, "m.offsetsTiles", "must be a nonempty array of points"],
@@ -11,6 +16,14 @@ test.each([
   [{ kind: "waypoint-loop", speedTilesPerSecond: 1, offsetsTiles: [{ x: 0, y: 0 }] }, "m.offsetsTiles", "must leave the spawn position"],
 ] as const)("validateMovement rejects %o at %s", (movement, path, reason) => {
   expect(() => validateMovement(movement, "m")).toThrow(rejection(path, reason));
+});
+
+test("validateMovement keeps a move-to-point target, the arena centre or a point", () => {
+  const toCentre = { kind: "move-to-point", target: "arena-center", speedTilesPerSecond: 2 };
+  expect(validateMovement(toCentre, "m")).toEqual(toCentre);
+  const toPoint = { kind: "move-to-point", target: { x: -4.7631, y: -2.75 }, speedTilesPerSecond: 4 };
+  expect(validateMovement(toPoint, "m")).toEqual(toPoint);
+  expect(() => validateMovement({ ...toPoint, speedTilesPerSecond: 0 }, "m")).toThrow("m.speedTilesPerSecond");
 });
 
 test("validateMovement accepts an orbit above the Paladin's speed and keeps its authored values", () => {

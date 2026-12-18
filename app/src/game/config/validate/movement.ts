@@ -2,6 +2,7 @@ import type { Vector2 } from "../../models";
 import {
   finiteNumber,
   frozenList,
+  isRecord,
   nonnegativeNumber,
   optionalField,
   positiveNumber,
@@ -15,7 +16,7 @@ export type AuthoredMovement =
   | Readonly<{ kind: "stationary" }>
   | Readonly<{
       kind: "move-to-point";
-      target: "arena-center";
+      target: "arena-center" | Vector2;
       speedTilesPerSecond: number;
     }>
   | Readonly<{
@@ -90,11 +91,14 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
   }
   if (movement.kind === "stationary") return Object.freeze({ kind: "stationary" });
   if (movement.kind === "move-to-point") {
-    if (movement.target !== "arena-center")
-      reject(`${path}.target`, 'must be "arena-center"');
+    if (movement.target !== "arena-center" && !isRecord(movement.target))
+      reject(`${path}.target`, 'must be "arena-center" or a point with x and y');
     return Object.freeze({
       kind: "move-to-point",
-      target: "arena-center",
+      target:
+        movement.target === "arena-center"
+          ? "arena-center"
+          : readPoint(movement.target, `${path}.target`),
       speedTilesPerSecond: positiveNumber(
         movement.speedTilesPerSecond,
         `${path}.speedTilesPerSecond`,

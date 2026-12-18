@@ -29,3 +29,10 @@ Update the existing test that expects the old rejection text. Do not touch `wayp
 Run those files, `phases.test.ts`, `front-aim.test.ts` and `npx tsc -b`.
 
 **Acceptance:** an enemy can walk between authored points and stop at each, its attacks keep time with the stops, and no existing encounter's rules version or fingerprint changes.
+
+**Execution record (step 173.1)**
+
+- Tests first, seen failing for the right reason before any production code: `movement.test.ts` (three new: arrival and stop in distance over speed seconds, arena centre (2, 1), point outside the arena), `validate/movement.test.ts` (old rejection text updated to `must be "arena-center" or a point with x and y`; rows for a missing, numeric and non-finite target; keep-target test), `encounter/validate-branches.test.ts` (target accepted/rejected, including `null`), `phases.test.ts` (two-stop boss with a phase attack at the same moment of every stop; a phase that begins between points walks on without a jump).
+- Code: `config/encounter/types.ts` and `config/validate/movement.ts` (`target: "arena-center" | Vector2`, read with `readPoint`), `config/encounter/validate.ts` (`validatePoint`), `simulation/movement.ts` (centre plus point). `waypoint-loop` and the `chaseArenaCenter` toggle are untouched.
+- Choices: the rejection text is `must be "arena-center" or a point with x and y` (authored) and `move-to-point target must be "arena-center" or a point` (encounter validator); a point is validated as finite by `validatePoint` only, with no arena-bounds check, because the clamp handles a point outside the arena.
+- Checks run: the five files named by the step plus `config/` (1396 tests) and `npx tsc -b`, all passing. No fingerprint or rulesVersion touched. `npm run verify`, mutation and the browser suite were not run (end of plan).

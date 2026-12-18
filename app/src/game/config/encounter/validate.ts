@@ -228,8 +228,12 @@ function validateMovementSpec(movement: MovementSpec): void {
     // slider spans down to 0 (G: F3), and only the shipped encounter's own
     // rule (validateShippedEncounter) holds a chase speed below the Paladin's.
     assertNonnegative(movement.speedTilesPerSecond, "speedTilesPerSecond");
-    if (movement.kind === "move-to-point" && movement.target !== "arena-center")
-      throw new RangeError('move-to-point target must be "arena-center"');
+    if (movement.kind === "move-to-point") {
+      if (movement.target === "arena-center") return;
+      if (typeof movement.target !== "object" || movement.target === null)
+        throw new RangeError('move-to-point target must be "arena-center" or a point');
+      validatePoint(movement.target);
+    }
   } else if (movement.kind === "orbit") {
     assertPositive(movement.radiusTiles, "orbitRadiusTiles");
     assertPositive(movement.degreesPerSecond, "orbitDegreesPerSecond");
