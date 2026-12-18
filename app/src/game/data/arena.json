@@ -61,6 +61,13 @@
       "halfWidthTiles": 12.5,
       "halfHeightTiles": 18,
       "hazards": []
+    },
+    "foundry-octagon": {
+      "kind": "octagon",
+      "centerTiles": { "x": 0, "y": 0 },
+      "flatHalfWidthTiles": 12.5,
+      "cornerSumTiles": 17,
+      "hazards": []
     }
   }
 }

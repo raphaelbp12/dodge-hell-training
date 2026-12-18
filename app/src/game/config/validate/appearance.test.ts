@@ -143,6 +143,10 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
       "umi-rain": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "umi-star": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "umi-scythe": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "foundry-cog": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "foundry-rivet": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "foundry-ember": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "foundry-slag": { frameOuterPixels: [3], borderPixels: 1 },
     },
     appearances: Object.fromEntries(
       [

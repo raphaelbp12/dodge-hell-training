@@ -318,6 +318,25 @@
     "bomb-explosion": {
       "frameOuterPixels": [4, 5, 7, 9, 13],
       "borderPixels": 1
+    },
+    "foundry-cog": {
+      "widthPixels": 4,
+      "heightPixels": 4,
+      "rows": [".AA.", "ABBA", "ABBA", ".AA."]
+    },
+    "foundry-rivet": {
+      "widthPixels": 5,
+      "heightPixels": 3,
+      "rows": ["BAAAB", "BAAAB", "BAAAB"]
+    },
+    "foundry-ember": {
+      "widthPixels": 4,
+      "heightPixels": 4,
+      "rows": [".AA.", "ABBA", "ABBA", ".AA."]
+    },
+    "foundry-slag": {
+      "frameOuterPixels": [4, 5, 7, 9, 13],
+      "borderPixels": 1
     }
   },
   "appearances": {
@@ -721,6 +740,27 @@
       "pixelsPerTile": 5,
       "palette": { "A": "#5B7A8C", "B": "#9CC8D8", "C": "#F2F7FA" },
       "source": "docs/leucoryx-encounter.md v7, authored placeholder"
+    },
+    "foundry-cog": {
+      "template": "foundry-cog",
+      "palette": { "A": "#B4633A", "B": "#FFE2B0" },
+      "source": "trainer-authored, plan V60"
+    },
+    "foundry-rivet": {
+      "template": "foundry-rivet",
+      "palette": { "A": "#4A4540", "B": "#F0A04B" },
+      "source": "trainer-authored, plan V60"
+    },
+    "foundry-ember": {
+      "template": "foundry-ember",
+      "palette": { "A": "#F0A04B", "B": "#FFE2B0" },
+      "source": "trainer-authored, plan V60"
+    },
+    "foundry-slag": {
+      "template": "foundry-slag",
+      "palette": { "A": "#17120F", "B": "#B4633A" },
+      "bodyColor": "#B4633A",
+      "source": "trainer-authored, plan V60"
     }
   }
 }

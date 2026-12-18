@@ -75,6 +75,7 @@ export const BOSS_CARDS: readonly BossCard[] = [
   },
   { ...ORIGINAL, id: "loom", displayName: "Loom", accent: "#C3A6F0", encounterIds: ["loom"] },
   { ...ORIGINAL, id: "orrery", displayName: "Orrery", accent: "#E8C97A", encounterIds: ["orrery"] },
+  { ...ORIGINAL, id: "foundry", displayName: "Foundry", accent: "#E58B4A", encounterIds: ["foundry"] },
 ];
 
 export function cardOf(encounterId: string): BossCard {

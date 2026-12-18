@@ -21,9 +21,9 @@ const shape = {
 } as const;
 
 describe("appearanceOptions", () => {
-  test("lists exactly the fifty-four catalog appearances in catalog order", () => {
+  test("lists exactly the fifty-eight catalog appearances in catalog order", () => {
     const options = appearanceOptions();
-    expect(options).toHaveLength(54);
+    expect(options).toHaveLength(58);
     expect(options.map((option) => option.id)).toEqual([
       "red-stinger-small",
       "red-stinger-large",
@@ -79,19 +79,24 @@ describe("appearanceOptions", () => {
       "umi-scythe",
       "leucoryx-tank",
       "leucoryx-gun-bullet",
+      "foundry-cog",
+      "foundry-rivet",
+      "foundry-ember",
+      "foundry-slag",
     ]);
     for (const option of options) expect(option.spec.id).toBe(option.id);
   });
 
-  test("flags exactly the four bombs", () => {
+  test("flags exactly the five bombs", () => {
     const options = appearanceOptions();
     expect(options.filter((option) => option.isBomb).map((option) => option.id)).toEqual([
       "red-bomb",
       "white-bomb",
       "blue-bomb",
       "miasma-yellow-aoe",
+      "foundry-slag",
     ]);
-    expect(options.filter((option) => !option.isBomb)).toHaveLength(50);
+    expect(options.filter((option) => !option.isBomb)).toHaveLength(53);
   });
 });
 

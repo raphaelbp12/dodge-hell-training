@@ -77,6 +77,9 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "umi-controller": { kind: "none", accent: c.ink },
   "umi-boss": { kind: "generic", accent: c.crimson },
   "umi-lantern": { kind: "none", accent: c.ink },
+  // Plan V60 Foundry: a shadow only until phase 170 draws the crucible and furnace looks.
+  "foundry-crucible": { kind: "generic", accent: c.brass },
+  "foundry-furnace": { kind: "generic", accent: c.brass },
 };
 
 /** A shadow only, so an archetype added later is still grounded. */

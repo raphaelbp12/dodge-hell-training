@@ -73,7 +73,7 @@ The player moves at 7.06 tiles/s and has 775 HP and 32 defence. The sword does 3
 
 | Item | Value |
 | ---- | ----- |
-| Arena `foundry-octagon` | octagon, centre (0, 0), `flatHalfWidthTiles` 12, `cornerSumTiles` 17, no hazards |
+| Arena `foundry-octagon` | octagon, centre (0, 0), `flatHalfWidthTiles` 12.5, `cornerSumTiles` 17, no hazards. The first draft said 12; the floor is drawn in whole tiles centred on the arena, so only a half-tile value ends where the player's walkable area does (`arena-staircase.test.ts`). |
 | Player spawn | (0, 9) |
 | Primary archetype | `foundry-crucible`, placed by `arena-center`, never repeated |
 | `maxConcurrentMinions` | 3 |

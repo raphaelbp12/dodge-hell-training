@@ -22,6 +22,13 @@ export const BOSS_EMBLEMS: Readonly<Record<string, readonly EmblemPath[]>> = {
     { d: circle(32, 20, 3.5), filled: true },
     { d: circle(54, 44, 3.5), filled: true },
   ],
+  // Plan V60: one ring with three filled dots round it, one for each furnace.
+  foundry: [
+    { d: circle(32, 32, 13), strokeWidth: 3 },
+    { d: circle(32, 8, 4), filled: true },
+    { d: circle(52.8, 44, 4), filled: true },
+    { d: circle(11.2, 44, 4), filled: true },
+  ],
 };
 
 export const FALLBACK_EMBLEM: readonly EmblemPath[] = [{ d: circle(32, 32, 20), filled: true }];

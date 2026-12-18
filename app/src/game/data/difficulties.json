@@ -178,6 +178,23 @@
         "healthMultiplier": 1.25,
         "surviveSeconds": 60
       }
+    },
+    "foundry": {
+      "easy": {
+        "fireRateMultiplier": 0.75,
+        "damageMultiplier": 0.75,
+        "healthMultiplier": 0.75
+      },
+      "normal": {
+        "fireRateMultiplier": 1,
+        "damageMultiplier": 1,
+        "healthMultiplier": 1
+      },
+      "hard": {
+        "fireRateMultiplier": 1.25,
+        "damageMultiplier": 1.25,
+        "healthMultiplier": 1.25
+      }
     }
   }
 }
