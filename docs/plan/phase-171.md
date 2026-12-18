@@ -21,6 +21,21 @@ Run the practice bot once, unchanged, and record how long it survives and how ma
 
 **Acceptance:** the new spec passes ten repeats and under CPU load, `npm run verify` passes, every changed line that can be mutated is covered by a test, and the bot's result is recorded.
 
+**Execution and verification**
+
+Added `app/tests/foundry.spec.ts` with two tests, on the paused clock, with `test.setTimeout`, no fixed sleeps, and every value read from `encounter.json`, `arena.json` and `foundry-crucible.json`:
+
+- Foundry starts from its Training card: rules version, one Crucible, player spawn, phase 1 id and the running arena shape equal the authored data.
+- A drill of phases 3 and 4 (`?phase=2,3`) shows three furnaces. The test leaves each furnace one hit point (a seam like `cutBossHealth`), waits out their 2 s invulnerability, stands the player at each furnace and aims the sword at it, so the sword destroys them. It then asserts that Last Heat starts, that no furnace is left and that the elapsed time is below `exitAfterSeconds` (36 s).
+
+The first draft set furnace health to zero. The simulation removes a minion only when the sword takes it to zero (`applyWeaponDamage`), so that draft failed at the phase 4 assertion; the sword version above replaced it. With the rule broken by hand (`phases.ts` `exitWhenSpawnsDestroyed === true` replaced by `false`, then restored) the second test fails with expected `phase-4-last-heat`, received `phase-3-furnaces`.
+
+Results: `CI=true npx playwright test tests/foundry.spec.ts --retries=0`: 2 passed (10.5 s). `--repeat-each=10`: 20 passed (1.6 min). Under CPU load (16 busy loops, all gone afterwards): 2 passed (30.2 s). `npx tsc -b` passes. A grep found no browser spec that states a number of bosses or the medal name, so no other spec changed. The browser run needs `app/dist` (`npm run build`), which the preview server reads.
+
+Practice bot, `BOT_LAB=1 BOT_PLAYLIST=baseline BOT_MAX_SECONDS=60 BOT_ENCOUNTER=foundry npx vitest run --project node src/game/bot/bot.lab.test.ts` (the lab skips without `BOT_LAB=1`, and Foundry is in no playlist, so it runs under the `baseline` one): seed 1 survives the 60 s limit with 0 hits and 775 of 775 HP; it ends in phase 2 with the Crucible at 16,756 of 36,000 HP (it was in phase 2 at 60 s; the bot does not know the furnaces). Information for the owner's tuning, not a gate.
+
+The mutation diff of `phases.ts`, `npm run verify` and CI are left to the orchestrator.
+
 ### Step 171.2 - Documentation Handoff
 
 Status: pending. Dependencies: 171.1.
@@ -34,3 +49,12 @@ Status: pending. Dependencies: 171.1.
 **Focused checks:** none beyond reading both documents against the shipped data.
 
 **Acceptance:** both documents match the shipped data.
+
+**Execution and verification**
+
+- `docs/itch-io/description.html`: "Training: 7 bosses" became "Training: 8 bosses". The Training home page has 8 cards (`bossCards.ts`: Killer Bee Queen, Oryx 3, Kitsune Umi, Patience, Crystal Worm, Loom, Orrery, Foundry; Oryx 3 is one card for its three fights), so 7 was right before and 8 is right now. "Made for this game" now reads Loom, Orrery and Foundry, and one short paragraph sentence says how Foundry is cleared and what the furnaces do. The Challenge text is unchanged (DC-V60-4).
+- `docs/mechanics.md`: added "The Foundry Encounter (Plan V60)" after the Orrery section, with the arena, bullets, the four phases, the furnaces and their two phases, the `exitWhenSpawnsDestroyed` rule and the drill rules. Values were read from `foundry-crucible.json`, `foundry-furnace.json`, `projectiles.json`, `arena.json`, `encounter.json` and `difficulties.json`, and the rule from `phases.ts` and the two validators. It states that every value is trainer-authored and nothing is a ROTMG fidelity claim.
+- Not changed: `README.md` (an older build log that lists no bosses past two and was not kept current for Loom or Orrery) and `app/src/ui/Changelog.tsx` (lists changes, not bosses, and has no Loom or Orrery entry); neither is wrong now.
+- Screenshots retaken into `app/foundry-shots.local/` under their eight names, with `?effects=full` and a temporary spec that is deleted. They show the three-slot grate furnaces, the Crucible with its gear face and the Foundry home card.
+- Owner: paste the updated description into the itch.io page after merge (the deploy does not update it). The values are a first build awaiting their play test.
+
