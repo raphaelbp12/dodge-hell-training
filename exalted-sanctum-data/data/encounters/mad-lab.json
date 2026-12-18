@@ -1,9 +1,78 @@
 {
   "behaviorFile": "behaviors/mad-lab.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "Dr Terrible",
+    "Dr Terrible Escaped Experiment",
+    "Dr Terrible Mini Bot",
+    "Dr Terrible Rampage Cyborg",
+    "Horrific Creation"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/MadLabMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [
+    "Crusher Abomination",
+    "Enforcer Bot 3000",
+    "Escaped Experiment",
+    "Mini Bot",
+    "Rampage Cyborg"
+  ],
+  "primaryEnemies": [
+    "DeHexxer",
+    "Green Potion",
+    "Hexxer",
+    "Turret Attack"
+  ],
+  "projectiles": [
+    "Crusher Abomination#0",
+    "Crusher Abomination#1",
+    "Crusher Abomination#2",
+    "Crusher Abomination#3",
+    "Dr Terrible Escaped Experiment#0",
+    "Dr Terrible Mini Bot#0",
+    "Dr Terrible Rampage Cyborg#0",
+    "Dr Terrible Rampage Cyborg#1",
+    "Dr Terrible Rampage Cyborg#2",
+    "Dr Terrible#0",
+    "Enforcer Bot 3000#0",
+    "Enforcer Bot 3000#1",
+    "Escaped Experiment#0",
+    "Green Potion#0",
+    "Horrific Creation#1",
+    "Horrific Creation#2",
+    "Horrific Creation#3",
+    "Horrific Creation#4",
+    "Horrific Creation#5",
+    "Horrific Creation#6",
+    "Mini Bot#0",
+    "Rampage Cyborg#0",
+    "Rampage Cyborg#1",
+    "Rampage Cyborg#2",
+    "Turret Attack#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/MadLab.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MadLab.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/MadLab.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/MadLabMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/MadLabPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "mad-lab",
-  "worldClass": null
+  "worldClass": "MadLab",
+  "worldClasses": [
+    "MadLab",
+    "MadLabMapGenerator",
+    "MadLabPrefabs"
+  ]
 }

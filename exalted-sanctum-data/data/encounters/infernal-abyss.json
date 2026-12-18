@@ -1,9 +1,83 @@
 {
   "behaviorFile": "behaviors/infernal-abyss.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "Archdemon Malphas"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/AbyssMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    },
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/InfernalAbyssMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [
+    "MalphasFight.Name"
+  ],
+  "minions": [],
+  "primaryEnemies": [
+    "Abyss Idol",
+    "Blacksmith of the Abyss",
+    "Brute Warrior of the Abyss",
+    "Brute of the Abyss",
+    "Demon Mage of the Abyss",
+    "Demon Warrior of the Abyss",
+    "Demon of the Abyss",
+    "Imp of the Abyss",
+    "Infernal Brute Berserker",
+    "Infernal Demon Warrior",
+    "Infernal Far Malphas Protector",
+    "Infernal Magus",
+    "Infernal Malphas Hound",
+    "Infernal Malphas Protector",
+    "Infernal Red Demon",
+    "Infernal Sorceress",
+    "Malphas Hound",
+    "Malphas Protector",
+    "White Demon of the Abyss"
+  ],
+  "projectiles": [
+    "Abyss Idol#0",
+    "Abyss Idol#2",
+    "Abyss Idol#5",
+    "Blacksmith of the Abyss#0",
+    "Brute Warrior of the Abyss#0",
+    "Brute of the Abyss#0",
+    "Demon Mage of the Abyss#0",
+    "Demon Warrior of the Abyss#0",
+    "Demon of the Abyss#0",
+    "Imp of the Abyss#0",
+    "Infernal Brute Berserker#2",
+    "Infernal Sorceress#1",
+    "Malphas Hound#0",
+    "Malphas Protector#0",
+    "Malphas Protector#1",
+    "White Demon of the Abyss#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/InfernalAbyss.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/TheNest.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.InfernalAbyss.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/AbyssMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/InfernalAbyss.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/InfernalAbyssMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/InfernalAbyssPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "infernal-abyss",
-  "worldClass": null
+  "worldClass": "InfernalAbyss",
+  "worldClasses": [
+    "AbyssMapGenerator",
+    "InfernalAbyss",
+    "InfernalAbyssMapGenerator",
+    "InfernalAbyssPrefabs"
+  ]
 }

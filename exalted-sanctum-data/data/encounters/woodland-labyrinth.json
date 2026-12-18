@@ -1,9 +1,86 @@
 {
   "behaviorFile": "behaviors/woodland-labyrinth.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "Epic Larva",
+    "Epic Mama Megamoth",
+    "Murderous Megamoth",
+    "Woodland Swarm Tree"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/WoodlandLabyrinthMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [],
+  "primaryEnemies": [
+    "Mini Larva",
+    "Woodland Butterfly",
+    "Woodland Goblin",
+    "Woodland Goblin Mage",
+    "Woodland Guardian Megamoth",
+    "Woodland Mini Megamoth",
+    "Woodland Paralyze Turret",
+    "Woodland Silence Turret",
+    "Woodland Ultimate Squirrel",
+    "Woodland Weakness Turret",
+    "Wooland Armor Squirrel"
+  ],
+  "projectiles": [
+    "Epic Larva#0",
+    "Epic Larva#1",
+    "Epic Larva#2",
+    "Epic Mama Megamoth#0",
+    "Epic Mama Megamoth#1",
+    "Epic Mama Megamoth#2",
+    "Epic Mama Megamoth#3",
+    "Epic Mama Megamoth#4",
+    "Epic Mama Megamoth#5",
+    "Epic Mama Megamoth#6",
+    "Epic Mama Megamoth#7",
+    "Mini Larva#0",
+    "Mini Larva#1",
+    "Murderous Megamoth#0",
+    "Murderous Megamoth#1",
+    "Murderous Megamoth#2",
+    "Murderous Megamoth#3",
+    "Murderous Megamoth#4",
+    "Murderous Megamoth#5",
+    "Woodland Goblin Mage#0",
+    "Woodland Goblin#0",
+    "Woodland Goblin#1",
+    "Woodland Goblin#2",
+    "Woodland Goblin#3",
+    "Woodland Guardian Megamoth#0",
+    "Woodland Mini Megamoth#0",
+    "Woodland Paralyze Turret#0",
+    "Woodland Silence Turret#0",
+    "Woodland Swarm Tree#3",
+    "Woodland Ultimate Squirrel#0",
+    "Woodland Weakness Turret#0",
+    "Wooland Armor Squirrel#0",
+    "Wooland Armor Squirrel#1"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/WoodlandLabyrinth.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.WoodlandLabyrinth.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/WoodlandLabyrinth.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/WoodlandLabyrinthMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/WoodlandLabyrinthPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "woodland-labyrinth",
-  "worldClass": null
+  "worldClass": "WoodlandLabyrinth",
+  "worldClasses": [
+    "WoodlandLabyrinth",
+    "WoodlandLabyrinthMapGenerator",
+    "WoodlandLabyrinthPrefabs"
+  ]
 }

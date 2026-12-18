@@ -1,9 +1,77 @@
 {
   "behaviorFile": "behaviors/cultist-hideout.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "LH Argus",
+    "LH Balaam",
+    "LH Basaran",
+    "LH Dirge",
+    "LH Gaius",
+    "LH Malus",
+    "LH Malus 2",
+    "LH Molek"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/CultistHideoutMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [],
+  "primaryEnemies": [
+    "LH Balaam 1",
+    "LH Balaam 2",
+    "LH Balaam 3",
+    "LH Black Cultist",
+    "LH Blue Cultist",
+    "LH Cult Controller",
+    "LH Fire Demon",
+    "LH Green Cultist",
+    "LH Ice Demon",
+    "LH Lightning Demon",
+    "LH Molek Flame",
+    "LH Purple Cultist",
+    "LH Red Cultist",
+    "LH White Cultist",
+    "LH Yellow Cultist"
+  ],
+  "projectiles": [
+    "LH Balaam 2#0",
+    "LH Balaam 3#0",
+    "LH Black Cultist#0",
+    "LH Blue Cultist#0",
+    "LH Fire Demon#0",
+    "LH Fire Demon#1",
+    "LH Green Cultist#0",
+    "LH Ice Demon#0",
+    "LH Lightning Demon#0",
+    "LH Molek Flame#0",
+    "LH Molek Flame#1",
+    "LH Purple Cultist#0",
+    "LH Red Cultist#0",
+    "LH Red Cultist#1",
+    "LH Red Cultist#2",
+    "LH Yellow Cultist#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/CultistHideout.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/CultistHideout.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/CultistHideoutMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/CultistHideoutPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "cultist-hideout",
-  "worldClass": null
+  "worldClass": "CultistHideout",
+  "worldClasses": [
+    "CultistHideout",
+    "CultistHideoutMapGenerator",
+    "CultistHideoutPrefabs"
+  ]
 }

@@ -1,9 +1,86 @@
 {
   "behaviorFile": "behaviors/candyland.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "Cupcake",
+    "Desire Troll",
+    "Gigacorn",
+    "MegaRototo",
+    "Spoiled Creampuff",
+    "Swoll Fairy"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/CandylandMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [
+    "Fairy",
+    "Gumball Machine"
+  ],
+  "primaryEnemies": [
+    "Beefy Fairy",
+    "Big Creampuff",
+    "Butterfly",
+    "Hard Candy",
+    "Rototo",
+    "Small Creampuff",
+    "Spilled Icecream",
+    "Tiny Rototo",
+    "Unicorn",
+    "Wishing Troll"
+  ],
+  "projectiles": [
+    "Beefy Fairy#0",
+    "Big Creampuff#0",
+    "Big Creampuff#1",
+    "Cupcake#0",
+    "Cupcake#1",
+    "Desire Troll#0",
+    "Desire Troll#1",
+    "Desire Troll#2",
+    "Desire Troll#3",
+    "Fairy#0",
+    "Gigacorn#0",
+    "Gigacorn#1",
+    "Hard Candy#0",
+    "MegaRototo#0",
+    "MegaRototo#1",
+    "MegaRototo#2",
+    "MegaRototo#3",
+    "Rototo#0",
+    "Small Creampuff#1",
+    "Spilled Icecream#0",
+    "Spoiled Creampuff#0",
+    "Spoiled Creampuff#1",
+    "Swoll Fairy#0",
+    "Swoll Fairy#1",
+    "Tiny Rototo#0",
+    "Tiny Rototo#1",
+    "Unicorn#0",
+    "Unicorn#1",
+    "Wishing Troll#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/Candyland.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/Candyland.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/CandylandMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/CandylandPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "candyland",
-  "worldClass": null
+  "worldClass": "Candyland",
+  "worldClasses": [
+    "Candyland",
+    "CandylandMapGenerator",
+    "CandylandPrefabs"
+  ]
 }

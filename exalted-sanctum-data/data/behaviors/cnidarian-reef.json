@@ -1,6 +1,2488 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 400,
+            "count": 1,
+            "gap": 0,
+            "id": 1
+          },
+          "behavior": "ReefShootCentre",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:256"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 10,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:37"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 7.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:48"
+        },
+        {
+          "arguments": {
+            "coolDown": 400,
+            "count": 1,
+            "gap": 0,
+            "id": 1
+          },
+          "behavior": "ReefShootCentre",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:256"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 2.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 2.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:61"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 10,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:37"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 7.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:48"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 2.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 2.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:61"
+        }
+      ],
+      "objectId": "CR Blue Cnidarian",
+      "phases": [
+        {
+          "name": "out",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:29"
+        },
+        {
+          "name": "settle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:35"
+        },
+        {
+          "name": "inAfirst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:39"
+        },
+        {
+          "name": "inA",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:46"
+        },
+        {
+          "name": "inB",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:51"
+        },
+        {
+          "name": "free",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:55"
+        },
+        {
+          "name": "dying",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:59"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:256"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "StyleCycle",
+          "cycle": {
+            "periodMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:28"
+        },
+        {
+          "behavior": "ReefShootCentre",
+          "cycle": {
+            "coolDown": 400,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:256"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:28",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:29",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:35",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:37",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:48",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:59",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:68"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0007",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:68"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 4,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:91"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:75"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 9.5,
+            "tilesPerSecond": 2.6
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:78"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 4.0,
+            "radius": 9.5,
+            "tilesPerSecond": 2.6
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:82"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 9.5,
+            "tilesPerSecond": 2.6
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:86"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 4.0,
+            "radius": 9.5,
+            "tilesPerSecond": 2.6
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:90"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 9.5,
+            "tilesPerSecond": 2.6
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:78"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 4.0,
+            "radius": 9.5,
+            "tilesPerSecond": 2.6
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:82"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 9.5,
+            "tilesPerSecond": 2.6
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:86"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 4.0,
+            "radius": 9.5,
+            "tilesPerSecond": 2.6
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:90"
+        }
+      ],
+      "objectId": "CR Gold Cnidarian",
+      "phases": [
+        {
+          "name": "wait",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:76"
+        },
+        {
+          "name": "run",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:81"
+        },
+        {
+          "name": "wait5",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:84"
+        },
+        {
+          "name": "run5",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:89"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:262"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "StyleCycle",
+          "cycle": {
+            "periodMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:74"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:91"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:262",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:75",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:76",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:81",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:91"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "run",
+            "time": 3200
+          },
+          "fromState": "wait",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:79",
+          "targetState": "run",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "run5",
+            "time": 3200
+          },
+          "fromState": "wait5",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:87",
+          "targetState": "run5",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 800,
+            "count": 1,
+            "gap": 0,
+            "id": 1
+          },
+          "behavior": "ReefShootCentre",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:258"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 10,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:37"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 7.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:48"
+        },
+        {
+          "arguments": {
+            "coolDown": 800,
+            "count": 1,
+            "gap": 0,
+            "id": 1
+          },
+          "behavior": "ReefShootCentre",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:258"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 2.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 2.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:61"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 10,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:37"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 7.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:48"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 2.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 2.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:61"
+        }
+      ],
+      "objectId": "CR Green Cnidarian",
+      "phases": [
+        {
+          "name": "out",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:29"
+        },
+        {
+          "name": "settle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:35"
+        },
+        {
+          "name": "inAfirst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:39"
+        },
+        {
+          "name": "inA",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:46"
+        },
+        {
+          "name": "inB",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:51"
+        },
+        {
+          "name": "free",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:55"
+        },
+        {
+          "name": "dying",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:59"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:258"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "StyleCycle",
+          "cycle": {
+            "periodMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:28"
+        },
+        {
+          "behavior": "ReefShootCentre",
+          "cycle": {
+            "coolDown": 800,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:258"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:258",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:28",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:29",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:35",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:37",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:48",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:59",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:68"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0007",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:68"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "firstMs": 0,
+            "loop": true,
+            "loopMs": 200,
+            "loopTurn": 6
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:266"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 5,
+            "first": 216,
+            "gap": 72,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:268"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aimOffset": 0,
+            "count": 5,
+            "first": 216,
+            "gap": 72,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:268"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aimOffset": 0,
+            "count": 5,
+            "first": 216,
+            "gap": 72,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:268"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "firstMs": 0,
+            "loop": true,
+            "loopMs": 200,
+            "loopTurn": 6
+          },
+          "behavior": "EncoreVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:266"
+        },
+        {
+          "arguments": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "count": 5,
+            "first": 216,
+            "gap": 72,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:268"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aimOffset": 0,
+            "count": 5,
+            "first": 216,
+            "gap": 72,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:268"
+        },
+        {
+          "arguments": {
+            "afterMs": 400,
+            "aimOffset": 0,
+            "count": 5,
+            "first": 216,
+            "gap": 72,
+            "id": 1
+          },
+          "behavior": "EncoreVolley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:268"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "CR Lasers",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:263"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "EncoreVolleys",
+          "cycle": {
+            "firstMs": 0,
+            "loopMs": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:266"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 0,
+            "aimOffset": 0,
+            "gap": 72
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:268"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 400,
+            "aimOffset": 0,
+            "gap": 72
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:268"
+        },
+        {
+          "behavior": "EncoreVolley",
+          "cycle": {
+            "afterMs": 400,
+            "aimOffset": 0,
+            "gap": 72
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:268"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:263",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:266",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:268"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 1000,
+            "count": 2,
+            "gap": 10,
+            "id": 1
+          },
+          "behavior": "ReefShootCentre",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:260"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 10,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:37"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 7.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:48"
+        },
+        {
+          "arguments": {
+            "coolDown": 1000,
+            "count": 2,
+            "gap": 10,
+            "id": 1
+          },
+          "behavior": "ReefShootCentre",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:260"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 2.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 2.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:61"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 10,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:37"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 7.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:48"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 2.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "hitTilesPerSecond": 0,
+            "radius": 2.2,
+            "tilesPerSecond": 2.7
+          },
+          "behavior": "ReefOrbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:61"
+        }
+      ],
+      "objectId": "CR Pink Cnidarian",
+      "phases": [
+        {
+          "name": "out",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:29"
+        },
+        {
+          "name": "settle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:35"
+        },
+        {
+          "name": "inAfirst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:39"
+        },
+        {
+          "name": "inA",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:46"
+        },
+        {
+          "name": "inB",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:51"
+        },
+        {
+          "name": "free",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:55"
+        },
+        {
+          "name": "dying",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:59"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:260"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "StyleCycle",
+          "cycle": {
+            "periodMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:28"
+        },
+        {
+          "behavior": "ReefShootCentre",
+          "cycle": {
+            "coolDown": 1000,
+            "gap": 10
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:260"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:28",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:29",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:35",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:37",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:48",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:59",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:68"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0007",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:68"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "positional": [
+              15,
+              1
+            ]
+          },
+          "behavior": "ReefWave",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:117"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2000
+            ]
+          },
+          "behavior": "ReefPinkRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:138"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2,
+              2000
+            ]
+          },
+          "behavior": "ReefPeachBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:145"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2000
+            ]
+          },
+          "behavior": "ReefPinkRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:153"
+        },
+        {
+          "arguments": {
+            "positional": [
+              5,
+              3
+            ]
+          },
+          "behavior": "ReefWave",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:167"
+        },
+        {
+          "arguments": {
+            "positional": [
+              true
+            ]
+          },
+          "behavior": "ReefLasers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:181"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2000,
+              200
+            ]
+          },
+          "behavior": "ReefPinkRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:186"
+        },
+        {
+          "arguments": {
+            "positional": [
+              5,
+              5,
+              "wait5"
+            ]
+          },
+          "behavior": "ReefWave",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:199"
+        },
+        {
+          "arguments": {
+            "positional": [
+              false
+            ]
+          },
+          "behavior": "ReefLasers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:208"
+        },
+        {
+          "arguments": {
+            "positional": [
+              3,
+              1600
+            ]
+          },
+          "behavior": "ReefPeachBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:221"
+        },
+        {
+          "arguments": {
+            "positional": [
+              1210,
+              false
+            ]
+          },
+          "behavior": "ReefRings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:118"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2,
+              6,
+              60,
+              2000
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:136"
+        },
+        {
+          "arguments": {
+            "positional": [
+              4,
+              3,
+              30,
+              3000
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:137"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2,
+              3,
+              10,
+              1000
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:144"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2,
+              6,
+              60,
+              2000
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:151"
+        },
+        {
+          "arguments": {
+            "positional": [
+              4,
+              3,
+              30,
+              3000
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:152"
+        },
+        {
+          "arguments": {
+            "positional": [
+              200,
+              false
+            ]
+          },
+          "behavior": "ReefRings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:168"
+        },
+        {
+          "arguments": {
+            "positional": [
+              4,
+              5,
+              20,
+              3000,
+              200
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:169"
+        },
+        {
+          "arguments": {
+            "positional": [
+              200,
+              true
+            ]
+          },
+          "behavior": "ReefRings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:185"
+        },
+        {
+          "arguments": {
+            "positional": [
+              200,
+              true
+            ]
+          },
+          "behavior": "ReefRings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:200"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2,
+              4,
+              15,
+              1000
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:219"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ReefDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:100"
+        },
+        {
+          "arguments": {},
+          "behavior": "ReefDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:100"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "out"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:116"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "out"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:116"
+        },
+        {
+          "arguments": {
+            "positional": [
+              15,
+              1
+            ]
+          },
+          "behavior": "ReefWave",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:117"
+        },
+        {
+          "arguments": {
+            "firstMs": 1410
+          },
+          "behavior": "ReefLightning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:119"
+        },
+        {
+          "arguments": {
+            "firstMs": 1410
+          },
+          "behavior": "ReefLightning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:119"
+        },
+        {
+          "arguments": {},
+          "behavior": "ReefFlashOff",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:124"
+        },
+        {
+          "arguments": {},
+          "behavior": "ReefFlashOff",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:124"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "settle"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:125"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "settle"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:125"
+        },
+        {
+          "arguments": {},
+          "behavior": "ReefLightning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:130"
+        },
+        {
+          "arguments": {},
+          "behavior": "ReefLightning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:130"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "inAfirst"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:133"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "inAfirst"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:133"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2000
+            ]
+          },
+          "behavior": "ReefPinkRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:138"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "inB"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:143"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "inB"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:143"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2,
+              2000
+            ]
+          },
+          "behavior": "ReefPeachBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:145"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "inA"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:150"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "inA"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:150"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2000
+            ]
+          },
+          "behavior": "ReefPinkRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:153"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "settle"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:160"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "settle"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:160"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "out"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:166"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "out"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:166"
+        },
+        {
+          "arguments": {
+            "positional": [
+              5,
+              3
+            ]
+          },
+          "behavior": "ReefWave",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:167"
+        },
+        {
+          "arguments": {},
+          "behavior": "ReefLightning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:170"
+        },
+        {
+          "arguments": {},
+          "behavior": "ReefLightning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:170"
+        },
+        {
+          "arguments": {},
+          "behavior": "ReefFlashOff",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:175"
+        },
+        {
+          "arguments": {},
+          "behavior": "ReefFlashOff",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:175"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "settle"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:177"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "settle"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:177"
+        },
+        {
+          "arguments": {
+            "positional": [
+              true
+            ]
+          },
+          "behavior": "ReefLasers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:181"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "inA"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:182"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "inA"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:182"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2000,
+              200
+            ]
+          },
+          "behavior": "ReefPinkRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:186"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "settle"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:192"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "settle"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:192"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "out"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:198"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "out"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:198"
+        },
+        {
+          "arguments": {
+            "positional": [
+              5,
+              5,
+              "wait5"
+            ]
+          },
+          "behavior": "ReefWave",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:199"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "settle"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:206"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "settle"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:206"
+        },
+        {
+          "arguments": {
+            "positional": [
+              false
+            ]
+          },
+          "behavior": "ReefLasers",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:208"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "free"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:214"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "free"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:214"
+        },
+        {
+          "arguments": {
+            "positional": [
+              5000
+            ]
+          },
+          "behavior": "ReefReinforce",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:215"
+        },
+        {
+          "arguments": {
+            "positional": [
+              5000
+            ]
+          },
+          "behavior": "ReefReinforce",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:215"
+        },
+        {
+          "arguments": {
+            "continuous": true
+          },
+          "behavior": "ReefLightning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:220"
+        },
+        {
+          "arguments": {
+            "continuous": true
+          },
+          "behavior": "ReefLightning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:220"
+        },
+        {
+          "arguments": {
+            "positional": [
+              3,
+              1600
+            ]
+          },
+          "behavior": "ReefPeachBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:221"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "dying"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:227"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "dying"
+            ]
+          },
+          "behavior": "ReefOrder",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:227"
+        },
+        {
+          "arguments": {},
+          "behavior": "ReefClearMinions",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:229"
+        },
+        {
+          "arguments": {},
+          "behavior": "ReefClearMinions",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:229"
+        },
+        {
+          "arguments": {
+            "positional": [
+              1210,
+              false
+            ]
+          },
+          "behavior": "ReefRings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:118"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2,
+              6,
+              60,
+              2000
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:136"
+        },
+        {
+          "arguments": {
+            "positional": [
+              4,
+              3,
+              30,
+              3000
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:137"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2,
+              3,
+              10,
+              1000
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:144"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2,
+              6,
+              60,
+              2000
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:151"
+        },
+        {
+          "arguments": {
+            "positional": [
+              4,
+              3,
+              30,
+              3000
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:152"
+        },
+        {
+          "arguments": {
+            "positional": [
+              200,
+              false
+            ]
+          },
+          "behavior": "ReefRings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:168"
+        },
+        {
+          "arguments": {
+            "positional": [
+              4,
+              5,
+              20,
+              3000,
+              200
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:169"
+        },
+        {
+          "arguments": {
+            "positional": [
+              200,
+              true
+            ]
+          },
+          "behavior": "ReefRings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:185"
+        },
+        {
+          "arguments": {
+            "positional": [
+              200,
+              true
+            ]
+          },
+          "behavior": "ReefRings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:200"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.5
+            ]
+          },
+          "behavior": "EncoreSpeed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:218"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2.5
+            ]
+          },
+          "behavior": "EncoreSpeed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:218"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2,
+              4,
+              15,
+              1000
+            ]
+          },
+          "behavior": "ReefAimed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:219"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              30,
+              0
+            ]
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:218"
+        }
+      ],
+      "objectId": "CR Royal Cnidarian",
+      "phases": [
+        {
+          "name": "dormant",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:101"
+        },
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:105"
+        },
+        {
+          "name": "i0",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:107"
+        },
+        {
+          "name": "i1",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:108"
+        },
+        {
+          "name": "i2",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:109"
+        },
+        {
+          "name": "i3",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:110"
+        },
+        {
+          "name": "i4",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:111"
+        },
+        {
+          "name": "p1",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:113"
+        },
+        {
+          "name": "p1end",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:122"
+        },
+        {
+          "name": "p2",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:128"
+        },
+        {
+          "name": "p2A",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:131"
+        },
+        {
+          "name": "p2Ainv",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:134"
+        },
+        {
+          "name": "p2Aon",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:135"
+        },
+        {
+          "name": "p2B",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:141"
+        },
+        {
+          "name": "p2A2",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:148"
+        },
+        {
+          "name": "p2end",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:157"
+        },
+        {
+          "name": "p3",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:163"
+        },
+        {
+          "name": "p3end",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:173"
+        },
+        {
+          "name": "p4",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:180"
+        },
+        {
+          "name": "p4inv",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:183"
+        },
+        {
+          "name": "p4on",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:184"
+        },
+        {
+          "name": "p4end",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:189"
+        },
+        {
+          "name": "p5",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:195"
+        },
+        {
+          "name": "p5end",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:203"
+        },
+        {
+          "name": "p5endA",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:207"
+        },
+        {
+          "name": "p5endB",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:208"
+        },
+        {
+          "name": "p6",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:211"
+        },
+        {
+          "name": "p6inv",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:216"
+        },
+        {
+          "name": "p6on",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:217"
+        },
+        {
+          "name": "dying",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:224"
+        },
+        {
+          "name": "d0",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:228"
+        },
+        {
+          "name": "d1",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:229"
+        },
+        {
+          "name": "d2",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:230"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:237"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ReefLightning",
+          "cycle": {
+            "firstMs": 1410
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:119"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:100",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:101",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:105",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:108",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:110",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:111",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:118",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:120",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:129",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:139",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:143",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:144",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:153",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:154",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:157",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:160",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:161",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:163",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:168",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:175",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:177",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:181",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:182",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:184",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:186",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:187",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:192",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:193",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:200",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:206",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:207",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:208",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:209",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:214",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:215",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:216",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:217",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:218",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:219",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:220",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:222",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:227",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:228",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:229",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:230",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:237",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:96"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "inGrace": true,
+            "positional": [
+              40,
+              "idle"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:103",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              3400,
+              "i1"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:107",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              4000,
+              "i2"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:108",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              4000,
+              "i3"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:109",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              4000,
+              "i4"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:110",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              4100,
+              "p1"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:111",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "p1end"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:120",
+          "targetState": null,
+          "type": "ReefGoldsGoneTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2200,
+              "p2"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:126",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0.58,
+              "p2end"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:129",
+          "targetState": null,
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              1000,
+              "p2Aon"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:134",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              7650,
+              "p2B"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:139",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              7650,
+              "p2A2"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:146",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              7650,
+              "p2B"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:154",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2000,
+              "p3"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:161",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "p3end"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:171",
+          "targetState": null,
+          "type": "ReefGoldsGoneTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              5000,
+              "p4"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:178",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              400,
+              "p4on"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:183",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0.21,
+              "p4end"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:187",
+          "targetState": null,
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2000,
+              "p5"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:193",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "p5end"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:201",
+          "targetState": null,
+          "type": "ReefGoldsGoneTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              400,
+              "p5endB"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:207",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              4000,
+              "p6"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:209",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              200,
+              "p6on"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:216",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0.07,
+              "dying"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:222",
+          "targetState": null,
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              2000,
+              "d1"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:228",
+          "targetState": null,
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              4000,
+              "d2"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:229",
+          "targetState": null,
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0005",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:96"
+        }
+      ]
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:100",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:101",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:105",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:153",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:154",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:157",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:160",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:161",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:163",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:175",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:181",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:182",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:184",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:185",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:187",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:192",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:193",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:206",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:207",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:208",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:209",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:214",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:215",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:216",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:217",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:218",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:219",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:220",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:222",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:227",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:229",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:230",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:237",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:256",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:258",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:260",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:262",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:263",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:266",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:268",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:28",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:29",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:35",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:37",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:48",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:59",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:81",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:84",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:87",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:89",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:91",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CnidarianReef.cs.txt:96"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "cnidarian-reef"
 }

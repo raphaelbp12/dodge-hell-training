@@ -1,9 +1,67 @@
 {
   "behaviorFile": "behaviors/snake-pit.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "Snakepit Guard",
+    "Stheno the Snake Queen"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/SnakePitMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [],
+  "primaryEnemies": [
+    "Brown Python",
+    "Fire Python",
+    "Greater Pit Snake",
+    "Greater Pit Viper",
+    "Pit Snake",
+    "Pit Viper",
+    "SP Snake Grate",
+    "Snakepit Button",
+    "Snakepit Dart Thrower",
+    "Snakepit Dart Thrower 2",
+    "Stheno Pet",
+    "Stheno Swarm",
+    "Yellow Python"
+  ],
+  "projectiles": [
+    "Brown Python#0",
+    "Fire Python#0",
+    "Greater Pit Snake#0",
+    "Pit Snake#0",
+    "Pit Viper#0",
+    "Snakepit Dart Thrower 2#0",
+    "Snakepit Dart Thrower#0",
+    "Snakepit Guard#0",
+    "Snakepit Guard#3",
+    "Stheno Pet#0",
+    "Stheno Swarm#0",
+    "Stheno the Snake Queen#1"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/ShootTurning.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/ShootVolleys.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/SnakePitAttacks.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/SnakePit.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/SnakePitMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/SnakePitPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "snake-pit",
-  "worldClass": null
+  "worldClass": "SnakePit",
+  "worldClasses": [
+    "SnakePit",
+    "SnakePitMapGenerator",
+    "SnakePitPrefabs"
+  ]
 }

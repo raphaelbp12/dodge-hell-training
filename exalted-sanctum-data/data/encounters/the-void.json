@@ -1,9 +1,198 @@
 {
   "behaviorFile": "behaviors/the-void.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "LH Void Entity"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "arena": {
+        "height": 72,
+        "shape": "rect",
+        "tiles": [
+          [
+            0,
+            0
+          ],
+          [
+            71,
+            71
+          ]
+        ],
+        "unit": "tiles",
+        "width": 72
+      },
+      "dimensions": {
+        "height": 72,
+        "unit": "tiles",
+        "width": 72
+      },
+      "groundRegions": [
+        {
+          "ground": "LH Void Landmark E",
+          "tiles": 2
+        },
+        {
+          "ground": "LH Void Landmark N",
+          "tiles": 2
+        },
+        {
+          "ground": "LH Void Landmark S",
+          "tiles": 2
+        },
+        {
+          "ground": "LH Void Landmark Stop",
+          "tiles": 39
+        },
+        {
+          "ground": "LH Void Landmark W",
+          "tiles": 2
+        },
+        {
+          "ground": "LH Void Platform",
+          "tiles": 973
+        },
+        {
+          "ground": "LH Void Pure Evil Deep",
+          "tiles": 244
+        },
+        {
+          "ground": "LH Void Pure Evil Depths",
+          "tiles": 855
+        },
+        {
+          "ground": "Pure Evil",
+          "tiles": 493
+        },
+        {
+          "ground": "shtrs Pure Evil",
+          "tiles": 2572
+        }
+      ],
+      "hazards": [
+        "LH Void Landmark E",
+        "LH Void Landmark N",
+        "LH Void Landmark S",
+        "LH Void Landmark Stop",
+        "LH Void Landmark W",
+        "LH Void Platform",
+        "LH Void Pure Evil Deep",
+        "LH Void Pure Evil Depths",
+        "Pure Evil",
+        "shtrs Pure Evil"
+      ],
+      "kind": "boss",
+      "layoutKind": "fixed",
+      "mapFile": "extract/maps/server/wServer/realm/worlds/thevoid.jm.json",
+      "objectPlacements": [],
+      "portalPlacements": [],
+      "regions": [
+        {
+          "id": "Spawn",
+          "tiles": [
+            [
+              36,
+              36
+            ]
+          ]
+        }
+      ],
+      "sourceFiles": [
+        "extract/maps/server/wServer/realm/worlds/thevoid.jm.json"
+      ],
+      "spawnTiles": [
+        [
+          36,
+          36
+        ]
+      ],
+      "units": {
+        "angles": "degrees",
+        "positions": "tiles"
+      },
+      "worldClass": "TheVoid"
+    }
+  ],
+  "helpers": [],
+  "minions": [],
+  "primaryEnemies": [
+    "LH Greater Void Shade",
+    "LH Void Entity E",
+    "LH Void Entity N",
+    "LH Void Entity S",
+    "LH Void Entity W",
+    "LH Void Fragment",
+    "LH Void Shade",
+    "shtrs Blue Crystal",
+    "shtrs Chest Spawner 3",
+    "shtrs Fire Portal",
+    "shtrs Green Crystal",
+    "shtrs Ice Portal",
+    "shtrs Loot Balloon King",
+    "shtrs Red Crystal",
+    "shtrs Royal Guardian J",
+    "shtrs Royal Guardian L",
+    "shtrs The Cursed Crown",
+    "shtrs The Forgotten King",
+    "shtrs Yellow Crystal"
+  ],
+  "projectiles": [
+    "LH Greater Void Shade#0",
+    "LH Greater Void Shade#1",
+    "LH Void Fragment#0",
+    "LH Void Fragment#1",
+    "LH Void Shade#0",
+    "LH Void Shade#1",
+    "shtrs Blue Crystal#0",
+    "shtrs Fire Portal#0",
+    "shtrs Green Crystal#0",
+    "shtrs Green Crystal#1",
+    "shtrs Ice Portal#0",
+    "shtrs Red Crystal#0",
+    "shtrs Royal Guardian J#0",
+    "shtrs Royal Guardian L#0",
+    "shtrs Royal Guardian L#1",
+    "shtrs The Forgotten King#0",
+    "shtrs The Forgotten King#1",
+    "shtrs The Forgotten King#2",
+    "shtrs The Forgotten King#3",
+    "shtrs The Forgotten King#4",
+    "shtrs Yellow Crystal#0"
+  ],
+  "scriptedPlacements": [
+    {
+      "objectId": "LH Void Entity",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheVoid.cs.txt:52",
+      "table": "add",
+      "units": "world-units",
+      "x": 36.5,
+      "y": 17.5
+    },
+    {
+      "objectId": "shtrs The Cursed Crown",
+      "source": "extract/source-text/server/wServer/realm/worlds/TheVoid.cs.txt:175",
+      "table": "add",
+      "units": "world-units",
+      "x": 36.5,
+      "y": 34.5
+    }
+  ],
+  "sourceFiles": [
+    "extract/maps/server/wServer/realm/worlds/thevoid.jm.json",
+    "extract/source-text/server/wServer/logic/behaviors/TheVoid.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheVoid.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/TheVoid.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/TheVoidFloors.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "the-void",
-  "worldClass": null
+  "worldClass": "TheVoid",
+  "worldClasses": [
+    "TheVoid",
+    "TheVoidFloors"
+  ]
 }

@@ -1,6 +1,2782 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CandylandKill",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:293"
+        },
+        {
+          "arguments": {
+            "coolDown": 200,
+            "count": 2,
+            "gap": 30,
+            "projectileId": 0,
+            "radius": 7.7,
+            "sigma": 52
+          },
+          "behavior": "CandyWobble",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:300"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.178,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:294"
+        }
+      ],
+      "objectId": "Beefy Fairy",
+      "phases": [
+        {
+          "name": "rest",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:296"
+        },
+        {
+          "name": "beam",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:299"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:291"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 6000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:295"
+        },
+        {
+          "behavior": "CandyWobble",
+          "cycle": {
+            "coolDown": 200,
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:300"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:291",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:293",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:294",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:295",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:296",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:297",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:299",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:300",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:301"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "children": "Fairy",
+            "coolDown": 6000,
+            "initialSpawn": 1,
+            "maxChildren": 3,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:295"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "beam",
+            "time": 3000
+          },
+          "fromState": "rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:297",
+          "targetState": "beam",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest",
+            "time": 2000
+          },
+          "fromState": "beam",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:301",
+          "targetState": "rest",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:133"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 810,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 6,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:134"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CandylandKill",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:132"
+        },
+        {
+          "arguments": {
+            "aimed": 0.45,
+            "chase": 0,
+            "lungeSpeed": 7.0,
+            "maxTicks": 3,
+            "perMinute": 17.3,
+            "tilesPerSecond": 2.83
+          },
+          "behavior": "CandyWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:136"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Big Creampuff",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:130"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:133"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 810,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:134"
+        },
+        {
+          "behavior": "Reproduce",
+          "cycle": {
+            "coolDown": 7000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:135"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:136"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "children": "Small Creampuff",
+            "coolDown": 7000,
+            "densityMax": 3,
+            "densityRadius": 8,
+            "spawnRadius": 2
+          },
+          "behavior": "Reproduce",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:135"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.117,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:327"
+        }
+      ],
+      "objectId": "Butterfly",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:324"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:324",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:327"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CandylandKill",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:213"
+        },
+        {
+          "arguments": {
+            "aimed": 0,
+            "chase": 0.24,
+            "lungeSpeed": 7,
+            "maxTicks": 3,
+            "perMinute": 0,
+            "tilesPerSecond": 2.81
+          },
+          "behavior": "CandyWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:220"
+        },
+        {
+          "arguments": {
+            "aimed": 1,
+            "chase": 0.24,
+            "lungeSpeed": 6.3,
+            "maxTicks": 3,
+            "perMinute": 11.9,
+            "tilesPerSecond": 2.81
+          },
+          "behavior": "CandyWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:224"
+        },
+        {
+          "arguments": {
+            "arms": 3,
+            "coolDown": 1810,
+            "count": 3,
+            "firstMs": 1200,
+            "gap": 25,
+            "idBetween": 0,
+            "idOn": 1,
+            "radius": 25
+          },
+          "behavior": "CandyArms",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:225"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Cupcake",
+      "phases": [
+        {
+          "name": "still",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:214"
+        },
+        {
+          "name": "waking",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:218"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:223"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:211"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "CandyArms",
+          "cycle": {
+            "arms": 3,
+            "coolDown": 1810,
+            "firstMs": 1200,
+            "gap": 25
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:225"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:214",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:216",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:218",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:220",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:223",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:225"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "waking",
+            "time": 10850
+          },
+          "fromState": "still",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:216",
+          "targetState": "waking",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fight",
+            "time": 5000
+          },
+          "fromState": "waking",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:221",
+          "targetState": "fight",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 11.2,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:148"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 16,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:149"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 7,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:150"
+        },
+        {
+          "arguments": {
+            "color": 16711680,
+            "coolDown": 3000,
+            "damage": 200,
+            "firstMs": 0,
+            "flightMs": 1600,
+            "radius": 5,
+            "range": 7.5
+          },
+          "behavior": "CandyBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:151"
+        },
+        {
+          "arguments": {
+            "color": 16711680,
+            "coolDown": 3000,
+            "damage": 160,
+            "firstMs": 3200,
+            "flightMs": 1600,
+            "radius": 3,
+            "range": 7.5
+          },
+          "behavior": "CandyBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:152"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CandylandKill",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:334"
+        },
+        {
+          "arguments": {
+            "targetState": "fight"
+          },
+          "behavior": "CandyArrival",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:337"
+        },
+        {
+          "arguments": {
+            "aimed": 0,
+            "chase": 0.08,
+            "lungeSpeed": 7,
+            "maxTicks": 3,
+            "perMinute": 0,
+            "tilesPerSecond": 2.0
+          },
+          "behavior": "CandyWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:147"
+        },
+        {
+          "arguments": {
+            "cooldown": 1600,
+            "variance": 400
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:149"
+        },
+        {
+          "arguments": {
+            "color": 16711680,
+            "coolDown": 3000,
+            "damage": 200,
+            "firstMs": 0,
+            "flightMs": 1600,
+            "radius": 5,
+            "range": 7.5
+          },
+          "behavior": "CandyBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:151"
+        },
+        {
+          "arguments": {
+            "color": 16711680,
+            "coolDown": 3000,
+            "damage": 160,
+            "firstMs": 3200,
+            "flightMs": 1600,
+            "radius": 3,
+            "range": 7.5
+          },
+          "behavior": "CandyBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:152"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Desire Troll",
+      "phases": [
+        {
+          "name": "arrive",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:335"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:339"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:145"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:148"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:149"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:149"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:150"
+        },
+        {
+          "behavior": "CandyBomb",
+          "cycle": {
+            "coolDown": 3000,
+            "firstMs": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:151"
+        },
+        {
+          "behavior": "CandyBomb",
+          "cycle": {
+            "coolDown": 3000,
+            "firstMs": 3200,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:152"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:147",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:149",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:334",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:335",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:337",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:339"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:202"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:206"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "aimed": 0,
+            "chase": 0.01,
+            "lungeSpeed": 7.9,
+            "maxTicks": 4,
+            "perMinute": 36.3,
+            "tilesPerSecond": 3.85
+          },
+          "behavior": "CandyWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:200"
+        },
+        {
+          "arguments": {
+            "maxMs": 3000,
+            "minMs": 1000,
+            "targetState": "two"
+          },
+          "behavior": "CandyRun",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:203"
+        },
+        {
+          "arguments": {
+            "maxMs": 3000,
+            "minMs": 1000,
+            "targetState": "one"
+          },
+          "behavior": "CandyRun",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:207"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Fairy",
+      "phases": [
+        {
+          "name": "one",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:201"
+        },
+        {
+          "name": "two",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:205"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:198"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:202"
+        },
+        {
+          "behavior": "CandyRun",
+          "cycle": {
+            "maxMs": 3000,
+            "minMs": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:203"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:206"
+        },
+        {
+          "behavior": "CandyRun",
+          "cycle": {
+            "maxMs": 3000,
+            "minMs": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:207"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:200",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:202",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:205",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:206",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:207"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 6.5,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:46"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CandylandKill",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:334"
+        },
+        {
+          "arguments": {
+            "targetState": "fight"
+          },
+          "behavior": "CandyArrival",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:337"
+        },
+        {
+          "arguments": {
+            "aimed": 0.57,
+            "chase": 0,
+            "lungeSpeed": 7.0,
+            "maxTicks": 3,
+            "perMinute": 7.2,
+            "tilesPerSecond": 2.8
+          },
+          "behavior": "CandyWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:40"
+        },
+        {
+          "arguments": {
+            "coolDown": 200,
+            "count": 1,
+            "gap": 0,
+            "projectileId": 0,
+            "radius": 14,
+            "sigma": 52
+          },
+          "behavior": "CandyWobble",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "maxMs": 4400,
+            "minMs": 1200,
+            "targetState": "bricks"
+          },
+          "behavior": "CandyRun",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:43"
+        },
+        {
+          "arguments": {
+            "maxMs": 1200,
+            "minMs": 400,
+            "targetState": "horns"
+          },
+          "behavior": "CandyRun",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:47"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Gigacorn",
+      "phases": [
+        {
+          "name": "arrive",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:335"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:339"
+        },
+        {
+          "name": "horns",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:41"
+        },
+        {
+          "name": "bricks",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:45"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:38"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "CandyWobble",
+          "cycle": {
+            "coolDown": 200,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:42"
+        },
+        {
+          "behavior": "CandyRun",
+          "cycle": {
+            "maxMs": 4400,
+            "minMs": 1200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:43"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:46"
+        },
+        {
+          "behavior": "CandyRun",
+          "cycle": {
+            "maxMs": 1200,
+            "minMs": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:47"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:334",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:335",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:337",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:339",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:38",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:41",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:45",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:47"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Gumball Machine",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 3,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:251"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:251"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:309"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 6
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:313"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "aimed": 0.94,
+            "chase": 0.22,
+            "lungeSpeed": 7.0,
+            "maxTicks": 3,
+            "perMinute": 17.7,
+            "tilesPerSecond": 2.75
+          },
+          "behavior": "CandyWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:307"
+        },
+        {
+          "arguments": {
+            "maxMs": 6400,
+            "minMs": 1600,
+            "targetState": "three"
+          },
+          "behavior": "CandyRun",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:310"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Hard Candy",
+      "phases": [
+        {
+          "name": "one",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:308"
+        },
+        {
+          "name": "three",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:312"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:305"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:309"
+        },
+        {
+          "behavior": "CandyRun",
+          "cycle": {
+            "maxMs": 6400,
+            "minMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:310"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:313"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:305",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:307",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:308",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:309",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:310",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:312",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:313",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:314"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "one",
+            "time": 1600
+          },
+          "fromState": "three",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:314",
+          "targetState": "one",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:75"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 45,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:76"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 9.9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:81"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 200,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 9,
+            "shootAngle": 16
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:82"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:91"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 45,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:92"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 9.9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:96"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 200,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 9,
+            "shootAngle": 16
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:97"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CandylandKill",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:334"
+        },
+        {
+          "arguments": {
+            "targetState": "fight"
+          },
+          "behavior": "CandyArrival",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:337"
+        },
+        {
+          "arguments": {
+            "aimed": 0,
+            "chase": 0,
+            "lungeSpeed": 7,
+            "maxTicks": 3,
+            "perMinute": 0,
+            "tilesPerSecond": 2.51
+          },
+          "behavior": "CandyWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:87"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "MegaRototo",
+      "phases": [
+        {
+          "name": "arrive",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:335"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:339"
+        },
+        {
+          "name": "bursts",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:74"
+        },
+        {
+          "name": "breath",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:80"
+        },
+        {
+          "name": "walk",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:86"
+        },
+        {
+          "name": "bursts again",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:90"
+        },
+        {
+          "name": "breath again",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:95"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:72"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:75"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:76"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:81"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:82"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:91"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:92"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:96"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:97"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:334",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:335",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:337",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:339",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:72",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:75",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:76",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:77",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:81",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:95",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:98"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "breath",
+            "time": 4600
+          },
+          "fromState": "bursts",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:77",
+          "targetState": "breath",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "walk",
+            "threshold": 0.667
+          },
+          "fromState": "bursts",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:78",
+          "targetState": "walk",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "bursts",
+            "time": 6400
+          },
+          "fromState": "breath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:83",
+          "targetState": "bursts",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "walk",
+            "threshold": 0.667
+          },
+          "fromState": "breath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:84",
+          "targetState": "walk",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "bursts again",
+            "time": 12000
+          },
+          "fromState": "walk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:88",
+          "targetState": "bursts again",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "breath again",
+            "time": 4600
+          },
+          "fromState": "bursts again",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:93",
+          "targetState": "breath again",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "bursts again",
+            "time": 6400
+          },
+          "fromState": "breath again",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:98",
+          "targetState": "bursts again",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:114"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 45,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:115"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CandylandKill",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:108"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:113"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.587
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:113"
+        }
+      ],
+      "objectId": "Rototo",
+      "phases": [
+        {
+          "name": "passive",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:109"
+        },
+        {
+          "name": "angry",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:112"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:106"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:114"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:115"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:108",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:110",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:115"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "angry",
+            "threshold": 0.667
+          },
+          "fromState": "passive",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:110",
+          "targetState": "angry",
+          "type": "HpLessTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 4,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:141"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "aimed": 0.48,
+            "chase": 0.06,
+            "lungeSpeed": 7.8,
+            "maxTicks": 3,
+            "perMinute": 11.6,
+            "tilesPerSecond": 3.57
+          },
+          "behavior": "CandyWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:142"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Small Creampuff",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:139"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:141"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:139",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:142"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": 6
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:321"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "aimed": 0.83,
+            "chase": 0.31,
+            "lungeSpeed": 6.8,
+            "maxTicks": 3,
+            "perMinute": 20.8,
+            "tilesPerSecond": 2.81
+          },
+          "behavior": "CandyWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:320"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Spilled Icecream",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:318"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:321"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:318",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:320",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:321"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 6,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:62"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CandylandKill",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:334"
+        },
+        {
+          "arguments": {
+            "targetState": "fight"
+          },
+          "behavior": "CandyArrival",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:337"
+        },
+        {
+          "arguments": {
+            "aimed": 0.05,
+            "chase": 0,
+            "lungeSpeed": 7.9,
+            "maxTicks": 3,
+            "perMinute": 12.4,
+            "tilesPerSecond": 2.84
+          },
+          "behavior": "CandyWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:60"
+        },
+        {
+          "arguments": {
+            "coolDown": 1410,
+            "count": 1,
+            "gap": 0,
+            "projectileId": 0,
+            "radius": 16,
+            "sigma": 59
+          },
+          "behavior": "CandyWobble",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:61"
+        },
+        {
+          "arguments": {
+            "cooldown": 2000,
+            "variance": 400
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:62"
+        },
+        {
+          "arguments": {
+            "child": "Big Creampuff",
+            "maxMs": 6000,
+            "minMs": 4800
+          },
+          "behavior": "CandyKeepOne",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:63"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Spoiled Creampuff",
+      "phases": [
+        {
+          "name": "arrive",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:335"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:339"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:58"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "CandyWobble",
+          "cycle": {
+            "coolDown": 1410,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:61"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:62"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:62"
+        },
+        {
+          "behavior": "CandyKeepOne",
+          "cycle": {
+            "maxMs": 6000,
+            "minMs": 4800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:63"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:334",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:335",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:337",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:339",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:58",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:60",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:63"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 67.5,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 15.4,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:170"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 67.5,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 15.4,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:177"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15.3,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:184"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CandylandKill",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:334"
+        },
+        {
+          "arguments": {
+            "targetState": "fight"
+          },
+          "behavior": "CandyArrival",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:337"
+        },
+        {
+          "arguments": {
+            "aimed": 0,
+            "chase": 0.04,
+            "lungeSpeed": 7,
+            "maxTicks": 3,
+            "perMinute": 0,
+            "tilesPerSecond": 1.76
+          },
+          "behavior": "CandyWalk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:164"
+        },
+        {
+          "arguments": {
+            "maxMs": 3600,
+            "minMs": 2400,
+            "targetState": "rest 3"
+          },
+          "behavior": "CandyRun",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:185"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Swoll Fairy",
+      "phases": [
+        {
+          "name": "arrive",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:335"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:339"
+        },
+        {
+          "name": "ready",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:166"
+        },
+        {
+          "name": "rings",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:169"
+        },
+        {
+          "name": "rest",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:173"
+        },
+        {
+          "name": "rings 2",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:176"
+        },
+        {
+          "name": "rest 2",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:180"
+        },
+        {
+          "name": "pairs",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:183"
+        },
+        {
+          "name": "rest 3",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:187"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:162"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 8000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:165"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:170"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:177"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:184"
+        },
+        {
+          "behavior": "CandyRun",
+          "cycle": {
+            "maxMs": 3600,
+            "minMs": 2400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:185"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:162",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:165",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:174",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:176",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:177",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:181",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:184",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:187",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:188",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:334",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:335",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:337",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:339"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "children": "Fairy",
+            "coolDown": 8000,
+            "initialSpawn": 0,
+            "maxChildren": 3,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:165"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "targetStates": [
+              "rings",
+              "pairs"
+            ],
+            "time": 5800
+          },
+          "fromState": "ready",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:167",
+          "targetState": null,
+          "type": "RandomTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest",
+            "time": 4000
+          },
+          "fromState": "rings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:171",
+          "targetState": "rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rings 2",
+            "time": 2000
+          },
+          "fromState": "rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:174",
+          "targetState": "rings 2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest 2",
+            "time": 4000
+          },
+          "fromState": "rings 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:178",
+          "targetState": "rest 2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "pairs",
+            "time": 2000
+          },
+          "fromState": "rest 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:181",
+          "targetState": "pairs",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rings",
+            "time": 2400
+          },
+          "fromState": "rest 3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:188",
+          "targetState": "rings",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 45,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 4,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:121"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 4,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:122"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 8,
+            "radius": 2,
+            "radiusVariance": 0.5,
+            "reverse": false,
+            "speed": 0.6,
+            "speedVariance": null,
+            "target": "Rototo"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:124"
+        },
+        {
+          "arguments": {
+            "coolDown": 3000,
+            "range": 6,
+            "speed": 1.2
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:125"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:126"
+        }
+      ],
+      "objectId": "Tiny Rototo",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:119"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:121"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:122"
+        },
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:125"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:126"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 6.5,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:275"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CandylandKill",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:267"
+        },
+        {
+          "arguments": {
+            "coolDown": 200,
+            "count": 1,
+            "gap": 0,
+            "projectileId": 0,
+            "radius": 14,
+            "sigma": 52
+          },
+          "behavior": "CandyWobble",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:270"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.373,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:269"
+        },
+        {
+          "arguments": {
+            "coolDown": 2000,
+            "range": 12,
+            "speed": 1.53
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:274"
+        }
+      ],
+      "objectId": "Unicorn",
+      "phases": [
+        {
+          "name": "wander",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:268"
+        },
+        {
+          "name": "charge",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:273"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:265"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "CandyWobble",
+          "cycle": {
+            "coolDown": 200,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:270"
+        },
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:274"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:275"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:265",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:267",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:268",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:269",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:270",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:271",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:273",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:274",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:275",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:276"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "charge",
+            "time": 3000
+          },
+          "fromState": "wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:271",
+          "targetState": "charge",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "wander",
+            "time": 1200
+          },
+          "fromState": "charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:276",
+          "targetState": "wander",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:287"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CandylandKill",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:282"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:284"
+        },
+        {
+          "arguments": {
+            "armorPierce": false,
+            "color": 16711680,
+            "coolDown": 3000,
+            "damage": 150,
+            "effect": "ConditionEffectIndex.Nothing",
+            "effectMs": 0,
+            "flightMs": 1600,
+            "radius": 4,
+            "range": 7.5,
+            "sight": 10
+          },
+          "behavior": "DeadwaterBlast",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:288"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.5
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:284"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:285"
+        }
+      ],
+      "objectId": "Wishing Troll",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:280"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1410,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:287"
+        },
+        {
+          "behavior": "DeadwaterBlast",
+          "cycle": {
+            "coolDown": 3000,
+            "effectMs": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:288"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:280",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:282",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:284",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:285",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:287",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:288"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:142",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:147",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:149",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:162",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:165",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:174",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:176",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:181",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:184",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:185",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:187",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:202",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:205",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:206",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:207",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:213",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:214",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:216",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:218",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:220",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:223",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:225",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:251",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:265",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:267",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:268",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:269",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:270",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:271",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:273",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:274",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:275",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:276",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:280",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:282",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:284",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:285",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:287",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:288",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:291",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:293",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:294",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:295",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:296",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:297",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:299",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:300",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:301",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:305",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:307",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:308",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:309",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:310",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:312",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:313",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:314",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:318",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:320",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:321",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:324",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:327",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:334",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:335",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:337",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:339",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:41",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:60",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:63",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:72",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:77",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:81",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:84",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:87",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:91",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:92",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:93",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:97",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Candyland.cs.txt:98"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "candyland"
 }

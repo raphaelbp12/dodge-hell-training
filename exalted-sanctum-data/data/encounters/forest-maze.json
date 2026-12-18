@@ -1,9 +1,54 @@
 {
   "behaviorFile": "behaviors/forest-maze.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "Mama Megamoth"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/ForestMazeMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [],
+  "primaryEnemies": [
+    "Armored Squirrel",
+    "Forest Goblin",
+    "Forest Goblin Mage",
+    "Mini Megamoth",
+    "Ultimate Squirrel"
+  ],
+  "projectiles": [
+    "Armored Squirrel#0",
+    "Forest Goblin Mage#0",
+    "Forest Goblin#0",
+    "Mama Megamoth#0",
+    "Mama Megamoth#1",
+    "Mama Megamoth#2",
+    "Mini Megamoth#0",
+    "Ultimate Squirrel#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/ForestMazeAttacks.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/ShootTurning.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/SnakePitAttacks.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.ForestMaze.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ForestMaze.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ForestMazeMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ForestMazePrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "forest-maze",
-  "worldClass": null
+  "worldClass": "ForestMaze",
+  "worldClasses": [
+    "ForestMaze",
+    "ForestMazeMapGenerator",
+    "ForestMazePrefabs"
+  ]
 }

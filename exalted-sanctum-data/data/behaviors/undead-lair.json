@@ -1,6 +1,4181 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:165"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:162"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "protectee": "Septavius the Ghost God",
+            "protectionRange": 6,
+            "reprotectRange": 3,
+            "speed": 0.72
+          },
+          "behavior": "Protect",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:161"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.72
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:162"
+        },
+        {
+          "arguments": {
+            "speed": 0.35,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:164"
+        }
+      ],
+      "objectId": "Ghost Mage of Septavius",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:158"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:165"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:158",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:161",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:162",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:165"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:177"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:174"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "protectee": "Septavius the Ghost God",
+            "protectionRange": 6,
+            "reprotectRange": 3,
+            "speed": 0.77
+          },
+          "behavior": "Protect",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:173"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.77
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:174"
+        },
+        {
+          "arguments": {
+            "speed": 0.46,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:176"
+        }
+      ],
+      "objectId": "Ghost Rogue of Septavius",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:170"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:177"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:174",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:176",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:177"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:189"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:186"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "protectee": "Septavius the Ghost God",
+            "protectionRange": 6,
+            "reprotectRange": 3,
+            "speed": 0.68
+          },
+          "behavior": "Protect",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:185"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.68
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:186"
+        },
+        {
+          "arguments": {
+            "speed": 0.26,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:188"
+        }
+      ],
+      "objectId": "Ghost Warrior of Septavius",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:182"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:189"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:182",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:186",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:188",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:189"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 10,
+            "randomEach": false,
+            "scatter": true,
+            "shootAngle": null,
+            "startAngle": 0,
+            "turn": 0,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:375"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.05,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:376"
+        }
+      ],
+      "objectId": "Lair Big Black Slime",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:373"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1400,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:375"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:373",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:375",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:376",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:377"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 2,
+            "obj": "Lair Medium Black Slime",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:377"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:354"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:356"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.34
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:356"
+        },
+        {
+          "arguments": {
+            "speed": 0.34,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:357"
+        }
+      ],
+      "objectId": "Lair Big Brown Slime",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:352"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:354"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:352",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:354",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:356",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:357",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:359"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 3,
+            "obj": "Lair Little Brown Slime",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:359"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Lair Blast Trap",
+      "phases": [
+        {
+          "name": "armed",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459"
+        },
+        {
+          "name": "lit",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460"
+        },
+        {
+          "name": "fire",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:532"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:532"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              4,
+              "lit"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              400,
+              "fire"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+          "targetState": null,
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0577",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:521"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:520"
+        }
+      ],
+      "objectId": "Lair Blue Spectre",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:518"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:521"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:518",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:520",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:521"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Lair Boomerang Trap",
+      "phases": [
+        {
+          "name": "armed",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459"
+        },
+        {
+          "name": "lit",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460"
+        },
+        {
+          "name": "fire",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:533"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:533"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              4,
+              "lit"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              400,
+              "fire"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+          "targetState": null,
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0577",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:441"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:438"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 1.13
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:438"
+        },
+        {
+          "arguments": {
+            "speed": 1.13,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:439"
+        }
+      ],
+      "objectId": "Lair Brown Bat",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:435"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:441"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:435",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:438",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:439",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:441"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Lair Burst Trap",
+      "phases": [
+        {
+          "name": "armed",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459"
+        },
+        {
+          "name": "lit",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460"
+        },
+        {
+          "name": "fire",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:534"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:534"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              4,
+              "lit"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              400,
+              "fire"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+          "targetState": null,
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0577",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1800,
+            "coolDownOffset": 0,
+            "count": 7,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 25
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:402"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 5000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:403"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:399"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 0.77
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:399"
+        },
+        {
+          "arguments": {
+            "speed": 0.37,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:400"
+        }
+      ],
+      "objectId": "Lair Construct Giant",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:396"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:402"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 5000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:403"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:396",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:399",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:400",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:402",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:403"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 35
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:421"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:422"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:418"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 0.77
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:418"
+        },
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:419"
+        }
+      ],
+      "objectId": "Lair Construct Titan",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:415"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:421"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:422"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:415",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:418",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:419",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:421",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:422"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:198"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:196"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 7,
+            "skip": 0,
+            "speed": 0.41
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:196"
+        },
+        {
+          "arguments": {
+            "speed": 0.25,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:197"
+        }
+      ],
+      "objectId": "Lair Ghost Archer",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:194"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:198"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:194",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:196",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:197",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:198"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:452"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:449"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 1.13
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:449"
+        },
+        {
+          "arguments": {
+            "speed": 1.13,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:450"
+        }
+      ],
+      "objectId": "Lair Ghost Bat",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:446"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:452"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:446",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:449",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:450",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:452"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:205"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Lair Ghost Knight",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:203"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:205"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:205"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:214"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:212"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 0.41
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:212"
+        },
+        {
+          "arguments": {
+            "speed": 0.25,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:213"
+        }
+      ],
+      "objectId": "Lair Ghost Mage",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:210"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:214"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:210",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:212",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:214"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:221"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Lair Ghost Paladin",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:219"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:221"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:219",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:221"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:230"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:228"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.59
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:228"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:229"
+        }
+      ],
+      "objectId": "Lair Ghost Rogue",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:226"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:230"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:226",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:228",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:229",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:230"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:239"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:237"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.45
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:237"
+        },
+        {
+          "arguments": {
+            "speed": 0.25,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:238"
+        }
+      ],
+      "objectId": "Lair Ghost Warrior",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:235"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:239"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:235",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:237",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:238",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:239"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:513"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:512"
+        }
+      ],
+      "objectId": "Lair Grey Spectre",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:510"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:513"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:510",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:512",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:513"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 10,
+            "randomEach": false,
+            "scatter": true,
+            "shootAngle": null,
+            "startAngle": 0,
+            "turn": 0,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:389"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.05,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:390"
+        }
+      ],
+      "objectId": "Lair Little Black Slime",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:387"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1800,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:389"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:387",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:389",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:390"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:364"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:366"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.36
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:366"
+        },
+        {
+          "arguments": {
+            "speed": 0.36,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:367"
+        }
+      ],
+      "objectId": "Lair Little Brown Slime",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:362"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:364"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:362",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:364",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:366",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:367"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 10,
+            "randomEach": false,
+            "scatter": true,
+            "shootAngle": null,
+            "startAngle": 0,
+            "turn": 0,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:382"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.12,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:383"
+        }
+      ],
+      "objectId": "Lair Medium Black Slime",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:380"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1600,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:382"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:380",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:382",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:383",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:384"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 2,
+            "obj": "Lair Little Black Slime",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:384"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "radius": 10
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:311"
+        },
+        {
+          "arguments": {
+            "arg0": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:311"
+        },
+        {
+          "arguments": {
+            "arg0": 1
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:311"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "arg0": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:311"
+        },
+        {
+          "arguments": {
+            "arg0": 1
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:311"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:313"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12.2,
+            "duration": 0,
+            "land": false,
+            "range": 2.6,
+            "skip": 0.49,
+            "speed": 0.77
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:313"
+        },
+        {
+          "arguments": {
+            "speed": 0.37,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:314"
+        }
+      ],
+      "objectId": "Lair Mummy",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:309"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 1000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:311"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:309",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:311",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:313",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:314"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:322"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:324"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12.25,
+            "duration": 0,
+            "land": false,
+            "range": 1.25,
+            "skip": 0.4,
+            "speed": 0.461
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:324"
+        },
+        {
+          "arguments": {
+            "speed": 0.45,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:325"
+        }
+      ],
+      "objectId": "Lair Mummy King",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:320"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:322"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:320",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:322",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:324",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:325"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:333"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:335"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.77
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:335"
+        },
+        {
+          "arguments": {
+            "speed": 0.37,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:336"
+        }
+      ],
+      "objectId": "Lair Mummy Pharaoh",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 4,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:331"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:333"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:331",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:333",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:335",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:336"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 4,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:462"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 1.04
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:462"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:463"
+        }
+      ],
+      "objectId": "Lair Reaper",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:458"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:458",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:462",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:463"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Lair Silence Trap",
+      "phases": [
+        {
+          "name": "armed",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459"
+        },
+        {
+          "name": "lit",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460"
+        },
+        {
+          "name": "fire",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:535"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:535"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              4,
+              "lit"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              400,
+              "fire"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+          "targetState": null,
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0577",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:247"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:249"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.86
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:249"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:250"
+        }
+      ],
+      "objectId": "Lair Skeleton",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:245"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:247"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:245",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:247",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:249",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:250"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:258"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:260"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 0.95
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:260"
+        },
+        {
+          "arguments": {
+            "speed": 0.37,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:261"
+        }
+      ],
+      "objectId": "Lair Skeleton King",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 4,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:256"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:258"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:258",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:261"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:278"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:280"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 0.95
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:280"
+        },
+        {
+          "arguments": {
+            "speed": 0.37,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:281"
+        }
+      ],
+      "objectId": "Lair Skeleton Mage",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:276"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:278"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:276",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:278",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:280",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:281"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:289"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:291"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.86
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:291"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:292"
+        }
+      ],
+      "objectId": "Lair Skeleton Swordsman",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:287"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:289"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:287",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:289",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:291",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:292"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": 25
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:300"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:302"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.77
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:302"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:303"
+        }
+      ],
+      "objectId": "Lair Skeleton Veteran",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:298"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:300"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:298",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:300",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:302",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:303"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Lair Spectral Skeleton",
+      "phases": [
+        {
+          "name": "asleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:539"
+        },
+        {
+          "name": "wake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:544"
+        },
+        {
+          "name": "wake 2",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:549"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:554"
+        },
+        {
+          "name": "half",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:565"
+        },
+        {
+          "name": "faster",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:570"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:537"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:546"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:551"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:567"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:537",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:539",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:542",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:544",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:546",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:547",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:549",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:551",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:552",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:554",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:565",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:567",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:568",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:570"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 9,
+            "inGrace": false,
+            "targetState": "wake"
+          },
+          "fromState": "asleep",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:542",
+          "targetState": "wake",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "wake 2",
+            "time": 1000
+          },
+          "fromState": "wake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:547",
+          "targetState": "wake 2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "first",
+            "time": 1000
+          },
+          "fromState": "wake 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:552",
+          "targetState": "first",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "again",
+            "time": 2000
+          },
+          "fromState": "half",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:568",
+          "targetState": "again",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0576",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:107"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:478"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:479"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:481"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.37
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:481"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:482"
+        }
+      ],
+      "objectId": "Lair Vampire",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:476"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:478"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:479"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:476",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:478",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:479",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:481",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:482"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:490"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:491"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:493"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.72
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:493"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:494"
+        }
+      ],
+      "objectId": "Lair Vampire King",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 4,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:488"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:490"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:491"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:488",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:490",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:491",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:493",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:494"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:529"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:528"
+        }
+      ],
+      "objectId": "Lair White Spectre",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:526"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:529"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:526",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:528",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:529"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4830,
+            "coolDownOffset": 2000,
+            "count": 12,
+            "defaultAngle": null,
+            "fixedAngle": 450,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 25,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:79"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4830,
+            "coolDownOffset": 3610,
+            "count": 12,
+            "defaultAngle": null,
+            "fixedAngle": 465,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 25,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:80"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4830,
+            "coolDownOffset": 5220,
+            "count": 12,
+            "defaultAngle": null,
+            "fixedAngle": 480,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 25,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:81"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3620,
+            "coolDownOffset": 1,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 360.0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 6,
+            "radius": 25,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:105"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3620,
+            "coolDownOffset": 1811,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 382.5,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 6,
+            "radius": 25,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:106"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 45,
+            "coolDown": 1000,
+            "coolDownOffset": 400,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 7,
+            "radius": 25,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:107"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 45,
+            "coolDown": 1000,
+            "coolDownOffset": 2400,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 7,
+            "radius": 25,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:113"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1610,
+            "coolDownOffset": 1,
+            "count": 12,
+            "defaultAngle": null,
+            "fixedAngle": 435,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 25,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:130"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 45,
+            "coolDown": 1000,
+            "coolDownOffset": 1000,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 7,
+            "radius": 25,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:131"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:41"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:42"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:43"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:44"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:119"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:120"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:121"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:83"
+        },
+        {
+          "arguments": {
+            "speed": 0.05,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:132"
+        }
+      ],
+      "objectId": "Septavius the Ghost God",
+      "phases": [
+        {
+          "name": "waiting",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:30"
+        },
+        {
+          "name": "look",
+          "parentState": "waiting",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:32"
+        },
+        {
+          "name": "place",
+          "parentState": "waiting",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:36"
+        },
+        {
+          "name": "room set",
+          "parentState": "waiting",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:47"
+        },
+        {
+          "name": "spiral",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:51"
+        },
+        {
+          "name": "phase 1",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:56"
+        },
+        {
+          "name": "1A",
+          "parentState": "phase 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:58"
+        },
+        {
+          "name": "1B",
+          "parentState": "phase 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:70"
+        },
+        {
+          "name": "phase 2",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:78"
+        },
+        {
+          "name": "rise 2",
+          "parentState": "phase 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:84"
+        },
+        {
+          "name": "2 shield",
+          "parentState": "phase 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:89"
+        },
+        {
+          "name": "2 open",
+          "parentState": "phase 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:93"
+        },
+        {
+          "name": "phase 3",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:97"
+        },
+        {
+          "name": "3B",
+          "parentState": "phase 3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:100"
+        },
+        {
+          "name": "3A",
+          "parentState": "phase 3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:104"
+        },
+        {
+          "name": "phase 4",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:111"
+        },
+        {
+          "name": "rise 4",
+          "parentState": "phase 4",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:114"
+        },
+        {
+          "name": "summon",
+          "parentState": "phase 4",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:118"
+        },
+        {
+          "name": "guarded",
+          "parentState": "phase 4",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:124"
+        },
+        {
+          "name": "5",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:129"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:27"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:37"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:38"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:39"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:40"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4830,
+            "coolDownOffset": 2000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:79"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4830,
+            "coolDownOffset": 3610,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:80"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4830,
+            "coolDownOffset": 5220,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:81"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:85"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3620,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:105"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3620,
+            "coolDownOffset": 1811,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:106"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 45,
+            "coolDown": 1000,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:107"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 45,
+            "coolDown": 1000,
+            "coolDownOffset": 2400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:113"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:115"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1610,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:130"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 45,
+            "coolDown": 1000,
+            "coolDownOffset": 1000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:131"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:100",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:105",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:108",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:111",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:115",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:118",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:120",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:129",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:27",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:29",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:32",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:36",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:37",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:38",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:41",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:44",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:45",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:47",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:48",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:56",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:57",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:58",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:81",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:94",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:98",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:99"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:29"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 135,
+            "child": "Lair Ghost Knight",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2.83
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:37"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 315,
+            "child": "Lair Ghost Knight",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2.83
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:38"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 45,
+            "child": "Lair Ghost Paladin",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2.83
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:39"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 225,
+            "child": "Lair Ghost Paladin",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 2.83
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:40"
+        },
+        {
+          "arguments": {
+            "children": "Lair Ghost Archer",
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:41"
+        },
+        {
+          "arguments": {
+            "children": "Lair Ghost Mage",
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "children": "Lair Ghost Rogue",
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:43"
+        },
+        {
+          "arguments": {
+            "children": "Lair Ghost Warrior",
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:44"
+        },
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 3,
+            "speed": 0.23
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:82"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 0.5
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:99"
+        },
+        {
+          "arguments": {
+            "children": "Ghost Warrior of Septavius",
+            "initialSpawn": 1,
+            "maxChildren": 3,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:119"
+        },
+        {
+          "arguments": {
+            "children": "Ghost Mage of Septavius",
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:120"
+        },
+        {
+          "arguments": {
+            "children": "Ghost Rogue of Septavius",
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:121"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 14,
+            "target": "Lair Ghost Knight",
+            "targetState": "room set"
+          },
+          "fromState": "look",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:33",
+          "targetState": "room set",
+          "type": "EntityExistsTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "place",
+            "time": 600
+          },
+          "fromState": "look",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:34",
+          "targetState": "place",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "room set",
+            "time": 200
+          },
+          "fromState": "place",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:45",
+          "targetState": "room set",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "dist": 10,
+            "inGrace": false,
+            "targetState": "spiral"
+          },
+          "fromState": "room set",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:48",
+          "targetState": "spiral",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "rise 2",
+            "threshold": 0.7
+          },
+          "fromState": "phase 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:57",
+          "targetState": "rise 2",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "2 shield",
+            "time": 2000
+          },
+          "fromState": "rise 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:87",
+          "targetState": "2 shield",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "2 open",
+            "time": 2000
+          },
+          "fromState": "2 shield",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:91",
+          "targetState": "2 open",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "3B",
+            "threshold": 0.5
+          },
+          "fromState": "2 open",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:94",
+          "targetState": "3B",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "rise 4",
+            "threshold": 0.33
+          },
+          "fromState": "phase 3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:98",
+          "targetState": "rise 4",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "3B",
+            "time": 8880
+          },
+          "fromState": "3A",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:108",
+          "targetState": "3B",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "summon",
+            "time": 2000
+          },
+          "fromState": "rise 4",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:116",
+          "targetState": "summon",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "guarded",
+            "time": 400
+          },
+          "fromState": "summon",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:122",
+          "targetState": "guarded",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "childrens": [
+              "Ghost Warrior of Septavius",
+              "Ghost Mage of Septavius",
+              "Ghost Rogue of Septavius"
+            ],
+            "dist": 30,
+            "targetState": "5"
+          },
+          "fromState": "guarded",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:125",
+          "targetState": "5",
+          "type": "EntitiesNotExistsTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0576",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:107"
+        }
+      ]
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:100",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:105",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:158",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:161",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:162",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:165",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:174",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:176",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:182",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:185",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:194",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:196",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:205",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:210",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:212",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:213",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:214",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:219",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:226",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:229",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:230",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:235",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:237",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:238",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:239",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:245",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:247",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:249",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:250",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:256",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:258",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:260",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:261",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:27",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:276",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:278",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:280",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:281",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:287",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:289",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:29",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:291",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:292",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:298",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:30",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:300",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:302",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:303",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:309",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:311",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:313",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:314",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:32",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:320",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:322",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:324",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:325",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:33",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:331",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:333",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:335",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:336",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:34",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:352",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:354",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:356",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:357",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:359",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:36",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:362",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:364",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:366",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:367",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:37",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:373",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:375",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:376",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:377",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:380",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:382",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:383",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:384",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:387",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:389",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:390",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:396",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:399",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:400",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:402",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:403",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:41",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:415",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:418",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:419",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:421",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:422",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:435",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:438",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:439",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:44",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:441",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:446",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:449",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:450",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:452",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:456",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:458",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:459",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:460",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:461",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:462",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:463",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:476",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:478",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:479",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:48",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:481",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:482",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:488",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:490",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:491",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:493",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:494",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:510",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:512",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:513",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:518",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:520",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:521",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:526",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:528",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:529",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:532",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:533",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:534",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:535",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:537",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:539",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:542",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:544",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:546",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:547",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:549",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:551",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:552",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:554",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:565",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:567",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:568",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:570",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:81",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:84",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:85",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:87",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:89",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:91",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:93",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:94",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:97",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:98",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.UndeadLair.cs.txt:99"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "undead-lair"
 }

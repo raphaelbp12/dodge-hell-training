@@ -1,6 +1,3061 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 202,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6.3,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:201"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:198"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.77
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:198"
+        },
+        {
+          "arguments": {
+            "speed": 0.77,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:199"
+        }
+      ],
+      "objectId": "Brown Python",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:195"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 202,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:201"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:201"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:211"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 2500,
+            "range": 8,
+            "speed": 2.3
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:208"
+        },
+        {
+          "arguments": {
+            "speed": 0.37,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:209"
+        }
+      ],
+      "objectId": "Fire Python",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:205"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 2500
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:208"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:211"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:205",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:208",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:209",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:211"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 1017,
+            "directions": 8,
+            "projectile": 0,
+            "sight": 20
+          },
+          "behavior": "ShootRandomDirection",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:221"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 410,
+            "damage": 65,
+            "radius": 2,
+            "sight": 20
+          },
+          "behavior": "PulseAoe",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:222"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": true,
+            "angle": "double.NaN",
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "damage": 65,
+            "flightMs": 2000,
+            "radius": 3,
+            "range": 8,
+            "spread": 0
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:223"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.05,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:219"
+        }
+      ],
+      "objectId": "Greater Pit Snake",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:215"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootRandomDirection",
+          "cycle": {
+            "coolDown": 1017
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:221"
+        },
+        {
+          "behavior": "PulseAoe",
+          "cycle": {
+            "coolDown": 410
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:222"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "flightMs": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:223"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:215",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:218",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:219",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:222",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:223"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 3,
+            "speed": 0.3
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:218"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "radius": 10
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:235"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 1,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": -12
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 2,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": 12
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 410,
+            "damage": 55,
+            "radius": 2,
+            "sight": 20
+          },
+          "behavior": "PulseAoe",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:233"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": "double.NaN",
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "damage": 55,
+            "flightMs": 1600,
+            "radius": 3,
+            "range": 20,
+            "spread": 4.5
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:234"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 1,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": -12
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 2,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": 12
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.05,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:231"
+        }
+      ],
+      "objectId": "Greater Pit Viper",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:227"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "PulseAoe",
+          "cycle": {
+            "coolDown": 410
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:233"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:234"
+        },
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 1200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:235"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:227",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:230",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:231",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:233",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:234",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:235"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 3,
+            "speed": 0.3
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:230"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1019,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:170"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.59,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:168"
+        }
+      ],
+      "objectId": "Pit Snake",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:163"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1019,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:170"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:163",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:168",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:170"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 6,
+            "speed": 0.59
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:167"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1217,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:180"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.27,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:178"
+        }
+      ],
+      "objectId": "Pit Viper",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:173"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1217,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:180"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:177",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:180"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 6,
+            "speed": 0.27
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:177"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "children": [
+              "Pit Snake",
+              "Pit Viper"
+            ],
+            "coolDown": 6100,
+            "densityRadius": 6,
+            "max": 4,
+            "playerRange": 12
+          },
+          "behavior": "SnakeGrate",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:343"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "SP Snake Grate",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:341"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "SnakeGrate",
+          "cycle": {
+            "coolDown": 6100
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:343"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:341",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:343"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "child": "Snakepit Guard",
+            "dx": 0,
+            "dy": 10
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:252"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Snakepit Button",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:241"
+        },
+        {
+          "name": "pressed",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:244"
+        },
+        {
+          "name": "guard",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:251"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:239"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:239",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:241",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:242",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:244",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:249",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:251",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:252"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "child": "Snakepit Guard",
+            "dx": 0,
+            "dy": 10
+          },
+          "behavior": "SpawnAt",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:252"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 0.8,
+            "inGrace": false,
+            "targetState": "pressed"
+          },
+          "fromState": "idle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:242",
+          "targetState": "pressed",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "guard",
+            "time": 400
+          },
+          "fromState": "pressed",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:249",
+          "targetState": "guard",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2645,
+            "coolDownOffset": 1,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 0,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:260"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2645,
+            "coolDownOffset": 645,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 0,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:264"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Snakepit Dart Thrower",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:258"
+        },
+        {
+          "name": "fire",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:259"
+        },
+        {
+          "name": "watch",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:263"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:256"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2645,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:260"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2645,
+            "coolDownOffset": 645,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:264"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:258",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:259",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:261",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:263",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:264",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:265"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "watch",
+            "time": 2000
+          },
+          "fromState": "fire",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:261",
+          "targetState": "watch",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "dist": 30,
+            "sameOne": false,
+            "target": "Snakepit Guard",
+            "targetState": "idle"
+          },
+          "fromState": "watch",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:265",
+          "targetState": "idle",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4182,
+            "coolDownOffset": 1,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 0,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:276"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 4182,
+            "coolDownOffset": 2182,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 0,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:280"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Snakepit Dart Thrower 2",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:271"
+        },
+        {
+          "name": "fire",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:274"
+        },
+        {
+          "name": "watch",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:279"
+        },
+        {
+          "name": "done",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:283"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:269"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4182,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:276"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 4182,
+            "coolDownOffset": 2182,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:280"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:269",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:271",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:274",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:276",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:277",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:279",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:280",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:281",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:283"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "watch",
+            "time": 2000
+          },
+          "fromState": "fire",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:277",
+          "targetState": "watch",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "dist": 30,
+            "sameOne": false,
+            "target": "Snakepit Guard",
+            "targetState": "done"
+          },
+          "fromState": "watch",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:281",
+          "targetState": "done",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 1220,
+            "coolDownOffset": 850,
+            "radius": 12
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:294"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 3,
+            "arg2": 33,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "coolDown": 3660,
+            "coolDownOffset": 850,
+            "radius": 12
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:295"
+        },
+        {
+          "arguments": {
+            "arg0": 1,
+            "arg1": 6,
+            "arg2": 60,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "coolDown": 3660,
+            "coolDownOffset": 2070,
+            "radius": 12
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:296"
+        },
+        {
+          "arguments": {
+            "arg0": 2,
+            "arg1": 3,
+            "arg2": 120,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "radius": 12
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:308"
+        },
+        {
+          "arguments": {
+            "arg0": 2,
+            "arg1": 4,
+            "arg2": 90,
+            "arg3": 45
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 200,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 0,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:311"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 200,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 0,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:312"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 600,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 0,
+            "shootAngle": 8
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:313"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 200,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 0,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:319"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 200,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 0,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:320"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 600,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": 90,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 0,
+            "shootAngle": 8
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:321"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:292"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 3,
+            "arg2": 33,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 1,
+            "arg1": 6,
+            "arg2": 60,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 2,
+            "arg1": 3,
+            "arg2": 120,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": true,
+            "angle": 0,
+            "coolDown": 1620,
+            "coolDownOffset": 850,
+            "damage": 70,
+            "flightMs": 1600,
+            "radius": 2,
+            "range": 12,
+            "spread": 3
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:297"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": true,
+            "angle": 180,
+            "coolDown": 1620,
+            "coolDownOffset": 850,
+            "damage": 70,
+            "flightMs": 1600,
+            "radius": 2,
+            "range": 12,
+            "spread": 3
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:298"
+        },
+        {
+          "arguments": {
+            "arg0": 2,
+            "arg1": 4,
+            "arg2": 90,
+            "arg3": 45
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 270,
+            "coolDown": 600,
+            "coolDownOffset": 400,
+            "damage": 70,
+            "flightMs": 1000,
+            "radius": 2,
+            "range": 30,
+            "spread": 1
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:314"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 90,
+            "coolDown": 600,
+            "coolDownOffset": 400,
+            "damage": 70,
+            "flightMs": 1000,
+            "radius": 2,
+            "range": 30,
+            "spread": 1
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:322"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.32
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:292"
+        },
+        {
+          "arguments": {
+            "X": 0,
+            "Y": -7,
+            "instant": false,
+            "isMapPosition": false,
+            "once": false,
+            "speed": 0.77
+          },
+          "behavior": "MoveTo",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:310"
+        },
+        {
+          "arguments": {
+            "X": 0,
+            "Y": 7,
+            "instant": false,
+            "isMapPosition": false,
+            "once": false,
+            "speed": 0.77
+          },
+          "behavior": "MoveTo",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:318"
+        }
+      ],
+      "objectId": "Snakepit Guard",
+      "phases": [
+        {
+          "name": "phase 1",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:289"
+        },
+        {
+          "name": "turn",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:301"
+        },
+        {
+          "name": "phase 2",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:307"
+        },
+        {
+          "name": "up",
+          "parentState": "phase 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:309"
+        },
+        {
+          "name": "down",
+          "parentState": "phase 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:317"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:286"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 1220,
+            "coolDownOffset": 850
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:294"
+        },
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 3660,
+            "coolDownOffset": 850
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:295"
+        },
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 3660,
+            "coolDownOffset": 2070
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:296"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 1620,
+            "coolDownOffset": 850,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:297"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 1620,
+            "coolDownOffset": 850,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:298"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.4
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:303"
+        },
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 2000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:308"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:311"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:312"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:313"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 600,
+            "coolDownOffset": 400,
+            "flightMs": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:314"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:319"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:320"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:321"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 600,
+            "coolDownOffset": 400,
+            "flightMs": 1000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:322"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:286",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:289",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:291",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:292",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:294",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:295",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:296",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:297",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:298",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:299",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:301",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:303",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:304",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:305",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:307",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:308",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:309",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:310",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:311",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:312",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:313",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:314",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:315",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:317",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:318",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:319",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:320",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:321",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:322",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:323"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 4,
+            "speed": 0.32
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:291"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 0.77
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:304"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "turn",
+            "threshold": 0.5
+          },
+          "fromState": "phase 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:299",
+          "targetState": "turn",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "phase 2",
+            "time": 1200
+          },
+          "fromState": "turn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:305",
+          "targetState": "phase 2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "down",
+            "time": 1400
+          },
+          "fromState": "up",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:315",
+          "targetState": "down",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "up",
+            "time": 1400
+          },
+          "fromState": "down",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:323",
+          "targetState": "up",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 203,
+            "directions": 36,
+            "projectile": 0,
+            "sight": 20
+          },
+          "behavior": "ShootRandomDirection",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:139"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 30,
+            "radius": 7.9,
+            "radiusVariance": 0.3,
+            "reverse": true,
+            "speed": 1.85,
+            "speedVariance": 0,
+            "target": "Stheno the Snake Queen"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:138"
+        }
+      ],
+      "objectId": "Stheno Pet",
+      "phases": [
+        {
+          "name": "circle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:137"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:141"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:134"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootRandomDirection",
+          "cycle": {
+            "coolDown": 203
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:139"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:139",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:141"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 30,
+            "sameOne": false,
+            "target": "Stheno the Snake Queen",
+            "targetState": "gone"
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:136",
+          "targetState": "gone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:151"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 4.8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:156"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 100000,
+            "range": 20,
+            "speed": 1.2
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:150"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:155"
+        }
+      ],
+      "objectId": "Stheno Swarm",
+      "phases": [
+        {
+          "name": "rush",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:149"
+        },
+        {
+          "name": "roam",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:154"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:158"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:146"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 100000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:150"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:151"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:156"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:149",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:154",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:155",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:156",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:158"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 30,
+            "sameOne": false,
+            "target": "Stheno the Snake Queen",
+            "targetState": "gone"
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:148",
+          "targetState": "gone",
+          "type": "EntityNotExistsTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "roam",
+            "time": 2000
+          },
+          "fromState": "rush",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:152",
+          "targetState": "roam",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 615,
+            "coolDownOffset": 0,
+            "radius": 15
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:56"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 2,
+            "arg2": 80,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 4,
+            "arg2": 90,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 6,
+            "lanes": null,
+            "projectileIndex": 1,
+            "radius": 15,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 60,
+            "startAngle": 0,
+            "turn": 12,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:96"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 2,
+            "arg2": 80,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 4,
+            "arg2": 90,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": true,
+            "angle": "double.NaN",
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 0
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:57"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 4
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:67"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 90,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 4
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:68"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 180,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 4
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:69"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 270,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 4
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:70"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 45,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 8
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:71"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 135,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 8
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:72"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 225,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 8
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:73"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 315,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 8
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:74"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 45,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 5.7
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:78"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 135,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 5.7
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:79"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 225,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 5.7
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:80"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 315,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 5.7
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:81"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 0,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 8
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:82"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 90,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 8
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:83"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 180,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 8
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:84"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": false,
+            "angle": 270,
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 8
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:85"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "aimed": true,
+            "angle": "double.NaN",
+            "coolDown": 1500,
+            "coolDownOffset": 0,
+            "damage": 100,
+            "flightMs": 1600,
+            "radius": 2.7,
+            "range": 15,
+            "spread": 0
+          },
+          "behavior": "Lob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:97"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.35,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:49"
+        }
+      ],
+      "objectId": "Stheno the Snake Queen",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:41"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:45"
+        },
+        {
+          "name": "wake",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:51"
+        },
+        {
+          "name": "phase 1",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:55"
+        },
+        {
+          "name": "rest 1",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:60"
+        },
+        {
+          "name": "phase 2",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:65"
+        },
+        {
+          "name": "diamond",
+          "parentState": "phase 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:66"
+        },
+        {
+          "name": "square",
+          "parentState": "phase 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:77"
+        },
+        {
+          "name": "rest 2",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:90"
+        },
+        {
+          "name": "phase 3",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:95"
+        },
+        {
+          "name": "rest 3",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:100"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:38"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KeepChildren",
+          "cycle": {
+            "coolDown": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:46"
+        },
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 615,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:56"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 1010,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:57"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 700,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:62"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:67"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:68"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:69"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:70"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:71"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:72"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:73"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:74"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:78"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:79"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:80"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:81"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:82"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:83"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:84"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 100000,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:85"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 700,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:92"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:96"
+        },
+        {
+          "behavior": "Lob",
+          "cycle": {
+            "coolDown": 1500,
+            "coolDownOffset": 0,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:97"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 700,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:102"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:100",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:38",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:41",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:45",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:48",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:49",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:56",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:57",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:58",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:60",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:63",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:66",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:67",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:71",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:72",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:73",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:75",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:77",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:81",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:95",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:98"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:40"
+        },
+        {
+          "arguments": {
+            "child": "Stheno Pet",
+            "coolDown": 1600,
+            "max": 3,
+            "radius": 20
+          },
+          "behavior": "KeepChildren",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:46"
+        },
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 1,
+            "speed": 0.35
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:48"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Stheno Swarm",
+            "coolDown": 700,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": true,
+            "range": 3
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:62"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Stheno Swarm",
+            "coolDown": 700,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": true,
+            "range": 3
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:92"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Stheno Swarm",
+            "coolDown": 700,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": true,
+            "range": 3
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:102"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 13,
+            "inGrace": false,
+            "targetState": "wake"
+          },
+          "fromState": "idle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:43",
+          "targetState": "wake",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "phase 1",
+            "time": 3050
+          },
+          "fromState": "wake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:53",
+          "targetState": "phase 1",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest 1",
+            "time": 10000
+          },
+          "fromState": "phase 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:58",
+          "targetState": "rest 1",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "phase 2",
+            "time": 2100
+          },
+          "fromState": "rest 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:63",
+          "targetState": "phase 2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "square",
+            "time": 1400
+          },
+          "fromState": "diamond",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:75",
+          "targetState": "square",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "diamond",
+            "time": 1400
+          },
+          "fromState": "square",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:86",
+          "targetState": "diamond",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest 2",
+            "time": 9800
+          },
+          "fromState": "phase 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:88",
+          "targetState": "rest 2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "phase 3",
+            "time": 2100
+          },
+          "fromState": "rest 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:93",
+          "targetState": "phase 3",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest 3",
+            "time": 10000
+          },
+          "fromState": "phase 3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:98",
+          "targetState": "rest 3",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "phase 1",
+            "time": 2100
+          },
+          "fromState": "rest 3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:103",
+          "targetState": "phase 1",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 606,
+            "coolDownOffset": 0,
+            "radius": 12
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:189"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": -35
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "coolDown": 606,
+            "coolDownOffset": 202,
+            "radius": 12
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:190"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "coolDown": 606,
+            "coolDownOffset": 404,
+            "radius": 12
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:191"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": 35
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:186"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": -35
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": 35
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.32
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:186"
+        },
+        {
+          "arguments": {
+            "speed": 0.32,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:187"
+        }
+      ],
+      "objectId": "Yellow Python",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:183"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 606,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:189"
+        },
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 606,
+            "coolDownOffset": 202
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:190"
+        },
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 606,
+            "coolDownOffset": 404
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:191"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:186",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:187",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:190",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:191"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:100",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:149",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:154",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:155",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:156",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:158",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:163",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:187",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:190",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:191",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:205",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:208",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:209",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:215",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:218",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:219",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:222",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:223",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:227",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:230",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:231",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:233",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:234",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:235",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:239",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:241",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:242",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:244",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:249",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:251",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:252",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:256",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:258",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:259",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:260",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:261",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:263",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:264",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:265",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:269",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:271",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:274",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:276",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:277",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:279",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:280",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:281",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:283",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:286",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:289",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:291",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:292",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:294",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:295",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:296",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:297",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:298",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:299",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:301",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:303",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:304",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:305",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:307",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:308",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:309",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:310",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:311",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:312",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:313",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:314",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:315",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:317",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:318",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:319",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:320",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:321",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:322",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:323",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:341",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:343",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:41",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:48",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:60",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:63",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:65",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:66",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:67",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:72",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:73",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:77",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:81",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:84",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:85",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:92",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:93",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:97",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SnakePit.cs.txt:98"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "snake-pit"
 }

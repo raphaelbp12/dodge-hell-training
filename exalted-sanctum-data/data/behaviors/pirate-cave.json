@@ -1,6 +1,2212 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 4,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:223"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:220"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 9,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0.15,
+            "speed": 0.95
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:220"
+        },
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:221"
+        }
+      ],
+      "objectId": "Cave Pirate Brawler",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:217"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:223"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:217",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:220",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:223"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": true,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:253"
+        }
+      ],
+      "objectId": "Cave Pirate Cabin Boy",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:251"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:251",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:253"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": true,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:259"
+        }
+      ],
+      "objectId": "Cave Pirate Hunchback",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:257"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:257",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:259"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": true,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:265"
+        }
+      ],
+      "objectId": "Cave Pirate Macaw",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:263"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:263",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:265"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": true,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:271"
+        }
+      ],
+      "objectId": "Cave Pirate Moll",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:269"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:269",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:271"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": true,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:277"
+        }
+      ],
+      "objectId": "Cave Pirate Monkey",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:275"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:275",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:277"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": true,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:283"
+        }
+      ],
+      "objectId": "Cave Pirate Parrot",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:281"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:281",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:283"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 4,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:234"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:231"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 9,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0.27,
+            "speed": 0.6
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:231"
+        },
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:232"
+        }
+      ],
+      "objectId": "Cave Pirate Sailor",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:228"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:234"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:228",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:231",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:234"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5.2,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:246"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:243"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 3.5,
+            "radius": 2.5,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.72,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:242"
+        },
+        {
+          "arguments": {
+            "acquireRange": 9,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.72
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:243"
+        },
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:244"
+        }
+      ],
+      "objectId": "Cave Pirate Veteran",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:239"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:246"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:239",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:242",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:243",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:244",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:246"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 1,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 14,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:33"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 1,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 14,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:44"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 600,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 14,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:45"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 1800,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 14,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:52"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 2400,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 14,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:53"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 3000,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 14,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:54"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 4000,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 14,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:55"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 1,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 14,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:75"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 1,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 14,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:76"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 1600,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 14,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:85"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 1600,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 14,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:86"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 2400,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 14,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:87"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 2400,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 14,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:88"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 3200,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 14,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:89"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 3200,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 14,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:90"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 1,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 14,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:94"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 1,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 14,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:95"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.01,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:20"
+        },
+        {
+          "arguments": {
+            "distance": 7,
+            "speed": 0.5
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:31"
+        },
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "radius": 5,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.5,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:39"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:40"
+        },
+        {
+          "arguments": {
+            "acquireRange": 40,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.77,
+            "speedVariance": null,
+            "target": "PC Large Boss Sail"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:62"
+        },
+        {
+          "arguments": {
+            "acquireRange": 40,
+            "radius": 3.5,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.3,
+            "speedVariance": null,
+            "target": "PC Large Boss Sail"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:70"
+        },
+        {
+          "arguments": {
+            "acquireRange": 40,
+            "radius": 3.5,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.3,
+            "speedVariance": null,
+            "target": "PC Large Boss Sail"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:74"
+        },
+        {
+          "arguments": {
+            "acquireRange": 40,
+            "radius": 3.5,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.3,
+            "speedVariance": null,
+            "target": "PC Large Boss Sail"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:81"
+        }
+      ],
+      "objectId": "Dreadstump the Pirate King",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:16"
+        },
+        {
+          "name": "waking",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:24"
+        },
+        {
+          "name": "keep away",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:27"
+        },
+        {
+          "name": "circling",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:36"
+        },
+        {
+          "name": "cutlass and shot",
+          "parentState": "circling",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:43"
+        },
+        {
+          "name": "eat cannonballs",
+          "parentState": "circling",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:48"
+        },
+        {
+          "name": "to the mast",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:59"
+        },
+        {
+          "name": "fire the cannons",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:65"
+        },
+        {
+          "name": "at the mast",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:73"
+        },
+        {
+          "name": "last stand",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:79"
+        },
+        {
+          "name": "insult",
+          "parentState": "last stand",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:82"
+        },
+        {
+          "name": "broadsides",
+          "parentState": "last stand",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:93"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 10,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:13"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:33"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:44"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:45"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:50"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 1800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:52"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 2400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:53"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 3000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:54"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 4000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:55"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:75"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:76"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:83"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 1600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:85"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 1600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:86"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 2400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:87"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 2400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:88"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 3200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:89"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 3200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:90"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:94"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:95"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:15",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:16",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:24",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:25",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:27",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:31",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:36",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:44",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:45",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:48",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:50",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:52",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:54",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:56",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:59",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:63",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:71",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:73",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:75",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:76",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:77",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:81",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:94",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:95",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:96"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:15"
+        },
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 2,
+            "speed": 0.2
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:19"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 8,
+            "inGrace": false,
+            "targetState": "waking"
+          },
+          "fromState": "idle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:22",
+          "targetState": "waking",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "keep away",
+            "time": 2800
+          },
+          "fromState": "waking",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:25",
+          "targetState": "keep away",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "circling",
+            "threshold": 0.85
+          },
+          "fromState": "keep away",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:34",
+          "targetState": "circling",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "to the mast",
+            "threshold": 0.35
+          },
+          "fromState": "circling",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:42",
+          "targetState": "to the mast",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "eat cannonballs",
+            "time": 5000
+          },
+          "fromState": "cutlass and shot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:46",
+          "targetState": "eat cannonballs",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "cutlass and shot",
+            "time": 4200
+          },
+          "fromState": "eat cannonballs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:56",
+          "targetState": "cutlass and shot",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fire the cannons",
+            "time": 3200
+          },
+          "fromState": "to the mast",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:63",
+          "targetState": "fire the cannons",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "at the mast",
+            "time": 2000
+          },
+          "fromState": "fire the cannons",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:71",
+          "targetState": "at the mast",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "insult",
+            "threshold": 0.25
+          },
+          "fromState": "at the mast",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:77",
+          "targetState": "insult",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "broadsides",
+            "time": 4200
+          },
+          "fromState": "insult",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:91",
+          "targetState": "broadsides",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "insult",
+            "time": 5000
+          },
+          "fromState": "broadsides",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:96",
+          "targetState": "insult",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 40,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:116"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "cooldown": 2800,
+            "variance": 800
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:116"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "PC Dreadstump Cannon",
+      "phases": [
+        {
+          "name": "silent",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:114"
+        },
+        {
+          "name": "fire",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:115"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:111"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:116"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 2800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:116"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:111",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:115",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:117"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 60,
+            "sameOne": false,
+            "target": "Dreadstump the Pirate King",
+            "targetState": "silent"
+          },
+          "fromState": "fire",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:117",
+          "targetState": "silent",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 40,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:126"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "cooldown": 2800,
+            "variance": 800
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:126"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "PC Dreadstump Cannon Stern",
+      "phases": [
+        {
+          "name": "silent",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:124"
+        },
+        {
+          "name": "fire",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:125"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:121"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:126"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 2800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:126"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:127"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 60,
+            "sameOne": false,
+            "target": "Dreadstump the Pirate King",
+            "targetState": "silent"
+          },
+          "fromState": "fire",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:127",
+          "targetState": "silent",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": -0.088,
+            "stayDry": false,
+            "stayWet": true
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:294"
+        }
+      ],
+      "objectId": "PC Floating Booze",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:292"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:292",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:294"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": -0.088,
+            "stayDry": false,
+            "stayWet": true
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:289"
+        }
+      ],
+      "objectId": "PC Floating Crate",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:287"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:287",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:289"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:197"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 1200,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 6
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:198"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 5000,
+            "coolDownOffset": 600,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:199"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "protectee": "Dreadstump the Pirate King",
+            "protectionRange": 6,
+            "reprotectRange": 1,
+            "speed": 0.23
+          },
+          "behavior": "Protect",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:194"
+        },
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:195"
+        }
+      ],
+      "objectId": "Pirate Admiral",
+      "phases": [
+        {
+          "name": "open",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:200"
+        },
+        {
+          "name": "guarded",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:203"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 6,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:191"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:197"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 1200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:198"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 5000,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:199"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:194",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:197",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:200",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:205"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "guarded",
+            "time": 7000
+          },
+          "fromState": "open",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:201",
+          "targetState": "guarded",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "open",
+            "time": 2000
+          },
+          "fromState": "guarded",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:205",
+          "targetState": "open",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 6
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:172"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 5000,
+            "coolDownOffset": 1200,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:173"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "protectee": "Dreadstump the Pirate King",
+            "protectionRange": 6,
+            "reprotectRange": 1,
+            "speed": 0.23
+          },
+          "behavior": "Protect",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:169"
+        },
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:170"
+        }
+      ],
+      "objectId": "Pirate Captain",
+      "phases": [
+        {
+          "name": "open",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:174"
+        },
+        {
+          "name": "guarded",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:177"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 6,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:166"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:172"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 5000,
+            "coolDownOffset": 1200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:173"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:172",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:174",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:175",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:177",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:179"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "guarded",
+            "time": 7000
+          },
+          "fromState": "open",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:175",
+          "targetState": "guarded",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "open",
+            "time": 2000
+          },
+          "fromState": "guarded",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:179",
+          "targetState": "open",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 1,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:154"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 601,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:155"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "protectee": "Dreadstump the Pirate King",
+            "protectionRange": 6,
+            "reprotectRange": 1,
+            "speed": 0.23
+          },
+          "behavior": "Protect",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:151"
+        },
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:152"
+        }
+      ],
+      "objectId": "Pirate Commander",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 6,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:148"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 1,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:154"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 601,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:155"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:154",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:155"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:137"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "protectee": "Dreadstump the Pirate King",
+            "protectionRange": 6,
+            "reprotectRange": 1,
+            "speed": 0.23
+          },
+          "behavior": "Protect",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:134"
+        },
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:135"
+        }
+      ],
+      "objectId": "Pirate Lieutenant",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 6,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:131"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:137"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:137"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:13",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:15",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:154",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:155",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:16",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:172",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:174",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:175",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:179",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:19",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:191",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:194",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:20",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:205",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:217",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:22",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:220",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:223",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:231",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:232",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:234",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:239",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:24",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:242",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:243",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:244",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:246",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:25",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:251",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:253",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:257",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:259",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:263",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:265",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:269",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:27",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:271",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:275",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:277",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:281",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:283",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:287",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:289",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:292",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:294",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:30",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:31",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:33",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:34",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:36",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:44",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:48",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:54",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:59",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:63",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:65",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:73",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:77",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:81",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:85",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:87",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:89",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:91",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:93",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:94",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.PirateCave.cs.txt:96"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "pirate-cave"
 }

@@ -1,6 +1,1822 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "arguments": {},
+          "behavior": "KswBoomerangTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:103"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswBoomerangTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:103"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Automatic Boomerang Turret",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:103"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:103"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "fireMs": 1000,
+            "pairs": false,
+            "periodMs": 4000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:96"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "fireMs": 1000,
+            "pairs": false,
+            "periodMs": 4000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:96"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Automatic Fire Turret",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:96"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KswTurret",
+          "cycle": {
+            "fireMs": 1000,
+            "periodMs": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:96"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:96"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "fireMs": 1000,
+            "pairs": false,
+            "periodMs": 4000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:97"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "fireMs": 1000,
+            "pairs": false,
+            "periodMs": 4000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:97"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Automatic Fire Turret Offset",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:97"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KswTurret",
+          "cycle": {
+            "fireMs": 1000,
+            "periodMs": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:97"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:97"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "fireMs": 1000,
+            "pairs": false,
+            "periodMs": 4000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:98"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "fireMs": 1000,
+            "pairs": false,
+            "periodMs": 4000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:98"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Automatic Fire Turret Offset 1",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:98"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KswTurret",
+          "cycle": {
+            "fireMs": 1000,
+            "periodMs": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:98"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:98"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "fireMs": 1000,
+            "pairs": false,
+            "periodMs": 4000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:99"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "fireMs": 1000,
+            "pairs": false,
+            "periodMs": 4000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:99"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Automatic Fire Turret Offset 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:99"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KswTurret",
+          "cycle": {
+            "fireMs": 1000,
+            "periodMs": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:99"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:99"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "fireMs": 1000,
+            "pairs": false,
+            "periodMs": 4000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:100"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "fireMs": 1000,
+            "pairs": false,
+            "periodMs": 4000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:100"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Automatic Fire Turret Offset 3",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:100"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KswTurret",
+          "cycle": {
+            "fireMs": 1000,
+            "periodMs": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:100"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:100"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "fireMs": 1000,
+            "pairs": false,
+            "periodMs": 4000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:101"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "fireMs": 1000,
+            "pairs": false,
+            "periodMs": 4000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:101"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Automatic Fire Turret Offset 4",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:101"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KswTurret",
+          "cycle": {
+            "fireMs": 1000,
+            "periodMs": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:101"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:101"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "fireMs": 3000,
+            "pairs": true,
+            "periodMs": 8000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:94"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "fireMs": 3000,
+            "pairs": true,
+            "periodMs": 8000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:94"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Automatic Steam Turret",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:94"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KswTurret",
+          "cycle": {
+            "fireMs": 3000,
+            "periodMs": 8000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:94"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:94"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "fireMs": 3000,
+            "pairs": true,
+            "periodMs": 8000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:95"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "fireMs": 3000,
+            "pairs": true,
+            "periodMs": 8000
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:95"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Automatic Steam Turret Offset",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:95"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KswTurret",
+          "cycle": {
+            "fireMs": 3000,
+            "periodMs": 8000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:95"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:95"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        },
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Battlesmith",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:118"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:118",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              "idle"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+          "targetState": null,
+          "type": "NoPlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "wake",
+              "fight"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0134",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswCrusher",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:104"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Crusher",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:104"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:104"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswCrusher",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:105"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Crusher Offset",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:105"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:105"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswCrusher",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:106"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Crusher Offset 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:106"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:106"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswCrusher",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:107"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Crusher Offset 3",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:107"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:107"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "count": 12,
+            "gap": 30,
+            "id": 1
+          },
+          "behavior": "KswBurst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:116"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "count": 12,
+            "gap": 30,
+            "id": 1
+          },
+          "behavior": "KswBurst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:116"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Drone Explo",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:116"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KswBurst",
+          "cycle": {
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:116"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:116"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:145"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Factory Control Core",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:145"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:145"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:142"
+        },
+        {
+          "arguments": {},
+          "behavior": "KswMachine",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:142"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Kogbold Flying Machine",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:142"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:142"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "fireMs": 1200,
+            "pairs": false,
+            "periodMs": 4200
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:102"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:102"
+        },
+        {
+          "arguments": {
+            "fireMs": 1200,
+            "pairs": false,
+            "periodMs": 4200
+          },
+          "behavior": "KswTurret",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:102"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Laser Turret",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:102"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KswTurret",
+          "cycle": {
+            "fireMs": 1200,
+            "periodMs": 4200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:102"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:102"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 1.5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:143"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Mini Flame",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:143"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:143"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:143"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswMiniMissile",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:144"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Mini Missile",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:144"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:144"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        },
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Overseer",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:119"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              "idle"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+          "targetState": null,
+          "type": "NoPlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "wake",
+              "fight"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0134",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:146"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Shield Generator",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:146"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:146"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:140"
+        },
+        {
+          "arguments": {
+            "everyMs": 1400,
+            "tail": false
+          },
+          "behavior": "KswSerpentSegment",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:140"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Steam Serpent Body 1",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:140"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KswSerpentSegment",
+          "cycle": {
+            "everyMs": 1400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:140"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:140"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswSerpentChain",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:136"
+        },
+        {
+          "arguments": {},
+          "behavior": "KswSerpentHead",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:136"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:138"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.04684684684684685,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:137"
+        },
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 4.5,
+            "skip": 0,
+            "speed": 0.7675675675675675
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:138"
+        },
+        {
+          "arguments": {
+            "speed": 0.31711711711711715,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:138"
+        }
+      ],
+      "objectId": "KSW Steam Serpent Head",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:137"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:138"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:136"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:139"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 20,
+            "inGrace": false,
+            "targetState": "fight"
+          },
+          "fromState": "idle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:137",
+          "targetState": "fight",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "dist": 26,
+            "inGrace": false,
+            "targetState": "idle"
+          },
+          "fromState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:139",
+          "targetState": "idle",
+          "type": "NoPlayerWithinTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:141"
+        },
+        {
+          "arguments": {
+            "everyMs": 1200,
+            "tail": true
+          },
+          "behavior": "KswSerpentSegment",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:141"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Steam Serpent Tail",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:141"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "KswSerpentSegment",
+          "cycle": {
+            "everyMs": 1200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:141"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:141"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        },
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Stemwalker",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:127"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:127",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              "idle"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+          "targetState": null,
+          "type": "NoPlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "wake",
+              "fight"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0134",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        },
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "KSW Worker",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:135"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              "idle"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+          "targetState": null,
+          "type": "NoPlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "wake",
+              "fight"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0134",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        },
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Small Kogbold 1",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:121"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              "idle"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+          "targetState": null,
+          "type": "NoPlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "wake",
+              "fight"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0134",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        },
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Small Kogbold 2",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:134"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              "idle"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+          "targetState": null,
+          "type": "NoPlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "wake",
+              "fight"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0134",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        },
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Small Kogbold 3",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:128"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              "idle"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+          "targetState": null,
+          "type": "NoPlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "wake",
+              "fight"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0134",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        },
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Small Kogbold 4",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:117"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "positional": [
+              "idle"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+          "targetState": null,
+          "type": "NoPlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "wake",
+              "fight"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+          "targetState": null,
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0134",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KswRoomHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:109"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:113"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.31711711711711715,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:112"
+        },
+        {
+          "arguments": {
+            "acquireRange": 6,
+            "duration": 0,
+            "land": false,
+            "range": 0.3,
+            "skip": 0,
+            "speed": 1.4882882882882884
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:113"
+        }
+      ],
+      "objectId": "Small Kogbold 5",
+      "phases": [
+        {
+          "name": "wander",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:112"
+        },
+        {
+          "name": "dash",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:113"
+        },
+        {
+          "name": "boom",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:115"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:108"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:108",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:111",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:115"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "KSW Drone Explo",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:111"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 2.0,
+            "inGrace": false,
+            "targetState": "dash"
+          },
+          "fromState": "wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:112",
+          "targetState": "dash",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "boom",
+            "time": 500
+          },
+          "fromState": "dash",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:114",
+          "targetState": "boom",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:100",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:101",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:105",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:13",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:140",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:142",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:17",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:19",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:20",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:21",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:94",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:97",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:98",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Kogbold.cs.txt:99"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "kogbold-steamworks"
 }

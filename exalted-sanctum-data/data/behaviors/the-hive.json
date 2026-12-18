@@ -1,6 +1,1093 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:79"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.68,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:78"
+        }
+      ],
+      "objectId": "TH Fat Bees",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:76"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:79"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:76",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:80"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "max": 1,
+            "min": 1,
+            "probability": 0.054,
+            "returnToSpawn": false,
+            "target": "TH Red Fat Bees"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:80"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:87"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.68,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:86"
+        }
+      ],
+      "objectId": "TH Fat Bees 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:84"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:87"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:88"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "max": 1,
+            "min": 1,
+            "probability": 0.094,
+            "returnToSpawn": false,
+            "target": "TH Red Fat Bees 2"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:88"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "TH Maggot Egg1",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:133"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:133"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "max": 6,
+            "min": 2,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "TH Maggots"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:133"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "TH Maggot Egg2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:134"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:134"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "max": 6,
+            "min": 2,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "TH Maggots"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:134"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "TH Maggot Egg3",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:135"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:135"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "max": 6,
+            "min": 2,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "TH Maggots"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:135"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:124"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.68,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:123"
+        }
+      ],
+      "objectId": "TH Maggots",
+      "phases": [
+        {
+          "name": "larva",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:125"
+        },
+        {
+          "name": "grown",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:128"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:121"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:124"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:129"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "target": "TH Fat Bees 2"
+          },
+          "behavior": "Transform",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:129"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "grown",
+            "time": 10000
+          },
+          "fromState": "larva",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:126",
+          "targetState": "grown",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "TH Mini Hive",
+      "phases": [
+        {
+          "name": "waiting",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:139"
+        },
+        {
+          "name": "breeding",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:142"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:136"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Reproduce",
+          "cycle": {
+            "coolDown": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:143"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:139",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:140",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:142",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:143",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:144"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "max": 3,
+            "min": 1,
+            "probability": 0.33,
+            "returnToSpawn": false,
+            "target": "TH Small Bees"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:138"
+        },
+        {
+          "arguments": {
+            "children": "TH Small Bees",
+            "coolDown": 1600,
+            "densityMax": 8,
+            "densityRadius": 6,
+            "spawnRadius": 1
+          },
+          "behavior": "Reproduce",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:143"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 16.5,
+            "inGrace": false,
+            "targetState": "breeding"
+          },
+          "fromState": "waiting",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:140",
+          "targetState": "breeding",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "dist": 16.5,
+            "inGrace": false,
+            "targetState": "waiting"
+          },
+          "fromState": "breeding",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:144",
+          "targetState": "waiting",
+          "type": "NoPlayerWithinTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 1400,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:39"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:43"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 15,
+            "shootAngle": 35
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:52"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 5030,
+            "coolDownOffset": 400,
+            "damage": 100,
+            "effect": "ConditionEffectIndex.Slowed",
+            "effectMs": 2000,
+            "flightMs": 1600,
+            "radius": 3,
+            "range": 15
+          },
+          "behavior": "HiveThrow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:36"
+        },
+        {
+          "arguments": {
+            "child": "TH Maggot Egg1",
+            "coolDown": 10050,
+            "coolDownOffset": 3500,
+            "flightMs": 1600,
+            "range": 15
+          },
+          "behavior": "HiveThrow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:37"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.76,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:34"
+        }
+      ],
+      "objectId": "TH Queen Bee",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:27"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:31"
+        },
+        {
+          "name": "first rings",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:38"
+        },
+        {
+          "name": "rings",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:42"
+        },
+        {
+          "name": "armored 1",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:46"
+        },
+        {
+          "name": "honey",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:51"
+        },
+        {
+          "name": "armored 2",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:55"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:24"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "HiveThrow",
+          "cycle": {
+            "coolDown": 5030,
+            "coolDownOffset": 400,
+            "effectMs": 2000,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:36"
+        },
+        {
+          "behavior": "HiveThrow",
+          "cycle": {
+            "coolDown": 10050,
+            "coolDownOffset": 3500,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:37"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 1400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:39"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:43"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:47"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:52"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:56"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:24",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:26",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:27",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:29",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:31",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:36",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:37",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:38",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:44",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:47",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:49",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:52",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:56",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:58"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:26"
+        },
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 6,
+            "speed": 0.76
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:33"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 7,
+            "inGrace": false,
+            "targetState": "first rings"
+          },
+          "fromState": "idle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:29",
+          "targetState": "first rings",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "armored 1",
+            "time": 3000
+          },
+          "fromState": "first rings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:40",
+          "targetState": "armored 1",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "armored 1",
+            "time": 3000
+          },
+          "fromState": "rings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:44",
+          "targetState": "armored 1",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "honey",
+            "time": 2000
+          },
+          "fromState": "armored 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:49",
+          "targetState": "honey",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "armored 2",
+            "time": 3600
+          },
+          "fromState": "honey",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:53",
+          "targetState": "armored 2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rings",
+            "time": 2000
+          },
+          "fromState": "armored 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:58",
+          "targetState": "rings",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:98"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:95"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.82
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:95"
+        },
+        {
+          "arguments": {
+            "speed": 0.68,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:96"
+        }
+      ],
+      "objectId": "TH Red Fat Bees",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:92"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:98"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:95",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:98"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:108"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:105"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.87
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:105"
+        },
+        {
+          "arguments": {
+            "speed": 0.68,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:106"
+        }
+      ],
+      "objectId": "TH Red Fat Bees 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:102"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:108"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:105",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:108"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 100,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:118"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:115"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 1.09
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:115"
+        },
+        {
+          "arguments": {
+            "speed": 0.68,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:116"
+        }
+      ],
+      "objectId": "TH Small Bees",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:112"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:118"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:115",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:118"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:105",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:140",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:142",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:24",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:26",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:27",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:29",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:31",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:33",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:34",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:36",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:37",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:44",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:84",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:87",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:92",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Hive.cs.txt:98"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "the-hive"
 }

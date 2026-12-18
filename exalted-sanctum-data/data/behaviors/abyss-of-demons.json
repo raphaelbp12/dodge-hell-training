@@ -1,6 +1,2373 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "onDeath": true
+          },
+          "behavior": "ClearLavaBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:343"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 330,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:355"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 600,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 20,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:356"
+        },
+        {
+          "arguments": {
+            "coolDown": 1400,
+            "coolDownOffset": 800,
+            "radius": 20
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:357"
+        },
+        {
+          "arguments": {
+            "arg0": 3,
+            "arg1": 3,
+            "arg2": 20,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "coolDown": 1400,
+            "coolDownOffset": 1400,
+            "radius": 20
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:358"
+        },
+        {
+          "arguments": {
+            "arg0": 4,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "round": false
+          },
+          "behavior": "LavaBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:359"
+        },
+        {
+          "arguments": {
+            "onDeath": false
+          },
+          "behavior": "ClearLavaBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:363"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 5,
+            "radius": 20,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 120,
+            "startAngle": -108,
+            "turn": 12,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:367"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 330,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:368"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 600,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 20,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:369"
+        },
+        {
+          "arguments": {
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "round": true
+          },
+          "behavior": "LavaBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:370"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "AbyssTreasureOpen",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:342"
+        },
+        {
+          "arguments": {
+            "onDeath": true
+          },
+          "behavior": "ClearLavaBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:343"
+        },
+        {
+          "arguments": {},
+          "behavior": "AbyssTreasureSeal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:350"
+        },
+        {
+          "arguments": {
+            "arg0": 3,
+            "arg1": 3,
+            "arg2": 20,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 4,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "round": false
+          },
+          "behavior": "LavaBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:359"
+        },
+        {
+          "arguments": {
+            "onDeath": false
+          },
+          "behavior": "ClearLavaBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:363"
+        },
+        {
+          "arguments": {
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "round": true
+          },
+          "behavior": "LavaBomb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:370"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Abyss Idol",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:344"
+        },
+        {
+          "name": "wake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:348"
+        },
+        {
+          "name": "first",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:353"
+        },
+        {
+          "name": "turn",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:361"
+        },
+        {
+          "name": "second",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:366"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:340"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:355"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:356"
+        },
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 1400,
+            "coolDownOffset": 800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:357"
+        },
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 1400,
+            "coolDownOffset": 1400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:358"
+        },
+        {
+          "behavior": "LavaBomb",
+          "cycle": {
+            "coolDown": 3000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:359"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 400,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:367"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:368"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:369"
+        },
+        {
+          "behavior": "LavaBomb",
+          "cycle": {
+            "coolDown": 2000,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:370"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:340",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:342",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:343",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:344",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:346",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:348",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:350",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:351",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:353",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:354",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:355",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:356",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:357",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:358",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:359",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:361",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:363",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:364",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:366",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:367",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:368",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:369",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:370"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 5,
+            "inGrace": false,
+            "targetState": "wake"
+          },
+          "fromState": "idle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:346",
+          "targetState": "wake",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "first",
+            "time": 1000
+          },
+          "fromState": "wake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:351",
+          "targetState": "first",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "turn",
+            "threshold": 0.5
+          },
+          "fromState": "first",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:354",
+          "targetState": "turn",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "second",
+            "time": 4800
+          },
+          "fromState": "turn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:364",
+          "targetState": "second",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 1000,
+            "coolDownOffset": 600,
+            "radius": 20
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:129"
+        },
+        {
+          "arguments": {
+            "arg0": 9,
+            "arg1": 3,
+            "arg2": 20,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 9,
+            "arg1": 3,
+            "arg2": 20,
+            "arg3": 90
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 9,
+            "arg1": 3,
+            "arg2": 20,
+            "arg3": 180
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 9,
+            "arg1": 3,
+            "arg2": 20,
+            "arg3": 270
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "arg0": 9,
+            "arg1": 3,
+            "arg2": 20,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 9,
+            "arg1": 3,
+            "arg2": 20,
+            "arg3": 90
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 9,
+            "arg1": 3,
+            "arg2": 20,
+            "arg3": 180
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {
+            "arg0": 9,
+            "arg1": 3,
+            "arg2": 20,
+            "arg3": 270
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:141"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "radius": 6.5,
+            "reverse": true,
+            "speed": 0.68,
+            "targeted": false
+          },
+          "behavior": "Swirl",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:102"
+        },
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.14
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:141"
+        },
+        {
+          "arguments": {
+            "speed": 0.1,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:142"
+        }
+      ],
+      "objectId": "Archdemon Malphas",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:56"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:60"
+        },
+        {
+          "name": "wake",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:61"
+        },
+        {
+          "name": "phase 1",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:66"
+        },
+        {
+          "name": "pick 1",
+          "parentState": "phase 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:69"
+        },
+        {
+          "name": "1A",
+          "parentState": "phase 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:70"
+        },
+        {
+          "name": "1B",
+          "parentState": "phase 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:80"
+        },
+        {
+          "name": "rest 1",
+          "parentState": "phase 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:88"
+        },
+        {
+          "name": "rise 2",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:93"
+        },
+        {
+          "name": "phase 2",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:99"
+        },
+        {
+          "name": "pick 2",
+          "parentState": "phase 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:103"
+        },
+        {
+          "name": "2A",
+          "parentState": "phase 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:104"
+        },
+        {
+          "name": "2B",
+          "parentState": "phase 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:109"
+        },
+        {
+          "name": "rise 3",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:115"
+        },
+        {
+          "name": "phase 3",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:123"
+        },
+        {
+          "name": "pick 3",
+          "parentState": "phase 3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:127"
+        },
+        {
+          "name": "3A",
+          "parentState": "phase 3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:128"
+        },
+        {
+          "name": "3A home",
+          "parentState": "3A",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:130"
+        },
+        {
+          "name": "3A walk",
+          "parentState": "3A",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:135"
+        },
+        {
+          "name": "3A hunt",
+          "parentState": "3A",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:139"
+        },
+        {
+          "name": "3B",
+          "parentState": "phase 3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:147"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:50"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:63"
+        },
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 1000000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:67"
+        },
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 1000000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:120"
+        },
+        {
+          "behavior": "SpawnPack",
+          "cycle": {
+            "coolDown": 1500
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:126"
+        },
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 1000,
+            "coolDownOffset": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:129"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:100",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:115",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:120",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:127",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:129",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:139",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:142",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:147",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:50",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:52",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:56",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:58",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:60",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:63",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:64",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:66",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:67",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:93",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:99"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "ChangeTo": [
+              "Abyss Volcanic Tile"
+            ],
+            "GroundToChange": [
+              "Abyss Lava Clean",
+              "Abyss Lava Path"
+            ],
+            "dist": 46,
+            "fromSpawn": true
+          },
+          "behavior": "ChangeGroundOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:52"
+        },
+        {
+          "arguments": {
+            "ChangeTo": [
+              "Abyss Fort Tile Clean"
+            ],
+            "GroundToChange": [
+              "Abyss Fort Tile Glyph O",
+              "Abyss Fort Tile Glyph Z",
+              "Abyss Fort Tile Glyph S",
+              "Abyss Fort Tile Glyph N",
+              "Abyss Fort Tile Glyph D",
+              "Abyss Fort Tile Glyph X"
+            ],
+            "dist": 46,
+            "fromSpawn": true
+          },
+          "behavior": "ChangeGroundOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:55"
+        },
+        {
+          "arguments": {
+            "children": "Malphas Protector",
+            "coolDown": 1000000,
+            "initialSpawn": 1,
+            "maxChildren": 3,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:67"
+        },
+        {
+          "arguments": {
+            "children": "Malphas Hound",
+            "coolDown": 1000000,
+            "initialSpawn": 1,
+            "maxChildren": 3,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:120"
+        },
+        {
+          "arguments": {
+            "child": "Malphas Hound",
+            "coolDown": 1500,
+            "count": 3,
+            "radius": 40
+          },
+          "behavior": "SpawnPack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:126"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 0.41
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:132"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 0.41
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:136"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 6,
+            "inGrace": false,
+            "targetState": "wake"
+          },
+          "fromState": "idle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:58",
+          "targetState": "wake",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "phase 1",
+            "time": 1600
+          },
+          "fromState": "wake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:64",
+          "targetState": "phase 1",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "rise 2",
+            "threshold": 0.66
+          },
+          "fromState": "phase 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:68",
+          "targetState": "rise 2",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "targetStates": [
+              "1A",
+              "1B"
+            ],
+            "time": 0
+          },
+          "fromState": "pick 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:69",
+          "targetState": null,
+          "type": "RandomTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "pick 1",
+            "time": 600
+          },
+          "fromState": "rest 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:90",
+          "targetState": "pick 1",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "phase 2",
+            "time": 1400
+          },
+          "fromState": "rise 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:97",
+          "targetState": "phase 2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "rise 3",
+            "threshold": 0.33
+          },
+          "fromState": "phase 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:100",
+          "targetState": "rise 3",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "targetStates": [
+              "2A",
+              "2B"
+            ],
+            "time": 0
+          },
+          "fromState": "pick 2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:103",
+          "targetState": null,
+          "type": "RandomTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "phase 3",
+            "time": 1000
+          },
+          "fromState": "rise 3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:121",
+          "targetState": "phase 3",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetStates": [
+              "3A",
+              "3B"
+            ],
+            "time": 0
+          },
+          "fromState": "pick 3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:127",
+          "targetState": null,
+          "type": "RandomTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "3A walk",
+            "time": 1400
+          },
+          "fromState": "3A home",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:133",
+          "targetState": "3A walk",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "3A hunt",
+            "time": 1000
+          },
+          "fromState": "3A walk",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:137",
+          "targetState": "3A hunt",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "pick 3",
+            "time": 7800
+          },
+          "fromState": "3A",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:145",
+          "targetState": "pick 3",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0001",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:107"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1800,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 45,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:336"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:333"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.94
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:333"
+        },
+        {
+          "arguments": {
+            "speed": 0.047,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:334"
+        }
+      ],
+      "objectId": "Blacksmith of the Abyss",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:330"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:336"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:330",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:333",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:334",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:336"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:326"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:323"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 1.12
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:323"
+        },
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:324"
+        }
+      ],
+      "objectId": "Brute Warrior of the Abyss",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:320"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:326"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:320",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:323",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:324",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:326"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:316"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:313"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 1.16
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:313"
+        },
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:314"
+        }
+      ],
+      "objectId": "Brute of the Abyss",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:310"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:316"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:310",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:313",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:314",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:316"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 5
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:306"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": -0.043,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:305"
+        }
+      ],
+      "objectId": "Demon Mage of the Abyss",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:303"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:306"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:303",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:305",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:306"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:299"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:296"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.85
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:296"
+        },
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:297"
+        }
+      ],
+      "objectId": "Demon Warrior of the Abyss",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:293"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:299"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:293",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:296",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:297",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:299"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:289"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:286"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 1.03
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:286"
+        },
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:287"
+        }
+      ],
+      "objectId": "Demon of the Abyss",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:283"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:289"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:283",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:286",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:287",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:289"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:279"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:278"
+        }
+      ],
+      "objectId": "Imp of the Abyss",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:276"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:279"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:276",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:278",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:279"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "radius": 10
+          },
+          "behavior": "ShootVolleys",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:240"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "count": 12,
+            "defaultAngle": null,
+            "fixedAngle": 165,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:250"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:224"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:237"
+        },
+        {
+          "arguments": {
+            "arg0": 0,
+            "arg1": 1,
+            "arg2": 0,
+            "arg3": 0
+          },
+          "behavior": "ShootVolleys.Volley",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.95
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:224"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:225"
+        },
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.95
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:237"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:238"
+        }
+      ],
+      "objectId": "Malphas Hound",
+      "phases": [
+        {
+          "name": "alive",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:219"
+        },
+        {
+          "name": "born",
+          "parentState": "alive",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:222"
+        },
+        {
+          "name": "wake",
+          "parentState": "alive",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:229"
+        },
+        {
+          "name": "hunt",
+          "parentState": "alive",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:234"
+        },
+        {
+          "name": "self-destruct",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:243"
+        },
+        {
+          "name": "burst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:248"
+        },
+        {
+          "name": "burnt out",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:253"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:217"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:230"
+        },
+        {
+          "behavior": "ShootVolleys",
+          "cycle": {
+            "coolDown": 400,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:240"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.75
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:245"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:250"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:217",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:219",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:220",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:222",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:225",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:227",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:229",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:230",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:234",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:237",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:238",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:240",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:243",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:245",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:246",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:248",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:250",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:251",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:253"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 60,
+            "sameOne": false,
+            "target": "Archdemon Malphas",
+            "targetState": "self-destruct"
+          },
+          "fromState": "alive",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:220",
+          "targetState": "self-destruct",
+          "type": "EntityNotExistsTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "self-destruct",
+            "threshold": 0.2
+          },
+          "fromState": "alive",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:221",
+          "targetState": "self-destruct",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "dist": 4,
+            "inGrace": false,
+            "targetState": "wake"
+          },
+          "fromState": "born",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:227",
+          "targetState": "wake",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "hunt",
+            "time": 800
+          },
+          "fromState": "wake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:232",
+          "targetState": "hunt",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "burst",
+            "time": 400
+          },
+          "fromState": "self-destruct",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:246",
+          "targetState": "burst",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "burnt out",
+            "time": 200
+          },
+          "fromState": "burst",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:251",
+          "targetState": "burnt out",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 157.5,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:212"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:204"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 1.27
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:204"
+        }
+      ],
+      "objectId": "Malphas Missile",
+      "phases": [
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:203"
+        },
+        {
+          "name": "flash",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:207"
+        },
+        {
+          "name": "explode",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:211"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:200"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.15
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:208"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:212"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:200",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:202",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:204",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:205",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:207",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:208",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:209",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:212"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 60,
+            "sameOne": false,
+            "target": "Archdemon Malphas",
+            "targetState": "explode"
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:202",
+          "targetState": "explode",
+          "type": "EntityNotExistsTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "flash",
+            "time": 1600
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:205",
+          "targetState": "flash",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "explode",
+            "time": 600
+          },
+          "fromState": "flash",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:209",
+          "targetState": "explode",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 90,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 30,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:188"
+        },
+        {
+          "arguments": {
+            "away": false,
+            "bothWays": true,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "gap": 0,
+            "projectileIndex": 0,
+            "range": 40,
+            "target": "Archdemon Malphas"
+          },
+          "behavior": "ShootToward",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:191"
+        },
+        {
+          "arguments": {
+            "away": false,
+            "bothWays": true,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "gap": 15,
+            "projectileIndex": 0,
+            "range": 40,
+            "target": "Archdemon Malphas"
+          },
+          "behavior": "ShootToward",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:195"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 40,
+            "radius": 12,
+            "reverse": true,
+            "slots": 3,
+            "speed": 1.22,
+            "target": "Archdemon Malphas"
+          },
+          "behavior": "OrbitSlots",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:190"
+        },
+        {
+          "arguments": {
+            "acquireRange": 40,
+            "radius": 10,
+            "reverse": true,
+            "slots": 3,
+            "speed": 0.59,
+            "target": "Archdemon Malphas"
+          },
+          "behavior": "OrbitSlots",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:194"
+        }
+      ],
+      "objectId": "Malphas Protector",
+      "phases": [
+        {
+          "name": "single",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:189"
+        },
+        {
+          "name": "spread",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:193"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:197"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:185"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:188"
+        },
+        {
+          "behavior": "ShootToward",
+          "cycle": {
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "gap": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:191"
+        },
+        {
+          "behavior": "ShootToward",
+          "cycle": {
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "gap": 15
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:195"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:187",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:188",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:190",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:193",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:194",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:197"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 60,
+            "sameOne": false,
+            "target": "Archdemon Malphas",
+            "targetState": "gone"
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:187",
+          "targetState": "gone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 800,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:262"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:259"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 7,
+            "skip": 0,
+            "speed": 0.76
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:259"
+        },
+        {
+          "arguments": {
+            "speed": 0.23,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:260"
+        }
+      ],
+      "objectId": "White Demon of the Abyss",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 3,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:256"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:262"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:259",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:262"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:100",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:142",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:147",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:17",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:185",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:187",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:190",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:191",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:193",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:194",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:202",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:204",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:205",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:207",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:208",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:209",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:212",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:217",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:219",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:220",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:222",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:225",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:227",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:229",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:230",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:232",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:234",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:237",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:238",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:240",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:243",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:245",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:246",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:248",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:250",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:251",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:253",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:256",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:259",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:260",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:262",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:276",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:278",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:279",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:283",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:286",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:287",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:289",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:293",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:296",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:297",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:299",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:303",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:305",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:306",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:310",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:313",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:314",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:316",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:320",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:323",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:324",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:326",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:330",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:333",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:334",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:336",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:340",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:342",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:343",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:344",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:346",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:348",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:350",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:351",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:353",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:354",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:355",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:356",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:357",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:358",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:359",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:361",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:363",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:364",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:366",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:367",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:368",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:369",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:370",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:60",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:63",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:64",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:66",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:67",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:93",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:97",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt:99"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "abyss-of-demons"
 }

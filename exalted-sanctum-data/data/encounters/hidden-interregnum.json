@@ -1,9 +1,1483 @@
 {
   "behaviorFile": "behaviors/hidden-interregnum.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "INT Merc A",
+    "INT Merc B",
+    "INT Merc C",
+    "INT Merc D",
+    "MOTMG Wanderer Boss Hard"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "arena": {
+        "height": 36,
+        "shape": "rect",
+        "tiles": [
+          [
+            0,
+            0
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "unit": "tiles",
+        "width": 36
+      },
+      "dimensions": {
+        "height": 36,
+        "unit": "tiles",
+        "width": 36
+      },
+      "groundRegions": [
+        {
+          "ground": "Composite",
+          "tiles": 131
+        },
+        {
+          "ground": "IntN Fl Gr BR2",
+          "tiles": 2
+        },
+        {
+          "ground": "IntN Fl Gr TL2",
+          "tiles": 2
+        },
+        {
+          "ground": "IntN Fl Gr TR2",
+          "tiles": 4
+        },
+        {
+          "ground": "IntN Fl Gry BL",
+          "tiles": 102
+        },
+        {
+          "ground": "IntN Fl Gry BR",
+          "tiles": 107
+        },
+        {
+          "ground": "IntN Fl Gry TL",
+          "tiles": 107
+        },
+        {
+          "ground": "IntN Fl Gry TR",
+          "tiles": 112
+        },
+        {
+          "ground": "IntN Ind Sd",
+          "tiles": 128
+        },
+        {
+          "ground": "IntN Ind Sd Rd",
+          "tiles": 140
+        },
+        {
+          "ground": "IntN Sq",
+          "tiles": 29
+        }
+      ],
+      "hazards": [],
+      "kind": "boss",
+      "layoutKind": "fixed",
+      "mapFile": "extract/maps/server/wServer/realm/worlds/interregnum.jm.json",
+      "objectPlacements": [
+        {
+          "count": 11,
+          "objectId": "IntN Ed Fl B",
+          "tiles": [
+            [
+              9,
+              29
+            ],
+            [
+              25,
+              29
+            ],
+            [
+              11,
+              30
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              13,
+              31
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              15,
+              32
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              17,
+              32
+            ],
+            [
+              18,
+              32
+            ],
+            [
+              19,
+              32
+            ]
+          ]
+        },
+        {
+          "count": 10,
+          "objectId": "IntN Ed Fl BL",
+          "tiles": [
+            [
+              2,
+              20
+            ],
+            [
+              3,
+              22
+            ],
+            [
+              4,
+              24
+            ],
+            [
+              5,
+              26
+            ],
+            [
+              6,
+              27
+            ],
+            [
+              7,
+              28
+            ],
+            [
+              8,
+              29
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              12,
+              31
+            ],
+            [
+              14,
+              32
+            ]
+          ]
+        },
+        {
+          "count": 10,
+          "objectId": "IntN Ed Fl BR",
+          "tiles": [
+            [
+              32,
+              20
+            ],
+            [
+              31,
+              22
+            ],
+            [
+              30,
+              24
+            ],
+            [
+              29,
+              26
+            ],
+            [
+              28,
+              27
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              26,
+              29
+            ],
+            [
+              24,
+              30
+            ],
+            [
+              22,
+              31
+            ],
+            [
+              20,
+              32
+            ]
+          ]
+        },
+        {
+          "count": 11,
+          "objectId": "IntN Ed Fl L",
+          "tiles": [
+            [
+              5,
+              9
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              2,
+              16
+            ],
+            [
+              2,
+              17
+            ],
+            [
+              2,
+              18
+            ],
+            [
+              2,
+              19
+            ],
+            [
+              3,
+              21
+            ],
+            [
+              4,
+              23
+            ],
+            [
+              5,
+              25
+            ]
+          ]
+        },
+        {
+          "count": 9,
+          "objectId": "IntN Ed Fl Ou BR",
+          "tiles": [
+            [
+              31,
+              20
+            ],
+            [
+              30,
+              22
+            ],
+            [
+              29,
+              24
+            ],
+            [
+              28,
+              26
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              26,
+              28
+            ],
+            [
+              24,
+              29
+            ],
+            [
+              22,
+              30
+            ],
+            [
+              20,
+              31
+            ]
+          ]
+        },
+        {
+          "count": 9,
+          "objectId": "IntN Ed Fl Ou Bottom Left",
+          "tiles": [
+            [
+              3,
+              20
+            ],
+            [
+              4,
+              22
+            ],
+            [
+              5,
+              24
+            ],
+            [
+              6,
+              26
+            ],
+            [
+              7,
+              27
+            ],
+            [
+              8,
+              28
+            ],
+            [
+              10,
+              29
+            ],
+            [
+              12,
+              30
+            ],
+            [
+              14,
+              31
+            ]
+          ]
+        },
+        {
+          "count": 9,
+          "objectId": "IntN Ed Fl Ou TL",
+          "tiles": [
+            [
+              14,
+              3
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              3,
+              14
+            ]
+          ]
+        },
+        {
+          "count": 9,
+          "objectId": "IntN Ed Fl Ou Top Right",
+          "tiles": [
+            [
+              20,
+              3
+            ],
+            [
+              22,
+              4
+            ],
+            [
+              24,
+              5
+            ],
+            [
+              26,
+              6
+            ],
+            [
+              27,
+              7
+            ],
+            [
+              28,
+              8
+            ],
+            [
+              29,
+              10
+            ],
+            [
+              30,
+              12
+            ],
+            [
+              31,
+              14
+            ]
+          ]
+        },
+        {
+          "count": 10,
+          "objectId": "IntN Ed Fl R",
+          "tiles": [
+            [
+              29,
+              9
+            ],
+            [
+              30,
+              11
+            ],
+            [
+              31,
+              13
+            ],
+            [
+              32,
+              15
+            ],
+            [
+              32,
+              16
+            ],
+            [
+              32,
+              17
+            ],
+            [
+              32,
+              18
+            ],
+            [
+              32,
+              19
+            ],
+            [
+              31,
+              21
+            ],
+            [
+              30,
+              23
+            ]
+          ]
+        },
+        {
+          "count": 11,
+          "objectId": "IntN Ed Fl T",
+          "tiles": [
+            [
+              15,
+              2
+            ],
+            [
+              16,
+              2
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              18,
+              2
+            ],
+            [
+              19,
+              2
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              21,
+              3
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              23,
+              4
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              25,
+              5
+            ]
+          ]
+        },
+        {
+          "count": 10,
+          "objectId": "IntN Ed Fl TL",
+          "tiles": [
+            [
+              14,
+              2
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              2,
+              14
+            ]
+          ]
+        },
+        {
+          "count": 10,
+          "objectId": "IntN Ed Fl TR",
+          "tiles": [
+            [
+              20,
+              2
+            ],
+            [
+              22,
+              3
+            ],
+            [
+              24,
+              4
+            ],
+            [
+              26,
+              5
+            ],
+            [
+              27,
+              6
+            ],
+            [
+              28,
+              7
+            ],
+            [
+              29,
+              8
+            ],
+            [
+              30,
+              10
+            ],
+            [
+              31,
+              12
+            ],
+            [
+              32,
+              14
+            ]
+          ]
+        },
+        {
+          "count": 128,
+          "objectId": "IntN Ind Rk Wl",
+          "tiles": [
+            [
+              13,
+              1
+            ],
+            [
+              14,
+              1
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              17,
+              1
+            ],
+            [
+              18,
+              1
+            ],
+            [
+              19,
+              1
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              21,
+              1
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              21,
+              2
+            ],
+            [
+              22,
+              2
+            ],
+            [
+              23,
+              2
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              10,
+              3
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              23,
+              3
+            ],
+            [
+              24,
+              3
+            ],
+            [
+              25,
+              3
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              25,
+              4
+            ],
+            [
+              26,
+              4
+            ],
+            [
+              27,
+              4
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              27,
+              5
+            ],
+            [
+              28,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              28,
+              6
+            ],
+            [
+              29,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              30,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              30,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              30,
+              9
+            ],
+            [
+              31,
+              9
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              31,
+              10
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              31,
+              11
+            ],
+            [
+              32,
+              11
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              32,
+              12
+            ],
+            [
+              1,
+              13
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              32,
+              13
+            ],
+            [
+              33,
+              13
+            ],
+            [
+              1,
+              14
+            ],
+            [
+              33,
+              14
+            ],
+            [
+              1,
+              15
+            ],
+            [
+              33,
+              15
+            ],
+            [
+              1,
+              16
+            ],
+            [
+              33,
+              16
+            ],
+            [
+              1,
+              17
+            ],
+            [
+              33,
+              17
+            ],
+            [
+              1,
+              18
+            ],
+            [
+              33,
+              18
+            ],
+            [
+              1,
+              19
+            ],
+            [
+              33,
+              19
+            ],
+            [
+              1,
+              20
+            ],
+            [
+              33,
+              20
+            ],
+            [
+              1,
+              21
+            ],
+            [
+              2,
+              21
+            ],
+            [
+              32,
+              21
+            ],
+            [
+              33,
+              21
+            ],
+            [
+              2,
+              22
+            ],
+            [
+              32,
+              22
+            ],
+            [
+              2,
+              23
+            ],
+            [
+              3,
+              23
+            ],
+            [
+              31,
+              23
+            ],
+            [
+              32,
+              23
+            ],
+            [
+              3,
+              24
+            ],
+            [
+              31,
+              24
+            ],
+            [
+              3,
+              25
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              30,
+              25
+            ],
+            [
+              31,
+              25
+            ],
+            [
+              4,
+              26
+            ],
+            [
+              30,
+              26
+            ],
+            [
+              4,
+              27
+            ],
+            [
+              5,
+              27
+            ],
+            [
+              29,
+              27
+            ],
+            [
+              30,
+              27
+            ],
+            [
+              5,
+              28
+            ],
+            [
+              6,
+              28
+            ],
+            [
+              28,
+              28
+            ],
+            [
+              29,
+              28
+            ],
+            [
+              6,
+              29
+            ],
+            [
+              7,
+              29
+            ],
+            [
+              27,
+              29
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              7,
+              30
+            ],
+            [
+              8,
+              30
+            ],
+            [
+              9,
+              30
+            ],
+            [
+              25,
+              30
+            ],
+            [
+              26,
+              30
+            ],
+            [
+              27,
+              30
+            ],
+            [
+              9,
+              31
+            ],
+            [
+              10,
+              31
+            ],
+            [
+              11,
+              31
+            ],
+            [
+              23,
+              31
+            ],
+            [
+              24,
+              31
+            ],
+            [
+              25,
+              31
+            ],
+            [
+              11,
+              32
+            ],
+            [
+              12,
+              32
+            ],
+            [
+              13,
+              32
+            ],
+            [
+              21,
+              32
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              23,
+              32
+            ],
+            [
+              13,
+              33
+            ],
+            [
+              14,
+              33
+            ],
+            [
+              15,
+              33
+            ],
+            [
+              16,
+              33
+            ],
+            [
+              17,
+              33
+            ],
+            [
+              18,
+              33
+            ],
+            [
+              19,
+              33
+            ],
+            [
+              20,
+              33
+            ],
+            [
+              21,
+              33
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "IntN Tri BL",
+          "tiles": [
+            [
+              14,
+              15
+            ],
+            [
+              18,
+              19
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "IntN Tri BL Br Sd",
+          "tiles": [
+            [
+              15,
+              14
+            ]
+          ]
+        },
+        {
+          "count": 1,
+          "objectId": "IntN Tri BL Sd",
+          "tiles": [
+            [
+              19,
+              18
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "IntN Tri BR",
+          "tiles": [
+            [
+              19,
+              14
+            ],
+            [
+              20,
+              15
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "IntN Tri BR Sd",
+          "tiles": [
+            [
+              15,
+              18
+            ],
+            [
+              16,
+              19
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "IntN Tri TL Br",
+          "tiles": [
+            [
+              15,
+              16
+            ],
+            [
+              20,
+              19
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "IntN Tri TL Sd",
+          "tiles": [
+            [
+              16,
+              15
+            ],
+            [
+              19,
+              20
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "IntN Tri TR",
+          "tiles": [
+            [
+              18,
+              15
+            ],
+            [
+              14,
+              19
+            ]
+          ]
+        },
+        {
+          "count": 2,
+          "objectId": "IntN Tri TR Br",
+          "tiles": [
+            [
+              19,
+              16
+            ],
+            [
+              15,
+              20
+            ]
+          ]
+        }
+      ],
+      "portalPlacements": [],
+      "regions": [
+        {
+          "id": "Spawn",
+          "tiles": [
+            [
+              17,
+              27
+            ]
+          ]
+        }
+      ],
+      "sourceFiles": [
+        "extract/maps/server/wServer/realm/worlds/interregnum.jm.json"
+      ],
+      "spawnTiles": [
+        [
+          17,
+          27
+        ]
+      ],
+      "units": {
+        "angles": "degrees",
+        "positions": "tiles"
+      },
+      "worldClass": "HiddenInterregnum"
+    }
+  ],
+  "helpers": [],
+  "minions": [],
+  "primaryEnemies": [
+    "INT Finale Portal Outer",
+    "INT Lightning Beam 2",
+    "INT Lightning Beam Strike 2",
+    "INT Merc Spawner A",
+    "INT Merc Spawner B",
+    "INT Merc Spawner C",
+    "INT Merc Spawner D",
+    "Motmg Finale Wanderer Portal 1",
+    "Motmg Finale Wanderer Portal 2",
+    "Motmg Finale Wanderer Portal 3",
+    "Motmg Finale Wanderer Portal 4",
+    "Motmg Wanderer Portal",
+    "Motmg Wanderer Shadow",
+    "Motmg Wanderer Shadow Portal",
+    "Motmg Wanderer Sword"
+  ],
+  "projectiles": [],
+  "scriptedPlacements": [
+    {
+      "coordinateSpace": "offset-from-constants",
+      "objectId": "INT A Anchor",
+      "offsetBase": {
+        "constants": [
+          "CentreX",
+          "CentreY"
+        ],
+        "x": 17.5,
+        "y": 17.5
+      },
+      "source": "extract/source-text/server/wServer/realm/worlds/HiddenInterregnum.cs.txt:39",
+      "sourceOffset": [
+        0,
+        -8
+      ],
+      "table": "position-dictionary",
+      "units": "world-units",
+      "x": 17.5,
+      "y": 9.5
+    },
+    {
+      "coordinateSpace": "offset-from-constants",
+      "objectId": "INT A Anchor 2",
+      "offsetBase": {
+        "constants": [
+          "CentreX",
+          "CentreY"
+        ],
+        "x": 17.5,
+        "y": 17.5
+      },
+      "source": "extract/source-text/server/wServer/realm/worlds/HiddenInterregnum.cs.txt:40",
+      "sourceOffset": [
+        0,
+        -2
+      ],
+      "table": "position-dictionary",
+      "units": "world-units",
+      "x": 17.5,
+      "y": 15.5
+    },
+    {
+      "coordinateSpace": "offset-from-constants",
+      "objectId": "INT B Anchor",
+      "offsetBase": {
+        "constants": [
+          "CentreX",
+          "CentreY"
+        ],
+        "x": 17.5,
+        "y": 17.5
+      },
+      "source": "extract/source-text/server/wServer/realm/worlds/HiddenInterregnum.cs.txt:39",
+      "sourceOffset": [
+        -5,
+        6
+      ],
+      "table": "position-dictionary",
+      "units": "world-units",
+      "x": 12.5,
+      "y": 23.5
+    },
+    {
+      "coordinateSpace": "offset-from-constants",
+      "objectId": "INT B Anchor 2",
+      "offsetBase": {
+        "constants": [
+          "CentreX",
+          "CentreY"
+        ],
+        "x": 17.5,
+        "y": 17.5
+      },
+      "source": "extract/source-text/server/wServer/realm/worlds/HiddenInterregnum.cs.txt:41",
+      "sourceOffset": [
+        -2,
+        2
+      ],
+      "table": "position-dictionary",
+      "units": "world-units",
+      "x": 15.5,
+      "y": 19.5
+    },
+    {
+      "coordinateSpace": "offset-from-constants",
+      "objectId": "INT C Anchor",
+      "offsetBase": {
+        "constants": [
+          "CentreX",
+          "CentreY"
+        ],
+        "x": 17.5,
+        "y": 17.5
+      },
+      "source": "extract/source-text/server/wServer/realm/worlds/HiddenInterregnum.cs.txt:40",
+      "sourceOffset": [
+        5,
+        6
+      ],
+      "table": "position-dictionary",
+      "units": "world-units",
+      "x": 22.5,
+      "y": 23.5
+    },
+    {
+      "coordinateSpace": "offset-from-constants",
+      "objectId": "INT C Anchor 2",
+      "offsetBase": {
+        "constants": [
+          "CentreX",
+          "CentreY"
+        ],
+        "x": 17.5,
+        "y": 17.5
+      },
+      "source": "extract/source-text/server/wServer/realm/worlds/HiddenInterregnum.cs.txt:41",
+      "sourceOffset": [
+        2,
+        2
+      ],
+      "table": "position-dictionary",
+      "units": "world-units",
+      "x": 19.5,
+      "y": 19.5
+    },
+    {
+      "coordinateSpace": "offset-from-constants",
+      "objectId": "INT Merc Spawner D",
+      "offsetBase": {
+        "constants": [
+          "CentreX",
+          "CentreY"
+        ],
+        "x": 17.5,
+        "y": 17.5
+      },
+      "source": "extract/source-text/server/wServer/realm/worlds/HiddenInterregnum.cs.txt:33",
+      "sourceOffset": [
+        0,
+        0
+      ],
+      "table": "add",
+      "units": "world-units",
+      "x": 17.5,
+      "y": 17.5
+    }
+  ],
+  "sourceFiles": [
+    "extract/maps/server/wServer/realm/worlds/interregnum.jm.json",
+    "extract/source-text/server/wServer/logic/behaviors/HiddenInterregnum.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.HiddenInterregnum.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/HiddenInterregnum.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "hidden-interregnum",
-  "worldClass": null
+  "worldClass": "HiddenInterregnum",
+  "worldClasses": [
+    "HiddenInterregnum"
+  ]
 }

@@ -1,9 +1,76 @@
 {
   "behaviorFile": "behaviors/ancient-ruins.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "Ruins Boss Golem",
+    "Ruins Genie"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/AncientRuinsMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [],
+  "primaryEnemies": [
+    "Ruins Antlion",
+    "Ruins Boss Sand Bomb",
+    "Ruins Boss Spirit",
+    "Ruins Cactus",
+    "Ruins Cactus Burst",
+    "Ruins Elemental",
+    "Ruins Knight",
+    "Ruins Lamp",
+    "Ruins Monolith",
+    "Ruins Paladin",
+    "Ruins Scorpion",
+    "Ruins Vulture",
+    "Ruins Warrior"
+  ],
+  "projectiles": [
+    "Ruins Antlion#0",
+    "Ruins Boss Golem#0",
+    "Ruins Boss Golem#1",
+    "Ruins Boss Golem#10",
+    "Ruins Boss Golem#11",
+    "Ruins Boss Golem#2",
+    "Ruins Boss Golem#3",
+    "Ruins Boss Golem#4",
+    "Ruins Boss Golem#5",
+    "Ruins Boss Golem#6",
+    "Ruins Boss Golem#7",
+    "Ruins Boss Golem#8",
+    "Ruins Boss Sand Bomb#0",
+    "Ruins Cactus Burst#0",
+    "Ruins Elemental#0",
+    "Ruins Elemental#1",
+    "Ruins Genie#0",
+    "Ruins Knight#0",
+    "Ruins Paladin#0",
+    "Ruins Scorpion#0",
+    "Ruins Scorpion#1",
+    "Ruins Vulture#0",
+    "Ruins Warrior#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/AncientRuins.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.AncientRuins.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/AncientRuins.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/AncientRuinsMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/AncientRuinsPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "ancient-ruins",
-  "worldClass": null
+  "worldClass": "AncientRuins",
+  "worldClasses": [
+    "AncientRuins",
+    "AncientRuinsMapGenerator",
+    "AncientRuinsPrefabs"
+  ]
 }

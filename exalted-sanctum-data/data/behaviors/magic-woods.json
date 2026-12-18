@@ -1,6 +1,5386 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 5218,
+            "coolDownOffset": 0,
+            "count": 7,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 25
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:310"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.49729729729729727,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:310"
+        }
+      ],
+      "objectId": "MW Darq",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:310"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 5218,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:310"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:310"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 1.5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:293"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:299"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "radius": 4,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.5693693693693694,
+            "speedVariance": null,
+            "target": "MW Utanu"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:296"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 0.5693693693693694
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:299"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:299"
+        }
+      ],
+      "objectId": "MW Deyst",
+      "phases": [
+        {
+          "name": "guard",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:294"
+        },
+        {
+          "name": "free",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:298"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:292"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:293"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:292",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:293",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:294",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:296",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:297",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:298",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:299"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 12,
+            "sameOne": false,
+            "target": "MW Utanu",
+            "targetState": "free"
+          },
+          "fromState": "guard",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:297",
+          "targetState": "free",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3500,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:227"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.49729729729729727,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:227"
+        }
+      ],
+      "objectId": "MW Drac",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:227"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3500,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:227"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:227"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 1.5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:290"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "amount": 50,
+            "coolDown": 5000,
+            "range": 8,
+            "targets": [
+              "MW Vorv"
+            ]
+          },
+          "behavior": "MwHeal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:291"
+        }
+      ],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 50,
+            "coolDown": 5000,
+            "range": 8,
+            "targets": [
+              "MW Vorv"
+            ]
+          },
+          "behavior": "MwHeal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:291"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "radius": 2.5,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.3531531531531532,
+            "speedVariance": null,
+            "target": "MW Vorv"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:289"
+        },
+        {
+          "arguments": {
+            "speed": 0.13693693693693695,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:289"
+        }
+      ],
+      "objectId": "MW Eango",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:288"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:290"
+        },
+        {
+          "behavior": "MwHeal",
+          "cycle": {
+            "coolDown": 5000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:291"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:288",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:289",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:290",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:291"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1029,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:344"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "centred": false,
+            "distance": 4,
+            "speed": 0.5873873873873874
+          },
+          "behavior": "BackAndForth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:343"
+        }
+      ],
+      "objectId": "MW Eashy",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:342"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1029,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:344"
+        },
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 6000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:345"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:342",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:343",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:344",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:345"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "children": "MW Sek",
+            "coolDown": 6000,
+            "initialSpawn": 0.5,
+            "maxChildren": 6,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:345"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": "Wake",
+            "range": "range"
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "objectId": "MW Eati",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:284"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:284",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0185",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 4008,
+            "damage": 80,
+            "radius": 5,
+            "sight": 20
+          },
+          "behavior": "PulseAoe",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:71"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 4008,
+            "range": 12,
+            "speed": 2.5693693693693693
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:70"
+        },
+        {
+          "arguments": {
+            "speed": 0.37657657657657656,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:70"
+        }
+      ],
+      "objectId": "MW Eendi",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:306"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 4008
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:70"
+        },
+        {
+          "behavior": "PulseAoe",
+          "cycle": {
+            "coolDown": 4008
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:71"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:306",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:71"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 5218,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 11,
+            "shootAngle": 25
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:268"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 1.037837837837838,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:268"
+        }
+      ],
+      "objectId": "MW Ehoni",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:268"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 5218,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:268"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:268"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 8,
+            "lanes": null,
+            "projectileIndex": 2,
+            "radius": 30,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 45,
+            "startAngle": 0,
+            "turn": 11.25,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:155"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 3,
+            "radius": 20,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:156"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1408,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:161"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1210,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 7,
+            "radius": 20,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:165"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 2828,
+            "coolDownOffset": 0,
+            "count": 9,
+            "lanes": null,
+            "projectileIndex": 8,
+            "radius": 30,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 40,
+            "startAngle": 200,
+            "turn": 20,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:166"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:171"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 30,
+            "shootAngle": 120
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:175"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 200,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 5,
+            "radius": 30,
+            "shootAngle": 120
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:176"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 400,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 6,
+            "radius": 30,
+            "shootAngle": 120
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:177"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 9,
+            "radius": 4,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:178"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "cap": 12,
+            "most": 3
+          },
+          "behavior": "MwFountainSpawns",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:122"
+        },
+        {
+          "arguments": {
+            "cooldown": 5000,
+            "variance": 1000
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:122"
+        },
+        {
+          "arguments": {
+            "damage": 85,
+            "distance": 10,
+            "flightMs": 1600,
+            "period": 2000,
+            "radius": 4.5,
+            "sight": 30
+          },
+          "behavior": "MwStarLob",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:125"
+        },
+        {
+          "arguments": {
+            "radius": 4
+          },
+          "behavior": "MwClearTiles",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:140"
+        },
+        {
+          "arguments": {
+            "prefixes": [
+              "MW Big Fountain Top",
+              "MW Fountain Inner",
+              "AN BFoRpl"
+            ]
+          },
+          "behavior": "MwClearTiles.Named",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:349"
+        },
+        {
+          "arguments": {
+            "everyMs": 200,
+            "from": 60,
+            "step": 10,
+            "to": 150
+          },
+          "behavior": "MwGrow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:141"
+        },
+        {
+          "arguments": {
+            "amount": 1000,
+            "coolDown": 600,
+            "range": 0,
+            "targets": []
+          },
+          "behavior": "MwHeal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:142"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:160"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:170"
+        }
+      ],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 1000,
+            "coolDown": 600,
+            "range": 0,
+            "targets": []
+          },
+          "behavior": "MwHeal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:142"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 4,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.7675675675675675,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:160"
+        },
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.7675675675675675
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:160"
+        },
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.9477477477477477
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:170"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:170"
+        }
+      ],
+      "objectId": "MW Fountain Spirit",
+      "phases": [
+        {
+          "name": "hidden",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:113"
+        },
+        {
+          "name": "greeting",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:117"
+        },
+        {
+          "name": "awake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:121"
+        },
+        {
+          "name": "fountain",
+          "parentState": "awake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:123"
+        },
+        {
+          "name": "shut",
+          "parentState": "fountain",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:126"
+        },
+        {
+          "name": "armored",
+          "parentState": "fountain",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:131"
+        },
+        {
+          "name": "fight",
+          "parentState": "awake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:136"
+        },
+        {
+          "name": "emerge",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:137"
+        },
+        {
+          "name": "emerge rest",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:145"
+        },
+        {
+          "name": "choose",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:150"
+        },
+        {
+          "name": "rings",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:154"
+        },
+        {
+          "name": "darting",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:159"
+        },
+        {
+          "name": "blasts",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:164"
+        },
+        {
+          "name": "chase",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:169"
+        },
+        {
+          "name": "mystical",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:174"
+        },
+        {
+          "name": "rest",
+          "parentState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:181"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:110"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 5000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:122"
+        },
+        {
+          "behavior": "MwStarLob",
+          "cycle": {
+            "flightMs": 1600,
+            "period": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:125"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:138"
+        },
+        {
+          "behavior": "MwGrow",
+          "cycle": {
+            "everyMs": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:141"
+        },
+        {
+          "behavior": "MwHeal",
+          "cycle": {
+            "coolDown": 600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:142"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:146"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 400,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:155"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:156"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1408,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:161"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1210,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:165"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 2828,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:166"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:171"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:175"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:176"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:177"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:178"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:182"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:110",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:115",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:129",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:140",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:142",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:143",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:154",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:155",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:156",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:157",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:159",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:160",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:161",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:162",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:165",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:172",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:174",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:175",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:176",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:177",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:179",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:181",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:182",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:184",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:349"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:112"
+        },
+        {
+          "arguments": {
+            "cap": 12,
+            "most": 3
+          },
+          "behavior": "MwFountainSpawns",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:122"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 0.7675675675675675
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:184"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 16,
+            "inGrace": false,
+            "targetState": "greeting"
+          },
+          "fromState": "hidden",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:115",
+          "targetState": "greeting",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "share": 1e-05,
+            "targetState": "fountain"
+          },
+          "fromState": "greeting",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:119",
+          "targetState": "fountain",
+          "type": "DamageTakenTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "armored",
+            "time": 1000
+          },
+          "fromState": "shut",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:129",
+          "targetState": "armored",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "emerge",
+            "threshold": 0.875
+          },
+          "fromState": "armored",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:133",
+          "targetState": "emerge",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "emerge rest",
+            "time": 3800
+          },
+          "fromState": "emerge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:143",
+          "targetState": "emerge rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "choose",
+            "time": 4100
+          },
+          "fromState": "emerge rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:148",
+          "targetState": "choose",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetStates": [
+              "rings",
+              "darting",
+              "blasts",
+              "chase",
+              "mystical"
+            ],
+            "time": 0
+          },
+          "fromState": "choose",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:152",
+          "targetState": null,
+          "type": "RandomTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest",
+            "time": 10000
+          },
+          "fromState": "rings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:157",
+          "targetState": "rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest",
+            "time": 10000
+          },
+          "fromState": "darting",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:162",
+          "targetState": "rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest",
+            "time": 10000
+          },
+          "fromState": "blasts",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:167",
+          "targetState": "rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest",
+            "time": 10000
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:172",
+          "targetState": "rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest",
+            "time": 10000
+          },
+          "fromState": "mystical",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:179",
+          "targetState": "rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "choose",
+            "time": 4000
+          },
+          "fromState": "rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:185",
+          "targetState": "choose",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": "Wake",
+            "range": "range"
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "objectId": "MW Gharr",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:221"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0185",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 2810,
+            "damage": 50,
+            "radius": 1,
+            "sight": 20
+          },
+          "behavior": "PulseAoe",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:71"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 2810,
+            "range": 12,
+            "speed": 2.5693693693693693
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:70"
+        },
+        {
+          "arguments": {
+            "speed": 0.37657657657657656,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:70"
+        }
+      ],
+      "objectId": "MW Iatho",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:222"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 2810
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:70"
+        },
+        {
+          "behavior": "PulseAoe",
+          "cycle": {
+            "coolDown": 2810
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:71"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:222",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:71"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": "Wake",
+            "range": "range"
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "objectId": "MW Iawa",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:283"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:283",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0185",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": "Wake",
+            "range": "range"
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "objectId": "MW Idrae",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:311"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:311",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0185",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        }
+      ],
+      "objectId": "MW Iri",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:315"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:315",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:59",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        }
+      ],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0187",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:59"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 1.5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:250"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:259"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "radius": 2.5,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.5063063063063062,
+            "speedVariance": null,
+            "target": "MW Utanu"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:253"
+        },
+        {
+          "arguments": {
+            "acquireRange": 6,
+            "radius": 2,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.5063063063063062,
+            "speedVariance": null,
+            "target": "MW Deyst"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:258"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 0.5063063063063062
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:259"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:260"
+        }
+      ],
+      "objectId": "MW Issz",
+      "phases": [
+        {
+          "name": "guard",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:251"
+        },
+        {
+          "name": "free",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:256"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:249"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:250"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:249",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:250",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:251",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:253",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:258",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:259",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:260"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 12,
+            "sameOne": false,
+            "target": "MW Utanu",
+            "targetState": "free"
+          },
+          "fromState": "guard",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:254",
+          "targetState": "free",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": "Wake",
+            "range": "range"
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "objectId": "MW Itani",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:305"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:305",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0185",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 803,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:98"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1002,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 32,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:103"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:97"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 1.218018018018018,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:97"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 1.218018018018018
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:97"
+        }
+      ],
+      "objectId": "MW Laen",
+      "phases": [
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:96"
+        },
+        {
+          "name": "rings",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:101"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:265"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 803,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:98"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1002,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:103"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:101",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:265",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:98",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:99"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 30,
+            "speed": 0.1
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:102"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rings",
+            "time": 3000
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:99",
+          "targetState": "rings",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "chase",
+            "time": 8000
+          },
+          "fromState": "rings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:104",
+          "targetState": "chase",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": "Wake",
+            "range": "range"
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "objectId": "MW Lauk",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:261"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:261",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0185",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:241"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 40
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:242"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:240"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 1.037837837837838
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:240"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:240"
+        }
+      ],
+      "objectId": "MW Lorz",
+      "phases": [
+        {
+          "name": "one",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:241"
+        },
+        {
+          "name": "two",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:242"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:239"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:241"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:242"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:239",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:240",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:241",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:242"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "two",
+            "time": 801
+          },
+          "fromState": "one",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:241",
+          "targetState": "two",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "one",
+            "time": 801
+          },
+          "fromState": "two",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:242",
+          "targetState": "one",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1002,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:332"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1002,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:341"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:331"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:340"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.7675675675675675
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:331"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:331"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.7675675675675675
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:340"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:340"
+        }
+      ],
+      "objectId": "MW Oalei",
+      "phases": [
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:330"
+        },
+        {
+          "name": "split",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:334"
+        },
+        {
+          "name": "late",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:339"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:329"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1002,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:332"
+        },
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 100000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:336"
+        },
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 100000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:337"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1002,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:341"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:329",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:330",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:331",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:332",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:333",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:334",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:336",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:337",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:338",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:339",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:340",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:341"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "children": "MW Yimi",
+            "coolDown": 100000,
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:336"
+        },
+        {
+          "arguments": {
+            "children": "MW Seus",
+            "coolDown": 100000,
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:337"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "split",
+            "threshold": 0.5
+          },
+          "fromState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:333",
+          "targetState": "split",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "late",
+            "time": 4000
+          },
+          "fromState": "split",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:338",
+          "targetState": "late",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 7,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": 51
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:269"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "cooldown": 3500,
+            "variance": 300
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:269"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.49729729729729727,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:269"
+        }
+      ],
+      "objectId": "MW Odaru",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:269"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:269"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 3500
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:269"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:269"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 803,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:98"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1002,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 32,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:103"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:97"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.7675675675675675,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:97"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.7675675675675675
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:97"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.7675675675675675,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:102"
+        },
+        {
+          "arguments": {
+            "speed": 0.38378378378378375,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:102"
+        }
+      ],
+      "objectId": "MW Oeti",
+      "phases": [
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:96"
+        },
+        {
+          "name": "rings",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:101"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:307"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 803,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:98"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1002,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:103"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:101",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:307",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:98",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:99"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rings",
+            "time": 3000
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:99",
+          "targetState": "rings",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "chase",
+            "time": 8000
+          },
+          "fromState": "rings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:104",
+          "targetState": "chase",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 60.0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:87"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:79"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 0.7675675675675675
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:79"
+        },
+        {
+          "arguments": {
+            "speed": 0.38378378378378375,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:79"
+        }
+      ],
+      "objectId": "MW Orothi",
+      "phases": [
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:78"
+        },
+        {
+          "name": "flash",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:82"
+        },
+        {
+          "name": "pop",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:86"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:225"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:83"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:87"
+        },
+        {
+          "behavior": "Timed",
+          "cycle": {
+            "period": 100
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:88"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:225",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:88"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 2.5,
+            "inGrace": false,
+            "targetState": "pop"
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:80",
+          "targetState": "pop",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "pop",
+            "time": 0
+          },
+          "fromState": "flash",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:84",
+          "targetState": "pop",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 601,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 16,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:314"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:313"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.7675675675675675,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:313"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.7675675675675675
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:313"
+        }
+      ],
+      "objectId": "MW Oshyu",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:312"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 601,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:314"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:312",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:313",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:314"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "distance"
+            ]
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        }
+      ],
+      "objectId": "MW Queq",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:308"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:308",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "positional": [
+              3
+            ]
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        }
+      ],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0186",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:51"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 1.5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:247"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "amount": 40,
+            "coolDown": 3000,
+            "range": 8,
+            "targets": [
+              "MW Vorv",
+              "MW Eango"
+            ]
+          },
+          "behavior": "MwHeal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:248"
+        }
+      ],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 40,
+            "coolDown": 3000,
+            "range": 8,
+            "targets": [
+              "MW Vorv",
+              "MW Eango"
+            ]
+          },
+          "behavior": "MwHeal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:248"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "radius": 1.5,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.8396396396396397,
+            "speedVariance": null,
+            "target": "MW Vorv"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:246"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:246"
+        }
+      ],
+      "objectId": "MW Radph",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:245"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:247"
+        },
+        {
+          "behavior": "MwHeal",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:248"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:245",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:246",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:247",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:248"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 45.0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:87"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:79"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 1.127927927927928
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:79"
+        },
+        {
+          "arguments": {
+            "speed": 0.563963963963964,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:79"
+        }
+      ],
+      "objectId": "MW Rayr",
+      "phases": [
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:78"
+        },
+        {
+          "name": "flash",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:82"
+        },
+        {
+          "name": "pop",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:86"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:309"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:83"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:87"
+        },
+        {
+          "behavior": "Timed",
+          "cycle": {
+            "period": 100
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:88"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:309",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:88"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 2.5,
+            "inGrace": false,
+            "targetState": "flash"
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:80",
+          "targetState": "flash",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "pop",
+            "time": 800
+          },
+          "fromState": "flash",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:84",
+          "targetState": "pop",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 803,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:98"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1002,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 32,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:103"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:97"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.5045045045045045,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:97"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.5045045045045045
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:97"
+        }
+      ],
+      "objectId": "MW Ril",
+      "phases": [
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:96"
+        },
+        {
+          "name": "rings",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:101"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:223"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 803,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:98"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1002,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:103"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:101",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:223",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:97",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:98",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:99"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 30,
+            "speed": 0.1
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:102"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rings",
+            "time": 3000
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:99",
+          "targetState": "rings",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "chase",
+            "time": 8000
+          },
+          "fromState": "rings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:104",
+          "targetState": "chase",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "distance"
+            ]
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        }
+      ],
+      "objectId": "MW Rilr",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:266"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:266",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "positional": [
+              3
+            ]
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        }
+      ],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0186",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:51"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 45.0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:87"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:79"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 0.9477477477477477
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:79"
+        },
+        {
+          "arguments": {
+            "speed": 0.47387387387387386,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:79"
+        }
+      ],
+      "objectId": "MW Risrr",
+      "phases": [
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:78"
+        },
+        {
+          "name": "flash",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:82"
+        },
+        {
+          "name": "pop",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:86"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:267"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:83"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:87"
+        },
+        {
+          "behavior": "Timed",
+          "cycle": {
+            "period": 100
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:88"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:267",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:88"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 2.5,
+            "inGrace": false,
+            "targetState": "flash"
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:80",
+          "targetState": "flash",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "pop",
+            "time": 400
+          },
+          "fromState": "flash",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:84",
+          "targetState": "pop",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 3410,
+            "damage": 70,
+            "radius": 3,
+            "sight": 20
+          },
+          "behavior": "PulseAoe",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:71"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 3410,
+            "range": 12,
+            "speed": 2.5693693693693693
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:70"
+        },
+        {
+          "arguments": {
+            "speed": 0.37657657657657656,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:70"
+        }
+      ],
+      "objectId": "MW SayIt",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:264"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 3410
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:70"
+        },
+        {
+          "behavior": "PulseAoe",
+          "cycle": {
+            "coolDown": 3410
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:71"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:264",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:71"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 802,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:276"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:275"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 1.037837837837838
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:275"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:275"
+        }
+      ],
+      "objectId": "MW Scheev",
+      "phases": [
+        {
+          "name": "charge",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:274"
+        },
+        {
+          "name": "armored",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:278"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:273"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 802,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:276"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.3
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:279"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:273",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:274",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:275",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:276",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:277",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:278",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:279",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:281",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:282"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 2,
+            "speed": 0.40720720720720716
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:281"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "armored",
+            "time": 4000
+          },
+          "fromState": "charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:277",
+          "targetState": "armored",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "charge",
+            "time": 3000
+          },
+          "fromState": "armored",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:282",
+          "targetState": "charge",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 1.5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:238"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:237"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 30,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 1.127927927927928
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:237"
+        }
+      ],
+      "objectId": "MW Sek",
+      "phases": [
+        {
+          "name": "still",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:235"
+        },
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:236"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:234"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:238"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:234",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:235",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:236",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:237",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:238"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 12,
+            "inGrace": false,
+            "targetState": "chase"
+          },
+          "fromState": "still",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:235",
+          "targetState": "chase",
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 802,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:233"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "radius": 4,
+            "reverse": false,
+            "speed": 1.127927927927928,
+            "targeted": true
+          },
+          "behavior": "Swirl",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:232"
+        },
+        {
+          "arguments": {
+            "speed": 0.5873873873873874,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:232"
+        }
+      ],
+      "objectId": "MW Serl",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:231"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 802,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:233"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:231",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:233"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": "Wake",
+            "range": "range"
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "objectId": "MW Seus",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:228"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:228",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0185",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        }
+      ],
+      "objectId": "MW Tal",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:244"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:244",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:59",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        }
+      ],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0187",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:59"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": "Wake",
+            "range": "range"
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        },
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+        }
+      ],
+      "objectId": "MW Tiar",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:263"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:263",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0185",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 5200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 25
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:226"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 1.6684684684684685,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:226"
+        }
+      ],
+      "objectId": "MW Uoro",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:226"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 5200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:226"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:226"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:327"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "MW Urake",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:325"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:327"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:325",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:326",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:327",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:328"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 2,
+            "speed": 0.12072072072072071
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:326"
+        },
+        {
+          "arguments": {
+            "max": 4,
+            "min": 3,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "MW Yangu"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:328"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 1500,
+            "count": 5,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": 8
+          },
+          "behavior": "MwConeShoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:324"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "coolDown": 1500,
+            "count": 5,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": 8
+          },
+          "behavior": "MwConeShoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:324"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 5,
+            "speed": 0.13693693693693695
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:323"
+        }
+      ],
+      "objectId": "MW Utanu",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:322"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "MwConeShoot",
+          "cycle": {
+            "coolDown": 1500
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:324"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:322",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:323",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:324"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 3,
+            "speed": -0.007207207207207214
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:323"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {},
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        }
+      ],
+      "objectId": "MW Vorck",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:287"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:287",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:59",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "positional": [
+              2
+            ]
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61"
+        }
+      ],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0187",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:59"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 201,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:320"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 401,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:321"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:319"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 1.037837837837838
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:319"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:319"
+        }
+      ],
+      "objectId": "MW Vorv",
+      "phases": [
+        {
+          "name": "still",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:317"
+        },
+        {
+          "name": "charge",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:318"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:316"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 201,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:320"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 401,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:321"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:316",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:317",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:318",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:319",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:320",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:321"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 12,
+            "inGrace": false,
+            "targetState": "charge"
+          },
+          "fromState": "still",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:317",
+          "targetState": "charge",
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1500,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:302"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "MW Yangu",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:300"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1500,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:302"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:300",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:301",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:302",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:303"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 2,
+            "speed": 0.37657657657657656
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:301"
+        },
+        {
+          "arguments": {
+            "max": 3,
+            "min": 2,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "MW Lauk"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:303"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 804,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 11,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:272"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:271"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 0.2396396396396396
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:271"
+        }
+      ],
+      "objectId": "MW Yimi",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:270"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 804,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:272"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:270",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:271",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:272"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 3,
+            "speed": 0.04684684684684685
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:271"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "positional": [
+              "speed"
+            ]
+          },
+          "behavior": "T",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "positional": [
+              "distance"
+            ]
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        }
+      ],
+      "objectId": "MW Zhiar",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:224"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "positional": [
+              3
+            ]
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53"
+        }
+      ],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0186",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:51"
+        }
+      ]
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:101",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:140",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:142",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:154",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:155",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:156",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:157",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:159",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:160",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:161",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:162",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:165",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:172",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:174",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:175",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:176",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:179",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:181",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:182",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:184",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:185",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:222",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:223",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:225",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:226",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:227",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:231",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:232",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:233",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:234",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:235",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:236",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:237",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:238",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:239",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:240",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:241",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:242",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:244",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:245",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:246",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:247",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:248",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:249",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:250",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:251",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:253",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:254",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:256",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:258",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:259",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:260",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:261",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:263",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:264",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:265",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:266",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:267",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:268",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:269",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:270",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:271",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:272",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:273",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:274",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:275",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:276",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:277",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:278",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:279",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:281",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:282",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:283",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:284",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:287",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:288",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:289",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:290",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:291",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:292",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:293",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:294",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:296",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:297",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:298",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:299",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:300",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:301",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:302",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:303",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:305",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:306",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:307",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:308",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:309",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:310",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:311",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:312",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:313",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:314",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:315",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:316",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:317",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:318",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:319",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:320",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:321",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:322",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:323",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:324",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:325",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:326",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:327",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:328",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:329",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:330",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:331",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:332",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:333",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:334",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:336",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:337",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:338",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:339",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:340",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:341",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:342",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:343",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:344",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:345",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:349",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:59",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:84",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:87",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:97",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:98",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MagicWoods.cs.txt:99"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "magic-woods"
 }

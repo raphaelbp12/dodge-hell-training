@@ -1,6 +1,4821 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.5
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:370"
+        },
+        {
+          "arguments": {},
+          "behavior": "TitanFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:371"
+        },
+        {
+          "arguments": {},
+          "behavior": "HallsDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:372"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Agonized Titan",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:368"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:368",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:370",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:371",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:372"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0181",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:372"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 16,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 14,
+            "shootAngle": 22.5
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:123"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 600,
+            "count": 16,
+            "defaultAngle": null,
+            "fixedAngle": 191.25,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 14,
+            "shootAngle": 22.5
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:124"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:133"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:117"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:132"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 0.408
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:132"
+        }
+      ],
+      "objectId": "LH Champion of Oryx",
+      "phases": [
+        {
+          "name": "guarded",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:118"
+        },
+        {
+          "name": "phase",
+          "parentState": "guarded",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:121"
+        },
+        {
+          "name": "rings",
+          "parentState": "guarded",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:122"
+        },
+        {
+          "name": "rest",
+          "parentState": "guarded",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:127"
+        },
+        {
+          "name": "charge",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:131"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:115"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:123"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:124"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:133"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:115",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:118",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:120",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:127",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "childrens": [
+              "LH Oryx Swordsman",
+              "LH Oryx Armorbearer",
+              "LH Oryx Admiral"
+            ],
+            "dist": 14,
+            "targetState": "charge"
+          },
+          "fromState": "guarded",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:120",
+          "targetState": "charge",
+          "type": "EntitiesNotExistsTransition"
+        },
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "rings",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "rings",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rest",
+            "time": 2400
+          },
+          "fromState": "rings",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:125",
+          "targetState": "rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "rings",
+            "time": 4600
+          },
+          "fromState": "rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:128",
+          "targetState": "rings",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1800,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:28"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 600,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:33"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 600,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:45"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 600,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:57"
+        },
+        {
+          "arguments": {
+            "counts": [
+              6,
+              6,
+              3
+            ],
+            "names": [
+              "LH Crusade Soldier",
+              "LH Crusade Shipwright",
+              "LH Crusade Explorer"
+            ]
+          },
+          "behavior": "HallsBring",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:62"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:24"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:27"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:32"
+        },
+        {
+          "arguments": {
+            "share": 0.75
+          },
+          "behavior": "SetHpShare",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:35"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:44"
+        },
+        {
+          "arguments": {
+            "share": 0.5
+          },
+          "behavior": "SetHpShare",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:47"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:56"
+        },
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "SetHpShare",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:59"
+        },
+        {
+          "arguments": {
+            "counts": [
+              6,
+              6,
+              3
+            ],
+            "names": [
+              "LH Crusade Soldier",
+              "LH Crusade Shipwright",
+              "LH Crusade Explorer"
+            ]
+          },
+          "behavior": "HallsBring",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:62"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.364
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:27"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.364
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:32"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.364
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:44"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.364
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:56"
+        }
+      ],
+      "objectId": "LH Commander of the Crusade",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:25"
+        },
+        {
+          "name": "first",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:26"
+        },
+        {
+          "name": "faster",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:31"
+        },
+        {
+          "name": "faster shield",
+          "parentState": "faster",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:34"
+        },
+        {
+          "name": "faster on",
+          "parentState": "faster",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:40"
+        },
+        {
+          "name": "armored",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:42"
+        },
+        {
+          "name": "armored shield",
+          "parentState": "armored",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:46"
+        },
+        {
+          "name": "armored on",
+          "parentState": "armored",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:52"
+        },
+        {
+          "name": "wave",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:54"
+        },
+        {
+          "name": "wave shield",
+          "parentState": "wave",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:58"
+        },
+        {
+          "name": "third",
+          "parentState": "wave",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:65"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:22"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:28"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:33"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:37"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:45"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:49"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:57"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:61"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:24",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:25",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:26",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:27",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:28",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:29",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:31",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:32",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:35",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:37",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:38",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:44",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:45",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:47",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:49",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:50",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:52",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:54",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:56",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:57",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:58",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:59",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:63",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:65"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "first",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "first",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "faster",
+            "threshold": 0.75
+          },
+          "fromState": "first",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:29",
+          "targetState": "faster",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "faster on",
+            "time": 1000
+          },
+          "fromState": "faster shield",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:38",
+          "targetState": "faster on",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "armored",
+            "threshold": 0.5
+          },
+          "fromState": "faster on",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:40",
+          "targetState": "armored",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "armored on",
+            "time": 1000
+          },
+          "fromState": "armored shield",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:50",
+          "targetState": "armored on",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "wave",
+            "threshold": 0.25
+          },
+          "fromState": "armored on",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:52",
+          "targetState": "wave",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "third",
+            "time": 1000
+          },
+          "fromState": "wave shield",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:63",
+          "targetState": "third",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1300,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:106"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1300,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:110"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:102"
+        },
+        {
+          "arguments": {
+            "speed": 0.227,
+            "stop": 4.3
+          },
+          "behavior": "CrusadeFormation",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:105"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Crusade Explorer",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:103"
+        },
+        {
+          "name": "guard",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:104"
+        },
+        {
+          "name": "alone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:109"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:100"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1300,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:106"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1300,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:110"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:100",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:105",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:110",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "guard",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "guard",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "dist": 20,
+            "sameOne": false,
+            "target": "LH Commander of the Crusade",
+            "targetState": "alone"
+          },
+          "fromState": "guard",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:107",
+          "targetState": "alone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:91"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:96"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:87"
+        },
+        {
+          "arguments": {
+            "speed": 0.551,
+            "stop": 4.3
+          },
+          "behavior": "CrusadeFormation",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:90"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:95"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.551
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:95"
+        }
+      ],
+      "objectId": "LH Crusade Shipwright",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:88"
+        },
+        {
+          "name": "guard",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:89"
+        },
+        {
+          "name": "alone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:94"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:85"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:91"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:96"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:94",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:95",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:96"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "guard",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "guard",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "dist": 20,
+            "sameOne": false,
+            "target": "LH Commander of the Crusade",
+            "targetState": "alone"
+          },
+          "fromState": "guard",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:92",
+          "targetState": "alone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": 25
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:76"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": 25
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:81"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:72"
+        },
+        {
+          "arguments": {
+            "speed": 0.641,
+            "stop": 3.3
+          },
+          "behavior": "CrusadeFormation",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:75"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:80"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.641
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:80"
+        }
+      ],
+      "objectId": "LH Crusade Soldier",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:73"
+        },
+        {
+          "name": "guard",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:74"
+        },
+        {
+          "name": "alone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:79"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:70"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:76"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:81"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:72",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:73",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:75",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:76",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:77",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:81"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "guard",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "guard",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "dist": 20,
+            "sameOne": false,
+            "target": "LH Commander of the Crusade",
+            "targetState": "alone"
+          },
+          "fromState": "guard",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:77",
+          "targetState": "alone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:359"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:355"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:356"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.74
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:356"
+        }
+      ],
+      "objectId": "LH Evil Spirit 1",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:357"
+        },
+        {
+          "name": "go",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:358"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:353"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:359"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:353",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:355",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:356",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:357",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:358",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:359"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "go",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "go",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {},
+          "behavior": "FlameCircle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:363"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "FlameCircle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:363"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Evil Spirit 3",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:363"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:363"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 10,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 36
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:305"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:306"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 10,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 36
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:312"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:313"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:302"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 1500,
+            "range": 8,
+            "speed": 1.0
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:311"
+        }
+      ],
+      "objectId": "LH Golem of Anger",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:303"
+        },
+        {
+          "name": "calm",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:304"
+        },
+        {
+          "name": "angry",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:309"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:300"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:305"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:306"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.3
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:310"
+        },
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 1500
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:311"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:312"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:313"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:300",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:302",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:303",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:304",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:305",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:306",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:307",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:309",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:310",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:311",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:312",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:313"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "calm",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "calm",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "dist": 4.5,
+            "inGrace": false,
+            "targetState": "angry"
+          },
+          "fromState": "calm",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:307",
+          "targetState": "angry",
+          "type": "PlayerWithinTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2600,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:323"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2600,
+            "coolDownOffset": 600,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 225,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:324"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2600,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:329"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2600,
+            "coolDownOffset": 600,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 225,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:330"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:319"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "radius": 2,
+            "reverse": false,
+            "speed": 0.75,
+            "targeted": false
+          },
+          "behavior": "Swirl",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:322"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "radius": 3,
+            "reverse": false,
+            "speed": 0.75,
+            "targeted": true
+          },
+          "behavior": "Swirl",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:328"
+        }
+      ],
+      "objectId": "LH Golem of Fear",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:320"
+        },
+        {
+          "name": "circle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:321"
+        },
+        {
+          "name": "hunt",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:327"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:317"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:323"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2600,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:324"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:329"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2600,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:330"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:317",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:319",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:320",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:321",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:322",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:323",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:324",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:325",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:327",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:328",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:329",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:330"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "circle",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "circle",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "hunt",
+            "threshold": 0.5
+          },
+          "fromState": "circle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:325",
+          "targetState": "hunt",
+          "type": "HpLessTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 0
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:340"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 12,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 6,
+            "shootAngle": 25
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:341"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:336"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 4.5,
+            "speed": 0.137
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:337"
+        }
+      ],
+      "objectId": "LH Golem of Sorrow",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:338"
+        },
+        {
+          "name": "go",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:339"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:334"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:340"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:341"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:334",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:336",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:337",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:338",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:339",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:340",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:341"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "go",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "go",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "armorPiercing": null,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "damage": 150,
+            "effect": "ConditionEffectIndex.Dead",
+            "effectMs": 0,
+            "fixedAngle": null,
+            "flightMs": 1500,
+            "radius": 3,
+            "range": 8,
+            "spread": 0,
+            "thrown": null
+          },
+          "behavior": "Grenade",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:395"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Grenade Trap Homing",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:395"
+        },
+        {
+          "name": "go",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:395"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:395"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Grenade",
+          "cycle": {
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "effectMs": 0,
+            "flightMs": 1500
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:395"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:395"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "go",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "go",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:248"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:241"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:243"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.84
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:243"
+        },
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:244"
+        }
+      ],
+      "objectId": "LH Grotto Bat",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:246"
+        },
+        {
+          "name": "go",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:247"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:239"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:248"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:239",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:241",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:243",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:244",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:246",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:247",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:248"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "go",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "go",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 14,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 5,
+            "startAngle": 0,
+            "turn": 5,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:198"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 14,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 5,
+            "startAngle": 120,
+            "turn": 5,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:199"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 14,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 5,
+            "startAngle": 240,
+            "turn": 5,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:200"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 14,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 5,
+            "startAngle": 0,
+            "turn": 5,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:208"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 14,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 5,
+            "startAngle": 120,
+            "turn": 5,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:209"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 14,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 5,
+            "startAngle": 240,
+            "turn": 5,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:210"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 14,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 5,
+            "startAngle": 0,
+            "turn": 5,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:219"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 14,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 5,
+            "startAngle": 120,
+            "turn": 5,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:220"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 14,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 5,
+            "startAngle": 240,
+            "turn": 5,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:221"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:195"
+        },
+        {
+          "arguments": {},
+          "behavior": "BlobBrood",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:204"
+        },
+        {
+          "arguments": {},
+          "behavior": "BlobBrood",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:214"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "radius": 2,
+            "reverse": false,
+            "speed": 0.137,
+            "targeted": false
+          },
+          "behavior": "Swirl",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:218"
+        }
+      ],
+      "objectId": "LH Grotto Blob",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:196"
+        },
+        {
+          "name": "first",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:197"
+        },
+        {
+          "name": "face1",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:203"
+        },
+        {
+          "name": "second",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:207"
+        },
+        {
+          "name": "face2",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:213"
+        },
+        {
+          "name": "third",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:217"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:193"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:198"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:199"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:200"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:208"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:209"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:210"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:219"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:220"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:221"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:193",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:196",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:197",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:200",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:204",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:205",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:207",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:208",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:209",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:210",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:214",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:215",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:217",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:218",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:219",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:220",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:221"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "first",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "first",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "face1",
+            "threshold": 0.6667
+          },
+          "fromState": "first",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:201",
+          "targetState": "face1",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "second",
+            "time": 1000
+          },
+          "fromState": "face1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:205",
+          "targetState": "second",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "face2",
+            "threshold": 0.3333
+          },
+          "fromState": "second",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:211",
+          "targetState": "face2",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "third",
+            "time": 1000
+          },
+          "fromState": "face2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:215",
+          "targetState": "third",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:258"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:254"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "radius": 2.5,
+            "reverse": false,
+            "speed": 0.948,
+            "targeted": true
+          },
+          "behavior": "Swirl",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:255"
+        }
+      ],
+      "objectId": "LH Grotto Rat",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:256"
+        },
+        {
+          "name": "go",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:257"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:252"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:258"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:252",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:257",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:258"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "go",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "go",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:235"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:228"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:230"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.3
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:230"
+        },
+        {
+          "arguments": {
+            "speed": 0.15,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:231"
+        }
+      ],
+      "objectId": "LH Grotto Slime",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:233"
+        },
+        {
+          "name": "go",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:234"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:226"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:235"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:226",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:228",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:230",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:231",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:233",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:234",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:235"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "go",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "go",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MarbleColossusFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:19"
+        },
+        {
+          "arguments": {},
+          "behavior": "MarbleColossusDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Marble Colossus",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:18"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:19"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "effect": "ConditionEffectIndex.Curse"
+          },
+          "behavior": "MarbleEyeAura",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:396"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Marble Colossus Eye",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:396"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:396"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MarbleDefenderFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:14"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:14"
+        },
+        {
+          "arguments": {},
+          "behavior": "MarbleDefenderDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:14"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Marble Defender",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:13"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:14"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 27
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:185"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 800,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 27
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:186"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2800,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 27
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:187"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:176"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:180"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 1.18
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:180"
+        },
+        {
+          "arguments": {
+            "distance": 7,
+            "speed": 0.52
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:184"
+        }
+      ],
+      "objectId": "LH Oryx Admiral",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:177"
+        },
+        {
+          "name": "dash",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:178"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:183"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:174"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:185"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:186"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:187"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:174",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:176",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:177",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:178",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:181",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:184",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:186",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:187",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:188"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "dash",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "dash",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fight",
+            "time": 1500
+          },
+          "fromState": "dash",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:181",
+          "targetState": "fight",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "dash",
+            "time": 4000
+          },
+          "fromState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:188",
+          "targetState": "dash",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:163"
+        },
+        {
+          "arguments": {},
+          "behavior": "ArmorbearerBursts",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:170"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:158"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:169"
+        },
+        {
+          "arguments": {},
+          "behavior": "ArmorbearerBursts",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:170"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "radius": 7,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.364,
+            "speedVariance": null,
+            "target": "LH Champion of Oryx"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:162"
+        },
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 0.768
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:169"
+        }
+      ],
+      "objectId": "LH Oryx Armorbearer",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:160"
+        },
+        {
+          "name": "circle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:161"
+        },
+        {
+          "name": "enraged",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:167"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:156"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:163"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.3
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:168"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:156",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:158",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:160",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:161",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:162",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:163",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:165",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:168",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "circle",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "circle",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "enraged",
+            "threshold": 0.75
+          },
+          "fromState": "circle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:164",
+          "targetState": "enraged",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "dist": 14,
+            "sameOne": false,
+            "target": "LH Champion of Oryx",
+            "targetState": "enraged"
+          },
+          "fromState": "circle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:165",
+          "targetState": "enraged",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:144"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 600,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 225,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:145"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:151"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 600,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 225,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:152"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:140"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:150"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 14,
+            "radius": 4.1,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.497,
+            "speedVariance": null,
+            "target": "LH Champion of Oryx"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:143"
+        },
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 1.13
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:150"
+        }
+      ],
+      "objectId": "LH Oryx Swordsman",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:141"
+        },
+        {
+          "name": "circle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:142"
+        },
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:149"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:138"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:144"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:145"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:151"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:152"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:140",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:142",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:143",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:144",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:147",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:149",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "circle",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "circle",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "chase",
+            "threshold": 0.3333
+          },
+          "fromState": "circle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:146",
+          "targetState": "chase",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "dist": 14,
+            "sameOne": false,
+            "target": "LH Champion of Oryx",
+            "targetState": "chase"
+          },
+          "fromState": "circle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:147",
+          "targetState": "chase",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:346"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Pot 1",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:346"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:346"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:347"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Pot 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:347"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:347"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "LH Evil Spirit 1",
+            "probability": 0.55
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:347"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:348"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Pot 3",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:348"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:348"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "LH Evil Spirit 2",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:348"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:349"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Pot 4",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:349"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:349"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "LH Evil Spirit 2",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:349"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:350"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Pot 5",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:350"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:350"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "LH Evil Spirit 2",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:350"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:351"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Pot 6",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:351"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:351"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "LH Evil Spirit 2",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:351"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:352"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Pot 7",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:352"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:352"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "LH Evil Spirit 2",
+            "probability": 1
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:352"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:386"
+        },
+        {
+          "arguments": {},
+          "behavior": "SpawnPillarGuard",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:387"
+        },
+        {
+          "arguments": {},
+          "behavior": "HallsDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:388"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Spawn Pillar",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:384"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:384",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:386",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:387",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:388"
+      ],
+      "spawns": [
+        {
+          "arguments": {},
+          "behavior": "SpawnPillarGuard",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:387"
+        }
+      ],
+      "transitions": [],
+      "unparsed": [
+        {
+          "ref": "U0182",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:388"
+        }
+      ]
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "grows": false,
+            "next": "LH Spectral Sentry2",
+            "stayMs": 16660
+          },
+          "behavior": "SpectralSentry",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:364"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Spectral Sentry",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:364"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "SpectralSentry",
+          "cycle": {
+            "stayMs": 16660
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:364"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:364"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "grows": true,
+            "next": null,
+            "stayMs": 0
+          },
+          "behavior": "SpectralSentry",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:367"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Spectral Sentry Dying",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:367"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "SpectralSentry",
+          "cycle": {
+            "stayMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:367"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:367"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "grows": true,
+            "next": "LH Spectral Sentry3",
+            "stayMs": 16660
+          },
+          "behavior": "SpectralSentry",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:365"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Spectral Sentry2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:365"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "SpectralSentry",
+          "cycle": {
+            "stayMs": 16660
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:365"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:365"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "grows": true,
+            "next": "LH Spectral Sentry Dying",
+            "stayMs": 16660
+          },
+          "behavior": "SpectralSentry",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:366"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Spectral Sentry3",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:366"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "SpectralSentry",
+          "cycle": {
+            "stayMs": 16660
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:366"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:366"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 18,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 14,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:270"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:281"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 1400,
+            "count": 18,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 14,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:294"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "share": 0.25
+          },
+          "behavior": "HallsHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:265"
+        },
+        {
+          "arguments": {},
+          "behavior": "SelfArmorBreak",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:266"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:269"
+        },
+        {
+          "arguments": {
+            "share": 0.66
+          },
+          "behavior": "SetHpShare",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:276"
+        },
+        {
+          "arguments": {
+            "share": 0.33
+          },
+          "behavior": "SetHpShare",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:287"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.66
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:269"
+        },
+        {
+          "arguments": {
+            "coolDown": 2000,
+            "range": 10,
+            "speed": 1.5
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:293"
+        }
+      ],
+      "objectId": "LH Tormented Golem",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:267"
+        },
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:268"
+        },
+        {
+          "name": "middle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:273"
+        },
+        {
+          "name": "middle shield",
+          "parentState": "middle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:275"
+        },
+        {
+          "name": "middle on",
+          "parentState": "middle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:280"
+        },
+        {
+          "name": "lunge",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:285"
+        },
+        {
+          "name": "lunge shield",
+          "parentState": "lunge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:286"
+        },
+        {
+          "name": "lunge on",
+          "parentState": "lunge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:291"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:263"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:270"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:281"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.3
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:292"
+        },
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:293"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 1400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:294"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:263",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:265",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:266",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:267",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:268",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:269",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:270",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:271",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:273",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:274",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:275",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:276",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:278",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:280",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:281",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:282",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:285",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:286",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:287",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:289",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:291",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:292",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:293",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:294"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "once": false,
+            "speed": 0.66
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:274"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "chase",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "chase",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "middle",
+            "threshold": 0.66
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:271",
+          "targetState": "middle",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "middle on",
+            "time": 800
+          },
+          "fromState": "middle shield",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:278",
+          "targetState": "middle on",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "lunge",
+            "threshold": 0.33
+          },
+          "fromState": "middle on",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:282",
+          "targetState": "lunge",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "lunge on",
+            "time": 800
+          },
+          "fromState": "lunge shield",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:289",
+          "targetState": "lunge on",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:391"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Wall Trap E",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:391"
+        },
+        {
+          "name": "go",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:391"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:391"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:391"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:391"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "go",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "go",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:394"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Wall Trap N",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:394"
+        },
+        {
+          "name": "go",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:394"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:394"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:394"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:394"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "go",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "go",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 90,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:392"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Wall Trap S",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:392"
+        },
+        {
+          "name": "go",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:392"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:392"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:392"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:392"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "go",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "go",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 12,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:393"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Wall Trap W",
+      "phases": [
+        {
+          "name": "phase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:393"
+        },
+        {
+          "name": "go",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:393"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:393"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:393"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:393"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": true,
+            "targetState": "go",
+            "time": 1000
+          },
+          "fromState": "phase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+          "targetState": "go",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:100",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:105",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:140",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:142",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:147",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:149",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:156",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:158",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:160",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:161",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:162",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:163",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:165",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:174",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:176",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:178",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:18",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:181",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:184",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:185",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:187",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:193",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:196",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:204",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:205",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:207",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:208",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:209",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:210",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:213",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:214",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:215",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:217",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:218",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:219",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:22",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:220",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:226",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:230",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:231",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:233",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:234",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:235",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:239",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:24",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:241",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:243",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:244",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:246",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:247",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:248",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:25",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:252",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:254",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:255",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:256",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:257",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:258",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:26",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:263",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:265",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:266",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:267",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:268",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:269",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:27",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:270",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:271",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:273",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:274",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:275",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:276",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:278",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:28",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:280",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:281",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:282",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:285",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:286",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:287",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:289",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:29",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:291",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:292",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:293",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:294",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:300",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:302",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:303",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:304",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:305",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:306",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:307",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:309",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:31",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:310",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:311",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:312",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:313",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:317",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:319",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:32",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:320",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:321",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:322",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:323",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:324",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:325",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:327",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:328",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:329",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:33",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:330",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:334",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:336",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:337",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:338",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:339",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:34",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:340",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:341",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:346",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:347",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:348",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:349",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:35",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:350",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:351",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:352",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:353",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:355",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:356",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:357",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:358",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:359",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:363",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:364",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:365",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:366",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:367",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:368",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:37",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:370",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:371",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:372",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:384",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:386",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:387",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:388",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:391",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:392",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:393",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:394",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:395",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:396",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:44",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:54",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:59",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:63",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:65",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:72",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:73",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:77",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:81",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:85",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:87",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:89",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:91",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:92",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:94",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LostHalls.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:13",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:14",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:18",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:19"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "lost-halls"
 }

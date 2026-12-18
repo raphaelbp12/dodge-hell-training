@@ -1,9 +1,78 @@
 {
   "behaviorFile": "behaviors/sprite-world.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "Limon the Sprite God"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/SpriteWorldMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [
+    "Sprite Portal Close"
+  ],
+  "minions": [],
+  "primaryEnemies": [
+    "Limon Element 1",
+    "Limon Element 2",
+    "Limon Element 3",
+    "Limon Element 4",
+    "Native Craig",
+    "Native Darkness Sprite",
+    "Native Fire Sprite",
+    "Native Greater Darkness Sprite",
+    "Native Greater Fire Sprite",
+    "Native Greater Ice Sprite",
+    "Native Greater Magic Sprite",
+    "Native Greater Nature Sprite",
+    "Native Ice Sprite",
+    "Native Magic Sprite",
+    "Native Nature Sprite",
+    "Native Sprite God",
+    "Sprite Portal Active",
+    "Sprite Portal Generator",
+    "Sprite Portal Summon"
+  ],
+  "projectiles": [
+    "Limon Element 1#0",
+    "Limon Element 1#1",
+    "Limon Element 2#0",
+    "Limon Element 2#1",
+    "Limon Element 3#0",
+    "Limon Element 3#1",
+    "Limon Element 4#0",
+    "Limon Element 4#1",
+    "Native Darkness Sprite#0",
+    "Native Fire Sprite#0",
+    "Native Greater Darkness Sprite#0",
+    "Native Greater Fire Sprite#0",
+    "Native Greater Ice Sprite#0",
+    "Native Greater Magic Sprite#0",
+    "Native Greater Nature Sprite#0",
+    "Native Ice Sprite#0",
+    "Native Magic Sprite#0",
+    "Native Nature Sprite#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/SpriteWorldAttacks.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpriteWorld.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/SpriteWorld.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/SpriteWorldMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/SpriteWorldPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "sprite-world",
-  "worldClass": null
+  "worldClass": "SpriteWorld",
+  "worldClasses": [
+    "SpriteWorld",
+    "SpriteWorldMapGenerator",
+    "SpriteWorldPrefabs"
+  ]
 }

@@ -1,9 +1,73 @@
 {
   "behaviorFile": "behaviors/abyss-of-demons.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "Archdemon Malphas"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/AbyssMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [],
+  "primaryEnemies": [
+    "Abyss Idol",
+    "Blacksmith of the Abyss",
+    "Brute Warrior of the Abyss",
+    "Brute of the Abyss",
+    "Demon Mage of the Abyss",
+    "Demon Warrior of the Abyss",
+    "Demon of the Abyss",
+    "Imp of the Abyss",
+    "Malphas Hound",
+    "Malphas Missile",
+    "Malphas Protector",
+    "White Demon of the Abyss"
+  ],
+  "projectiles": [
+    "Abyss Idol#0",
+    "Abyss Idol#2",
+    "Abyss Idol#5",
+    "Blacksmith of the Abyss#0",
+    "Brute Warrior of the Abyss#0",
+    "Brute of the Abyss#0",
+    "Demon Mage of the Abyss#0",
+    "Demon Warrior of the Abyss#0",
+    "Demon of the Abyss#0",
+    "Imp of the Abyss#0",
+    "Malphas Hound#0",
+    "Malphas Missile#0",
+    "Malphas Protector#0",
+    "Malphas Protector#1",
+    "White Demon of the Abyss#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/AbyssTreasureSeal.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/LavaBomb.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/OrbitSlots.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/ShootToward.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/ShootTurning.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/ShootVolleys.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/SpawnPack.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/Swirl.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Abyss.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/Abyss.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/AbyssMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/AbyssPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "abyss-of-demons",
-  "worldClass": null
+  "worldClass": "Abyss",
+  "worldClasses": [
+    "Abyss",
+    "AbyssMapGenerator",
+    "AbyssPrefabs"
+  ]
 }

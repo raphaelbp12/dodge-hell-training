@@ -1,9 +1,67 @@
 {
   "behaviorFile": "behaviors/spider-den.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "Arachna the Spider Queen"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/SpiderDenMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [
+    "Spider Webbed Chest"
+  ],
+  "minions": [],
+  "primaryEnemies": [
+    "Arachna Web Spoke 1",
+    "Arachna Web Spoke 2",
+    "Arachna Web Spoke 3",
+    "Arachna Web Spoke 4",
+    "Arachna Web Spoke 5",
+    "Arachna Web Spoke 6",
+    "Arachna Web Spoke 7",
+    "Arachna Web Spoke 8",
+    "Arachna Web Spoke 9",
+    "Black Den Spider",
+    "Black Spotted Den Spider",
+    "Brown Den Spider",
+    "Green Den Spider Hatchling",
+    "Red Spotted Den Spider",
+    "Spider Egg Sac"
+  ],
+  "projectiles": [
+    "Arachna the Spider Queen#0",
+    "Arachna the Spider Queen#1",
+    "Black Den Spider#0",
+    "Black Spotted Den Spider#0",
+    "Brown Den Spider#0",
+    "Green Den Spider Hatchling#0",
+    "Red Spotted Den Spider#0",
+    "Red Spotted Den Spider#1",
+    "Red Spotted Den Spider#2"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/ShootVolleys.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/ShotStart.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/SpiderDen.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/SpiderDen.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/SpiderDenMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/SpiderDenPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "spider-den",
-  "worldClass": null
+  "worldClass": "SpiderDen",
+  "worldClasses": [
+    "SpiderDen",
+    "SpiderDenMapGenerator",
+    "SpiderDenPrefabs"
+  ]
 }

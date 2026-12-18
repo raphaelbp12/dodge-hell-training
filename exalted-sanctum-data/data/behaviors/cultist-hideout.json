@@ -1,6 +1,2083 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:28"
+        },
+        {
+          "arguments": {
+            "gap": 40,
+            "lines": null,
+            "redactedDialogueFields": [
+              "lines"
+            ],
+            "shape": "Cult.Cross"
+          },
+          "behavior": "CultistBoss",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:29"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Argus",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:26"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "CultistBoss",
+          "cycle": {
+            "gap": 40
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:29"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:26",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:28",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:29"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:68"
+        },
+        {
+          "arguments": {},
+          "behavior": "BalaamOpening",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:73"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:71"
+        }
+      ],
+      "objectId": "LH Balaam",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:66"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:66",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:71",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:73",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:75",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:76"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 2,
+            "speed": 0.22702702702702704
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:70"
+        },
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "LH Balaam 1",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:74"
+        },
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "LH Balaam 2",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:75"
+        },
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "LH Balaam 3",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:76"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "arguments": {},
+          "behavior": "WingedRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:82"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:81"
+        },
+        {
+          "arguments": {},
+          "behavior": "WingedRing",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:82"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Balaam 1",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:79"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:81",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:82"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 800,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 30,
+            "shootAngle": 28
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:89"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:87"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:88"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 30,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 0.40720720720720716
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:88"
+        }
+      ],
+      "objectId": "LH Balaam 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:85"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:89"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:87",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:89"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 800,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 30,
+            "shootAngle": 144
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:96"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:94"
+        },
+        {
+          "arguments": {},
+          "behavior": "SideStep",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:95"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Balaam 3",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:92"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:96"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:94",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:95",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:96"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:42"
+        },
+        {
+          "arguments": {
+            "gap": 30,
+            "lines": null,
+            "redactedDialogueFields": [
+              "lines"
+            ],
+            "shape": "Cult.Triangle"
+          },
+          "behavior": "CultistBoss",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:43"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Basaran",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:40"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "CultistBoss",
+          "cycle": {
+            "gap": 30
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:43"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:43"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "count": 12,
+            "defaultAngle": null,
+            "fixedAngle": 345.0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 30,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:215"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "MinionShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:210"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:212"
+        },
+        {
+          "arguments": {},
+          "behavior": "DemonKeeper",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:216"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 4,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.40720720720720716
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:212"
+        },
+        {
+          "arguments": {
+            "speed": 0.27207207207207207,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:213"
+        }
+      ],
+      "objectId": "LH Black Cultist",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:208"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:215"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:208",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:210",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:212",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:215",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:216"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 250,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:162"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "MinionShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:152"
+        },
+        {
+          "arguments": {
+            "range": 11,
+            "targetState": "awake"
+          },
+          "behavior": "CultistWake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:155"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:159"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 11,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.49729729729729727
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:159"
+        },
+        {
+          "arguments": {
+            "speed": 0.31711711711711715,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:160"
+        }
+      ],
+      "objectId": "LH Blue Cultist",
+      "phases": [
+        {
+          "name": "asleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:153"
+        },
+        {
+          "name": "awake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:157"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:150"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 250,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:162"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:153",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:155",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:157",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:159",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:160",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:162"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "CultFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:17"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Cult Controller",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:15"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:15",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:17"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:49"
+        },
+        {
+          "arguments": {
+            "gap": 60,
+            "lines": null,
+            "redactedDialogueFields": [
+              "lines"
+            ],
+            "shape": "Cult.Square"
+          },
+          "behavior": "CultistBoss",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:50"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Dirge",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:47"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "CultistBoss",
+          "cycle": {
+            "gap": 60
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:50"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:47",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:49",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:50"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2610,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 360,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:239"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2610,
+            "coolDownOffset": 200,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 360,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:240"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2610,
+            "coolDownOffset": 400,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 360,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:241"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2610,
+            "coolDownOffset": 400,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 405,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:242"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2610,
+            "coolDownOffset": 600,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 405,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:243"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2610,
+            "coolDownOffset": 800,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 405,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 20,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:244"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:245"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "MinionShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:234"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:237"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 6,
+            "speed": 0.5873873873873874
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:236"
+        },
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 7,
+            "skip": 0,
+            "speed": 0.5873873873873874
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:237"
+        }
+      ],
+      "objectId": "LH Fire Demon",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:232"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2610,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:239"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2610,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:240"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2610,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:241"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2610,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:242"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2610,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:243"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2610,
+            "coolDownOffset": 800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:244"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:245"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:234",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:236",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:237",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:239",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:240",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:241",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:242",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:243",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:244",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:245"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:35"
+        },
+        {
+          "arguments": {
+            "gap": 72,
+            "lines": null,
+            "redactedDialogueFields": [
+              "lines"
+            ],
+            "shape": "Cult.Pentagon"
+          },
+          "behavior": "CultistBoss",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:36"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Gaius",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:33"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "CultistBoss",
+          "cycle": {
+            "gap": 72
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:36"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:35",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:36"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7.5,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:228"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "MinionShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:221"
+        },
+        {
+          "arguments": {
+            "range": 11,
+            "targetState": "awake"
+          },
+          "behavior": "CultistWake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:224"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:227"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 11,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 0.9477477477477477
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:227"
+        }
+      ],
+      "objectId": "LH Green Cultist",
+      "phases": [
+        {
+          "name": "asleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:222"
+        },
+        {
+          "name": "awake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:226"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:219"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:228"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:219",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:222",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:226",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:227",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:228"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:255"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "MinionShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:250"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:253"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 2,
+            "radius": 1.5,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.7675675675675675,
+            "speedVariance": null,
+            "target": null
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:252"
+        },
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 1.5,
+            "skip": 0,
+            "speed": 0.7675675675675675
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:253"
+        }
+      ],
+      "objectId": "LH Ice Demon",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:248"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:255"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:248",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:250",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:252",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:253",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:255"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:265"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "MinionShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:260"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:262"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "range": 15,
+            "speed": 1.037837837837838
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:262"
+        },
+        {
+          "arguments": {
+            "speed": 0.7675675675675675,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:263"
+        }
+      ],
+      "objectId": "LH Lightning Demon",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:258"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:265"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:258",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:260",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:262",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:263",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:265"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:22"
+        },
+        {
+          "arguments": {
+            "gap": 50,
+            "lines": [],
+            "shape": "Cult.Circle8"
+          },
+          "behavior": "CultistBoss",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:23"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Malus",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:20"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "CultistBoss",
+          "cycle": {
+            "gap": 50
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:23"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:23"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:101"
+        },
+        {
+          "arguments": {},
+          "behavior": "MalusFinal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:102"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Malus 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:99"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:101",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:99"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:103"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:56"
+        },
+        {
+          "arguments": {},
+          "behavior": "MolekFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:57"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Molek",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:54"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:54",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:56",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:57"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 90,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 0.5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:62"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:63"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Molek Flame",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:60"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:62"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:63"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:60",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:63"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 337.5,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 13,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:204"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "MinionShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:197"
+        },
+        {
+          "arguments": {
+            "range": 11,
+            "targetState": "awake"
+          },
+          "behavior": "CultistWake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:200"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:203"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 11,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.40720720720720716
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:203"
+        }
+      ],
+      "objectId": "LH Purple Cultist",
+      "phases": [
+        {
+          "name": "asleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:198"
+        },
+        {
+          "name": "awake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:202"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:195"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:204"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:197",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:200",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:202",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:204"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 5400,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 11,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:144"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 5400,
+            "coolDownOffset": 1800,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 11,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:145"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 5400,
+            "coolDownOffset": 3600,
+            "count": 12,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 11,
+            "shootAngle": 12
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:146"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "MinionShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:134"
+        },
+        {
+          "arguments": {
+            "range": 11,
+            "targetState": "awake"
+          },
+          "behavior": "CultistWake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:137"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:141"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 11,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.49729729729729727
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:141"
+        },
+        {
+          "arguments": {
+            "speed": 0.31711711711711715,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:142"
+        }
+      ],
+      "objectId": "LH Red Cultist",
+      "phases": [
+        {
+          "name": "asleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:135"
+        },
+        {
+          "name": "awake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:139"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:132"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 5400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:144"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 5400,
+            "coolDownOffset": 1800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:145"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 5400,
+            "coolDownOffset": 3600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:146"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:139",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:142",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:144",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:146"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "MinionShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:181"
+        },
+        {
+          "arguments": {
+            "range": 11,
+            "targetState": "awake"
+          },
+          "behavior": "CultistWake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:184"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:188"
+        },
+        {
+          "arguments": {},
+          "behavior": "SwingingCross",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:191"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 11,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.31711711711711715
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:188"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:189"
+        }
+      ],
+      "objectId": "LH White Cultist",
+      "phases": [
+        {
+          "name": "asleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:182"
+        },
+        {
+          "name": "awake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:186"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:179"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:179",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:181",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:182",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:184",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:186",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:188",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:191"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 25
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:175"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "sharePerPlayer": "MinionShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:168"
+        },
+        {
+          "arguments": {
+            "range": 11,
+            "targetState": "awake"
+          },
+          "behavior": "CultistWake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:171"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.31711711711711715,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:174"
+        }
+      ],
+      "objectId": "LH Yellow Cultist",
+      "phases": [
+        {
+          "name": "asleep",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:169"
+        },
+        {
+          "name": "awake",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:173"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:166"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:175"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:168",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:174",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:175"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:101",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:142",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:15",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:153",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:155",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:157",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:159",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:160",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:162",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:17",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:174",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:175",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:179",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:181",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:182",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:184",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:191",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:20",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:202",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:204",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:208",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:210",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:212",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:213",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:215",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:216",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:219",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:22",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:222",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:226",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:227",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:23",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:232",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:234",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:236",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:237",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:239",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:240",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:241",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:242",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:243",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:244",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:245",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:248",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:250",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:252",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:253",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:255",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:258",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:26",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:260",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:262",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:263",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:265",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:28",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:29",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:33",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:35",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:36",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:54",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:60",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:63",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:66",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:73",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:81",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:85",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:87",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:89",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:92",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:94",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:95",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.CultistHideout.cs.txt:99"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "cultist-hideout"
 }

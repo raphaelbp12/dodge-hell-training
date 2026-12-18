@@ -2838,6 +2838,11 @@ def build_behavior_archive(
             if str(cls.get("name")) != "BehaviorDb":
                 class_records.append((rel, cls))
     behavior_names, transition_names, signatures = _classifier_behavior_names(class_records)
+    behavior_class_sources: dict[str, str] = {}
+    for rel, cls in class_records:
+        behavior_class_sources.setdefault(
+            str(cls.get("name")), f"extract/{rel}:{cls.get('line')}"
+        )
 
     # Shared behavior vocabulary (class/constructor/method signatures only).
     shared_helpers: dict[str, object] = {}
@@ -3276,9 +3281,1992 @@ def build_behavior_archive(
         "archetypes": archetypes,
         "sharedHelpers": shared_helpers,
         "worldIndex": world_index,
+        "behaviorClassSources": behavior_class_sources,
         "conflicts": conflicts,
         "gaps": gaps,
         "unparsed": unparsed.records,
+    }
+
+
+WORLD_EXTRA_CODE_TOKENS = {
+    "legacy-shatters": (
+        "BehaviorDb.Shatters",
+        "BehaviorDb.ShattersVillage",
+        "BehaviorDb.ShattersBlobombs",
+        "BehaviorDb.RealmEncountersShatters",
+    ),
+    "oryxmania": ("XolotlArena", "XolotlRoom"),
+    "the-machine-and-inner-workings": (
+        "InnerWorkings",
+        "InnerWorkings.Panel",
+        "InnerWorkings.Run",
+        "InnerWorkings.Scenery",
+        "InnerWorkings.Chatter",
+    ),
+    "oryxs-castle-chamber-and-wine-cellar": ("OryxChamber",),
+    "infested-oryx": ("OryxChamber", "WineCellar"),
+    "the-shatters": ("UsePortalPacketHandler.Shatters",),
+    "oryxs-sanctuary": ("OryxSanctuaryWing",),
+}
+
+WORLD_DB_PRIMARY = {
+    "BehaviorDb.CnidarianReef": "cnidarian-reef",
+    "BehaviorDb.OryxInfested": "infested-oryx",
+    "BehaviorDb.UndeadLair": "undead-lair",
+    "BehaviorDb.HeroicUndeadLair": "heroic-undead-lair",
+    "BehaviorDb.Shatters": "the-shatters",
+    "BehaviorDb.Ocean": "ocean-trench",
+    "BehaviorDb.PuppetEncore": "puppet-masters-encore",
+    "BehaviorDb.OryxSanctuaryO3": "oryxs-sanctuary",
+    "BehaviorDb.OryxmaniaArena.Puppet": "puppet-masters-encore",
+}
+
+HAZARD_GROUND_PATTERNS = (
+    "black water", "creepasite", "dark water", "dirt hole", "fire", "hot",
+    "lava", "no sink", "no walk", "nosink", "nowalk", "puke", "pure evil",
+    "quicksand", "sludge", "space", "spike", "void",
+)
+
+ATTACK_TYPE_KEYWORDS = (
+    "shoot", "attack", "volley", "grenade", "bomb", "laser", "ring",
+    "burst", "wave", "nova", "flame", "turret", "puke", "fire", "shot",
+    "aimed", "spray",
+)
+MOVEMENT_TYPE_KEYWORDS = (
+    "move", "wander", "follow", "orbit", "swirl", "charge", "stay",
+    "return", "home", "backandforth", "buzz", "cornerhop", "protect",
+    "patrol", "swirl", "reposition",
+)
+SPAWN_TYPE_KEYWORDS = (
+    "spawn", "transform", "reproduce", "toss", "onDeath", "ondeath",
+    "keepchildren", "summon", "create",
+)
+HEAL_TYPE_KEYWORDS = ("heal",)
+
+KNOWN_BEHAVIOR_TYPES = {
+    "Shoot", "ShootTurning", "ShootSwing", "ShootVolleys", "ShootToward",
+    "ShootRandomDirection", "ShootGroup", "ShootMulti", "ShapeModes",
+    "AimedLaser", "BombPattern", "Grenade", "Wander", "Follow", "Orbit",
+    "OrbitSlots", "Swirl", "Charge", "StayBack", "StayCloseToSpawn",
+    "ReturnToSpawn", "MoveTo", "BackAndForth", "Buzz", "CornerHop",
+    "Protect", "StayAbove", "Prioritize", "Sequence", "Timed",
+    "ChooseRandom", "If", "Spawn", "SpawnGroup", "SpawnPack", "Reproduce",
+    "TossObject", "InvisiToss", "Transform", "TransformOnDeath",
+    "SpawnOnDeath", "Decay", "Suicide", "RemoveEntity", "OnDeath",
+    "OnDeathBehavior", "ApplySetpiece", "Speak", "ConditionalEffect",
+    "ChangeSize", "SetAltTexture", "SetStyle", "Flash", "FlashRepeat",
+    "PlaySound", "SwitchMusic", "ChangeGroundOnDeath", "StyleCycle",
+    "Taunt", "Order", "Heal", "HealSelf", "HealGroup", "HealOnDeath",
+    "InvisToss", "RealmPortal", "SetConditionEffect", "ConditionEffect",
+    "Buff", "DeBuff", "AddChild", "RemoveChild", "KeepChildren",
+    "Stun", "Stasis", "Petrify", "Paralyze", "Daze", "Weak", "Sick",
+    "Silence", "Blind", "ArmorBroken", "ArmorBreak", "Invulnerable",
+}
+
+
+def _unescape_csharp_literal(raw: str) -> str:
+    return raw.replace('\\"', '"').replace("\\\\", "\\")
+
+
+def _csharp_literals(text: str) -> list[str]:
+    return [
+        _unescape_csharp_literal(match.group(1))
+        for match in re.finditer(r'"((?:[^"\\]|\\.)*)"', text)
+    ]
+
+
+def _safe_numeric_expr(expr: str, symbols: dict[str, float]) -> float | int | None:
+    import ast as _ast
+
+    cleaned = re.sub(r"(?<=\d)[fFdDmM]\b", "", expr.strip())
+    if not cleaned or len(cleaned) > 80:
+        return None
+    try:
+        node = _ast.parse(cleaned, mode="eval").body
+    except SyntaxError:
+        return None
+
+    def evaluate(item: object) -> float | int | None:
+        if isinstance(item, _ast.Constant):
+            if isinstance(item.value, bool):
+                return None
+            if isinstance(item.value, (int, float)):
+                return item.value
+            return None
+        if isinstance(item, _ast.Name):
+            return symbols.get(item.id)
+        if isinstance(item, _ast.UnaryOp) and isinstance(item.op, (_ast.USub, _ast.UAdd)):
+            inner = evaluate(item.operand)
+            if inner is None:
+                return None
+            return -inner if isinstance(item.op, _ast.USub) else inner
+        if isinstance(item, _ast.BinOp) and isinstance(item.op, (_ast.Add, _ast.Sub, _ast.Mult, _ast.Div)):
+            left = evaluate(item.left)
+            right = evaluate(item.right)
+            if left is None or right is None:
+                return None
+            if isinstance(item.op, _ast.Add):
+                return left + right
+            if isinstance(item.op, _ast.Sub):
+                return left - right
+            if isinstance(item.op, _ast.Mult):
+                return left * right
+            if right == 0:
+                return None
+            return left / right
+        return None
+
+    value = evaluate(node)
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return value
+
+
+def _extract_numeric_symbols(text: str) -> dict[str, float | int]:
+    symbols: dict[str, float | int] = {}
+    for line in text.splitlines():
+        if "const" not in line and "readonly" not in line:
+            continue
+        if "(" in line.split("=", 1)[0]:
+            continue
+        for match in re.finditer(r"\b([A-Za-z_]\w*)\s*=\s*([^,;]+)", line):
+            name = match.group(1)
+            if name in ("new", "true", "false", "null"):
+                continue
+            value = _safe_numeric_expr(match.group(2), symbols)
+            if value is not None:
+                symbols[name] = value
+    return symbols
+
+
+def _top_level_classes(text: str) -> list[tuple[int, str]]:
+    result: list[tuple[int, str]] = []
+    for match in re.finditer(
+        r"^ {0,4}(?:public|internal|private|protected)?\s*"
+        r"(?:static\s+|sealed\s+|abstract\s+|partial\s+)*class\s+(\w+)",
+        text,
+        re.M,
+    ):
+        result.append((match.start(), match.group(1)))
+    return result
+
+
+def _class_at(classes: list[tuple[int, str]], pos: int) -> str | None:
+    name = None
+    for start, ident in classes:
+        if start <= pos:
+            name = ident
+        else:
+            break
+    return name
+
+
+def _scripted_placements_for_file(rel: str, text: str) -> list[dict[str, object]]:
+    symbols = _extract_numeric_symbols(text)
+    lines = text.splitlines()
+    records: list[dict[str, object]] = []
+
+    def add_record(object_id: str, x: object, y: object, line_no: int,
+                   **extra: object) -> None:
+        if not object_id or len(object_id) > 120:
+            return
+        record: dict[str, object] = {
+            "objectId": object_id,
+            "x": x,
+            "y": y,
+            "units": "world-units",
+            "source": f"extract/{rel}:{line_no}",
+        }
+        record.update(extra)
+        records.append(record)
+
+    offset_mode = False
+    if re.search(r"Move\(\s*CentreX\s*\+\s*dx\s*,\s*CentreY\s*\+\s*dy\s*\)", text):
+        offset_mode = True
+    base_x = symbols.get("CentreX")
+    base_y = symbols.get("CentreY")
+    if offset_mode and base_x is not None and base_y is not None:
+        base_extra = {
+            "coordinateSpace": "offset-from-constants",
+            "offsetBase": {"x": base_x, "y": base_y, "constants": ["CentreX", "CentreY"]},
+        }
+    else:
+        offset_mode = False
+        base_extra = {}
+
+    def line_of(offset: int) -> int:
+        return text.count("\n", 0, offset) + 1
+
+    # Spawn tables: "Object Id|x,y"
+    for match in re.finditer(
+        r'"([^"|\n]{1,100})\|\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)"',
+        text,
+    ):
+        add_record(
+            match.group(1),
+            _safe_numeric_expr(match.group(2), symbols),
+            _safe_numeric_expr(match.group(3), symbols),
+            line_of(match.start()),
+            table="spawn-table",
+        )
+
+    # Tuple.Create("Object Id", x, y)
+    for match in re.finditer(
+        r'Tuple\.Create\(\s*"([^"]+)"\s*,\s*([^,()]+?)\s*,\s*([^,()]+?)\s*\)',
+        text,
+    ):
+        x = _safe_numeric_expr(match.group(2), symbols)
+        y = _safe_numeric_expr(match.group(3), symbols)
+        if x is not None and y is not None:
+            add_record(match.group(1), x, y, line_of(match.start()), table="tuple")
+
+    # Dictionary<string, Position> anchors: { "id", new Position { X = x, Y = y } }
+    for match in re.finditer(
+        r'\{\s*"([^"]+)"\s*,\s*new Position\s*\{\s*X\s*=\s*([^,}]+?)\s*,\s*Y\s*=\s*([^}]+?)\s*\}\s*\}',
+        text,
+    ):
+        x = _safe_numeric_expr(match.group(2), symbols)
+        y = _safe_numeric_expr(match.group(3), symbols)
+        if x is not None and y is not None:
+            add_record(
+                match.group(1), x, y, line_of(match.start()),
+                table="position-dictionary",
+            )
+
+    # Add("Object Id", x, y)
+    for match in re.finditer(
+        r'(?<![\w.])Add\(\s*(?:"([^"]+)"|([A-Za-z_]\w*))\s*,\s*([^,()]+?)\s*,\s*([^,()]+?)\s*\)',
+        text,
+    ):
+        object_id = match.group(1)
+        if not object_id:
+            continue
+        x = _safe_numeric_expr(match.group(3), symbols)
+        y = _safe_numeric_expr(match.group(4), symbols)
+        if x is not None and y is not None:
+            add_record(object_id, x, y, line_of(match.start()), table="add")
+
+    # Entity.Resolve(Manager, "Object Id"); var.Move(x, y)
+    resolved: list[tuple[int, str, str]] = []
+    for match in re.finditer(
+        r'(?:var|[A-Za-z_][\w<>.]*)\s+(\w+)\s*=\s*Entity\.Resolve\([^,]+,\s*"([^"]+)"\)',
+        text,
+    ):
+        resolved.append((match.end(), match.group(1), match.group(2)))
+    for position, var_name, object_id in resolved:
+        move = re.search(
+            rf"\b{re.escape(var_name)}\.Move\(\s*([^,()]+?)\s*,\s*([^,()]+?)\s*\)",
+            text[position:position + 900],
+        )
+        if not move:
+            continue
+        x = _safe_numeric_expr(move.group(1), symbols)
+        y = _safe_numeric_expr(move.group(2), symbols)
+        if x is not None and y is not None:
+            add_record(
+                object_id, x, y, line_of(position + move.start()), table="resolve-move"
+            )
+
+    # Float pair arrays such as VentSpots used by a single literal object resolver.
+    resolved_literals = re.findall(
+        r'Entity\.Resolve\([^,]+,\s*"([^"]+)"\)', text
+    )
+    if resolved_literals:
+        for array_match in re.finditer(
+            r"(?:float|double)\[\]\[\]\s+(\w+)\s*=\s*\{(.*?)\};", text, re.S
+        ):
+            array_name = array_match.group(1)
+            if not array_name.lower().endswith(("spots", "points")):
+                continue
+            body = array_match.group(2)
+            body_start = array_match.start(2)
+            for pair in re.finditer(
+                r"new\[\]\s*\{\s*(-?\d+(?:\.\d+)?)[fFdD]?\s*,\s*(-?\d+(?:\.\d+)?)[fFdD]?\s*\}",
+                body,
+            ):
+                x = _safe_numeric_expr(pair.group(1), symbols)
+                y = _safe_numeric_expr(pair.group(2), symbols)
+                if x is not None and y is not None:
+                    add_record(
+                        resolved_literals[0],
+                        x,
+                        y,
+                        line_of(body_start + pair.start()),
+                        table="coordinate-array",
+                        array=array_name,
+                    )
+
+    if offset_mode and base_x is not None and base_y is not None:
+        for record in records:
+            raw_x = record["x"]
+            raw_y = record["y"]
+            if isinstance(raw_x, (int, float)) and isinstance(raw_y, (int, float)):
+                record["sourceOffset"] = [raw_x, raw_y]
+                record["x"] = base_x + raw_x
+                record["y"] = base_y + raw_y
+                record.update(base_extra)
+    return records
+
+
+def _summarize_map_file(path: Path, rel: str) -> dict[str, object]:
+    document = json.loads(path.read_text(encoding="utf-8"))
+    width = int(document["width"])
+    height = int(document["height"])
+    kinds = document["kinds"]
+    rows = document["rows"]
+    ground_counts: dict[str, int] = {}
+    object_tiles: dict[str, list[list[int]]] = {}
+    region_tiles: dict[str, list[list[int]]] = {}
+    for y, row in enumerate(rows):
+        x = 0
+        for kind_index, run_length in row:
+            kind = kinds[kind_index]
+            if kind.get("ground"):
+                ground = str(kind["ground"])
+                ground_counts[ground] = ground_counts.get(ground, 0) + int(run_length)
+            objs = kind.get("objs") or []
+            if objs and objs[0].get("id"):
+                ident = str(objs[0]["id"])
+                tiles = object_tiles.setdefault(ident, [])
+                for tile_x in range(x, x + int(run_length)):
+                    tiles.append([tile_x, y])
+            regions = kind.get("regions") or []
+            if regions and regions[0].get("id"):
+                ident = str(regions[0]["id"])
+                tiles = region_tiles.setdefault(ident, [])
+                for tile_x in range(x, x + int(run_length)):
+                    tiles.append([tile_x, y])
+            x += int(run_length)
+        if x != width:
+            raise ArchiveError(f"{rel}: map row {y} width {x} does not equal {width}")
+    if len(rows) != height:
+        raise ArchiveError(f"{rel}: map height {len(rows)} does not equal {height}")
+    ground_regions = [
+        {"ground": ground, "tiles": ground_counts[ground]}
+        for ground in sorted(ground_counts)
+    ]
+    hazards = []
+    for ground in sorted(ground_counts):
+        low = ground.lower()
+        if any(pattern in low for pattern in HAZARD_GROUND_PATTERNS):
+            hazards.append(ground)
+    regions = [
+        {"id": region, "tiles": region_tiles[region]}
+        for region in sorted(region_tiles)
+    ]
+    spawn_tiles = region_tiles.get("Spawn", [])
+    object_placements = []
+    portal_placements = []
+    for ident in sorted(object_tiles):
+        tiles = object_tiles[ident]
+        placement = {
+            "objectId": ident,
+            "count": len(tiles),
+            "tiles": tiles,
+        }
+        object_placements.append(placement)
+        if "portal" in ident.lower():
+            portal_placements.append(placement)
+    return {
+        "mapFile": f"extract/{rel}",
+        "dimensions": {"width": width, "height": height, "unit": "tiles"},
+        "arena": {
+            "shape": "rect",
+            "unit": "tiles",
+            "width": width,
+            "height": height,
+            "tiles": [[0, 0], [width - 1, height - 1]],
+        },
+        "groundRegions": ground_regions,
+        "hazards": hazards,
+        "regions": regions,
+        "spawnTiles": spawn_tiles,
+        "objectPlacements": object_placements,
+        "portalPlacements": portal_placements,
+    }
+
+
+_SKIP_VALUE = object()
+TIMING_KEY_RE = re.compile(
+    r"(?:cool\s*down|cooldown|period|delay|offset|gap|fromms|toms|firstms|"
+    r"cyclems|loopms|interval|startms|wake|wakeup|dormant|timems|ms$)",
+    re.I,
+)
+
+
+def _simple_args_value(value: object) -> object:
+    if isinstance(value, (str, int, float, bool)) or value is None:
+        return value
+    if isinstance(value, list):
+        if all(isinstance(item, (str, int, float, bool)) or item is None for item in value):
+            return list(value)
+        return _SKIP_VALUE
+    if isinstance(value, dict):
+        if value.get("kind") in (
+            "behavior", "state", "transition", "unparsed", "call", "constructor",
+            "expression",
+        ):
+            return _SKIP_VALUE
+        result: dict[str, object] = {}
+        for key in sorted(value):
+            child = _simple_args_value(value[key])
+            if child is _SKIP_VALUE:
+                return _SKIP_VALUE
+            result[key] = child
+        return result
+    return _SKIP_VALUE
+
+
+def _simple_node_args(node: dict[str, object]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    arguments = node.get("arguments")
+    if isinstance(arguments, dict):
+        for key in sorted(arguments):
+            child = _simple_args_value(arguments[key])
+            if child is not _SKIP_VALUE:
+                result[str(key)] = child
+    initializer = node.get("initializer")
+    if isinstance(initializer, dict):
+        simple_init: dict[str, object] = {}
+        for key in sorted(initializer):
+            child = _simple_args_value(initializer[key])
+            if child is not _SKIP_VALUE:
+                simple_init[str(key)] = child
+        if simple_init:
+            result["initializer"] = simple_init
+    return result
+
+
+def _classify_behavior_type(type_name: str) -> str | None:
+    low = type_name.lower()
+    if any(keyword in low for keyword in HEAL_TYPE_KEYWORDS) and "health" not in low:
+        return "heals"
+    if any(keyword in low for keyword in SPAWN_TYPE_KEYWORDS):
+        return "spawns"
+    if any(keyword in low for keyword in ATTACK_TYPE_KEYWORDS):
+        return "attacks"
+    if any(keyword in low for keyword in MOVEMENT_TYPE_KEYWORDS):
+        return "movements"
+    if type_name not in KNOWN_BEHAVIOR_TYPES:
+        return "customBehaviors"
+    return None
+
+
+def _flatten_registrations(
+    registrations: list[object],
+) -> dict[str, list[dict[str, object]]]:
+    output: dict[str, list[dict[str, object]]] = {
+        "phases": [],
+        "rhythms": [],
+        "attacks": [],
+        "movements": [],
+        "spawns": [],
+        "heals": [],
+        "transitions": [],
+        "customBehaviors": [],
+        "unparsed": [],
+    }
+
+    def walk(value: object, state_name: str | None, parent_source: str | None) -> None:
+        if isinstance(value, list):
+            for item in value:
+                walk(item, state_name, parent_source)
+            return
+        if not isinstance(value, dict):
+            return
+        node_source = value.get("source") if isinstance(value.get("source"), str) else parent_source
+        kind = value.get("kind")
+        if kind == "state":
+            name = str(value.get("name") or "")
+            source = node_source
+            if name:
+                output["phases"].append(
+                    {
+                        "name": name,
+                        "source": source,
+                        "parentState": state_name,
+                    }
+                )
+            for child in value.get("children", []) or []:
+                walk(child, name or state_name, source)
+            return
+        if kind == "unparsed":
+            output["unparsed"].append(
+                {
+                    "ref": value.get("ref"),
+                    "source": node_source,
+                }
+            )
+            return
+        if kind in ("behavior", "transition", "call", "constructor"):
+            type_name = str(value.get("type") or "")
+            source = node_source
+            args = _simple_node_args(value)
+            if kind == "transition" or type_name.endswith("Transition"):
+                target = args.get("targetState", args.get("target"))
+                output["transitions"].append(
+                    {
+                        "type": type_name,
+                        "arguments": args,
+                        "fromState": state_name,
+                        "targetState": target,
+                        "source": source,
+                    }
+                )
+            else:
+                category = _classify_behavior_type(type_name)
+                if category is not None:
+                    entry = {
+                        "behavior": type_name,
+                        "arguments": args,
+                        "source": source,
+                    }
+                    if any(
+                        isinstance(key, str) and "angle" in key.lower()
+                        for key in args
+                    ) or any(
+                        isinstance(key, str) and "angle" in key.lower()
+                        for key in (args.get("initializer") or {})
+                        if isinstance(args.get("initializer"), dict)
+                    ):
+                        entry["angleUnit"] = "degrees"
+                    output[category].append(entry)
+                timing = {
+                    key: value_
+                    for key, value_ in args.items()
+                    if TIMING_KEY_RE.search(key)
+                    and isinstance(value_, (int, float))
+                    and not isinstance(value_, bool)
+                }
+                init_args = args.get("initializer")
+                if isinstance(init_args, dict):
+                    for key, value_ in init_args.items():
+                        if TIMING_KEY_RE.search(key) and isinstance(
+                            value_, (int, float)
+                        ) and not isinstance(value_, bool):
+                            timing[f"initializer.{key}"] = value_
+                if timing:
+                    output["rhythms"].append(
+                        {
+                            "behavior": type_name,
+                            "cycle": timing,
+                            "source": source,
+                        }
+                    )
+                if type_name not in KNOWN_BEHAVIOR_TYPES and not type_name.endswith("Transition"):
+                    if category != "customBehaviors":
+                        output["customBehaviors"].append(
+                            {
+                                "behavior": type_name,
+                                "arguments": args,
+                                "source": source,
+                            }
+                        )
+        for key in sorted(value):
+            if key in ("source", "kind", "type"):
+                continue
+            walk(value[key], state_name, node_source)
+
+    walk(registrations, None, None)
+    return output
+
+
+def _mask_csharp_strings(text: str) -> str:
+    def repl(match: re.Match[str]) -> str:
+        raw = match.group(0)
+        return '"' + " " * max(0, len(raw) - 2) + '"'
+
+    masked = re.sub(r'"(?:[^"\\]|\\.)*"', repl, text)
+    masked = re.sub(r"//[^\n]*", lambda m: " " * len(m.group(0)), masked)
+    masked = re.sub(
+        r"/\*.*?\*/",
+        lambda m: "".join("\n" if c == "\n" else " " for c in m.group(0)),
+        masked,
+        flags=re.S,
+    )
+    return masked
+
+
+def _matching_paren(text: str, open_pos: int) -> int:
+    depth = 0
+    for i in range(open_pos, len(text)):
+        ch = text[i]
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                return i
+    return -1
+
+
+def _split_call_args(raw: str) -> list[str]:
+    args: list[str] = []
+    depth = 0
+    start = 0
+    in_string = False
+    escaped = False
+    for i, ch in enumerate(raw):
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            args.append(raw[start:i].strip())
+            start = i + 1
+    tail = raw[start:].strip()
+    if tail or args:
+        args.append(tail)
+    return args
+
+
+def _parse_simple_literal(raw: str) -> object:
+    text = raw.strip()
+    if not text:
+        return _SKIP_VALUE
+    if text in ("true", "false"):
+        return text == "true"
+    if text == "null":
+        return None
+    if re.fullmatch(r"-?\d+(?:\.\d+)?[fFdDmMuUlL]*", text):
+        return _safe_numeric_expr(text, {})
+    if text.startswith('"') and text.endswith('"'):
+        value = _unescape_csharp_literal(text[1:-1])
+        if len(value) <= 80 and not _looks_like_prose(value):
+            return value
+        return _SKIP_VALUE
+    if re.fullmatch(r"[A-Za-z_][\w.]*", text):
+        return text
+    return _SKIP_VALUE
+
+
+def _parse_call_arguments(raw: str) -> dict[str, object]:
+    named: dict[str, object] = {}
+    positional: list[object] = []
+    for item in _split_call_args(raw):
+        match = re.match(r"^([A-Za-z_]\w*)\s*:\s*(.+)$", item, re.S)
+        if match:
+            value = _parse_simple_literal(match.group(2))
+            if value is not _SKIP_VALUE:
+                named[match.group(1)] = value
+            continue
+        value = _parse_simple_literal(item)
+        if value is not _SKIP_VALUE:
+            positional.append(value)
+    if positional:
+        named["positional"] = positional
+    return named
+
+
+def _extract_unparsed_structure(
+    ref: str,
+    record: dict[str, object],
+) -> dict[str, list[dict[str, object]]]:
+    snippet = str(record.get("snippet") or "")
+    source = str(record.get("source") or "")
+    result: dict[str, list[dict[str, object]]] = {
+        "phases": [],
+        "rhythms": [],
+        "attacks": [],
+        "movements": [],
+        "spawns": [],
+        "heals": [],
+        "transitions": [],
+        "customBehaviors": [],
+    }
+    if not snippet:
+        return result
+    masked = _mask_csharp_strings(snippet)
+    base_line = int(source.rsplit(":", 1)[1]) if re.search(r":\d+$", source) else 1
+
+    def line_at(pos: int) -> int:
+        return base_line + masked.count("\n", 0, pos)
+
+    def source_at(pos: int) -> str:
+        path = source.rsplit(":", 1)[0] if re.search(r":\d+$", source) else source
+        return f"{path}:{line_at(pos)}"
+
+    handled_starts: set[int] = set()
+    for match in re.finditer(r"\bnew\s+([A-Za-z_]\w*)\s*\(", masked):
+        type_name = match.group(1)
+        open_pos = masked.find("(", match.start())
+        if open_pos < 0:
+            continue
+        close_pos = _matching_paren(masked, open_pos)
+        if close_pos < 0:
+            continue
+        handled_starts.add(match.start())
+        raw_args = snippet[open_pos + 1:close_pos]
+        args = _parse_call_arguments(raw_args)
+        src = source_at(match.start())
+        if type_name == "State":
+            first = raw_args.strip().split(",", 1)[0].strip()
+            if first.startswith('"') and first.endswith('"'):
+                name = _unescape_csharp_literal(first[1:-1])
+                if name and not _looks_like_prose(name):
+                    result["phases"].append(
+                        {"name": name, "source": src, "parentState": None}
+                    )
+        elif type_name.endswith("Transition"):
+            target = args.get("targetState", args.get("target"))
+            result["transitions"].append(
+                {
+                    "type": type_name,
+                    "arguments": args,
+                    "fromState": None,
+                    "targetState": target,
+                    "source": src,
+                }
+            )
+        else:
+            category = _classify_behavior_type(type_name)
+            if category is not None:
+                entry: dict[str, object] = {
+                    "behavior": type_name,
+                    "arguments": args,
+                    "source": src,
+                }
+                if any("angle" in key.lower() for key in args):
+                    entry["angleUnit"] = "degrees"
+                result[category].append(entry)
+            if type_name not in KNOWN_BEHAVIOR_TYPES:
+                result["customBehaviors"].append(
+                    {"behavior": type_name, "arguments": args, "source": src}
+                )
+            timing = {
+                key: value
+                for key, value in args.items()
+                if TIMING_KEY_RE.search(key)
+                and isinstance(value, (int, float))
+                and not isinstance(value, bool)
+            }
+            if timing:
+                result["rhythms"].append(
+                    {"behavior": type_name, "cycle": timing, "source": src}
+                )
+
+    for match in re.finditer(r"(?<![.\w])([A-Z][A-Za-z0-9_]*)\s*\(", masked):
+        if match.start() in handled_starts:
+            continue
+        prefix = masked[max(0, match.start() - 12):match.start()]
+        if re.search(r"\bnew\s+$", prefix):
+            continue
+        type_name = match.group(1)
+        if type_name in ("State", "Position", "RealmTime", "Random", "Math"):
+            continue
+        open_pos = masked.find("(", match.start())
+        close_pos = _matching_paren(masked, open_pos)
+        if close_pos < 0 or close_pos - open_pos > 400:
+            continue
+        raw_args = snippet[open_pos + 1:close_pos]
+        args = _parse_call_arguments(raw_args)
+        if not args:
+            continue
+        category = _classify_behavior_type(type_name)
+        if category is None:
+            continue
+        src = source_at(match.start())
+        entry = {"behavior": type_name, "arguments": args, "source": src}
+        result[category].append(entry)
+        if type_name not in KNOWN_BEHAVIOR_TYPES:
+            result["customBehaviors"].append(
+                {"behavior": type_name, "arguments": args, "source": src}
+            )
+        timing = {
+            key: value
+            for key, value in args.items()
+            if TIMING_KEY_RE.search(key)
+            and isinstance(value, (int, float))
+            and not isinstance(value, bool)
+        }
+        if timing:
+            result["rhythms"].append(
+                {"behavior": type_name, "cycle": timing, "source": src}
+            )
+    return result
+
+
+def _summarize_unparsed_parameters(snippet: str) -> dict[str, object]:
+    masked = _mask_csharp_strings(snippet)
+    constructors: set[str] = set()
+    for match in re.finditer(r"\bnew\s+([A-Za-z_]\w*)", masked):
+        constructors.add(match.group(1))
+    named_scalars: dict[str, list[object]] = {}
+    for match in re.finditer(
+        r"\b([A-Za-z_]\w*)\s*:\s*(-?\d+(?:\.\d+)?[fFdDmM]?|true|false)",
+        snippet,
+    ):
+        value = _parse_simple_literal(match.group(2))
+        if value is _SKIP_VALUE:
+            continue
+        bucket = named_scalars.setdefault(match.group(1), [])
+        if value not in bucket:
+            bucket.append(value)
+    for key in named_scalars:
+        named_scalars[key] = sorted(
+            named_scalars[key],
+            key=lambda item: (str(type(item).__name__), str(item)),
+        )
+    method_calls: set[str] = set()
+    for match in re.finditer(r"(?:(?<![.\w])|\.)([A-Za-z_]\w*)\s*\(", masked):
+        name = match.group(1)
+        if name not in ("if", "for", "foreach", "while", "switch", "new", "return", "catch"):
+            method_calls.add(name)
+    return {
+        "constructors": sorted(constructors),
+        "namedScalars": {key: named_scalars[key] for key in sorted(named_scalars)},
+        "calledMethods": sorted(method_calls)[:40],
+        "containsConditionals": bool(re.search(r"\b(?:if|switch)\b", masked)),
+        "containsLoops": bool(re.search(r"\b(?:for|foreach|while)\b", masked)),
+    }
+
+
+WORLD_BOSS_OVERRIDES: dict[str, list[str]] = {
+    "cave-of-a-thousand-treasures": ["Golden Oryx Effigy"],
+    "cultist-hideout": [
+        "LH Malus", "LH Argus", "LH Gaius", "LH Basaran", "LH Dirge",
+        "LH Malus 2", "LH Molek", "LH Balaam",
+    ],
+    "fungal-cavern": ["GC Boss"],
+    "hidden-interregnum": [
+        "INT Merc D", "INT Merc A", "INT Merc B", "INT Merc C",
+        "MOTMG Wanderer Boss Hard",
+    ],
+    "infested-oryx": [
+        "Infested Oryx Stone Guardian Left",
+        "Infested Oryx Stone Guardian Right",
+        "Oryx Guardian TaskMaster",
+        "Infested Oryx the Mad God 1", "Infested Oryx the Mad God 2",
+    ],
+    "kogbold-steamworks": [
+        "KSW Kogbold Flying Machine", "KSW Factory Control Core",
+    ],
+    "lair-of-draconis": [
+        "LOD Pyyr the Crimson Dragon", "LOD Nikao the Azure Dragon",
+        "LOD Limoz the Viridian Dragon", "LOD Feargus the Obsidian Dragon",
+        "LOD Ivory Wyvern",
+    ],
+    "lair-of-shaitan": ["md2 Head of Shaitan"],
+    "marble-colossus": ["LH Marble Defender", "LH Marble Colossus"],
+    "moonlight-village": [
+        "MV Kitsune Umi", "MV Dancer Miko", "MV Drummer Kaguya",
+        "MV Sage Genji",
+    ],
+    "lost-halls": ["LH Marble Defender", "LH Marble Colossus"],
+    "oryxs-castle-chamber-and-wine-cellar": [
+        "Oryx Stone Guardian Left", "Oryx Stone Guardian Right",
+        "Oryx Guardian TaskMaster", "Oryx the Mad God 1",
+        "Oryx the Mad God 2",
+    ],
+    "parasite-chambers": ["pD Boss"],
+    "the-void": ["LH Void Entity"],
+    "third-dimension": [
+        "3D Boss Defender", "3D Boss Head", "3D Tesseract Goddess",
+    ],
+}
+
+WORLD_BOSS_EXCLUDE: dict[str, list[str]] = {
+    "ancient-ruins": ["Ruins Boss Spirit", "Ruins Lamp"],
+    "forbidden-jungle": ["Boss Totem"],
+    "fungal-cavern": ["Crystal Prisoner", "GC Boss Support"],
+    "parasite-chambers": [],
+    "heroic-undead-lair": ["Heroic UDL Dropper", "Septavius the Ghost God"],
+    "infested-oryx": [
+        "Oryx Stone Guardian Left", "Oryx Stone Guardian Right",
+        "Oryx the Mad God 1", "Oryx the Mad God 2",
+    ],
+    "sprite-world": [
+        "Limon Element 1", "Limon Element 2", "Limon Element 3",
+        "Limon Element 4",
+    ],
+    "the-void": [
+        "LH Void Entity E", "LH Void Entity N", "LH Void Entity S",
+        "LH Void Entity W", "shtrs The Forgotten King",
+    ],
+    "tomb-of-the-ancients": ["Tomb Boss Anchor"],
+    "ocean-trench": ["Thessal the Mermaid Goddess Wounded"],
+    "oryxmania": ["Thessal the Mermaid Goddess Wounded"],
+    "moonlight-village": ["MV Tutorial System"],
+}
+
+WORLD_OBJECT_EXCLUDES: dict[str, set[str]] = {
+    "infested-oryx": {
+        "Oryx Stone Guardian Left", "Oryx Stone Guardian Right",
+        "Oryx the Mad God 1", "Oryx the Mad God 2",
+        "Oryx Suit of Armor", "Oryx Armor Spawner", "Oryx Brute",
+        "Oryx Eye Warrior", "Oryx Knight", "Oryx Insect Commander",
+        "Oryx Insect Minion", "Oryx Pet", "Suit of Armor",
+        "Minion of Oryx", "Henchman of Oryx", "Aberrant Blaster",
+        "Aberrant of Oryx", "Abomination of Oryx", "Assassin of Oryx",
+        "Bile of Oryx", "Monstrosity Scarab", "Monstrosity of Oryx",
+        "Oryx Guardian Sword",
+        "Quiet Bomb", "Wine Barrel", "WineSpill R", "WineSpill U",
+    },
+    "oryxs-castle-chamber-and-wine-cellar": set(),
+}
+
+
+def _doc_boss_section(doc_text: str) -> str:
+    match = re.search(r"## Boss fight[s]?\(?s?\)?\s*\n(.*?)(?:\n## |\Z)", doc_text, re.S | re.I)
+    return match.group(1) if match else ""
+
+
+def _doc_source_section(doc_text: str) -> str:
+    match = re.search(r"## Source files\s*\n(.*?)(?:\n## |\Z)", doc_text, re.S)
+    return match.group(1) if match else ""
+
+
+def _match_world_code_tokens(
+    section: str,
+    code_by_stem: dict[str, list[str]],
+    slug: str,
+) -> set[str]:
+    code_stems = set(code_by_stem)
+    tokens: set[str] = set()
+
+    def resolve(token: str) -> set[str]:
+        candidates = code_by_stem.get(token, [])
+        if len(candidates) <= 1:
+            return set(candidates)
+        chosen: set[str] = set()
+        for rel in candidates:
+            parts = rel.split("/")
+            folder_tail = "/".join(parts[-3:-1])
+            for match in re.finditer(re.escape(token) + r"\.cs", section):
+                prefix = section[max(0, match.start() - 160):match.start()]
+                if folder_tail and folder_tail in prefix:
+                    chosen.add(rel)
+                    break
+            if not chosen:
+                parent = parts[-2] if len(parts) >= 2 else ""
+                for match in re.finditer(re.escape(token) + r"\.cs", section):
+                    prefix = section[max(0, match.start() - 160):match.start()]
+                    if parent and (parent + "/") in prefix:
+                        chosen.add(rel)
+                        break
+        if chosen:
+            return chosen
+        return set(candidates)
+
+    for match in re.finditer(r"([A-Za-z0-9_.*]+)\.cs", section):
+        token = match.group(1)
+        if "*" in token:
+            rx = re.compile("^" + re.escape(token).replace(r"\*", ".*") + "$")
+            for stem in code_stems:
+                if rx.match(stem):
+                    tokens.add(stem)
+        else:
+            token = token.split("/")[-1]
+            if token in code_stems:
+                tokens.add(token)
+    for match in re.finditer(
+        r"([A-Za-z0-9_]+)\.([A-Za-z0-9_]+)/([A-Za-z0-9_./]+)\.cs", section
+    ):
+        for suffix in match.group(3).split("/"):
+            stem = f"{match.group(1)}.{suffix}"
+            if stem in code_stems:
+                tokens.add(stem)
+    base = None
+    for chunk in re.split(r"[,;]", section):
+        cm = re.search(r"([A-Za-z0-9_]+)\.cs", chunk)
+        if cm:
+            base = cm.group(1)
+        for match in re.finditer(r"(?:^|[,\s])\.([A-Za-z0-9_]+)\.cs", chunk):
+            if base and f"{base}.{match.group(1)}" in code_stems:
+                tokens.add(f"{base}.{match.group(1)}")
+    for extra in WORLD_EXTRA_CODE_TOKENS.get(slug, ()):
+        if extra in code_stems:
+            tokens.add(extra)
+    resolved: set[str] = set()
+    for token in tokens:
+        resolved.update(resolve(token))
+    if slug == "marble-colossus":
+        resolved = {
+            rel for rel in resolved
+            if not (
+                "/realm/worlds/" in rel
+                and Path(rel).name.startswith("LostHalls")
+            )
+        }
+    return resolved
+
+
+def build_world_archive(
+    extract_root: Path,
+    rel_paths: list[str],
+    worlds: list[str],
+    xml_objects: dict[str, object],
+    xml_projectiles: dict[str, object],
+    archetypes_doc: dict[str, object],
+    unparsed_records: list[dict[str, object]],
+    behavior_class_sources: dict[str, str],
+    existing_conflicts: list[dict[str, object]],
+) -> dict[str, object]:
+    archetypes = archetypes_doc["archetypes"]
+    shared_helpers = archetypes_doc["sharedHelpers"]
+    unparsed_by_id = {str(rec["id"]): rec for rec in unparsed_records}
+    existing_conflict_keys = {
+        (
+            str(rec.get("kind", "")),
+            str(rec.get("sourceA", "")),
+            str(rec.get("sourceB", "")),
+        )
+        for rec in existing_conflicts
+    }
+    code_by_stem: dict[str, list[str]] = {}
+    for rel in rel_paths:
+        if rel.startswith("source-text/") and rel.endswith(".cs.txt"):
+            code_by_stem.setdefault(Path(rel).name[:-7], []).append(rel)
+    for stem in code_by_stem:
+        code_by_stem[stem] = sorted(code_by_stem[stem])
+    code_paths: dict[str, str] = {
+        stem: rels[0] for stem, rels in code_by_stem.items() if len(rels) == 1
+    }
+    maps_by_base: dict[str, str] = {}
+    for rel in rel_paths:
+        if rel.startswith("maps/") and rel.endswith(".jm.json"):
+            base = Path(rel).name[:-8].lower()
+            maps_by_base[base] = rel
+
+    text_cache: dict[str, str] = {}
+
+    def text_of(rel: str) -> str:
+        if rel not in text_cache:
+            text_cache[rel] = (extract_root / rel).read_text(encoding="utf-8")
+        return text_cache[rel]
+
+    map_summary_cache: dict[str, dict[str, object]] = {}
+
+    def map_summary(rel: str) -> dict[str, object]:
+        if rel not in map_summary_cache:
+            map_summary_cache[rel] = _summarize_map_file(extract_root / rel, rel)
+        return map_summary_cache[rel]
+
+    docs: dict[str, str] = {}
+    source_sections: dict[str, str] = {}
+    files_by_slug: dict[str, list[str]] = {}
+    dbs_by_slug: dict[str, list[str]] = {}
+    for slug in worlds:
+        doc_path = extract_root / "dungeons" / f"{slug}.md"
+        doc_text = doc_path.read_text(encoding="utf-8") if doc_path.is_file() else ""
+        docs[slug] = doc_text
+        section = _doc_source_section(doc_text)
+        source_sections[slug] = section
+        rels = sorted(_match_world_code_tokens(section, code_by_stem, slug))
+        files_by_slug[slug] = rels
+        dbs: list[str] = []
+        for rel in rels:
+            name = Path(rel).name
+            if (
+                rel.startswith("source-text/server/wServer/logic/db/")
+                and name.startswith("BehaviorDb.")
+                and name.endswith(".cs.txt")
+            ):
+                dbs.append(name[:-7])
+        dbs_by_slug[slug] = sorted(set(dbs))
+
+    db_slugs: dict[str, list[str]] = {}
+    for slug in worlds:
+        for token in dbs_by_slug[slug]:
+            db_slugs.setdefault(token, []).append(slug)
+    for key in db_slugs:
+        db_slugs[key] = sorted(set(db_slugs[key]))
+
+    def db_primary(db_name: str) -> str | None:
+        if db_name in WORLD_DB_PRIMARY:
+            return WORLD_DB_PRIMARY[db_name]
+        slugs = db_slugs.get(db_name, [])
+        return slugs[0] if slugs else None
+
+    obj_files: dict[str, set[str]] = {}
+    for object_id, entry in archetypes.items():
+        if not isinstance(entry, dict):
+            continue
+        for registration in entry.get("registrations", []) or []:
+            if registration.get("kind") not in ("Init", "Rework"):
+                continue
+            source = str(registration.get("source", ""))
+            path_part = source.split(":", 1)[0]
+            name = Path(path_part).name
+            if name.endswith(".cs.txt"):
+                obj_files.setdefault(object_id, set()).add(name[:-7])
+
+    world_literals_by_slug: dict[str, set[str]] = {}
+    world_files_by_slug: dict[str, list[str]] = {}
+    code_files_by_slug: dict[str, list[str]] = {}
+    map_rels_by_slug: dict[str, list[str]] = {}
+    map_classes_by_slug: dict[str, dict[str, str | None]] = {}
+    for slug in worlds:
+        files = files_by_slug[slug]
+        code_files_by_slug[slug] = files
+        world_files = [
+            rel for rel in files
+            if "/realm/worlds/" in rel and Path(rel).name != "RealmEyeLore.cs.txt"
+        ]
+        world_files_by_slug[slug] = world_files
+        literals: set[str] = set()
+        for rel in world_files:
+            for literal in _csharp_literals(text_of(rel)):
+                literals.add(literal)
+                pipe_match = re.match(r"^([^|]+)\|", literal)
+                if pipe_match and re.search(r"\|\s*-?\d", literal):
+                    literals.add(pipe_match.group(1).strip())
+        world_literals_by_slug[slug] = literals
+        map_bases: set[str] = set()
+        for rel in world_files:
+            for match in re.finditer(
+                r"([A-Za-z0-9_-]+)\.jm\b", text_of(rel)
+            ):
+                base = match.group(1).lower()
+                if base in maps_by_base:
+                    map_bases.add(base)
+        for match in re.finditer(
+            r"([A-Za-z0-9_-]+)\.jm\b", source_sections[slug]
+        ):
+            base = match.group(1).lower()
+            if base in maps_by_base:
+                map_bases.add(base)
+        for rel in world_files:
+            stem = Path(rel).name[:-7].lower()
+            if stem in maps_by_base:
+                map_bases.add(stem)
+        if slug == "infested-oryx":
+            map_bases = {b for b in map_bases if "infested" in b}
+        elif slug == "oryxs-castle-chamber-and-wine-cellar":
+            map_bases = {b for b in map_bases if "infested" not in b}
+        map_rels = sorted({maps_by_base[base] for base in map_bases})
+        map_rels_by_slug[slug] = map_rels
+        map_classes: dict[str, str | None] = {}
+        for map_rel in map_rels:
+            base_name = Path(map_rel).name[:-8].lower()
+            found_class = None
+            for rel in world_files:
+                text = text_of(rel)
+                classes = _top_level_classes(text)
+                for match in re.finditer(re.escape(base_name), text, re.I):
+                    cls = _class_at(classes, match.start())
+                    if cls:
+                        found_class = cls
+                        break
+                if found_class:
+                    break
+            map_classes[map_rel] = found_class
+        map_classes_by_slug[slug] = map_classes
+
+    new_conflicts: list[dict[str, object]] = []
+    seen_conflict_keys: set[tuple[str, str, str, str, str, str, str]] = set()
+
+    def add_conflict(
+        world: str,
+        object_id: str | None,
+        kind: str,
+        source_a: str,
+        source_b: str,
+        chosen: str,
+        note: str,
+    ) -> None:
+        key = (world, object_id or "", kind, source_a, source_b, chosen, note)
+        if key in seen_conflict_keys:
+            return
+        seen_conflict_keys.add(key)
+        new_conflicts.append(
+            {
+                "world": world,
+                "objectId": object_id,
+                "kind": kind,
+                "sourceA": source_a,
+                "sourceB": source_b,
+                "chosen": chosen,
+                "note": note,
+            }
+        )
+
+    new_gaps: list[dict[str, object]] = []
+    encounters: dict[str, dict[str, object]] = {}
+    behavior_docs: dict[str, dict[str, object]] = {}
+    coverage_worlds: dict[str, dict[str, object]] = {}
+    object_worlds: dict[str, set[str]] = {}
+    file_worlds: dict[str, str] = {}
+    archetype_ids = set(archetypes)
+    catalogue_object_ids = set(xml_objects)
+
+    def is_combatant(object_id: str, flat: dict[str, list[dict[str, object]]]) -> bool:
+        entry = xml_objects.get(object_id)
+        if not isinstance(entry, dict):
+            return False
+        labels = set(str(v) for v in (entry.get("labels") or []))
+        flags = set(str(v) for v in (entry.get("flags") or []))
+        cls = entry.get("class")
+        if labels & {
+            "ENEMY", "BOSS", "BOSSFIGHT", "ENCOUNTER", "MINIBOSS", "MINION",
+            "MINION_WEAK", "MINION_MID", "MINION_STRONG", "QUEST",
+        }:
+            return True
+        if "HealthBarBoss" in flags:
+            return True
+        if cls == "Character":
+            return True
+        if cls in (
+            "Wall", "Portal", "Projectile", "CaveWall", "ConnectedWall",
+            "SpiderWeb", "Stalagmite", "BloodRitualSwitcher", "GameObject",
+        ):
+            return False
+        if cls is None:
+            return bool(
+                flat["attacks"] or flat["movements"] or flat["spawns"]
+                or flat["heals"] or flat["customBehaviors"]
+            )
+        return False
+
+    def detect_bosses(
+        slug: str,
+        combatants: list[str],
+        flat_by_id: dict[str, dict[str, list[dict[str, object]]]],
+    ) -> list[str]:
+        boss_section = _doc_boss_section(docs[slug])
+        doc_names: set[str] = set()
+        for match in re.finditer(
+            r'Boss(?::|\s)+"([^"]+)"|Boss(?::|\s)+\'([^\']+)\'',
+            boss_section,
+            re.I,
+        ):
+            doc_names.add(match.group(1) or match.group(2))
+        component_tokens = {
+            "body", "tail", "weakpoint", "segment", "child", "bomb",
+            "statue", "minion", "helper", "orb", "soul", "skull", "zombie",
+            "lantern", "candle", "clone", "steed", "sword", "wisp",
+            "grenade",
+        }
+        for line in boss_section.splitlines():
+            if not line.startswith("###"):
+                continue
+            heading = line.lstrip("# ").strip()
+            if " / " in heading:
+                continue
+            matched = [object_id for object_id in combatants if object_id in heading]
+            matched = [
+                object_id for object_id in matched
+                if not any(
+                    other != object_id and object_id in other
+                    for other in matched
+                )
+            ]
+            doc_names.update(matched)
+        normalized_heading = " ".join(
+            line.lstrip("# ").strip().lower()
+            for line in boss_section.splitlines()
+            if line.startswith("###") and " / " not in line
+        )
+        for object_id in combatants:
+            core = object_id.lower()
+            for prefix in (
+                "lod ", "th ", "mv ", "eh ", "int ", "dwd ", "ds ", "cr ",
+                "ksw ", "lh ", "motmg ", "pd ",
+            ):
+                if core.startswith(prefix):
+                    core = core[len(prefix):]
+                    break
+            if len(core) >= 12 and core[:12] in normalized_heading:
+                doc_names.add(object_id)
+        detected: set[str] = set()
+
+        def is_component(object_id: str) -> bool:
+            tokens = [t for t in re.split(r"[^a-z0-9]+", object_id.lower()) if t]
+            return any(token in component_tokens for token in tokens)
+
+        for object_id in combatants:
+            entry = xml_objects.get(object_id)
+            if not isinstance(entry, dict):
+                continue
+            labels = set(str(v) for v in (entry.get("labels") or []))
+            flags = set(str(v) for v in (entry.get("flags") or []))
+            low = object_id.lower()
+            if is_component(object_id):
+                continue
+            if labels & {"BOSS", "BOSSFIGHT", "ENCOUNTER", "MINIBOSS"}:
+                detected.add(object_id)
+            elif "HealthBarBoss" in flags:
+                detected.add(object_id)
+            elif (
+                "boss" in low
+                and not any(
+                    token in low
+                    for token in (
+                        "anchor", "spawner", "spawn", "portal", "wall",
+                        "statue", "helper",
+                    )
+                )
+            ):
+                detected.add(object_id)
+            elif object_id in doc_names:
+                detected.add(object_id)
+            else:
+                flat = flat_by_id.get(object_id)
+                if flat is not None:
+                    portal_spawn = any(
+                        "Realm Portal" in json.dumps(item, sort_keys=True)
+                        for key in ("spawns", "attacks")
+                        for item in flat[key]
+                    )
+                    if portal_spawn:
+                        detected.add(object_id)
+        for override in WORLD_BOSS_OVERRIDES.get(slug, []):
+            if override in xml_objects:
+                detected.add(override)
+        for excluded in WORLD_BOSS_EXCLUDE.get(slug, []):
+            detected.discard(excluded)
+        return sorted(detected)
+
+    def class_primary(slug: str) -> tuple[str | None, list[str]]:
+        classes: list[str] = []
+        for rel in world_files_by_slug[slug]:
+            for _pos, cls in _top_level_classes(text_of(rel)):
+                if cls not in classes:
+                    classes.append(cls)
+        normalized = slug.replace("-", "").lower()
+        for cls in classes:
+            if cls.lower() == normalized:
+                return cls, classes
+        for cls in classes:
+            if cls.lower() in normalized or normalized in cls.lower():
+                return cls, classes
+        return (classes[0] if classes else None), classes
+
+    def empty_flat() -> dict[str, list[dict[str, object]]]:
+        return {
+            "phases": [], "rhythms": [], "attacks": [], "movements": [],
+            "spawns": [], "heals": [], "transitions": [],
+            "customBehaviors": [], "unparsed": [],
+        }
+
+    for slug in worlds:
+        files = code_files_by_slug[slug]
+        world_files = world_files_by_slug[slug]
+        dbs = dbs_by_slug[slug]
+        for db in dbs:
+            primary = db_primary(db)
+            if primary:
+                for rel in code_by_stem.get(db, []):
+                    file_worlds[f"extract/{rel}"] = primary
+        world_literals = world_literals_by_slug[slug]
+        map_rels = map_rels_by_slug[slug]
+        map_object_ids: set[str] = set()
+        for map_rel in map_rels:
+            for placement in map_summary(map_rel)["objectPlacements"]:
+                map_object_ids.add(str(placement["objectId"]))
+        composed: set[str] = set()
+        small_literals = [
+            literal for literal in world_literals
+            if 3 <= len(literal) <= 80
+        ]
+        for left in small_literals:
+            for right in small_literals:
+                if left != right:
+                    combined = left + right
+                    if combined in archetype_ids or combined in catalogue_object_ids:
+                        composed.add(combined)
+        direct = world_literals | map_object_ids | composed
+
+        selected: set[str] = set()
+        db_set = set(dbs)
+        for object_id, source_files in obj_files.items():
+            intersecting = source_files & db_set
+            if not intersecting:
+                continue
+            exclusive = all(
+                len(db_slugs.get(filename, [])) <= 1
+                or db_primary(filename) == slug
+                for filename in intersecting
+            )
+            if exclusive or object_id in direct:
+                selected.add(object_id)
+        selected |= {
+            object_id for object_id in direct
+            if object_id in archetype_ids or object_id in catalogue_object_ids
+        }
+        changed = True
+        while changed:
+            changed = False
+            for object_id in sorted(selected):
+                entry = archetypes.get(object_id)
+                if not isinstance(entry, dict):
+                    continue
+                found: str | None = None
+
+                def find_object_ref(value: object) -> str | None:
+                    if isinstance(value, dict):
+                        for key in sorted(value):
+                            if key in ("source", "kind", "type"):
+                                continue
+                            child = value[key]
+                            if isinstance(child, str) and child in archetype_ids and child not in selected:
+                                return child
+                            found_child = find_object_ref(child)
+                            if found_child:
+                                return found_child
+                    elif isinstance(value, list):
+                        for item in value:
+                            found_child = find_object_ref(item)
+                            if found_child:
+                                return found_child
+                    return None
+
+                found = find_object_ref(entry.get("registrations"))
+                if found:
+                    selected.add(found)
+                    changed = True
+        selected -= WORLD_OBJECT_EXCLUDES.get(slug, set())
+        if slug == "oryxs-castle-chamber-and-wine-cellar":
+            selected = {
+                object_id for object_id in selected
+                if not object_id.startswith("Infested ") and not object_id.startswith("pD ")
+            }
+
+        behavior_oids: list[str] = []
+        flat_by_id: dict[str, dict[str, list[dict[str, object]]]] = {}
+        for object_id in sorted(selected):
+            entry = archetypes.get(object_id)
+            if not isinstance(entry, dict):
+                continue
+            regs = [
+                reg for reg in entry.get("registrations", []) or []
+                if reg.get("kind") in ("Init", "Rework")
+            ]
+            if not regs:
+                continue
+            behavior_oids.append(object_id)
+            flat = _flatten_registrations([reg.get("root") for reg in regs])
+            unparsed_refs = []
+            for item in flat["unparsed"]:
+                ref = str(item.get("ref"))
+                if ref not in unparsed_refs:
+                    unparsed_refs.append(ref)
+            for ref in list(unparsed_refs):
+                record = unparsed_by_id.get(ref)
+                if record is None:
+                    continue
+                structure = _extract_unparsed_structure(ref, record)
+                for key in (
+                    "phases", "rhythms", "attacks", "movements", "spawns",
+                    "heals", "transitions", "customBehaviors",
+                ):
+                    flat[key].extend(structure[key])
+            flat_by_id[object_id] = flat
+            for category in flat:
+                for item in flat[category]:
+                    source = item.get("source")
+                    if isinstance(source, str):
+                        file_worlds.setdefault(source.split(":", 1)[0], file_worlds.get(source.split(":", 1)[0], slug))
+            object_worlds.setdefault(object_id, set()).add(slug)
+
+        for object_id in selected:
+            object_worlds.setdefault(object_id, set()).add(slug)
+
+        def map_behavior_argument_objects(value: object) -> None:
+            if isinstance(value, dict):
+                for key in value:
+                    map_behavior_argument_objects(value[key])
+            elif isinstance(value, list):
+                for item in value:
+                    map_behavior_argument_objects(item)
+            elif isinstance(value, str):
+                if value in catalogue_object_ids or value in archetype_ids:
+                    object_worlds.setdefault(value, set()).add(slug)
+
+        for flat in flat_by_id.values():
+            map_behavior_argument_objects(flat)
+
+        combatants = [
+            object_id for object_id in behavior_oids
+            if is_combatant(object_id, flat_by_id[object_id])
+        ]
+        has_hostile_action = any(
+            flat_by_id[object_id][key]
+            for object_id in behavior_oids
+            for key in ("attacks", "movements", "spawns", "heals")
+        ) or any(
+            item.get("behavior") != "DamageWindow"
+            for object_id in behavior_oids
+            for item in flat_by_id[object_id]["customBehaviors"]
+        ) or bool(WORLD_BOSS_OVERRIDES.get(slug))
+        combat_relevant = bool(has_hostile_action)
+        bosses = detect_bosses(slug, combatants, flat_by_id) if combat_relevant else []
+        minions = sorted(
+            object_id for object_id in combatants
+            if object_id not in bosses and (
+                set(str(v) for v in (xml_objects[object_id].get("labels") or []))
+                & {"MINION", "MINION_WEAK", "MINION_MID", "MINION_STRONG"}
+            )
+        )
+        primary_enemies = sorted(
+            object_id for object_id in combatants
+            if object_id not in bosses and object_id not in minions
+        )
+        helpers = sorted(
+            object_id for object_id in behavior_oids
+            if object_id not in combatants and object_id not in bosses
+        )
+
+        behavior_records: list[dict[str, object]] = []
+        behavior_sources: set[str] = set()
+        referenced_projectiles: set[str] = set()
+        for object_id in behavior_oids:
+            entry = archetypes[object_id]
+            regs = [
+                reg for reg in entry.get("registrations", []) or []
+                if reg.get("kind") in ("Init", "Rework")
+            ]
+            flat = flat_by_id[object_id]
+            unparsed_entries: list[dict[str, object]] = []
+            seen_refs: set[str] = set()
+            for item in flat["unparsed"]:
+                ref = str(item.get("ref"))
+                if ref not in seen_refs:
+                    seen_refs.add(ref)
+                    unparsed_entries.append({"ref": ref, "source": item.get("source")})
+            record_sources = sorted({
+                str(item.get("source"))
+                for key in flat
+                for item in flat[key]
+                if isinstance(item.get("source"), str)
+            } | {
+                str(reg.get("source")) for reg in regs if isinstance(reg.get("source"), str)
+            } | {
+                str(item.get("source")) for item in unparsed_entries if item.get("source")
+            })
+            behavior_sources.update(record_sources)
+            record = {
+                "objectId": object_id,
+                "registrations": [
+                    {
+                        "kind": reg.get("kind"),
+                        "source": reg.get("source"),
+                        "lootArgumentsOmitted": reg.get("lootArgumentsOmitted"),
+                    }
+                    for reg in regs
+                ],
+                "sources": record_sources,
+                "phases": flat["phases"],
+                "rhythms": flat["rhythms"],
+                "attacks": flat["attacks"],
+                "movements": flat["movements"],
+                "spawns": flat["spawns"],
+                "heals": flat["heals"],
+                "transitions": flat["transitions"],
+                "customBehaviors": flat["customBehaviors"],
+                "unparsed": unparsed_entries,
+            }
+            behavior_records.append(record)
+
+            def collect_projectile_refs(
+                value: object,
+                current_source: str,
+                current_behavior: str,
+            ) -> None:
+                if isinstance(value, dict):
+                    if isinstance(value.get("source"), str):
+                        current_source = str(value["source"])
+                    if isinstance(value.get("behavior"), str):
+                        current_behavior = str(value["behavior"])
+                    elif isinstance(value.get("type"), str):
+                        current_behavior = str(value["type"])
+                    for key, child in value.items():
+                        if key in ("projectileIndex", "projectileId", "projectile"):
+                            slot = None
+                            if isinstance(child, (int, float)) and not isinstance(child, bool):
+                                slot = str(int(child))
+                            elif isinstance(child, str) and key == "projectileId":
+                                slot = child
+                            if slot is not None:
+                                slot_key = f"{object_id}#{slot}"
+                                referenced_projectiles.add(slot_key)
+                                if slot_key not in xml_projectiles:
+                                    conflict_key = (
+                                        "behavior-projectile-unresolved",
+                                        current_source,
+                                        slot_key,
+                                    )
+                                    if conflict_key not in existing_conflict_keys:
+                                        add_conflict(
+                                            slug,
+                                            object_id,
+                                            "behavior-projectile-unresolved",
+                                            current_source,
+                                            slot_key,
+                                            "unresolved",
+                                            f"Behavior {current_behavior} names projectile slot {slot_key!r}, which is absent from the owner's XML Projectile elements",
+                                        )
+                        collect_projectile_refs(child, current_source, current_behavior)
+                elif isinstance(value, list):
+                    for item in value:
+                        collect_projectile_refs(item, current_source, current_behavior)
+
+            collect_projectile_refs(flat, "", "")
+
+        for object_id in behavior_oids:
+            for key in xml_projectiles:
+                pass
+        for projectile_key in sorted(xml_projectiles):
+            owner = projectile_key.rsplit("#", 1)[0]
+            if owner in selected:
+                referenced_projectiles.add(projectile_key)
+
+        # Fixed rooms: map files, embedded grids, and procedural generators.
+        fixed_rooms: list[dict[str, object]] = []
+        scripted_placements: list[dict[str, object]] = []
+        world_script_rels = [
+            rel for rel in world_files
+            if not Path(rel).name.endswith("MapGenerator.cs.txt")
+            and "Prefabs" not in Path(rel).name
+            and "Prefab." not in Path(rel).name
+        ]
+        for rel in world_script_rels:
+            for placement in _scripted_placements_for_file(rel, text_of(rel)):
+                scripted_placements.append(placement)
+        scripted_placements.sort(
+            key=lambda p: (
+                str(p.get("objectId")),
+                float(p.get("x", 0)) if isinstance(p.get("x"), (int, float)) else 0.0,
+                float(p.get("y", 0)) if isinstance(p.get("y"), (int, float)) else 0.0,
+                str(p.get("source")),
+            )
+        )
+        dedup_scripted: list[dict[str, object]] = []
+        seen_scripted: set[tuple[str, object, object, str]] = set()
+        for placement in scripted_placements:
+            key = (
+                str(placement.get("objectId")),
+                placement.get("x"),
+                placement.get("y"),
+                str(placement.get("source")),
+            )
+            if key in seen_scripted:
+                continue
+            seen_scripted.add(key)
+            dedup_scripted.append(placement)
+        scripted_placements = dedup_scripted
+        for placement in scripted_placements:
+            object_id = str(placement["objectId"])
+            if object_id not in xml_objects:
+                add_conflict(
+                    slug,
+                    object_id,
+                    "world-object-unresolved",
+                    str(placement["source"]),
+                    object_id,
+                    "unresolved",
+                    f"Scripted placement names object id {object_id!r}, which has no XML or external marker entry in data/objects.json",
+                )
+
+        if map_rels:
+            for map_rel in map_rels:
+                summary = map_summary(map_rel)
+                room: dict[str, object] = {
+                    "kind": "boss",
+                    "layoutKind": "fixed",
+                    "units": {
+                        "positions": "tiles",
+                        "angles": "degrees",
+                    },
+                }
+                room.update(summary)
+                room["worldClass"] = map_classes_by_slug[slug].get(map_rel)
+                room["sourceFiles"] = [summary["mapFile"]]
+                if slug == "tutorial-and-kitchen":
+                    room["mapEquivalence"] = "decoded-json-unverified-against-missing-wmap"
+                fixed_rooms.append(room)
+                for placement in summary["objectPlacements"]:
+                    object_id = str(placement["objectId"])
+                    if object_id not in xml_objects:
+                        add_conflict(
+                            slug,
+                            object_id,
+                            "world-object-unresolved",
+                            str(summary["mapFile"]),
+                            object_id,
+                            "unresolved",
+                            f"Map object id {object_id!r} referenced by {summary['mapFile']} has no XML or external marker entry in data/objects.json",
+                        )
+
+        # Embedded fixed grids (ASCII rows in world source).
+        for rel in world_files:
+            text = text_of(rel)
+            if "new JmMap(" in text and re.search(r"string\[\]\s+Rows\s*=", text):
+                rows_match = re.search(r"string\[\]\s+Rows\s*=\s*\{(.*?)\};", text, re.S)
+                if not rows_match:
+                    continue
+                rows = _csharp_literals(rows_match.group(1))
+                ground_map = {
+                    m.group(1): m.group(2)
+                    for m in re.finditer(r"\{\s*'(.)'\s*,\s*\"([^\"]+)\"\s*\}", text)
+                }
+                ground_counts: dict[str, int] = {}
+                wall_tiles = 0
+                for row in rows:
+                    for ch in row:
+                        if ch == "#":
+                            wall_tiles += 1
+                            ground_counts["LH Main Tile"] = ground_counts.get("LH Main Tile", 0) + 1
+                        elif ch in ground_map:
+                            ground = ground_map[ch]
+                            ground_counts[ground] = ground_counts.get(ground, 0) + 1
+                symbols = _extract_numeric_symbols(text)
+                x0 = symbols.get("X0", 0)
+                y0 = symbols.get("Y0", 0)
+                width = max((len(row) for row in rows), default=0)
+                height = len(rows)
+                jm_match = re.search(r"new JmMap\(\s*(\d+)\s*,\s*(\d+)\s*\)", text)
+                base_w = int(jm_match.group(1)) if jm_match else width
+                base_h = int(jm_match.group(2)) if jm_match else height
+                spawn_points: list[dict[str, object]] = []
+                for prefix, condition in (("DefenderSpawn", "withDefender"), ("ColossusSpawn", "withoutDefender")):
+                    sx = symbols.get(f"{prefix}X")
+                    sy = symbols.get(f"{prefix}Y")
+                    if sx is not None and sy is not None:
+                        spawn_points.append(
+                            {
+                                "tile": [int(sx), int(sy)],
+                                "condition": condition,
+                            }
+                        )
+                room = {
+                    "kind": "boss",
+                    "layoutKind": "fixed",
+                    "worldClass": _class_at(_top_level_classes(text), rows_match.start()),
+                    "sourceFiles": [f"extract/{rel}"],
+                    "units": {"positions": "tiles", "angles": "degrees"},
+                    "dimensions": {"width": base_w, "height": base_h, "unit": "tiles"},
+                    "embeddedGrid": {
+                        "source": f"extract/{rel}",
+                        "x0": x0,
+                        "y0": y0,
+                        "width": width,
+                        "height": height,
+                        "wallChar": "#",
+                        "wallTiles": wall_tiles,
+                        "wallResolution": "LH Main Wall if present in runtime data, else Grey Wall",
+                    },
+                    "arena": {
+                        "shape": "rect",
+                        "unit": "tiles",
+                        "width": width,
+                        "height": height,
+                        "tiles": [[int(x0), int(y0)], [int(x0) + width - 1, int(y0) + height - 1]],
+                    },
+                    "groundRegions": [
+                        {"ground": ground, "tiles": ground_counts[ground]}
+                        for ground in sorted(ground_counts)
+                    ],
+                    "hazards": [],
+                    "regions": [],
+                    "spawnTiles": [
+                        point["tile"] for point in sorted(
+                            spawn_points,
+                            key=lambda p: (p["tile"][1], p["tile"][0]),
+                        )
+                    ],
+                    "spawnPoints": spawn_points,
+                    "objectPlacements": [],
+                    "portalPlacements": [],
+                }
+                fixed_rooms.append(room)
+
+        # Procedural generators referenced by world layout code.
+        generator_rels = [
+            rel for rel in files
+            if Path(rel).name.endswith("MapGenerator.cs.txt")
+        ]
+        world_non_generator_text = "\n".join(
+            text_of(rel) for rel in files
+            if not Path(rel).name.endswith("MapGenerator.cs.txt")
+            and "Prefabs" not in Path(rel).name
+        )
+        uses_generate = ".Generate(" in world_non_generator_text or "Generate(" in world_non_generator_text and any(
+            Path(rel).name.startswith(Path(files[0]).name[:-7]) for rel in generator_rels
+        )
+        if generator_rels and (not fixed_rooms or uses_generate):
+            for generator_rel in sorted(generator_rels):
+                generator_text = text_of(generator_rel)
+                classes = _top_level_classes(generator_text)
+                class_line = classes[0][0] if classes else 0
+                line_no = generator_text.count("\n", 0, class_line) + 1 if classes else 1
+                fixed_rooms.append(
+                    {
+                        "layoutKind": "procedural",
+                        "generator": f"extract/{generator_rel}",
+                    }
+                )
+                new_gaps.append(
+                    {
+                        "kind": "procedural-map-generator",
+                        "description": f"Procedural layout generator for world {slug}: {Path(generator_rel).name}",
+                        "why": "The world layout is generated procedurally at runtime; the archive records the generator reference and does not port the generator or world flow",
+                        "source": f"extract/{generator_rel}:{line_no}",
+                    }
+                )
+
+        # Unused legacy fixed map matching the slug (e.g. pirate-cave).
+        unused_maps: list[str] = []
+        normalized_slug = re.sub(r"[^a-z0-9]", "", slug.lower())
+        for base, map_rel in sorted(maps_by_base.items()):
+            if map_rel in map_rels:
+                continue
+            if re.sub(r"[^a-z0-9]", "", base.lower()) == normalized_slug:
+                unused_maps.append(f"extract/{map_rel}")
+                generator_ref = (
+                    f"extract/{generator_rels[0]}" if generator_rels else "extract/index.json:1"
+                )
+                add_conflict(
+                    slug,
+                    None,
+                    "unused-fixed-map",
+                    f"extract/{map_rel}",
+                    generator_ref,
+                    "procedural-generator" if generator_rels else "unused",
+                    f"Map file {Path(map_rel).name} exists in the snapshot but is not loaded by the world source; the world records its generator reference only",
+                )
+        if slug == "tutorial-and-kitchen":
+            add_conflict(
+                slug,
+                None,
+                "decoded-map-unverified",
+                "extract/maps/server/wServer/realm/worlds/tutorial.jm.json",
+                "extract/source-text/server/wServer/realm/worlds/Kitchen.cs.txt",
+                "fixed-room-with-caveat",
+                "World source loads binary .wmap maps not present in the snapshot; decoded tutorial.jm/kitchen.jm JSON layouts are recorded with mapEquivalence unverified against .wmap",
+            )
+        if slug in ("infested-oryx", "oryxs-castle-chamber-and-wine-cellar"):
+            add_conflict(
+                slug,
+                None,
+                "world-map-branch",
+                "extract/source-text/server/wServer/realm/worlds/OryxCastle.cs.txt",
+                "extract/source-text/server/wServer/realm/worlds/WineCellar.cs.txt",
+                "infested-maps" if slug == "infested-oryx" else "normal-maps",
+                "OryxCastle.cs and WineCellar.cs select normal or infested map constants by the InfestedOn branch; only the map branch matching this archive world is recorded as fixed rooms",
+            )
+        if re.search(r"\bSetTile\s*\(|ChangeGroundOnDeath", world_non_generator_text) or any(
+            item.get("behavior") == "ChangeGroundOnDeath"
+            for flat in flat_by_id.values()
+            for item in flat["spawns"] + flat["attacks"] + flat["customBehaviors"]
+        ):
+            mutation_source = f"extract/{world_files[0]}:1" if world_files else f"extract/dungeons/{slug}.md:1"
+            new_gaps.append(
+                {
+                    "kind": "runtime-layout-mutation",
+                    "description": f"World {slug} mutates terrain, walls or object placement during combat",
+                    "why": "Runtime tile/object mutations are recorded as scripted mechanics and require a future generic engine primitive for faithful transposition",
+                    "source": mutation_source,
+                }
+            )
+
+        # Script vs XML disagreement candidates where script stats/names do not exist in XML.
+        for object_id in behavior_oids:
+            if object_id in xml_objects:
+                continue
+            entry = archetypes.get(object_id)
+            sources = []
+            if isinstance(entry, dict):
+                sources = [str(s) for s in (entry.get("sources") or []) if str(s).startswith("extract/")]
+            source_a = sources[0] if sources else f"extract/dungeons/{slug}.md:1"
+            add_conflict(
+                slug,
+                object_id,
+                "world-object-unresolved",
+                source_a,
+                object_id,
+                "unresolved",
+                f"Behavior registration names object id {object_id!r}, which has no normalized XML object entry in data/objects.json",
+            )
+
+        world_class, world_classes = class_primary(slug)
+        source_files = sorted({f"extract/{rel}" for rel in files} | {
+            f"extract/{rel}" for rel in map_rels
+        })
+        encounter: dict[str, object] = {
+            "world": slug,
+            "worldClass": world_class,
+            "worldClasses": world_classes,
+            "combatRelevant": combat_relevant,
+            "bosses": bosses if combat_relevant else [],
+            "primaryEnemies": primary_enemies if combat_relevant else [],
+            "minions": minions if combat_relevant else [],
+            "helpers": helpers,
+            "projectiles": sorted(referenced_projectiles),
+            "fixedRooms": fixed_rooms,
+            "scriptedPlacements": scripted_placements,
+            "units": {
+                "mapPositions": "tiles",
+                "scriptedPositions": "world-units",
+                "angles": "degrees",
+            },
+            "behaviorFile": f"behaviors/{slug}.json",
+            "sourceFiles": source_files,
+        }
+        if unused_maps:
+            encounter["unusedMapFiles"] = unused_maps
+        if not combat_relevant:
+            encounter["nonCombatActors"] = sorted(
+                set(bosses) | set(primary_enemies) | set(minions) | set(helpers)
+            )
+        encounters[slug] = encounter
+        behavior_doc = {
+            "world": slug,
+            "schema": "exalted-sanctum-behavior-v1",
+            "units": {
+                "angles": "degrees",
+                "timings": "milliseconds",
+                "positions": "tiles",
+            },
+            "behaviors": behavior_records,
+            "sources": sorted(behavior_sources),
+        }
+        behavior_docs[slug] = behavior_doc
+
+        world_object_ids = set(selected) | set(behavior_oids)
+        schemas: set[str] = set()
+        for object_id in world_object_ids:
+            entry = xml_objects.get(object_id)
+            if isinstance(entry, dict):
+                texture = entry.get("texture")
+                if isinstance(texture, dict) and texture.get("file"):
+                    schemas.add(str(texture["file"]))
+        coverage_worlds[slug] = {
+            "completeness": "partial",
+            "counts": {
+                "archetypes": len(behavior_oids),
+                "behaviors": len(behavior_records),
+                "fixedRooms": len(fixed_rooms),
+                "objects": len(world_object_ids),
+                "projectiles": len(referenced_projectiles),
+                "textures": len(schemas),
+            },
+        }
+
+    for object_id, source_files in obj_files.items():
+        for filename in source_files:
+            primary = db_primary(filename)
+            if primary:
+                object_worlds.setdefault(object_id, set()).add(primary)
+
+    return {
+        "encounters": encounters,
+        "behaviors": behavior_docs,
+        "conflicts": new_conflicts,
+        "gaps": new_gaps,
+        "coverage": coverage_worlds,
+        "objectWorlds": {key: sorted(value) for key, value in sorted(object_worlds.items())},
+        "fileWorlds": file_worlds,
     }
 
 
@@ -3353,12 +5341,154 @@ def _sorted_conflicts(records: list[dict[str, object]]) -> list[dict[str, object
             str(r.get("sourceB", "")),
             str(r.get("chosen", "")),
             str(r.get("note", "")),
+            str(r.get("world") or ""),
+            str(r.get("objectId") or ""),
         ),
     )
     return [
         {key: record[key] for key in sorted(record)}
         for record in ordered
     ]
+
+
+def _infer_conflict_object_id(record: dict[str, object]) -> str | None:
+    kind = str(record.get("kind", ""))
+    source_a = str(record.get("sourceA", ""))
+    source_b = str(record.get("sourceB", ""))
+    note = str(record.get("note", ""))
+    if kind in (
+        "behavior-object-external-stub",
+        "external-object-stats-unavailable",
+        "duplicate-external-entry",
+    ):
+        match = re.search(r"#external/(?:Object|Enemy|Ground|Entrance)/(.+)$", source_a)
+        if match:
+            return match.group(1)
+    if kind == "behavior-projectile-unresolved":
+        if "#" in source_b:
+            return source_b.rsplit("#", 1)[0]
+    if kind in ("projectile-object-unresolved", "projectile-id-omitted"):
+        match = re.search(r"#(.+?)/projectile\[", source_a)
+        if match:
+            return match.group(1)
+    if kind == "object-type-mismatch":
+        match = re.search(r"for object '([^']+)'", note)
+        if match:
+            return match.group(1)
+        match = re.search(r"#([^#]+)$", source_a)
+        if match:
+            return match.group(1)
+    if kind in ("behavior-object-unresolved", "world-object-unresolved"):
+        return source_b or None
+    if kind == "rework-overrides-init":
+        match = re.search(r"for '([^']+)'", note)
+        if match:
+            return match.group(1)
+    return None
+
+
+def _enrich_conflict(
+    record: dict[str, object],
+    object_worlds: dict[str, list[str]],
+    file_worlds: dict[str, str],
+) -> dict[str, object]:
+    enriched = dict(record)
+    if "world" not in enriched or "objectId" not in enriched:
+        object_id = _infer_conflict_object_id(record)
+        world = None
+        path_part = str(record.get("sourceA", "")).split(":", 1)[0]
+        world = file_worlds.get(path_part)
+        if world is None and object_id and object_worlds.get(object_id):
+            world = object_worlds[object_id][0]
+        enriched["world"] = world
+        enriched["objectId"] = object_id
+    for key in ("kind", "sourceA", "sourceB", "chosen", "note"):
+        enriched.setdefault(key, "")
+    return enriched
+
+
+def _summarize_unparsed_records(
+    records: list[dict[str, object]],
+) -> list[dict[str, object]]:
+    result: list[dict[str, object]] = []
+    for record in records:
+        snippet = str(record.get("snippet") or "")
+        summary: dict[str, object] = {
+            "id": record.get("id"),
+            "kind": record.get("kind"),
+            "message": record.get("message"),
+            "source": record.get("source"),
+            "parameters": _summarize_unparsed_parameters(snippet),
+        }
+        if record.get("dialogueCallOmitted"):
+            summary["dialogueCallOmitted"] = True
+        result.append(summary)
+    return result
+
+
+def _merge_gaps(
+    behavior_gaps: list[dict[str, object]],
+    new_gaps: list[dict[str, object]],
+    class_sources: dict[str, str],
+    unparsed_records: list[dict[str, object]],
+) -> list[dict[str, object]]:
+    unparsed_sources = {
+        str(record.get("id")): str(record.get("source"))
+        for record in unparsed_records
+    }
+    merged: dict[tuple[str, str], dict[str, object]] = {}
+
+    def add_gap(kind: str, description: str, why: str, source: str) -> None:
+        key = (kind, description)
+        if key in merged:
+            sources = set(merged[key]["sources"])
+            sources.add(source)
+            merged[key]["sources"] = sorted(sources)
+            merged[key]["source"] = merged[key]["sources"][0]
+            return
+        merged[key] = {
+            "kind": kind,
+            "description": description,
+            "why": why,
+            "source": source,
+            "sources": [source],
+        }
+
+    for record in behavior_gaps:
+        kind = str(record.get("kind", ""))
+        description = str(record.get("description", ""))
+        source = "extract/index.json:1"
+        why = description
+        if kind == "custom-behavior-class":
+            match = re.search(r"Behavior class (\w+)", description)
+            if match and match.group(1) in class_sources:
+                source = class_sources[match.group(1)]
+            why = (
+                "Dungeon-specific helper class has no generic engine primitive in "
+                "the normalized vocabulary and would need a dedicated primitive or "
+                "script-aware engine"
+            )
+        elif kind == "unparsed-behavior-fragment":
+            match = re.search(r"(U\d+)", description)
+            if match and match.group(1) in unparsed_sources:
+                source = unparsed_sources[match.group(1)]
+            why = (
+                "Source fragment could not be normalized into the structured "
+                "behavior vocabulary"
+            )
+        add_gap(kind, description, why, source)
+    for record in new_gaps:
+        add_gap(
+            str(record.get("kind", "")),
+            str(record.get("description", "")),
+            str(record.get("why", record.get("description", ""))),
+            str(record.get("source", "extract/index.json:1")),
+        )
+    result = [merged[key] for key in sorted(merged)]
+    for entry in result:
+        entry["sources"] = sorted(set(entry["sources"]))
+        entry["source"] = entry["sources"][0]
+    return result
 
 
 def build_archive_files(extract_root: Path) -> dict[str, str]:
@@ -3416,24 +5546,37 @@ def build_archive_files(extract_root: Path) -> dict[str, str]:
         "sharedHelpers": behavior_archive["sharedHelpers"],
         "worldIndex": behavior_archive["worldIndex"],
     }
-    all_conflicts = _sorted_conflicts(
-        list(xml_catalogue["conflicts"]) + list(behavior_archive["conflicts"])
+    raw_existing_conflicts = list(xml_catalogue["conflicts"]) + list(behavior_archive["conflicts"])
+    world_archive = build_world_archive(
+        extract_root,
+        rel_paths,
+        worlds,
+        xml_catalogue["objects"],
+        xml_catalogue["projectiles"],
+        archetypes,
+        behavior_archive["unparsed"],
+        behavior_archive["behaviorClassSources"],
+        raw_existing_conflicts,
     )
+    enriched_conflicts = [
+        _enrich_conflict(
+            record,
+            world_archive["objectWorlds"],
+            world_archive["fileWorlds"],
+        )
+        for record in raw_existing_conflicts
+    ] + list(world_archive["conflicts"])
+    all_conflicts = _sorted_conflicts(enriched_conflicts)
     conflicts = {"conflicts": all_conflicts}
-    gap_records = list(behavior_archive["gaps"])
-    for entry in xml_catalogue["objects"].values():
-        if isinstance(entry, dict) and entry.get("external") is not None:
-            pass
-    unique_gaps: list[dict[str, object]] = []
-    seen_gaps: set[tuple[str, str]] = set()
-    for record in gap_records:
-        key = (str(record.get("kind")), str(record.get("description")))
-        if key in seen_gaps:
-            continue
-        seen_gaps.add(key)
-        unique_gaps.append({"kind": key[0], "description": key[1]})
-    gaps = {"gaps": sorted(unique_gaps, key=lambda r: (r["kind"], r["description"]))}
-    unparsed = {"unparsed": behavior_archive["unparsed"]}
+    raw_unparsed_records = list(behavior_archive["unparsed"])
+    merged_gaps = _merge_gaps(
+        list(behavior_archive["gaps"]),
+        list(world_archive["gaps"]),
+        behavior_archive["behaviorClassSources"],
+        raw_unparsed_records,
+    )
+    gaps = {"gaps": merged_gaps}
+    unparsed = {"unparsed": _summarize_unparsed_records(raw_unparsed_records)}
 
     coverage_worlds: dict[str, dict[str, object]] = {}
     behavior_files: dict[str, str] = {}
@@ -3443,29 +5586,19 @@ def build_archive_files(extract_root: Path) -> dict[str, str]:
     for slug in worlds:
         behavior_file = f"behaviors/{slug}.json"
         behavior_files[f"data/{behavior_file}"] = canonical_json(
-            {
-                "world": slug,
-                "schema": "exalted-sanctum-behavior-v1",
-                "behaviors": [],
-                "sources": [],
-            }
+            world_archive["behaviors"][slug]
         )
         encounter_files[f"data/encounters/{slug}.json"] = canonical_json(
-            {
-                "world": slug,
-                "worldClass": None,
-                "combatRelevant": None,
-                "bosses": [],
-                "fixedRooms": [],
-                "behaviorFile": behavior_file,
-                "sourceFiles": [],
-            }
+            world_archive["encounters"][slug]
         )
-        world_counts = {key: 0 for key in COUNT_KEYS}
+        world_counts = {
+            key: int(world_archive["coverage"][slug]["counts"][key])
+            for key in COUNT_KEYS
+        }
         for key in total_counts:
             total_counts[key] += world_counts[key]
         coverage_worlds[slug] = {
-            "completeness": "scaffold",
+            "completeness": world_archive["coverage"][slug]["completeness"],
             "counts": world_counts,
         }
 
@@ -3479,10 +5612,12 @@ def build_archive_files(extract_root: Path) -> dict[str, str]:
         "",
     ]
     for entry in all_conflicts:
+        world_label = entry.get("world") or "-"
+        object_label = entry.get("objectId") or "-"
         conflicts_lines.append(
-            f"- `{entry.get('kind')}`: `{entry.get('sourceA')}` vs "
-            f"`{entry.get('sourceB')}`; chosen `{entry.get('chosen')}` — "
-            f"{entry.get('note')}"
+            f"- `{entry.get('kind')}` (world `{world_label}`, object `{object_label}`): "
+            f"`{entry.get('sourceA')}` vs `{entry.get('sourceB')}`; chosen "
+            f"`{entry.get('chosen')}` — {entry.get('note')}"
         )
     conflicts_md = "\n".join(conflicts_lines) + "\n"
 
@@ -3830,16 +5965,19 @@ def check_archive(archive: Path) -> None:
     for index, entry in enumerate(conflicts):
         where = f"conflicts.json:conflicts[{index}]"
         entry_dict = require_dict(entry, where)
-        for key in ("kind", "sourceA", "sourceB", "chosen", "note"):
+        for key in ("world", "objectId", "kind", "sourceA", "sourceB", "chosen", "note"):
             if key not in entry_dict:
                 raise ArchiveError(f"{where}: missing required field {key!r}")
         for key in ("kind", "sourceA", "sourceB", "note"):
             require_str(entry_dict[key], f"{where}.{key}")
+        for key in ("world", "objectId"):
+            if entry_dict[key] is not None:
+                require_str(entry_dict[key], f"{where}.{key}")
         kind = str(entry_dict["kind"])
         conflict_kinds.add(kind)
         if kind == "projectile-object-unresolved":
             unresolved_projectiles.add((entry_dict["sourceA"], entry_dict["sourceB"]))
-        elif kind == "behavior-object-unresolved":
+        elif kind in ("behavior-object-unresolved", "world-object-unresolved"):
             unresolved_objects.add(str(entry_dict["sourceB"]))
     conflict_order = [
         (
@@ -3848,6 +5986,8 @@ def check_archive(archive: Path) -> None:
             str(r.get("sourceB", "")),
             str(r.get("chosen", "")),
             str(r.get("note", "")),
+            str(r.get("world") or ""),
+            str(r.get("objectId") or ""),
         )
         for r in conflicts
     ]
@@ -3858,14 +5998,27 @@ def check_archive(archive: Path) -> None:
         raise ArchiveError("unparsed.json: expected top-level key 'unparsed'")
     unparsed_records = require_list(unparsed_doc["unparsed"], "unparsed.json:unparsed")
     unparsed_ids: set[str] = set()
+
+    def check_parameter_tree(value: object, where: str) -> None:
+        if isinstance(value, dict):
+            for key in sorted(value):
+                require_str(key, f"{where}.key", non_empty=False)
+                check_parameter_tree(value[key], f"{where}.{key}")
+            return
+        if isinstance(value, list):
+            for item_index, item in enumerate(value):
+                check_parameter_tree(item, f"{where}[{item_index}]")
+            return
+        require_scalar(value, where)
+
     for index, entry in enumerate(unparsed_records):
         where = f"unparsed.json:unparsed[{index}]"
         entry_dict = require_dict(entry, where)
-        if not {"id", "kind", "message", "snippet", "source"} <= set(entry_dict) or not set(entry_dict) <= {
-            "id", "kind", "message", "snippet", "source", "dialogueCallOmitted"
-        }:
+        required = {"id", "kind", "message", "source", "parameters"}
+        allowed = {"id", "kind", "message", "source", "parameters", "dialogueCallOmitted"}
+        if not required <= set(entry_dict) or not set(entry_dict) <= allowed:
             raise ArchiveError(
-                f"{where}: expected id, kind, message, snippet and source"
+                f"{where}: expected id, kind, message, source and parameters"
             )
         ident = require_str(entry_dict["id"], f"{where}.id")
         if ident in unparsed_ids:
@@ -3873,10 +6026,13 @@ def check_archive(archive: Path) -> None:
         unparsed_ids.add(ident)
         require_str(entry_dict["kind"], f"{where}.kind")
         require_str(entry_dict["message"], f"{where}.message")
-        require_str(entry_dict["snippet"], f"{where}.snippet")
+        source = require_source_ref(entry_dict["source"], f"{where}.source")
+        if not re.search(r":\d+$", source):
+            raise ArchiveError(f"{where}.source: expected extract path with line number")
+        parameters = require_dict(entry_dict["parameters"], f"{where}.parameters")
+        check_parameter_tree(parameters, f"{where}.parameters")
         if "dialogueCallOmitted" in entry_dict and not isinstance(entry_dict["dialogueCallOmitted"], bool):
             raise ArchiveError(f"{where}.dialogueCallOmitted: expected boolean")
-        require_source_ref(entry_dict["source"], f"{where}.source")
 
     # --- inventory ---
     if inventory.get("scope") != "extract/":
@@ -4004,6 +6160,21 @@ def check_archive(archive: Path) -> None:
     world_index = require_dict(
         archetypes_doc["worldIndex"], "data/archetypes.json:worldIndex"
     )
+
+    for index, entry in enumerate(conflicts):
+        where = f"conflicts.json:conflicts[{index}]"
+        entry_dict = require_dict(entry, where)
+        world_value = entry_dict.get("world")
+        if world_value is not None and world_value not in world_set:
+            raise ArchiveError(
+                f"{where}.world references unknown world {world_value!r}"
+            )
+        object_value = entry_dict.get("objectId")
+        if object_value is not None:
+            if object_value not in objects and object_value not in unresolved_objects:
+                raise ArchiveError(
+                    f"{where}.objectId references missing object {object_value!r}"
+                )
 
     for ident, entry in textures.items():
         where = f"data/textures.json:textures[{ident!r}]"
@@ -4153,6 +6324,145 @@ def check_archive(archive: Path) -> None:
             "data/encounters/*.json files must exactly match inventory worlds"
         )
 
+    unresolved_projectile_keys = {
+        str(entry.get("sourceB"))
+        for entry in conflicts
+        if isinstance(entry, dict) and entry.get("kind") == "behavior-projectile-unresolved"
+    }
+
+    def check_tile_pair(value: object, where: str) -> tuple[int, int]:
+        pair = require_list(value, where)
+        if len(pair) != 2:
+            raise ArchiveError(f"{where}: expected [x, y] tile pair")
+        x = require_nonneg_int(pair[0], f"{where}[0]")
+        y = require_nonneg_int(pair[1], f"{where}[1]")
+        return x, y
+
+    def check_object_reference(value: object, where: str) -> str:
+        ident = require_str(value, where)
+        if ident not in objects and ident not in unresolved_objects:
+            raise ArchiveError(f"{where}: references missing object {ident!r}")
+        return ident
+
+    def check_behavior_item(item: object, where: str, category: str) -> None:
+        record = require_dict(item, where)
+        if category == "phases":
+            require_str(record.get("name"), f"{where}.name")
+            parent = record.get("parentState")
+            if parent is not None:
+                require_str(parent, f"{where}.parentState")
+        elif category == "transitions":
+            require_str(record.get("type"), f"{where}.type")
+            target = record.get("targetState")
+            if target is not None:
+                require_str(target, f"{where}.targetState")
+            args = require_dict(record.get("arguments", {}), f"{where}.arguments")
+            check_parameter_tree(args, f"{where}.arguments")
+        elif category == "unparsed":
+            ref = require_str(record.get("ref"), f"{where}.ref")
+            if ref not in unparsed_ids:
+                raise ArchiveError(f"{where}.ref references missing unparsed record {ref!r}")
+        else:
+            require_str(record.get("behavior"), f"{where}.behavior")
+            args = require_dict(record.get("arguments", {}), f"{where}.arguments")
+            check_parameter_tree(args, f"{where}.arguments")
+            if "angleUnit" in record and record["angleUnit"] != "degrees":
+                raise ArchiveError(f"{where}.angleUnit: expected 'degrees'")
+        if category == "rhythms":
+            cycle = require_dict(record.get("cycle"), f"{where}.cycle")
+            check_parameter_tree(cycle, f"{where}.cycle")
+        source = require_source_ref(record.get("source"), f"{where}.source")
+        if not re.search(r":\d+$", source):
+            raise ArchiveError(f"{where}.source: expected extract path with line number")
+
+    def check_fixed_room_details(room_dict: dict[str, object], where: str) -> None:
+        dimensions = None
+        if room_dict.get("dimensions") is not None:
+            dims = require_dict(room_dict["dimensions"], f"{where}.dimensions")
+            width = require_nonneg_int(dims.get("width"), f"{where}.dimensions.width")
+            height = require_nonneg_int(dims.get("height"), f"{where}.dimensions.height")
+            if width <= 0 or height <= 0:
+                raise ArchiveError(f"{where}.dimensions: width and height must be positive")
+            if dims.get("unit") != "tiles":
+                raise ArchiveError(f"{where}.dimensions.unit: expected 'tiles'")
+            dimensions = (width, height)
+        if room_dict.get("units") is not None:
+            units = require_dict(room_dict["units"], f"{where}.units")
+            for key in sorted(units):
+                require_str(units[key], f"{where}.units.{key}")
+                if key in ("positions", "mapPositions") and units[key] not in ("tiles", "world-units"):
+                    raise ArchiveError(f"{where}.units.{key}: expected 'tiles' or 'world-units'")
+                if key == "angles" and units[key] != "degrees":
+                    raise ArchiveError(f"{where}.units.angles: expected 'degrees'")
+        if room_dict.get("arena") is not None:
+            arena = require_dict(room_dict["arena"], f"{where}.arena")
+            require_str(arena.get("shape"), f"{where}.arena.shape")
+            tiles = require_list(arena.get("tiles"), f"{where}.arena.tiles")
+            if len(tiles) != 2:
+                raise ArchiveError(f"{where}.arena.tiles: expected two corner tile pairs")
+            for tile_index, tile in enumerate(tiles):
+                check_tile_pair(tile, f"{where}.arena.tiles[{tile_index}]")
+        if room_dict.get("groundRegions") is not None:
+            regions = require_list(room_dict["groundRegions"], f"{where}.groundRegions")
+            for region_index, region in enumerate(regions):
+                region_where = f"{where}.groundRegions[{region_index}]"
+                region_dict = require_dict(region, region_where)
+                require_str(region_dict.get("ground"), f"{region_where}.ground")
+                require_nonneg_int(region_dict.get("tiles"), f"{region_where}.tiles")
+        if room_dict.get("hazards") is not None:
+            hazards = require_list(room_dict["hazards"], f"{where}.hazards")
+            for hazard_index, hazard in enumerate(hazards):
+                require_str(hazard, f"{where}.hazards[{hazard_index}]")
+        if room_dict.get("regions") is not None:
+            regions = require_list(room_dict["regions"], f"{where}.regions")
+            for region_index, region in enumerate(regions):
+                region_where = f"{where}.regions[{region_index}]"
+                region_dict = require_dict(region, region_where)
+                require_str(region_dict.get("id"), f"{region_where}.id")
+                tiles = require_list(region_dict.get("tiles"), f"{region_where}.tiles")
+                for tile_index, tile in enumerate(tiles):
+                    x, y = check_tile_pair(tile, f"{region_where}.tiles[{tile_index}]")
+                    if dimensions and (x >= dimensions[0] or y >= dimensions[1]):
+                        raise ArchiveError(f"{region_where}.tiles[{tile_index}]: tile outside map dimensions")
+        if room_dict.get("spawnTiles") is not None:
+            tiles = require_list(room_dict["spawnTiles"], f"{where}.spawnTiles")
+            for tile_index, tile in enumerate(tiles):
+                x, y = check_tile_pair(tile, f"{where}.spawnTiles[{tile_index}]")
+                if dimensions and (x >= dimensions[0] or y >= dimensions[1]):
+                    raise ArchiveError(f"{where}.spawnTiles[{tile_index}]: tile outside map dimensions")
+        for placement_key in ("objectPlacements", "portalPlacements"):
+            if room_dict.get(placement_key) is None:
+                continue
+            placements = require_list(room_dict[placement_key], f"{where}.{placement_key}")
+            for placement_index, placement in enumerate(placements):
+                placement_where = f"{where}.{placement_key}[{placement_index}]"
+                placement_dict = require_dict(placement, placement_where)
+                check_object_reference(placement_dict.get("objectId"), f"{placement_where}.objectId")
+                tiles = require_list(placement_dict.get("tiles"), f"{placement_where}.tiles")
+                count = require_nonneg_int(placement_dict.get("count"), f"{placement_where}.count")
+                if count != len(tiles):
+                    raise ArchiveError(f"{placement_where}: count does not match tiles length")
+                for tile_index, tile in enumerate(tiles):
+                    x, y = check_tile_pair(tile, f"{placement_where}.tiles[{tile_index}]")
+                    if dimensions and (x >= dimensions[0] or y >= dimensions[1]):
+                        raise ArchiveError(f"{placement_where}.tiles[{tile_index}]: tile outside map dimensions")
+        if room_dict.get("mapFile") is not None:
+            map_file = require_relative_path(room_dict["mapFile"], f"{where}.mapFile")
+            if not map_file.startswith("extract/"):
+                raise ArchiveError(f"{where}.mapFile: expected snapshot-relative extract/ path")
+        if room_dict.get("sourceFiles") is not None:
+            source_files = require_list(room_dict["sourceFiles"], f"{where}.sourceFiles")
+            for source_index, source_file in enumerate(source_files):
+                rel_path = require_relative_path(source_file, f"{where}.sourceFiles[{source_index}]")
+                if not rel_path.startswith("extract/"):
+                    raise ArchiveError(f"{where}.sourceFiles[{source_index}]: expected extract/ path")
+        if room_dict.get("embeddedGrid") is not None:
+            grid = require_dict(room_dict["embeddedGrid"], f"{where}.embeddedGrid")
+            if "source" in grid:
+                source = require_relative_path(grid["source"], f"{where}.embeddedGrid.source")
+                if not source.startswith("extract/"):
+                    raise ArchiveError(f"{where}.embeddedGrid.source: expected extract/ path")
+
     for slug in world_names:
         behavior_rel = f"data/behaviors/{slug}.json"
         encounter_rel = f"data/encounters/{slug}.json"
@@ -4162,10 +6472,46 @@ def check_archive(archive: Path) -> None:
             raise ArchiveError(f"{behavior_rel}: world must be {slug!r}")
         if behavior.get("schema") != "exalted-sanctum-behavior-v1":
             raise ArchiveError(f"{behavior_rel}: unexpected behavior schema")
+        if behavior.get("units") is not None:
+            units = require_dict(behavior["units"], f"{behavior_rel}:units")
+            for key in sorted(units):
+                require_str(units[key], f"{behavior_rel}:units.{key}")
         behaviors_list = require_list(behavior.get("behaviors"), f"{behavior_rel}:behaviors")
         behavior_sources = require_list(behavior.get("sources"), f"{behavior_rel}:sources")
+        if behavior_sources != sorted(set(behavior_sources)):
+            raise ArchiveError(f"{behavior_rel}: sources must be sorted unique entries")
         for index, source in enumerate(behavior_sources):
-            require_source_ref(source, f"{behavior_rel}:sources[{index}]")
+            source_ref = require_source_ref(source, f"{behavior_rel}:sources[{index}]")
+            if not re.search(r":\d+$", source_ref):
+                raise ArchiveError(f"{behavior_rel}:sources[{index}]: expected extract path with line number")
+        for index, behavior_entry in enumerate(behaviors_list):
+            entry_where = f"{behavior_rel}:behaviors[{index}]"
+            entry_dict = require_dict(behavior_entry, entry_where)
+            check_object_reference(entry_dict.get("objectId"), f"{entry_where}.objectId")
+            for category in (
+                "phases", "rhythms", "attacks", "movements", "spawns",
+                "heals", "transitions", "customBehaviors", "unparsed",
+            ):
+                items = require_list(entry_dict.get(category), f"{entry_where}.{category}")
+                for item_index, item in enumerate(items):
+                    check_behavior_item(item, f"{entry_where}.{category}[{item_index}]", category)
+            registrations = require_list(
+                entry_dict.get("registrations"), f"{entry_where}.registrations"
+            )
+            for reg_index, registration in enumerate(registrations):
+                reg_where = f"{entry_where}.registrations[{reg_index}]"
+                reg = require_dict(registration, reg_where)
+                require_str(reg.get("kind"), f"{reg_where}.kind")
+                reg_source = require_source_ref(reg.get("source"), f"{reg_where}.source")
+                if not re.search(r":\d+$", reg_source):
+                    raise ArchiveError(f"{reg_where}.source: expected extract path with line number")
+                if reg.get("lootArgumentsOmitted") is not None:
+                    require_nonneg_int(reg["lootArgumentsOmitted"], f"{reg_where}.lootArgumentsOmitted")
+            entry_sources = require_list(entry_dict.get("sources"), f"{entry_where}.sources")
+            for source_index, source in enumerate(entry_sources):
+                source_ref = require_source_ref(source, f"{entry_where}.sources[{source_index}]")
+                if not re.search(r":\d+$", source_ref):
+                    raise ArchiveError(f"{entry_where}.sources[{source_index}]: expected extract path with line number")
         if encounter.get("world") != slug:
             raise ArchiveError(f"{encounter_rel}: world must be {slug!r}")
         expected_behavior = f"behaviors/{slug}.json"
@@ -4175,10 +6521,8 @@ def check_archive(archive: Path) -> None:
             )
         if encounter.get("worldClass") is not None:
             require_str(encounter["worldClass"], f"{encounter_rel}:worldClass")
-        if encounter.get("combatRelevant") is not None and not isinstance(
-            encounter["combatRelevant"], bool
-        ):
-            raise ArchiveError(f"{encounter_rel}: combatRelevant must be boolean or null")
+        if not isinstance(encounter.get("combatRelevant"), bool):
+            raise ArchiveError(f"{encounter_rel}: combatRelevant must be boolean")
         bosses = require_list(encounter.get("bosses"), f"{encounter_rel}:bosses")
         for index, boss in enumerate(bosses):
             boss_id = require_str(boss, f"{encounter_rel}:bosses[{index}]")
@@ -4186,26 +6530,76 @@ def check_archive(archive: Path) -> None:
                 raise ArchiveError(
                     f"{encounter_rel}: bosses[{index}] references missing object {boss_id!r}"
                 )
+        for list_key in ("primaryEnemies", "minions", "helpers"):
+            items = require_list(encounter.get(list_key), f"{encounter_rel}:{list_key}")
+            for index, object_id in enumerate(items):
+                check_object_reference(object_id, f"{encounter_rel}:{list_key}[{index}]")
+        projectile_refs = require_list(encounter.get("projectiles"), f"{encounter_rel}:projectiles")
+        for index, projectile_key in enumerate(projectile_refs):
+            ident = require_str(projectile_key, f"{encounter_rel}:projectiles[{index}]")
+            if ident not in projectiles and ident not in unresolved_projectile_keys:
+                raise ArchiveError(
+                    f"{encounter_rel}:projectiles[{index}] references missing projectile {ident!r}"
+                )
         source_files = require_list(
             encounter.get("sourceFiles"), f"{encounter_rel}:sourceFiles"
         )
         for index, source_file in enumerate(source_files):
-            require_relative_path(
+            rel_path = require_relative_path(
                 source_file, f"{encounter_rel}:sourceFiles[{index}]"
             )
+            if not rel_path.startswith("extract/"):
+                raise ArchiveError(f"{encounter_rel}:sourceFiles[{index}]: expected extract/ path")
+        if encounter.get("units") is not None:
+            units = require_dict(encounter["units"], f"{encounter_rel}:units")
+            for key in sorted(units):
+                require_str(units[key], f"{encounter_rel}:units.{key}")
+        scripted = require_list(
+            encounter.get("scriptedPlacements"), f"{encounter_rel}:scriptedPlacements"
+        )
+        for index, placement in enumerate(scripted):
+            placement_where = f"{encounter_rel}:scriptedPlacements[{index}]"
+            placement_dict = require_dict(placement, placement_where)
+            check_object_reference(placement_dict.get("objectId"), f"{placement_where}.objectId")
+            for coord in ("x", "y"):
+                coord_value = placement_dict.get(coord)
+                if not isinstance(coord_value, (int, float)) or isinstance(coord_value, bool):
+                    raise ArchiveError(f"{placement_where}.{coord}: expected number")
+                require_scalar(coord_value, f"{placement_where}.{coord}")
+            units = require_str(placement_dict.get("units"), f"{placement_where}.units")
+            if units not in ("world-units", "tiles"):
+                raise ArchiveError(f"{placement_where}.units: expected 'world-units' or 'tiles'")
+            source = require_source_ref(placement_dict.get("source"), f"{placement_where}.source")
+            if not re.search(r":\d+$", source):
+                raise ArchiveError(f"{placement_where}.source: expected extract path with line number")
+        if encounter.get("unusedMapFiles") is not None:
+            unused = require_list(encounter["unusedMapFiles"], f"{encounter_rel}:unusedMapFiles")
+            for index, unused_file in enumerate(unused):
+                rel_path = require_relative_path(unused_file, f"{encounter_rel}:unusedMapFiles[{index}]")
+                if not rel_path.startswith("extract/"):
+                    raise ArchiveError(f"{encounter_rel}:unusedMapFiles[{index}]: expected extract/ path")
         fixed_rooms = require_list(
             encounter.get("fixedRooms"), f"{encounter_rel}:fixedRooms"
         )
         for index, room in enumerate(fixed_rooms):
             room_where = f"{encounter_rel}:fixedRooms[{index}]"
             room_dict = require_dict(room, room_where)
-            require_str(room_dict.get("kind"), f"{room_where}.kind")
-            if room_dict.get("layoutKind") == "procedural":
+            layout_kind = require_str(room_dict.get("layoutKind"), f"{room_where}.layoutKind")
+            if layout_kind not in ("fixed", "procedural", "unknown"):
+                raise ArchiveError(f"{room_where}.layoutKind: expected fixed, procedural or unknown")
+            if layout_kind in ("procedural", "unknown"):
                 if set(room_dict) != {"layoutKind", "generator"}:
                     raise ArchiveError(
-                        f"{room_where}: procedural rooms may record only layoutKind and generator"
+                        f"{room_where}: procedural or unknown rooms may record only layoutKind and generator"
                     )
-                require_str(room_dict.get("generator"), f"{room_where}.generator")
+                generator = require_relative_path(
+                    room_dict.get("generator"), f"{room_where}.generator"
+                )
+                if not generator.startswith("extract/"):
+                    raise ArchiveError(f"{room_where}.generator: expected extract/ path")
+            else:
+                require_str(room_dict.get("kind"), f"{room_where}.kind")
+                check_fixed_room_details(room_dict, room_where)
 
     # --- coverage ---
     cov_worlds = require_dict(coverage_doc.get("worlds"), "data/coverage.json:worlds")
@@ -4264,8 +6658,22 @@ def check_archive(archive: Path) -> None:
     for index, entry in enumerate(gaps):
         where = f"transposition-gaps.json:gaps[{index}]"
         entry_dict = require_dict(entry, where)
-        for key in ("kind", "description"):
+        for key in ("kind", "description", "why", "source"):
             require_str(entry_dict.get(key), f"{where}.{key}")
+        source = require_source_ref(entry_dict["source"], f"{where}.source")
+        if not re.search(r":\d+$", source):
+            raise ArchiveError(f"{where}.source: expected extract path with line number")
+        sources = require_list(entry_dict.get("sources"), f"{where}.sources")
+        if not sources:
+            raise ArchiveError(f"{where}.sources: expected at least one source reference")
+        checked_sources = [
+            require_source_ref(item, f"{where}.sources[{source_index}]")
+            for source_index, item in enumerate(sources)
+        ]
+        if checked_sources != sorted(set(checked_sources)):
+            raise ArchiveError(f"{where}.sources: expected sorted unique source references")
+        if checked_sources[0] != source:
+            raise ArchiveError(f"{where}.source: must equal the first entry of sources")
         gap_keys.append((entry_dict["kind"], entry_dict["description"]))
     if gap_keys != sorted(set(gap_keys)):
         raise ArchiveError("transposition-gaps.json: gaps must be sorted unique entries")

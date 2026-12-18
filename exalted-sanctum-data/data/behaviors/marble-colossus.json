@@ -1,6 +1,829 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ColossusPillar",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:37"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": 0.21
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:37"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Pillar",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:37"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:37"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "PopRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:38"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 1",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:38"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:38"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ColouredRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:47"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 10",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:47"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:47"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ColouredRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:48"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 11",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:48"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:48"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ColouredRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:49"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 12",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:49"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:49"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ColouredRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:50"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 13",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:50"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:50"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ColouredRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:51"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 14",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:51"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:51"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "PopRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:39"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:39"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:39"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "PopRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:40"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 3",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:40"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:40"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "PopRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:41"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 4",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:41"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:41"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "PopRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:42"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 5",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:42"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:42"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "PopRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:43"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 6",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:43"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:43"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "PopRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:44"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 7",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:44"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:44"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "PopRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:45"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 8",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:45"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:45"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "PopRock",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:46"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Colossus Rock 9",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:46"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:46"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MarbleColossusFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:19"
+        },
+        {
+          "arguments": {},
+          "behavior": "MarbleColossusDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Marble Colossus",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:18"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:19"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MarbleCore",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:52"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:52"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Marble Core 1",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:52"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:52"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MarbleCore",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:53"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:53"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Marble Core 2",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:53"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:53"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MarbleCore",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:54"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:54"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Marble Core 3",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:54"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:54"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MarbleCore",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:55"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:55"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Marble Core 4",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:55"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:55"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MarbleCore",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:56"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:56"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Marble Core 5",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:56"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:56"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MarbleCore",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:57"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:57"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Marble Core 6",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:57"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:57"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MarbleCore",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:58"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:58"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Marble Core 7",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:58"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:58"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MarbleCore",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:59"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:59"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Marble Core 8",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:59"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:59"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "MarbleDefenderFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:14"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "BossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:14"
+        },
+        {
+          "arguments": {},
+          "behavior": "MarbleDefenderDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:14"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "LH Marble Defender",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:13"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:13",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:14"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:13",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:14",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:18",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:19",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:37",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:41",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:44",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:48",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:54",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.MarbleColossus.cs.txt:59"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "marble-colossus"
 }

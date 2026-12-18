@@ -1,9 +1,68 @@
 {
   "behaviorFile": "behaviors/manor-of-the-immortals.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "Lord Ruthven",
+    "Vampire Bat Swarmer Boss"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/ManorMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [
+    "Armor Guard",
+    "Coffin",
+    "Coffin Deux",
+    "Hellhound",
+    "Helmet Head",
+    "Lesser Bald Vampire",
+    "Lil Feratu",
+    "Nosferatu",
+    "Vampire Bat Swarmer",
+    "Vampire Bat Swarmer Ruthven"
+  ],
+  "primaryEnemies": [
+    "Coffin Creature",
+    "RockBomb"
+  ],
+  "projectiles": [
+    "Armor Guard#0",
+    "Armor Guard#1",
+    "Coffin Creature#0",
+    "Coffin Creature#1",
+    "Hellhound#0",
+    "Lesser Bald Vampire#0",
+    "Lil Feratu#0",
+    "Lord Ruthven#0",
+    "Nosferatu#0",
+    "Nosferatu#1",
+    "RockBomb#0",
+    "Vampire Bat Swarmer Boss#0",
+    "Vampire Bat Swarmer Ruthven#0",
+    "Vampire Bat Swarmer#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/CursedLibrary.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/Manor.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Manor.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/Manor.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ManorMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/ManorPrefabs.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "manor-of-the-immortals",
-  "worldClass": null
+  "worldClass": "Manor",
+  "worldClasses": [
+    "Manor",
+    "ManorMapGenerator",
+    "ManorPrefabs"
+  ]
 }

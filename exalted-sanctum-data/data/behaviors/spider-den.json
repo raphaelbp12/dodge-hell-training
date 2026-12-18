@@ -1,6 +1,1672 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "WebThreads",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "range": 20
+          },
+          "behavior": "SpokeStar",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "arguments": {},
+          "behavior": "SpokeGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Arachna Web Spoke 1",
+      "phases": [
+        {
+          "name": "web",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18"
+        },
+        {
+          "name": "idle",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21"
+        },
+        {
+          "name": "attack",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:104"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 50,
+            "sameOne": false,
+            "target": "Arachna the Spider Queen",
+            "targetState": "gone"
+          },
+          "fromState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+          "targetState": "gone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "WebThreads",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "range": 20
+          },
+          "behavior": "SpokeStar",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "arguments": {},
+          "behavior": "SpokeGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Arachna Web Spoke 2",
+      "phases": [
+        {
+          "name": "web",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18"
+        },
+        {
+          "name": "idle",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21"
+        },
+        {
+          "name": "attack",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:105"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:105",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 50,
+            "sameOne": false,
+            "target": "Arachna the Spider Queen",
+            "targetState": "gone"
+          },
+          "fromState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+          "targetState": "gone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "WebThreads",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "range": 20
+          },
+          "behavior": "SpokeStar",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "arguments": {},
+          "behavior": "SpokeGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Arachna Web Spoke 3",
+      "phases": [
+        {
+          "name": "web",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18"
+        },
+        {
+          "name": "idle",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21"
+        },
+        {
+          "name": "attack",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:106"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 50,
+            "sameOne": false,
+            "target": "Arachna the Spider Queen",
+            "targetState": "gone"
+          },
+          "fromState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+          "targetState": "gone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "WebThreads",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "range": 20
+          },
+          "behavior": "SpokeStar",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "arguments": {},
+          "behavior": "SpokeGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Arachna Web Spoke 4",
+      "phases": [
+        {
+          "name": "web",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18"
+        },
+        {
+          "name": "idle",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21"
+        },
+        {
+          "name": "attack",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:107"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 50,
+            "sameOne": false,
+            "target": "Arachna the Spider Queen",
+            "targetState": "gone"
+          },
+          "fromState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+          "targetState": "gone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "WebThreads",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "range": 20
+          },
+          "behavior": "SpokeStar",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "arguments": {},
+          "behavior": "SpokeGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Arachna Web Spoke 5",
+      "phases": [
+        {
+          "name": "web",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18"
+        },
+        {
+          "name": "idle",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21"
+        },
+        {
+          "name": "attack",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:108"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:108",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 50,
+            "sameOne": false,
+            "target": "Arachna the Spider Queen",
+            "targetState": "gone"
+          },
+          "fromState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+          "targetState": "gone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "WebThreads",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "range": 20
+          },
+          "behavior": "SpokeStar",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "arguments": {},
+          "behavior": "SpokeGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Arachna Web Spoke 6",
+      "phases": [
+        {
+          "name": "web",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18"
+        },
+        {
+          "name": "idle",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21"
+        },
+        {
+          "name": "attack",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:109"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 50,
+            "sameOne": false,
+            "target": "Arachna the Spider Queen",
+            "targetState": "gone"
+          },
+          "fromState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+          "targetState": "gone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "WebThreads",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "range": 20
+          },
+          "behavior": "SpokeStar",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "arguments": {},
+          "behavior": "SpokeGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Arachna Web Spoke 7",
+      "phases": [
+        {
+          "name": "web",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18"
+        },
+        {
+          "name": "idle",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21"
+        },
+        {
+          "name": "attack",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:110"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:110",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 50,
+            "sameOne": false,
+            "target": "Arachna the Spider Queen",
+            "targetState": "gone"
+          },
+          "fromState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+          "targetState": "gone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "WebThreads",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "range": 20
+          },
+          "behavior": "SpokeStar",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "arguments": {},
+          "behavior": "SpokeGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Arachna Web Spoke 8",
+      "phases": [
+        {
+          "name": "web",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18"
+        },
+        {
+          "name": "idle",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21"
+        },
+        {
+          "name": "attack",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:111"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:111",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 50,
+            "sameOne": false,
+            "target": "Arachna the Spider Queen",
+            "targetState": "gone"
+          },
+          "fromState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+          "targetState": "gone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "WebThreads",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "range": 20
+          },
+          "behavior": "SpokeStar",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "arguments": {},
+          "behavior": "SpokeGone",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Arachna Web Spoke 9",
+      "phases": [
+        {
+          "name": "web",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18"
+        },
+        {
+          "name": "idle",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21"
+        },
+        {
+          "name": "attack",
+          "parentState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:112"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 50,
+            "sameOne": false,
+            "target": "Arachna the Spider Queen",
+            "targetState": "gone"
+          },
+          "fromState": "web",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+          "targetState": "gone",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 40,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:77"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3800,
+            "coolDownOffset": 200,
+            "count": 12,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 40,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:78"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1900,
+            "coolDownOffset": 1400,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 40,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:79"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "coolDown": 2000,
+            "fixedAngle": 270,
+            "positional": [
+              40,
+              12,
+              30,
+              "ArachnaVenom"
+            ]
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:36"
+        },
+        {
+          "arguments": {
+            "afterMove": true
+          },
+          "behavior": "ShotSide",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:43"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "SpinWeb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:68"
+        },
+        {
+          "arguments": {},
+          "behavior": "CircleWeb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:36"
+        },
+        {
+          "arguments": {},
+          "behavior": "CircleWeb",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:36"
+        },
+        {
+          "arguments": {
+            "afterMove": true
+          },
+          "behavior": "ShotSide",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:43"
+        },
+        {
+          "arguments": {},
+          "behavior": "RunSpokes",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:43"
+        },
+        {
+          "arguments": {},
+          "behavior": "RunSpokes",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:43"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "distance": 7,
+            "speed": 0.68
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:74"
+        },
+        {
+          "arguments": {
+            "speed": 0.68,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:75"
+        }
+      ],
+      "objectId": "Arachna the Spider Queen",
+      "phases": [
+        {
+          "name": "waiting",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:65"
+        },
+        {
+          "name": "spin",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:66"
+        },
+        {
+          "name": "phase 1",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:71"
+        },
+        {
+          "name": "pick",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:82"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:62"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:77"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3800,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:78"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1900,
+            "coolDownOffset": 1400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:79"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "coolDown": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:36"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:35",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:36",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:37",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:44",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:64",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:66",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:71",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:73",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:75",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:77",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:79",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:82"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:64"
+        },
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 13,
+            "speed": 0.68
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:73"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 11,
+            "inGrace": false,
+            "targetState": "spin"
+          },
+          "fromState": "waiting",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:65",
+          "targetState": "spin",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "phase 1",
+            "time": 3010
+          },
+          "fromState": "spin",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:69",
+          "targetState": "phase 1",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "pick",
+            "threshold": 0.75
+          },
+          "fromState": "phase 1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:80",
+          "targetState": "pick",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "targetStates": [
+              "circling",
+              "running"
+            ],
+            "time": 0
+          },
+          "fromState": "pick",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:82",
+          "targetState": null,
+          "type": "RandomTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0.33,
+              "next"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:37",
+          "targetState": null,
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "positional": [
+              0.33,
+              "next"
+            ]
+          },
+          "fromState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:44",
+          "targetState": null,
+          "type": "HpLessTransition"
+        }
+      ],
+      "unparsed": [
+        {
+          "ref": "U0472",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:35"
+        },
+        {
+          "ref": "U0473",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:42"
+        }
+      ]
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 601,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:123"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:122"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.87
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:122"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:122"
+        }
+      ],
+      "objectId": "Black Den Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:120"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 601,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:123"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:120",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:123"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:130"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:129"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.87
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:129"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:129"
+        }
+      ],
+      "objectId": "Black Spotted Den Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:127"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:130"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:127",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:129",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:130"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 601,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:137"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:136"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 4,
+            "skip": 0,
+            "speed": 0.5
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:136"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:136"
+        }
+      ],
+      "objectId": "Brown Den Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:134"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 601,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:137"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:137"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1005,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:117"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:116"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.37
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:116"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:116"
+        }
+      ],
+      "objectId": "Green Den Spider Hatchling",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:114"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1005,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:117"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:117"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 30,
+            "coolDown": 1607,
+            "coolDownOffset": 0,
+            "count": 6,
+            "leadChance": 0.375,
+            "leadMs": 800,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 60
+          },
+          "behavior": "LeadingShoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:144"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 30,
+            "coolDown": 1206,
+            "coolDownOffset": 400,
+            "count": 6,
+            "leadChance": 0.375,
+            "leadMs": 800,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 60
+          },
+          "behavior": "LeadingShoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:145"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 30,
+            "coolDown": 2410,
+            "coolDownOffset": 800,
+            "count": 6,
+            "leadChance": 0.375,
+            "leadMs": 800,
+            "projectileIndex": 2,
+            "radius": 10,
+            "shootAngle": 60
+          },
+          "behavior": "LeadingShoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:146"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:143"
+        },
+        {
+          "arguments": {
+            "angleOffset": 30,
+            "coolDown": 1607,
+            "coolDownOffset": 0,
+            "count": 6,
+            "leadChance": 0.375,
+            "leadMs": 800,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 60
+          },
+          "behavior": "LeadingShoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:144"
+        },
+        {
+          "arguments": {
+            "angleOffset": 30,
+            "coolDown": 1206,
+            "coolDownOffset": 400,
+            "count": 6,
+            "leadChance": 0.375,
+            "leadMs": 800,
+            "projectileIndex": 1,
+            "radius": 10,
+            "shootAngle": 60
+          },
+          "behavior": "LeadingShoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:145"
+        },
+        {
+          "arguments": {
+            "angleOffset": 30,
+            "coolDown": 2410,
+            "coolDownOffset": 800,
+            "count": 6,
+            "leadChance": 0.375,
+            "leadMs": 800,
+            "projectileIndex": 2,
+            "radius": 10,
+            "shootAngle": 60
+          },
+          "behavior": "LeadingShoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:146"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 0.37
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:143"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:143"
+        }
+      ],
+      "objectId": "Red Spotted Den Spider",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:141"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "LeadingShoot",
+          "cycle": {
+            "angleOffset": 30,
+            "coolDown": 1607,
+            "coolDownOffset": 0,
+            "leadMs": 800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:144"
+        },
+        {
+          "behavior": "LeadingShoot",
+          "cycle": {
+            "angleOffset": 30,
+            "coolDown": 1206,
+            "coolDownOffset": 400,
+            "leadMs": 800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:145"
+        },
+        {
+          "behavior": "LeadingShoot",
+          "cycle": {
+            "angleOffset": 30,
+            "coolDown": 2410,
+            "coolDownOffset": 800,
+            "leadMs": 800
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:146"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:143",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:144",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:146"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "SpiderEggHatch",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:113"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Spider Egg Sac",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:113"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:113"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Spider Webbed Chest",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:150"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:150"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:105",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:129",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:18",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:19",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:20",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:21",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:22",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:24",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:35",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:36",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:37",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:44",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:64",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:65",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:66",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:73",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:77",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:79",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.SpiderDen.cs.txt:82"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "spider-den"
 }

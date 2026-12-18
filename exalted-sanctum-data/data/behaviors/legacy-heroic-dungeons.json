@@ -1,6 +1,3027 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:38"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 25,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:47"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:48"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 25,
+            "shootAngle": 120
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:56"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:57"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 300,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:58"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1500,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:69"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 4,
+            "lanes": null,
+            "projectileIndex": 7,
+            "radius": 25,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 90,
+            "startAngle": 0,
+            "turn": 17,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:80"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 300,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 5,
+            "radius": 25,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 120,
+            "startAngle": 0,
+            "turn": 8,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:89"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1800,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 3,
+            "radius": 25,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:90"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:26"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:39"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.14
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:39"
+        },
+        {
+          "arguments": {
+            "speed": 0.6,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "speed": 0.15,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:54"
+        }
+      ],
+      "objectId": "Heroic Archdemon Malphas",
+      "phases": [
+        {
+          "name": "waiting",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:20"
+        },
+        {
+          "name": "rise",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:24"
+        },
+        {
+          "name": "cycle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:29"
+        },
+        {
+          "name": "1 flash",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:31"
+        },
+        {
+          "name": "1",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:36"
+        },
+        {
+          "name": "1 rest",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:42"
+        },
+        {
+          "name": "2",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:43"
+        },
+        {
+          "name": "2 rest",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:51"
+        },
+        {
+          "name": "3",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:52"
+        },
+        {
+          "name": "3 rest",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:61"
+        },
+        {
+          "name": "4",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:62"
+        },
+        {
+          "name": "4 rest",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:72"
+        },
+        {
+          "name": "5",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:78"
+        },
+        {
+          "name": "5 rest",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:83"
+        },
+        {
+          "name": "6",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:88"
+        },
+        {
+          "name": "6 rest",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:93"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:17"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 4000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:30"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.3
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:33"
+        },
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 1500
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:37"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:38"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:47"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:48"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:56"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:57"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 300,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:58"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:64"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:65"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:66"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:67"
+        },
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:68"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1500,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:69"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:80"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 300,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:89"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:90"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:19",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:20",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:24",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:26",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:27",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:29",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:30",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:31",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:33",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:34",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:36",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:37",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:38",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:40",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:42",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:45",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:47",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:48",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:49",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:51",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:52",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:54",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:56",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:57",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:58",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:59",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:64",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:66",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:67",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:72",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:75",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:76",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:81",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:85",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:90",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:93"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:19"
+        },
+        {
+          "arguments": {
+            "children": "Heroic Malphas Protector",
+            "initialSpawn": 1,
+            "maxChildren": 4,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:26"
+        },
+        {
+          "arguments": {
+            "children": "Heroic Malphas Protector",
+            "coolDown": 4000,
+            "initialSpawn": 0,
+            "maxChildren": 4,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:30"
+        },
+        {
+          "arguments": {
+            "children": "Heroic Malphas Missile",
+            "coolDown": 1500,
+            "initialSpawn": 1,
+            "maxChildren": 3,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:37"
+        },
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 8,
+            "speed": 0.6
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:46"
+        },
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 2,
+            "speed": 0.15
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:55"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 45,
+            "child": "Heroic Malphas Flamer",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 5
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:64"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 135,
+            "child": "Heroic Malphas Flamer",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 5
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:65"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 225,
+            "child": "Heroic Malphas Flamer",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 5
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:66"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": 315,
+            "child": "Heroic Malphas Flamer",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": false,
+            "range": 5
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:67"
+        },
+        {
+          "arguments": {
+            "children": "Heroic Malphas Flamer",
+            "coolDown": 2000,
+            "initialSpawn": 0,
+            "maxChildren": 4,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:68"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 10,
+            "inGrace": false,
+            "targetState": "rise"
+          },
+          "fromState": "waiting",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:22",
+          "targetState": "rise",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "1 flash",
+            "time": 8000
+          },
+          "fromState": "rise",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:27",
+          "targetState": "1 flash",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "1",
+            "time": 3000
+          },
+          "fromState": "1 flash",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:34",
+          "targetState": "1",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "1 rest",
+            "time": 8000
+          },
+          "fromState": "1",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:40",
+          "targetState": "1 rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "2",
+            "time": 1000
+          },
+          "fromState": "1 rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:42",
+          "targetState": "2",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "2 rest",
+            "time": 8000
+          },
+          "fromState": "2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:49",
+          "targetState": "2 rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "3",
+            "time": 1000
+          },
+          "fromState": "2 rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:51",
+          "targetState": "3",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "3 rest",
+            "time": 8000
+          },
+          "fromState": "3",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:59",
+          "targetState": "3 rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "4",
+            "time": 1000
+          },
+          "fromState": "3 rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:61",
+          "targetState": "4",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "4 rest",
+            "time": 8000
+          },
+          "fromState": "4",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:70",
+          "targetState": "4 rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "5",
+            "threshold": 0.65
+          },
+          "fromState": "4 rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:75",
+          "targetState": "5",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "1 flash",
+            "time": 1000
+          },
+          "fromState": "4 rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:76",
+          "targetState": "1 flash",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "5 rest",
+            "time": 8000
+          },
+          "fromState": "5",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:81",
+          "targetState": "5 rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "6",
+            "threshold": 0.3
+          },
+          "fromState": "5 rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:85",
+          "targetState": "6",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "1 flash",
+            "time": 1000
+          },
+          "fromState": "5 rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:86",
+          "targetState": "1 flash",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "6 rest",
+            "time": 8000
+          },
+          "fromState": "6",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:91",
+          "targetState": "6 rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "1 flash",
+            "time": 1000
+          },
+          "fromState": "6 rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:93",
+          "targetState": "1 flash",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 18,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:280"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:280"
+        }
+      ],
+      "objectId": "Heroic Ghost Mage of Septavius",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:279"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:280"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:279",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:280"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 6,
+            "speed": 0.5
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:280"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:282"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:282"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.8
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:282"
+        }
+      ],
+      "objectId": "Heroic Ghost Rogue of Septavius",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:281"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:282"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:281",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:282"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:284"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:284"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.7
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:284"
+        }
+      ],
+      "objectId": "Heroic Ghost Warrior of Septavius",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:283"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:284"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:283",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:284"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:268"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:268"
+        }
+      ],
+      "objectId": "Heroic Lair Ghost Archer",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:267"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:268"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:267",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:268"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 6,
+            "speed": 0.5
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:268"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:270"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 1500,
+            "range": 10,
+            "speed": 3
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:270"
+        }
+      ],
+      "objectId": "Heroic Lair Ghost Knight",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:269"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 1500
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:270"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:270"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:269",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:270"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:272"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:272"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.5
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:272"
+        }
+      ],
+      "objectId": "Heroic Lair Ghost Mage",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:271"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:272"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:271",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:272"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:274"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:274"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.6
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:274"
+        }
+      ],
+      "objectId": "Heroic Lair Ghost Paladin",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:273"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:274"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:273",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:274"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:276"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:276"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.7
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:276"
+        }
+      ],
+      "objectId": "Heroic Lair Ghost Rogue",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:275"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:276"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:275",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:276"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 5,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:278"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:278"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.6
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:278"
+        }
+      ],
+      "objectId": "Heroic Lair Ghost Warrior",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:277"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:278"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:277",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:278"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 100,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:153"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:149"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 2,
+            "skip": 0,
+            "speed": 0.6
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:149"
+        }
+      ],
+      "objectId": "Heroic Malphas Flamer",
+      "phases": [
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:148"
+        },
+        {
+          "name": "flame",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:152"
+        },
+        {
+          "name": "gone",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:156"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:146"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 100,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:153"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:149",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:153",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:154",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:156"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "flame",
+            "time": 2000
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:150",
+          "targetState": "flame",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "chase",
+            "time": 1500
+          },
+          "fromState": "flame",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:154",
+          "targetState": "chase",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 8,
+            "defaultAngle": null,
+            "fixedAngle": 157.5,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 45
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:141"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:133"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 1.27
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:133"
+        }
+      ],
+      "objectId": "Heroic Malphas Missile",
+      "phases": [
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:132"
+        },
+        {
+          "name": "flash",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:136"
+        },
+        {
+          "name": "explode",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:140"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:130"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.15
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:137"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:141"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:140",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:141"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "flash",
+            "time": 1600
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:134",
+          "targetState": "flash",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "explode",
+            "time": 600
+          },
+          "fromState": "flash",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:138",
+          "targetState": "explode",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 19,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:122"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 40,
+            "radius": 5,
+            "reverse": false,
+            "slots": 4,
+            "speed": 1.22,
+            "target": "Heroic Archdemon Malphas"
+          },
+          "behavior": "OrbitSlots",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:125"
+        }
+      ],
+      "objectId": "Heroic Malphas Protector",
+      "phases": [
+        {
+          "name": "circle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:123"
+        },
+        {
+          "name": "still",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:127"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:120"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:122"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:120",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:127"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 60,
+            "sameOne": false,
+            "target": "Heroic Archdemon Malphas",
+            "targetState": "still"
+          },
+          "fromState": "circle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:124",
+          "targetState": "still",
+          "type": "EntityNotExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 600,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 5,
+            "radius": 25,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:205"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 45,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 25,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:210"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 25,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:211"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 25,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 120,
+            "startAngle": 0,
+            "turn": 12,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:218"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1500,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 25,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:219"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 4,
+            "lanes": null,
+            "projectileIndex": 6,
+            "radius": 25,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 90,
+            "startAngle": 0,
+            "turn": 3,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:228"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 2,
+            "radius": 25,
+            "randomEach": false,
+            "scatter": true,
+            "shootAngle": null,
+            "startAngle": 0,
+            "turn": 0,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:229"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 4,
+            "radius": 25,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:238"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 150,
+            "coolDownOffset": 400,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 7,
+            "radius": 25,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:239"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:212"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 15,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.1
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:212"
+        }
+      ],
+      "objectId": "Heroic Septavius the Ghost God",
+      "phases": [
+        {
+          "name": "waiting",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:183"
+        },
+        {
+          "name": "rise",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:193"
+        },
+        {
+          "name": "cycle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:197"
+        },
+        {
+          "name": "A",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:198"
+        },
+        {
+          "name": "A rest",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:208"
+        },
+        {
+          "name": "B",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:209"
+        },
+        {
+          "name": "B rest",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:215"
+        },
+        {
+          "name": "C",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:216"
+        },
+        {
+          "name": "C rest",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:222"
+        },
+        {
+          "name": "D",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:227"
+        },
+        {
+          "name": "D rest",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:232"
+        },
+        {
+          "name": "E",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:237"
+        },
+        {
+          "name": "E rest",
+          "parentState": "cycle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:242"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:180"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 999999
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:185"
+        },
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 999999
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:186"
+        },
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 999999
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:187"
+        },
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 999999
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:188"
+        },
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 999999
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:189"
+        },
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 999999
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:190"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 0.2
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:199"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:200"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:201"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:202"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:203"
+        },
+        {
+          "behavior": "TossObject",
+          "cycle": {
+            "coolDown": 999999,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:204"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:205"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:210"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:211"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:218"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1500,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:219"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:228"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 1200,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:229"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:238"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 150,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:239"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:182",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:185",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:186",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:187",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:188",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:190",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:193",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:197",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:200",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:202",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:204",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:205",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:206",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:208",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:209",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:210",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:212",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:215",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:216",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:217",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:218",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:219",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:220",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:222",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:225",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:227",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:228",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:229",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:230",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:234",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:235",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:237",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:238",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:239",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:240",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:242"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:182"
+        },
+        {
+          "arguments": {
+            "children": "Heroic Lair Ghost Archer",
+            "coolDown": 999999,
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:185"
+        },
+        {
+          "arguments": {
+            "children": "Heroic Lair Ghost Knight",
+            "coolDown": 999999,
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:186"
+        },
+        {
+          "arguments": {
+            "children": "Heroic Lair Ghost Mage",
+            "coolDown": 999999,
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:187"
+        },
+        {
+          "arguments": {
+            "children": "Heroic Lair Ghost Paladin",
+            "coolDown": 999999,
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:188"
+        },
+        {
+          "arguments": {
+            "children": "Heroic Lair Ghost Rogue",
+            "coolDown": 999999,
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:189"
+        },
+        {
+          "arguments": {
+            "children": "Heroic Lair Ghost Warrior",
+            "coolDown": 999999,
+            "initialSpawn": 1,
+            "maxChildren": 2,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:190"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Heroic Ghost Warrior of Septavius",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": true,
+            "range": 3
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:200"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Heroic Ghost Warrior of Septavius",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": true,
+            "range": 3
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:201"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Heroic Ghost Mage of Septavius",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": true,
+            "range": 3
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:202"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Heroic Ghost Mage of Septavius",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": true,
+            "range": 3
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:203"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angle": null,
+            "child": "Heroic Ghost Rogue of Septavius",
+            "coolDown": 999999,
+            "coolDownOffset": 0,
+            "picture": null,
+            "randomToss": true,
+            "range": 3
+          },
+          "behavior": "TossObject",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:204"
+        },
+        {
+          "arguments": {
+            "once": false,
+            "speed": 0.5
+          },
+          "behavior": "ReturnToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:217"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 10,
+            "inGrace": false,
+            "targetState": "rise"
+          },
+          "fromState": "waiting",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:191",
+          "targetState": "rise",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "A",
+            "time": 8000
+          },
+          "fromState": "rise",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:195",
+          "targetState": "A",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "A rest",
+            "time": 8000
+          },
+          "fromState": "A",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:206",
+          "targetState": "A rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "B",
+            "time": 1000
+          },
+          "fromState": "A rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:208",
+          "targetState": "B",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "B rest",
+            "time": 8000
+          },
+          "fromState": "B",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:213",
+          "targetState": "B rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "C",
+            "time": 1000
+          },
+          "fromState": "B rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:215",
+          "targetState": "C",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "C rest",
+            "time": 8000
+          },
+          "fromState": "C",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:220",
+          "targetState": "C rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "D",
+            "threshold": 0.65
+          },
+          "fromState": "C rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:224",
+          "targetState": "D",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "A",
+            "time": 1000
+          },
+          "fromState": "C rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:225",
+          "targetState": "A",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "D rest",
+            "time": 8000
+          },
+          "fromState": "D",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:230",
+          "targetState": "D rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "E",
+            "threshold": 0.3
+          },
+          "fromState": "D rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:234",
+          "targetState": "E",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "A",
+            "time": 1000
+          },
+          "fromState": "D rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:235",
+          "targetState": "A",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "E rest",
+            "time": 8000
+          },
+          "fromState": "E",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:240",
+          "targetState": "E rest",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "A",
+            "time": 1000
+          },
+          "fromState": "E rest",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:242",
+          "targetState": "A",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 15,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:166"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 20,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:167"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 600,
+            "count": 12,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 6,
+            "shootAngle": 30
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:172"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:165"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.5
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:165"
+        },
+        {
+          "arguments": {
+            "coolDown": 3000,
+            "range": 10,
+            "speed": 2.5
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:171"
+        }
+      ],
+      "objectId": "Heroic White Demon of the Abyss",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:161"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:164"
+        },
+        {
+          "name": "lunge",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:170"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:159"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:166"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:167"
+        },
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:171"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 600,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:172"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:159",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:161",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:162",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:165",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:168",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:170",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:172",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:173"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 10,
+            "inGrace": false,
+            "targetState": "fight"
+          },
+          "fromState": "idle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:162",
+          "targetState": "fight",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "lunge",
+            "time": 5000
+          },
+          "fromState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:168",
+          "targetState": "lunge",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fight",
+            "time": 1200
+          },
+          "fromState": "lunge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:173",
+          "targetState": "fight",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:140",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:149",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:153",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:154",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:156",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:159",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:161",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:162",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:165",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:17",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:172",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:182",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:185",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:187",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:19",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:190",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:191",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:193",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:20",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:200",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:202",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:204",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:205",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:206",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:208",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:209",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:210",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:212",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:213",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:215",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:216",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:217",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:218",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:219",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:22",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:220",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:222",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:225",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:227",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:228",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:229",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:230",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:232",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:234",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:235",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:237",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:238",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:239",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:24",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:240",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:242",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:26",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:267",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:268",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:269",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:27",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:270",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:271",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:272",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:273",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:274",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:275",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:276",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:277",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:278",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:279",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:280",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:281",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:282",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:283",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:284",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:29",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:30",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:31",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:33",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:34",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:36",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:37",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:38",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:42",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:48",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:51",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:54",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:57",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:59",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:64",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:65",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:66",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:67",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:72",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:81",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:85",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:89",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:90",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:91",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.LegacyHeroic.cs.txt:93"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "legacy-heroic-dungeons"
 }

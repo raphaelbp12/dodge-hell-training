@@ -90,13 +90,15 @@ Cross-references checked by `--check`:
 
 Per-world files exist for every inventory world slug:
 
-- `data/behaviors/<world>.json` has `world` matching the file name and a `behaviors` array.
-- `data/encounters/<world>.json` has `world`, `worldClass`, `combatRelevant`, `bosses`, `fixedRooms`, `behaviorFile` and `sourceFiles`. `worldClass` and `combatRelevant` are `null` until populated. A fixed room with `"layoutKind": "procedural"` may contain only `layoutKind` and `generator`; procedural generators are not ported.
+- `data/behaviors/<world>.json` has `world` matching the file name, `schema`, `units` (`angles: degrees`, `timings: milliseconds`, `positions: tiles`), `behaviors` and `sources`. Each behavior entry has `objectId`, `registrations` with source references, and the structured arrays `phases`, `rhythms`, `attacks`, `movements`, `spawns`, `heals`, `transitions`, `customBehaviors` and `unparsed`. Sources are snapshot-relative `extract/...:line` references; unparsed entries reference `unparsed.json` ids.
+- `data/encounters/<world>.json` has `world`, `worldClass`, `worldClasses`, boolean `combatRelevant`, `bosses`, `primaryEnemies`, `minions`, `helpers`, `projectiles`, `fixedRooms`, `scriptedPlacements`, `units`, `behaviorFile` and `sourceFiles`. `projectiles` lists normalized slot keys (or recorded unresolved slot conflicts); object arrays resolve to `data/objects.json` or a conflict. Non-combat worlds carry `nonCombatActors`.
+- Fixed rooms with `"layoutKind": "fixed"` record `mapFile` and/or an embedded grid, `dimensions` in tiles, `arena`, `groundRegions`, `hazards`, `regions`, `spawnTiles`, `objectPlacements` and `portalPlacements` in tiles, plus any `scriptedPlacements` as source-coordinate world units. A fixed room with `"layoutKind": "procedural"` (or `"unknown"`) contains only `layoutKind` and a `generator` reference; generators and world flow are not ported. `unusedMapFiles` records legacy map files not loaded by the world.
 - `data/coverage.json` has `worlds` keyed by every inventory world slug, each with `completeness` (`scaffold`, `partial` or `complete`) and non-negative integer `counts` for `archetypes`, `behaviors`, `fixedRooms`, `objects`, `projectiles` and `textures`; `totals` equals the sum of per-world counts. `fixedRooms` and `behaviors` counts must match the encounter and behavior array lengths.
-- `conflicts.json` has a `conflicts` array; each record requires `kind`, `sourceA`, `sourceB`, `chosen` and `note`.
-- `transposition-gaps.json` has a `gaps` array; each record requires `kind` and `description`.
+- `conflicts.json` has a `conflicts` array; each record requires `world`, `objectId`, `kind`, `sourceA`, `sourceB`, `chosen` and `note`. `world` and `objectId` are `null` only for global/non-object-specific records; every non-null world exists in `inventory.json` and every non-null object id resolves to `data/objects.json` or an unresolved-object conflict.
+- `transposition-gaps.json` has a `gaps` array; each record requires `kind`, `description`, `why`, `source` and sorted unique `sources` with snapshot-relative source references.
+- `unparsed.json` has an `unparsed` array; each record requires `id`, `kind`, `message`, exact `source` path and line, and a minimal factual `parameters` summary (constructors, scalar parameters, called methods and loop/conditional flags) instead of raw source snippets.
 
-Phase 173 establishes the scaffold: catalogues are empty and each world has an empty behavior/encounter skeleton with `completeness: "scaffold"`. Later phases populate normalized combat records.
+Phase 175 populates every world's encounter and behavior records, fixed-room or procedural layout references, and conflict/gap/unparsed reports. Coverage counts remain `partial` until the phase 176 audit.
 
 ## Scope
 

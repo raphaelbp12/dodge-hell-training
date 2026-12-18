@@ -1,6 +1,1076 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:86"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 25,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:100"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 50,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:101"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 75,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:102"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 100,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:103"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 125,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:104"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:88"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:96"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:100"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:101"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:102"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:103"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:104"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.6,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:81"
+        },
+        {
+          "arguments": {
+            "acquireRange": 9,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.6
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:88"
+        },
+        {
+          "arguments": {
+            "speed": 0.6,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:89"
+        },
+        {
+          "arguments": {
+            "acquireRange": 9,
+            "duration": 0,
+            "land": false,
+            "range": 3,
+            "skip": 0,
+            "speed": 0.6
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:96"
+        },
+        {
+          "arguments": {
+            "speed": 0.6,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:97"
+        },
+        {
+          "arguments": {
+            "distance": 6,
+            "speed": 0.5
+          },
+          "behavior": "StayBack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:113"
+        },
+        {
+          "arguments": {
+            "speed": 0.5,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:114"
+        }
+      ],
+      "objectId": "Bonegrind the Butcher",
+      "phases": [
+        {
+          "name": "Begin",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:80"
+        },
+        {
+          "name": "AttackX",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:84"
+        },
+        {
+          "name": "AttackY",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:94"
+        },
+        {
+          "name": "Flee",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:109"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 3,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:78"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:86"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:100"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:101"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:102"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:103"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:104"
+        },
+        {
+          "behavior": "Flash",
+          "cycle": {
+            "flashPeriod": 10
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:111"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:100",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:101",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:102",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:103",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:111",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:78",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:81",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:84",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:86",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:88",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:89",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:91",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:92",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:94",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:96",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:97"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 10,
+            "inGrace": false,
+            "targetState": "AttackX"
+          },
+          "fromState": "Begin",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:82",
+          "targetState": "AttackX",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "AttackY",
+            "time": 4500
+          },
+          "fromState": "AttackX",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:91",
+          "targetState": "AttackY",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Flee",
+            "threshold": 0.3
+          },
+          "fromState": "AttackX",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:92",
+          "targetState": "Flee",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "AttackX",
+            "time": 5200
+          },
+          "fromState": "AttackY",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:106",
+          "targetState": "AttackX",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "Flee",
+            "threshold": 0.3
+          },
+          "fromState": "AttackY",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:107",
+          "targetState": "Flee",
+          "type": "HpLessTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 3,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:73"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:70"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:73"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.8
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:70"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:71"
+        }
+      ],
+      "objectId": "Butcher",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:67"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:73"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:67",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:71",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:73"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 32,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:24"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "cooldown": 3000,
+            "variance": 1000
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:24"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "East Tutorial Gun",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:22"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:24"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:24"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:22",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:24"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:34"
+        }
+      ],
+      "objectId": "Evil Chicken",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:32"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:32",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:34"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:46"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:49"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 5,
+            "skip": 0,
+            "speed": 0.4
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:46"
+        },
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:47"
+        }
+      ],
+      "objectId": "Evil Chicken God",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:43"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:47",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:49"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "children": "Evil Chicken Minion",
+            "densityMax": 12,
+            "densityRadius": 10,
+            "spawnRadius": "-1"
+          },
+          "behavior": "Reproduce",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:49"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:39"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "protectee": "Evil Chicken God",
+            "protectionRange": 2,
+            "reprotectRange": 1,
+            "speed": 0.3
+          },
+          "behavior": "Protect",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:40"
+        }
+      ],
+      "objectId": "Evil Chicken Minion",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:37"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:37",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:39",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:40"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.3,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:54"
+        }
+      ],
+      "objectId": "Evil Hen HP",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:52"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:52",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:54"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:64"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:61"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:64"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 6,
+            "skip": 0,
+            "speed": 0.6
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:61"
+        },
+        {
+          "arguments": {
+            "speed": 0.4,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:62"
+        }
+      ],
+      "objectId": "Kitchen Guard",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:58"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:64"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:58",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:61",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:64"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 270,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 32,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:19"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "cooldown": 3000,
+            "variance": 1000
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:19"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "North Tutorial Gun",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:17"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:19"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:19"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:17",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:19"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 90,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 32,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:29"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "cooldown": 3000,
+            "variance": 1000
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:29"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "South Tutorial Gun",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:27"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:29"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:29"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:27",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:29"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 32,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:14"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "cooldown": 3000,
+            "variance": 1000
+          },
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:14"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "West Tutorial Gun",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:12"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:14"
+        },
+        {
+          "behavior": "Cooldown",
+          "cycle": {
+            "cooldown": 3000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:14"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:12",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:14"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:100",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:101",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:102",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:103",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:12",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:14",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:17",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:19",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:22",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:24",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:27",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:29",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:32",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:34",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:37",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:39",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:40",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:54",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:58",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:61",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:64",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:67",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:73",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:81",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:84",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:86",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:88",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:89",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:91",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:92",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:94",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:96",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Tutorial.cs.txt:97"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "tutorial-and-kitchen"
 }

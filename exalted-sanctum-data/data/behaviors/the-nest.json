@@ -1,6 +1,3806 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "BeekeeperFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:82"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": 0.5
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:83"
+        },
+        {
+          "arguments": {
+            "king": false
+          },
+          "behavior": "NestDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:84"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Beekeeper",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:80"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:80",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:82",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:83",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:84"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 90,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 100,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:106"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Beekeeper Flame",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:105"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:106"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:105",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:106"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 90,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 100,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:110"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Beekeeper Flame H",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:109"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:110"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:109",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:110"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 90,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 100,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:108"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Beekeeper Flame Short",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:107"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:108"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:107",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:108"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:197"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:196"
+        },
+        {
+          "arguments": {
+            "holdMs": 1000,
+            "hopMs": 200,
+            "speed": 6,
+            "waitMs": 200
+          },
+          "behavior": "NestScatter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:191"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.9477477477477477
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:196"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:196"
+        }
+      ],
+      "objectId": "EH Blue Fat Bees",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:127"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "NestScatter",
+          "cycle": {
+            "holdMs": 1000,
+            "hopMs": 200,
+            "waitMs": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:191"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:197"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:127",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:196",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:197"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": 360,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:211"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 800,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 315,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:213"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        },
+        {
+          "arguments": {
+            "holdMs": 1000,
+            "hopMs": 500,
+            "speed": 4,
+            "waitMs": 200
+          },
+          "behavior": "NestScatter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 0.5,
+            "skip": 0,
+            "speed": 1.236036036036036
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        }
+      ],
+      "objectId": "EH Blue Maggots",
+      "phases": [
+        {
+          "name": "young",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:212"
+        },
+        {
+          "name": "grown",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:215"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:140"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "NestScatter",
+          "cycle": {
+            "holdMs": 1000,
+            "hopMs": 500,
+            "waitMs": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:211"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:213"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:140",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:212",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:214",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:215"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "grown",
+            "time": 1600
+          },
+          "fromState": "young",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:214",
+          "targetState": "grown",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:197"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:196"
+        },
+        {
+          "arguments": {
+            "holdMs": 1000,
+            "hopMs": 200,
+            "speed": 6,
+            "waitMs": 200
+          },
+          "behavior": "NestScatter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:191"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.9477477477477477
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:196"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:196"
+        }
+      ],
+      "objectId": "EH Fat Bees",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:125"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "NestScatter",
+          "cycle": {
+            "holdMs": 1000,
+            "hopMs": 200,
+            "waitMs": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:191"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:197"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:196",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:197"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "KingBeeFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:43"
+        },
+        {
+          "arguments": {
+            "king": true
+          },
+          "behavior": "NestDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:44"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH King Bee",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:41"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:41",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:43",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:44",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:45"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "Realm Portal",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:45"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "color": "B"
+          },
+          "behavior": "SoldierBee",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:188"
+        },
+        {
+          "arguments": {},
+          "behavior": "NestMinionHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:188"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Large Blue Bee",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:188"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:188"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "color": "R"
+          },
+          "behavior": "SoldierBee",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:187"
+        },
+        {
+          "arguments": {},
+          "behavior": "NestMinionHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:187"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Large Red Bee",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:187"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:187"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "color": "Y"
+          },
+          "behavior": "SoldierBee",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:186"
+        },
+        {
+          "arguments": {},
+          "behavior": "NestMinionHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:186"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Large Yellow Bee",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:186"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:186"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Maggot Egg1",
+      "phases": [
+        {
+          "name": "whole",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:224"
+        },
+        {
+          "name": "broken",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:225"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:143"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:143",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:222",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:223",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:225"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "max": 3,
+            "min": 1,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "EH Blue Maggots"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:221"
+        },
+        {
+          "arguments": {
+            "max": 3,
+            "min": 1,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "EH Red Maggots"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:222"
+        },
+        {
+          "arguments": {
+            "max": 3,
+            "min": 1,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "EH Yellow Maggots"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:223"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "broken",
+            "threshold": 0.99999
+          },
+          "fromState": "whole",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:224",
+          "targetState": "broken",
+          "type": "HpLessTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Maggot Egg2",
+      "phases": [
+        {
+          "name": "whole",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:224"
+        },
+        {
+          "name": "broken",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:225"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:144"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:144",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:222",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:223",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:225"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "max": 3,
+            "min": 1,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "EH Blue Maggots"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:221"
+        },
+        {
+          "arguments": {
+            "max": 3,
+            "min": 1,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "EH Red Maggots"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:222"
+        },
+        {
+          "arguments": {
+            "max": 3,
+            "min": 1,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "EH Yellow Maggots"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:223"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "broken",
+            "threshold": 0.99999
+          },
+          "fromState": "whole",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:224",
+          "targetState": "broken",
+          "type": "HpLessTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Maggot Egg3",
+      "phases": [
+        {
+          "name": "whole",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:224"
+        },
+        {
+          "name": "broken",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:225"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:145"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:145",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:221",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:222",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:223",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:224",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:225"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "max": 3,
+            "min": 1,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "EH Blue Maggots"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:221"
+        },
+        {
+          "arguments": {
+            "max": 3,
+            "min": 1,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "EH Red Maggots"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:222"
+        },
+        {
+          "arguments": {
+            "max": 3,
+            "min": 1,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "EH Yellow Maggots"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:223"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "broken",
+            "threshold": 0.99999
+          },
+          "fromState": "whole",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:224",
+          "targetState": "broken",
+          "type": "HpLessTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "armorPiercing": null,
+            "coolDown": 4000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "damage": 50,
+            "effect": "ConditionEffectIndex.ArmorBroken",
+            "effectMs": 3000,
+            "fixedAngle": null,
+            "flightMs": 1600,
+            "radius": 2,
+            "range": 12,
+            "spread": 0,
+            "thrown": null
+          },
+          "behavior": "Grenade",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:151"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 18,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:154"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 5200,
+            "count": 9,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 18,
+            "shootAngle": 22.5
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:155"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 18,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:164"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 18,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 18,
+            "shootAngle": 22.5
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:165"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 18,
+            "shootAngle": 9
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:175"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 18,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 18,
+            "shootAngle": 22.5
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:176"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 10,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 18,
+            "shootAngle": 36
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:177"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "NestMinionHealth",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:148"
+        },
+        {
+          "arguments": {},
+          "behavior": "NestHiveLitter.OnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:150"
+        },
+        {
+          "arguments": {
+            "atOnce": false,
+            "pairEvery": 1,
+            "small": 2
+          },
+          "behavior": "NestHiveLitter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:153"
+        },
+        {
+          "arguments": {
+            "atOnce": true,
+            "pairEvery": 2,
+            "small": 3
+          },
+          "behavior": "NestHiveLitter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:158"
+        },
+        {
+          "arguments": {
+            "atOnce": true,
+            "pairEvery": 2,
+            "small": 3
+          },
+          "behavior": "NestHiveLitter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:168"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Mini Hive",
+      "phases": [
+        {
+          "name": "calm",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:152"
+        },
+        {
+          "name": "angry",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:157"
+        },
+        {
+          "name": "swarm",
+          "parentState": "angry",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:159"
+        },
+        {
+          "name": "armored",
+          "parentState": "angry",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:162"
+        },
+        {
+          "name": "furious",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:167"
+        },
+        {
+          "name": "swarm2",
+          "parentState": "furious",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:169"
+        },
+        {
+          "name": "spiral",
+          "parentState": "furious",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:172"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:146"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Grenade",
+          "cycle": {
+            "coolDown": 4000,
+            "coolDownOffset": 0,
+            "effectMs": 3000,
+            "flightMs": 1600
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:151"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:154"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 5200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:155"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:164"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:165"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:175"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:176"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:177"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:149",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:153",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:154",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:155",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:156",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:157",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:158",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:159",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:161",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:162",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:165",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:167",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:168",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:171",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:172",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:175",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:176",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:177"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "amount": 1,
+            "obj": "EH Fake Hive",
+            "probability": 1.0
+          },
+          "behavior": "SpawnOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:149"
+        },
+        {
+          "arguments": {},
+          "behavior": "NestHiveLitter.OnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:150"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "angry",
+            "threshold": 0.66
+          },
+          "fromState": "calm",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:156",
+          "targetState": "angry",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "armored",
+            "time": 1500
+          },
+          "fromState": "swarm",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:161",
+          "targetState": "armored",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "targetState": "furious",
+            "threshold": 0.2
+          },
+          "fromState": "armored",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:166",
+          "targetState": "furious",
+          "type": "HpLessTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "spiral",
+            "time": 1500
+          },
+          "fromState": "swarm2",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:171",
+          "targetState": "spiral",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 1200,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 90,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 100,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:71"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH QBH Corpse",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:70"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 1200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:71"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:70",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:71"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 14,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:238"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 1000,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 14,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:239"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "amount": 7500,
+            "shares": [
+              0.75,
+              0.5,
+              0.25
+            ]
+          },
+          "behavior": "NestSelfHeal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:232"
+        }
+      ],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 7500,
+            "shares": [
+              0.75,
+              0.5,
+              0.25
+            ]
+          },
+          "behavior": "NestSelfHeal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:232"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 4,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.4792792792792793,
+            "speedVariance": null,
+            "target": "EH King Bee"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:237"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:237"
+        }
+      ],
+      "objectId": "EH QLB Blue",
+      "phases": [
+        {
+          "name": "hatching",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:233"
+        },
+        {
+          "name": "fighting",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:236"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:78"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:238"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 1000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:239"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:233",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:235",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:236",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:237",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:238",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:239",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:78"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fighting",
+            "time": 3400
+          },
+          "fromState": "hatching",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:235",
+          "targetState": "fighting",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 14,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:238"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 1000,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 14,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:239"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "amount": 7500,
+            "shares": [
+              0.75,
+              0.5,
+              0.25
+            ]
+          },
+          "behavior": "NestSelfHeal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:232"
+        }
+      ],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 7500,
+            "shares": [
+              0.75,
+              0.5,
+              0.25
+            ]
+          },
+          "behavior": "NestSelfHeal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:232"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 4,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.4792792792792793,
+            "speedVariance": null,
+            "target": "EH King Bee"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:237"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:237"
+        }
+      ],
+      "objectId": "EH QLB Red",
+      "phases": [
+        {
+          "name": "hatching",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:233"
+        },
+        {
+          "name": "fighting",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:236"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:77"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:238"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 1000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:239"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:233",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:235",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:236",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:237",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:238",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:239",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:77"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fighting",
+            "time": 3400
+          },
+          "fromState": "hatching",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:235",
+          "targetState": "fighting",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 14,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:238"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 1000,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 14,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:239"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "amount": 7500,
+            "shares": [
+              0.75,
+              0.5,
+              0.25
+            ]
+          },
+          "behavior": "NestSelfHeal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:232"
+        }
+      ],
+      "heals": [
+        {
+          "arguments": {
+            "amount": 7500,
+            "shares": [
+              0.75,
+              0.5,
+              0.25
+            ]
+          },
+          "behavior": "NestSelfHeal",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:232"
+        }
+      ],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 4,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.4792792792792793,
+            "speedVariance": null,
+            "target": "EH King Bee"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:237"
+        },
+        {
+          "arguments": {
+            "speed": 0.22702702702702704,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:237"
+        }
+      ],
+      "objectId": "EH QLB Yellow",
+      "phases": [
+        {
+          "name": "hatching",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:233"
+        },
+        {
+          "name": "fighting",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:236"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:76"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:238"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 1000,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:239"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:232",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:233",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:235",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:236",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:237",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:238",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:239",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:76"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fighting",
+            "time": 3400
+          },
+          "fromState": "hatching",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:235",
+          "targetState": "fighting",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 1200,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 90,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 100,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:73"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH QRH Corpse",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:72"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 1200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:73"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:72",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:73"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 1200,
+            "count": 15,
+            "defaultAngle": null,
+            "fixedAngle": 90,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 100,
+            "shootAngle": 24
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:75"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH QYH Corpse",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:74"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 1200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:75"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:75"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2500,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:131"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:130"
+        },
+        {
+          "arguments": {
+            "target": "EH Blue Fat Bees"
+          },
+          "behavior": "NestCalm",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:133"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.9477477477477477
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:130"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:130"
+        }
+      ],
+      "objectId": "EH Queen Blue Bees",
+      "phases": [
+        {
+          "name": "angry",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:132"
+        },
+        {
+          "name": "calm",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:133"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:128"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2500,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:131"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:128",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:131",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:132",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:133"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "calm",
+            "time": 4800
+          },
+          "fromState": "angry",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:132",
+          "targetState": "calm",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "QueenHive",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:67"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Queen Blue Hive",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:67"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:67"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "QueenHive",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:68"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Queen Red Hive",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:68"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:68"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2500,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:137"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:136"
+        },
+        {
+          "arguments": {
+            "target": "EH Fat Bees"
+          },
+          "behavior": "NestCalm",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:139"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.9477477477477477
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:136"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:136"
+        }
+      ],
+      "objectId": "EH Queen Yellow Bees",
+      "phases": [
+        {
+          "name": "angry",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:138"
+        },
+        {
+          "name": "calm",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:139"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:134"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2500,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:137"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:136",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:137",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:139"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "calm",
+            "time": 2800
+          },
+          "fromState": "angry",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:138",
+          "targetState": "calm",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "QueenHive",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:69"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Queen Yellow Hive",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:69"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:69"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 9,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:197"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:196"
+        },
+        {
+          "arguments": {
+            "holdMs": 1000,
+            "hopMs": 200,
+            "speed": 6,
+            "waitMs": 200
+          },
+          "behavior": "NestScatter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:191"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.9477477477477477
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:196"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:196"
+        }
+      ],
+      "objectId": "EH Red Fat Bees",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:126"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "NestScatter",
+          "cycle": {
+            "holdMs": 1000,
+            "hopMs": 200,
+            "waitMs": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:191"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:197"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:191",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:196",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:197"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": 360,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:211"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 800,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 315,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:213"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        },
+        {
+          "arguments": {
+            "holdMs": 1000,
+            "hopMs": 500,
+            "speed": 4,
+            "waitMs": 200
+          },
+          "behavior": "NestScatter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 0.5,
+            "skip": 0,
+            "speed": 1.236036036036036
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        }
+      ],
+      "objectId": "EH Red Maggots",
+      "phases": [
+        {
+          "name": "young",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:212"
+        },
+        {
+          "name": "grown",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:215"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:141"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "NestScatter",
+          "cycle": {
+            "holdMs": 1000,
+            "hopMs": 500,
+            "waitMs": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:211"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:213"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:212",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:214",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:215"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "grown",
+            "time": 1600
+          },
+          "fromState": "young",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:214",
+          "targetState": "grown",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 16,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 120,
+            "startAngle": 0,
+            "turn": -6,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:253"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 16,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 120,
+            "startAngle": 60,
+            "turn": -6,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:254"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 16,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:255"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 16,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:256"
+        },
+        {
+          "arguments": {},
+          "behavior": "NestSlbbBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:257"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "NestSlbbBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:257"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.5873873873873874,
+            "speedVariance": null,
+            "target": "EH Beekeeper"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:252"
+        }
+      ],
+      "objectId": "EH SLBB",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:116"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 800,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:253"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 800,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:254"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:255"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:256"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:116",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:252",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:253",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:257"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 16,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 120,
+            "startAngle": 0,
+            "turn": -6,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:253"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 16,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 120,
+            "startAngle": 60,
+            "turn": -6,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:254"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 16,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:255"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 16,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:256"
+        },
+        {
+          "arguments": {},
+          "behavior": "NestSlbbBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:257"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "NestSlbbBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:257"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.5873873873873874,
+            "speedVariance": null,
+            "target": "EH Beekeeper"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:252"
+        }
+      ],
+      "objectId": "EH SLBR",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:115"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 800,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:253"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 800,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:254"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:255"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:256"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:115",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:252",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:253",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:257"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 16,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 120,
+            "startAngle": 0,
+            "turn": -6,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:253"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "abreast": 1,
+            "aimCone": 0,
+            "aimed": false,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 3,
+            "lanes": null,
+            "projectileIndex": 0,
+            "radius": 16,
+            "randomEach": false,
+            "scatter": false,
+            "shootAngle": 120,
+            "startAngle": 60,
+            "turn": -6,
+            "unseen": false
+          },
+          "behavior": "ShootTurning",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:254"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 16,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:255"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 2,
+            "radius": 16,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:256"
+        },
+        {
+          "arguments": {},
+          "behavior": "NestSlbbBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:257"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "NestSlbbBombs",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:257"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 20,
+            "radius": 3,
+            "radiusVariance": null,
+            "reverse": false,
+            "speed": 0.5873873873873874,
+            "speedVariance": null,
+            "target": "EH Beekeeper"
+          },
+          "behavior": "Orbit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:252"
+        }
+      ],
+      "objectId": "EH SLBY",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:114"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 800,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:253"
+        },
+        {
+          "behavior": "ShootTurning",
+          "cycle": {
+            "coolDown": 800,
+            "coolDownOffset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:254"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 2000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:255"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 3000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:256"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:114",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:252",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:253",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:254",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:255",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:256",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:257"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:204"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:203"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 16,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.9477477477477477
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:203"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:203"
+        }
+      ],
+      "objectId": "EH Secret Blue Fat Bees",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:119"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:204"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:204"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 100,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:112"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 180,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 100,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:113"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "EH Secret Bullet Spawner",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:111"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:112"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:113"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:111",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:113"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:204"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:203"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 16,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.9477477477477477
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:203"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:203"
+        }
+      ],
+      "objectId": "EH Secret Fat Bees",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:117"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:204"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:204"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 10,
+            "shootAngle": 15
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:204"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:203"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 16,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.9477477477477477
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:203"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:203"
+        }
+      ],
+      "objectId": "EH Secret Red Fat Bees",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:118"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:204"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:118",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:203",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:204"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 100,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:124"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:123"
+        },
+        {
+          "arguments": {
+            "holdMs": 1000,
+            "hopMs": 200,
+            "speed": 6,
+            "waitMs": 200
+          },
+          "behavior": "NestScatter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:191"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 0.4,
+            "skip": 0,
+            "speed": 1.2
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:123"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:123"
+        }
+      ],
+      "objectId": "EH Small Bees",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:121"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "NestScatter",
+          "cycle": {
+            "holdMs": 1000,
+            "hopMs": 200,
+            "waitMs": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:191"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:124"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:191"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": 360,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 72
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:211"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 800,
+            "count": 4,
+            "defaultAngle": null,
+            "fixedAngle": 315,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 8,
+            "shootAngle": 90
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:213"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        },
+        {
+          "arguments": {
+            "holdMs": 1000,
+            "hopMs": 500,
+            "speed": 4,
+            "waitMs": 200
+          },
+          "behavior": "NestScatter",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 0.5,
+            "skip": 0,
+            "speed": 1.236036036036036
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        },
+        {
+          "arguments": {
+            "speed": 0.40720720720720716,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        }
+      ],
+      "objectId": "EH Yellow Maggots",
+      "phases": [
+        {
+          "name": "young",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:212"
+        },
+        {
+          "name": "grown",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:215"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:142"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "NestScatter",
+          "cycle": {
+            "holdMs": 1000,
+            "hopMs": 500,
+            "waitMs": 200
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:211"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 600,
+            "coolDownOffset": 800,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:213"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:142",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:212",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:214",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:215"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "grown",
+            "time": 1600
+          },
+          "fromState": "young",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:214",
+          "targetState": "grown",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:105",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:108",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:109",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:111",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:115",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:116",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:118",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:128",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:131",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:132",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:136",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:137",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:139",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:140",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:142",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:143",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:145",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:149",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:153",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:154",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:155",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:156",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:157",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:158",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:159",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:161",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:162",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:165",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:167",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:171",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:172",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:175",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:176",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:186",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:187",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:188",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:191",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:196",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:197",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:204",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:210",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:212",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:213",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:214",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:215",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:221",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:222",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:223",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:224",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:225",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:232",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:233",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:235",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:236",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:237",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:238",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:239",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:252",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:253",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:254",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:255",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:256",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:257",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:41",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:43",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:44",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:67",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:71",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:72",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:73",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:75",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:77",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:78",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:80",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:82",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:83",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.TheNest.cs.txt:84"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "the-nest"
 }

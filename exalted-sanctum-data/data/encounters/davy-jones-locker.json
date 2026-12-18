@@ -1,9 +1,68 @@
 {
   "behaviorFile": "behaviors/davy-jones-locker.json",
-  "bosses": [],
-  "combatRelevant": null,
-  "fixedRooms": [],
-  "sourceFiles": [],
+  "bosses": [
+    "Davy Jones"
+  ],
+  "combatRelevant": true,
+  "fixedRooms": [
+    {
+      "generator": "extract/source-text/server/wServer/realm/worlds/DavyJonesMapGenerator.cs.txt",
+      "layoutKind": "procedural"
+    }
+  ],
+  "helpers": [],
+  "minions": [
+    "Ghost of Roger",
+    "GhostShip Rat",
+    "Lil' Ghost Pirate",
+    "School of Ghostfish",
+    "Violent Spirit",
+    "Zombie Pirate Jr",
+    "Zombie Pirate Sr"
+  ],
+  "primaryEnemies": [
+    "Ghost Lanturn Off",
+    "Ghost Lanturn On",
+    "Ghost Pirate Sr",
+    "Lost Soul",
+    "Sunken Treasure"
+  ],
+  "projectiles": [
+    "Davy Jones#0",
+    "Davy Jones#1",
+    "Ghost Lanturn On#0",
+    "Ghost Pirate Sr#0",
+    "Ghost of Roger#0",
+    "Ghost of Roger#1",
+    "GhostShip Rat#0",
+    "Lil' Ghost Pirate#0",
+    "Lost Soul#0",
+    "School of Ghostfish#0",
+    "Violent Spirit#0",
+    "Zombie Pirate Jr#0",
+    "Zombie Pirate Sr#0"
+  ],
+  "scriptedPlacements": [],
+  "sourceFiles": [
+    "extract/source-text/server/wServer/logic/behaviors/CursedLibrary.cs.txt",
+    "extract/source-text/server/wServer/logic/behaviors/DavyJones.cs.txt",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/DavyJonesLocker.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/DavyJonesMapGenerator.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/DavyJonesPrefabs.cs.txt",
+    "extract/source-text/server/wServer/realm/worlds/DavyPrefab.cs.txt"
+  ],
+  "units": {
+    "angles": "degrees",
+    "mapPositions": "tiles",
+    "scriptedPositions": "world-units"
+  },
   "world": "davy-jones-locker",
-  "worldClass": null
+  "worldClass": "DavyJonesLocker",
+  "worldClasses": [
+    "DavyJonesLocker",
+    "DavyJonesMapGenerator",
+    "DavyJonesPrefabs",
+    "DavyPrefab"
+  ]
 }

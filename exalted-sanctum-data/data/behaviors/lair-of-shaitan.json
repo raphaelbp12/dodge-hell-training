@@ -1,6 +1,207 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "head": false
+          },
+          "behavior": "ShaitanCreepy",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:46"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "md2 CreepyHands",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:46"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:46"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {
+            "head": true
+          },
+          "behavior": "ShaitanCreepy",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:47"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "md2 CreepyHead",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:47"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:47"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ShaitanFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:12"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "md2 Head of Shaitan",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 2,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:11"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:11",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:12"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ShaitanHand",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:44"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:44"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "md2 Left Hand of Shaitan",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:44"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:44"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ShaitanHand",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:45"
+        },
+        {
+          "arguments": {
+            "sharePerPlayer": "HeroicHealthScale.DungeonBossShare"
+          },
+          "behavior": "HeroicHealthScale",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:45"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "md2 Right Hand of Shaitan",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:45"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:45"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "ShaitanLava",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:48"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "md2 super hot jumping lava",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:48"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:48"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:11",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:12",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:44",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:45",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.Shaitan.cs.txt:48"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "lair-of-shaitan"
 }

@@ -1,6 +1,1575 @@
 {
-  "behaviors": [],
+  "behaviors": [
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "DavyFight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:76"
+        },
+        {
+          "arguments": {},
+          "behavior": "LockerDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:77"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Davy Jones",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:74"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:74",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:76",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:77"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "LanternMend",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:106"
+        }
+      ],
+      "heals": [],
+      "movements": [],
+      "objectId": "Ghost Lanturn Off",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:104"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:104",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:106",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:107"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "max": 1,
+            "min": 1,
+            "probability": 1,
+            "returnToSpawn": false,
+            "target": "Ghost Lanturn On"
+          },
+          "behavior": "TransformOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:107"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Ghost Lanturn On",
+      "phases": [
+        {
+          "name": "lit",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:112"
+        },
+        {
+          "name": "check",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:113"
+        },
+        {
+          "name": "dark",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:114"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:110"
+        }
+      ],
+      "rhythms": [],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:110",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:112",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:113",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:114"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "target": "Ghost Lanturn Off"
+          },
+          "behavior": "Transform",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:114"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "check",
+            "time": 23200
+          },
+          "fromState": "lit",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:112",
+          "targetState": "check",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "dist": 30,
+            "target": "Ghost Lanturn Off",
+            "targetState": "dark"
+          },
+          "fromState": "check",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:113",
+          "targetState": "dark",
+          "type": "EntityExistsTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:123"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6,
+            "shootAngle": 20
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:127"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "PirateRise",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:119"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:122"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:126"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.4252252252252253
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:122"
+        },
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.4252252252252253
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:126"
+        }
+      ],
+      "objectId": "Ghost Pirate Sr",
+      "phases": [
+        {
+          "name": "wait",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:120"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:121"
+        },
+        {
+          "name": "fight3",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:125"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:117"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:123"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:127"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:117",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:119",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:120",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:121",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:122",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:123",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:124",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:125",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:126",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:127"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "fight"
+          },
+          "fromState": "wait",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:120",
+          "targetState": "fight",
+          "type": "RisenTransition"
+        },
+        {
+          "arguments": {
+            "share": 0.5,
+            "targetState": "fight3"
+          },
+          "fromState": "fight",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:124",
+          "targetState": "fight3",
+          "type": "DavyHpLessTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 0,
+            "radius": 13,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:150"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 200,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 0,
+            "radius": 13,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:151"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 400,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 1,
+            "projectileIndex": 0,
+            "radius": 13,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:152"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 5,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 1,
+            "radius": 7,
+            "shootAngle": 10
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:155"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.0018018018018018036,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:146"
+        }
+      ],
+      "objectId": "Ghost of Roger",
+      "phases": [
+        {
+          "name": "blasts",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:149"
+        },
+        {
+          "name": "fans",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:154"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:144"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Reproduce",
+          "cycle": {
+            "coolDown": 1500
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:148"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:150"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:151"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1400,
+            "coolDownOffset": 400,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:152"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:155"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:144",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:146",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:147",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:148",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:149",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:150",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:151",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:152",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:153",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:154",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:155",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:156"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 3,
+            "speed": 0.0018018018018018036
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:147"
+        },
+        {
+          "arguments": {
+            "children": "Lost Soul",
+            "coolDown": 1500,
+            "densityMax": 7,
+            "densityRadius": 6,
+            "spawnRadius": "-1"
+          },
+          "behavior": "Reproduce",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:148"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "chance": 0.011363636363636364,
+            "targetState": "fans",
+            "time": 1400
+          },
+          "fromState": "blasts",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:153",
+          "targetState": "fans",
+          "type": "ChanceTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "blasts",
+            "time": 1000
+          },
+          "fromState": "fans",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:156",
+          "targetState": "blasts",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 3,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:183"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 200,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 3,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:184"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:182"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.3711711711711711
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:182"
+        }
+      ],
+      "objectId": "GhostShip Rat",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:180"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:183"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 200,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:184"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:180",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:182",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:183",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:184"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "count": 1,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 2.2,
+            "shootAngle": null
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:141"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "DormantOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:62"
+        },
+        {
+          "arguments": {
+            "targetState": "rise"
+          },
+          "behavior": "SleeperWake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:65"
+        },
+        {
+          "arguments": {
+            "size": 110
+          },
+          "behavior": "SmokeRise",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:68"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:140"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.3621621621621621
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:140"
+        }
+      ],
+      "objectId": "Lil' Ghost Pirate",
+      "phases": [
+        {
+          "name": "dormant",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:63"
+        },
+        {
+          "name": "rise",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:66"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:70"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:138"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:141"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:138",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:140",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:141",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:62",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:63",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:65",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:66",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:68",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:69",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:70"
+      ],
+      "spawns": [
+        {
+          "arguments": {},
+          "behavior": "DormantOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:62"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fight",
+            "time": 1200
+          },
+          "fromState": "rise",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:69",
+          "targetState": "fight",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 3,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:166"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 3,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:169"
+        },
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": 0,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 3,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:170"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:162"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 12,
+            "duration": 0,
+            "land": false,
+            "range": 0,
+            "skip": 0,
+            "speed": 0.40720720720720716
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:162"
+        }
+      ],
+      "objectId": "Lost Soul",
+      "phases": [
+        {
+          "name": "chase",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:161"
+        },
+        {
+          "name": "burst",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:165"
+        },
+        {
+          "name": "burst2",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:168"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 0,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:159"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:166"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:169"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 10000,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:170"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:159",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:161",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:162",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:163",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:164",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:165",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:166",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:168",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:169",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:170"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 1,
+            "double_": true,
+            "share": 0.59,
+            "targetState": "burst2"
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:163",
+          "targetState": "burst2",
+          "type": "LostSoulReachTransition"
+        },
+        {
+          "arguments": {
+            "dist": 1,
+            "double_": false,
+            "share": 0.59,
+            "targetState": "burst"
+          },
+          "fromState": "chase",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:164",
+          "targetState": "burst",
+          "type": "LostSoulReachTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "count": 6,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 6.2,
+            "shootAngle": 60
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:177"
+        }
+      ],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "speed": 0.27387387387387385,
+            "stayDry": false,
+            "stayWet": false
+          },
+          "behavior": "Wander",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:175"
+        }
+      ],
+      "objectId": "School of Ghostfish",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:173"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 1200,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:177"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:173",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:175",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:176",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:177"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "fromSpawn": false,
+            "range": 5,
+            "speed": 0.27387387387387385
+          },
+          "behavior": "StayCloseToSpawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:176"
+        }
+      ],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [],
+      "customBehaviors": [],
+      "heals": [],
+      "movements": [],
+      "objectId": "Sunken Treasure",
+      "phases": [
+        {
+          "name": "whole",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:208"
+        },
+        {
+          "name": "spill",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:211"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:206"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "FlashRepeat",
+          "cycle": {
+            "flashPeriod": 2.0,
+            "offset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:209"
+        },
+        {
+          "behavior": "FlashRepeat",
+          "cycle": {
+            "flashPeriod": 2.0,
+            "offset": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:213"
+        },
+        {
+          "behavior": "Spawn",
+          "cycle": {
+            "coolDown": 400
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:214"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:206",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:208",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:209",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:210",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:211",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:213",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:214"
+      ],
+      "spawns": [
+        {
+          "arguments": {
+            "children": "Lost Soul",
+            "coolDown": 400,
+            "initialSpawn": 0.04,
+            "maxChildren": 30,
+            "refill": 0
+          },
+          "behavior": "Spawn",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:214"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "targetState": "spill",
+            "threshold": 0.375
+          },
+          "fromState": "whole",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:210",
+          "targetState": "spill",
+          "type": "HpLessTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 2.4,
+            "shootAngle": 5
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:135"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "DormantOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:46"
+        },
+        {
+          "arguments": {
+            "quietMs": 5000,
+            "range": 16,
+            "size": 120,
+            "targetState": "rise"
+          },
+          "behavior": "DormantWake",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:52"
+        },
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:134"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "coolDown": 2000,
+            "range": 8,
+            "speed": 2.028828828828829
+          },
+          "behavior": "Charge",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:133"
+        },
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.3711711711711711
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:134"
+        }
+      ],
+      "objectId": "Violent Spirit",
+      "phases": [
+        {
+          "name": "start",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:47"
+        },
+        {
+          "name": "dormant",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:50"
+        },
+        {
+          "name": "rise",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:53"
+        },
+        {
+          "name": "fight",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:56"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:130"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "DormantWake",
+          "cycle": {
+            "quietMs": 5000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:52"
+        },
+        {
+          "behavior": "Charge",
+          "cycle": {
+            "coolDown": 2000
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:133"
+        },
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:135"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:130",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:133",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:134",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:135",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:46",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:47",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:48",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:49",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:50",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:52",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:53",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:55",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:56"
+      ],
+      "spawns": [
+        {
+          "arguments": {},
+          "behavior": "DormantOnDeath",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:46"
+        }
+      ],
+      "transitions": [
+        {
+          "arguments": {
+            "size": 120,
+            "targetState": "dormant"
+          },
+          "fromState": "start",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:48",
+          "targetState": "dormant",
+          "type": "DormantTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fight",
+            "time": 0
+          },
+          "fromState": "start",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:49",
+          "targetState": "fight",
+          "type": "TimedTransition"
+        },
+        {
+          "arguments": {
+            "randomized": false,
+            "targetState": "fight",
+            "time": 800
+          },
+          "fromState": "rise",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:55",
+          "targetState": "fight",
+          "type": "TimedTransition"
+        }
+      ],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "count": 3,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 7.1,
+            "shootAngle": 11
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:190"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:189"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.18198198198198198
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:189"
+        }
+      ],
+      "objectId": "Zombie Pirate Jr",
+      "phases": [],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:187"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 800,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:190"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:187",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:189",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:190"
+      ],
+      "spawns": [],
+      "transitions": [],
+      "unparsed": []
+    },
+    {
+      "attacks": [
+        {
+          "angleUnit": "degrees",
+          "arguments": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "count": 2,
+            "defaultAngle": null,
+            "fixedAngle": null,
+            "leadMs": 0,
+            "predictive": 0,
+            "projectileIndex": 0,
+            "radius": 4.5,
+            "shootAngle": 13
+          },
+          "behavior": "Shoot",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:202"
+        }
+      ],
+      "customBehaviors": [
+        {
+          "arguments": {},
+          "behavior": "Cooldown",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:201"
+        }
+      ],
+      "heals": [],
+      "movements": [
+        {
+          "arguments": {
+            "acquireRange": 10,
+            "duration": 0,
+            "land": false,
+            "range": 1,
+            "skip": 0,
+            "speed": 0.6774774774774774
+          },
+          "behavior": "Follow",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:201"
+        }
+      ],
+      "objectId": "Zombie Pirate Sr",
+      "phases": [
+        {
+          "name": "idle",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:195"
+        },
+        {
+          "name": "attack",
+          "parentState": null,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:199"
+        }
+      ],
+      "registrations": [
+        {
+          "kind": "Init",
+          "lootArgumentsOmitted": 1,
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:193"
+        }
+      ],
+      "rhythms": [
+        {
+          "behavior": "Shoot",
+          "cycle": {
+            "angleOffset": 0,
+            "coolDown": 400,
+            "coolDownOffset": 0,
+            "leadMs": 0
+          },
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:202"
+        }
+      ],
+      "sources": [
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:193",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:195",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:198",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:199",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:201",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:202",
+        "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:203"
+      ],
+      "spawns": [],
+      "transitions": [
+        {
+          "arguments": {
+            "dist": 2.3,
+            "inGrace": false,
+            "targetState": "attack"
+          },
+          "fromState": "idle",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:198",
+          "targetState": "attack",
+          "type": "PlayerWithinTransition"
+        },
+        {
+          "arguments": {
+            "dist": 4.5,
+            "inGrace": false,
+            "targetState": "idle"
+          },
+          "fromState": "attack",
+          "source": "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:203",
+          "targetState": "idle",
+          "type": "NoPlayerWithinTransition"
+        }
+      ],
+      "unparsed": []
+    }
+  ],
   "schema": "exalted-sanctum-behavior-v1",
-  "sources": [],
+  "sources": [
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:104",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:106",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:107",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:110",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:112",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:113",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:114",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:117",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:119",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:120",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:121",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:122",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:123",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:124",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:125",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:126",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:127",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:130",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:133",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:134",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:135",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:138",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:140",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:141",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:144",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:146",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:147",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:148",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:149",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:150",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:151",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:152",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:153",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:154",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:155",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:156",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:159",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:161",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:162",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:163",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:164",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:165",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:166",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:168",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:169",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:170",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:173",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:175",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:176",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:177",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:180",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:182",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:183",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:184",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:187",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:189",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:190",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:193",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:195",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:198",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:199",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:201",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:202",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:203",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:206",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:208",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:209",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:210",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:211",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:213",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:214",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:46",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:47",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:48",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:49",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:50",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:52",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:53",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:55",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:56",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:62",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:63",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:65",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:66",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:68",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:69",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:70",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:74",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:76",
+    "extract/source-text/server/wServer/logic/db/BehaviorDb.DavyJones.cs.txt:77"
+  ],
+  "units": {
+    "angles": "degrees",
+    "positions": "tiles",
+    "timings": "milliseconds"
+  },
   "world": "davy-jones-locker"
 }

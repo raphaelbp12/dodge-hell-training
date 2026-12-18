@@ -1,616 +1,616 @@
 {
   "totals": {
-    "archetypes": 0,
-    "behaviors": 0,
-    "fixedRooms": 0,
-    "objects": 0,
-    "projectiles": 0,
-    "textures": 0
+    "archetypes": 1629,
+    "behaviors": 1629,
+    "fixedRooms": 78,
+    "objects": 1838,
+    "projectiles": 1598,
+    "textures": 202
   },
   "worlds": {
     "abyss-of-demons": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 13,
+        "behaviors": 13,
+        "fixedRooms": 1,
+        "objects": 14,
+        "projectiles": 15,
+        "textures": 1
       }
     },
     "ancient-ruins": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 15,
+        "behaviors": 15,
+        "fixedRooms": 1,
+        "objects": 16,
+        "projectiles": 23,
+        "textures": 1
       }
     },
     "beachzone": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
+        "archetypes": 1,
+        "behaviors": 1,
+        "fixedRooms": 1,
+        "objects": 3,
         "projectiles": 0,
-        "textures": 0
+        "textures": 1
       }
     },
     "candyland": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 18,
+        "behaviors": 18,
+        "fixedRooms": 1,
+        "objects": 20,
+        "projectiles": 29,
+        "textures": 4
       }
     },
     "cave-of-a-thousand-treasures": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 14,
+        "behaviors": 14,
+        "fixedRooms": 1,
+        "objects": 17,
+        "projectiles": 9,
+        "textures": 2
       }
     },
     "cnidarian-reef": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 6,
+        "behaviors": 6,
+        "fixedRooms": 1,
+        "objects": 8,
+        "projectiles": 1,
+        "textures": 2
       }
     },
     "crawling-depths": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 29,
+        "behaviors": 29,
+        "fixedRooms": 2,
+        "objects": 33,
+        "projectiles": 15,
+        "textures": 1
       }
     },
     "cultist-hideout": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 23,
+        "behaviors": 23,
+        "fixedRooms": 1,
+        "objects": 24,
+        "projectiles": 16,
+        "textures": 1
       }
     },
     "cursed-library": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 20,
+        "behaviors": 20,
+        "fixedRooms": 1,
+        "objects": 22,
+        "projectiles": 23,
+        "textures": 2
       }
     },
     "davy-jones-locker": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 13,
+        "behaviors": 13,
+        "fixedRooms": 1,
+        "objects": 49,
+        "projectiles": 13,
+        "textures": 7
       }
     },
     "deadwater-docks": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 33,
+        "behaviors": 33,
+        "fixedRooms": 1,
+        "objects": 34,
+        "projectiles": 49,
+        "textures": 1
       }
     },
     "forbidden-jungle": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 13,
+        "behaviors": 13,
+        "fixedRooms": 1,
+        "objects": 21,
+        "projectiles": 20,
+        "textures": 9
       }
     },
     "forest-maze": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 6,
+        "behaviors": 6,
+        "fixedRooms": 1,
+        "objects": 7,
+        "projectiles": 8,
+        "textures": 2
       }
     },
     "fungal-cavern": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 45,
+        "behaviors": 45,
+        "fixedRooms": 1,
+        "objects": 46,
+        "projectiles": 53,
+        "textures": 3
       }
     },
     "haunted-cemetery": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 34,
+        "behaviors": 34,
+        "fixedRooms": 1,
+        "objects": 37,
+        "projectiles": 49,
+        "textures": 4
       }
     },
     "heroic-undead-lair": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 59,
+        "behaviors": 59,
+        "fixedRooms": 1,
+        "objects": 60,
+        "projectiles": 101,
+        "textures": 5
       }
     },
     "hidden-interregnum": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
+        "archetypes": 20,
+        "behaviors": 20,
+        "fixedRooms": 1,
+        "objects": 20,
         "projectiles": 0,
         "textures": 0
       }
     },
     "ice-citadel": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 28,
+        "behaviors": 28,
+        "fixedRooms": 1,
+        "objects": 30,
+        "projectiles": 100,
+        "textures": 3
       }
     },
     "infernal-abyss": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 21,
+        "behaviors": 21,
+        "fixedRooms": 2,
+        "objects": 23,
+        "projectiles": 16,
+        "textures": 1
       }
     },
     "infested-oryx": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 57,
+        "behaviors": 57,
+        "fixedRooms": 3,
+        "objects": 61,
+        "projectiles": 53,
+        "textures": 9
       }
     },
     "kogbold-steamworks": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 32,
+        "behaviors": 32,
+        "fixedRooms": 2,
+        "objects": 34,
+        "projectiles": 1,
+        "textures": 2
       }
     },
     "lair-of-draconis": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
+        "archetypes": 45,
+        "behaviors": 45,
+        "fixedRooms": 1,
+        "objects": 47,
         "projectiles": 0,
-        "textures": 0
+        "textures": 1
       }
     },
     "lair-of-shaitan": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
+        "archetypes": 6,
+        "behaviors": 6,
+        "fixedRooms": 1,
+        "objects": 9,
         "projectiles": 0,
-        "textures": 0
+        "textures": 1
       }
     },
     "legacy-heroic-dungeons": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 15,
+        "behaviors": 15,
+        "fixedRooms": 2,
+        "objects": 18,
+        "projectiles": 28,
+        "textures": 1
       }
     },
     "legacy-shatters": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 98,
+        "behaviors": 98,
+        "fixedRooms": 2,
+        "objects": 111,
+        "projectiles": 134,
+        "textures": 15
       }
     },
     "lost-halls": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 39,
+        "behaviors": 39,
+        "fixedRooms": 1,
+        "objects": 41,
+        "projectiles": 26,
+        "textures": 2
       }
     },
     "mad-lab": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 14,
+        "behaviors": 14,
+        "fixedRooms": 1,
+        "objects": 21,
+        "projectiles": 25,
+        "textures": 8
       }
     },
     "magic-woods": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 45,
+        "behaviors": 45,
+        "fixedRooms": 1,
+        "objects": 46,
+        "projectiles": 42,
+        "textures": 2
       }
     },
     "manor-of-the-immortals": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 14,
+        "behaviors": 14,
+        "fixedRooms": 1,
+        "objects": 24,
+        "projectiles": 14,
+        "textures": 7
       }
     },
     "marble-colossus": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
+        "archetypes": 25,
+        "behaviors": 25,
+        "fixedRooms": 1,
+        "objects": 26,
         "projectiles": 0,
-        "textures": 0
+        "textures": 1
       }
     },
     "moonlight-village": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 10,
+        "behaviors": 10,
+        "fixedRooms": 1,
+        "objects": 10,
+        "projectiles": 69,
+        "textures": 1
       }
     },
     "ocean-trench": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 52,
+        "behaviors": 52,
+        "fixedRooms": 1,
+        "objects": 53,
+        "projectiles": 47,
+        "textures": 9
       }
     },
     "oryxmania": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 41,
+        "behaviors": 41,
+        "fixedRooms": 7,
+        "objects": 56,
+        "projectiles": 28,
+        "textures": 8
       }
     },
     "oryxs-castle-chamber-and-wine-cellar": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 43,
+        "behaviors": 43,
+        "fixedRooms": 2,
+        "objects": 50,
+        "projectiles": 99,
+        "textures": 18
       }
     },
     "oryxs-sanctuary": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 79,
+        "behaviors": 79,
+        "fixedRooms": 4,
+        "objects": 80,
+        "projectiles": 19,
+        "textures": 1
       }
     },
     "parasite-chambers": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 27,
+        "behaviors": 27,
+        "fixedRooms": 1,
+        "objects": 29,
+        "projectiles": 11,
+        "textures": 1
       }
     },
     "pirate-cave": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 18,
+        "behaviors": 18,
+        "fixedRooms": 1,
+        "objects": 19,
+        "projectiles": 16,
+        "textures": 4
       }
     },
     "puppet-masters-encore": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 12,
+        "behaviors": 12,
+        "fixedRooms": 1,
+        "objects": 16,
+        "projectiles": 5,
+        "textures": 3
       }
     },
     "puppet-masters-theatre": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 32,
+        "behaviors": 32,
+        "fixedRooms": 1,
+        "objects": 36,
+        "projectiles": 47,
+        "textures": 2
       }
     },
     "secluded-thicket-and-xolotl": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 51,
+        "behaviors": 51,
+        "fixedRooms": 2,
+        "objects": 58,
+        "projectiles": 22,
+        "textures": 3
       }
     },
     "snake-pit": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 15,
+        "behaviors": 15,
+        "fixedRooms": 1,
+        "objects": 16,
+        "projectiles": 12,
+        "textures": 1
       }
     },
     "spider-den": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 17,
+        "behaviors": 17,
+        "fixedRooms": 1,
+        "objects": 20,
+        "projectiles": 9,
+        "textures": 1
       }
     },
     "sprite-world": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 21,
+        "behaviors": 21,
+        "fixedRooms": 1,
+        "objects": 22,
+        "projectiles": 18,
+        "textures": 1
       }
     },
     "the-hive": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 11,
+        "behaviors": 11,
+        "fixedRooms": 1,
+        "objects": 12,
+        "projectiles": 8,
+        "textures": 1
       }
     },
     "the-machine-and-inner-workings": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
+        "archetypes": 35,
+        "behaviors": 35,
+        "fixedRooms": 3,
+        "objects": 36,
         "projectiles": 0,
-        "textures": 0
+        "textures": 1
       }
     },
     "the-nest": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 37,
+        "behaviors": 37,
+        "fixedRooms": 1,
+        "objects": 38,
+        "projectiles": 37,
+        "textures": 1
       }
     },
     "the-shatters": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 77,
+        "behaviors": 77,
+        "fixedRooms": 1,
+        "objects": 84,
+        "projectiles": 70,
+        "textures": 14
       }
     },
     "the-tavern": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
+        "archetypes": 27,
+        "behaviors": 27,
+        "fixedRooms": 1,
+        "objects": 28,
         "projectiles": 0,
-        "textures": 0
+        "textures": 1
       }
     },
     "the-void": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 20,
+        "behaviors": 20,
+        "fixedRooms": 1,
+        "objects": 20,
+        "projectiles": 21,
+        "textures": 7
       }
     },
     "third-dimension": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
+        "archetypes": 61,
+        "behaviors": 61,
+        "fixedRooms": 1,
+        "objects": 61,
         "projectiles": 0,
         "textures": 0
       }
     },
     "tomb-of-the-ancients": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 48,
+        "behaviors": 48,
+        "fixedRooms": 3,
+        "objects": 51,
+        "projectiles": 75,
+        "textures": 11
       }
     },
     "toxic-sewers": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 30,
+        "behaviors": 30,
+        "fixedRooms": 1,
+        "objects": 32,
+        "projectiles": 31,
+        "textures": 2
       }
     },
     "tutorial-and-kitchen": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 11,
+        "behaviors": 11,
+        "fixedRooms": 2,
+        "objects": 34,
+        "projectiles": 7,
+        "textures": 7
       }
     },
     "undead-lair": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 38,
+        "behaviors": 38,
+        "fixedRooms": 1,
+        "objects": 39,
+        "projectiles": 51,
+        "textures": 4
       }
     },
     "woodland-labyrinth": {
-      "completeness": "scaffold",
+      "completeness": "partial",
       "counts": {
-        "archetypes": 0,
-        "behaviors": 0,
-        "fixedRooms": 0,
-        "objects": 0,
-        "projectiles": 0,
-        "textures": 0
+        "archetypes": 15,
+        "behaviors": 15,
+        "fixedRooms": 1,
+        "objects": 16,
+        "projectiles": 33,
+        "textures": 1
       }
     }
   }
