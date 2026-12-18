@@ -52,14 +52,17 @@ python exalted-sanctum-data/scripts/normalize.py --check <archive-dir>
 
 ## Totals
 
+Counts labelled sum of per-world counts add each world's coverage count, so an entry used by several worlds counts once per world. Unique catalogue entry counts are listed separately.
+
 - Worlds: 55
-- Objects: 1838
-- Projectiles: 1598
-- Archetypes: 1629
-- Behaviors: 1629
-- Attacks: 4542
-- Rooms: 78 (45 fixed, 33 procedural)
-- Textures: 202
+- Objects: 1838 (sum of per-world counts)
+- Projectiles: 1598 (sum of per-world counts)
+- Archetypes: 1629 (sum of per-world counts)
+- Behaviors: 1629 (sum of per-world counts)
+- Attacks: 4542 (sum of per-world counts)
+- Rooms: 78 (45 fixed, 33 procedural; sum of per-world counts)
+- Textures: 202 (sum of per-world counts)
+- Unique catalogue entries: Objects 3198, Projectiles 1157, Archetypes 2179, Textures 118
 - Conflicts: 5612 (1823 global, 3789 world-scoped)
 - Transposition gaps: 1124
 - Unparsed records: 551

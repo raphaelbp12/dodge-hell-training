@@ -5894,7 +5894,23 @@ def _combat_unrepresented_reason_counts(
     return {key: counts[key] for key in sorted(counts)}
 
 
-def render_index_md(coverage: dict[str, object]) -> str:
+def _catalogue_entry_counts(
+    objects: dict[str, object],
+    projectiles: dict[str, object],
+    textures: dict[str, object],
+    archetypes: dict[str, object],
+) -> dict[str, int]:
+    return {
+        "objects": len(objects),
+        "projectiles": len(projectiles),
+        "textures": len(textures),
+        "archetypes": len(archetypes),
+    }
+
+
+def render_index_md(
+    coverage: dict[str, object], catalogue_counts: dict[str, int]
+) -> str:
     worlds = coverage["worlds"]
     totals = coverage["totals"]
     reports = coverage["reportCounts"]
@@ -5956,14 +5972,17 @@ def render_index_md(coverage: dict[str, object]) -> str:
         "",
         "## Totals",
         "",
+        "Counts labelled sum of per-world counts add each world's coverage count, so an entry used by several worlds counts once per world. Unique catalogue entry counts are listed separately.",
+        "",
         f"- Worlds: {world_count}",
-        f"- Objects: {totals['objects']}",
-        f"- Projectiles: {totals['projectiles']}",
-        f"- Archetypes: {totals['archetypes']}",
-        f"- Behaviors: {totals['behaviors']}",
-        f"- Attacks: {totals['attacks']}",
-        f"- Rooms: {totals['rooms']} ({totals['fixedRooms']} fixed, {totals['proceduralRooms']} procedural)",
-        f"- Textures: {totals['textures']}",
+        f"- Objects: {totals['objects']} (sum of per-world counts)",
+        f"- Projectiles: {totals['projectiles']} (sum of per-world counts)",
+        f"- Archetypes: {totals['archetypes']} (sum of per-world counts)",
+        f"- Behaviors: {totals['behaviors']} (sum of per-world counts)",
+        f"- Attacks: {totals['attacks']} (sum of per-world counts)",
+        f"- Rooms: {totals['rooms']} ({totals['fixedRooms']} fixed, {totals['proceduralRooms']} procedural; sum of per-world counts)",
+        f"- Textures: {totals['textures']} (sum of per-world counts)",
+        f"- Unique catalogue entries: Objects {catalogue_counts['objects']}, Projectiles {catalogue_counts['projectiles']}, Archetypes {catalogue_counts['archetypes']}, Textures {catalogue_counts['textures']}",
         f"- Conflicts: {reports['conflicts']['total']} ({reports['conflicts']['global']} global, {reports['conflicts']['worldScoped']} world-scoped)",
         f"- Transposition gaps: {reports['gaps']['total']}",
         f"- Unparsed records: {reports['unparsed']['total']}",
@@ -6006,7 +6025,9 @@ def render_index_md(coverage: dict[str, object]) -> str:
     return "\n".join(lines)
 
 
-def render_handoff_md(coverage: dict[str, object]) -> str:
+def render_handoff_md(
+    coverage: dict[str, object], catalogue_counts: dict[str, int]
+) -> str:
     worlds = coverage["worlds"]
     totals = coverage["totals"]
     reports = coverage["reportCounts"]
@@ -6027,14 +6048,17 @@ def render_handoff_md(coverage: dict[str, object]) -> str:
         "",
         "### Totals",
         "",
+        "Counts labelled sum of per-world counts add each world's coverage count, so an entry used by several worlds counts once per world. Unique catalogue entry counts are listed separately.",
+        "",
         f"- Worlds: {len(worlds)}",
-        f"- Objects: {totals['objects']}",
-        f"- Projectiles: {totals['projectiles']}",
-        f"- Archetypes: {totals['archetypes']}",
-        f"- Behaviors: {totals['behaviors']}",
-        f"- Attacks: {totals['attacks']}",
-        f"- Rooms: {totals['rooms']} ({totals['fixedRooms']} fixed, {totals['proceduralRooms']} procedural)",
-        f"- Textures: {totals['textures']}",
+        f"- Objects: {totals['objects']} (sum of per-world counts)",
+        f"- Projectiles: {totals['projectiles']} (sum of per-world counts)",
+        f"- Archetypes: {totals['archetypes']} (sum of per-world counts)",
+        f"- Behaviors: {totals['behaviors']} (sum of per-world counts)",
+        f"- Attacks: {totals['attacks']} (sum of per-world counts)",
+        f"- Rooms: {totals['rooms']} ({totals['fixedRooms']} fixed, {totals['proceduralRooms']} procedural; sum of per-world counts)",
+        f"- Textures: {totals['textures']} (sum of per-world counts)",
+        f"- Unique catalogue entries: Objects {catalogue_counts['objects']}, Projectiles {catalogue_counts['projectiles']}, Archetypes {catalogue_counts['archetypes']}, Textures {catalogue_counts['textures']}",
         f"- Conflicts: {reports['conflicts']['total']} ({reports['conflicts']['global']} global, {reports['conflicts']['worldScoped']} world-scoped)",
         f"- Transposition gaps: {reports['gaps']['total']}",
         f"- Unparsed records: {reports['unparsed']['total']}",
@@ -6320,9 +6344,12 @@ def build_archive_files(extract_root: Path) -> dict[str, str]:
         "reportCounts": report_counts,
         "audit": audit,
     }
+    catalogue_counts = _catalogue_entry_counts(
+        objects["objects"], projectiles["projectiles"], textures["textures"], archetypes["archetypes"]
+    )
     conflicts_md = render_conflicts_md(all_conflicts)
-    index_md = render_index_md(coverage)
-    handoff_md = render_handoff_md(coverage)
+    index_md = render_index_md(coverage, catalogue_counts)
+    handoff_md = render_handoff_md(coverage, catalogue_counts)
 
     generated: dict[str, str] = {
         "source-manifest.json": canonical_json(manifest),
@@ -7625,9 +7652,10 @@ def check_archive(archive: Path) -> None:
         )
     if generated_docs["CONFLICTS.md"] != render_conflicts_md(conflicts):
         raise ArchiveError("CONFLICTS.md: does not match conflicts.json")
-    if generated_docs["INDEX.md"] != render_index_md(coverage_doc):
+    catalogue_counts = _catalogue_entry_counts(objects, projectiles, textures, archetypes)
+    if generated_docs["INDEX.md"] != render_index_md(coverage_doc, catalogue_counts):
         raise ArchiveError("INDEX.md: does not match generated archive summary")
-    if generated_docs["HANDOFF.md"] != render_handoff_md(coverage_doc):
+    if generated_docs["HANDOFF.md"] != render_handoff_md(coverage_doc, catalogue_counts):
         raise ArchiveError("HANDOFF.md: does not match generated archive summary")
 
     # --- cross references across every generated JSON document ---
