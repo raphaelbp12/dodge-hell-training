@@ -4,7 +4,7 @@
 
 ### Step 170.1 - Backdrop, Enemy Looks And The Home Emblem
 
-Status: pending. Dependencies: 169.2.
+Status: implemented; the owner's look is pending. Dependencies: 169.2.
 
 **Implementation prompt**
 
@@ -22,7 +22,7 @@ A backdrop colour may not equal a shot colour; move it one step if the test reje
 
 **Execution and verification**
 
-Status unchanged (pending): the critic and the owner have not seen it.
+The critic has passed it; the owner has not seen it yet.
 
 - Backdrop (`layout.ts`): theme `foundry` for `foundry-crucible`. Faint iron plates (4 tiles, outside the floor only), one round socket (disc plus two faint rings) per furnace offset, read from the Crucible's authored phase-3 spawn so it cannot drift from the data, and four blunt-toothed gear outlines 25 to 29 tiles out (toothed polygon plus a base-coloured hub, 8 animated prims).
 - Looks: `crucible` (copper ring, heat disc, six soot vents, nothing at the centre, so it does not read as an eye) and `furnace` (iron disc, square heat core, three soot rivets), both static and inside the hull. `looks.ts` lost its temporary comment.

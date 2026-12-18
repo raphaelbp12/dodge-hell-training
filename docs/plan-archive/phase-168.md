@@ -4,7 +4,7 @@
 
 ### Step 168.1 - The `exitWhenSpawnsDestroyed` Field
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 

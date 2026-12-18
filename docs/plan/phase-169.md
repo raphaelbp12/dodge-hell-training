@@ -4,7 +4,7 @@
 
 ### Step 169.1 - Projectiles, Arena And Enemies
 
-Status: pending. Dependencies: 168.1.
+Status: complete. Dependencies: 168.1.
 
 **Implementation prompt**
 
@@ -33,7 +33,7 @@ Checks: `foundry-data.test.ts`, `src/game/config` (68 files, 1339 tests), `looks
 
 ### Step 169.2 - Encounter Entry And The Fight Test
 
-Status: pending. Dependencies: 169.1.
+Status: implemented; the owner's look is pending. Dependencies: 169.1.
 
 **Implementation prompt**
 

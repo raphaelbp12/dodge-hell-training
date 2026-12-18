@@ -4,7 +4,7 @@
 
 ### Step 171.1 - Browser Acceptance
 
-Status: pending. Dependencies: 170.1.
+Status: implemented; `npm run verify` exits 1 on the development PC. Dependencies: 170.1.
 
 **Implementation prompt**
 
@@ -38,7 +38,7 @@ The mutation diff of `phases.ts`, `npm run verify` and CI are left to the orches
 
 ### Step 171.2 - Documentation Handoff
 
-Status: pending. Dependencies: 171.1.
+Status: complete. Dependencies: 171.1.
 
 **Implementation prompt**
 
@@ -65,3 +65,10 @@ Status: pending. Dependencies: 171.1.
 - `layout.test.ts` gained a foundry test that the gears hold one fixed pose at clock 0, which is what the shared renderer draws under reduced motion.
 - Screenshots `3`, `4b`, `5b` and `6` retaken. The unselected phase chips on the home card read normally once the page has settled; the earlier near-black text was a capture during the fade-in. `PhaseSelector` is unchanged.
 
+## Final gates (2026-12-18)
+
+- Critic: approved after one fix round. It could not judge the two "the owner has been shown" criteria of phases 169 and 170.
+- `npm run verify` at `bb851c7`: lint and typecheck pass; 5,244 tests pass and 2 are skipped; the command still exits 1, because an existing Killer Bee Queen timeline test used 15.5 s of its 30 s limit, over the slow-test budget. `npm run build`, run separately, passes.
+- Mutation diff at `bb851c7`: passes, and `mutation-summary.mjs --changed` exits 0. The first run found three changed lines no test reached, which led to the last test commit. Eight mutants on changed lines survive.
+- Full non-soak browser suite at `2624dde`: 105 of 106 pass; `effects.spec.ts` (the Queen's full-effects test) passed only on a second retry, with 8 to 10 player pixels where more than 10 are required. Run six times without retries on this PC it fails 6 of 6 here and 5 of 6 on the base `923616d`, so it is not caused by this plan. After the last code change only `foundry.spec.ts` was repeated: 2 of 2 pass.
+- Not run: the `@soak` tests, the benchmark (no hot-path module changed) and CI (nothing was pushed).

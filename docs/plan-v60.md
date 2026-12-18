@@ -194,33 +194,35 @@ Gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 168 | Phases That End When Their Spawns Are Destroyed | pending | none |
-| 169 | Foundry Data | pending | 168 |
-| 170 | Foundry Look | pending | 169 |
-| 171 | Foundry Acceptance And Handoff | pending | 170 |
+| 168 | Phases That End When Their Spawns Are Destroyed | complete | none |
+| 169 | Foundry Data | implemented; the owner's look is pending | 168 |
+| 170 | Foundry Look | implemented; the owner's look is pending | 169 |
+| 171 | Foundry Acceptance And Handoff | implemented; `npm run verify` exits 1 on the development PC | 170 |
 
 ## Phase 168: Phases That End When Their Spawns Are Destroyed
 
-Status: pending. Dependencies: none. [Phase 168](plan/phase-168.md).
+Status: complete. Dependencies: none. [Phase 168 record](plan-archive/phase-168.md).
 
-- 168.1 The `exitWhenSpawnsDestroyed` Field - pending. Dependencies: none.
+A phase can end on the step its last spawned enemy is destroyed, and both validators refuse every configuration in which that count would be ambiguous.
+
+- 168.1 The `exitWhenSpawnsDestroyed` Field - complete. Dependencies: none.
 
 ## Phase 169: Foundry Data
 
-Status: pending. Dependencies: 168. [Phase 169](plan/phase-169.md).
+Status: implemented; the owner's look is pending. Dependencies: 168. [Phase 169](plan/phase-169.md).
 
-- 169.1 Projectiles, Arena And Enemies - pending. Dependencies: 168.1.
-- 169.2 Encounter Entry And The Fight Test - pending. Dependencies: 169.1.
+- 169.1 Projectiles, Arena And Enemies - complete. Dependencies: 168.1.
+- 169.2 Encounter Entry And The Fight Test - implemented; the owner's look is pending. Dependencies: 169.1.
 
 ## Phase 170: Foundry Look
 
-Status: pending. Dependencies: 169. [Phase 170](plan/phase-170.md).
+Status: implemented; the owner's look is pending. Dependencies: 169. [Phase 170](plan/phase-170.md).
 
-- 170.1 Backdrop, Enemy Looks And The Home Emblem - pending. Dependencies: 169.2.
+- 170.1 Backdrop, Enemy Looks And The Home Emblem - implemented; the owner's look is pending. Dependencies: 169.2.
 
 ## Phase 171: Foundry Acceptance And Handoff
 
-Status: pending. Dependencies: 170. [Phase 171](plan/phase-171.md).
+Status: implemented; `npm run verify` exits 1 on the development PC. Dependencies: 170. [Phase 171](plan/phase-171.md).
 
-- 171.1 Browser Acceptance - pending. Dependencies: 170.1.
-- 171.2 Documentation Handoff - pending. Dependencies: 171.1.
+- 171.1 Browser Acceptance - implemented; `npm run verify` exits 1 on the development PC. Dependencies: 170.1.
+- 171.2 Documentation Handoff - complete. Dependencies: 171.1.
