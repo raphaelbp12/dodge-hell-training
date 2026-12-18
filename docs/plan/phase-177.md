@@ -63,3 +63,27 @@ Do not add Switchyard to any file in `app/src/game/data/playlists/`.
 Then show the fight: capture one screenshot of each phase on the paused clock into `app/switchyard-shots.local`, and record the folder and the `npm run dev` command in this file.
 
 **Acceptance:** Switchyard can be played from start to clear in Training, the tests above pass, every other encounter's fingerprint is unchanged, and the screenshots exist for the owner.
+
+## Execution record
+
+Implemented in one pass for steps 177.1 and 177.2. No status was changed.
+
+**Tests written first and seen failing.** `app/src/game/config/switchyard-data.test.ts` (74 tests, failed at import because the four archetypes did not exist) and `app/src/game/simulation/switchyard-encounter.test.ts` (16 tests, failed because `encounterConfigOf("switchyard")` threw; four of them then failed for mistakes of the test itself, which were fixed in the test and not in the data). The existing count tests were updated to the new numbers and each was seen failing before: `data.test.ts`, `probabilistic-bounds.test.ts`, `config.test.ts`, `patience-data.test.ts`, `taggingOptions.test.ts`, `studyExport.test.ts`, `export-contract.test.ts`, `bossCards.test.ts`, `BossSelect.test.tsx`, `medals.test.ts` and `survive-zone.test.ts` (it states which encounters ship a zone and a survive goal). `difficulties.test.ts` needed no change: Switchyard is a survive encounter and the test lists defeat encounters only. `validate/appearance.test.ts` needed none either (see "Choices").
+
+**Data.** `arena.json` (`switchyard-octagon`), `projectiles.json` (eleven), `projectile-appearances.json` (eleven), `enemies/switchyard-{shunter,signal,wagon,post}.json` (canonical text), `encounter.json` and `difficulties.json` (`switchyard`), both fingerprint files (Switchyard's entry only), `config/data.ts`, `validate/appearance.ts` (`expectedAppearanceCount` 58 to 69), `phaser/fx/decor/looks.ts`, `ui/home/bossCards.ts`, `bossEmblems.ts` and `ui/achievements/medals.ts` ("Eleven Crowns", id unchanged, DC-V61-16). Switchyard is in no playlist.
+
+**Choices.**
+- No new appearance template: the eleven appearances reuse `foundry-rivet` (bolt, points, rail), `foundry-cog` (turntable, iris, spur, flare, peg), `loom-orb` (wagon shot) and `foundry-slag` (crate), so `expectedAppearanceTemplateCount` stays 35 and `validate/appearance.test.ts` is unchanged.
+- The Shunter's phases 1 and 3 have `stationary` as their own movement, with the platforms in the sub-phases; the post's two `rail` attacks share one id because attack ids are unique per phase only.
+- The crates' sixteen origins are listed x outer, y inner; the wall's thirty origins are written out.
+- Switchyard's recorded shard bounds are 14,888 and 863,504; every other encounter's bounds rose with the shared catalogue, as in plan V60, and its own data and fingerprint are unchanged.
+- The fight test parks the player at (7, 7) in the whole-fight run so that neither the lamp nor the sword touches it; the lamp-heal and Bleeding tests place the player on the lamp. No test edits an enemy.
+- The Bleeding test applies the spur's own condition at charge step 60 to prove the lit lamp ends it; a separate part proves a real spur hit makes the player bleed.
+
+**Deviations from the Value Sheet.** None in the data. The sheet's gap widths (turntable 3.48, iris 5.78 and 3.17) are not copied: the test computes them as chord minus body width (3.2, 5.5 and 3.0), and all are at least 2 tiles. The iris spacing at radius 6 is 0.5457 tiles, below 0.556 by 0.01.
+
+**Findings.** The iris ends at radius between 1.4 and 1.6, never grows, and the turntable circles at 3.000. Both rails start exactly 180 steps into phase 4, and every blast lands on the step its four shots appear, in all runs.
+
+**Screenshots.** `app/switchyard-shots.local/` holds `1-marshalling.png`, `2-signals.png`, `3-points.png` and `4-night-freight.png`, one per phase on the paused clock (phase drills, 11 to 14 s in, player in god mode), plus the throwaway spec and config that made them. Play it with `npm run dev` from `app/`, then open the printed address with `?encounter=switchyard` appended after the base path `/dodge-hell-training/` (or pick Switchyard on the Training page). The enemies still use the shadow-only `generic` look until phase 178.
+
+**Checks run.** `npx vitest run` on `src/game/config`, `src/research`, `src/ui`, `src/game/phaser` and the two simulation files (3,766 tests passed), `npx tsc -b` and `npx oxlint` on the changed folders: clean. `npm run verify`, the mutation diff, the full browser suite and the benchmark were not run.

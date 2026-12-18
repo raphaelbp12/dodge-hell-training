@@ -21,9 +21,9 @@ const shape = {
 } as const;
 
 describe("appearanceOptions", () => {
-  test("lists exactly the fifty-eight catalog appearances in catalog order", () => {
+  test("lists exactly the sixty-nine catalog appearances in catalog order", () => {
     const options = appearanceOptions();
-    expect(options).toHaveLength(58);
+    expect(options).toHaveLength(69);
     expect(options.map((option) => option.id)).toEqual([
       "red-stinger-small",
       "red-stinger-large",
@@ -83,11 +83,22 @@ describe("appearanceOptions", () => {
       "foundry-rivet",
       "foundry-ember",
       "foundry-slag",
+      "switchyard-bolt",
+      "switchyard-points-left",
+      "switchyard-points-right",
+      "switchyard-rail",
+      "switchyard-turntable",
+      "switchyard-iris",
+      "switchyard-spur",
+      "switchyard-flare",
+      "switchyard-peg",
+      "switchyard-wagon-shot",
+      "switchyard-crate",
     ]);
     for (const option of options) expect(option.spec.id).toBe(option.id);
   });
 
-  test("flags exactly the five bombs", () => {
+  test("flags exactly the six bombs", () => {
     const options = appearanceOptions();
     expect(options.filter((option) => option.isBomb).map((option) => option.id)).toEqual([
       "red-bomb",
@@ -95,8 +106,9 @@ describe("appearanceOptions", () => {
       "blue-bomb",
       "miasma-yellow-aoe",
       "foundry-slag",
+      "switchyard-crate",
     ]);
-    expect(options.filter((option) => !option.isBomb)).toHaveLength(53);
+    expect(options.filter((option) => !option.isBomb)).toHaveLength(63);
   });
 });
 

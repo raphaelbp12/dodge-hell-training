@@ -761,6 +761,62 @@
       "palette": { "A": "#17120F", "B": "#B4633A" },
       "bodyColor": "#B4633A",
       "source": "trainer-authored, plan V60"
+    },
+    "switchyard-bolt": {
+      "template": "foundry-rivet",
+      "palette": { "A": "#DCE6EE", "B": "#6FE0C0" },
+      "source": "trainer-authored, plan V61"
+    },
+    "switchyard-points-left": {
+      "template": "foundry-rivet",
+      "palette": { "A": "#DCE6EE", "B": "#6FE0C0" },
+      "source": "trainer-authored, plan V61"
+    },
+    "switchyard-points-right": {
+      "template": "foundry-rivet",
+      "palette": { "A": "#DCE6EE", "B": "#6FE0C0" },
+      "source": "trainer-authored, plan V61"
+    },
+    "switchyard-rail": {
+      "template": "foundry-rivet",
+      "palette": { "A": "#DCE6EE", "B": "#6FE0C0" },
+      "source": "trainer-authored, plan V61"
+    },
+    "switchyard-turntable": {
+      "template": "foundry-cog",
+      "palette": { "A": "#6FE0C0", "B": "#DCE6EE" },
+      "source": "trainer-authored, plan V61"
+    },
+    "switchyard-iris": {
+      "template": "foundry-cog",
+      "palette": { "A": "#6FE0C0", "B": "#DCE6EE" },
+      "source": "trainer-authored, plan V61"
+    },
+    "switchyard-spur": {
+      "template": "foundry-cog",
+      "palette": { "A": "#FFD27A", "B": "#DCE6EE" },
+      "source": "trainer-authored, plan V61"
+    },
+    "switchyard-flare": {
+      "template": "foundry-cog",
+      "palette": { "A": "#FFD27A", "B": "#DCE6EE" },
+      "source": "trainer-authored, plan V61"
+    },
+    "switchyard-peg": {
+      "template": "foundry-cog",
+      "palette": { "A": "#DCE6EE", "B": "#6FE0C0" },
+      "source": "trainer-authored, plan V61"
+    },
+    "switchyard-wagon-shot": {
+      "template": "loom-orb",
+      "palette": { "A": "#DCE6EE", "B": "#DCE6EE", "C": "#6FE0C0" },
+      "source": "trainer-authored, plan V61"
+    },
+    "switchyard-crate": {
+      "template": "foundry-slag",
+      "palette": { "A": "#14171C", "B": "#FFD27A" },
+      "bodyColor": "#FFD27A",
+      "source": "trainer-authored, plan V61"
     }
   }
 }

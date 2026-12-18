@@ -6,7 +6,7 @@ import { BossSelect } from "./BossSelect";
 test("the cards are grouped as RotMG and Custom, and the selected boss stands in front of its portal", () => {
   const { container, rerender } = render(<BossSelect selectedId="celestial" onSelect={vi.fn()} records={[]} />);
   expect(screen.getAllByRole("heading").map((heading) => heading.textContent)).toEqual(["RotMG", "Custom"]);
-  expect(screen.getAllByRole("radio")).toHaveLength(8);
+  expect(screen.getAllByRole("radio")).toHaveLength(9);
   expect(screen.getByRole("radio", { name: "Oryx 3" })).toBeChecked();
   const art = () => [...container.querySelectorAll("[data-art]")].map((svg) => svg.getAttribute("data-art"));
   expect(art()).toContain("celestial");

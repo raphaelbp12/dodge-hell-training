@@ -51,9 +51,9 @@ test("an encounter without a zone adds one tick per step and clears as before", 
   expect(state.elapsedSeconds).toBe(GOAL_STEPS * STEP);
 });
 
-test("only Orrery and Kitsune Umi ship zones, and they are their own carriers'", () => {
+test("only Orrery, Kitsune Umi and Switchyard ship zones, and they are their own carriers'", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
-    if (id !== "orrery" && id !== "kitsune-umi") expect("surviveZone" in config).toBe(false);
+    if (id !== "orrery" && id !== "kitsune-umi" && id !== "switchyard") expect("surviveZone" in config).toBe(false);
   expect(ENCOUNTER_CONFIGS["orrery"].surviveZone).toEqual({
     archetype: "orrery-lamp",
     radiusTiles: 2.5,
@@ -68,12 +68,21 @@ test("only Orrery and Kitsune Umi ship zones, and they are their own carriers'",
     maxChargeSeconds: 4.5,
     clockMultiplier: 2,
   });
+  expect(ENCOUNTER_CONFIGS["switchyard"].surviveZone).toEqual({
+    archetype: "switchyard-signal",
+    radiusTiles: 2.5,
+    chargeSeconds: 2,
+    maxChargeSeconds: 3,
+    clockMultiplier: 2,
+    healHpPerSecond: 24,
+    curesBleeding: true,
+  });
 });
 
-test("only Orrery, Kitsune Umi and Leucoryx carry their own normal-fight survive goals", () => {
+test("only Orrery, Kitsune Umi, Leucoryx and Switchyard carry their own normal-fight survive goals", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
     expect(config.surviveSeconds, id).toBe(
-      id === "orrery" ? 210 : id === "kitsune-umi" ? 240 : id === "leucoryx" ? 60 : undefined,
+      id === "orrery" ? 210 : id === "kitsune-umi" || id === "switchyard" ? 240 : id === "leucoryx" ? 60 : undefined,
     );
 });
 

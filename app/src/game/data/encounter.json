@@ -284,6 +284,39 @@
         "retryCountdownSeconds": 0,
         "historyLimit": 100
       }
+    },
+    "switchyard": {
+      "rulesVersion": "switchyard-paladin-v1",
+      "displayName": "Switchyard",
+      "primaryArchetype": "switchyard-shunter",
+      "arenaId": "switchyard-octagon",
+      "playerSpawnTiles": { "x": 0, "y": 8 },
+      "maxConcurrentMinions": 3,
+      "surviveSeconds": 240,
+      "surviveZone": {
+        "archetype": "switchyard-signal",
+        "radiusTiles": 2.5,
+        "chargeSeconds": 2,
+        "maxChargeSeconds": 3,
+        "clockMultiplier": 2,
+        "healHpPerSecond": 24,
+        "curesBleeding": true
+      },
+      "spawns": {
+        "comment": "Plan V61 Value Sheet, trainer-authored: one Shunter at the arena centre at t=0, never repeated. It spawns the lamp, two wagons and two posts in its second and fourth phases (DC-V61-4), so at most 3 minions are alive. Nothing in Switchyard can be damaged: the attempt is a survive encounter cleared at 240 s of the survive clock, 60 s for each phase (DC-V61-14, DC-V61-15). Switchyard is a Training encounter only and joins no Challenge playlist (DC-V61-13).",
+        "archetype": "switchyard-shunter",
+        "firstSpawnSeconds": 0,
+        "everySeconds": null,
+        "maxConcurrent": 1,
+        "placement": {
+          "rule": "arena-center"
+        }
+      },
+      "session": {
+        "startCountdownSeconds": 3,
+        "retryCountdownSeconds": 0,
+        "historyLimit": 100
+      }
     }
   }
 }

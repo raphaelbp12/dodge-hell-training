@@ -14,6 +14,10 @@ import crystalWormChildHeadData from "../data/enemies/crystal-worm-child-head.js
 import encounterData from "../data/encounter.json";
 import foundryCrucibleData from "../data/enemies/foundry-crucible.json";
 import foundryFurnaceData from "../data/enemies/foundry-furnace.json";
+import switchyardPostData from "../data/enemies/switchyard-post.json";
+import switchyardShunterData from "../data/enemies/switchyard-shunter.json";
+import switchyardSignalData from "../data/enemies/switchyard-signal.json";
+import switchyardWagonData from "../data/enemies/switchyard-wagon.json";
 import killerBeeNestBlueData from "../data/enemies/killer-bee-nest-blue.json";
 import killerBeeNestRedData from "../data/enemies/killer-bee-nest-red.json";
 import killerBeeNestYellowData from "../data/enemies/killer-bee-nest-yellow.json";
@@ -223,6 +227,10 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "umi-lantern": umiLanternData,
   "foundry-crucible": foundryCrucibleData,
   "foundry-furnace": foundryFurnaceData,
+  "switchyard-shunter": switchyardShunterData,
+  "switchyard-signal": switchyardSignalData,
+  "switchyard-wagon": switchyardWagonData,
+  "switchyard-post": switchyardPostData,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(
