@@ -382,6 +382,16 @@ function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
     for (const subPhase of phase.subPhases)
       validateSubPhaseSpec(config, subPhase);
   }
+  if (phase.exitWhenSpawnsDestroyed !== undefined) {
+    if (phase.exitWhenSpawnsDestroyed !== true)
+      throw new RangeError("exitWhenSpawnsDestroyed must be true when present");
+    if (phase.exitAfterSeconds === null)
+      throw new RangeError("exitWhenSpawnsDestroyed needs exitAfterSeconds as its time limit");
+    if (phase.spawns === null || phase.spawns.length === 0)
+      throw new RangeError("exitWhenSpawnsDestroyed needs phase-level spawns");
+    if (phase.spawns.some((spawn) => config.archetypes[spawn.archetypeId]?.health === undefined))
+      throw new RangeError("exitWhenSpawnsDestroyed needs every spawned archetype to have health");
+  }
   validateSpawnSpecs(config, phase.spawns);
 }
 
@@ -421,6 +431,32 @@ function validatePhases(
     previousPhase = phase;
     validatePhaseSpec(config, phase);
   }
+  if (phases[phases.length - 1].exitWhenSpawnsDestroyed !== undefined)
+    throw new RangeError("exitWhenSpawnsDestroyed must be absent on the last phase");
+}
+
+/**
+ * DC-V60-8 (added after review): the early exit counts the phase's own `spawns` by owner and archetype, so the
+ * same archetype must not also come from a sub-phase, a spawn wave or an earlier phase that leaves it alive.
+ */
+function validateSpawnsDestroyedSources(archetype: EnemyArchetype): void {
+  archetype.phases.forEach((phase, index) => {
+    if (phase.exitWhenSpawnsDestroyed !== true) return;
+    // `validatePhaseSpec` has already refused the field without phase-level spawns.
+    for (const { archetypeId } of phase.spawns!) {
+      const named = `exitWhenSpawnsDestroyed cannot be used when ${archetype.id} also spawns ${archetypeId}`;
+      if (phase.subPhases?.some((sub) => sub.spawns?.some((spawn) => spawn.archetypeId === archetypeId)))
+        throw new RangeError(`${named} from a sub-phase of the same phase`);
+      if (archetype.spawnWaves?.some((wave) => wave.archetypeId === archetypeId))
+        throw new RangeError(`${named} from a spawn wave`);
+      const keptByEarlier = archetype.phases.slice(0, index).some((earlier) =>
+        [...(earlier.spawns ?? []), ...(earlier.subPhases ?? []).flatMap((sub) => sub.spawns ?? [])].some(
+          (spawn) => spawn.archetypeId === archetypeId && !spawn.despawnOnExit,
+        ),
+      );
+      if (keptByEarlier) throw new RangeError(`${named} from an earlier phase that keeps it on exit`);
+    }
+  });
 }
 
 function validateArchetype(
@@ -428,6 +464,7 @@ function validateArchetype(
   archetype: EnemyArchetype,
 ): void {
   validatePhases(config, archetype.phases);
+  validateSpawnsDestroyedSources(archetype);
   if (
     archetype.initialHeadingDegrees !== undefined &&
     !Number.isFinite(archetype.initialHeadingDegrees)

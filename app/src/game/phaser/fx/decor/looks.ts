@@ -15,6 +15,8 @@ export type LookKind =
   | "sun"
   | "planet"
   | "lamp"
+  | "crucible"
+  | "furnace"
   | "generic"
   | "none";
 
@@ -77,6 +79,9 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "umi-controller": { kind: "none", accent: c.ink },
   "umi-boss": { kind: "generic", accent: c.crimson },
   "umi-lantern": { kind: "none", accent: c.ink },
+  // Plan V60 Foundry: the Crucible and its three furnaces.
+  "foundry-crucible": { kind: "crucible", accent: c.copper },
+  "foundry-furnace": { kind: "furnace", accent: c.iron },
 };
 
 /** A shadow only, so an archetype added later is still grounded. */

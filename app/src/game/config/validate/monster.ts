@@ -320,6 +320,8 @@ export type AuthoredPhase = Readonly<{
   exitAfterSeconds: number | null;
   /** DC-V59-26: seconds of the survive clock, counted from the phase's entry. Never with `exitAfterSeconds`. */
   exitAfterClockSeconds?: number;
+  /** DC-V60-2: the phase also ends when every enemy of its own `spawns` is destroyed. Needs `exitAfterSeconds`. */
+  exitWhenSpawnsDestroyed?: true;
   telegraphSeconds: number;
   invulnerableOnEnterSeconds: number;
   telegraphColor: TelegraphColorName;
@@ -355,12 +357,21 @@ function validatePhase(
       : positiveNumber(phase.exitAfterSeconds, `${path}.exitAfterSeconds`);
   if (exitAfterSeconds !== null && phase.exitAfterClockSeconds !== undefined)
     reject(`${path}.exitAfterClockSeconds`, "must be absent on a phase with exitAfterSeconds");
+  if (phase.exitWhenSpawnsDestroyed !== undefined) {
+    if (phase.exitWhenSpawnsDestroyed !== true)
+      reject(`${path}.exitWhenSpawnsDestroyed`, "must be true when present");
+    if (exitAfterSeconds === null)
+      reject(`${path}.exitWhenSpawnsDestroyed`, "needs exitAfterSeconds as its time limit");
+    if (phase.spawns === undefined || phase.spawns === null)
+      reject(`${path}.exitWhenSpawnsDestroyed`, "needs phase-level spawns");
+  }
   const seenAttackIds = new Set<string>();
   return Object.freeze({
     id: text(phase.id, `${path}.id`),
     enterAtHpFraction,
     exitAfterSeconds,
     ...optionalField(phase, "exitAfterClockSeconds", path, positiveNumber),
+    ...(phase.exitWhenSpawnsDestroyed === undefined ? {} : { exitWhenSpawnsDestroyed: true as const }),
     ...validateTelegraphTimes(phase, path),
     telegraphColor: validateTelegraphColor(
       phase.telegraphColor,
@@ -428,6 +439,8 @@ function validatePhases(
         "must be strictly less than the previous phase's, unless the previous phase exits by duration",
       );
   }
+  if (phases[phases.length - 1].exitWhenSpawnsDestroyed)
+    reject(`${path}[${phases.length - 1}].exitWhenSpawnsDestroyed`, "must be absent on the last phase");
   return phases;
 }
 
@@ -505,6 +518,28 @@ function validateArchetype(
   });
 }
 
+/** DC-V60-8 (added after review): the early exit counts by owner and archetype, so no other source may spawn it alive. */
+function rejectUncountedSpawnSources(id: string, archetype: AuthoredArchetype): void {
+  archetype.phases.forEach((phase, index) => {
+    if (!phase.exitWhenSpawnsDestroyed) return;
+    const path = `enemies.archetypes.${id}.phases[${index}].exitWhenSpawnsDestroyed`;
+    // `validatePhase` has already refused the field without phase-level spawns.
+    for (const { archetype: spawned } of phase.spawns!) {
+      if (phase.subPhases?.some((sub) => sub.spawns?.some((spawn) => spawn.archetype === spawned)))
+        reject(path, `cannot be used when a sub-phase of the same phase also spawns ${spawned}`);
+      if (archetype.spawnWaves?.some((wave) => wave.archetype === spawned))
+        reject(path, `cannot be used when a spawn wave also spawns ${spawned}`);
+      const keptByEarlier = archetype.phases.slice(0, index).some((earlier) =>
+        [...(earlier.spawns ?? []), ...(earlier.subPhases ?? []).flatMap((sub) => sub.spawns ?? [])].some(
+          (spawn) => spawn.archetype === spawned && !spawn.despawnOnExit,
+        ),
+      );
+      if (keptByEarlier)
+        reject(path, `cannot be used when an earlier phase keeps ${spawned} alive on exit`);
+    }
+  });
+}
+
 export function validateArchetypes(
   value: unknown,
   projectileIds: ReadonlySet<string>,
@@ -524,6 +559,7 @@ export function validateArchetypes(
     ),
   );
   for (const [id, archetype] of Object.entries(built)) {
+    rejectUncountedSpawnSources(id, archetype);
     for (const [waveIndex, wave] of (archetype.spawnWaves ?? []).entries())
       if (!built[wave.archetype])
         reject(
@@ -542,6 +578,11 @@ export function validateArchetypes(
           reject(
             `enemies.archetypes.${id}.phases[${phaseIndex}].spawns`,
             "startPhaseIndex must be within the spawned archetype's phase count",
+          );
+        if (phase.exitWhenSpawnsDestroyed && spawned.health === undefined)
+          reject(
+            `enemies.archetypes.${id}.phases[${phaseIndex}].exitWhenSpawnsDestroyed`,
+            "needs every spawned archetype to have health, or the phase could never end early",
           );
       }
     }

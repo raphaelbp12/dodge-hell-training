@@ -1,0 +1,299 @@
+{
+  "comment": "Plan V60 Value Sheet (DC-V60-1 to DC-V60-14), trainer-authored: the Crucible, a stationary boss the sword can hurt except in its third phase. Phase 3 spawns the three furnaces on a radius of 7.5 tiles and ends as soon as all are destroyed, or after 36 s. Headings: 0 is east, 90 south, y points south.",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 2.4,
+    "heightTiles": 2.4
+  },
+  "health": {
+    "maxHealthHp": 36000
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "phase-1-bellows",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 2,
+      "invulnerableOnEnterSeconds": 2,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "bellows-wheel",
+          "projectile": "foundry-cog",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 1.2,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 30
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.25,
+            "cooldownAfterLastShotSeconds": 0.25,
+            "initialDelaySeconds": 0
+          }
+        },
+        {
+          "id": "bellows-fan",
+          "projectile": "foundry-rivet",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "spread",
+            "shots": 3,
+            "arcDegrees": 40,
+            "aim": "player",
+            "emitterRadiusTiles": 1.2
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.25,
+            "cooldownAfterLastShotSeconds": 2,
+            "initialDelaySeconds": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-2-pendulum",
+      "comment": "DC-V60-10: two cycling sub-phases whose wheels turn at opposite rates, the second starting at the angle where the first ends (32 deg/s for the 4 s after a 1 s telegraph = 128 degrees). The slag is phase-level and on marks, so its 2.5 s rhythm keeps counting across a swing.",
+      "enterAtHpFraction": 0.65,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "cyan",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "pendulum-slag",
+          "projectile": "foundry-slag",
+          "tuningSource": "trainer-authored",
+          "target": "player",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "player",
+            "emitterRadiusTiles": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                2
+              ]
+            ],
+            "periodSeconds": 2.5
+          }
+        }
+      ],
+      "subPhases": [
+        {
+          "id": "swing-out",
+          "durationSeconds": 5,
+          "telegraphSeconds": 1,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": null,
+          "attacks": [
+            {
+              "id": "swing-out-wheel",
+              "projectile": "foundry-cog",
+              "tuningSource": "trainer-authored",
+              "pattern": {
+                "kind": "ring",
+                "arms": 5,
+                "emitterRadiusTiles": 1.2,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 32
+              },
+              "cadence": {
+                "shotsPerBurst": 1,
+                "shotIntervalSeconds": 0.25,
+                "cooldownAfterLastShotSeconds": 0.25,
+                "initialDelaySeconds": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "swing-back",
+          "durationSeconds": 5,
+          "telegraphSeconds": 1,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": null,
+          "attacks": [
+            {
+              "id": "swing-back-wheel",
+              "projectile": "foundry-cog",
+              "tuningSource": "trainer-authored",
+              "pattern": {
+                "kind": "ring",
+                "arms": 5,
+                "emitterRadiusTiles": 1.2,
+                "initialPhaseDegrees": 128,
+                "clockwiseDegreesPerSecond": -32
+              },
+              "cadence": {
+                "shotsPerBurst": 1,
+                "shotIntervalSeconds": 0.25,
+                "cooldownAfterLastShotSeconds": 0.25,
+                "initialDelaySeconds": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-3-furnaces",
+      "comment": "DC-V60-6, DC-V60-7: the Crucible cannot be hurt for the whole 36 s. The phase ends when the last furnace is destroyed, else at 36 s; a furnace left burning stays and enters its own second phase on that step.",
+      "enterAtHpFraction": 0.35,
+      "exitAfterSeconds": 36,
+      "exitWhenSpawnsDestroyed": true,
+      "telegraphSeconds": 2,
+      "invulnerableOnEnterSeconds": 36,
+      "telegraphColor": "red",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "furnace-guard",
+          "projectile": "foundry-rivet",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "spread",
+            "shots": 5,
+            "arcDegrees": 60,
+            "aim": "player",
+            "emitterRadiusTiles": 1.2
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.25,
+            "cooldownAfterLastShotSeconds": 2.4,
+            "initialDelaySeconds": 1
+          }
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "foundry-furnace",
+          "count": 3,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 7.5
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": -6.4952,
+                  "y": -3.75
+                }
+              },
+              {
+                "offsetTiles": {
+                  "x": 6.4952,
+                  "y": -3.75
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-4-last-heat",
+      "comment": "The phase 3 time limit costs no health, so this phase repeats the 0.35 threshold. Every furnace still burning adds its own aimed fan (its `roaring` phase).",
+      "enterAtHpFraction": 0.35,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 2,
+      "invulnerableOnEnterSeconds": 2,
+      "telegraphColor": "white",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "heat-wheel",
+          "projectile": "foundry-cog",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 3,
+            "emitterRadiusTiles": 1.2,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 40
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.25,
+            "cooldownAfterLastShotSeconds": 0.25,
+            "initialDelaySeconds": 0
+          }
+        },
+        {
+          "id": "heat-counter-wheel",
+          "projectile": "foundry-ember",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 3,
+            "emitterRadiusTiles": 1.2,
+            "initialPhaseDegrees": 60,
+            "clockwiseDegreesPerSecond": -25
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.6,
+            "cooldownAfterLastShotSeconds": 0.6,
+            "initialDelaySeconds": 0
+          }
+        },
+        {
+          "id": "heat-slag",
+          "projectile": "foundry-slag",
+          "tuningSource": "trainer-authored",
+          "target": "player",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "player",
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.25,
+            "cooldownAfterLastShotSeconds": 3,
+            "initialDelaySeconds": 2
+          }
+        }
+      ]
+    }
+  ]
+}

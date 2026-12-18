@@ -137,7 +137,7 @@ describe("cadence export (plan V55 step 160.2)", () => {
 describe("monsterFileTextFromStudy: marks (plan V23 step 98.2)", () => {
   test("an untouched study exports every monster's file byte-identical", () => {
     const ids = Object.keys(AUTHORED_MONSTER_FILES);
-    expect(ids).toHaveLength(44);
+    expect(ids).toHaveLength(46);
     for (const id of ids)
       expect(
         must(

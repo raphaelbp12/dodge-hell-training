@@ -261,6 +261,29 @@
         "retryCountdownSeconds": 0,
         "historyLimit": 100
       }
+    },
+    "foundry": {
+      "rulesVersion": "foundry-paladin-v1",
+      "displayName": "Foundry",
+      "primaryArchetype": "foundry-crucible",
+      "arenaId": "foundry-octagon",
+      "playerSpawnTiles": { "x": 0, "y": 9 },
+      "maxConcurrentMinions": 3,
+      "spawns": {
+        "comment": "Plan V60 Value Sheet, trainer-authored: one Crucible at the arena centre at t=0, never repeated. It spawns the three furnaces in its third phase (DC-V60-6), so at most 3 minions are alive. The attempt is cleared by reducing the Crucible to zero health (DC-V60-5); there is no survive goal. Foundry is a Training encounter only and joins no Challenge playlist (DC-V60-4).",
+        "archetype": "foundry-crucible",
+        "firstSpawnSeconds": 0,
+        "everySeconds": null,
+        "maxConcurrent": 1,
+        "placement": {
+          "rule": "arena-center"
+        }
+      },
+      "session": {
+        "startCountdownSeconds": 3,
+        "retryCountdownSeconds": 0,
+        "historyLimit": 100
+      }
     }
   }
 }

@@ -23,9 +23,9 @@ describe("difficulty file", () => {
     expect(() => difficultySpecOf("nope", "hard")).toThrow(/nope/);
   });
 
-  test("only the Killer Bee Queen is a defeat encounter", () => {
+  test("only the Killer Bee Queen and Foundry are defeat encounters", () => {
     const defeat = Object.entries(ENCOUNTER_CONFIGS).filter(([, config]) => isDefeatEncounter(config)).map(([id]) => id);
-    expect(defeat).toEqual(["killer-bee-queen"]);
+    expect(defeat).toEqual(["killer-bee-queen", "foundry"]);
   });
 
   test("an encounter without an entry is rejected with its path", () => {

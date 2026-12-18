@@ -14,7 +14,7 @@ export function seededRandom(seed: number): () => number {
   };
 }
 
-export type ThemeId = "hive" | "crystal" | "loom" | "miasma" | "patience" | "celestial" | "orrery";
+export type ThemeId = "hive" | "crystal" | "loom" | "miasma" | "patience" | "celestial" | "orrery" | "foundry";
 
 const THEME_BY_ARCHETYPE: Readonly<Record<string, ThemeId>> = {
   "killer-bee-queen": "hive",
@@ -24,6 +24,7 @@ const THEME_BY_ARCHETYPE: Readonly<Record<string, ThemeId>> = {
   "patience-king": "patience",
   "celestial-prism": "celestial",
   "orrery-core": "orrery",
+  "foundry-crucible": "foundry",
   "leucoryx-cylinder": "celestial",
 };
 
@@ -81,6 +82,8 @@ export const themePalettes: Readonly<Record<ThemeId, Readonly<Record<string, num
   celestial: { base: 0x06050c, nebulaA: 0x241838, nebulaB: 0x162036, star: 0x9aa0c8, twinkle: 0xb4b8d8 },
   // Plan V59 "Look": night #0B1026, brass #B08D4A, moonlight #CFE3FF, each nudged one step where it equals a shot colour.
   orrery: { base: 0x0b1026, brass: 0xb08d4b, star: 0xcfe3fe, arc: 0x1b2650 },
+  // Plan V60 "Look": soot #17120F and iron #4A4540 (nudged one step, with the body iron). Dim on purpose: shots are copper and heat.
+  foundry: { base: 0x17120e, plate: 0x4a4541, gear: 0x2a2421 },
 };
 
 export function allBackdropColours(): readonly number[] {
@@ -407,6 +410,42 @@ const generators: Readonly<Record<ThemeId, Generator>> = {
         shape: "poly", pts: [...outer, ...inner], colour: palette.arc!, alpha: 0.5,
         anim: { kind: "drift", phase: index * 2.1, periodSeconds: 90 + index * 30, amountTiles: 2 },
       });
+    }
+  },
+  foundry({ rng, cx, cy, half, still, animated, outside, palette }) {
+    // Faint iron plates tile the ground; the floor covers the part under it, so only plates outside are kept.
+    const plate = 4;
+    const seam = 0.16;
+    for (let y = cy - half; y < cy + half; y += plate) {
+      for (let x = cx - half; x < cx + half; x += plate) {
+        if (!outside(x + plate / 2, y + plate / 2, 0)) continue;
+        still.push({
+          shape: "poly", colour: palette.plate!, alpha: range(rng, 0.08, 0.16),
+          pts: [x + seam, y + seam, x + plate - seam, y + seam, x + plate - seam, y + plate - seam, x + seam, y + plate - seam],
+        });
+      }
+    }
+    // Four large gear outlines far outside the floor: flat-topped blunt teeth round a soot hub, drifting very slowly.
+    // shortcut: they drift rather than turn (Animation has no rotation); add a "turn" kind if the owner wants it.
+    for (let g = 0; g < 4; g++) {
+      const angle = ((g * 90 + 25) * Math.PI) / 180 + range(rng, -0.15, 0.15);
+      const dist = range(rng, 25, 29);
+      const [gx, gy] = [cx + Math.cos(angle) * dist, cy + Math.sin(angle) * dist];
+      const radius = range(rng, 5, 7);
+      const teeth = 12;
+      const turn = rng() * Math.PI * 2;
+      const outline: number[] = [];
+      for (let i = 0; i < teeth; i++) {
+        const pitch = (Math.PI * 2) / teeth;
+        // Root start, tooth top start and end, root end: a trapezoid tooth whose top is half a pitch wide.
+        for (const [offset, r] of [[0.08, 0.82], [0.2, 1], [0.5, 1], [0.62, 0.82]] as const) {
+          const t = turn + (i + offset) * pitch;
+          outline.push(gx + Math.cos(t) * radius * r, gy + Math.sin(t) * radius * r);
+        }
+      }
+      const anim: Animation = { kind: "drift", phase: g * 1.7, periodSeconds: 90 + g * 20, amountTiles: 0.6 };
+      animated.push({ shape: "poly", pts: outline, colour: palette.gear!, alpha: 0.6, anim });
+      animated.push({ shape: "circle", pts: [gx, gy, radius * 0.62], colour: palette.base!, alpha: 1, anim });
     }
   },
 };

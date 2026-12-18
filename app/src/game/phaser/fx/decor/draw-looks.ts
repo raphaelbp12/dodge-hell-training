@@ -196,6 +196,29 @@ const DRAWINGS: Readonly<Record<Exclude<LookKind, "none">, LookDrawing>> = {
     // DC-V59-24: one solid circle; the zone itself is drawn on the floor by survive-zone-ring.ts.
     over: (pen, ctx) => void pen.circle(0, 0, 0.7, ctx.accent),
   },
+  // Plan V60 "Look". No eye: the Crucible's disc is cut by six vents and has nothing at its centre.
+  crucible: {
+    under: shadow,
+    over: (pen, ctx) => {
+      pen.circle(0, 0, 0.92, ctx.accent).circle(0, 0, 0.66, c.heat);
+      for (let i = 0; i < 6; i++) {
+        const angle = (i * Math.PI) / 3 + Math.PI / 6;
+        pen.line(Math.cos(angle) * 0.2, Math.sin(angle) * 0.2, Math.cos(angle) * 0.66, Math.sin(angle) * 0.66, 0.1, c.soot);
+      }
+    },
+  },
+  // An iron disc with a grate of three upright heat slots, and three soot rivets. One bright centre would read as an eye.
+  furnace: {
+    under: shadow,
+    over: (pen, ctx) => {
+      pen.circle(0, 0, 0.9, ctx.accent);
+      for (const u of [-0.36, 0, 0.36]) pen.quad(u - 0.1, -0.4, u + 0.1, -0.4, u + 0.1, 0.4, u - 0.1, 0.4, c.heat);
+      for (let i = 0; i < 3; i++) {
+        const angle = Math.PI / 2 + (i * Math.PI * 2) / 3;
+        pen.circle(Math.cos(angle) * 0.7, Math.sin(angle) * 0.7, 0.09, c.soot);
+      }
+    },
+  },
   generic: { under: shadow, over: nothing },
 };
 

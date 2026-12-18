@@ -1578,6 +1578,55 @@
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 6.9 }
+    },
+    "foundry-cog": {
+      "source": "trainer-authored, plan V60",
+      "damageHp": 90,
+      "speedTilesPerSecond": 4,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "shard-hexagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "appearance": "foundry-cog",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 11 }
+    },
+    "foundry-rivet": {
+      "source": "trainer-authored, plan V60",
+      "damageHp": 100,
+      "speedTilesPerSecond": 6,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "appearance": "foundry-rivet",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 14 }
+    },
+    "foundry-ember": {
+      "source": "trainer-authored, plan V60",
+      "damageHp": 80,
+      "speedTilesPerSecond": 3,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "shard-hexagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "appearance": "foundry-ember",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 8 }
+    },
+    "foundry-slag": {
+      "type": "bomb",
+      "source": "trainer-authored, plan V60",
+      "damageHp": 120,
+      "armorPiercing": false,
+      "conditions": [],
+      "appearance": "foundry-slag",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "rangeTiles": 0,
+      "travelSeconds": 1.2,
+      "detonationRadiusTiles": 1.5
     }
   }
 }

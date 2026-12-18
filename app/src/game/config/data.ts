@@ -12,6 +12,8 @@ import celestialPrismData from "../data/enemies/celestial-prism.json";
 import celestialSpawnerData from "../data/enemies/celestial-spawner.json";
 import crystalWormChildHeadData from "../data/enemies/crystal-worm-child-head.json";
 import encounterData from "../data/encounter.json";
+import foundryCrucibleData from "../data/enemies/foundry-crucible.json";
+import foundryFurnaceData from "../data/enemies/foundry-furnace.json";
 import killerBeeNestBlueData from "../data/enemies/killer-bee-nest-blue.json";
 import killerBeeNestRedData from "../data/enemies/killer-bee-nest-red.json";
 import killerBeeNestYellowData from "../data/enemies/killer-bee-nest-yellow.json";
@@ -219,6 +221,8 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "umi-controller": umiControllerData,
   "umi-boss": umiBossData,
   "umi-lantern": umiLanternData,
+  "foundry-crucible": foundryCrucibleData,
+  "foundry-furnace": foundryFurnaceData,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(

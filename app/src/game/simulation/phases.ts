@@ -355,7 +355,17 @@ function tryAdvancePhase(
     ? healthFraction(enemy) <= 0
     : minimumDurationElapsed &&
       healthFraction(enemy) <= archetype.phases[nextIndex].enterAtHpFraction;
-  if (!byHealth && !byDuration) return false;
+  // DC-V60-8, DC-V60-9: only the phase's own spawns count, and this exit ignores the minimum dwell time.
+  // Dead minions have already left `state.enemies` (`applyWeaponDamage` runs first), so no counter is kept.
+  const bySpawnsDestroyed =
+    phase.exitWhenSpawnsDestroyed === true &&
+    phase.spawns !== null &&
+    !state.enemies.some(
+      (candidate) =>
+        candidate.spawnedByEnemyId === enemy.id &&
+        phase.spawns!.some((spawn) => spawn.archetypeId === candidate.archetypeId),
+    );
+  if (!byHealth && !byDuration && !bySpawnsDestroyed) return false;
   // K01/step 22.5: the one approved exception to the monotonic rule. Only the
   // primary enemy can be drilled; a phase-driven minion always advances
   // normally. Every jump uses the normal drill entry path.
