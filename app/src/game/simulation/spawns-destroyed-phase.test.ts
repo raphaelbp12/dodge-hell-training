@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { AUTHORED_MONSTER_FILES, AUTHORED_PROJECTILES } from "../config/data";
 import { ENCOUNTER_CONFIG, ENCOUNTER_CONFIGS, validateEncounterConfig, type EncounterConfig, type PhaseSpawnSpec, type PhaseSpec } from "../config/encounter";
+import { archetypeFromAuthored } from "../config/encounter/authored";
 import { validateArchetypes } from "../config/validate/monster";
 import { advanceSimulation, createSimulation } from "./simulation";
 import { IDLE_INPUT as idle, STEP_SECONDS as STEP } from "./test-support";
@@ -280,4 +281,85 @@ test.each([
 test("authored data accepts exitWhenSpawnsDestroyed after an earlier phase's spawn that despawns on exit", () => {
   expect(authored(withEarlier(() => {}))).not.toThrow();
   expect(authored(withEarlier((earlier) => Object.assign(earlier, { spawns: null, subPhases: [authoredSub()] })))).not.toThrow();
+});
+
+// The three refused sources name one archetype. Every other source of the same boss stays legal, and a refused
+// source is found wherever it stands in its list, also beside a sub-phase that spawns nothing.
+const lamp: PhaseSpawnSpec = { ...workers(false), archetypeId: "orrery-lamp" };
+const lampWave = { ...wave, archetypeId: "orrery-lamp" };
+const quietSub = { ...subPhase, id: "quiet", spawns: null };
+const lampSub = { ...subPhase, id: "lamp", spawns: [lamp] };
+const withWaves = (config: EncounterConfig, spawnWaves: (typeof wave)[]): EncounterConfig => ({
+  ...config,
+  archetypes: { ...config.archetypes, [PRIMARY.id]: { ...config.archetypes[PRIMARY.id], spawnWaves } },
+});
+
+test("validateEncounterConfig accepts sources of another archetype, and the phase's own spawns kept on exit", () => {
+  expect(() => validateEncounterConfig(validatorConfig({ spawns: [workers(false)] }))).not.toThrow();
+  expect(() => validateEncounterConfig(validatorConfig({ subPhases: [quietSub, lampSub] }))).not.toThrow();
+  expect(() => validateEncounterConfig(withWaves(validatorConfig(), [lampWave]))).not.toThrow();
+  expect(() => validateEncounterConfig(threePhases({ spawns: [lamp], subPhases: [quietSub, lampSub] }))).not.toThrow();
+});
+
+test("validateEncounterConfig accepts every source on a phase without the field", () => {
+  const config = validatorConfig({ exitWhenSpawnsDestroyed: undefined, subPhases: [subPhase] });
+  expect(() => validateEncounterConfig(config)).not.toThrow();
+});
+
+test("validateEncounterConfig finds a refused source beside harmless ones", () => {
+  expect(() => validateEncounterConfig(validatorConfig({ subPhases: [quietSub, lampSub, { ...subPhase, spawns: [lamp, workers()] }] }))).toThrow(/sub-phase/);
+  expect(() => validateEncounterConfig(withWaves(validatorConfig(), [lampWave, wave]))).toThrow(/spawn wave/);
+  expect(() => validateEncounterConfig(threePhases({ spawns: [lamp, workers(false)] }))).toThrow(/earlier phase/);
+  expect(() => validateEncounterConfig(validatorConfig({ spawns: [workers(), lamp] }))).toThrow(/every spawned archetype to have health/);
+  expect(() => validateEncounterConfig(validatorConfig({ spawns: [{ ...workers(), archetypeId: "nobody" }] }))).toThrow(/every spawned archetype to have health/);
+});
+
+const authoredLamp: Json = { ...authoredSpawn(false), archetype: "orrery-lamp" };
+const authoredQuietSub: Json = { ...authoredSub(), id: "quiet", spawns: null };
+const authoredLampSub: Json = { ...authoredSub(), id: "lamp", spawns: [authoredLamp] };
+const authoredWave: Json = { archetype: "small-worker-bee", firstSpawnSeconds: 1, everySeconds: 1, patterns: [[{ x: 0, y: 0 }]], maxConcurrent: 1 };
+const authoredLampWave: Json = { ...authoredWave, archetype: "orrery-lamp" };
+
+test("authored data accepts sources of another archetype, and the phase's own spawns kept on exit", () => {
+  expect(authored((phases) => (phases[0].spawns = [authoredSpawn(false)]))).not.toThrow();
+  expect(authored((phases) => (phases[0].subPhases = [authoredQuietSub, authoredLampSub]))).not.toThrow();
+  expect(authored((_phases, archetype) => (archetype.spawnWaves = [authoredLampWave]))).not.toThrow();
+  expect(authored(withEarlier((earlier) => Object.assign(earlier, { spawns: [authoredLamp], subPhases: [authoredQuietSub, authoredLampSub] })))).not.toThrow();
+});
+
+test("authored data accepts every source on a phase without the field", () => {
+  const edit = (phases: Json[]) => {
+    delete phases[0].exitWhenSpawnsDestroyed;
+    phases[0].subPhases = [authoredSub()];
+  };
+  expect(authored(edit)).not.toThrow();
+});
+
+test("authored data finds a refused source beside harmless ones, and names the phase and the reason", () => {
+  const mixedSub = { ...authoredSub(), spawns: [authoredLamp, authoredSpawn(true)] };
+  expect(authored((phases) => (phases[0].subPhases = [authoredQuietSub, authoredLampSub, mixedSub]))).toThrow(/sub-phase/);
+  expect(authored((_phases, archetype) => (archetype.spawnWaves = [authoredLampWave, authoredWave]))).toThrow(/spawn wave/);
+  expect(authored(withEarlier((earlier) => (earlier.spawns = [authoredLamp, authoredSpawn(false)])))).toThrow(/earlier phase/);
+  expect(authored((phases) => (phases[0].spawns = null))).toThrow(/needs phase-level spawns/);
+  expect(
+    authored((phases) => Object.assign(phases[1], { exitAfterSeconds: EXIT_SECONDS, spawns: phases[0].spawns, exitWhenSpawnsDestroyed: true })),
+  ).toThrow(/phases\[1\]\.exitWhenSpawnsDestroyed.*last phase/);
+});
+
+test("the field reaches the running configuration, and only on the phase that authors it", () => {
+  const built = archetypeFromAuthored(authored(() => {})()["killer-bee-queen"]);
+  expect(built.phases[0].exitWhenSpawnsDestroyed).toBe(true);
+  expect("exitWhenSpawnsDestroyed" in built.phases[1]).toBe(false);
+});
+
+test("with two spawned archetypes, one live minion of either holds the phase", () => {
+  const state = start(configWith({ spawns: [workers(), { ...workers(), archetypeId: "red-killer-bee" }] }));
+  const big = state.enemies.filter((enemy) => enemy.archetypeId === "red-killer-bee");
+  expect(big).toHaveLength(WORKERS);
+  destroy(state, big);
+  step(state);
+  expect(boss(state).phaseIndex).toBe(0);
+  destroy(state, minions(state));
+  step(state);
+  expect(boss(state).phaseIndex).toBe(1);
 });

@@ -442,7 +442,8 @@ function validatePhases(
 function validateSpawnsDestroyedSources(archetype: EnemyArchetype): void {
   archetype.phases.forEach((phase, index) => {
     if (phase.exitWhenSpawnsDestroyed !== true) return;
-    for (const { archetypeId } of phase.spawns ?? []) {
+    // `validatePhaseSpec` has already refused the field without phase-level spawns.
+    for (const { archetypeId } of phase.spawns!) {
       const named = `exitWhenSpawnsDestroyed cannot be used when ${archetype.id} also spawns ${archetypeId}`;
       if (phase.subPhases?.some((sub) => sub.spawns?.some((spawn) => spawn.archetypeId === archetypeId)))
         throw new RangeError(`${named} from a sub-phase of the same phase`);

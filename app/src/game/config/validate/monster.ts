@@ -523,7 +523,8 @@ function rejectUncountedSpawnSources(id: string, archetype: AuthoredArchetype): 
   archetype.phases.forEach((phase, index) => {
     if (!phase.exitWhenSpawnsDestroyed) return;
     const path = `enemies.archetypes.${id}.phases[${index}].exitWhenSpawnsDestroyed`;
-    for (const { archetype: spawned } of phase.spawns ?? []) {
+    // `validatePhase` has already refused the field without phase-level spawns.
+    for (const { archetype: spawned } of phase.spawns!) {
       if (phase.subPhases?.some((sub) => sub.spawns?.some((spawn) => spawn.archetype === spawned)))
         reject(path, `cannot be used when a sub-phase of the same phase also spawns ${spawned}`);
       if (archetype.spawnWaves?.some((wave) => wave.archetype === spawned))
