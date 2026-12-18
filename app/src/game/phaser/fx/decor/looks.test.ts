@@ -35,6 +35,13 @@ it("dresses the Crucible and the Furnace with their own looks, not the shadow-on
   expect(lookOf("foundry-furnace").kind).toBe("furnace");
 });
 
+it("dresses the Shunter, the signal lamp and the wagon with their own looks, and hides the post", () => {
+  expect(lookOf("switchyard-shunter").kind).toBe("shunter");
+  expect(lookOf("switchyard-signal").kind).toBe("signal");
+  expect(lookOf("switchyard-wagon").kind).toBe("wagon");
+  expect(lookOf("switchyard-post").kind).toBe("none");
+});
+
 it("draws only the generic Umi boss; controller and lantern anchor are hidden", () => {
   expect(lookOf("umi-boss").kind).toBe("generic");
   expect(lookOf("umi-lantern").kind).toBe("none");

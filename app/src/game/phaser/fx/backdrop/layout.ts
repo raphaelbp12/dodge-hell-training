@@ -14,7 +14,7 @@ export function seededRandom(seed: number): () => number {
   };
 }
 
-export type ThemeId = "hive" | "crystal" | "loom" | "miasma" | "patience" | "celestial" | "orrery" | "foundry";
+export type ThemeId = "hive" | "crystal" | "loom" | "miasma" | "patience" | "celestial" | "orrery" | "foundry" | "switchyard";
 
 const THEME_BY_ARCHETYPE: Readonly<Record<string, ThemeId>> = {
   "killer-bee-queen": "hive",
@@ -25,6 +25,7 @@ const THEME_BY_ARCHETYPE: Readonly<Record<string, ThemeId>> = {
   "celestial-prism": "celestial",
   "orrery-core": "orrery",
   "foundry-crucible": "foundry",
+  "switchyard-shunter": "switchyard",
   "leucoryx-cylinder": "celestial",
 };
 
@@ -84,6 +85,8 @@ export const themePalettes: Readonly<Record<ThemeId, Readonly<Record<string, num
   orrery: { base: 0x0b1026, brass: 0xb08d4b, star: 0xcfe3fe, arc: 0x1b2650 },
   // Plan V60 "Look": soot #17120F and iron #4A4540 (nudged one step, with the body iron). Dim on purpose: shots are copper and heat.
   foundry: { base: 0x17120e, plate: 0x4a4541, gear: 0x2a2421 },
+  // Plan V61 "Look": ballast #14171C, steel #6C7785 and signal teal #6FE0C0; ballast and teal equal shot colours, so each is nudged one step.
+  switchyard: { base: 0x14171d, steel: 0x6c7785, light: 0x6fe0c1 },
 };
 
 export function allBackdropColours(): readonly number[] {
@@ -446,6 +449,47 @@ const generators: Readonly<Record<ThemeId, Generator>> = {
       const anim: Animation = { kind: "drift", phase: g * 1.7, periodSeconds: 90 + g * 20, amountTiles: 0.6 };
       animated.push({ shape: "poly", pts: outline, colour: palette.gear!, alpha: 0.6, anim });
       animated.push({ shape: "circle", pts: [gx, gy, radius * 0.62], colour: palette.base!, alpha: 1, anim });
+    }
+  },
+  switchyard({ rng, shape, cx, cy, still, animated, outside, palette }) {
+    // Pairs of rails with sleepers, laid outside the floor only (it is opaque and would hide them). Each track has a siding that leaves the main line and rejoins it.
+    const gauge = 0.9;
+    const length = 14;
+    type Route = ReadonlyArray<readonly [number, number]>;
+    const routes: readonly Route[] = [
+      [[0, 0], [length, 0]],
+      [[3, 0], [4.5, 0.9], [6, 2], [10, 2], [11.5, 0.9], [13, 0]],
+    ];
+    const offsetAt = (route: Route, s: number) => {
+      const i = Math.max(0, route.findIndex((stop) => stop[0] >= s) - 1);
+      const [[s0, o0], [s1, o1]] = [route[i]!, route[i + 1]!];
+      return o0 + ((o1 - o0) * (s - s0)) / (s1 - s0);
+    };
+    const reach = arenaExtentTiles(shape);
+    let kept = 0;
+    for (let attempt = 0; attempt < 200 && kept < 10; attempt++) {
+      const bearing = rng() * Math.PI * 2;
+      const distance = reach + range(rng, 3, 12);
+      const [x0, y0] = [cx + Math.cos(bearing) * distance, cy + Math.sin(bearing) * distance];
+      const [ux, uy] = rng() < 0.5 ? [1, 0] : [0, 1];
+      const at = (s: number, o: number): [number, number] => [x0 + ux * s - uy * o, y0 + uy * s + ux * o];
+      const marks: Prim[] = [];
+      for (const route of routes) {
+        for (let i = 0; i < route.length - 1; i++)
+          for (const side of [-0.5, 0.5])
+            marks.push({ shape: "line", pts: [...at(route[i]![0], route[i]![1] + side * gauge), ...at(route[i + 1]![0], route[i + 1]![1] + side * gauge)], widthTiles: 0.18, colour: palette.steel!, alpha: 0.4 });
+        for (let s = route[0]![0]; s <= route[route.length - 1]![0]; s += 1.1) {
+          const o = offsetAt(route, s);
+          marks.push({ shape: "line", pts: [...at(s, o - 0.7), ...at(s, o + 0.7)], widthTiles: 0.24, colour: palette.steel!, alpha: 0.28 });
+        }
+      }
+      const lights = [at(-1, 0), at(length + 1, 0)];
+      const ends = [...marks.flatMap((m) => [[m.pts[0]!, m.pts[1]!], [m.pts[2]!, m.pts[3]!]]), ...lights];
+      if (!ends.every(([x, y]) => outside(x!, y!, 0))) continue;
+      kept++;
+      still.push(...marks);
+      for (const [x, y] of lights)
+        animated.push({ shape: "circle", pts: [x, y, 0.2], colour: palette.light!, alpha: 0.9, anim: { kind: "pulse", phase: rng() * 6.28, periodSeconds: range(rng, 5, 9), amountTiles: 0 } });
     }
   },
 };

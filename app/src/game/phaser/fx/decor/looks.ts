@@ -17,6 +17,9 @@ export type LookKind =
   | "lamp"
   | "crucible"
   | "furnace"
+  | "shunter"
+  | "signal"
+  | "wagon"
   | "generic"
   | "none";
 
@@ -82,10 +85,10 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   // Plan V60 Foundry: the Crucible and its three furnaces.
   "foundry-crucible": { kind: "crucible", accent: c.copper },
   "foundry-furnace": { kind: "furnace", accent: c.iron },
-  // Plan V61 Switchyard: a shadow only until phase 178 draws the shunter, signal and wagon looks; the post is hidden.
-  "switchyard-shunter": { kind: "generic", accent: c.iron },
-  "switchyard-signal": { kind: "generic", accent: c.brass },
-  "switchyard-wagon": { kind: "generic", accent: c.iron },
+  // Plan V61 Switchyard: the Shunter, the signal lamp and the wagon; the post is hidden.
+  "switchyard-shunter": { kind: "shunter", accent: c.steel },
+  "switchyard-signal": { kind: "signal", accent: c.lampAmber },
+  "switchyard-wagon": { kind: "wagon", accent: c.steel },
   "switchyard-post": { kind: "none", accent: c.ink },
 };
 

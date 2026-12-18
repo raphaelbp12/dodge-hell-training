@@ -211,7 +211,7 @@ The block of DC-V61-13: fire rate, damage and health 0.75 on easy, 1 on normal a
 
 | Element | Design |
 | ------- | ------ |
-| Palette | ballast `#14171C`, steel `#6C7785`, pale steel `#DCE6EE`, signal teal `#6FE0C0`, lamp amber `#FFD27A`. A colour that fails the reserved-colour test is moved one step until it passes, and the change is recorded. |
+| Palette | ballast `#14171C`, steel `#6C7785`, pale steel `#DCE6EE`, signal teal `#6FE0C0`, lamp amber `#FFD27A`. A colour that fails the reserved-colour test is moved one step until it passes, and the change is recorded. Recorded in phase 178: backdrop ballast `#14171D`, teal `#6FE0C1`; look pale steel `#DCE6EF`, lamp amber `#FFD27B` (each equalled a shot colour); steel `#6C7785` unchanged. |
 | Floor | The shared arena floor. Outside the arena only: faint pairs of parallel rails with sleepers that fork and merge, and a few small teal lights that pulse slowly. Still under reduced motion. |
 | Shunter (`shunter` look) | A steel block inside the hull with three pale horizontal bars. |
 | Lamp (`signal` look) | An amber ring crossed by one horizontal bar, so that it does not read as an eye. |

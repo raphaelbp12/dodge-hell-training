@@ -219,6 +219,33 @@ const DRAWINGS: Readonly<Record<Exclude<LookKind, "none">, LookDrawing>> = {
       }
     },
   },
+  // Plan V61 "Look". No faces: the Shunter is a steel block with three pale bars, the wagon the same with one.
+  shunter: {
+    under: shadow,
+    over: (pen, ctx) => {
+      pen.quad(-0.8, -0.8, 0.8, -0.8, 0.8, 0.8, -0.8, 0.8, ctx.accent);
+      for (const v of [-0.45, 0, 0.45]) pen.quad(-0.6, v - 0.08, 0.6, v - 0.08, 0.6, v + 0.08, -0.6, v + 0.08, c.paleSteel);
+    },
+  },
+  wagon: {
+    under: shadow,
+    over: (pen, ctx) => {
+      pen.quad(-0.8, -0.8, 0.8, -0.8, 0.8, 0.8, -0.8, 0.8, ctx.accent);
+      pen.quad(-0.6, -0.1, 0.6, -0.1, 0.6, 0.1, -0.6, 0.1, c.paleSteel);
+    },
+  },
+  // An amber ring crossed by one bar. A disc, or a ring round a dot, would read as an eye.
+  signal: {
+    under: shadow,
+    over: (pen, ctx) => {
+      const steps = 16;
+      for (let i = 0; i < steps; i++) {
+        const [from, to] = [(i / steps) * Math.PI * 2, ((i + 1) / steps) * Math.PI * 2];
+        pen.line(Math.cos(from) * 0.72, Math.sin(from) * 0.72, Math.cos(to) * 0.72, Math.sin(to) * 0.72, 0.16, ctx.accent);
+      }
+      pen.quad(-0.72, -0.08, 0.72, -0.08, 0.72, 0.08, -0.72, 0.08, ctx.accent);
+    },
+  },
   generic: { under: shadow, over: nothing },
 };
 

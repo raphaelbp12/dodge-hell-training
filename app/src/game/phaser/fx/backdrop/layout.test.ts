@@ -14,7 +14,7 @@ const shapes: ArenaShape[] = [
   { kind: "octagon", centerTiles: c, flatHalfWidthTiles: 12, cornerSumTiles: 18 },
   { kind: "rectangle", centerTiles: c, halfWidthTiles: 12, halfHeightTiles: 14 },
 ];
-const ids = ["killer-bee-queen", "crystal-worm-child-head", "loom-core", "miasma-cube", "patience-king", "celestial-prism", "orrery-core", "leucoryx-cylinder", "foundry-crucible"];
+const ids = ["killer-bee-queen", "crystal-worm-child-head", "loom-core", "miasma-cube", "patience-king", "celestial-prism", "orrery-core", "leucoryx-cylinder", "foundry-crucible", "switchyard-shunter"];
 
 describe("backdrop layout", () => {
   it("seeds deterministically", () => {
@@ -23,7 +23,7 @@ describe("backdrop layout", () => {
     expect([a(), a(), a()]).toEqual([b(), b(), b()]);
   });
   it("maps ids to themes with a neutral default", () => {
-    expect(ids.map(themeFor)).toEqual(["hive", "crystal", "loom", "miasma", "patience", "celestial", "orrery", "celestial", "foundry"]);
+    expect(ids.map(themeFor)).toEqual(["hive", "crystal", "loom", "miasma", "patience", "celestial", "orrery", "celestial", "foundry", "switchyard"]);
     expect(themeFor("nope")).toBe("patience");
   });
   it("uses no reserved colour", () => {
@@ -120,6 +120,49 @@ describe("backdrop layout", () => {
         expect(Math.abs(pose.dy)).toBeLessThanOrEqual(prim.anim!.amountTiles);
         expect(animationAt(prim.anim!, prim.anim!.periodSeconds / 4)).not.toEqual(pose);
       }
+    });
+  });
+  describe("switchyard scenery", () => {
+    const arena: ArenaShape = { kind: "octagon", centerTiles: { x: 0, y: 0 }, flatHalfWidthTiles: 11.5, cornerSumTiles: 16 };
+    const scenery = buildScenery(arena, "switchyard-shunter");
+    // The base, the rim and the edge fade are the shared frame; what lies between them is the theme's own.
+    const marks = scenery.still.slice(1, scenery.still.length - rimPrims(arena).length - 4 * edgeFadeTiles);
+    const points = (prim: (typeof marks)[number]) =>
+      prim.shape === "circle" ? [[prim.pts[0]!, prim.pts[1]!]] : prim.pts.flatMap((_, i) => (i % 2 ? [] : [[prim.pts[i]!, prim.pts[i + 1]!]]));
+
+    it("is deterministic for the seed", () => {
+      expect(buildScenery(arena, "switchyard-shunter")).toEqual(scenery);
+    });
+    it("draws pairs of rails with sleepers, all lines", () => {
+      expect(marks.length).toBeGreaterThan(100);
+      expect(marks.every((prim) => prim.shape === "line")).toBe(true);
+      expect(marks.every((prim) => prim.colour === themePalettes.switchyard.steel)).toBe(true);
+    });
+    it("keeps every end of every mark outside the floor and its rim", () => {
+      for (const prim of [...marks, ...scenery.animated])
+        for (const [x, y] of points(prim)) expect(distanceOutsideArena(arena, x!, y!)).toBeGreaterThan(2);
+    });
+    it("keeps every mark faint", () => {
+      for (const prim of marks) expect(prim.alpha).toBeLessThanOrEqual(0.4);
+    });
+    it("pulses only a few small teal lights, which hold one pose at clock 0 as under reduced motion", () => {
+      expect(scenery.animated.length).toBeGreaterThanOrEqual(6);
+      for (const prim of scenery.animated) {
+        expect(prim.shape).toBe("circle");
+        expect(prim.colour).toBe(themePalettes.switchyard.light);
+        expect(prim.pts[2]!).toBeLessThanOrEqual(0.3);
+        expect(prim.anim?.kind).toBe("pulse");
+        expect(prim.anim!.periodSeconds).toBeGreaterThanOrEqual(4);
+        expect(animationAt(prim.anim!, 0)).toEqual(animationAt(prim.anim!, 0));
+      }
+    });
+    it("follows the arena it is given: another floor gets its own rails, still outside it", () => {
+      const other: ArenaShape = { kind: "circle", centerTiles: { x: 3, y: -2 }, radiusTiles: 9 };
+      const built = buildScenery(other, "switchyard-shunter");
+      expect(built).not.toEqual(scenery);
+      const otherMarks = built.still.slice(1, built.still.length - rimPrims(other).length - 4 * edgeFadeTiles);
+      expect(otherMarks.length).toBeGreaterThan(100);
+      for (const prim of otherMarks) for (const [x, y] of points(prim)) expect(distanceOutsideArena(other, x!, y!)).toBeGreaterThan(2);
     });
   });
   it("measures clearance by true distance", () => {
