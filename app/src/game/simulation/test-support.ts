@@ -25,7 +25,7 @@ for (const [encounterId, config] of Object.entries(ENCOUNTER_CONFIGS)) {
 }
 
 /**
- * No shipped projectile uses the `turning`, `wavy` or `accelerating` motion today, so a derived
+ * No shipped projectile uses the `turning`, `wavy`, `accelerating` or `path` motion today, so a derived
  * variant of the first shipped linear bullet stands in for each missing kind.
  * The values are the source rows already used by `projectiles.test.ts`: turning
  * at 70 degrees per second and wavy at 0.8 tiles and 1 Hz, both over 16 tiles.
@@ -71,6 +71,17 @@ function derivedCurvedEntries(): CatalogEntry<BulletSpec>[] {
           delaySeconds: 0.5,
           accelerationTilesPerSecondSquared: 4,
           finalSpeedTilesPerSecond: template.projectile.speedTilesPerSecond + 4,
+        },
+      }),
+    );
+  if (!present.has("path"))
+    derived.push(
+      withProjectile({
+        ...template.projectile,
+        id: `${template.projectile.id}-derived-path`,
+        motion: {
+          kind: "path",
+          legs: [{ seconds: 0.5 }, { seconds: 1, turnDegrees: 90, turnRateDegreesPerSecond: 40, endSpeedTilesPerSecond: 1 }],
         },
       }),
     );

@@ -56,7 +56,26 @@ export type ProjectileMotion =
       /** Harmless first-stage travel time before the shard becomes `nextProjectileId`. */
       firstStageSeconds: number;
       nextProjectileId: string;
+    }>
+  | Readonly<{
+      kind: "path";
+      /** Flown in order; the bullet expires when the last one ends. */
+      legs: readonly PathLeg[];
     }>;
+
+/** One leg of a `path` bullet (plan V61 DC-V61-1 to DC-V61-3). */
+export type PathLeg = Readonly<{
+  /** A whole number of fixed steps. */
+  seconds: number;
+  /** Instant turn at the leg's start, clockwise. Not allowed on the first leg. */
+  turnDegrees?: number;
+  /** Constant turn during the leg, clockwise. Absent means 0. */
+  turnRateDegreesPerSecond?: number;
+  /** Speed at the leg's start. Absent means the speed the previous leg ended with. Not allowed on the first leg. */
+  speedTilesPerSecond?: number;
+  /** Speed at the leg's end, reached at a constant rate. Absent means no change. */
+  endSpeedTilesPerSecond?: number;
+}>;
 
 export type ProjectileBombSpec = Readonly<{
   frameOuterPixels: readonly number[];

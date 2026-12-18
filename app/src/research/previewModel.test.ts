@@ -9,6 +9,7 @@ import {
 import { resolveBearings } from "../game/simulation/patterns";
 import { nextSeed, unitFromSeed } from "../game/simulation/random";
 import { acceleratingDistanceAtAge } from "../game/simulation/projectiles";
+import { pathPoseAtAge } from "../game/simulation/path-motion";
 import type { BulletSpec } from "../game/config/encounter";
 import { emitterTilesOf, poseAtAge, initialHeadingSliderDegrees, scatterDrawsFor } from "./previewModel";
 
@@ -113,6 +114,26 @@ describe("poseAtAge on an accelerating bullet", () => {
   });
 
   test("ends at the closed-form lifetime", () => {
+    expect(poseAtAge(projectile, { x: 0, y: 0 }, 0, 3)).toBeNull();
+  });
+});
+
+describe("poseAtAge on a path bullet", () => {
+  const template = Object.values(ENCOUNTER_CONFIG.projectiles).find(
+    (projectile) => projectile.type === "bullet",
+  ) as BulletSpec;
+  const legs = [{ seconds: 1 }, { seconds: 2, turnDegrees: 90, turnRateDegreesPerSecond: 45 }];
+  const projectile: BulletSpec = { ...template, speedTilesPerSecond: 4, motion: { kind: "path", legs } };
+
+  test.each([0.5, 1, 2.5])("matches the simulation pose at age %s", (age) => {
+    const pose = poseAtAge(projectile, { x: 1, y: 2 }, 0.2, age)!;
+    const expected = pathPoseAtAge(legs, 4, { x: 1, y: 2 }, 0.2, age);
+    expect(pose).toEqual(expected);
+  });
+
+  test("starts straight, turns at the boundary and ends with the last leg", () => {
+    expect(poseAtAge(projectile, { x: 0, y: 0 }, 0, 1)!.positionTiles).toEqual({ x: 4, y: 0 });
+    expect(poseAtAge(projectile, { x: 0, y: 0 }, 0, 1.5)!.positionTiles.y).toBeGreaterThan(0);
     expect(poseAtAge(projectile, { x: 0, y: 0 }, 0, 3)).toBeNull();
   });
 });

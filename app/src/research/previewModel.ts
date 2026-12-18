@@ -17,6 +17,7 @@ import {
   spinOrientationAtAge,
   stepDistanceAtAge,
 } from "../game/simulation/projectiles";
+import { pathPoseAtAge } from "../game/simulation/path-motion";
 import { assertSeed, nextSeed, unitFromSeed } from "../game/simulation/random";
 
 export type PreviewProjectile = Readonly<{
@@ -114,6 +115,8 @@ export function poseAtAge(
         ageSeconds,
       ),
     };
+  if (motion.kind === "path")
+    return pathPoseAtAge(motion.legs, speed, spawnTiles, bearingRadians, ageSeconds);
   const travelledTiles =
     motion.kind === "accelerating"
       ? acceleratingDistanceAtAge(motion, speed, ageSeconds)

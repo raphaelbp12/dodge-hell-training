@@ -18,6 +18,7 @@ export type {
   BuildOptions,
 } from "./encounter/build";
 export type {
+  PathLeg,
   ProjectileMotion,
   ProjectileBombSpec,
   ProjectileAppearanceSpec,

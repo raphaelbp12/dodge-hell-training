@@ -43,3 +43,13 @@ Do not change any existing motion or data file.
 Run that file, `projectiles` tests, the validation suites, the preview model tests and `npx tsc -b`.
 
 **Acceptance:** a bullet can curve while slowing, bend after a delay, and fly out and then circle; both validators reject every misuse; no existing encounter's rules version or fingerprint changes.
+
+**Execution record (step 172.1, implementing run, status unchanged)**
+
+- Added `app/src/game/simulation/path-motion.ts` (`pathLifetimeSeconds`, `pathPoseAtAge`, closed form per leg, legs before the current one summed whole). `PathLeg` and the `path` kind are in `config/encounter/types.ts` and exported from `config/encounter.ts`.
+- `config/validate/projectile.ts`: the `path` kind in `AuthoredProjectileMotion`, `validateProjectileMotion` and `validateProjectile` (bullet speed may be 0), plus `pathLegsProblem`, the one rule list both validators use. `config/encounter/validate-attack.ts` calls it from `validateBulletMotion`, which now takes the fixed step from `config.simulation.fixedStepSeconds`.
+- `simulation/projectiles.ts`: `resolveShardLifetime` sums the legs; `moveShard` takes position and heading from `pathPoseAtAge`. `research/previewModel.ts` `poseAtAge` uses the same function. `simulation/test-support.ts` derives a path variant. `phaseDossier.ts` only a comment. `TaggerControls.tsx`, `PhaseLadder.tsx` and `bounds.ts` needed no change; `speedChoicesTilesPerSecond` stays limited to `linear`.
+- Tests: new `path-motion.test.ts` (equivalences with linear, turning and accelerating; the plan's two-leg value; continuity; speed 0; turntable radius 3; shard stepping, one hit, expiry), additions to `projectile.test.ts`, `validate-attack.test.ts` and `previewModel.test.ts`. One existing test (`encounter.mutation-kill.test.ts`, attackShardBound) gained a `path` branch in its lifetime expression so it still compiles; no assertion changed.
+- Not seen failing first: the module was written before its tests in this run, so the tests were only seen passing. Mutation-style proof is left to the final diff run.
+- Focused checks passed: `src/game/simulation/projectiles*`, `path-motion`, `src/game/config`, `src/research`, `npx tsc -b`, oxlint on changed files. No encounter data, rulesVersion or fingerprint changed.
+- The "must be ..." message of an unknown motion kind now also names `"path"`.
