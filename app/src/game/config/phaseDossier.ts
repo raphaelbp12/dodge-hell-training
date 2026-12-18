@@ -32,8 +32,10 @@ export function phaseDossier(
 ): PhaseDossier {
   const phase = primaryArchetype(config).phases[phaseIndex];
   const subPhases = phase.subPhases ?? [];
+  const variants = phase.variants ?? [];
   const attacks: AttackSpec[] = [
     ...phase.attacks,
+    ...variants.flatMap((variant) => variant.attacks),
     ...subPhases.flatMap((subPhase) => subPhase.attacks),
   ];
   const minionCounts = new Map<string, number>();
@@ -47,12 +49,15 @@ export function phaseDossier(
       if (visited.has(spawn.archetypeId)) continue;
       visited.add(spawn.archetypeId);
       for (const minionPhase of archetypeOf(config, spawn.archetypeId).phases) {
+        const minionVariants = minionPhase.variants ?? [];
         attacks.push(
           ...minionPhase.attacks,
+          ...minionVariants.flatMap((variant) => variant.attacks),
           ...(minionPhase.subPhases ?? []).flatMap((sub) => sub.attacks),
         );
         walkSpawns([
           ...(minionPhase.spawns ?? []),
+          ...minionVariants.flatMap((variant) => variant.spawns ?? []),
           ...(minionPhase.subPhases ?? []).flatMap((sub) => sub.spawns ?? []),
         ]);
       }
@@ -60,6 +65,7 @@ export function phaseDossier(
   };
   walkSpawns([
     ...(phase.spawns ?? []),
+    ...variants.flatMap((variant) => variant.spawns ?? []),
     ...subPhases.flatMap((subPhase) => subPhase.spawns ?? []),
   ]);
 

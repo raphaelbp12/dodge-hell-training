@@ -12,6 +12,8 @@ const ENTRIES: readonly ChangelogEntry[] = [
     date: "2026-12-18",
     label: "18 Dec 2026",
     items: [
+      "The Killer Bee Queen fight is rebuilt from the original Exalted Sanctum Nest source: all 8 phases with exact health thresholds, attacks, the hives that fall at 90% health, the Beehemoth healing and the original sprites for her, the bees, hives, corpses, Beehemoths and shots.",
+      "Earlier Killer Bee Queen best runs stay in your history as other rules (v27), because the fight is different.",
       "The keys are easier to find: the countdown and the pause screen now list them, and the menu buttons show their key.",
       "Press K to open Controls, and K or Esc to close it. The list is shorter, grouped by where each key works, and now names the mouse.",
       "A new Help page lists every key and explains every status effect.",

@@ -19,7 +19,12 @@ import type { EncounterConfig } from "../config/encounter/types";
 import { HONEY_DAMAGE_HP, HONEY_DAMAGE_INTERVAL_SECONDS, honeyAt } from "./terrain";
 import { PALADIN_STATS, assertNonnegative } from "../config/stats";
 import { activeAttacks } from "./phase-queries";
-import { applyPhaseTransitions, enterDrillPhase } from "./phases";
+import {
+  applyPhaseTransitions,
+  enterDrillPhase,
+  updatePhaseSpawns,
+} from "./phases";
+import { applyEnemyHeals, applyPhaseHeals } from "./healing";
 import {
   advanceProjectiles,
   applyAcceptedHit,
@@ -63,6 +68,13 @@ export {
 export {
   fireDueMarkedVolleys,
 } from "./attacks";
+export {
+  applyEnemyHeals,
+  applyPhaseHeals,
+} from "./healing";
+export {
+  updatePhaseSpawns,
+} from "./phases";
 
 const timeRoundingToleranceSeconds = roundingToleranceSeconds(
   ENCOUNTER_CONFIG.simulation.fixedStepSeconds,
@@ -353,6 +365,8 @@ export function advanceSimulation(
       state.player.nextHoneyDamageAtSeconds = 0;
     }
     applyWeaponDamage(state, input.aimRadians, fixedStepSeconds, events);
+    applyEnemyHeals(state, events);
+    applyPhaseHeals(state, events);
     applyPhaseTransitions(state, events);
     if (state.player.healthHp > 0 && currentPhase(state) === "playing")
       resolveEnemyContact(
@@ -372,6 +386,7 @@ export function advanceSimulation(
     if (state.player.healthHp > 0 && currentPhase(state) === "playing") {
       updateSpawns(state);
       updateSpawnWaves(state);
+      updatePhaseSpawns(state);
       const existingCount = state.shards.length;
       updateAttacks(state);
       // Only shards are checked on arrival: a bomb hits only by detonating.

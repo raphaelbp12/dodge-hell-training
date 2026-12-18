@@ -87,6 +87,7 @@ test("a shard that lists files mutates exactly those files and keeps every exclu
     "src/game/simulation/combat.ts",
     "src/game/simulation/attacks.ts",
     "src/game/simulation/survive-zone.ts",
+    "src/game/simulation/healing.ts",
   ]);
   expect(mutate.filter((glob) => glob.startsWith("!"))).toEqual(NEGATED);
 });

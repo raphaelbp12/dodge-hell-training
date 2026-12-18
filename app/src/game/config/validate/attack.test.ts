@@ -188,10 +188,21 @@ test("validateAttack accepts a valid fixed-aimed spread attack", () => {
   ).not.toThrow();
 });
 
+test("validateAttack accepts a spread arc of 360 degrees or more", () => {
+  for (const arcDegrees of [360, 400, 720])
+    expect(() =>
+      validateAttack(
+        { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, arcDegrees } },
+        "attacks[0]",
+        CATALOG_IDS,
+        new Set(),
+      ),
+    ).not.toThrow();
+});
+
 test.each([
   ["a zero shots count", { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, shots: 0 } }],
   ["a fractional shots count", { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, shots: 1.5 } }],
-  ["an arcDegrees of 360", { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, arcDegrees: 360 } }],
   ["a negative arcDegrees", { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, arcDegrees: -1 } }],
   ["an unknown aim", { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, aim: "homing" } }],
   ["fixedBearingDegrees present with aim player", { ...VALID_SPREAD_ATTACK, pattern: { ...VALID_SPREAD_ATTACK.pattern, fixedBearingDegrees: 90 } }],

@@ -1,5 +1,5 @@
 {
-  "comment": "docs/killer-bee-queen-source.md Minion Source Extracts - Small Worker Bee. 125 HP/25 DEF has no drain. Its slow is contact damage per K17/step 21.5, not a projectile: the source's only attack is an [Invisible] speed-0/range-0 touch. Spawned by an alive Killer Bee Nest's phase.",
+  "comment": "Plan V61 EH Small Bees (Small Worker Bee): 125 HP, chase 7.0 tiles/s (adapted below the Paladin 7.06; source 7.4) stopping within 0.4 tile. Its 40 HP armour-piercing Slowed 1.6 s contact with 1.0 s cooldown adapts the source stationary Invisible projectile. Source: exalt_the_nest_objects.xml / BehaviorDb.TheNest.cs.",
   "spawnTiles": {
     "x": 0,
     "y": -17
@@ -30,15 +30,18 @@
       "id": "sole",
       "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
-      "telegraphSeconds": 0.3,
+      "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
       "movement": {
         "kind": "chase",
-        "speedTilesPerSecond": 4
+        "speedTilesPerSecond": 7,
+        "stopWithinTiles": 0.4
       },
       "progression": null,
-      "attacks": []
+      "attacks": [],
+      "subPhases": null,
+      "spawns": null
     }
   ]
 }

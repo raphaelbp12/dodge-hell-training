@@ -63,6 +63,18 @@ export const killerBeeQueenStrategy: Strategy = (state) => {
   return Math.hypot(spot.x - x, spot.y - y) < QUEEN_ARRIVE_TILES ? null : spot;
 };
 
+/**
+ * Plan V61 replaced phase 4's narrow old arms with three overlapping 20-shot
+ * fans every 1.4 s plus the fixed white compass; the glaive circle drill
+ * needs a 2 s lookahead with coarser layers and a deeper search to thread the
+ * fans without taking a hit.
+ */
+const QUEEN_PHASE_FOUR_OPTIONS = {
+  horizonSteps: 120,
+  macroSteps: 12,
+  maxExpansions: 5000,
+} as const;
+
 /** Distance the bot keeps from Patience's Shades, tiles: their 16-arm rings are the densest fire. */
 const PATIENCE_SAFE_DISTANCE_TILES = 10;
 
@@ -87,6 +99,10 @@ const PROFILES: Readonly<Record<string, Partial<BotOptions>>> = {
   },
 };
 
-export function botOptionsFor(encounterId: string): BotOptions {
-  return { ...DEFAULT_BOT_OPTIONS, ...PROFILES[encounterId] };
+export function botOptionsFor(encounterId: string, phaseIndex?: number): BotOptions {
+  const phaseOptions =
+    encounterId === "killer-bee-queen" && phaseIndex === 3
+      ? QUEEN_PHASE_FOUR_OPTIONS
+      : {};
+  return { ...DEFAULT_BOT_OPTIONS, ...PROFILES[encounterId], ...phaseOptions };
 }

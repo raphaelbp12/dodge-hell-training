@@ -6,10 +6,21 @@ const queen = encounterConfigOf("killer-bee-queen");
 const worm = encounterConfigOf("crystal-worm");
 
 describe("phaseDossier", () => {
-  test("lists the Queen's sub-phases and projectiles", () => {
+  test("lists the Queen's phase 2 variant projectiles and no sub-phases", () => {
     const dossier = phaseDossier(queen, 1);
-    expect(dossier.subPhaseIds).toEqual(["red", "blue", "yellow"]);
-    expect(dossier.projectiles.length).toBeGreaterThan(0);
+    expect(dossier.subPhaseIds).toEqual([]);
+    const ids = dossier.projectiles.map((projectile) => projectile.id);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        "blue-stinger-large",
+        "blue-stinger-small-v1",
+        "blue-ball-v1",
+        "blue-bomb",
+        "red-stinger-small",
+        "red-stinger-large-v1",
+        "red-bomb-unstable-v61",
+      ]),
+    );
   });
 
   test("counts the nests of the Queen's phase 6", () => {

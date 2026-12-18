@@ -4,7 +4,9 @@ import type {
   AttackSpec,
   EnemyArchetype,
   MovementSpec,
+  PhaseSpawnSpec,
   PhaseSpec,
+  PhaseVariantSpec,
 } from "../config/encounter/types";
 import { derivedMarkPeriod } from "./marks";
 
@@ -52,19 +54,46 @@ export function currentPhaseOf(
   return archetype.phases[enemy.phaseIndex];
 }
 
+/** The chosen variant of the active phase, if this enemy has one. */
+export function activePhaseVariant(
+  phase: PhaseSpec,
+  enemy: EnemyState,
+): PhaseVariantSpec | undefined {
+  if (phase.variants === undefined || enemy.variantIndex === undefined) return undefined;
+  return phase.variants[enemy.variantIndex];
+}
+
+/** The active phase's attacks: its chosen variant's attacks when it has variants, else its own. */
+export function phaseAttacksFor(
+  phase: PhaseSpec,
+  enemy: EnemyState,
+): readonly AttackSpec[] {
+  const variant = activePhaseVariant(phase, enemy);
+  return variant === undefined ? phase.attacks : variant.attacks;
+}
+
+/** The active phase's phase-level spawns: its chosen variant's spawns when it has variants, else its own. */
+export function phaseSpawnsFor(
+  phase: PhaseSpec,
+  enemy: EnemyState,
+): readonly PhaseSpawnSpec[] | null {
+  const variant = activePhaseVariant(phase, enemy);
+  return variant === undefined ? phase.spawns : variant.spawns;
+}
+
 /**
- * The active attack set (step 22.4): the phase's own attacks, then the
- * active sub-phase's, in that order, so clock and shard ordering stays
- * deterministic. A phase with no sub-phases returns just its own attacks,
- * exactly as step 22.3 left it.
+ * The active attack set (step 22.4): the phase's own (or chosen variant's)
+ * attacks, then the active sub-phase's, in that order, so clock and shard
+ * ordering stays deterministic.
  */
 export function activeAttacks(
   archetype: EnemyArchetype,
   enemy: EnemyState,
 ): readonly AttackSpec[] {
   const phase = currentPhaseOf(archetype, enemy);
-  if (!phase.subPhases || phase.subPhases.length === 0) return phase.attacks;
-  return [...phase.attacks, ...phase.subPhases[enemy.subPhaseIndex].attacks];
+  const phaseAttacks = phaseAttacksFor(phase, enemy);
+  if (!phase.subPhases || phase.subPhases.length === 0) return phaseAttacks;
+  return [...phaseAttacks, ...phase.subPhases[enemy.subPhaseIndex].attacks];
 }
 
 /**

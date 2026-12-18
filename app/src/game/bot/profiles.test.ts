@@ -25,6 +25,16 @@ describe("botOptionsFor", () => {
     });
     expect(botOptionsFor("celestial").horizonSteps).toBeGreaterThan(DEFAULT_BOT_OPTIONS.horizonSteps);
   });
+
+  test("gives the Queen's phase 4 drill its wider search over the glaive fans", () => {
+    expect(botOptionsFor("killer-bee-queen", 3)).toEqual({
+      ...botOptionsFor("killer-bee-queen"),
+      horizonSteps: 120,
+      macroSteps: 12,
+      maxExpansions: 5000,
+    });
+    expect(botOptionsFor("killer-bee-queen", 2)).toEqual(botOptionsFor("killer-bee-queen"));
+  });
 });
 
 describe("crystalWormStrategy", () => {

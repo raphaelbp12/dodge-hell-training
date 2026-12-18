@@ -63,9 +63,23 @@ function preV56BlueBomb(blueBomb: EncounterConfig["projectiles"][string]) {
  * that change, frozen beside this test; every other monster is shipped.
  */
 function withPreV23Queen(shipped: EncounterConfig): EncounterConfig {
+  // Plan V61's one-phase Beehemoth export cannot express the frozen fixture's
+  // phase-8 `startPhaseIndex: 1`; adapt a copy only for validation (the 30 s
+  // snapshot scenarios never reach phase 8), leaving the frozen file intact.
+  const fixture = structuredClone(preV23Queen) as typeof preV23Queen & {
+    phases: { spawns?: { archetype: string; startPhaseIndex: number }[] | null }[];
+  };
+  for (const phase of fixture.phases)
+    for (const spawn of phase.spawns ?? []) {
+      const spawned = AUTHORED_MONSTER_FILES[spawn.archetype] as
+        | { phases?: readonly unknown[] }
+        | undefined;
+      if (spawned?.phases !== undefined && spawn.startPhaseIndex >= spawned.phases.length)
+        spawn.startPhaseIndex = 0;
+    }
   const authored = validateArchetypes(
     // The Miasma and Patience files are checked under their own, larger cap elsewhere.
-    { archetypes: { ...withoutMiasma(AUTHORED_MONSTER_FILES), "killer-bee-queen": preV23Queen } },
+    { archetypes: { ...withoutMiasma(AUTHORED_MONSTER_FILES), "killer-bee-queen": fixture } },
     new Set(Object.keys(shipped.projectiles)),
     shipped.maxConcurrentMinions,
   )["killer-bee-queen"];

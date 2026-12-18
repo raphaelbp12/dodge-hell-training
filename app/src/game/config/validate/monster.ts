@@ -1,4 +1,3 @@
-import { validateAttack } from "./attack";
 import type { AuthoredAttack } from "./attack";
 import { validateBody } from "./body";
 import type { AuthoredBody } from "./body";
@@ -17,16 +16,51 @@ import {
   readPoint,
   record,
   reject,
-  ringRadiusFraction,
-  safeCount,
-  safeNonnegativeCount,
   text,
 } from "./primitives";
 import { validateConditions } from "./projectile";
 import { validateSpawnWaves } from "./spawn-wave";
 import type { AuthoredSpawnWave } from "./spawn-wave";
+import {
+  validateExitWhenSpawnsDestroyed,
+  validateHealPerLivingMinion,
+  validatePhaseSpawns,
+  validatePhaseVariants,
+  validateScopeAttacks,
+  type AuthoredPhaseHealPerLivingMinion,
+  type AuthoredPhaseSpawn,
+  type AuthoredPhaseVariant,
+} from "./monster-phase";
+
+export type {
+  AuthoredPhaseHealPerLivingMinion,
+  AuthoredPhaseSpawn,
+  AuthoredPhaseVariant,
+  AuthoredSpawnPlacement,
+} from "./monster-phase";
 
 export type AuthoredProgression = Readonly<{ kind: "none" }>;
+
+export type AuthoredSelfHeal = Readonly<{
+  amountHp: number;
+  atHpFractions: readonly number[];
+}>;
+
+function validateSelfHeal(value: unknown, path: string): AuthoredSelfHeal {
+  const selfHeal = record(value, path);
+  const amountHp = positiveNumber(selfHeal.amountHp, `${path}.amountHp`);
+  if (!Array.isArray(selfHeal.atHpFractions) || selfHeal.atHpFractions.length === 0)
+    reject(`${path}.atHpFractions`, "must be a nonempty array of HP fractions");
+  const atHpFractions = Object.freeze(
+    selfHeal.atHpFractions.map((fraction, index) => {
+      const at = `${path}.atHpFractions[${index}]`;
+      const number = finiteNumber(fraction, at);
+      if (number <= 0 || number > 1) reject(at, "must be in the range (0, 1]");
+      return number;
+    }),
+  );
+  return Object.freeze({ amountHp, atHpFractions });
+}
 
 export type AuthoredHealth = Readonly<{
   maxHealthHp: number;
@@ -94,24 +128,6 @@ function validateTelegraphTimes(
   };
 }
 
-function validateScopeAttacks(
-  attacks: readonly unknown[],
-  path: string,
-  projectileIds: ReadonlySet<string>,
-  seenAttackIds: Set<string>,
-): readonly AuthoredAttack[] {
-  return Object.freeze(
-    attacks.map((attack, index) =>
-      validateAttack(
-        attack,
-        `${path}.attacks[${index}]`,
-        projectileIds,
-        seenAttackIds,
-      ),
-    ),
-  );
-}
-
 export type AuthoredSubPhase = Readonly<{
   id: string;
   durationSeconds: number;
@@ -133,6 +149,9 @@ function validateSubPhase(
   const subPhase = record(value, path);
   if (!Array.isArray(subPhase.attacks))
     reject(`${path}.attacks`, "must be an array of attacks");
+  for (const field of ["variants", "retireOnEnter", "healPerLivingMinion"])
+    if (subPhase[field] !== undefined)
+      reject(`${path}.${field}`, "must only be authored on a top-level phase");
   return Object.freeze({
     id: text(subPhase.id, `${path}.id`),
     durationSeconds: positiveNumber(
@@ -154,6 +173,7 @@ function validateSubPhase(
       subPhase.spawns,
       `${path}.spawns`,
       maxConcurrentMinions,
+      false,
     ),
   });
 }
@@ -182,146 +202,22 @@ function validateSubPhases(
   );
 }
 
-export type AuthoredSpawnPlacement =
-  | Readonly<{ kind: "ring-around-owner"; radiusTiles: number }>
-  | Readonly<{ kind: "arena-ring"; ringRadiusFraction: number }>
-  | Readonly<{
-      kind: "offsets-from-owner";
-      /** Each instance faces its owner's bearing plus this offset; excludes per-instance headings. */
-      headingFromOwnerBearingOffsetDegrees?: number;
-      instances: readonly Readonly<{
-        offsetTiles: Vector2;
-        headingDegrees?: number;
-        /** Replaces the instance's cadence attacks' initial delay. */
-        initialAttackDelaySeconds?: number;
-        /** Replaces the spawned minion's orbit initial phase, in degrees. */
-        orbitPhaseDegrees?: number;
-      }>[];
-    }>;
-
-function validateSpawnPlacement(
-  value: unknown,
-  path: string,
-): AuthoredSpawnPlacement {
-  const placement = record(value, path);
-  if (placement.kind !== "offsets-from-owner")
-    for (const field of [
-      "headingFromOwnerBearingOffsetDegrees",
-      "initialAttackDelaySeconds",
-      "orbitPhaseDegrees",
-    ])
-      if (placement[field] !== undefined)
-        reject(`${path}.${field}`, 'must only be present when kind is "offsets-from-owner"');
-  if (placement.kind === "ring-around-owner") {
-    return Object.freeze({
-      kind: "ring-around-owner",
-      radiusTiles: positiveNumber(
-        placement.radiusTiles,
-        `${path}.radiusTiles`,
-      ),
-    });
-  }
-  if (placement.kind === "arena-ring") {
-    return Object.freeze({
-      kind: "arena-ring",
-      ringRadiusFraction: ringRadiusFraction(
-        placement.ringRadiusFraction,
-        `${path}.ringRadiusFraction`,
-      ),
-    });
-  }
-  if (placement.kind === "offsets-from-owner") {
-    if (!Array.isArray(placement.instances) || placement.instances.length === 0)
-      reject(`${path}.instances`, "must be a non-empty array");
-    const derivedHeading = placement.headingFromOwnerBearingOffsetDegrees;
-    return Object.freeze({
-      kind: "offsets-from-owner",
-      ...optionalField(
-        placement,
-        "headingFromOwnerBearingOffsetDegrees",
-        path,
-        finiteNumber,
-      ),
-      instances: Object.freeze(
-        placement.instances.map((entry: unknown, index: number) => {
-          const at = `${path}.instances[${index}]`;
-          const instance = record(entry, at);
-          if (derivedHeading !== undefined && instance.headingDegrees !== undefined)
-            reject(
-              `${at}.headingDegrees`,
-              "must not be present when the placement derives headings from the owner bearing",
-            );
-          return Object.freeze({
-            offsetTiles: readPoint(instance.offsetTiles, `${at}.offsetTiles`),
-            ...optionalField(instance, "initialAttackDelaySeconds", at, nonnegativeNumber),
-            ...optionalField(instance, "orbitPhaseDegrees", at, finiteNumber),
-            ...optionalField(instance, "headingDegrees", at, finiteNumber),
-          });
-        }),
-      ),
-    });
-  }
-  reject(`${path}.kind`, 'must be "ring-around-owner" or "arena-ring"');
-}
-
-export type AuthoredPhaseSpawn = Readonly<{
-  archetype: string;
-  count: number;
-  despawnOnExit: boolean;
-  startPhaseIndex: number;
-  placement: AuthoredSpawnPlacement;
-}>;
-
-function validatePhaseSpawn(
-  value: unknown,
-  path: string,
-  maxConcurrentMinions: number,
-): AuthoredPhaseSpawn {
-  const spawn = record(value, path);
-  const count = safeCount(spawn.count, `${path}.count`);
-  if (count > maxConcurrentMinions)
-    reject(`${path}.count`, "must not exceed encounter.maxConcurrentMinions");
-  const placement = validateSpawnPlacement(spawn.placement, `${path}.placement`);
-  if (
-    placement.kind === "offsets-from-owner" &&
-    placement.instances.length !== count
-  )
-    reject(`${path}.count`, "must equal the number of placement instances");
-  return Object.freeze({
-    archetype: text(spawn.archetype, `${path}.archetype`),
-    count,
-    despawnOnExit: boolean(spawn.despawnOnExit, `${path}.despawnOnExit`),
-    startPhaseIndex:
-      spawn.startPhaseIndex === undefined
-        ? 0
-        : safeNonnegativeCount(spawn.startPhaseIndex, `${path}.startPhaseIndex`),
-    placement,
-  });
-}
-
-function validatePhaseSpawns(
-  value: unknown,
-  path: string,
-  maxConcurrentMinions: number,
-): readonly AuthoredPhaseSpawn[] | null {
-  if (value === undefined || value === null) return null;
-  return frozenList(
-    value,
-    path,
-    "must be an array of spawns",
-    "must define at least one spawn",
-    (spawn, spawnPath) => validatePhaseSpawn(spawn, spawnPath, maxConcurrentMinions),
-  );
-}
-
 export type AuthoredPhase = Readonly<{
   id: string;
   enterAtHpFraction: number;
   exitAfterSeconds: number | null;
   /** DC-V59-26: seconds of the survive clock, counted from the phase's entry. Never with `exitAfterSeconds`. */
   exitAfterClockSeconds?: number;
-  /** DC-V60-2: the phase also ends when every enemy of its own `spawns` is destroyed. Needs `exitAfterSeconds`. */
-  exitWhenSpawnsDestroyed?: true;
+  /** DC-V60-2: the phase also ends when every enemy of its own `spawns` is destroyed (or `{ count, delaySeconds }` are lost). Needs `exitAfterSeconds`. */
+  exitWhenSpawnsDestroyed?:
+    | true
+    | Readonly<{ count: number; delaySeconds: number }>;
+  /** Weighted variants chosen once at entry; only on a non-first phase without sub-phases. */
+  variants?: readonly AuthoredPhaseVariant[];
+  /** Removes the enemy after entry spawns resolve, e.g. a hive falling at 90% health. */
+  retireOnEnter?: true;
+  /** Heals the owner per live owner-spawned minion of these archetypes on a phase-relative schedule. */
+  healPerLivingMinion?: AuthoredPhaseHealPerLivingMinion;
   telegraphSeconds: number;
   invulnerableOnEnterSeconds: number;
   telegraphColor: TelegraphColorName;
@@ -357,21 +253,55 @@ function validatePhase(
       : positiveNumber(phase.exitAfterSeconds, `${path}.exitAfterSeconds`);
   if (exitAfterSeconds !== null && phase.exitAfterClockSeconds !== undefined)
     reject(`${path}.exitAfterClockSeconds`, "must be absent on a phase with exitAfterSeconds");
-  if (phase.exitWhenSpawnsDestroyed !== undefined) {
-    if (phase.exitWhenSpawnsDestroyed !== true)
-      reject(`${path}.exitWhenSpawnsDestroyed`, "must be true when present");
+  if (phase.retireOnEnter !== undefined && phase.retireOnEnter !== true)
+    reject(`${path}.retireOnEnter`, "must be true when present");
+  const exitWhenSpawnsDestroyed = validateExitWhenSpawnsDestroyed(
+    phase.exitWhenSpawnsDestroyed,
+    `${path}.exitWhenSpawnsDestroyed`,
+  );
+  const seenAttackIds = new Set<string>();
+  const attacks = validateScopeAttacks(phase.attacks, path, projectileIds, seenAttackIds);
+  const subPhases = validateSubPhases(
+    phase.subPhases,
+    `${path}.subPhases`,
+    projectileIds,
+    seenAttackIds,
+    maxConcurrentMinions,
+  );
+  const spawns = validatePhaseSpawns(
+    phase.spawns,
+    `${path}.spawns`,
+    maxConcurrentMinions,
+    true,
+  );
+  const variants = validatePhaseVariants(
+    phase.variants,
+    `${path}.variants`,
+    projectileIds,
+    maxConcurrentMinions,
+  );
+  if (variants !== undefined && subPhases !== null)
+    reject(`${path}.variants`, "must not be combined with subPhases");
+  if (exitWhenSpawnsDestroyed !== undefined) {
     if (exitAfterSeconds === null)
       reject(`${path}.exitWhenSpawnsDestroyed`, "needs exitAfterSeconds as its time limit");
-    if (phase.spawns === undefined || phase.spawns === null)
+    if (spawns === null && variants === undefined)
       reject(`${path}.exitWhenSpawnsDestroyed`, "needs phase-level spawns");
+    if (variants?.some((variant) => variant.spawns === null))
+      reject(
+        `${path}.exitWhenSpawnsDestroyed`,
+        "needs phase-level spawns in every variant",
+      );
   }
-  const seenAttackIds = new Set<string>();
   return Object.freeze({
     id: text(phase.id, `${path}.id`),
     enterAtHpFraction,
     exitAfterSeconds,
     ...optionalField(phase, "exitAfterClockSeconds", path, positiveNumber),
-    ...(phase.exitWhenSpawnsDestroyed === undefined ? {} : { exitWhenSpawnsDestroyed: true as const }),
+    ...(exitWhenSpawnsDestroyed === undefined ? {} : { exitWhenSpawnsDestroyed }),
+    ...(variants === undefined ? {} : { variants }),
+    ...(phase.retireOnEnter === true ? { retireOnEnter: true as const } : {}),
+    ...optionalField(phase, "healPerLivingMinion", path, validateHealPerLivingMinion),
     ...validateTelegraphTimes(phase, path),
     telegraphColor: validateTelegraphColor(
       phase.telegraphColor,
@@ -382,19 +312,9 @@ function validatePhase(
       phase.progression === null
         ? null
         : validateProgression(phase.progression, `${path}.progression`),
-    attacks: validateScopeAttacks(phase.attacks, path, projectileIds, seenAttackIds),
-    subPhases: validateSubPhases(
-      phase.subPhases,
-      `${path}.subPhases`,
-      projectileIds,
-      seenAttackIds,
-      maxConcurrentMinions,
-    ),
-    spawns: validatePhaseSpawns(
-      phase.spawns,
-      `${path}.spawns`,
-      maxConcurrentMinions,
-    ),
+    attacks,
+    subPhases,
+    spawns,
     ...optionalField(phase, "contactDamageHp", path, nonnegativeNumber),
     ...optionalField(phase, "contactCooldownSeconds", path, nonnegativeNumber),
   });
@@ -421,6 +341,8 @@ function validatePhases(
   );
   if (phases[0].enterAtHpFraction !== 1)
     reject(`${path}[0].enterAtHpFraction`, "must be exactly 1");
+  if (phases[0].variants !== undefined)
+    reject(`${path}[0].variants`, "must only be authored on a non-first phase");
   for (let index = 1; index < phases.length; index++) {
     const previous = phases[index - 1];
     const current = phases[index];
@@ -439,7 +361,7 @@ function validatePhases(
         "must be strictly less than the previous phase's, unless the previous phase exits by duration",
       );
   }
-  if (phases[phases.length - 1].exitWhenSpawnsDestroyed)
+  if (phases[phases.length - 1].exitWhenSpawnsDestroyed !== undefined)
     reject(`${path}[${phases.length - 1}].exitWhenSpawnsDestroyed`, "must be absent on the last phase");
   return phases;
 }
@@ -464,6 +386,8 @@ export type AuthoredArchetype = Readonly<{
   spawnWaves?: readonly AuthoredSpawnWave[];
   /** Removes the enemy once its spawn age reaches this many seconds. */
   despawnAfterSeconds?: number;
+  /** One heal per fixed step per threshold crossed, once each, clamped at max HP. */
+  selfHeal?: AuthoredSelfHeal;
   /** Presentation only; absent draws the body as an enemy. */
   drawAs?: "ground-hazard" | "hidden";
   phases: readonly AuthoredPhase[];
@@ -508,6 +432,7 @@ function validateArchetype(
       validateSpawnWaves(waves, wavesPath, maxConcurrentMinions),
     ),
     ...optionalField(archetype, "despawnAfterSeconds", path, positiveNumber),
+    ...optionalField(archetype, "selfHeal", path, validateSelfHeal),
     ...optionalField(archetype, "drawAs", path, validateDrawAs),
     phases: validatePhases(
       archetype.phases,
@@ -518,21 +443,31 @@ function validateArchetype(
   });
 }
 
+/** Every phase-level spawn of a phase, including the variants' spawns. */
+function phaseLevelSpawns(phase: AuthoredPhase): readonly AuthoredPhaseSpawn[] {
+  return [
+    ...(phase.spawns ?? []),
+    ...(phase.variants ?? []).flatMap((variant) => variant.spawns ?? []),
+  ];
+}
+
 /** DC-V60-8 (added after review): the early exit counts by owner and archetype, so no other source may spawn it alive. */
 function rejectUncountedSpawnSources(id: string, archetype: AuthoredArchetype): void {
   archetype.phases.forEach((phase, index) => {
-    if (!phase.exitWhenSpawnsDestroyed) return;
+    if (phase.exitWhenSpawnsDestroyed === undefined) return;
     const path = `enemies.archetypes.${id}.phases[${index}].exitWhenSpawnsDestroyed`;
     // `validatePhase` has already refused the field without phase-level spawns.
-    for (const { archetype: spawned } of phase.spawns!) {
+    const spawnedIds = new Set(phaseLevelSpawns(phase).map((spawn) => spawn.archetype));
+    for (const spawned of spawnedIds) {
       if (phase.subPhases?.some((sub) => sub.spawns?.some((spawn) => spawn.archetype === spawned)))
         reject(path, `cannot be used when a sub-phase of the same phase also spawns ${spawned}`);
       if (archetype.spawnWaves?.some((wave) => wave.archetype === spawned))
         reject(path, `cannot be used when a spawn wave also spawns ${spawned}`);
       const keptByEarlier = archetype.phases.slice(0, index).some((earlier) =>
-        [...(earlier.spawns ?? []), ...(earlier.subPhases ?? []).flatMap((sub) => sub.spawns ?? [])].some(
-          (spawn) => spawn.archetype === spawned && !spawn.despawnOnExit,
-        ),
+        [
+          ...phaseLevelSpawns(earlier),
+          ...(earlier.subPhases ?? []).flatMap((sub) => sub.spawns ?? []),
+        ].some((spawn) => spawn.archetype === spawned && !spawn.despawnOnExit),
       );
       if (keptByEarlier)
         reject(path, `cannot be used when an earlier phase keeps ${spawned} alive on exit`);
@@ -567,23 +502,45 @@ export function validateArchetypes(
           "must name an archetype defined in game/data/enemies/",
         );
     for (const [phaseIndex, phase] of archetype.phases.entries()) {
-      for (const spawn of phase.spawns ?? []) {
-        const spawned = built[spawn.archetype];
-        if (!spawned)
-          reject(
-            `enemies.archetypes.${id}.phases[${phaseIndex}].spawns`,
-            "archetype must name an archetype defined in game/data/enemies/",
-          );
-        if (spawn.startPhaseIndex >= spawned.phases.length)
-          reject(
-            `enemies.archetypes.${id}.phases[${phaseIndex}].spawns`,
-            "startPhaseIndex must be within the spawned archetype's phase count",
-          );
-        if (phase.exitWhenSpawnsDestroyed && spawned.health === undefined)
-          reject(
-            `enemies.archetypes.${id}.phases[${phaseIndex}].exitWhenSpawnsDestroyed`,
-            "needs every spawned archetype to have health, or the phase could never end early",
-          );
+      if (phase.healPerLivingMinion !== undefined)
+        for (const healId of phase.healPerLivingMinion.archetypeIds)
+          if (!built[healId])
+            reject(
+              `enemies.archetypes.${id}.phases[${phaseIndex}].healPerLivingMinion.archetypeIds`,
+              "must name an archetype defined in game/data/enemies/",
+            );
+      const spawnScopes: readonly Readonly<{
+        spawns: readonly AuthoredPhaseSpawn[];
+        path: string;
+      }>[] = [
+        {
+          spawns: phase.spawns ?? [],
+          path: `enemies.archetypes.${id}.phases[${phaseIndex}].spawns`,
+        },
+        ...(phase.variants ?? []).map((variant, variantIndex) => ({
+          spawns: variant.spawns ?? [],
+          path: `enemies.archetypes.${id}.phases[${phaseIndex}].variants[${variantIndex}].spawns`,
+        })),
+      ];
+      for (const { spawns, path } of spawnScopes) {
+        for (const spawn of spawns) {
+          const spawned = built[spawn.archetype];
+          if (!spawned)
+            reject(
+              path,
+              "archetype must name an archetype defined in game/data/enemies/",
+            );
+          if (spawn.startPhaseIndex >= spawned.phases.length)
+            reject(
+              path,
+              "startPhaseIndex must be within the spawned archetype's phase count",
+            );
+          if (phase.exitWhenSpawnsDestroyed !== undefined && spawned.health === undefined)
+            reject(
+              `enemies.archetypes.${id}.phases[${phaseIndex}].exitWhenSpawnsDestroyed`,
+              "needs every spawned archetype to have health, or the phase could never end early",
+            );
+        }
       }
     }
   }

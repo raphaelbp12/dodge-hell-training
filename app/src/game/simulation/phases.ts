@@ -1,21 +1,36 @@
-import type { EnemyArchetype, PhaseSpawnSpec, PhaseSpec } from "../config/encounter/types";
+import type { EnemyArchetype, PhaseSpec } from "../config/encounter/types";
 import type { EnemyState, SimulationEvent } from "../models";
-import { applyOwnerDerivedInstance, createEnemy, liveMinionCount } from "./enemies";
+import {
+  applyOwnerDerivedInstance,
+  liveOwnedArchetypeCount,
+} from "./enemies";
 import { fireDueMarkedVolleys } from "./attacks";
 import { pushSimulationEvent } from "./state";
 import type { SimulationState } from "./state";
 import { archetypeOf } from "../config/encounter/lookup";
-import { arenaInradiusTiles, pointOnRing } from "./geometry";
-import { createAttackClocks, currentPhaseOf } from "./phase-queries";
-import { degreesToRadians } from "../config/encounter/build";
+import {
+  createAttackClocks,
+  currentPhaseOf,
+  phaseAttacksFor,
+  phaseSpawnsFor,
+} from "./phase-queries";
 import { derivedMarkPeriod } from "./marks";
 import { nextDrillPhaseIndex } from "../config/drill";
+import { roundingToleranceSeconds } from "./float-tolerance";
+import {
+  chooseVariantIndex,
+  despawnExitedMinions,
+  despawnPhaseEntryMinions,
+  resolvePhaseEntrySpawns,
+  resolveSpawns,
+} from "./phase-spawns";
 export {
   createAttackClocks,
   currentPhaseOf,
   activeAttacks,
   activeMovement,
 } from "./phase-queries";
+export { resolveEntrySpawns, updatePhaseSpawns } from "./phase-spawns";
 
 /** 1 for an archetype with no `health` block, so callers need one query for both kinds. */
 export function healthFraction(enemy: EnemyState): number {
@@ -60,154 +75,6 @@ function setHealthToPhaseEntry(
     });
 }
 
-/** Removes `ownerId`'s minions of `phase`'s spawn archetypes, with every enemy they spawned in turn. */
-function despawnPhaseEntryMinions(state: SimulationState, ownerId: number, phase: PhaseSpec): void {
-  const archetypeIds = new Set(
-    [phase.spawns, ...(phase.subPhases ?? []).map((subPhase) => subPhase.spawns)]
-      .flatMap((specs) => specs ?? [])
-      .map((spec) => spec.archetypeId),
-  );
-  const removed = new Set<number>();
-  for (const enemy of state.enemies)
-    if (enemy.spawnedByEnemyId === ownerId && archetypeIds.has(enemy.archetypeId))
-      removed.add(enemy.id);
-  // Spawners precede what they spawn in the list, so one pass reaches every descendant.
-  for (const enemy of state.enemies)
-    if (enemy.spawnedByEnemyId !== null && removed.has(enemy.spawnedByEnemyId)) removed.add(enemy.id);
-  if (removed.size > 0) state.enemies = state.enemies.filter((enemy) => !removed.has(enemy.id));
-}
-
-/**
- * Removes every enemy `ownerId` spawned with `despawnOnExit` set (K: the
- * source's Killer Bees despawning when the Queen switches attacks). Their
- * already-fired shards are untouched - they expire on their own lifetimes,
- * exactly as the once-fired rules require.
- */
-function despawnExitedMinions(state: SimulationState, ownerId: number): void {
-  state.enemies = state.enemies.filter(
-    (enemy) => !(enemy.spawnedByEnemyId === ownerId && enemy.despawnOnExit),
-  );
-}
-
-/** Normalizes an angle into [0, 2 pi), the application's clockwise heading range. */
-function normalizedRadians(radians: number): number {
-  const turn = 2 * Math.PI;
-  return ((radians % turn) + turn) % turn;
-}
-
-/**
- * Resolves one spawn entry, once, spreading its count evenly around the
- * chosen ring and offsetting the whole group by the authored golden angle
- * (keyed off the ever-increasing `nextEnemyId`) so repeated entries do not
- * stack minions on the same points. Suppressed, not queued, past
- * `maxConcurrentMinions` - the loader already rejects an unreachable count.
- */
-function resolveSpawn(
-  state: SimulationState,
-  owner: EnemyState,
-  spec: PhaseSpawnSpec,
-): void {
-  const toSpawn = Math.min(
-    spec.count,
-    Math.max(0, state.config.maxConcurrentMinions - liveMinionCount(state)),
-  );
-  const { placement } = spec;
-  const center =
-    placement.kind === "arena-ring"
-      ? state.config.arena.shape.centerTiles
-      : owner.positionTiles;
-  const radiusTiles =
-    placement.kind === "ring-around-owner"
-      ? placement.radiusTiles
-      : placement.kind === "arena-ring"
-        ? placement.ringRadiusFraction *
-          arenaInradiusTiles(state.config.arena.shape)
-        : 0;
-  const baseBearingRadians =
-    state.nextEnemyId * state.config.spawns.goldenAngleRadians;
-  for (let index = 0; index < toSpawn; index++) {
-    const bearingRadians =
-      baseBearingRadians + (index * 2 * Math.PI) / spec.count;
-    const instance =
-      placement.kind === "offsets-from-owner"
-        ? placement.instances[index]
-        : undefined;
-    const minion = createEnemy(
-      state.config,
-      spec.archetypeId,
-      state.nextEnemyId++,
-      state.elapsedSeconds,
-      instance
-        ? {
-            x: center.x + instance.offsetTiles.x,
-            y: center.y + instance.offsetTiles.y,
-          }
-        : pointOnRing(center, radiusTiles, bearingRadians),
-      {
-        startPhaseIndex: spec.startPhaseIndex,
-        spawnedByEnemyId: owner.id,
-        despawnOnExit: spec.despawnOnExit,
-        ownerPositionTiles: owner.positionTiles,
-        spawnedAtClockTicks: state.surviveClockTicks,
-        ...(instance?.initialAttackDelaySeconds === undefined
-          ? {}
-          : { initialAttackDelaySeconds: instance.initialAttackDelaySeconds }),
-        ...(instance?.orbitPhaseDegrees === undefined
-          ? {}
-          : { orbitPhaseDegrees: instance.orbitPhaseDegrees }),
-      },
-    );
-    if (instance?.headingDegrees !== undefined)
-      minion.headingRadians = degreesToRadians(instance.headingDegrees);
-    else if (
-      instance !== undefined &&
-      placement.kind === "offsets-from-owner" &&
-      placement.headingFromOwnerBearingOffsetDegrees !== undefined
-    ) {
-      const bearingToOwnerRadians = Math.atan2(
-        owner.positionTiles.y - minion.positionTiles.y,
-        owner.positionTiles.x - minion.positionTiles.x,
-      );
-      minion.headingRadians = normalizedRadians(
-        bearingToOwnerRadians +
-          degreesToRadians(placement.headingFromOwnerBearingOffsetDegrees),
-      );
-    }
-    state.enemies.push(minion);
-    resolveEntrySpawns(
-      state,
-      minion,
-      archetypeOf(state.config, spec.archetypeId),
-    );
-  }
-}
-
-/**
- * Resolves the spawns authored by the (sub)phase an enemy starts in. Called
- * for every newly created enemy - both the primary/timed-spawn path and a
- * phase-driven minion - since `createEnemy` itself only anchors clocks and
- * cannot reach `state` to create further enemies.
- */
-export function resolveEntrySpawns(
-  state: SimulationState,
-  enemy: EnemyState,
-  archetype: EnemyArchetype,
-): void {
-  const phase = currentPhaseOf(archetype, enemy);
-  resolveSpawns(state, enemy, phase.spawns);
-  const subPhase = phase.subPhases?.[enemy.subPhaseIndex];
-  if (subPhase) resolveSpawns(state, enemy, subPhase.spawns);
-}
-
-function resolveSpawns(
-  state: SimulationState,
-  owner: EnemyState,
-  specs: readonly PhaseSpawnSpec[] | null,
-): void {
-  if (!specs) return;
-  for (const spec of specs) resolveSpawn(state, owner, spec);
-}
-
 /**
  * Enters a sub-phase (step 22.4): the same mechanism a phase uses to enter -
  * sets its entry time and invulnerability window, and rebuilds the attack
@@ -229,6 +96,9 @@ export function enterSubPhase(
   const phase = archetype.phases[phaseIndex];
   const subPhase = phase.subPhases?.[subPhaseIndex];
   if (!subPhase) throw new RangeError("Unknown sub-phase index");
+  // A sub-phase never carries a variant choice.
+  delete enemy.variantIndex;
+  const phaseAttacks = phaseAttacksFor(phase, enemy);
   const previousClocks = enemy.attackClocks;
   // A later sub-phase of the same phase: the phase's own marked attacks keep
   // counting from the phase's entry instead of replaying their marks, and keep
@@ -240,10 +110,10 @@ export function enterSubPhase(
   enemy.invulnerableUntilSeconds =
     elapsedSeconds + subPhase.invulnerableOnEnterSeconds;
   const epochSeconds = elapsedSeconds + subPhase.telegraphSeconds;
-  const derivedPeriodSeconds = derivedMarkPeriod([...phase.attacks, ...subPhase.attacks]);
+  const derivedPeriodSeconds = derivedMarkPeriod([...phaseAttacks, ...subPhase.attacks]);
   enemy.attackClocks = [
     ...createAttackClocks(
-      phase.attacks,
+      phaseAttacks,
       epochSeconds,
       enemy.phaseEnteredAtSeconds,
       derivedPeriodSeconds,
@@ -255,7 +125,7 @@ export function enterSubPhase(
     }),
     ...createAttackClocks(subPhase.attacks, epochSeconds, elapsedSeconds, derivedPeriodSeconds),
   ];
-  applyOwnerDerivedInstance(enemy, [...phase.attacks, ...subPhase.attacks], subPhase.movement ?? phase.movement);
+  applyOwnerDerivedInstance(enemy, [...phaseAttacks, ...subPhase.attacks], subPhase.movement ?? phase.movement);
   resolveSpawns(state, enemy, subPhase.spawns);
 }
 
@@ -285,21 +155,41 @@ export function enterPhase(
   enemy.movementPhaseRadians = 0;
   enemy.wanderTargetTiles = null;
   enemy.wanderRetargetAtSeconds = elapsedSeconds;
+  delete enemy.retired;
+  delete enemy.variantIndex;
+  if (phase.variants !== undefined) {
+    enemy.variantIndex = chooseVariantIndex(state, phase);
+  }
+  const variant =
+    enemy.variantIndex === undefined
+      ? undefined
+      : phase.variants![enemy.variantIndex];
+  const phaseAttacks = phaseAttacksFor(phase, enemy);
+  const invulnerableOnEnterSeconds =
+    variant?.invulnerableOnEnterSeconds ?? phase.invulnerableOnEnterSeconds;
+  enemy.phaseSpawnSpawned = {};
+  enemy.phaseSpawnFired = [];
+  delete enemy.spawnsDestroyedExitAtSeconds;
+  if (phase.healPerLivingMinion === undefined) delete enemy.phaseHealNextSeconds;
+  else
+    enemy.phaseHealNextSeconds =
+      elapsedSeconds + phase.healPerLivingMinion.firstAfterSeconds;
   if (phase.subPhases && phase.subPhases.length > 0) {
     enterSubPhase(state, enemy, archetype, index, 0);
   } else {
     enemy.subPhaseIndex = 0;
     enemy.subPhaseEnteredAtSeconds = elapsedSeconds;
     enemy.invulnerableUntilSeconds =
-      elapsedSeconds + phase.invulnerableOnEnterSeconds;
+      elapsedSeconds + invulnerableOnEnterSeconds;
     enemy.attackClocks = createAttackClocks(
-      phase.attacks,
+      phaseAttacks,
       elapsedSeconds + phase.telegraphSeconds,
       elapsedSeconds,
     );
-    applyOwnerDerivedInstance(enemy, phase.attacks, phase.movement);
+    applyOwnerDerivedInstance(enemy, phaseAttacks, phase.movement);
   }
-  resolveSpawns(state, enemy, phase.spawns);
+  resolvePhaseEntrySpawns(state, enemy, phase);
+  if (phase.retireOnEnter === true) enemy.retired = true;
 }
 
 /**
@@ -322,6 +212,7 @@ export function enterDrillPhase(
 ): void {
   despawnPhaseEntryMinions(state, enemy.id, archetype.phases[index]);
   setHealthToPhaseEntry(enemy, archetype.phases[index], state.elapsedSeconds, events);
+  delete enemy.selfHealIndex;
   enterPhase(state, enemy, archetype, index);
 }
 
@@ -332,6 +223,7 @@ function tryAdvancePhase(
   archetype: EnemyArchetype,
   events: SimulationEvent[] | undefined,
 ): boolean {
+  if (enemy.retired) return false;
   const phase = currentPhaseOf(archetype, enemy);
   const nextIndex = enemy.phaseIndex + 1;
   const isFinalPhase = nextIndex >= archetype.phases.length;
@@ -356,15 +248,43 @@ function tryAdvancePhase(
     : minimumDurationElapsed &&
       healthFraction(enemy) <= archetype.phases[nextIndex].enterAtHpFraction;
   // DC-V60-8, DC-V60-9: only the phase's own spawns count, and this exit ignores the minimum dwell time.
-  // Dead minions have already left `state.enemies` (`applyWeaponDamage` runs first), so no counter is kept.
-  const bySpawnsDestroyed =
-    phase.exitWhenSpawnsDestroyed === true &&
-    phase.spawns !== null &&
-    !state.enemies.some(
-      (candidate) =>
-        candidate.spawnedByEnemyId === enemy.id &&
-        phase.spawns!.some((spawn) => spawn.archetypeId === candidate.archetypeId),
-    );
+  // The `true` form keeps Foundry's semantics; the object form tracks lost phase-spawned minions.
+  const exitSpec = phase.exitWhenSpawnsDestroyed;
+  let bySpawnsDestroyed = false;
+  if (exitSpec === true) {
+    const spawns = phaseSpawnsFor(phase, enemy);
+    bySpawnsDestroyed =
+      spawns !== null &&
+      !state.enemies.some(
+        (candidate) =>
+          candidate.spawnedByEnemyId === enemy.id &&
+          spawns.some((spawn) => spawn.archetypeId === candidate.archetypeId),
+      );
+  } else if (exitSpec !== undefined) {
+    const spawns = phaseSpawnsFor(phase, enemy);
+    if (spawns !== null) {
+      const archetypeIds = new Set(spawns.map((spawn) => spawn.archetypeId));
+      let lost = 0;
+      for (const archetypeId of archetypeIds) {
+        const spawned = enemy.phaseSpawnSpawned?.[archetypeId] ?? 0;
+        const live = liveOwnedArchetypeCount(state, enemy.id, archetypeId);
+        lost += spawned - live;
+      }
+      if (
+        lost >= exitSpec.count &&
+        enemy.spawnsDestroyedExitAtSeconds === undefined
+      )
+        enemy.spawnsDestroyedExitAtSeconds =
+          state.elapsedSeconds + exitSpec.delaySeconds;
+      if (enemy.spawnsDestroyedExitAtSeconds !== undefined) {
+        const dueSeconds = enemy.spawnsDestroyedExitAtSeconds;
+        bySpawnsDestroyed =
+          state.elapsedSeconds +
+            roundingToleranceSeconds(Math.max(state.elapsedSeconds, dueSeconds)) >=
+          dueSeconds;
+      }
+    }
+  }
   if (!byHealth && !byDuration && !bySpawnsDestroyed) return false;
   // K01/step 22.5: the one approved exception to the monotonic rule. Only the
   // primary enemy can be drilled; a phase-driven minion always advances
@@ -441,12 +361,18 @@ export function applyPhaseTransitions(
   state: SimulationState,
   events?: SimulationEvent[],
 ): void {
-  for (const enemy of state.enemies) {
+  // Snapshot: entry spawns may append enemies, and retired enemies are removed at the end.
+  for (const enemy of [...state.enemies]) {
+    if (enemy.retired) continue;
     const archetype = archetypeOf(state.config, enemy.archetypeId);
     let advancedPhase = true;
-    while (advancedPhase) advancedPhase = tryAdvancePhase(state, enemy, archetype, events);
+    while (advancedPhase && !enemy.retired)
+      advancedPhase = tryAdvancePhase(state, enemy, archetype, events);
+    if (enemy.retired) continue;
     let advancedSubPhase = true;
     while (advancedSubPhase)
       advancedSubPhase = tryAdvanceSubPhase(state, enemy, archetype);
   }
+  if (state.enemies.some((enemy) => enemy.retired))
+    state.enemies = state.enemies.filter((enemy) => !enemy.retired);
 }

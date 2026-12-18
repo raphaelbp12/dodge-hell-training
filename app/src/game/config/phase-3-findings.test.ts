@@ -3,19 +3,31 @@ import projectilesFile from "../data/projectiles.json";
 import { encounterConfigOf, primaryArchetype, projectileOf } from "./encounter";
 import { resolveBearings } from "../simulation/patterns";
 
-// Plan V53 phase 155 (D-53-2 to D-53-8): the phase-3 findings applied to the Queen.
+// Plan V61: the source-backed phase-3 attacks of the original Exalted Sanctum
+// EH King Bee fight.
 const queenConfig = encounterConfigOf("killer-bee-queen");
 const archetype = primaryArchetype(queenConfig);
-const phase3 = archetype.phases[2];
-const allAttacks = archetype.phases.flatMap((phase) => [
+const phases = archetype.phases;
+const phase3 = phases[2];
+const phase4 = phases[3];
+const allAttacks = phases.flatMap((phase) => [
   ...phase.attacks,
+  ...(phase.variants ?? []).flatMap((variant) => variant.attacks),
   ...(phase.subPhases ?? []).flatMap((sub) => sub.attacks),
 ]);
 const attackOf = (id: string) => allAttacks.find((attack) => attack.id === id)!;
+const degrees = (radians: number) => (radians * 180) / Math.PI;
 
-test("only the phase 3 compass ring uses the 1.6 s, 4.5 tile white bomb", () => {
-  const ring = phase3.attacks.find((attack) => attack.id === "white-bomb-compass-ring")!;
-  expect(ring.projectileId).toBe("white-bomb-v3");
+test("the phase 3 and 4 compass bombs use white-bomb-v3 at 1.6 s and 2.5 tiles", () => {
+  const compass = [
+    "white-bomb-compass-cardinal",
+    "white-bomb-compass-diagonal",
+  ];
+  for (const phase of [phase3, phase4])
+    for (const id of compass)
+      expect(phase.attacks.find((attack) => attack.id === id)!.projectileId).toBe(
+        "white-bomb-v3",
+      );
   expect(projectileOf(queenConfig, "white-bomb-v3")).toMatchObject({
     type: "bomb",
     damageHp: 100,
@@ -23,32 +35,46 @@ test("only the phase 3 compass ring uses the 1.6 s, 4.5 tile white bomb", () => 
     appearance: expect.objectContaining({ id: "white-bomb" }),
     expiration: "lifetime-only",
     hitPolicy: "once-per-shard",
-    detonationRadiusTiles: 2,
+    detonationRadiusTiles: 2.5,
     travelSeconds: 1.6,
-    rangeTiles: 4.5,
+    rangeTiles: 0,
   });
-  expect(projectilesFile.projectiles["white-bomb-v3"].source).toMatch(/V53.*D73/);
-  // Plan V56 (DC-V56-6) moved phase 1's white-bomb-targeted to white-bomb-v3.
-  for (const id of ["white-bomb-ring", "target-white-bomb"]) {
-    expect(attackOf(id).projectileId).toBe("white-bomb-v1");
-  }
-  expect(projectileOf(queenConfig, "white-bomb-v1")).toMatchObject({ travelSeconds: 0.6, rangeTiles: 1.8 });
-  expect(projectileOf(queenConfig, "white-bomb-v2")).toMatchObject({
+  expect(projectilesFile.projectiles["white-bomb-v3"].source).toMatch(/fan-game-extracted/);
+  // Plan V61 moved phase 1's targeted bomb to the separate WhiteAt projectile.
+  expect(attackOf("white-bomb-targeted").projectileId).toBe("white-bomb-targeted-v61");
+  expect(projectileOf(queenConfig, "white-bomb-targeted-v61")).toMatchObject({
+    type: "bomb",
     damageHp: 120,
-    travelSeconds: 0.6,
-    rangeTiles: 1.8,
     detonationRadiusTiles: 3,
+    travelSeconds: 1.6,
+    conditions: [{ key: "dazed", seconds: 2 }],
   });
+  expect(allAttacks.map((attack) => attack.projectileId)).not.toContain("white-bomb-v1");
 });
 
-test("the phase 3 bee burst is a ring of 4 arms of 3 shots, 8 degrees apart", () => {
-  const burst = attackOf("bee-shot-burst-occasional");
-  if (burst.pattern.kind !== "ring") throw new Error("expected ring");
-  expect(burst.pattern.arms).toBe(4);
-  expect(burst.pattern.clockwiseDegreesPerSecond).toBe(0);
-  expect(burst.pattern.armPattern).toEqual({ kind: "spread", shots: 3, arcDegrees: 16 });
-  expect(burst.marks?.bursts.flat()).toEqual([3.833, 6.9, 9.933, 13, 16]);
-  // 3 shots over 16 degrees: the gap between neighbours is 8 degrees.
+test("the phase 3 bee-shot fan fires 11 shots over 920 degrees aimed at the player every 3 s from 1 s", () => {
+  const burst = attackOf("bee-shot-aimed");
+  expect(burst.projectileId).toBe("bee-shot");
+  expect(burst.pattern).toMatchObject({
+    kind: "spread",
+    shots: 11,
+    arcDegrees: 920,
+    aim: "player",
+  });
+  expect(burst.cadence).toMatchObject({
+    shotsPerBurst: 1,
+    shotIntervalSeconds: 0.1,
+    cooldownAfterLastShotSeconds: 3,
+    initialDelaySeconds: 1,
+  });
+  expect(projectileOf(queenConfig, "bee-shot")).toMatchObject({
+    type: "bullet",
+    damageHp: 80,
+    speedTilesPerSecond: 5,
+    motion: { kind: "linear", rangeTiles: 10 },
+    conditions: [{ key: "slowed", seconds: 0.8 }],
+    armorPiercing: true,
+  });
   const bearings = resolveBearings(burst.pattern, {
     enemyPositionTiles: { x: 0, y: 0 },
     playerPositionTiles: { x: 1, y: 0 },
@@ -56,26 +82,105 @@ test("the phase 3 bee burst is a ring of 4 arms of 3 shots, 8 degrees apart", ()
     volleyIndexInBurst: 0,
     burstsFired: 0,
     secondsSinceEpoch: 0,
-  }).map((bearing) => (bearing.bearingRadians * 180) / Math.PI);
-  expect(bearings).toHaveLength(12);
-  const sorted = bearings.map((degrees) => ((degrees % 360) + 360) % 360).sort((a, b) => a - b);
-  const gaps = sorted.map((degrees, i) => (i === 0 ? 360 - sorted[11] + degrees : degrees - sorted[i - 1]));
-  expect(gaps.map((gap) => Math.round(gap * 1e6) / 1e6).sort((a, b) => a - b)).toEqual([
-    ...Array(8).fill(8),
-    ...Array(4).fill(74),
+  }).map((bearing) => degrees(bearing.bearingRadians));
+  expect(bearings).toHaveLength(11);
+  bearings.forEach((bearing, index) =>
+    expect(bearing).toBeCloseTo(0 - 460 + index * 92, 5),
+  );
+});
+
+test("phase 3 fires the source's glaive wave, blue fans, red fan and white compass", () => {
+  expect(phase3.attacks.map((attack) => attack.id)).toEqual([
+    "red-glaive-wave",
+    "blue-ball-fan-a",
+    "blue-ball-fan-b-0",
+    "blue-ball-fan-b-1",
+    "blue-ball-fan-b-3",
+    "red-ball-fan-spin",
+    "yellow-ball-aimed",
+    "bee-shot-aimed",
+    "white-bomb-compass-cardinal",
+    "white-bomb-compass-diagonal",
   ]);
+  expect(phase3.attacks.find((attack) => attack.id === "red-glaive-wave")).toMatchObject({
+    projectileId: "red-glaive-v1",
+    pattern: { kind: "spread", shots: 60, arcDegrees: 354, aim: "fixed", fixedBearingDegrees: 447 },
+    cadence: { shotsPerBurst: 1, cooldownAfterLastShotSeconds: 6, initialDelaySeconds: 0 },
+    tuningSource: "fan-game-extracted",
   });
 
-test("the phase 3 red spiral is 28 deg/s, yellow ring 9 arms, blue spirals 37.5 deg/s", () => {
-  const red = attackOf("red-ball-spiral-cw");
-  if (red.pattern.kind !== "ring") throw new Error("expected ring");
-  expect(red.pattern.clockwiseDegreesPerSecond).toBe(28);
-  const yellow = attackOf("yellow-ball-ring-frequent");
-  if (yellow.pattern.kind !== "ring") throw new Error("expected ring");
-  expect(yellow.pattern.arms).toBe(9);
-  const blue = phase3.attacks.filter((attack) => attack.projectileId.startsWith("blue-ball"));
-  expect(blue.length).toBe(2);
-  expect(
-    blue.map((attack) => (attack.pattern.kind === "ring" ? attack.pattern.clockwiseDegreesPerSecond : NaN)).sort(),
-  ).toEqual([-37.5, 37.5]);
+  const blueFanA = phase3.attacks.find((attack) => attack.id === "blue-ball-fan-a")!;
+  expect(blueFanA.projectileId).toBe("blue-ball-v2");
+  expect(blueFanA.pattern).toMatchObject({
+    kind: "ring",
+    arms: 1,
+    perBurstAdvanceDegrees: 15,
+    armPattern: { kind: "spread", shots: 3, arcDegrees: 240 },
+  });
+  if (blueFanA.pattern.kind !== "ring") throw new Error("expected ring");
+  expect(blueFanA.pattern.initialPhaseRadians).toBeCloseTo((360 * Math.PI) / 180, 9);
+  expect(blueFanA.cadence).toMatchObject({
+    shotsPerBurst: 1,
+    cooldownAfterLastShotSeconds: 0.4,
+    initialDelaySeconds: 1,
+  });
+
+  const blueFanB = [
+    ["blue-ball-fan-b-0", 420, 1],
+    ["blue-ball-fan-b-1", 405, 1.4],
+    ["blue-ball-fan-b-3", 375, 2.2],
+  ] as const;
+  for (const [id, initialDegrees, initialDelaySeconds] of blueFanB) {
+    const attack = phase3.attacks.find((entry) => entry.id === id)!;
+    expect(attack.projectileId).toBe("blue-ball-v2");
+    expect(attack.pattern).toMatchObject({
+      kind: "ring",
+      arms: 1,
+      perBurstAdvanceDegrees: -60,
+      armPattern: { kind: "spread", shots: 3, arcDegrees: 240 },
+    });
+    if (attack.pattern.kind !== "ring") throw new Error("expected ring");
+    expect(attack.pattern.initialPhaseRadians).toBeCloseTo(
+      (initialDegrees * Math.PI) / 180,
+      9,
+    );
+    expect(attack.cadence).toMatchObject({
+      shotsPerBurst: 1,
+      cooldownAfterLastShotSeconds: 1.6,
+      initialDelaySeconds,
+    });
+  }
+
+  expect(phase3.attacks.find((attack) => attack.id === "red-ball-fan-spin")).toMatchObject({
+    projectileId: "red-ball",
+    pattern: {
+      kind: "ring",
+      arms: 1,
+      perBurstAdvanceDegrees: 11,
+      armPattern: { kind: "spread", shots: 2, arcDegrees: 180 },
+    },
+    cadence: { shotsPerBurst: 1, cooldownAfterLastShotSeconds: 0.4, initialDelaySeconds: 1 },
+  });
+  expect(phase3.attacks.find((attack) => attack.id === "yellow-ball-aimed")).toMatchObject({
+    projectileId: "yellow-ball-v1",
+    pattern: { kind: "spread", shots: 9, arcDegrees: 320, aim: "player" },
+    cadence: { shotsPerBurst: 1, cooldownAfterLastShotSeconds: 2.5, initialDelaySeconds: 1 },
+  });
+  expect(phase3.attacks.find((attack) => attack.id === "white-bomb-compass-cardinal")).toMatchObject({
+    projectileId: "white-bomb-v3",
+    pattern: { kind: "ring", arms: 4, emitterRadiusTiles: 5.5 },
+    cadence: { shotsPerBurst: 1, cooldownAfterLastShotSeconds: 6.4, initialDelaySeconds: 1 },
+  });
+  const diagonal = phase3.attacks.find((attack) => attack.id === "white-bomb-compass-diagonal")!;
+  expect(diagonal).toMatchObject({
+    projectileId: "white-bomb-v3",
+    cadence: { shotsPerBurst: 1, cooldownAfterLastShotSeconds: 6.4, initialDelaySeconds: 4.2 },
+  });
+  if (diagonal.pattern.kind !== "ring") throw new Error("expected ring");
+  expect(diagonal.pattern.initialPhaseRadians).toBeCloseTo(Math.PI / 4, 9);
+  expect(phase3.movement).toEqual({
+    kind: "move-to-point",
+    target: "arena-center",
+    speedTilesPerSecond: 5.5,
+  });
 });

@@ -274,6 +274,20 @@ export type EnemyState = {
   instanceOrbitPhaseDegrees?: number;
   /** Waves already fired per `spawnWaves` entry of the archetype; absent until its first wave. */
   spawnWavesFired?: number[];
+  /** Chosen index into the active phase's `variants`; absent on phases without variants and sub-phases. */
+  variantIndex?: number;
+  /** Live created minions per archetype spawned by this owner in the current phase; reset on phase entry. */
+  phaseSpawnSpawned?: Record<string, number>;
+  /** Fired count per phase-level spawn spec of the active phase; reset on phase entry. */
+  phaseSpawnFired?: number[];
+  /** Armed once the object form of `exitWhenSpawnsDestroyed` reaches its lost count. */
+  spawnsDestroyedExitAtSeconds?: number;
+  /** Next due time of the active phase's `healPerLivingMinion`; reset on phase entry. */
+  phaseHealNextSeconds?: number;
+  /** Next threshold index into the archetype's `selfHeal.atHpFractions`. */
+  selfHealIndex?: number;
+  /** Marked by a `retireOnEnter` phase and removed at the end of phase transitions. */
+  retired?: true;
 };
 
 export type AcceptedHit = Readonly<{

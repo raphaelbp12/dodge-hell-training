@@ -227,9 +227,16 @@ function minionCapOf(archetypeId: string, taggedUnder: EncounterConfig): number 
       for (let id = pending.pop(); id !== undefined; id = pending.pop()) {
         if (seen.has(id) || !(id in entry.archetypes)) continue;
         seen.add(id);
-        for (const phase of entry.archetypes[id].phases)
-          for (const scope of [phase, ...(phase.subPhases ?? [])])
+        for (const phase of entry.archetypes[id].phases) {
+          for (const scope of [
+            phase,
+            ...(phase.variants ?? []).map((variant) => ({
+              spawns: variant.spawns,
+            })),
+            ...(phase.subPhases ?? []),
+          ])
             for (const spawn of scope.spawns ?? []) pending.push(spawn.archetypeId);
+        }
         for (const wave of entry.archetypes[id].spawnWaves ?? []) pending.push(wave.archetypeId);
       }
       return seen.has(archetypeId);
@@ -253,7 +260,19 @@ function spawnClosureOf(
     if (id in closure || !(id in files)) continue;
     closure[id] = files[id];
     const { phases } = files[id] as { phases: RawPhase[] };
-    for (const scope of phases.flatMap((phase) => [phase, ...(phase.subPhases ?? [])]))
+    const spawnScopes = phases.flatMap((phase) => {
+      const variants = (
+        phase as RawPhase & {
+          variants?: { spawns?: { archetype?: string }[] | null }[];
+        }
+      ).variants ?? [];
+      return [
+        phase,
+        ...variants.map((variant) => ({ spawns: variant.spawns })),
+        ...(phase.subPhases ?? []),
+      ];
+    });
+    for (const scope of spawnScopes)
       for (const spawn of (scope as { spawns?: { archetype?: string }[] | null }).spawns ?? [])
         if (typeof spawn.archetype === "string") pending.push(spawn.archetype);
     const { spawnWaves } = files[id] as { spawnWaves?: { archetype?: string }[] | null };
@@ -321,7 +340,10 @@ export function monsterFileTextFromStudy(
       minionCapOf(archetypeId, config),
     );
     for (const phase of archetypes[archetypeId].phases)
-      for (const attack of attacksOfPhase(phase))
+      for (const attack of [
+        ...attacksOfPhase(phase),
+        ...(phase.variants ?? []).flatMap((variant) => variant.attacks),
+      ])
         if (!((attack.projectile ?? attack.projectileChoices[0]) in variants)) validateAttackSpec(config, attackSpecFromAuthored(attack));
   } catch (cause) {
     return failFrom(cause);

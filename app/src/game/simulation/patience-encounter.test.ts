@@ -621,7 +621,7 @@ test("existing encounters keep their seeded streams: seed and shard counts after
   // Recorded on the commit before Patience data was added; Patience's catalog entries change none of them.
   const recorded: Record<string, readonly [number, number]> = {
     "crystal-worm": [2654435768, 133],
-    "killer-bee-queen": [7, 117],
+    "killer-bee-queen": [7, 75],
     loom: [3746424101, 167],
     miasma: [3580059745, 909],
   };

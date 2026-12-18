@@ -14,6 +14,18 @@ export function liveMinionCount(state: SimulationState): number {
   return count;
 }
 
+/** Count of live enemies of one archetype owned by one enemy. */
+export function liveOwnedArchetypeCount(
+  state: SimulationState,
+  ownerId: number,
+  archetypeId: string,
+): number {
+  let count = 0;
+  for (const enemy of state.enemies)
+    if (enemy.spawnedByEnemyId === ownerId && enemy.archetypeId === archetypeId) count++;
+  return count;
+}
+
 /** Broadphase bound: player body plus the largest compound body across the projectile catalog. */
 export function boundingRadiusTiles(config: EncounterConfig): number {
   const radius = (vertices: readonly Vector2[]): number =>
@@ -46,6 +58,8 @@ export type CreateEnemyOptions = Readonly<{
   orbitPhaseDegrees?: number;
   /** The survive clock's tick count at spawn; absent at the start of an attempt. */
   spawnedAtClockTicks?: number;
+  /** Chosen variant index when the start phase authors variants; absent uses the first. */
+  variantIndex?: number;
 }>;
 
 export function createEnemy(
@@ -63,10 +77,20 @@ export function createEnemy(
   // first sub-phase (step 22.4), the same entry effects `enterSubPhase` would
   // apply; a phase with none behaves exactly as step 22.3 left it.
   const subPhase = phase.subPhases?.[0] ?? null;
-  const attacks = subPhase ? [...phase.attacks, ...subPhase.attacks] : phase.attacks;
+  const variantIndex =
+    phase.variants === undefined
+      ? undefined
+      : options.variantIndex !== undefined && phase.variants[options.variantIndex]
+        ? options.variantIndex
+        : 0;
+  const variant = variantIndex === undefined ? undefined : phase.variants![variantIndex];
+  const phaseAttacks = variant === undefined ? phase.attacks : variant.attacks;
+  const attacks = subPhase ? [...phaseAttacks, ...subPhase.attacks] : phaseAttacks;
   const telegraphSeconds = subPhase?.telegraphSeconds ?? phase.telegraphSeconds;
   const invulnerableOnEnterSeconds =
-    subPhase?.invulnerableOnEnterSeconds ?? phase.invulnerableOnEnterSeconds;
+    subPhase?.invulnerableOnEnterSeconds ??
+    variant?.invulnerableOnEnterSeconds ??
+    phase.invulnerableOnEnterSeconds;
   const spawnPositionTiles = { ...(positionTiles ?? archetype.spawnTiles) };
   const attackClocks = createAttackClocks(
     attacks,
@@ -105,6 +129,15 @@ export function createEnemy(
     subPhaseEnteredAtSeconds: spawnedAtSeconds,
     spawnedByEnemyId: options.spawnedByEnemyId ?? null,
     despawnOnExit: options.despawnOnExit ?? false,
+    phaseSpawnSpawned: {},
+    phaseSpawnFired: [],
+    ...(variantIndex === undefined ? {} : { variantIndex }),
+    ...(phase.healPerLivingMinion === undefined
+      ? {}
+      : {
+          phaseHealNextSeconds:
+            spawnedAtSeconds + phase.healPerLivingMinion.firstAfterSeconds,
+        }),
     ...(ownerDistanceTiles === undefined ? {} : { ownerDistanceAtSpawnTiles: ownerDistanceTiles }),
     ...(instanceDelay === undefined ? {} : { instanceInitialAttackDelaySeconds: instanceDelay }),
     ...(instanceOrbitPhase === undefined ? {} : { instanceOrbitPhaseDegrees: instanceOrbitPhase }),

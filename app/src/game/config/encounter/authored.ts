@@ -91,6 +91,11 @@ function phaseSpawnFromAuthored(spawn: AuthoredPhaseSpawn): PhaseSpawnSpec {
     despawnOnExit: spawn.despawnOnExit,
     startPhaseIndex: spawn.startPhaseIndex,
     placement: spawn.placement,
+    ...(spawn.firstSpawnSeconds === undefined
+      ? {}
+      : { firstSpawnSeconds: spawn.firstSpawnSeconds }),
+    ...(spawn.everySeconds === undefined ? {} : { everySeconds: spawn.everySeconds }),
+    ...(spawn.maxConcurrent === undefined ? {} : { maxConcurrent: spawn.maxConcurrent }),
   });
 }
 
@@ -109,12 +114,44 @@ function subPhaseSpecFromAuthored(subPhase: AuthoredSubPhase): SubPhaseSpec {
 }
 
 function phaseSpecFromAuthored(phase: AuthoredPhase): PhaseSpec {
+  const exitWhenSpawnsDestroyed =
+    phase.exitWhenSpawnsDestroyed === undefined
+      ? undefined
+      : phase.exitWhenSpawnsDestroyed === true
+        ? true
+        : Object.freeze({
+            count: phase.exitWhenSpawnsDestroyed.count,
+            delaySeconds: phase.exitWhenSpawnsDestroyed.delaySeconds,
+          });
+  const variants = phase.variants?.map((variant) =>
+    Object.freeze({
+      id: variant.id,
+      weight: variant.weight,
+      invulnerableOnEnterSeconds: variant.invulnerableOnEnterSeconds,
+      attacks: Object.freeze(variant.attacks.map(attackSpecFromAuthored)),
+      spawns: variant.spawns
+        ? Object.freeze(variant.spawns.map(phaseSpawnFromAuthored))
+        : null,
+    }),
+  );
+  const healPerLivingMinion =
+    phase.healPerLivingMinion === undefined
+      ? undefined
+      : Object.freeze({
+          archetypeIds: phase.healPerLivingMinion.archetypeIds,
+          amountHp: phase.healPerLivingMinion.amountHp,
+          firstAfterSeconds: phase.healPerLivingMinion.firstAfterSeconds,
+          everySeconds: phase.healPerLivingMinion.everySeconds,
+        });
   return Object.freeze({
     id: phase.id,
     enterAtHpFraction: phase.enterAtHpFraction,
     exitAfterSeconds: phase.exitAfterSeconds,
     ...(phase.exitAfterClockSeconds === undefined ? {} : { exitAfterClockSeconds: phase.exitAfterClockSeconds }),
-    ...(phase.exitWhenSpawnsDestroyed === undefined ? {} : { exitWhenSpawnsDestroyed: phase.exitWhenSpawnsDestroyed }),
+    ...(exitWhenSpawnsDestroyed === undefined ? {} : { exitWhenSpawnsDestroyed }),
+    ...(variants === undefined ? {} : { variants: Object.freeze(variants) }),
+    ...(phase.retireOnEnter === true ? { retireOnEnter: true as const } : {}),
+    ...(healPerLivingMinion === undefined ? {} : { healPerLivingMinion }),
     telegraphSeconds: phase.telegraphSeconds,
     invulnerableOnEnterSeconds: phase.invulnerableOnEnterSeconds,
     telegraphColor: phase.telegraphColor,
@@ -180,6 +217,14 @@ export function archetypeFromAuthored(authored: AuthoredArchetype): EnemyArchety
     ...(authored.despawnAfterSeconds === undefined
       ? {}
       : { despawnAfterSeconds: authored.despawnAfterSeconds }),
+    ...(authored.selfHeal === undefined
+      ? {}
+      : {
+          selfHeal: Object.freeze({
+            amountHp: authored.selfHeal.amountHp,
+            atHpFractions: Object.freeze([...authored.selfHeal.atHpFractions]),
+          }),
+        }),
     ...(authored.drawAs === undefined ? {} : { drawAs: authored.drawAs }),
     phases: Object.freeze(authored.phases.map(phaseSpecFromAuthored)),
   });

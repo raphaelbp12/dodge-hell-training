@@ -12,11 +12,6 @@ const QUEEN = encounterConfigOf("killer-bee-queen");
 const attackOf = (phase: PhaseSpec, id: string): AttackSpec => phase.attacks.find((a) => a.id === id)!;
 const phaseOf = (config: EncounterConfig, id: string): PhaseSpec =>
   config.archetypes[config.primaryArchetypeId].phases.find((p) => p.id === id)!;
-const gaps = (bursts: readonly (readonly number[])[]) => {
-  const flat = bursts.flat();
-  return flat.slice(1).map((offset, i) => offset - flat[i]);
-};
-
 // The Crystal Worm is the one shipped configuration with a single archetype of its own, so hand-built fixtures start from it.
 const cadenced = (cadence: object, extra: object = {}): EncounterConfig => {
   const base = encounterConfigOf("crystal-worm");
@@ -86,6 +81,42 @@ test("health scales only archetypes that have it, rounded, and leaves phase thre
     if (archetype.health === undefined) expect(result.archetypes[id].health).toBeUndefined();
 });
 
+test("health scales self-heal and heal-per-living-minion amounts for easy, normal and hard", () => {
+  const expectedByDifficulty = { easy: [5625, 450], normal: [7500, 600], hard: [9375, 750] } as const;
+  for (const [difficulty, [beehemothHeal, queenHeal]] of Object.entries(expectedByDifficulty) as [
+    keyof typeof expectedByDifficulty,
+    readonly [number, number],
+  ][]) {
+    const result = applyDifficulty(QUEEN, "killer-bee-queen", difficulty);
+    const queen = result.archetypes["killer-bee-queen"]!;
+    expect(queen.phases[6]!.healPerLivingMinion).toEqual({
+      archetypeIds: ["adolescent-yellow-beehemoth", "adolescent-red-beehemoth", "adolescent-blue-beehemoth"],
+      amountHp: queenHeal,
+      firstAfterSeconds: 1,
+      everySeconds: 10,
+    });
+    for (const colour of ["yellow", "red", "blue"] as const) {
+      const beehemoth = result.archetypes[`adolescent-${colour}-beehemoth`]!;
+      expect(beehemoth.selfHeal).toEqual({
+        amountHp: beehemothHeal,
+        atHpFractions: [0.75, 0.5, 0.25],
+      });
+    }
+  }
+});
+
+test("health scaling leaves variants unchanged and rejects a heal amount that rounds to zero", () => {
+  const result = applyDifficultyMultipliers(QUEEN, only("healthMultiplier", 1.25));
+  const baselineQueen = QUEEN.archetypes["killer-bee-queen"]!;
+  expect(result.archetypes["killer-bee-queen"]!.phases[1]!.variants).toEqual(
+    baselineQueen.phases[1]!.variants,
+  );
+  expect(result.archetypes["killer-bee-queen"]!.phases[7]).toEqual(baselineQueen.phases[7]);
+  expect(() => applyDifficultyMultipliers(QUEEN, only("healthMultiplier", 0.0001))).toThrow(
+    /health/i,
+  );
+});
+
 test("fire rate divides the fixed cooldowns and nothing else on the cadence", () => {
   const cadence = { shotsPerBurst: 2, shotIntervalSeconds: 0.2, cooldownChoicesSeconds: [1, 2], initialDelaySeconds: 0.5 };
   expect(firstAttack(applyDifficultyMultipliers(cadenced(cadence), only("fireRateMultiplier", 2))).cadence).toEqual({
@@ -129,17 +160,20 @@ test("a shipped configuration whose baseline fails validation only on its own kn
   expect(() => applyDifficultyMultipliers(loom, { fireRateMultiplier: 1.25, damageMultiplier: 1.25, healthMultiplier: 1.25 })).not.toThrow();
 });
 
-// Step 156.4: marked attacks.
-const POND = "phase-3-pond-barrage";
-const BARRAGE = "blue-ball-spiral-cw";
+// Step 156.4: marked and cadenced attacks. Plan V61: the Queen's phase 6 has
+// five finite early cadences and the periodic marked late ring.
+const NESTS = "phase-6-nests";
+const BARRAGE = "machine-gun";
 
-test("marks are unchanged at 1 and scale their gaps about the earliest offset", () => {
-  const baseline = phaseOf(QUEEN, POND);
-  const anchor = Math.min(...baseline.attacks.flatMap((a) => a.marks?.bursts.flat() ?? []));
-  expect(anchor).toBe(1.467);
-  const scaled = phaseOf(applyDifficultyMultipliers(QUEEN, only("fireRateMultiplier", 1.25)), POND);
-  const slower = phaseOf(applyDifficultyMultipliers(QUEEN, only("fireRateMultiplier", 0.75)), POND);
-  for (const attack of baseline.attacks) {
+test("the marked late ring scales its period about its unchanged anchor, and the early cadences scale their cooldowns", () => {
+  const baseline = phaseOf(QUEEN, NESTS);
+  const marked = baseline.attacks.filter((attack) => attack.marks !== undefined);
+  expect(marked.map((attack) => attack.id)).toEqual([BARRAGE]);
+  const anchor = Math.min(...marked.flatMap((attack) => attack.marks!.bursts.flat()));
+  expect(anchor).toBe(5.8);
+  const scaled = phaseOf(applyDifficultyMultipliers(QUEEN, only("fireRateMultiplier", 1.25)), NESTS);
+  const slower = phaseOf(applyDifficultyMultipliers(QUEEN, only("fireRateMultiplier", 0.75)), NESTS);
+  for (const attack of marked) {
     const flat = attack.marks!.bursts.flat();
     const fast = attackOf(scaled, attack.id).marks!.bursts.flat();
     const slow = attackOf(slower, attack.id).marks!.bursts.flat();
@@ -148,22 +182,47 @@ test("marks are unchanged at 1 and scale their gaps about the earliest offset", 
       expect(fast[i]).toBeCloseTo(anchor + (offset - anchor) / 1.25, 9);
       expect(slow[i]).toBeCloseTo(anchor + (offset - anchor) / 0.75, 9);
     });
+    expect(attackOf(scaled, attack.id).marks!.periodSeconds).toBeCloseTo(0.2 / 1.25, 9);
+    expect(attackOf(slower, attack.id).marks!.periodSeconds).toBeCloseTo(0.2 / 0.75, 9);
   }
-  const bursts = attackOf(baseline, BARRAGE).marks!.bursts;
-  const fastBursts = attackOf(scaled, BARRAGE).marks!.bursts;
-  expect(fastBursts.map((b) => b.length)).toEqual(bursts.map((b) => b.length));
-  gaps(bursts).forEach((gap, i) => expect(gaps(fastBursts)[i]).toBeCloseTo(gap / 1.25, 9));
-  expect(attackOf(scaled, "white-bomb-compass-ring").marks!.bursts[0][0]).toBe(1.467);
-  for (const offsets of [attackOf(scaled, BARRAGE).marks!.bursts.flat(), attackOf(slower, BARRAGE).marks!.bursts.flat()]) {
-    expect(offsets.every((o, i) => o >= 0 && (i === 0 || o >= offsets[i - 1]))).toBe(true);
+  for (const attack of baseline.attacks.filter((entry) => entry.marks === undefined)) {
+    const fast = attackOf(scaled, attack.id);
+    const slow = attackOf(slower, attack.id);
+    expect(fast.marks).toBeUndefined();
+    expect(fast.cadence).toMatchObject({
+      shotsPerBurst: 2,
+      shotIntervalSeconds: 0.2,
+      initialDelaySeconds: attack.cadence!.initialDelaySeconds,
+      cooldownAfterLastShotSeconds: 100 / 1.25,
+    });
+    expect(slow.cadence).toMatchObject({
+      shotsPerBurst: 2,
+      shotIntervalSeconds: 0.2,
+      initialDelaySeconds: attack.cadence!.initialDelaySeconds,
+      cooldownAfterLastShotSeconds: 100 / 0.75,
+    });
   }
+  expect(attackOf(scaled, "machine-gun-1-shot").cadence).toMatchObject({ initialDelaySeconds: 3.8 });
 });
 
 test("the derived period of a scaled segment is below the baseline's", async () => {
   const { derivedMarkPeriod } = await import("../simulation/marks");
-  const base = derivedMarkPeriod(phaseOf(QUEEN, POND).attacks)!;
-  expect(derivedMarkPeriod(phaseOf(applyDifficultyMultipliers(QUEEN, only("fireRateMultiplier", 1.25)), POND).attacks)!).toBeLessThan(base);
-  expect(derivedMarkPeriod(phaseOf(applyDifficultyMultipliers(QUEEN, only("fireRateMultiplier", 0.75)), POND).attacks)!).toBeGreaterThan(base);
+  const base = encounterConfigOf("crystal-worm");
+  const primary = base.archetypes[base.primaryArchetypeId];
+  const [first, ...rest] = primary.phases;
+  const marked = { ...first.attacks[0], cadence: undefined, marks: { bursts: [[1], [2], [4]] } } as unknown as AttackSpec;
+  const config: EncounterConfig = {
+    ...base,
+    archetypes: {
+      ...base.archetypes,
+      [base.primaryArchetypeId]: { ...primary, phases: [{ ...first, attacks: [marked], subPhases: null }, ...rest] },
+    },
+  };
+  const periodOf = (cfg: EncounterConfig) =>
+    derivedMarkPeriod(cfg.archetypes[base.primaryArchetypeId].phases[0].attacks)!;
+  const baseline = periodOf(config);
+  expect(periodOf(applyDifficultyMultipliers(config, only("fireRateMultiplier", 1.25)))).toBeLessThan(baseline);
+  expect(periodOf(applyDifficultyMultipliers(config, only("fireRateMultiplier", 0.75)))).toBeGreaterThan(baseline);
 });
 
 test("an authored period and stop scale: the period by the multiplier, the stop like an offset", () => {
@@ -181,17 +240,40 @@ test("an authored period and stop scale: the period by the multiplier, the stop 
 });
 
 test("a sub-phase scales against its own anchor, not its phase's", () => {
-  const phase = QUEEN.archetypes[QUEEN.primaryArchetypeId].phases.find((p) => p.subPhases?.some((s) => s.attacks.some((a) => a.marks)))!;
-  const scaled = applyDifficultyMultipliers(QUEEN, only("fireRateMultiplier", 2)).archetypes[QUEEN.primaryArchetypeId].phases.find((p) => p.id === phase.id)!;
-  for (const [index, sub] of phase.subPhases!.entries()) {
-    const marked = sub.attacks.filter((a) => a.marks);
-    if (marked.length === 0) continue;
-    const anchor = Math.min(...marked.flatMap((a) => a.marks!.bursts.flat()));
-    for (const attack of marked)
-      expect(attackOf(scaled.subPhases![index] as unknown as PhaseSpec, attack.id).marks!.bursts.flat()[0]).toBeCloseTo(
-        anchor + (attack.marks!.bursts[0][0] - anchor) / 2,
-        9,
-      );
-    expect(scaled.subPhases![index].durationSeconds).toBe(sub.durationSeconds);
-  }
+  // Plan V61's Queen has no sub-phases, so build a two-sub-phase fixture from
+  // the single-archetype Crystal Worm: their marked bursts start at different
+  // offsets and each must scale about its own first burst.
+  const base = encounterConfigOf("crystal-worm");
+  const primary = base.archetypes[base.primaryArchetypeId];
+  const first = primary.phases[0];
+  const marked = (id: string, bursts: number[][]) =>
+    ({ ...first.attacks[0], id, cadence: undefined, marks: { bursts } }) as unknown as AttackSpec;
+  const subPhase = (id: string, bursts: number[][], durationSeconds: number) => ({
+    id,
+    durationSeconds,
+    telegraphSeconds: 0,
+    invulnerableOnEnterSeconds: 0,
+    movement: null,
+    attacks: [marked(id, bursts)],
+    spawns: null,
+  });
+  const phase = {
+    ...first,
+    subPhases: [
+      subPhase("sub-a", [[1], [2], [4]], 5),
+      subPhase("sub-b", [[2], [3], [5]], 7),
+    ],
+  };
+  const config: EncounterConfig = {
+    ...base,
+    archetypes: {
+      ...base.archetypes,
+      [base.primaryArchetypeId]: { ...primary, phases: [phase, ...primary.phases.slice(1)] },
+    },
+  };
+  const scaled = applyDifficultyMultipliers(config, only("fireRateMultiplier", 2)).archetypes[base.primaryArchetypeId].phases[0];
+  expect(scaled.subPhases).toHaveLength(2);
+  expect(attackOf(scaled.subPhases![0] as unknown as PhaseSpec, "sub-a").marks!.bursts.flat()).toEqual([1, 1.5, 2.5]);
+  expect(attackOf(scaled.subPhases![1] as unknown as PhaseSpec, "sub-b").marks!.bursts.flat()).toEqual([2, 2.5, 3.5]);
+  expect(scaled.subPhases!.map((sub) => sub.durationSeconds)).toEqual([5, 7]);
 });

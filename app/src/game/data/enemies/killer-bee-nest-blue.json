@@ -1,5 +1,5 @@
 {
-  "comment": "docs/killer-bee-queen-source.md Minion Source Extracts - Killer Bee Nest (Queen), blue row. Same K06/K18 notes as killer-bee-nest-red.",
+  "comment": "Plan V61 EH Queen Blue Hive (source object EH Queen Blue Hive): 400000 HP, 5.2 s invulnerability, six 2.4 s shooting cadences cycling the six 300-degree 6-shot fans from 3.0 s every 0.4 s, breeding one Small Worker Bee at the hive every 2.0 s from entry with cap 1, and falling/retiring at 90% HP. Source: exalt_the_nest_objects.xml / TheNest.cs / BehaviorDb.TheNest.cs.",
   "spawnTiles": {
     "x": -14.7,
     "y": 8.5
@@ -8,6 +8,12 @@
     "shape": "beveled-octagon",
     "widthTiles": 2,
     "heightTiles": 2
+  },
+  "health": {
+    "maxHealthHp": 400000,
+    "progression": {
+      "kind": "none"
+    }
   },
   "contactDamageHp": 0,
   "contactConditions": [],
@@ -18,9 +24,9 @@
     {
       "id": "alive",
       "enterAtHpFraction": 1,
-      "exitAfterSeconds": 29,
-      "telegraphSeconds": 1,
-      "invulnerableOnEnterSeconds": 0,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 5.2,
       "telegraphColor": "cyan",
       "movement": {
         "kind": "stationary"
@@ -28,68 +34,159 @@
       "progression": null,
       "attacks": [
         {
-          "id": "hive-range-burst",
+          "id": "hive-shot-centre-390",
           "projectile": "nest-hive-range-shot-blue",
-          "tuningSource": "wiki-prose",
+          "tuningSource": "fan-game-extracted",
           "pattern": {
-            "kind": "ring",
-            "arms": 8,
+            "kind": "spread",
+            "shots": 6,
+            "arcDegrees": 300,
+            "aim": "fixed",
             "emitterRadiusTiles": 0,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0
+            "fixedBearingDegrees": 390
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 2,
-            "initialDelaySeconds": 1
+            "cooldownAfterLastShotSeconds": 2.4,
+            "initialDelaySeconds": 3
+          }
+        },
+        {
+          "id": "hive-shot-centre-380",
+          "projectile": "nest-hive-range-shot-blue",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "spread",
+            "shots": 6,
+            "arcDegrees": 300,
+            "aim": "fixed",
+            "emitterRadiusTiles": 0,
+            "fixedBearingDegrees": 380
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 2.4,
+            "initialDelaySeconds": 3.4
+          }
+        },
+        {
+          "id": "hive-shot-centre-370",
+          "projectile": "nest-hive-range-shot-blue",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "spread",
+            "shots": 6,
+            "arcDegrees": 300,
+            "aim": "fixed",
+            "emitterRadiusTiles": 0,
+            "fixedBearingDegrees": 370
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 2.4,
+            "initialDelaySeconds": 3.8
+          }
+        },
+        {
+          "id": "hive-shot-centre-360",
+          "projectile": "nest-hive-range-shot-blue",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "spread",
+            "shots": 6,
+            "arcDegrees": 300,
+            "aim": "fixed",
+            "emitterRadiusTiles": 0,
+            "fixedBearingDegrees": 360
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 2.4,
+            "initialDelaySeconds": 4.2
+          }
+        },
+        {
+          "id": "hive-shot-centre-350",
+          "projectile": "nest-hive-range-shot-blue",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "spread",
+            "shots": 6,
+            "arcDegrees": 300,
+            "aim": "fixed",
+            "emitterRadiusTiles": 0,
+            "fixedBearingDegrees": 350
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 2.4,
+            "initialDelaySeconds": 4.6
+          }
+        },
+        {
+          "id": "hive-shot-centre-340",
+          "projectile": "nest-hive-range-shot-blue",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "spread",
+            "shots": 6,
+            "arcDegrees": 300,
+            "aim": "fixed",
+            "emitterRadiusTiles": 0,
+            "fixedBearingDegrees": 340
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 2.4,
+            "initialDelaySeconds": 5
           }
         }
       ],
+      "subPhases": null,
       "spawns": [
         {
           "archetype": "small-worker-bee",
-          "count": 2,
+          "count": 1,
           "despawnOnExit": false,
           "startPhaseIndex": 0,
           "placement": {
-            "kind": "ring-around-owner",
-            "radiusTiles": 3
-          }
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          "firstSpawnSeconds": 0,
+          "everySeconds": 2,
+          "maxConcurrent": 1
         }
       ]
     },
     {
-      "id": "corpse",
-      "enterAtHpFraction": 1,
+      "id": "fallen",
+      "enterAtHpFraction": 0.9,
       "exitAfterSeconds": null,
-      "telegraphSeconds": 0.5,
+      "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "cyan",
       "movement": {
         "kind": "stationary"
       },
       "progression": null,
-      "attacks": [
-        {
-          "id": "blue-ball-burst",
-          "projectile": "nest-blue-ball",
-          "tuningSource": "wiki-prose",
-          "pattern": {
-            "kind": "ring",
-            "arms": 8,
-            "emitterRadiusTiles": 0,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 1.5,
-            "initialDelaySeconds": 0
-          }
-        }
-      ]
+      "retireOnEnter": true,
+      "attacks": [],
+      "subPhases": null,
+      "spawns": null
     }
   ]
 }

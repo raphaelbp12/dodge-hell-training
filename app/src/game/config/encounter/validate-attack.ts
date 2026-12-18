@@ -90,8 +90,6 @@ function validateArmPatternSpec(armPattern: ArmPattern): void {
     case "spread":
       assertPositive(armPattern.shots, "armPattern shots");
       assertNonnegative(armPattern.arcDegrees, "armPattern arcDegrees");
-      if (armPattern.arcDegrees >= 360)
-        throw new RangeError("An arm spread's arcDegrees must be below 360 degrees");
       return;
     case "scatter":
       assertPositive(armPattern.shots, "armPattern shots");
@@ -389,8 +387,6 @@ function validatePatternShape(pattern: AttackPattern): void {
   } else if (pattern.kind === "spread") {
     assertNonnegative(pattern.emitterRadiusTiles, "emitterRadiusTiles");
     assertNonnegative(pattern.arcDegrees, "arcDegrees");
-    if (pattern.arcDegrees >= 360)
-      throw new RangeError("A spread's arcDegrees must be below 360 degrees");
     assertAimFinite(pattern);
   } else {
     assertNonnegative(pattern.emitterRadiusTiles, "emitterRadiusTiles");

@@ -7,6 +7,7 @@ import { constrainBodyToArena, pointOnRing } from "./geometry";
 import { createEnemy, liveMinionCount } from "./enemies";
 import { roundingToleranceSeconds } from "./float-tolerance";
 import { resolveEntrySpawns } from "./phases";
+export { updatePhaseSpawns } from "./phases";
 
 /**
  * Resolves where the encounter's opening spawn (and every later repeat of

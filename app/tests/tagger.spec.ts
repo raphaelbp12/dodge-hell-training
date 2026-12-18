@@ -84,13 +84,17 @@ test("the attack editor edits a track whose attack id repeats in another phase",
     new URL("../../docs/killer-bee-queen-study-TFclwuPtC94.json", import.meta.url),
   );
   const study = JSON.parse(readFileSync(studyPath, "utf8")) as {
-    tracks: { attack: { id: string; pattern: { arms?: number } } }[];
+    tracks: {
+      location: { phaseId: string };
+      attack: { id: string; pattern: { arms?: number } };
+    }[];
   };
   const rings = study.tracks.filter((track) => track.attack.id === "blue-bomb-ring");
-  // Phase 1 comes first; phase 2's ring (8 arms) must differ so the test can tell them apart.
+  // Phase 1 comes first; the phase 2 track is a different phase's ring.
   const phase1Arms = String(rings[0].attack.pattern.arms);
   expect(rings).toHaveLength(2);
-  expect(String(rings[1].attack.pattern.arms)).not.toBe(phase1Arms);
+  expect(rings[0].location.phaseId).toBe("phase-1-honey-pond");
+  expect(rings[1].location.phaseId).toBe("phase-2-color-chase");
   await page.goto("./?tagger=1");
   const dismiss = page.getByRole("button", { name: "Dismiss list" });
   if (await dismiss.isVisible()) await dismiss.click();
@@ -98,7 +102,7 @@ test("the attack editor edits a track whose attack id repeats in another phase",
   await page.getByRole("button", { name: /^Attacks/ }).click();
   await page
     .getByRole("list", { name: "Attack tracks" })
-    .getByRole("button", { name: /^1 .*blue-bomb-ring phase-1/ })
+    .getByRole("button", { name: /blue-bomb-ring phase-1-honey-pond/ })
     .click();
   const editor = page.getByRole("group", { name: "Editing blue-bomb-ring" });
   const arms = editor.getByLabel("Arms of blue-bomb-ring");

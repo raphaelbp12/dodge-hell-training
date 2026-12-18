@@ -224,7 +224,12 @@ export type AttackPattern =
  * limited: data decides it (DC-V51-11).
  */
 export type MovementSpec =
-  | Readonly<{ kind: "chase"; speedTilesPerSecond: number }>
+  | Readonly<{
+      kind: "chase";
+      speedTilesPerSecond: number;
+      /** Stops pursuing once the centre distance is at most this many tiles; absent means 0. */
+      stopWithinTiles?: number;
+    }>
   | Readonly<{ kind: "stationary" }>
   | Readonly<{
       kind: "move-to-point";
@@ -237,10 +242,12 @@ export type MovementSpec =
       degreesPerSecond: number;
       direction: "cw" | "ccw";
       approachSpeedTilesPerSecond: number;
-      /** The orbit holds its spawn position until this age; absent means it moves at once. */
+      /** The orbit holds its position until this age since its active phase/sub-phase entry; absent means it moves at once. */
       startAfterSeconds?: number;
       /** The bearing the orbit starts from; a per-instance placement phase replaces it. */
       initialPhaseDegrees?: number;
+      /** Orbit the enemy's owner instead of the arena centre; requires an owner. */
+      center?: "owner";
     }>
   | Readonly<{
       kind: "wander";
@@ -373,6 +380,38 @@ export type PhaseSpawnSpec = Readonly<{
   despawnOnExit: boolean;
   startPhaseIndex: number;
   placement: SpawnPlacement;
+  /** Delay from phase entry for the first scheduled spawn; absent means 0. */
+  firstSpawnSeconds?: number;
+  /** Repeats until phase exit when present; absent means a one-time (or immediate) spawn. */
+  everySeconds?: number;
+  /** Live owner + archetype cap for this spec; absent means only the global minion cap. */
+  maxConcurrent?: number;
+}>;
+
+/** One weighted phase variant chosen at phase entry with a single seeded draw. */
+export type PhaseVariantSpec = Readonly<{
+  id: string;
+  weight: number;
+  invulnerableOnEnterSeconds: number;
+  attacks: readonly AttackSpec[];
+  spawns: readonly PhaseSpawnSpec[] | null;
+}>;
+
+/** Foundry's `true` form exits when the last spawn dies; the object form waits for a loss count and delay. */
+export type ExitWhenSpawnsDestroyedSpec =
+  | true
+  | Readonly<{ count: number; delaySeconds: number }>;
+
+export type PhaseHealPerLivingMinionSpec = Readonly<{
+  archetypeIds: readonly string[];
+  amountHp: number;
+  firstAfterSeconds: number;
+  everySeconds: number;
+}>;
+
+export type SelfHealSpec = Readonly<{
+  amountHp: number;
+  atHpFractions: readonly number[];
 }>;
 
 export type PhaseSpec = Readonly<{
@@ -386,11 +425,17 @@ export type PhaseSpec = Readonly<{
    */
   exitAfterClockSeconds?: number;
   /**
-   * DC-V60-2: the phase also ends on the step the last enemy of its own `spawns` is destroyed, ignoring
-   * the minimum dwell time. Needs `exitAfterSeconds` as its fallback, health on every spawned archetype,
-   * and a following phase.
+   * DC-V60-2: the phase also ends on the step the last enemy of its own `spawns` is destroyed (or, in
+   * the object form, after `count` are lost and `delaySeconds` pass), ignoring the minimum dwell time.
+   * Needs `exitAfterSeconds` as its fallback, health on every spawned archetype, and a following phase.
    */
-  exitWhenSpawnsDestroyed?: true;
+  exitWhenSpawnsDestroyed?: ExitWhenSpawnsDestroyedSpec;
+  /** Weighted variants chosen once at entry; only on a non-first phase without sub-phases. */
+  variants?: readonly PhaseVariantSpec[];
+  /** Removes the enemy after entry spawns resolve, e.g. a hive falling at 90% health. */
+  retireOnEnter?: true;
+  /** Heals the owner per live owner-spawned minion of these archetypes on a phase-relative schedule. */
+  healPerLivingMinion?: PhaseHealPerLivingMinionSpec;
   telegraphSeconds: number;
   invulnerableOnEnterSeconds: number;
   telegraphColor: TelegraphColorName;
@@ -437,6 +482,8 @@ export type EnemyArchetype = Readonly<{
   spawnWaves?: readonly SpawnWaveSpec[];
   /** Removes the enemy once its spawn age reaches this many seconds. */
   despawnAfterSeconds?: number;
+  /** One heal per fixed step per threshold crossed, once each, clamped at max HP. */
+  selfHeal?: SelfHealSpec;
   /** Presentation only; absent draws the body as an enemy. */
   drawAs?: "ground-hazard" | "hidden";
 }>;

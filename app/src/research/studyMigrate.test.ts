@@ -172,8 +172,16 @@ describe("studyV5FromLegacy", () => {
   });
 
   test("a tagged phase with sub-phases gets a boundary on its first sub-phase and a notice", () => {
-    const phase = archetypeOf(config, QUEEN).phases[1];
-    const { study, notices } = convert(legacy({ tags: [{ timeSeconds: 3, phaseIndex: 1, ...fields }] }));
+    const foundryConfig = encounterConfigOf("foundry");
+    const foundryId = "foundry-crucible";
+    const phase = archetypeOf(foundryConfig, foundryId).phases[1];
+    const { study, notices } = studyV5FromLegacy({
+      legacy: legacy({ encounterId: "foundry", archetypeId: foundryId, tags: [{ timeSeconds: 3, phaseIndex: 1, ...fields }] }),
+      config: foundryConfig,
+      archetypeId: foundryId,
+      rawFile: AUTHORED_MONSTER_FILES[foundryId],
+      recordedAt,
+    });
     expect(study.boundaries).toEqual([{ timeSeconds: 3, segmentId: `${phase.id}/${phase.subPhases![0].id}` }]);
     expect(notices[0]).toBe(`Phase ${phase.id} was given a boundary at its first tag; check it.`);
   });

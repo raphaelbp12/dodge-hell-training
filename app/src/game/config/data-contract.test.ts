@@ -88,6 +88,59 @@ const CLAIMS: readonly Claim[] = [
     },
   },
   {
+    // The enemy sprite sheet is parsed by phaser/enemy-sprites.ts; this claim
+    // checks the data contract without importing Phaser.
+    pattern: /^\.\.\/data\/enemy-sprites\.json$/,
+    validate: (value) => {
+      const doc = value as {
+        pixelsPerTile?: unknown;
+        sprites?: Record<
+          string,
+          {
+            sheet?: unknown;
+            sheetIndex?: unknown;
+            palette?: Record<string, unknown>;
+            frames?: Record<string, { widthPixels?: unknown; heightPixels?: unknown; rows?: unknown }>;
+          }
+        >;
+      };
+      if (typeof doc.pixelsPerTile !== "number" || !(doc.pixelsPerTile > 0))
+        throw new RangeError("enemy-sprites.pixelsPerTile must be positive");
+      if (typeof doc.sprites !== "object" || doc.sprites === null)
+        throw new RangeError("enemy-sprites.sprites must be an object");
+      const roles = new Set(["stand", "walk1", "walk2", "attack1", "attack2"]);
+      for (const [id, sprite] of Object.entries(doc.sprites)) {
+        if (typeof sprite.sheet !== "string")
+          throw new RangeError(`enemy-sprites.${id}.sheet must be a string`);
+        if (!Number.isInteger(sprite.sheetIndex) || (sprite.sheetIndex as number) < 0)
+          throw new RangeError(`enemy-sprites.${id}.sheetIndex must be nonnegative`);
+        if (typeof sprite.palette !== "object" || sprite.palette === null)
+          throw new RangeError(`enemy-sprites.${id}.palette must be an object`);
+        for (const colour of Object.values(sprite.palette))
+          if (typeof colour !== "string" || !/^#[0-9a-fA-F]{6}$/.test(colour))
+            throw new RangeError(`enemy-sprites.${id}.palette colour must be #rrggbb`);
+        if (typeof sprite.frames !== "object" || sprite.frames === null)
+          throw new RangeError(`enemy-sprites.${id}.frames must be an object`);
+        for (const [role, frame] of Object.entries(sprite.frames)) {
+          if (!roles.has(role))
+            throw new RangeError(`enemy-sprites.${id} has unknown frame role ${role}`);
+          if (!Number.isInteger(frame.widthPixels) || !Number.isInteger(frame.heightPixels))
+            throw new RangeError(`enemy-sprites.${id}.${role} dimensions must be integers`);
+          if (!Array.isArray(frame.rows) || frame.rows.length !== frame.heightPixels)
+            throw new RangeError(`enemy-sprites.${id}.${role}.rows must have one row per height pixel`);
+          for (const row of frame.rows) {
+            if (typeof row !== "string" || row.length !== frame.widthPixels)
+              throw new RangeError(`enemy-sprites.${id}.${role}.rows must match widthPixels`);
+            for (const character of row) {
+              if (character !== "." && !(character in sprite.palette!))
+                throw new RangeError(`enemy-sprites.${id}.${role} uses undeclared palette letter ${character}`);
+            }
+          }
+        }
+      }
+    },
+  },
+  {
     pattern: /^\.\.\/data\/enemies\/([a-z0-9-]+)\.json$/,
     // Spawned archetypes resolve against the whole set, so every monster is
     // validated together and this file must appear in the result.

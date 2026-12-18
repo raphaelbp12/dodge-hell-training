@@ -1,5 +1,5 @@
 {
-  "comment": "docs/killer-bee-queen-source.md Minion Source Extracts - Adolescent Yellow Beehemoth. 20,000 HP/40 DEF has no drain. Movement is a static approximation of 'circle along the edges of the room' (step's own instruction): orbit at a large radius, near the arena wall. Same spawn/re-spawn simplification as the red Beehemoth (K18).",
+  "comment": "Plan V61 EH QLB Yellow (Adolescent Yellow Beehemoth): 20000 HP, 3.4 s hatching invulnerability/telegraph, orbit targeted at the King owner at radius 4.0 tiles 3.4 tiles/s (48.716 deg/s cw) starting after 3.4 s. Slot-0 2-shot 15-degree aimed fan every 2.2 s from 0.2 s and slot-1 3-shot 10-degree aimed fan every 2.0 s from 1.0 s after hatching; self-heals 7500 HP once at 75%, 50% and 25% HP. Source: BehaviorDb.TheNest.cs / TheNest.cs / exalt_the_nest_objects.xml.",
   "spawnTiles": {
     "x": 0,
     "y": -16.2
@@ -15,6 +15,14 @@
       "kind": "none"
     }
   },
+  "selfHeal": {
+    "amountHp": 7500,
+    "atHpFractions": [
+      0.75,
+      0.5,
+      0.25
+    ]
+  },
   "contactDamageHp": 0,
   "contactConditions": [],
   "contactArmorPiercing": false,
@@ -22,85 +30,49 @@
   "blocksPlayer": false,
   "phases": [
     {
-      "id": "aimed",
+      "id": "fighting",
       "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
-      "telegraphSeconds": 0.5,
-      "invulnerableOnEnterSeconds": 0,
+      "telegraphSeconds": 3.4,
+      "invulnerableOnEnterSeconds": 3.4,
       "telegraphColor": "amber",
       "movement": {
-        "comment": "W27: 8 tiles, retuned from the previous 16 which was calibrated against the old 19.2-tile circle.",
         "kind": "orbit",
-        "radiusTiles": 8,
-        "degreesPerSecond": 5,
-        "direction": "ccw",
-        "approachSpeedTilesPerSecond": 3
+        "center": "owner",
+        "radiusTiles": 4,
+        "degreesPerSecond": 48.716,
+        "direction": "cw",
+        "approachSpeedTilesPerSecond": 3.4,
+        "startAfterSeconds": 3.4
       },
       "progression": null,
       "attacks": [
         {
-          "id": "aimed-stinger-pair",
+          "id": "slot0-fan",
           "projectile": "beehemoth-yellow-stinger-large",
-          "tuningSource": "wiki-prose",
+          "tuningSource": "fan-game-extracted",
           "pattern": {
             "kind": "spread",
             "shots": 2,
-            "arcDegrees": 10,
+            "arcDegrees": 15,
             "aim": "player",
             "emitterRadiusTiles": 0
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 1.5,
-            "initialDelaySeconds": 0.5
-          }
-        }
-      ]
-    },
-    {
-      "id": "final-phase",
-      "enterAtHpFraction": 0.0001,
-      "exitAfterSeconds": null,
-      "telegraphSeconds": 0.5,
-      "invulnerableOnEnterSeconds": 0,
-      "telegraphColor": "amber",
-      "movement": {
-        "comment": "W27: 8 tiles, retuned from the previous 16 which was calibrated against the old 19.2-tile circle.",
-        "kind": "orbit",
-        "radiusTiles": 8,
-        "degreesPerSecond": 5,
-        "direction": "ccw",
-        "approachSpeedTilesPerSecond": 3
-      },
-      "progression": null,
-      "attacks": [
-        {
-          "id": "radial-stinger-burst",
-          "projectile": "beehemoth-yellow-stinger-large",
-          "tuningSource": "wiki-prose",
-          "pattern": {
-            "kind": "ring",
-            "arms": 6,
-            "emitterRadiusTiles": 0,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 2,
-            "initialDelaySeconds": 0
+            "cooldownAfterLastShotSeconds": 2.2,
+            "initialDelaySeconds": 0.2
           }
         },
         {
-          "id": "glaive-spread",
+          "id": "slot1-fan",
           "projectile": "beehemoth-yellow-glaive",
-          "tuningSource": "wiki-prose",
+          "tuningSource": "fan-game-extracted",
           "pattern": {
             "kind": "spread",
             "shots": 3,
-            "arcDegrees": 40,
+            "arcDegrees": 20,
             "aim": "player",
             "emitterRadiusTiles": 0
           },
@@ -111,7 +83,9 @@
             "initialDelaySeconds": 1
           }
         }
-      ]
+      ],
+      "subPhases": null,
+      "spawns": null
     }
   ]
 }

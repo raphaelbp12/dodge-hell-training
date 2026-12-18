@@ -53,16 +53,15 @@ test("the projectile catalog contains the shipped crystal worm shard", () => {
   ).toBe("crystal-worm-child-shard");
 });
 
-test("the appearance catalog covers 58 families with 35 templates at 9.0 pixels per tile", () => {
+test("the appearance catalog covers 64 families with 43 templates at 9.0 pixels per tile", () => {
   expect(AUTHORED_APPEARANCES.pixelsPerTile).toBe(9.0);
-  expect(Object.keys(AUTHORED_APPEARANCES.appearances)).toHaveLength(58);
-  expect(Object.keys(AUTHORED_APPEARANCES.templates)).toHaveLength(35);
+  expect(Object.keys(AUTHORED_APPEARANCES.appearances)).toHaveLength(64);
+  expect(Object.keys(AUTHORED_APPEARANCES.templates)).toHaveLength(43);
 });
 
-test("sourceUpscale defaults to 1 when absent and is set on the three hive appearances", () => {
+test("sourceUpscale defaults to 1 on every appearance, including the original-sprite hives", () => {
   for (const id of Object.keys(AUTHORED_APPEARANCES.appearances)) {
-    const expected = id.startsWith("hive-") ? 4 : 1;
-    expect(AUTHORED_APPEARANCES.appearances[id]!.sourceUpscale).toBe(expected);
+    expect(AUTHORED_APPEARANCES.appearances[id]!.sourceUpscale).toBe(1);
   }
 });
 
@@ -70,7 +69,7 @@ test("every Killer Bee Queen projectile names an appearance, and the Crystal Wor
   const queenIds = Object.keys(AUTHORED_PROJECTILES).filter(
     (id) => id !== "crystal-worm-child-shard" && !id.startsWith("loom-") && !id.startsWith("miasma-") && !id.startsWith("patience-") && !id.startsWith("celestial-") && !id.startsWith("orrery-") && !id.startsWith("umi-") && !id.startsWith("leucoryx-") && !id.startsWith("foundry-"),
   );
-  expect(queenIds).toHaveLength(45);
+  expect(queenIds).toHaveLength(47);
   for (const id of queenIds) {
     expect(AUTHORED_PROJECTILES[id]!.appearance).toBeDefined();
     expect(AUTHORED_PROJECTILES[id]!.body).toBeUndefined();
@@ -85,21 +84,21 @@ test("every Killer Bee Queen projectile names an appearance, and the Crystal Wor
 
 const EXPECTED_APPEARANCE_BY_PROJECTILE: Readonly<Record<string, string>> = {
   "red-stinger-small": "red-stinger-small",
-  "red-killer-bee-stinger": "red-stinger-small",
+  "red-killer-bee-stinger": "minion-red-stinger-small",
   "red-stinger-large-v1": "red-stinger-large",
   "red-stinger-large-v2": "red-stinger-large",
   "red-stinger-large-v3": "red-stinger-large",
-  "beehemoth-red-stinger-large": "red-stinger-large",
+  "beehemoth-red-stinger-large": "minion-red-stinger-large",
   "yellow-stinger-small-v1": "yellow-stinger-small",
   "yellow-stinger-small-v2": "yellow-stinger-small",
-  "yellow-killer-bee-stinger": "yellow-stinger-small",
+  "yellow-killer-bee-stinger": "minion-yellow-stinger-small",
   "yellow-stinger-large": "yellow-stinger-large",
-  "beehemoth-yellow-stinger-large": "yellow-stinger-large",
+  "beehemoth-yellow-stinger-large": "minion-yellow-stinger-large",
   "blue-stinger-small-v1": "blue-stinger-small",
   "blue-stinger-small-v2": "blue-stinger-small",
-  "blue-killer-bee-stinger": "blue-stinger-small",
+  "blue-killer-bee-stinger": "minion-blue-stinger-small",
   "blue-stinger-large": "blue-stinger-large",
-  "beehemoth-blue-stinger-large": "blue-stinger-large",
+  "beehemoth-blue-stinger-large": "minion-blue-stinger-large",
   "red-ball": "red-ball",
   "beehemoth-red-ball": "red-ball",
   "nest-red-ball": "red-ball",
@@ -128,6 +127,8 @@ const EXPECTED_APPEARANCE_BY_PROJECTILE: Readonly<Record<string, string>> = {
   "white-bomb-v1": "white-bomb",
   "white-bomb-v2": "white-bomb",
   "white-bomb-v3": "white-bomb",
+  "white-bomb-targeted-v61": "white-bomb",
+  "red-bomb-unstable-v61": "red-bomb",
   "blue-bomb": "blue-bomb",
 };
 
@@ -407,7 +408,19 @@ test.each([
   ],
   [
     "sub-phase attacks that are not an array",
-    archetypesWith((f) => (f["killer-bee-queen"].phases[0].subPhases[0].attacks = {})),
+    archetypesWith((f) => {
+      f["killer-bee-queen"].phases[0].subPhases = [
+        {
+          id: "sub",
+          durationSeconds: 1,
+          telegraphSeconds: 0,
+          invulnerableOnEnterSeconds: 0,
+          movement: null,
+          attacks: {},
+          spawns: null,
+        },
+      ];
+    }),
     rejection(`${QUEEN}.phases[0].subPhases[0].attacks`, "must be an array of attacks"),
   ],
   [

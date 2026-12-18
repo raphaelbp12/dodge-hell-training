@@ -82,10 +82,11 @@ const bearingDegrees = (enemy: EnemyState) =>
   (Math.atan2(enemy.positionTiles.y - CENTRE.y, enemy.positionTiles.x - CENTRE.x) * 180) / Math.PI;
 const wrap = (degrees: number) => ((degrees % 360) + 540) % 360 - 180;
 
-test("an orbit holds its spawn position through step 90 and moves on step 91", () => {
+test("an orbit holds its position through step 90 and moves on step 91", () => {
   const state = start(configWith(orbit({ startAfterSeconds: 91 / 60, initialPhaseDegrees: 270 }), [undefined]));
   const spawn = { ...minionsOf(state)[0].positionTiles };
-  // Steps are counted from spawn age 0, so steps 0-90 are the first 91 ticks.
+  // Steps are counted from the active movement scope's entry at age 0, so
+  // steps 0-90 are the first 91 ticks.
   run(state, 91);
   expect(minionsOf(state)[0].positionTiles).toEqual(spawn);
   run(state, 1);
@@ -96,10 +97,11 @@ test("an orbit holds its spawn position through step 90 and moves on step 91", (
   expect(Math.hypot(moved.positionTiles.x - CENTRE.x, moved.positionTiles.y - CENTRE.y)).toBeCloseTo(RADIUS, 9);
 });
 
-test("the start delay counts from the enemy's own spawn time, not from the start of the fight", () => {
+test("the start delay counts from the active phase/sub-phase entry time, not from spawn or the start of the fight", () => {
   const state = start(configWith(orbit({ startAfterSeconds: 0.5 }), [undefined]));
   const spawn = { ...minionsOf(state)[0].positionTiles };
-  minionsOf(state)[0].spawnedAtSeconds = 0.5;
+  minionsOf(state)[0].subPhaseEnteredAtSeconds = 0.5;
+  expect(minionsOf(state)[0].spawnedAtSeconds).toBe(0);
   run(state, 60);
   expect(minionsOf(state)[0].positionTiles).toEqual(spawn);
   run(state, 2);

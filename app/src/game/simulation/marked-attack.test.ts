@@ -322,8 +322,20 @@ test("the effective cycle is resolved once at segment entry and stored on each m
 
 // Plan V30 D-30-10: the Queen's first phase, drained for its whole length, still
 // fires near the boundary (the bug was every mark firing once, then silence).
-test("the Queen's phase 1 keeps firing to its 90% boundary, every cycle like the first", () => {
-  const queen = encounterConfigOf("killer-bee-queen");
+test("a marked attack on the Queen's health-gated first phase keeps firing to its 90% boundary, every cycle like the first", () => {
+  const shipped = encounterConfigOf("killer-bee-queen");
+  const shippedPhase = primaryArchetype(shipped).phases[0];
+  const marked = markedAttack("m", { bursts: [[0.5], [1.0]] });
+  const queen = {
+    ...shipped,
+    archetypes: {
+      ...shipped.archetypes,
+      [shipped.primaryArchetypeId]: {
+        ...primaryArchetype(shipped),
+        phases: [{ ...shippedPhase, attacks: [marked] }, ...primaryArchetype(shipped).phases.slice(1)],
+      },
+    },
+  };
   const phase = primaryArchetype(queen).phases[0];
   const period = derivedMarkPeriod(phase.attacks);
   expect(period).toBeDefined();

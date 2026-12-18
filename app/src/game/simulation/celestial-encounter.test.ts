@@ -452,7 +452,7 @@ const OTHER_ENCOUNTER_GOLDEN = {
   miasma: "dabcefb372a0abe222fcb13086c7693bee8d9296984fb202f7e67098633bf9fd",
   loom: "94d51281ec9e9f7c1db1c8b2aa1cf2c1b06705714ce340386633c8fed60f1db2",
   "crystal-worm": "9fb21266f486077ea4b5d98d29a51daf61ef1c3cc714779b4193d449f55ba52a",
-  "killer-bee-queen": "71c946353540c38c0e6009cb58be61ed43729fd5e3584b14d78e600d3211ca80",
+  "killer-bee-queen": "34f4e97a22fe48878166f3f925b99779457bbe3a9353cc9c2670e5fee8b68339",
 } as const;
 // The rules fingerprints at commit 44e3c30 (before Celestial). The Queen is left out: her fingerprint changes with
 // every rules version and is read from rules-fingerprint.json. Updated once since, for the shared player body's
@@ -474,8 +474,17 @@ test("no other encounter's random stream, opening or rules fingerprint changes",
     };
     const state = start(4, true, config);
     tick(state, 600);
-    // DC-V59-26 added `phaseEnteredAtClockTicks` to every enemy; the goldens predate it, so it is left out of the hash.
-    const enemies = state.enemies.map(({ phaseEnteredAtClockTicks: _clockTicks, ...rest }) => rest);
+    // DC-V59-26 added `phaseEnteredAtClockTicks` to every enemy; plan V61 added
+    // `phaseSpawnSpawned` and `phaseSpawnFired`. The goldens predate them, so
+    // these internal bookkeeping fields are left out of the hash.
+    const enemies = state.enemies.map(
+      ({
+        phaseEnteredAtClockTicks: _clockTicks,
+        phaseSpawnSpawned: _phaseSpawnSpawned,
+        phaseSpawnFired: _phaseSpawnFired,
+        ...rest
+      }) => rest,
+    );
     const hash = createHash("sha256")
       .update(JSON.stringify({ e: enemies, s: state.shards, r: state.randomSeed, t: state.ticksElapsed }))
       .digest("hex");

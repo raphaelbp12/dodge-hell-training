@@ -23,6 +23,8 @@ Rules for this register:
 
 **Update (plan V10, phases 37-39).** The Nest boss room is no longer the Crystal Worm's 19.2-tile circle: it is its own octagon arena with Killer Honey authored as a *static* hazard - a centre pond and an outer-ring annulus, both present in every phase including phase 1. This is a deliberate partial pre-emption of this item (W32), not a resolution of it: the static rim and pond are a fixed approximation of where the real fight's flooding eventually settles, authored because the trainer needed some Killer Honey underfoot to test speed and damage against, not because the mutation question below was answered. D01's remaining scope is unchanged and still fully open: the progressive flood triggering at 90% HP, the hardening-tile transition at 45% HP, the disconnect-on-a-changing-tile rule, and a time-varying arena shape in general. The "blocked on" `constrainBodyToArena` question is now partly answered in passing - the arena model already dispatches on a shape union (circle/octagon) and already carries hazard regions as data separate from the containment shapes - but nothing about *time-varying* shapes or hazards exists yet.
 
+**Update (plan V61, 2026-12-18).** The source-backed King Bee rebuild keeps the static honey arena. The original boss-room venom flood, seal and dynamic hazard hardening are still not modelled, so D01's remaining scope is unchanged: progressive flood at 90%, hardening at 45%, disconnect-on-changing-tile and time-varying arena/hazard shapes.
+
 ### D02 - Plagued Nest Variant
 
 **What.** The harder Plagued Nest version of the same boss: green enemy variants, green projectiles inflicting Sick and Unstable, a modified attack in most phases, a 3-way shot-machinegun instead of 2-way in phase 6, and a fourth Nest and Adolescent Green Beehemoth.
@@ -36,6 +38,8 @@ Rules for this register:
 ### D03 - Killer Bee Nest Destruction And Beehemoth Colour Control
 
 **What.** In phase 6 the three Nests become vulnerable and can be destroyed, which changes which Adolescent Beehemoths spawn: destroying one Nest makes another spawn two of its colour, destroying two ends the phase early and makes the last spawn three of its colour. Choosing which Beehemoths to face is a real skill in the live fight.
+
+**Update (plan V61, 2026-12-18).** Hives are now damageable: each has 400,000 HP, 5,200 ms invulnerability and falls at 90% HP, retiring from play. Phase Six exits 2.4 s after two hives fall, or at its 31.4 s timeout. Still deferred: the source's survivor-colour duplication of Beehemoths when fewer than three hives fell early (Phase Seven spawns the nominal one-of-each outcome, with the three corpse archetypes at the hive positions) and Beehemoth FanOut drift.
 
 **Why deferred.** Requires the player to deal damage, which this project does not have (see D04).
 
@@ -157,6 +161,8 @@ Rules for this register:
 
 **Fidelity gap this leaves.** None to gameplay. This is a distribution-risk item, not a rules gap; [the appearance source record](projectile-appearance-source.md) keeps the provenance.
 
+**Update (plan V61, 2026-12-18).** The user approved using the original extracted Exalted Sanctum enemy, hive, corpse, Beehemoth and projectile sprite cells as palette-indexed pixel grids for The Nest fight; no binary image is committed or shipped. The licensing review of all recreated and extracted grids stays open.
+
 ### D16 - Sub-Phase Drill Selection
 
 **What.** Select and loop individual colour sub-phases, for example the Queen's Phase 2 Red alone, instead of a whole top-level phase.
@@ -217,6 +223,8 @@ Rules for this register:
 
 **Fidelity gap this leaves.** One known defect stands in committed data: `bee-shot` is authored at 130 damage in `app/src/game/data/projectiles.json`, matching the transcribed wiki table, while the current client XML reports 80. The `Size` field is also the sourced projectile scale that the V6 sprite-derived hitboxes approximated from silhouettes, so D13 and D14 may both be resting on an avoidable approximation.
 
+**Update (plan V61, 2026-12-18).** The Exalted Sanctum object data and shared client Data XML are adopted for The Nest fight: `bee-shot` is now 80 damage and the King, minion, hive, corpse and Beehemoth projectile values and conditions follow the client XML. Remaining: client XML `Size` is still not used for hitbox scaling (the authored sprite-derived hitboxes remain), and the provenance/licensing decision stays with D15.
+
 ### D22 - Measure Cadences For The Remaining Seven Phases
 
 **What.** Extend the video-tagging measurement from phase 3 to the Killer Bee Queen's other seven phases, producing measured intervals and phase-to-projectile bindings for the rest of the fight.
@@ -227,6 +235,8 @@ Rules for this register:
 
 **Fidelity gap this leaves.** Seven of eight phases stay unmeasured, so the large majority of the 58 `trainer-authored` attack cadences remain invented values with no external source. The phase-to-projectile bindings the wiki cannot supply stay interpretations outside phase 3.
 
+**Update (plan V61, 2026-12-18).** For the Killer Bee Queen this measurement plan is superseded: plan V61 replaces the video-study cadences, attacks and bindings for the whole fight with the Exalted Sanctum source-backed values and regenerates the study artifact from that data. No cadence measurement remains open for the Queen; the tagger tooling is unaffected.
+
 ### D23 - Per-Variant Hive Projectile Sizes
 
 **What.** Separate authored sizes for the three hive projectile families - `hive-spiral-shot`, `hive-range-shot` and `hive-shot` - instead of the single scale plan V10 gives all three.
@@ -236,6 +246,8 @@ Rules for this register:
 **Blocked on.** One labelled screenshot per hive variant - a red Hive Spiral Shot, a blue Hive Range Shot and a yellow Hive Shot, each identifiable and not overlapping another shot - measured against the same 51.5 px tile. The data shape needs nothing new: each appearance can already carry its own `sourceUpscale`, so this is a data change once the evidence exists.
 
 **Fidelity gap this leaves.** All three hive families render and collide at 1.361 x 0.778 tiles. If the two measured clusters really are two different in-game sizes, one or two of the three families is wrong by up to about 1.5x in each axis, and because V10's W19 keeps hitboxes sprite-derived, the error is in the hitbox as well as the art. It affects phases 5, 7 and 8 only.
+
+**Update (plan V61, 2026-12-18).** The hive projectile appearances now use the original extracted `epicHiveObjects8x8` cells as palette-indexed pixel grids (no binary image shipped). Per-variant client XML `Size` scaling remains open with D21; V61 added no per-family size split.
 
 ### D24 - Player Character Sprite Appearance
 
@@ -250,6 +262,8 @@ Rules for this register:
 ### D25 - Re-Tag And Retune The Killer Bee Queen's Phase-3 Bee Shot
 
 **Status.** The burst's shape question is applied by plan V53 (D-53-4): a ring of 4 arms of 3 shots over 16 degrees. Rotation and cooldown stay as authored (D-53-5). The entry stays as the record.
+
+**Update (plan V61, 2026-12-18).** Superseded for the King fight: plan V61 replaces the video-study phase-3 values with the Exalted Sanctum source-backed `bee-shot` (80 damage) and phase-3 attack set. The historical retag record stays; no King-fight retune from video footage remains open.
 
 **What.** Re-tag phase 3's `bee-shot` with the burst-capable tagger from plan V13, then decide whether `bee-shot-burst-occasional` should change its `shotsPerBurst`, `shotIntervalSeconds`, cooldown or `clockwiseDegreesPerSecond`, with a new rules version if it does.
 
@@ -715,6 +729,8 @@ Rules for this register:
 
 **Status.** Applied by plan V53 (rules version `killer-bee-queen-nest-paladin-v21`) for the four phase-3 findings: white bomb timing (new `white-bomb-v3`, 1.6 s and 4.5 tiles), bee burst shape, red spiral 28 deg/s and yellow ring 9 arms. Phase 4 applied by plan V55 (rules version `killer-bee-queen-nest-paladin-v22`): the three glaive rings fire 5-glaive fans 6 degrees apart (owner decision, replacing the measured 8) on one 1.45 s cadence from 3.067 s, turning 22.5 degrees counter-clockwise per wave (`perBurstAdvanceDegrees: -22.5`; the owner corrected the direction from the first clockwise delivery) from offsets blue 0, red -22.5, yellow +45, while the Queen circles the arena centre at radius 0.58 tile and 121 degrees per second counter-clockwise. Plan V56 (rules version `killer-bee-queen-nest-paladin-v23`) applied the phase-1 corrections: blue bomb timing (1.6 s) and 4 arms, targeted white bomb timing (`white-bomb-v3`), the red, yellow and blue stinger shapes, and the duplicate marks. Remaining: the volley near 303.2 s, the blue ring's range and angle, the phase-1 re-tag, the other phases' measurements and the roughly 5% bullet-speed gap, which no plan has applied.
 
+**Update (plan V61, 2026-12-18).** For The Nest the source-backed V61 values supersede this footage-measurement backlog (including the unapplied volley near 303.2 s, blue ring range/angle, phase-1 re-tag, remaining phases and the roughly 5% bullet-speed gap). The study is regenerated from the V61 data; the historical footage measurements remain only as a record of the superseded video-study source, not as open King-fight scope.
+
 **What.** Change the Queen's game data to match what plan V52's video tool and the user measured in phase 3 of the recorded fight (video `TFclwuPtC94`, 340.833-358.833 s), with a new rules version and a rules-fingerprint update:
 
 - **White bomb timing and reach.** `white-bomb-v1`, used by `white-bomb-compass-ring`, is authored with `travelSeconds: 0.6` and `rangeTiles: 1.8`, both trainer-authored. In the footage the throw at 351.233 s explodes 1.60 s later: the trails are last visible at +1.57 s and every trail bursts in the frame at +1.60 s, about 4-5 tiles from the Queen. In the other five throws of the window, tracking loses the trails 1.1-1.5 s after the throw and 3.5-4.8 tiles out, which fits the same explosion time. Only one throw was checked frame by frame.
@@ -801,6 +817,8 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 **Blocked on.** A user decision that the drift from the footage matters, and a second recording confirming waves 4-6.
 
 **Fidelity gap this leaves.** After wave 1, the fan directions differ from the footage by up to 45 degrees; the fan shape, speeds and cadence match.
+
+**Update (plan V61, 2026-12-18).** Superseded for the King fight by the Exalted Sanctum source-backed Phase Four (three simultaneous 20-shot glaive fans per wave, 88-degree gap, turning per the source). The footage's per-wave start-angle question is no longer open King-fight scope.
 
 ### D80 - Build The Chosen Home Screen Redesign
 

@@ -272,12 +272,8 @@ function validateSpreadArc(
   path: string,
 ): { shots: number; arcDegrees: number } {
   const shots = safeCount(pattern.shots, `${path}.shots`);
+  // Any nonnegative finite arc: source Fan geometry can overlap past a full circle.
   const arcDegrees = nonnegativeNumber(pattern.arcDegrees, `${path}.arcDegrees`);
-  if (arcDegrees >= 360)
-    reject(
-      `${path}.arcDegrees`,
-      "must be below 360 degrees; a full circle is a ring, not a spread",
-    );
   return { shots, arcDegrees };
 }
 

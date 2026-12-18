@@ -37,8 +37,8 @@ describe("monsters and blocks", () => {
   test("lists every reachable monster once, primary first", () => {
     const ids = monstersOfEncounter(queen);
     expect(ids[0]).toBe("killer-bee-queen");
-    expect(ids).toHaveLength(11);
-    expect(new Set(ids).size).toBe(11);
+    expect(ids).toHaveLength(14);
+    expect(new Set(ids).size).toBe(14);
     expect(monstersOfEncounter(worm)).toHaveLength(1);
   });
 

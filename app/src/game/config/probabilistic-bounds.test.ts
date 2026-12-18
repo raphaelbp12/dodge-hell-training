@@ -111,16 +111,17 @@ describe("existing encounter bounds", () => {
     // Kitsune Umi's shots take the RealmEye wiki's speeds and ranges, which lowered every figure below; no other encounter's data or behaviour changed.
     // Leucoryx: the four Leucoryx archetypes and two projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed. Its three sweeping 136-portal row patterns (live cap 408) set leucoryx's own figures.
     // Plan V60 phase 169: the four Foundry projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    loom: [96790, 5613820],
-    miasma: [251676, 14597208],
-    patience: [586440, 34013520],
-    "killer-bee-queen": [28218, 1636644],
-    celestial: [169212, 9814296],
-    orrery: [200150, 11608700],
-    "kitsune-umi": [9370, 543460],
-    leucoryx: [2194263, 127267254],
+    // Plan V61: the original-sprite templates are smaller pixel grids, so the largest compound body drops from 58 parts to 22; every figure below falls while no other encounter's gameplay data changes.
+    loom: [49550, 1090100],
+    miasma: [128852, 2834744],
+    patience: [303000, 6666000],
+    "killer-bee-queen": [73360, 1613920],
+    celestial: [84180, 1851960],
+    orrery: [96222, 2116884],
+    "kitsune-umi": [4646, 102212],
+    leucoryx: [1133725, 24941950],
     // Plan V60 phase 169: Foundry's own figures. Its wheels fire every 0.25 s and its longest shot lives 2.75 s.
-    foundry: [14547, 843726],
+    foundry: [7461, 164142],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

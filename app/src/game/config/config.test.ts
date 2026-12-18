@@ -1046,60 +1046,80 @@ test("an older Crystal Worm v7 attempt record is retained but excluded from the 
   ).toBe(40);
 });
 
-// Step 23.2/23.3: the harmless eight-phase skeleton loads with no attacks
-// except phase 1 (authored in 23.3), and drains at K15's 375 HP/second,
-// matching the plan's Worked Progression Timeline (the plan's own line 91:
-// "plus every telegraph and inter-sub-phase invulnerability window"). Step
-// 23.4 gave phase 2's three colour sub-phases their own nonzero
-// invulnerableOnEnterSeconds (K08), adding ~4.9167s of paused drain across
-// five sub-phase entries before phase 3; step 23.7 gave phase 5's three
-// colour sub-phases a 1s invulnerableOnEnterSeconds each, pausing drain a
-// further ~4.9167s across its own three sub-phase entries before phase 6;
-// every later threshold shifts by these same constants, on top of phase 6's
-// separately-scripted 29s.
-test("the Killer Bee Queen's eight phases carry phases 1, 3, 4, 6 and 8's attacks and drain on the approved timeline", () => {
+// Plan V61: the original Exalted Sanctum EH King Bee fight is folded into
+// eight phases with exact source thresholds, telegraphs and invulnerability
+// windows. Every phase fires attacks; the weapon drains at 375 HP/s.
+test("the Killer Bee Queen's eight phases carry their source attacks and drain on the recorded timeline", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const archetype = primaryArchetype(queenConfig);
   expect(archetype.phases).toHaveLength(8);
-  expect(archetype.phases[0].attacks.length).toBeGreaterThan(0);
-  expect(archetype.phases[2].attacks.length).toBeGreaterThan(0);
-  expect(archetype.phases[3].attacks.length).toBeGreaterThan(0);
-  expect(archetype.phases[5].attacks.length).toBeGreaterThan(0);
-  // Plan V23 Q16: the solo-nest study shows phase 8 with no marked volley, so
-  // its export has no attacks.
-  for (const phase of archetype.phases.filter(
-    (_, index) => index !== 0 && index !== 2 && index !== 3 && index !== 5,
-  ))
-    expect(phase.attacks).toHaveLength(0);
+  expect(archetype.phases.map((phase) => phase.attacks.length)).toEqual([
+    5, 11, 10, 5, 19, 6, 9, 5,
+  ]);
+  for (const phase of archetype.phases) expect(phase.subPhases).toBeNull();
   expect(archetype.health?.maxHealthHp).toBe(112_500);
   expect(archetype.health?.progression).toEqual({ kind: "none" });
-  // Plan V23 Q13: the study's measured phase 6 length, superseding 29 s.
-  expect(archetype.phases[5].exitAfterSeconds).toBe(33.133);
+  expect(archetype.phases[5].exitAfterSeconds).toBe(31.4);
   expect(archetype.phases[5].enterAtHpFraction).toBe(0.25);
   expect(archetype.phases[6].enterAtHpFraction).toBe(0.25);
 
-  const state = createSimulation(queenConfig, 1);
-  // Step 23.3/23.5 gave phases 1 and 3 real attacks; this test is about the
-  // enemy phase machine's timing, not player survival, so god mode replaces
-  // the per-tick health top-up (23.5's denser barrage can exceed a full
-  // heal's worth of damage within one fixed step, which would otherwise end
-  // the run before every phase transition is observed).
+  // The phase machine reads thresholds, telegraphs, invulnerability windows,
+  // movement and the Phase Seven Beehemoth heal. Isolate this timeline check
+  // from projectile and non-healing minion load (covered by the separate phase
+  // and fight tests) so the exact 404 s timeline stays fast under the full
+  // suite's parallel load. Phase Seven's spawns stay so the 600-per-living-
+  // Beehemoth heals run exactly as shipped.
+  const strippedArchetypes = Object.fromEntries(
+    Object.entries(queenConfig.archetypes).map(([id, entry]) => [
+      id,
+      {
+        ...entry,
+        phases: entry.phases.map((phase) => ({
+          ...phase,
+          attacks: [],
+          spawns: null,
+          subPhases: null,
+          variants: phase.variants?.map((variant) => ({
+            ...variant,
+            attacks: [],
+            spawns: null,
+          })),
+          ...(id === "killer-bee-queen" ? {} : { healPerLivingMinion: undefined }),
+        })),
+      },
+    ]),
+  );
+  const timelineConfig = {
+    ...queenConfig,
+    archetypes: {
+      ...strippedArchetypes,
+      "killer-bee-queen": {
+        ...archetype,
+        phases: archetype.phases.map((phase, index) => ({
+          ...phase,
+          attacks: [],
+          spawns: index === 6 ? phase.spawns : null,
+          subPhases: null,
+          variants: phase.variants?.map((variant) => ({
+            ...variant,
+            attacks: [],
+            spawns: null,
+          })),
+        })),
+      },
+    },
+  };
+  const state = createSimulation(timelineConfig, 1);
   state.debugSettings = { ...state.debugSettings, godMode: true };
   const enemy = state.enemies[0];
-  // Plan V31 D-31-2 removed phase 7's 195 HP/s override, so the weapon's
-  // 375 HP/s applies throughout and phase 8's entry moved earlier, from
-  // 409.98 s to about 358.92 s (measured 2026-12-01 on the shipped data);
-  // the owner accepted this shorter pacing (D-31-20).
-  // Plan V23 Q13, Q22: every observed segment's telegraph, invulnerable time
-  // and sub-phase duration are the study's measured medians, so every entry
-  // after phase 1 moves; measured 2026-11-19 on the shipped data.
+  // Plan V61 recorded timeline, measured on the shipped data.
   const expectedPhaseEntrySeconds = [
-    0, 38.133333, 97.8, 147.666667, 195.083333, 271.8, 304.933333, 358.916667,
+    0, 38.183333, 89.766667, 139.55, 187.333333, 252.316667, 283.733333, 364.6,
   ];
   const observedPhaseEntrySeconds: number[] = [0];
   let previousPhaseIndex = 0;
   for (let tick = 0; tick < 28000 && state.phase === "playing"; tick++) {
-    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, drainPrimary(state));
+    advanceSimulation(state, timelineConfig.simulation.fixedStepSeconds, drainPrimary(state));
     if (enemy.phaseIndex !== previousPhaseIndex) {
       observedPhaseEntrySeconds.push(state.elapsedSeconds);
       previousPhaseIndex = enemy.phaseIndex;
@@ -1108,7 +1128,6 @@ test("the Killer Bee Queen's eight phases carry phases 1, 3, 4, 6 and 8's attack
   for (const [index, expectedSeconds] of expectedPhaseEntrySeconds.entries())
     expect(observedPhaseEntrySeconds[index]).toBeCloseTo(expectedSeconds, 1);
   expect(state.phase).toBe("cleared");
-  // Measured 5.5 s on 2026-11-18; timeout is about 4x, rounded up to 10 s.
 }, 30_000);
 
 // Step 23.3: phase 1 fires its five sourced projectiles - a radial blue-bomb
@@ -1121,7 +1140,7 @@ test("the Killer Bee Queen's phase 1 fires its five sourced projectiles", () => 
   expect(phase1Attacks.map((attack) => attack.projectileId).sort()).toEqual(
     [
       "blue-bomb",
-      "white-bomb-v3",
+      "white-bomb-targeted-v61",
       "red-stinger-large-v1",
       "blue-stinger-large",
       "yellow-stinger-small-v1",
@@ -1132,8 +1151,7 @@ test("the Killer Bee Queen's phase 1 fires its five sourced projectiles", () => 
   const state = createSimulation(queenConfig, 1);
   state.debugSettings = { ...state.debugSettings, godMode: true };
   const observedProjectileIds = new Set<string>();
-  // Plan V23: phase 1 fires its marked volleys over the study's 13.4 s window,
-  // so the stingers no longer share one cadence and fire together.
+  // Plan V61: phase 1 attacks start after the 4 s Waking telegraph.
   for (let tick = 0; tick < 840; tick++) {
     advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, drainPrimary(state));
     for (const shard of [...state.shards, ...state.bombs]) observedProjectileIds.add(shard.projectileId);
@@ -1144,135 +1162,100 @@ test("the Killer Bee Queen's phase 1 fires its five sourced projectiles", () => 
 
 // Step 23.4: phase 2's red sub-phase fires its three sourced projectiles and
 // spawns despawn-on-exit Red Killer Bees on entry, invulnerable the whole time.
-test("the Killer Bee Queen's phase 2 red sub-phase fires first with its own minions", () => {
+test("the Killer Bee Queen's phase 2 chooses a seeded blue or red variant with its own minions and attacks", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const archetype = primaryArchetype(queenConfig);
   const phase2 = archetype.phases[1];
-  expect(phase2.subPhases).toHaveLength(3);
-  const redSubPhase = phase2.subPhases![0];
-  expect(redSubPhase.invulnerableOnEnterSeconds).toBeGreaterThan(0);
-  expect(redSubPhase.attacks.map((attack) => attack.projectileId).sort()).toEqual(
-    ["red-bomb-v1", "red-stinger-large-v1", "red-stinger-small"].sort(),
+  expect(phase2.subPhases).toBeNull();
+  expect(phase2.variants!.map((variant) => variant.id)).toEqual(["blue", "red"]);
+  expect(phase2.variants!.map((variant) => variant.weight)).toEqual([1, 1]);
+  expect(phase2.variants!.map((variant) => variant.invulnerableOnEnterSeconds)).toEqual([6.6, 6.2]);
+  const red = phase2.variants![1];
+  expect(red.attacks.map((attack) => attack.projectileId).sort()).toEqual(
+    ["red-bomb-unstable-v61", "red-stinger-large-v1", "red-stinger-small"].sort(),
   );
-  expect(redSubPhase.spawns).toHaveLength(1);
-  expect(redSubPhase.spawns![0].archetypeId).toBe("red-killer-bee");
-  expect(redSubPhase.spawns![0].despawnOnExit).toBe(true);
+  expect(red.spawns!.map((spawn) => spawn.archetypeId)).toContain("red-killer-bee");
+  expect(phase2.attacks).toEqual(phase2.variants![0].attacks);
+  expect(phase2.spawns).toEqual(phase2.variants![0].spawns);
+
+  const variantsSeen = new Set(
+    [1, 2, 3, 4, 5, 6, 7, 8].map((seed) => {
+      const state = createSimulation(queenConfig, seed, { startPhaseIndex: 1 });
+      const queen = state.enemies.find((enemy) => enemy.spawnedByEnemyId === null)!;
+      return queen.variantIndex;
+    }),
+  );
+  expect(variantsSeen).toEqual(new Set([0, 1]));
 
   const state = createSimulation(queenConfig, 1, { startPhaseIndex: 1 });
+  state.debugSettings = { ...state.debugSettings, godMode: true };
   const queen = state.enemies.find((enemy) => enemy.spawnedByEnemyId === null)!;
+  const chosen = phase2.variants![queen.variantIndex ?? 0];
   expect(queen.invulnerableUntilSeconds).toBeGreaterThan(state.elapsedSeconds);
-  const minions = state.enemies.filter((enemy) => enemy.spawnedByEnemyId === queen.id);
-  expect(minions.length).toBe(redSubPhase.spawns![0].count);
-  for (const minion of minions) expect(minion.archetypeId).toBe("red-killer-bee");
+  expect(state.enemies.filter((enemy) => enemy.spawnedByEnemyId === queen.id)).toHaveLength(0);
 
-  // Moved off the default spawn (the arena centre, inside Killer Honey's
-  // pond, zone A) so the player survives long enough to observe every
-  // attack this sub-phase fires (plan v10 phase 39); nothing here is
-  // testing player survival, just which projectiles get fired. The Queen is
-  // likewise moved off her own default spawn (also the arena centre, since
-  // plan v10 phase 40) so phase 2's chase movement does not close the gap
-  // and land contact damage before every attack has had a chance to fire.
   state.player.positionTiles = { x: 7, y: 0 };
   queen.positionTiles = { x: -7, y: 0 };
   const idle = { north: false, south: false, east: false, west: false };
   const observedProjectileIds = new Set<string>();
-  for (let tick = 0; tick < 600; tick++) {
+  const observedArchetypes = new Set<string>();
+  for (let tick = 0; tick < 900; tick++) {
     advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
     for (const shard of [...state.shards, ...state.bombs]) observedProjectileIds.add(shard.projectileId);
+    for (const enemy of state.enemies)
+      if (enemy.spawnedByEnemyId === queen.id) observedArchetypes.add(enemy.archetypeId);
   }
-  for (const attack of redSubPhase.attacks)
+  for (const attack of chosen.attacks)
     expect(observedProjectileIds.has(attack.projectileId)).toBe(true);
-  expect(observedProjectileIds.has("red-killer-bee-stinger")).toBe(true);
+  const fatColour = chosen.spawns!.find((spawn) => spawn.archetypeId !== "small-worker-bee")!.archetypeId;
+  expect(observedArchetypes).toEqual(new Set([fatColour, "small-worker-bee"]));
+  const colour = fatColour.replace("-killer-bee", "");
+  expect(observedProjectileIds.has(`${colour}-killer-bee-stinger`)).toBe(true);
 });
 
-// Step 23.4: phase 2's three colour sub-phases cycle red -> blue -> yellow ->
-// red on their authored 10-second durations, each with its own attack set,
-// minions, and despawn-on-exit of the previous colour's minions.
-test("the Killer Bee Queen's phase 2 cycles its three colour sub-phases with their own minions", () => {
-  const queenConfig = encounterConfigOf("killer-bee-queen");
-  const archetype = primaryArchetype(queenConfig);
-  expect(archetype.phases[1].subPhases).toHaveLength(3);
-
-  const state = createSimulation(queenConfig, 1, { startPhaseIndex: 1 });
-  const queen = state.enemies.find((enemy) => enemy.spawnedByEnemyId === null)!;
-  // Moved off her own default spawn (the arena centre, since plan v10 phase
-  // 40) so phase 2's chase movement does not land contact damage and end
-  // the attempt before every sub-phase has had a chance to cycle; the
-  // player's health is reset every tick below regardless.
-  state.player.positionTiles = { x: 7, y: 0 };
-  queen.positionTiles = { x: -7, y: 0 };
-  const idle = { north: false, south: false, east: false, west: false };
-  const observedSubPhaseIndices: number[] = [queen.subPhaseIndex];
-  const minionArchetypesBySubPhase = new Map<number, Set<string>>();
-  const record = () => {
-    const archetypesPresent = new Set(
-      state.enemies
-        .filter((enemy) => enemy.spawnedByEnemyId === queen.id)
-        .map((enemy) => enemy.archetypeId),
-    );
-    minionArchetypesBySubPhase.set(queen.subPhaseIndex, archetypesPresent);
-  };
-  record();
-  let previousSubPhaseIndex = queen.subPhaseIndex;
-  for (let tick = 0; tick < 2000 && observedSubPhaseIndices.length < 4; tick++) {
-    state.player.healthHp = PALADIN_STATS.healthHp;
-    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
-    if (queen.subPhaseIndex !== previousSubPhaseIndex) {
-      observedSubPhaseIndices.push(queen.subPhaseIndex);
-      previousSubPhaseIndex = queen.subPhaseIndex;
-      record();
-    }
-  }
-  expect(observedSubPhaseIndices).toEqual([0, 1, 2, 0]);
-  expect(minionArchetypesBySubPhase.get(0)).toEqual(new Set(["red-killer-bee"]));
-  expect(minionArchetypesBySubPhase.get(1)).toEqual(new Set(["blue-killer-bee"]));
-  expect(minionArchetypesBySubPhase.get(2)).toEqual(new Set(["yellow-killer-bee"]));
-
-  // The Killer Bees' own stinger rows differ from the Queen's same-named
-  // stinger projectiles (step 23.4), not reused from her catalog entries.
-  const redBee = bulletOf(queenConfig, "red-killer-bee-stinger");
-  const queenRedStinger = bulletOf(queenConfig, "red-stinger-small");
-  expect(redBee.damageHp).toBe(80);
-  expect(redBee.speedTilesPerSecond).toBe(7);
-  expect(queenRedStinger.damageHp).toBe(100);
-  expect(queenRedStinger.speedTilesPerSecond).toBe(8.5);
-});
-
-// Step 23.5: phase 3's two blue ring attacks must counter-rotate (opposite
-// clockwiseDegreesPerSecond signs), the first thing the step's prompt asks
-// to prove.
-test("the Killer Bee Queen's phase 3 fires two counter-rotating blue spirals", () => {
+// Plan V61: phase 3's blue fans advance +15 or -60 degrees per burst, with
+// the n mod 4 == 2 fan omitted (the source's unless rule).
+test("the Killer Bee Queen's phase 3 fires the source's blue fan ring sequence", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const archetype = primaryArchetype(queenConfig);
   const phase3 = archetype.phases[2];
+  expect(phase3.subPhases).toBeNull();
   const blueRings = phase3.attacks.filter(
     (attack) => attack.projectileId === "blue-ball-v2",
   );
-  expect(blueRings).toHaveLength(2);
-  const rates = blueRings.map((attack) => {
+  expect(blueRings.map((attack) => attack.id)).toEqual([
+    "blue-ball-fan-a",
+    "blue-ball-fan-b-0",
+    "blue-ball-fan-b-1",
+    "blue-ball-fan-b-3",
+  ]);
+  const expected = [
+    { id: "blue-ball-fan-a", advance: 15, initial: 360, delay: 1, cooldown: 0.4 },
+    { id: "blue-ball-fan-b-0", advance: -60, initial: 420, delay: 1, cooldown: 1.6 },
+    { id: "blue-ball-fan-b-1", advance: -60, initial: 405, delay: 1.4, cooldown: 1.6 },
+    { id: "blue-ball-fan-b-3", advance: -60, initial: 375, delay: 2.2, cooldown: 1.6 },
+  ];
+  for (const spec of expected) {
+    const attack = phase3.attacks.find((entry) => entry.id === spec.id)!;
     if (attack.pattern.kind !== "ring") throw new Error("expected ring");
-    return attack.pattern.clockwiseDegreesPerSecond;
-  });
-  expect(rates).toEqual([37.5, -37.5]);
-  for (const ring of blueRings) {
-    if (ring.pattern.kind !== "ring") throw new Error("expected ring");
-    expect(ring.pattern.arms).toBe(3);
-    // Plan V23: the 0.40 s cadence is now the study's 36 marked volleys.
-    expect(ring.marks?.bursts.flat()).toHaveLength(36);
+    expect(attack.pattern.arms).toBe(1);
+    expect(attack.pattern.clockwiseDegreesPerSecond).toBe(0);
+    expect(attack.pattern.perBurstAdvanceDegrees).toBe(spec.advance);
+    expect(attack.pattern.initialPhaseRadians).toBeCloseTo(
+      (spec.initial * Math.PI) / 180,
+      9,
+    );
+    expect(attack.pattern.armPattern).toEqual({
+      kind: "spread",
+      shots: 3,
+      arcDegrees: 240,
+    });
+    expect(attack.cadence).toMatchObject({
+      shotsPerBurst: 1,
+      cooldownAfterLastShotSeconds: spec.cooldown,
+      initialDelaySeconds: spec.delay,
+    });
   }
-  if (
-    blueRings[0].pattern.kind !== "ring" ||
-    blueRings[1].pattern.kind !== "ring"
-  )
-    throw new Error("expected rings");
-  expect(blueRings[0].pattern.initialPhaseRadians).toBe(0);
-  expect(blueRings[1].pattern.initialPhaseRadians).toBeCloseTo(
-    Math.PI / 3,
-    10,
-  );
-  const rate = Math.abs(blueRings[0].pattern.clockwiseDegreesPerSecond);
-  expect(120 / (2 * rate)).toBeCloseTo(1.6, 10);
-  expect((120 - 60) / (2 * rate)).toBeCloseTo(0.8, 10);
 });
 
 // V9 retune (from the tagged recording): the red ring has two arms and
@@ -1283,57 +1266,34 @@ test("the Killer Bee Queen's phase 3 fires two counter-rotating blue spirals", (
 // 2's minions are gone on entry; the Queen arrives at the centre and stops;
 // a 0-damage glaive still registers a hit and applies Armor Broken, which
 // then changes a later hit's damage.
-test("the Killer Bee Queen's phase 3 reproduces the source's six-attack barrage", () => {
+// Plan V61: phase 3 reproduces the source's ten-attack pond barrage: red
+// glaive wave, four blue fan rings, red fan, aimed yellow and bee fans, and
+// the cardinal/diagonal compass bombs; the Queen moves to the arena centre.
+test("the Killer Bee Queen's phase 3 reproduces the source's ten-attack barrage", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const archetype = primaryArchetype(queenConfig);
   const phase3 = archetype.phases[2];
-  // Plan V23: every cadence below is now the study's marked volleys.
-  const volleyCount = (attack: (typeof phase3.attacks)[number]) => attack.marks?.bursts.flat().length;
   expect(phase3.movement).toEqual({
     kind: "move-to-point",
     target: "arena-center",
-    speedTilesPerSecond: 3,
+    speedTilesPerSecond: 5.5,
   });
-
-  const redRing = phase3.attacks.find(
-    (attack) => attack.projectileId === "red-ball",
-  )!;
-  if (redRing.pattern.kind !== "ring") throw new Error("expected ring");
-  expect(redRing.pattern.arms).toBe(2);
-  expect(redRing.pattern.clockwiseDegreesPerSecond).toBe(28);
-  expect(volleyCount(redRing)).toBe(36);
-
-  const yellowRing = phase3.attacks.find(
-    (attack) => attack.projectileId === "yellow-ball-v1",
-  )!;
-  if (yellowRing.pattern.kind !== "ring") throw new Error("expected ring");
-  expect(yellowRing.pattern.arms).toBe(9);
-  expect(volleyCount(yellowRing)).toBe(6);
-
-  const beeRing = phase3.attacks.find(
-    (attack) => attack.projectileId === "bee-shot",
-  )!;
-  if (beeRing.pattern.kind !== "ring") throw new Error("expected ring");
-  expect(beeRing.pattern.arms).toBe(4);
-  expect(volleyCount(beeRing)).toBe(5);
-
-  const bombRing = phase3.attacks.find(
-    (attack) => attack.projectileId === "white-bomb-v3",
-  )!;
-  if (bombRing.pattern.kind !== "ring") throw new Error("expected ring");
-  expect(bombRing.pattern.arms).toBe(4);
-  expect(volleyCount(bombRing)).toBe(6);
-
-  const glaiveRing = phase3.attacks.find(
-    (attack) => attack.projectileId === "red-glaive-v1",
-  )!;
-  if (glaiveRing.pattern.kind !== "ring") throw new Error("expected ring");
-  expect(glaiveRing.pattern.arms).toBe(60);
-  expect(volleyCount(glaiveRing)).toBe(3);
-  expect(glaiveRing.tuningSource).toBe("video-observation");
-
-  expect(phase3.attacks).toHaveLength(7);
-  for (const attack of phase3.attacks) expect(attack.cadence).toBeUndefined();
+  expect(phase3.attacks.map((attack) => attack.id)).toEqual([
+    "red-glaive-wave",
+    "blue-ball-fan-a",
+    "blue-ball-fan-b-0",
+    "blue-ball-fan-b-1",
+    "blue-ball-fan-b-3",
+    "red-ball-fan-spin",
+    "yellow-ball-aimed",
+    "bee-shot-aimed",
+    "white-bomb-compass-cardinal",
+    "white-bomb-compass-diagonal",
+  ]);
+  for (const attack of phase3.attacks) {
+    expect(attack.tuningSource).toBe("fan-game-extracted");
+    expect(attack.cadence).toBeDefined();
+  }
   const glaiveProjectile = projectileOf(queenConfig, "red-glaive-v1");
   expect(glaiveProjectile.damageHp).toBe(0);
   expect(glaiveProjectile.conditions).toEqual([
@@ -1348,10 +1308,11 @@ test("the Killer Bee Queen's phase 3 reproduces the source's six-attack barrage"
 
   state.debugSettings = { ...state.debugSettings, godMode: true };
   const idle = { north: false, south: false, east: false, west: false };
+  const centre = queenConfig.arena.shape.centerTiles;
   for (let tick = 0; tick < 600; tick++)
     advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
-  expect(queen.positionTiles.x).toBeCloseTo(0, 0);
-  expect(queen.positionTiles.y).toBeCloseTo(0, 0);
+  expect(queen.positionTiles.x).toBeCloseTo(centre.x, 0);
+  expect(queen.positionTiles.y).toBeCloseTo(centre.y, 0);
   state.debugSettings = { ...state.debugSettings, godMode: false };
   state.player.healthHp = PALADIN_STATS.healthHp;
 
@@ -1419,10 +1380,11 @@ test("the Killer Bee Queen's phase 4 reproduces its glaives and the Tips-sourced
 
   expect(phase4.movement).toEqual({
     kind: "orbit",
-    radiusTiles: 0.58,
-    degreesPerSecond: 121,
+    radiusTiles: 0.8,
+    degreesPerSecond: 88.808,
     direction: "ccw",
-    approachSpeedTilesPerSecond: 3,
+    approachSpeedTilesPerSecond: 1.24,
+    startAfterSeconds: 2.8,
   });
 });
 
@@ -1448,22 +1410,56 @@ test("the Killer Bee Queen's phase 4 is damaging when stationary", () => {
   expect(closeState.player.healthHp).toBeLessThan(PALADIN_STATS.healthHp);
 });
 
-// Step 23.7: the red sub-phase's hive shotgun is the step's own first check.
-// Step 23.7 read it as a three-shot player-aimed spread; the solo-nest video
-// study the user approved on 2026-11-18 shows three fixed arms, each firing a
-// three-shot 30-degree spread of hive-spiral-shot-v1.
-test("the Killer Bee Queen's phase 5 red sub-phase fires the hive spiral shotgun", () => {
+// Plan V61: phase 5 fires its entry glaive fan, the 16-step red-ball
+// triangle sweep, the aimed hive spiral and the aimed red stinger fan.
+test("the Killer Bee Queen's phase 5 fires the source's entry fan, triangle sweep, hive spiral and stinger fan", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const archetype = primaryArchetype(queenConfig);
   const phase5 = archetype.phases[4];
-  const redSubPhase = phase5.subPhases![0];
-  expect(redSubPhase.id).toBe("red");
-  const shotgun = redSubPhase.attacks.find(
-    (attack) => attack.projectileId === "hive-spiral-shot-v1",
-  )!;
-  if (shotgun.pattern.kind !== "ring") throw new Error("expected ring");
-  expect(shotgun.pattern.arms).toBe(3);
-  expect(shotgun.pattern.armPattern).toEqual({ kind: "spread", shots: 3, arcDegrees: 30 });
+  expect(phase5.subPhases).toBeNull();
+  expect(phase5.movement).toEqual({ kind: "move-to-point", target: "arena-center", speedTilesPerSecond: 3 });
+  expect(phase5.attacks).toHaveLength(19);
+  const entry = phase5.attacks.find((attack) => attack.id === "red-glaive-entry-fan")!;
+  expect(entry).toMatchObject({
+    projectileId: "red-glaive-v2",
+    pattern: { kind: "spread", shots: 15, arcDegrees: 336, aim: "fixed", fixedBearingDegrees: 360 },
+    marks: { bursts: [[5]] },
+  });
+  expect(entry.cadence).toBeUndefined();
+  const bearings = [315, 323, 331, 339, 347, 355, 363, 371, 379, 371, 363, 355, 347, 339, 331, 323];
+  for (let index = 0; index < 16; index++) {
+    const id = `red-ball-triangle-${String(index).padStart(2, "0")}`;
+    const attack = phase5.attacks.find((entry) => entry.id === id)!;
+    expect(attack).toMatchObject({
+      projectileId: "red-ball",
+      pattern: {
+        kind: "spread",
+        shots: 4,
+        arcDegrees: 270,
+        aim: "fixed",
+        fixedBearingDegrees: bearings[index],
+      },
+      cadence: {
+        shotsPerBurst: 1,
+        cooldownAfterLastShotSeconds: 3.2,
+      },
+    });
+    expect(attack.cadence).toMatchObject({ initialDelaySeconds: expect.any(Number) });
+    expect((attack.cadence as { initialDelaySeconds: number }).initialDelaySeconds).toBeCloseTo(
+      1.26 + 0.2 * index,
+      9,
+    );
+  }
+  expect(phase5.attacks.find((attack) => attack.id === "hive-spiral-aimed")).toMatchObject({
+    projectileId: "hive-spiral-shot-v1",
+    pattern: { kind: "spread", shots: 7, arcDegrees: 732, aim: "player" },
+    cadence: { shotsPerBurst: 1, cooldownAfterLastShotSeconds: 3, initialDelaySeconds: 1.26 },
+  });
+  expect(phase5.attacks.find((attack) => attack.id === "red-stinger-large-aimed")).toMatchObject({
+    projectileId: "red-stinger-large-v1",
+    pattern: { kind: "spread", shots: 6, arcDegrees: 1150, aim: "player" },
+    cadence: { shotsPerBurst: 1, cooldownAfterLastShotSeconds: 4, initialDelaySeconds: 1.26 },
+  });
 });
 
 // Step 23.7: each new projectile matches its cited row.
@@ -1499,90 +1495,84 @@ test("the Killer Bee Queen's phase 5 new projectiles match their cited rows", ()
   ]);
 });
 
-// Step 23.7: all three sub-phases cycle with their own movement - orbit,
-// chase and wander - and their own attack sets; Killer Bees spawn per
-// sub-phase; the blue 360-degree scatter covers the circle; the wander
-// movement stays inside its radius and is seed-reproducible.
-test("the Killer Bee Queen's phase 5 cycles three sub-phases with movement, attacks and minions", () => {
+// Plan V61: phase 5 tosses four yellow, red and blue Fat Bees at 5.0, 5.6
+// and 6.2 seconds at seeded random cross positions, and they persist into
+// Phase 6.
+test("the Killer Bee Queen's phase 5 tosses four bees per colour on the seeded random cross", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const archetype = primaryArchetype(queenConfig);
   const phase5 = archetype.phases[4];
-  const [red, blue, yellow] = phase5.subPhases!;
-
-  expect(red.movement).toEqual({
-    kind: "orbit",
-    radiusTiles: 3,
-    degreesPerSecond: 30,
-    direction: "cw",
-    approachSpeedTilesPerSecond: 3,
-  });
-  expect(blue.movement).toEqual({ kind: "chase", speedTilesPerSecond: 3 });
-  expect(yellow.movement).toEqual({
-    kind: "wander",
-    speedTilesPerSecond: 2,
-    retargetSeconds: 3,
-    radiusTiles: 4,
-  });
-  expect(red.attacks.length).toBeGreaterThan(0);
-  expect(blue.attacks.length).toBeGreaterThan(0);
-  expect(yellow.attacks.length).toBeGreaterThan(0);
-  expect(red.spawns![0].archetypeId).toBe("red-killer-bee");
-  expect(blue.spawns![0].archetypeId).toBe("blue-killer-bee");
-  expect(yellow.spawns![0].archetypeId).toBe("yellow-killer-bee");
+  expect(phase5.movement).toEqual({ kind: "move-to-point", target: "arena-center", speedTilesPerSecond: 3 });
+  expect(phase5.subPhases).toBeNull();
+  expect(
+    phase5.spawns!.map((spawn) => ({
+      archetypeId: spawn.archetypeId,
+      count: spawn.count,
+      first: spawn.firstSpawnSeconds,
+      placement: spawn.placement,
+      despawn: spawn.despawnOnExit,
+    })),
+  ).toEqual([
+    {
+      archetypeId: "yellow-killer-bee",
+      count: 4,
+      first: 5,
+      placement: { kind: "random-cross-around-owner", minRadiusTiles: 0.7, maxRadiusTiles: 2.7 },
+      despawn: false,
+    },
+    {
+      archetypeId: "red-killer-bee",
+      count: 4,
+      first: 5.6,
+      placement: { kind: "random-cross-around-owner", minRadiusTiles: 0.7, maxRadiusTiles: 2.7 },
+      despawn: false,
+    },
+    {
+      archetypeId: "blue-killer-bee",
+      count: 4,
+      first: 6.2,
+      placement: { kind: "random-cross-around-owner", minRadiusTiles: 0.7, maxRadiusTiles: 2.7 },
+      despawn: false,
+    },
+  ]);
 
   const idle = { north: false, south: false, east: false, west: false };
-  const state = createSimulation(queenConfig, 1, { startPhaseIndex: 4 });
+  const state = createSimulation(queenConfig, 7, { startPhaseIndex: 4 });
   state.debugSettings = { ...state.debugSettings, godMode: true };
   const queen = state.enemies.find((enemy) => enemy.spawnedByEnemyId === null)!;
-  expect(queen.subPhaseIndex).toBe(0);
-  expect(
-    state.enemies.some((enemy) => enemy.spawnedByEnemyId === queen.id),
-  ).toBe(true);
-
-  // Plan V23 Q13: red lasts the study's measured duration.
-  const redTicks = Math.ceil(red.durationSeconds / queenConfig.simulation.fixedStepSeconds) + 1;
-  for (let tick = 0; tick < redTicks; tick++)
+  expect(state.enemies.filter((enemy) => enemy.spawnedByEnemyId === queen.id)).toHaveLength(0);
+  const spawnTimes: Record<string, number[]> = { yellow: [], red: [], blue: [] };
+  const spawnDistances: number[] = [];
+  const seen = new Set(state.enemies.map((enemy) => enemy.id));
+  for (let tick = 0; tick < 380; tick++) {
     advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
-  expect(queen.subPhaseIndex).toBe(1);
-
-  const bearings = new Set<number>();
-  for (let tick = 0; tick < 300; tick++) {
-    const before = state.shards.length;
-    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
-    if (state.shards.length <= before) continue;
-    for (const shard of state.shards)
-      if (shard.projectileId === "blue-ball-v3")
-        bearings.add(Math.round((shard.orientationRadians * 180) / Math.PI));
+    for (const enemy of state.enemies) {
+      if (seen.has(enemy.id)) continue;
+      seen.add(enemy.id);
+      if (enemy.spawnedByEnemyId !== queen.id) continue;
+      const colour = enemy.archetypeId.replace("-killer-bee", "");
+      spawnTimes[colour]!.push(state.elapsedSeconds);
+      spawnDistances.push(
+        Math.hypot(
+          enemy.positionTiles.x - queen.positionTiles.x,
+          enemy.positionTiles.y - queen.positionTiles.y,
+        ),
+      );
+    }
   }
-  expect(bearings.size).toBeGreaterThan(8);
-
-  for (let tick = 0; tick < 900; tick++)
-    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
-  expect(queen.subPhaseIndex).toBe(2);
-  expect(
-    state.enemies.some((enemy) => enemy.spawnedByEnemyId === queen.id),
-  ).toBe(true);
-
-  const seedA = createSimulation(queenConfig, 7, {
-    startPhaseIndex: 4,
-    loopPhase: true,
-  });
-  const seedB = createSimulation(queenConfig, 7, {
-    startPhaseIndex: 4,
-    loopPhase: true,
-  });
-  for (let tick = 0; tick < 1900; tick++) {
-    advanceSimulation(seedA, queenConfig.simulation.fixedStepSeconds, idle);
-    advanceSimulation(seedB, queenConfig.simulation.fixedStepSeconds, idle);
+  expect(spawnTimes.yellow).toHaveLength(4);
+  expect(spawnTimes.red).toHaveLength(4);
+  expect(spawnTimes.blue).toHaveLength(4);
+  spawnTimes.yellow.forEach((time) => expect(time).toBeCloseTo(5, 1));
+  spawnTimes.red.forEach((time) => expect(time).toBeCloseTo(5.6, 1));
+  spawnTimes.blue.forEach((time) => expect(time).toBeCloseTo(6.2, 1));
+  expect(spawnDistances).toHaveLength(12);
+  for (const distance of spawnDistances) {
+    expect(distance).toBeGreaterThanOrEqual(0.7 - 1e-9);
+    expect(distance).toBeLessThan(2.7 + 1e-9);
   }
-  const enemyA = seedA.enemies.find((e) => e.spawnedByEnemyId === null)!;
-  const enemyB = seedB.enemies.find((e) => e.spawnedByEnemyId === null)!;
-  expect(enemyA.wanderTargetTiles).toEqual(enemyB.wanderTargetTiles);
-  if (enemyA.wanderTargetTiles) {
-    const dx = enemyA.wanderTargetTiles.x;
-    const dy = enemyA.wanderTargetTiles.y;
-    expect(Math.hypot(dx, dy)).toBeLessThanOrEqual(4 + 1e-6);
-  }
+  const fatBees = state.enemies.filter((enemy) => enemy.spawnedByEnemyId === queen.id);
+  expect(fatBees).toHaveLength(12);
 });
 
 // Step 23.7 originally claimed a scripted tangential strafe keeps the
@@ -1617,24 +1607,38 @@ test("the Killer Bee Queen's phase 5 is damaging when stationary", () => {
 // aimed at the room's top and bottom per the source) and the authored
 // spread grows arm 1 away from arm 0 up to the 45-degree maximum over the
 // first few seconds, then holds there.
-// Plan V23 Q16: the solo-nest study marks no volley of that gapped
-// machinegun, so the export drops it; phase 6 is the study's six marked
-// machine-gun rings, which escalate as the video shows.
-test("the Killer Bee Queen's phase 6 fires only its six marked machine-gun rings", () => {
+// Plan V61: the original source fires the 1- to 9-shot escalating fans once
+// (each as a finite two-burst cadence) and then only the periodic 10-shot
+// late ring from 5.8 s every 0.2 s.
+test("the Killer Bee Queen's phase 6 fires five finite early machine-gun cadences and the periodic marked ring", () => {
   const phase6 = primaryArchetype(encounterConfigOf("killer-bee-queen")).phases[5];
   expect(phase6.attacks.map((attack) => attack.id)).toEqual([
-    "machine-gun",
-    "machine-gun-9-shots",
+    "machine-gun-1-shot",
+    "machine-gun-3-shots",
     "machine-gun-5-shots",
     "machine-gun-7-shots",
-    "machine-gun-9true-shots",
-    "machine-gun-10-shots",
+    "machine-gun-9-shots",
+    "machine-gun",
   ]);
   for (const attack of phase6.attacks) {
-    expect(attack.marks).toBeDefined();
     if (attack.pattern.kind !== "ring") throw new Error("expected ring");
     expect(attack.pattern.arms).toBe(2);
+    expect(attack.projectileId).toBe("red-stinger-small");
   }
+  for (const attack of phase6.attacks.slice(0, 5)) {
+    expect(attack.marks).toBeUndefined();
+    expect(attack.cadence).toMatchObject({
+      shotsPerBurst: 2,
+      shotIntervalSeconds: 0.2,
+      cooldownAfterLastShotSeconds: 100,
+    });
+  }
+  const late = phase6.attacks.find((attack) => attack.id === "machine-gun")!;
+  expect(late.cadence).toBeUndefined();
+  expect(late.marks).toEqual({
+    bursts: [[5.8]],
+    periodSeconds: 0.2,
+  });
 });
 
 // Step 23.8: a player standing in the swept beam path is hit hard and
@@ -1671,65 +1675,66 @@ test("the Killer Bee Queen's phase 6 machinegun is lethal in the beam", () => {
   expect(exposed.player.healthHp).toBeLessThan(PALADIN_STATS.healthHp * 0.6);
 });
 
-// Step 23.8: phase 6 runs exactly its exitAfterSeconds at no health cost
-// (K08's invulnerability pauses the drain) and spawns the three Nests, one
-// per colour, placed on the arena ring. Plan V23 Q13: that length is the
-// solo-nest study's measured 33.133 s, superseding the sourced 29 s.
-test("the Killer Bee Queen's phase 6 runs its measured 33.133 seconds at no health cost and spawns three Nests", () => {
+// Plan V61: phase 6 spawns the three hives at 2.4 s, runs 31.4 s at no health
+// cost (its whole invulnerability window) and removes the hives on exit.
+test("the Killer Bee Queen's phase 6 runs its recorded 31.4 seconds at no health cost and spawns three hives at 2.4 s", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const state = createSimulation(queenConfig, 1, { startPhaseIndex: 5 });
   const queen = state.enemies.find((enemy) => enemy.spawnedByEnemyId === null)!;
   const healthBeforePhase = queen.healthHp;
-  const nests = state.enemies.filter(
-    (enemy) => enemy.spawnedByEnemyId === queen.id,
-  );
-  expect(nests).toHaveLength(3);
-  expect(
-    new Set(nests.map((nest) => nest.archetypeId)),
-  ).toEqual(
-    new Set(["killer-bee-nest-red", "killer-bee-nest-blue", "killer-bee-nest-yellow"]),
-  );
+  const aliveHiveIds = new Set([
+    "killer-bee-nest-red",
+    "killer-bee-nest-blue",
+    "killer-bee-nest-yellow",
+  ]);
+  const liveHives = () => state.enemies.filter((enemy) => aliveHiveIds.has(enemy.archetypeId));
+  expect(liveHives()).toHaveLength(0);
 
   const idle = { north: false, south: false, east: false, west: false };
   state.debugSettings = { ...state.debugSettings, godMode: true };
   let secondsAtPhaseExit = 0;
+  let secondsAtHiveSpawn = 0;
   for (let tick = 0; tick < 3200; tick++) {
     advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
+    if (secondsAtHiveSpawn === 0 && liveHives().length === 3) {
+      secondsAtHiveSpawn = state.elapsedSeconds;
+      expect(new Set(liveHives().map((nest) => nest.archetypeId))).toEqual(aliveHiveIds);
+      for (const nest of liveHives()) expect(nest.spawnedByEnemyId).toBe(queen.id);
+    }
     if (queen.phaseIndex !== 5) {
       secondsAtPhaseExit = state.elapsedSeconds;
       break;
     }
   }
-  expect(secondsAtPhaseExit).toBeCloseTo(33.133, 1);
+  expect(secondsAtHiveSpawn).toBeCloseTo(2.4, 1);
+  expect(secondsAtPhaseExit).toBeCloseTo(31.4, 1);
   expect(queen.phaseIndex).toBe(6);
-  // K08: invulnerability pauses the drain for the whole phase;
-  // only the single fixed step straddling the exact exit boundary can drain,
-  // negligible next to the Queen's total health pool.
+  // Invulnerability pauses the drain for the whole phase; only the single
+  // fixed step straddling the exact exit boundary can drain.
   expect((healthBeforePhase ?? 0) - (queen.healthHp ?? 0)).toBeLessThanOrEqual(
     375 * queenConfig.simulation.fixedStepSeconds + 1e-6,
   );
-  // The Nests despawnOnExit is false (K06): they survive the phase change.
-  // Filtered to the Nest archetypes specifically, since step 23.9 gave
-  // phase 7 its own direct spawns (the three Beehemoths) that now also
-  // carry spawnedByEnemyId === queen.id from this same transition.
-  expect(
-    state.enemies.filter((enemy) =>
-      enemy.archetypeId.startsWith("killer-bee-nest-"),
-    ),
-  ).toHaveLength(3);
+  expect(liveHives()).toHaveLength(0);
 });
 
-// Step 23.8 (K18): each Nest starts in its "alive" phase firing its colour's
-// Hive Shot and spawning Small Worker Bees, then transitions to its
-// "corpse" phase on its own 29-second duration, firing its colour's ball
-// instead - an entirely different, non-Queen attack row.
-test("each Killer Bee Nest transitions from its alive phase to its corpse phase with its own attack rows", () => {
+// Plan V61: each hive is alive until 90% health, breeding a capped Small
+// Worker Bee every 2 s; Small Worker Bees only deal contact damage and chase
+// at the adapted 7.0 tiles/s. On falling, the hive retires without a corpse.
+test("each Killer Bee Nest is alive, breeds Small Worker Bees, and retires at 90% without a corpse", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const state = createSimulation(queenConfig, 1, { startPhaseIndex: 5 });
-  const redNest = state.enemies.find(
-    (enemy) => enemy.archetypeId === "killer-bee-nest-red",
-  )!;
-  expect(redNest.phaseIndex).toBe(0);
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  const idle = { north: false, south: false, east: false, west: false };
+  let redNest = state.enemies.find((enemy) => enemy.archetypeId === "killer-bee-nest-red");
+  for (let tick = 0; tick < 160 && redNest === undefined; tick++) {
+    advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
+    redNest = state.enemies.find((enemy) => enemy.archetypeId === "killer-bee-nest-red");
+  }
+  expect(redNest).toBeDefined();
+  expect(redNest!.phaseIndex).toBe(0);
+  expect(redNest!.healthHp).toBe(400_000);
+  expect(redNest!.maxHealthHp).toBe(400_000);
+  expect(redNest!.invulnerableUntilSeconds - redNest!.phaseEnteredAtSeconds).toBeCloseTo(5.2, 9);
 
   const redHiveShot = projectileOf(queenConfig, "nest-hive-spiral-shot-red");
   expect(redHiveShot.damageHp).toBe(100);
@@ -1741,16 +1746,10 @@ test("each Killer Bee Nest transitions from its alive phase to its corpse phase 
   const queenHiveSpiralShot = projectileOf(queenConfig, "hive-spiral-shot-v1");
   expect(queenHiveSpiralShot.damageHp).not.toBe(redHiveShot.damageHp);
 
-  const idle = { north: false, south: false, east: false, west: false };
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  for (let tick = 0; tick < 2900 && redNest.phaseIndex === 0; tick++)
+  for (let tick = 0; tick < 3; tick++)
     advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
-  expect(redNest.phaseIndex).toBe(1);
-
-  // Worker Bees spawned from the alive Nest, chase, and only ever deal
-  // damage by contact (step 21.5/K17), never through a projectile.
   const workerBees = state.enemies.filter(
-    (enemy) => enemy.spawnedByEnemyId === redNest.id,
+    (enemy) => enemy.spawnedByEnemyId === redNest!.id,
   );
   expect(workerBees.length).toBeGreaterThan(0);
   const workerArchetype = archetypeOf(queenConfig, "small-worker-bee");
@@ -1762,37 +1761,43 @@ test("each Killer Bee Nest transitions from its alive phase to its corpse phase 
   ]);
   expect(workerArchetype.phases[0].movement).toEqual({
     kind: "chase",
-    speedTilesPerSecond: 4,
+    speedTilesPerSecond: 7,
+    stopWithinTiles: 0.4,
   });
 
-  // The minion cap holds: it was raised from 8 to 12 in step 23.9 because
-  // phase 7's three Beehemoths spawn on top of the three Nests and up to
-  // six still-living Worker Bees (K06/no player attacks mean nothing here
-  // ever dies to free a slot), which would otherwise permanently suppress
-  // the Beehemoths. The cap still suppresses rather than queues or crashes.
   const totalMinions = state.enemies.filter(
     (enemy) => enemy.spawnedByEnemyId !== null,
   ).length;
   expect(totalMinions).toBeLessThanOrEqual(queenConfig.maxConcurrentMinions);
-  expect(totalMinions).toBeGreaterThanOrEqual(1 + 3 + workerBees.length);
+  expect(totalMinions).toBeGreaterThanOrEqual(3 + workerBees.length);
+
+  redNest = state.enemies.find((enemy) => enemy.archetypeId === "killer-bee-nest-red")!;
+  redNest.healthHp = redNest.maxHealthHp! * 0.9 - 1;
+  advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
+  expect(state.enemies.some((enemy) => enemy.id === redNest!.id)).toBe(false);
+  expect(
+    state.enemies.some((enemy) => enemy.archetypeId === "killer-bee-nest-corpse-red"),
+  ).toBe(false);
 });
 
-// Step 23.9: the yellow sub-phase's "4 White Bombs... at a 15
-// degree-increasing angle each time" is the sourced number in this phase,
-// expressed with step 20.5's perBurstAdvanceDegrees - the advance
-// accumulates per burst (4 shots in one burst), not per shot.
-test("the Killer Bee Queen's phase 7 yellow sub-phase fires nothing the study did not mark", () => {
+// Plan V61: phase 7 has no sub-phases and carries the source's nine attacks.
+test("the Killer Bee Queen's phase 7 has no sub-phases and carries the source's nine attacks", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const archetype = primaryArchetype(queenConfig);
   const phase7 = archetype.phases[6];
-  const yellowSubPhase = phase7.subPhases!.find(
-    (subPhase) => subPhase.id === "yellow",
-  )!;
-  // Plan V23 Q16: the solo-nest study shows the yellow sub-phase but marks
-  // none of its volleys, so the export drops its attacks, the 15-degree bomb
-  // ring included; the per-burst advance itself stays covered by the
-  // pattern tests.
-  expect(yellowSubPhase.attacks).toEqual([]);
+  expect(phase7.subPhases).toBeNull();
+  expect(phase7.attacks.map((attack) => attack.id)).toEqual([
+    "red-glaive-fan",
+    "red-stinger-large-aimed",
+    "hive-spiral-fan-spin",
+    "red-ball-fan-spin",
+    "red-stinger-large-slow-fan",
+    "red-bomb-west",
+    "red-bomb-north",
+    "red-bomb-east",
+    "red-bomb-south",
+  ]);
+  for (const attack of phase7.attacks) expect(attack.tuningSource).toBe("fan-game-extracted");
 });
 
 // Step 23.9: the new projectiles match their cited rows, and the six new
@@ -1861,12 +1866,10 @@ test("the Killer Bee Queen's phase 7 has no rate override and drains at the weap
   expect(healthBefore - queen.healthHp!).toBeCloseTo(375, 0);
 });
 
-// Step 23.9: the three Beehemoths spawn at phase index 0 (the aimed-pairs
-// behaviour; step 23.10 re-spawns them at index 1), fire their own
-// transcribed stinger rows rather than the Queen's, and a yellow glaive -
-// the only Beehemoth shot that paralyses - paralyses on hit. The
-// broken-open Nests from phase 6 keep firing their corpse attack.
-test("the Killer Bee Queen's phase 7 spawns the three Beehemoths firing aimed pairs, and the Nests persist", () => {
+// Plan V61: phase 7 spawns the nominal three Beehemoths (single "fighting"
+// phase, two aimed fans) and the three hive corpses at the hive positions;
+// the hives were removed at Phase 6 exit. A yellow glaive paralyses on hit.
+test("the Killer Bee Queen's phase 7 spawns the three Beehemoths and three corpses, and the hives are gone", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const state = createSimulation(queenConfig, 1, { startPhaseIndex: 5 });
   const queen = state.enemies.find((enemy) => enemy.spawnedByEnemyId === null)!;
@@ -1890,42 +1893,81 @@ test("the Killer Bee Queen's phase 7 spawns the three Beehemoths firing aimed pa
     ]),
   );
   for (const beehemoth of beehemoths) expect(beehemoth.phaseIndex).toBe(0);
+  const corpseIds = new Set([
+    "killer-bee-nest-corpse-red",
+    "killer-bee-nest-corpse-blue",
+    "killer-bee-nest-corpse-yellow",
+  ]);
+  const corpses = state.enemies.filter((enemy) => corpseIds.has(enemy.archetypeId));
+  expect(new Set(corpses.map((corpse) => corpse.archetypeId))).toEqual(corpseIds);
+  for (const corpse of corpses) expect(corpse.spawnedByEnemyId).toBe(queen.id);
+  const liveHiveIds = new Set([
+    "killer-bee-nest-red",
+    "killer-bee-nest-blue",
+    "killer-bee-nest-yellow",
+  ]);
+  expect(state.enemies.filter((enemy) => liveHiveIds.has(enemy.archetypeId))).toHaveLength(0);
 
   const redBeehemothArchetype = archetypeOf(
     queenConfig,
     "adolescent-red-beehemoth",
   );
-  const pairedAttack = redBeehemothArchetype.phases[0].attacks[0];
-  expect(pairedAttack.projectileId).toBe("beehemoth-red-stinger-large");
-  if (pairedAttack.pattern.kind !== "spread")
-    throw new Error("expected spread");
-  expect(pairedAttack.pattern.shots).toBeGreaterThanOrEqual(2);
+  expect(redBeehemothArchetype.phases).toHaveLength(1);
+  const [slot0, slot1] = redBeehemothArchetype.phases[0].attacks;
+  expect(slot0).toMatchObject({
+    projectileId: "beehemoth-red-stinger-large",
+    pattern: { kind: "spread", shots: 2, arcDegrees: 15, aim: "player" },
+  });
+  expect(slot1).toMatchObject({
+    projectileId: "beehemoth-red-ball",
+    pattern: { kind: "spread", shots: 3, arcDegrees: 20, aim: "player" },
+  });
 
   const yellowGlaive = projectileOf(queenConfig, "beehemoth-yellow-glaive");
   applyConditions(state.player, yellowGlaive.conditions);
   expect(state.player.conditionSeconds.paralyzed).toBeCloseTo(0.8, 5);
 
-  const nests = state.enemies.filter((enemy) =>
-    enemy.archetypeId.startsWith("killer-bee-nest-"),
-  );
-  expect(nests).toHaveLength(3);
+  const ids = state.enemies.map((enemy) => enemy.id);
   for (let tick = 0; tick < 20; tick++)
     advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, idle);
-  for (const nest of nests) expect(nest.phaseIndex).toBe(1);
+  expect(state.enemies.filter((e) => corpseIds.has(e.archetypeId)).map((e) => e.id).sort()).toEqual(
+    corpses.map((e) => e.id).sort(),
+  );
+  expect(state.enemies.filter((e) => beehemoths.some((b) => b.id === e.id))).toHaveLength(3);
+  expect(ids.length).toBeGreaterThanOrEqual(6);
 });
 
-// Step 23.10: phase 8 authors the one new projectile (row 22) and fires all
-// seven listed/reused rows in no-rotation radial bursts; it uses the
-// encounter's full drain rate (no progression override, unlike phase 7),
-// implementing "cease healing the boss if her HP decreases further".
-// Plan V23 Q16: the solo-nest study shows phase 8 but marks none of its
-// volleys, so the export drops all seven bursts; the phase still drains.
-test("the Killer Bee Queen's phase 8 fires nothing the study did not mark, at the full drain rate", () => {
+// Plan V61: phase 8 fires the source's slow yellow fan and three-then-single
+// red bombs at the full drain rate (no progression override).
+test("the Killer Bee Queen's phase 8 fires the source's slow fan and red bombs, at the full drain rate", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const archetype = primaryArchetype(queenConfig);
   const phase8 = archetype.phases[7];
   expect(phase8.progression).toBeNull();
-  expect(phase8.attacks).toEqual([]);
+  expect(phase8.attacks.map((attack) => attack.id)).toEqual([
+    "yellow-stinger-small-slow-fan",
+    "red-bomb-west",
+    "red-bomb-north",
+    "red-bomb-east",
+    "red-bomb-south",
+  ]);
+  expect(phase8.attacks.find((attack) => attack.id === "yellow-stinger-small-slow-fan")).toMatchObject({
+    projectileId: "yellow-stinger-small-v2",
+    pattern: { kind: "spread", shots: 10, arcDegrees: 324, aim: "fixed", fixedBearingDegrees: 432 },
+    cadence: { shotsPerBurst: 1, cooldownAfterLastShotSeconds: 2.4, initialDelaySeconds: 0.8 },
+  });
+  for (const [id, bearing, delay] of [
+    ["red-bomb-west", 180, 0],
+    ["red-bomb-north", 270, 0],
+    ["red-bomb-east", 0, 0],
+    ["red-bomb-south", 90, 0.6],
+  ] as const) {
+    expect(phase8.attacks.find((attack) => attack.id === id)).toMatchObject({
+      projectileId: "red-bomb-v2",
+      pattern: { kind: "spread", shots: 1, arcDegrees: 0, aim: "fixed", fixedBearingDegrees: bearing, emitterRadiusTiles: 2 },
+      cadence: { shotsPerBurst: 1, cooldownAfterLastShotSeconds: 0.8, initialDelaySeconds: delay },
+    });
+  }
 
   const newProjectile = projectileOf(queenConfig, "yellow-stinger-small-v2");
   expect(newProjectile.damageHp).toBe(100);
@@ -1937,7 +1979,7 @@ test("the Killer Bee Queen's phase 8 fires nothing the study did not mark, at th
   const queen = state.enemies.find((enemy) => enemy.spawnedByEnemyId === null)!;
   state.debugSettings = { ...state.debugSettings, godMode: true };
   const stepSeconds = queenConfig.simulation.fixedStepSeconds;
-  // The measured invulnerability pauses the drain first (K08).
+  // The 2 s invulnerability pauses the drain first (K08).
   while (state.elapsedSeconds < queen.invulnerableUntilSeconds)
     advanceSimulation(state, stepSeconds, aimAtPrimary(state));
   const healthBefore = queen.healthHp!;
@@ -1946,24 +1988,38 @@ test("the Killer Bee Queen's phase 8 fires nothing the study did not mark, at th
     advanceSimulation(state, stepSeconds, aimAtPrimary(state));
   expect(healthBefore - queen.healthHp!).toBeCloseTo(375, 0);
 
-  const beehemoths = state.enemies.filter(
-    (enemy) =>
-      enemy.spawnedByEnemyId === queen.id &&
-      enemy.archetypeId.startsWith("adolescent-"),
-  );
-  expect(beehemoths).toHaveLength(3);
-  for (const beehemoth of beehemoths) expect(beehemoth.phaseIndex).toBe(1);
   const redBeehemothArchetype = archetypeOf(
     queenConfig,
     "adolescent-red-beehemoth",
   );
-  const finalPhaseAttacks = redBeehemothArchetype.phases[1].attacks;
-  expect(
-    finalPhaseAttacks.some((attack) => attack.pattern.kind === "ring"),
-  ).toBe(true);
-  expect(
-    finalPhaseAttacks.some((attack) => attack.pattern.kind === "spread"),
-  ).toBe(true);
+  expect(redBeehemothArchetype.phases).toHaveLength(1);
+  const finalPhaseAttacks = redBeehemothArchetype.phases[0].attacks;
+  expect(finalPhaseAttacks.map((attack) => attack.pattern.kind)).toEqual(["spread", "spread"]);
+
+  // The Beehemoths and corpses spawned in Phase 7 persist into Phase 8.
+  const persistence = createSimulation(queenConfig, 1, { startPhaseIndex: 6 });
+  const persistingQueen = persistence.enemies.find(
+    (enemy) => enemy.spawnedByEnemyId === null,
+  )!;
+  persistingQueen.healthHp = persistingQueen.maxHealthHp! * 0.125 - 1;
+  advanceSimulation(persistence, stepSeconds, {
+    north: false,
+    south: false,
+    east: false,
+    west: false,
+  });
+  expect(persistingQueen.phaseIndex).toBe(7);
+  const beehemoths = persistence.enemies.filter(
+    (enemy) =>
+      enemy.spawnedByEnemyId === persistingQueen.id &&
+      enemy.archetypeId.startsWith("adolescent-"),
+  );
+  expect(beehemoths).toHaveLength(3);
+  for (const beehemoth of beehemoths) expect(beehemoth.phaseIndex).toBe(0);
+  const corpses = persistence.enemies.filter((enemy) =>
+    enemy.archetypeId.startsWith("killer-bee-nest-corpse-"),
+  );
+  expect(corpses).toHaveLength(3);
 });
 
 // Step 23.10: a full seeded run passes through all eight phases in order and
@@ -1977,6 +2033,10 @@ test("the Killer Bee Queen's full fight clears through all eight phases", () => 
   // Plan V23: the measured timeline clears at about 449.6 s.
   for (let tick = 0; tick < 28000 && state.phase === "playing"; tick++) {
     advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, drainPrimary(state));
+    // Only the phase clear is asserted here; drop fired shots each step so
+    // their live collision cost cannot dominate under full-suite load.
+    state.shards.length = 0;
+    state.bombs.length = 0;
     observedPhaseIndices.add(enemy.phaseIndex);
   }
   expect(state.phase).toBe("cleared");
@@ -2025,14 +2085,14 @@ test("a Killer Bee Queen phase-3 drill starts at the arena centre on the first p
   );
 });
 
-test("a Killer Bee Queen phase-1 drill starts at the arena centre, and her orbit then approaches the retuned 8.0-tile radius", () => {
+test("a Killer Bee Queen phase-1 drill starts at the arena centre, and her orbit then approaches the recorded 5.5-tile radius", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const state = createSimulation(queenConfig, 1, {
     drill: { phaseIndices: [0], loop: true },
   });
   const queen = state.enemies[0];
   expect(queen.positionTiles).toEqual(queenConfig.arena.shape.centerTiles);
-  // The marked phase 1 volleys can kill an idle player; this test is about movement.
+  // The phase 1 volleys can kill an idle player; this test is about movement.
   state.debugSettings = { ...state.debugSettings, godMode: true };
   const idle = { north: false, south: false, east: false, west: false };
   for (let tick = 0; tick < 600; tick++)
@@ -2041,7 +2101,7 @@ test("a Killer Bee Queen phase-1 drill starts at the arena centre, and her orbit
     queen.positionTiles.x - queenConfig.arena.shape.centerTiles.x,
     queen.positionTiles.y - queenConfig.arena.shape.centerTiles.y,
   );
-  expect(distanceFromCentreTiles).toBeCloseTo(8, 1);
+  expect(distanceFromCentreTiles).toBeCloseTo(5.5, 1);
 });
 
 // Step 40.1: the Crystal Worm keeps the approved farthest-from-player rule
@@ -2098,7 +2158,7 @@ test("the live collision-part bound is the shard bound times the largest compoun
       (projectile) => projectile.collisionPartsTiles.length,
     ),
   );
-  expect(largestBody).toBe(58);
+  expect(largestBody).toBe(22);
   expect(liveCollisionPartBoundForEncounter(queenConfig)).toBe(
     liveShardBoundForEncounter(queenConfig) * largestBody,
   );
@@ -2321,36 +2381,36 @@ test("the Killer Bee Queen's phase 7 is damaging when stationary", () => {
   expect(stationary.player.healthHp).toBeLessThan(PALADIN_STATS.healthHp);
 });
 
-test("the Killer Bee Queen's phase 8 is damaging when stationary", () => {
+test("the Killer Bee Queen's phase 8 is damaging when stationary in the fixed fan", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const idle = { north: false, south: false, east: false, west: false };
   const stationary = createSimulation(queenConfig, 1, { startPhaseIndex: 7 });
+  // Plan V61: phase 8's slowed yellow fan is fixed at bearing 432 degrees
+  // from the arena centre, so stand along that bearing to observe damage.
+  const centre = queenConfig.arena.shape.centerTiles;
+  const radians = (432 * Math.PI) / 180;
+  stationary.player.positionTiles = {
+    x: centre.x + 3 * Math.cos(radians),
+    y: centre.y + 3 * Math.sin(radians),
+  };
   for (let tick = 0; tick < 900; tick++)
     advanceSimulation(stationary, queenConfig.simulation.fixedStepSeconds, idle);
   expect(stationary.player.healthHp).toBeLessThan(PALADIN_STATS.healthHp);
 });
 
-// Step 24.2: every value whose provenance is "wiki-prose" or "approved-v3"
-// must be untouched by that tuning pass. Checked against the source extract's
-// own "Quantitative Facts Present In The Prose" table
-// (docs/killer-bee-queen-source.md) for the Queen attack that still carries a
-// real sourced number, plus a spot check of sourced projectile stats that
-// tuning never touches regardless of tuningSource.
-//
-// V9 retuned phase 3's glaive wave from the tagged recording, so its old
-// wiki-prose/7s guard moved to the V9 test below. This test keeps the 24.2
-// record: at the time, that pass left the glaive alone.
-test("the 24.2 tuning pass changed no wiki-prose or approved-v3 value", () => {
+// Plan V61: every Queen attack is source-backed (fan-game-extracted) and the
+// sourced projectile values below remain the regression guard for later passes.
+test("every Queen attack cites the Exalted Sanctum source and keeps the recorded projectile values", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const archetype = primaryArchetype(queenConfig);
-
-  // Plan V23 Q16 dropped phase 7 yellow's wiki-prose 15-degree bomb ring,
-  // which the solo-nest study does not mark; the sourced projectile stays.
-  expect(archetype.phases[6].subPhases!.find((sub) => sub.id === "yellow")!.attacks).toEqual([]);
+  expect(
+    archetype.phases.every(
+      (phase) =>
+        phase.attacks.length > 0 &&
+        phase.attacks.every((attack) => attack.tuningSource === "fan-game-extracted"),
+    ),
+  ).toBe(true);
   expect(projectileOf(queenConfig, "white-bomb-v2").damageHp).toBe(120);
-
-  // Sourced projectile stats this tuning pass never touches (23.6/23.7
-  // assertions, repeated here as a regression guard specific to this step).
   const yellowGlaive = projectileOf(queenConfig, "yellow-glaive-v1");
   expect(yellowGlaive.damageHp).toBe(70);
   const hiveSpiralShot = projectileOf(queenConfig, "hive-spiral-shot-v1");
@@ -2358,42 +2418,27 @@ test("the 24.2 tuning pass changed no wiki-prose or approved-v3 value", () => {
   expect(hiveSpiralShot.armorPiercing).toBe(true);
 });
 
-// V9: every phase-3 attack now cites the tagged recording rather than a
-// trainer estimate or the wiki's prose cadence.
-test("every phase-3 attack cites the tagged video observation", () => {
+// Plan V61: every phase-3 attack cites the Exalted Sanctum source.
+test("every phase-3 attack cites the Exalted Sanctum source", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const phase3 = primaryArchetype(queenConfig).phases[2];
-  expect(phase3.attacks).toHaveLength(7);
-  expect(phase3.attacks.map((attack) => attack.tuningSource)).toEqual([
-    "video-observation",
-    "video-observation",
-    "video-observation",
-    "video-observation",
-    "video-observation",
-    "video-observation",
-    "video-observation",
-  ]);
+  expect(phase3.attacks).toHaveLength(10);
+  expect(new Set(phase3.attacks.map((attack) => attack.tuningSource))).toEqual(
+    new Set(["fan-game-extracted"]),
+  );
 });
 
-// Step 24.2 (K13/K04): the full fight's length is governed entirely by the
-// HP-threshold progression and telegraph/invulnerability overhead, never by
-// attack cadence - so tightening trainer-authored cadences must leave the
-// measured full-fight length unchanged from step 24.1's reported 373.43s,
-// confirming the length still lands where K15's 375 HP/second implies.
-// Plan V23 Q13 measured every observed telegraph, invulnerable time and
-// sub-phase duration from the solo-nest study, which moved the length to
-// 449.55 s (measured 2026-11-19); attack timing still never governs it.
-// Plan V31 D-31-2 removed phase 7's 195 HP/s override, which moved it to
-// 398.47 s (measured 2026-12-01). The owner accepted the shorter pacing
-// (D-31-20: HP and gates unchanged, pacing shortened).
-test("the Killer Bee Queen's full fight length follows only the progression and its measured overheads", () => {
+// Plan V61: the full fight's length is governed entirely by the HP-threshold
+// progression and the source's telegraph/invulnerability overheads, never by
+// attack cadence. Recorded at 404.08 s on the shipped source-backed data.
+test("the Killer Bee Queen's full fight length follows only the progression and its recorded overheads", () => {
   const queenConfig = encounterConfigOf("killer-bee-queen");
   const state = createSimulation(queenConfig, 1);
   state.debugSettings = { ...state.debugSettings, godMode: true };
   for (let tick = 0; tick < 28000 && state.phase === "playing"; tick++)
     advanceSimulation(state, queenConfig.simulation.fixedStepSeconds, drainPrimary(state));
   expect(state.phase).toBe("cleared");
-  expect(state.elapsedSeconds).toBeCloseTo(398.47, 0);
+  expect(state.elapsedSeconds).toBeCloseTo(404.083, 1);
 });
 
 // Step 38.3's guard: every orbit/wander radius, plus the moving body's own

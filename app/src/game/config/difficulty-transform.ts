@@ -86,12 +86,28 @@ function scaleSubPhase(subPhase: SubPhaseSpec, rate: number): SubPhaseSpec {
 }
 
 function scalePhase(phase: PhaseSpec, multipliers: DifficultyMultipliers): PhaseSpec {
-  const { fireRateMultiplier: rate, damageMultiplier: damage } = multipliers;
+  const { fireRateMultiplier: rate, damageMultiplier: damage, healthMultiplier: health } = multipliers;
   return {
     ...phase,
     attacks: scaleSegmentAttacks(phase.attacks, rate),
+    ...(phase.variants === undefined
+      ? {}
+      : {
+          variants: phase.variants.map((variant) => ({
+            ...variant,
+            attacks: scaleSegmentAttacks(variant.attacks, rate),
+          })),
+        }),
     subPhases: phase.subPhases === null ? null : phase.subPhases.map((subPhase) => scaleSubPhase(subPhase, rate)),
     ...(phase.contactDamageHp === undefined ? {} : { contactDamageHp: wholeHp(phase.contactDamageHp, damage) }),
+    ...(phase.healPerLivingMinion === undefined
+      ? {}
+      : {
+          healPerLivingMinion: {
+            ...phase.healPerLivingMinion,
+            amountHp: wholeHp(phase.healPerLivingMinion.amountHp, health),
+          },
+        }),
   };
 }
 
@@ -103,6 +119,9 @@ function scaleArchetype(archetype: EnemyArchetype, multipliers: DifficultyMultip
     ...(archetype.health === undefined
       ? {}
       : { health: { ...archetype.health, maxHealthHp: wholeHp(archetype.health.maxHealthHp, health) } }),
+    ...(archetype.selfHeal === undefined
+      ? {}
+      : { selfHeal: { ...archetype.selfHeal, amountHp: wholeHp(archetype.selfHeal.amountHp, health) } }),
     phases: archetype.phases.map((phase) => scalePhase(phase, multipliers)),
   };
 }
@@ -150,7 +169,8 @@ function assertSegment(attacks: readonly AttackSpec[], path: string): void {
  * through `validateEncounterConfig`, which most shipped static configurations never passed as a whole.
  * A multiplier of 1 leaves its values as authored, so that check is skipped. Each scaled cadence and
  * marks block goes through the authored timing rules; each scaled damage must be a finite whole
- * number >= 0 and each scaled maximum health a finite whole number > 0.
+ * number >= 0, and each scaled maximum health, self-heal and heal-per-minion amount a finite whole
+ * number > 0.
  */
 function assertScaledValues(config: EncounterConfig, multipliers: DifficultyMultipliers): void {
   const { fireRateMultiplier: rate, damageMultiplier: damage, healthMultiplier: health } = multipliers;
@@ -162,11 +182,22 @@ function assertScaledValues(config: EncounterConfig, multipliers: DifficultyMult
     if (damage !== 1) assertDamage(archetype.contactDamageHp, path);
     if (health !== 1 && archetype.health !== undefined && !wholeNumberAtLeast(archetype.health.maxHealthHp, 0, false))
       throw new RangeError(`${path} max health must be a finite whole number > 0`);
+    if (health !== 1 && archetype.selfHeal !== undefined && !wholeNumberAtLeast(archetype.selfHeal.amountHp, 0, false))
+      throw new RangeError(`${path} self-heal health must be a finite whole number > 0`);
     archetype.phases.forEach((phase, index) => {
       const phasePath = `${path}.phases[${index}]`;
       if (damage !== 1 && phase.contactDamageHp !== undefined) assertDamage(phase.contactDamageHp, phasePath);
+      if (
+        health !== 1 &&
+        phase.healPerLivingMinion !== undefined &&
+        !wholeNumberAtLeast(phase.healPerLivingMinion.amountHp, 0, false)
+      )
+        throw new RangeError(`${phasePath} heal-per-living-minion health must be a finite whole number > 0`);
       if (rate === 1) return;
       assertSegment(phase.attacks, phasePath);
+      phase.variants?.forEach((variant, variantIndex) =>
+        assertSegment(variant.attacks, `${phasePath}.variants[${variantIndex}]`),
+      );
       phase.subPhases?.forEach((subPhase, subIndex) =>
         assertSegment(subPhase.attacks, `${phasePath}.subPhases[${subIndex}]`),
       );

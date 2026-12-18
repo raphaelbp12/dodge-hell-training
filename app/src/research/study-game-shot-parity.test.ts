@@ -13,7 +13,14 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { AUTHORED_MONSTER_FILES } from "../game/config/data";
 import { DEFAULT_DEBUG_SETTINGS } from "../game/config/debug";
-import { attackSpecFromAuthored, encounterConfigOf, primaryArchetype } from "../game/config/encounter";
+import {
+  attackSpecFromAuthored,
+  encounterConfigOf,
+  primaryArchetype,
+  type AttackSpec,
+  type EncounterConfig,
+  type PhaseSpec,
+} from "../game/config/encounter";
 import type { Vector2 } from "../game/models";
 import { resolveBearings, scatterDrawCount, shotSpawnTiles } from "../game/simulation/patterns";
 import { activeAttacks } from "../game/simulation/phases";
@@ -308,39 +315,84 @@ describe("study-game shot parity: cadence tracks", () => {
 
   test("the study keeps at least one cadence track", () => expect(cadenceTracks.length).toBeGreaterThan(0));
 
+  /**
+   * A config whose one phase holds only `attack`, standing still, so the first
+   * wave is that attack's own: other attacks sharing its projectile in the
+   * shipped phase cannot fire first and answer for it.
+   */
+  function isolatedConfig(attack: AttackSpec, phaseIndex: number): EncounterConfig {
+    const source = archetype.phases[phaseIndex];
+    const phase: PhaseSpec = {
+      id: source.id,
+      enterAtHpFraction: 1,
+      exitAfterSeconds: null,
+      telegraphSeconds: source.telegraphSeconds,
+      invulnerableOnEnterSeconds: 0,
+      telegraphColor: source.telegraphColor,
+      movement: { kind: "stationary" },
+      progression: null,
+      attacks: [attack],
+      subPhases: null,
+      spawns: null,
+    };
+    return {
+      ...config,
+      archetypes: {
+        ...config.archetypes,
+        [archetype.id]: { ...archetype, phases: [phase] },
+      },
+    };
+  }
+
   test.each(cadenceTracks.map((track) => [keyOf(track), track] as const))(
     "%s fires the first wave the study's attack resolves",
     (_key, track) => {
       const attack = attackSpecFromAuthored(track.attack);
       const projectile = config.projectiles[attack.projectileId];
       if (attack.pattern.kind === "one-of") throw new Error("a cadence track has a single pattern");
+      const phaseIndex = archetype.phases.findIndex((phase) => phase.id === track.location.phaseId);
+      const state = createSimulation(isolatedConfig(attack, phaseIndex), SEED, {
+        drill: { phaseIndices: [0], loop: false },
+      });
+      setDebugSettings(state, { ...DEFAULT_DEBUG_SETTINGS, godMode: true });
+      const enemy = state.enemies.find((candidate) => candidate.archetypeId === archetype.id)!;
+      let shards: typeof state.shards = [];
+      let bombs: typeof state.bombs = [];
+      for (let tick = 0; tick < 60 / fixedStepSeconds && shards.length === 0 && bombs.length === 0; tick++) {
+        advanceSimulation(state, fixedStepSeconds, IDLE);
+        shards = state.shards.filter((shard) => shard.projectileId === attack.projectileId);
+        bombs = state.bombs.filter((bomb) => bomb.projectileId === attack.projectileId);
+      }
+      const clock = enemy.attackClocks[0];
       const expected = resolveBearings(attack.pattern, {
-        enemyPositionTiles: { x: 0, y: 0 },
-        playerPositionTiles: { x: 1, y: 0 },
-        ringPhaseRadians: attack.pattern.kind === "ring" ? attack.pattern.initialPhaseRadians : 0,
+        enemyPositionTiles: enemy.positionTiles,
+        playerPositionTiles: state.player.positionTiles,
+        enemyHeadingRadians: enemy.headingRadians,
+        arenaCenterTiles: state.config.arena.shape.centerTiles,
+        ringPhaseRadians: attack.pattern.kind === "ring" ? clock.ringPhaseRadians : 0,
         volleyIndexInBurst: 0,
         burstsFired: 0,
-        secondsSinceEpoch: 0,
+        secondsSinceEpoch: Math.max(0, state.elapsedSeconds - clock.epochSeconds),
       }).map((bearing) => degreesMod(degreesOf(bearing.bearingRadians))).sort((a, b) => a - b);
-      const phaseIndex = archetype.phases.findIndex((phase) => phase.id === track.location.phaseId);
-      const state = createSimulation(config, SEED, { drill: { phaseIndices: [phaseIndex], loop: false } });
-      setDebugSettings(state, { ...DEFAULT_DEBUG_SETTINGS, godMode: true });
-      let first: typeof state.shards = [];
-      for (let tick = 0; tick < 60 / fixedStepSeconds && first.length === 0; tick++) {
-        advanceSimulation(state, fixedStepSeconds, IDLE);
-        first = state.shards.filter((shard) => shard.projectileId === attack.projectileId);
-      }
-      const fired = first.map((shard) => degreesMod(degreesOf(shard.spawnOrientationRadians))).sort((a, b) => a - b);
+      const fired = [
+        ...shards.map((shard) => degreesMod(degreesOf(shard.spawnOrientationRadians))),
+        ...bombs.map((bomb) => degreesMod(degreesOf(bomb.orientationRadians))),
+      ].sort((a, b) => a - b);
       expect(fired).toHaveLength(expected.length);
       fired.forEach((bearing, index) =>
         expect(angleBetweenDegrees(bearing, expected[index])).toBeLessThanOrEqual(BEARING_TOLERANCE_DEGREES),
       );
-      first.forEach((shard) =>
-        expect(Math.hypot(shard.velocityTilesPerSecond.x, shard.velocityTilesPerSecond.y)).toBeCloseTo(
-          "speedTilesPerSecond" in projectile ? projectile.speedTilesPerSecond : NaN,
-          9,
-        ),
-      );
+      if (projectile.type === "bomb")
+        bombs.forEach((bomb) => expect(bomb.lifetimeSeconds).toBeCloseTo(projectile.travelSeconds, 9));
+      else {
+        const speed = "speedTilesPerSecond" in projectile ? projectile.speedTilesPerSecond : NaN;
+        shards.forEach((shard) =>
+          expect(Math.hypot(shard.velocityTilesPerSecond.x, shard.velocityTilesPerSecond.y)).toBeCloseTo(
+            speed,
+            9,
+          ),
+        );
+      }
     },
   );
 });
