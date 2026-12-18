@@ -583,6 +583,24 @@ for (const closeBy of ["Escape", "k"] as const) {
   });
 }
 
+// PR #186 review: K removed the focused Phases panel, focus fell to <body>, and the fight heard neither Esc nor R.
+test("Escape still resumes after K opened Controls over the Phases panel", async ({ page }) => {
+  await launch(page, false);
+  const status = page.getByLabel("Session status");
+  const dialog = page.getByRole("dialog", { name: "Controls", exact: true });
+  await page.getByRole("button", { name: "Phases", exact: true }).click();
+  await expect(page.getByRole("complementary", { name: "Phase selection" })).toBeVisible();
+
+  await page.keyboard.press("k");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByLabel("Paused overlay")).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(status).toHaveText("Active");
+});
+
 test("focus loss freezes simulation until explicit resume and clears held input", async ({
   page,
 }) => {

@@ -22,6 +22,7 @@ import { DEBUG_RULES_VERSION, type DebugSettings } from "../game/config/debug";
 import { PhaseSelector } from "./PhaseSelector";
 import { ControlsDialog } from "./ControlsDialog";
 import { useControlsHotkey } from "./useControlsHotkey";
+import { focusFacts } from "../game/phaser/overlay-visibility";
 import { KeyHints } from "./KeyHints";
 import { ResultsPanel } from "./ResultsPanel";
 import type { ReplayFile } from "../game/replay/replay";
@@ -119,6 +120,8 @@ export function EncounterScreen({
   const phaseButton = useRef<HTMLButtonElement>(null);
   const runtime = encounterHandle;
   const [controlsOpen, setControlsOpen] = useState(false);
+  /** Set by the scene's first view, which it publishes at the end of its create(). */
+  const scenePublished = useRef(false);
   const [phaseOpen, setPhaseOpen] = useState(false);
   const [replay, setReplay] = useState<ReplayFile | null>(null);
   const [bestSaved, setBestSaved] = useState(false);
@@ -194,6 +197,7 @@ export function EncounterScreen({
       host.current!,
       (nextView) => {
         if (!active) return;
+        scenePublished.current = true;
         zoomPreference.current = nextView.zoom;
         setView(nextView);
       },
@@ -260,6 +264,13 @@ export function EncounterScreen({
     if (!initialChallenge) runtime.current?.setDebugSettings(debugSettings);
   }, [debugSettings, initialChallenge]);
   const showControls = (open: boolean) => {
+    // The scene exists before its create() has run: told about Controls that early, it throws and stays stuck.
+    if (open && !scenePublished.current) return;
+    // Controls gives focus back to where it was. Outside <main>, or in the Phases panel that closes here, that
+    // leaves it on <body>, where the scene hears neither Esc nor R: the arena takes it first.
+    const focused = document.activeElement;
+    if (open && (!focusFacts(focused).inAppMain || focused?.closest("#phase-selector")))
+      host.current?.focus({ preventScroll: true });
     if (open) setPhaseOpen(false);
     runtime.current?.setControlsOpen(open);
     setControlsOpen(open);

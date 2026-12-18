@@ -1,5 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ReactNode } from "react";
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import { DEBUG_RULES_VERSION, DEFAULT_DEBUG_SETTINGS } from "../game/config/debug";
 import { encounterConfigOf } from "../game/config/encounter";
@@ -90,7 +91,10 @@ function mount(overrides: Partial<Props> = {}) {
     sessionTools: <span>tools</span>,
     ...overrides,
   };
-  const utils = render(<EncounterScreen {...props} />);
+  // Inside <main>, as the app renders it: the screen asks whether focus is in there.
+  const utils = render(<EncounterScreen {...props} />, {
+    wrapper: ({ children }: { children: ReactNode }) => <main>{children}</main>,
+  });
   return { ...utils, props, saved, onHistoryChange, zoomSet };
 }
 
@@ -216,6 +220,7 @@ test("Phases pauses and opens the selector, and closing it resumes", async () =>
 test("Controls opens the dialog and closing it tells the handle", async () => {
   const user = userEvent.setup();
   mount();
+  publish(encounterView({ status: "running" }));
   await user.click(screen.getByRole("button", { name: "Controls" }));
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(true);
   expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
@@ -372,12 +377,50 @@ test("the ended section follows playback.atEnd, even with no result", async () =
 test("K opens Controls and closes it again, telling the handle each time", async () => {
   const user = userEvent.setup();
   mount();
+  publish(encounterView({ status: "running" }));
   await user.keyboard("k");
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(true);
   expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
   await user.keyboard("k");
   expect(handle.setControlsOpen).toHaveBeenLastCalledWith(false);
   expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+});
+
+// PR #186 review: the scene exists before its create() has run, and telling it about Controls that early threw and left it stuck.
+test("the Controls button and K do nothing until the scene has published its first view", async () => {
+  const user = userEvent.setup();
+  mount();
+  await user.keyboard("k");
+  await user.click(screen.getByRole("button", { name: "Controls" }));
+  expect(handle.setControlsOpen).not.toHaveBeenCalled();
+  expect(screen.queryByRole("dialog", { name: "Controls" })).not.toBeInTheDocument();
+  publish(encounterView({ status: "countdown" }));
+  await user.keyboard("k");
+  expect(handle.setControlsOpen).toHaveBeenLastCalledWith(true);
+  expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
+});
+
+// PR #186 review: K removed the focused Phases panel, focus fell to <body>, and the scene hears no key from there.
+test("K over the open Phases panel hands focus to the arena, so Esc and R reach the fight once Controls closes", async () => {
+  const user = userEvent.setup();
+  mount();
+  publish(encounterView({ status: "running", phaseCount: 8 }));
+  await user.click(screen.getByRole("button", { name: "Phases" }));
+  expect(document.activeElement?.closest("#phase-selector")).not.toBeNull();
+  await user.keyboard("k");
+  expect(screen.getByRole("dialog", { name: "Controls" })).toBeInTheDocument();
+  await user.keyboard("k");
+  expect(screen.getByRole("region", { name: "Encounter" })).toHaveFocus();
+});
+
+test("the Controls button keeps the focus it was given, also over the open Phases panel", async () => {
+  const user = userEvent.setup();
+  mount();
+  publish(encounterView({ status: "running", phaseCount: 8 }));
+  await user.click(screen.getByRole("button", { name: "Phases" }));
+  await user.click(screen.getByRole("button", { name: "Controls" }));
+  await user.click(screen.getByRole("button", { name: "Close" }));
+  expect(screen.getByRole("button", { name: "Controls" })).toHaveFocus();
 });
 
 test("Escape on Controls opened over the pause card closes the dialog and resumes nothing", async () => {

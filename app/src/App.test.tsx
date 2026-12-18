@@ -484,6 +484,8 @@ test("Home resets the live selection and closes the phase panel", async () => {
 test("live Controls and the live phase panel are mutually exclusive", async () => {
   const user = userEvent.setup();
   const phasesButton = await launchLive(user);
+  // Controls waits for the scene's first view.
+  act(() => adapter.publish!(runningView));
   await user.click(phasesButton);
   expect(
     screen.getByRole("complementary", { name: "Phase selection" }),
