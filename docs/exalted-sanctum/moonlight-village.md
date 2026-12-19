@@ -119,6 +119,19 @@ The character is about 26 pixels wide without its sword, and ours is 0.556 tiles
 
 Miko herself is our own drawing, on the boss card and in the fight. In the screenshot one of her cells is 6.19 pixels, which is 7.27 cells for one of our tiles, so she stands 2.2 tiles tall; her shots leave from 86% of the way down, near her feet. Her 1.4-tile body is not drawn. It never matters in this phase: she deals no contact damage and cannot be hurt.
 
+### Floral Burst
+
+Sheet section 6 (damage, 46.4 s on the clock, `strikeClockMultiplier` 2, 5.2 s of rest after it). She walks to the centre at 8 tiles/s and stays. Eighteen fires, 35 attacks, all tested in `dancer-miko-floral-burst.test.ts` against the sheet's check values.
+
+| Fire | How it is built | Difference from the script |
+| ---- | --------------- | -------------------------- |
+| P1 to P8 (warnings, fans, walls) | A hidden `miko-burst-spawner` (22.7 s) places `miko-fan-caster` every 6.4 s and `miko-wall-caster` 3.6 s into each cycle, each at its own draw of 0.5 tiles from the centre at bearing 0, 30 or 60. A caster walks to the centre at 0.1 tiles/s, so its heading is its bearing + 180; its four-arm rings use `aim: "front"` and leave from the centre (`volleyOrigins`), so all fires of one half-cycle share one random angle | The first warning of each cycle leaves two steps late (one for the caster's birth, one for its first heading). Caster times are written from its birth: the fan at 1.9833 s, the second warning at 0.7833 s |
+| P6 at 22.8 s | A boss attack, a `one-of` of three turned rings | None. The wall caster of that cycle is never born because the spawner is gone at 22.7 s |
+| P9 to P16 | The eight leaf fires, copied from Beauty is Solitary | A fan takes one of 15 bearings 2.5 degrees apart instead of any within 17.5 |
+| P17, P18 | Two attacks each, `FROM-LIST` of the 12 places of the two helpers on a turning circle | None |
+
+Gap G6: the warning is a harmless moving shot; `staged` makes it harmless while it flies. The spin of the drawings (gap G7) and the hit area (the point rule of `projectiles.json`) are as in every phase.
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.
