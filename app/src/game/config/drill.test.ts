@@ -128,6 +128,10 @@ test("phase labels derive from the authored id", () => {
   expect(phaseLabel("phase-3-pond-barrage", 2)).toBe("Phase 3 - Pond Barrage");
   expect(phaseLabel("phase-2-color-chase", 1)).toBe("Phase 2 - Color Chase");
   expect(phaseLabel("phase-8-final", 7)).toBe("Phase 8 - Final");
+  expect(phaseLabel("phase-2-natures-cycle", 1)).toBe("Phase 2 - Nature's Cycle");
+  expect(phaseLabel("phase-5-lifes-everlasting-bloom", 4)).toBe("Phase 5 - Life's Everlasting Bloom");
+  expect(phaseLabel("phase-3-natures", 2)).toBe("Phase 3 - Nature's");
+  expect(phaseLabel("phase-4-lifestyle", 3)).toBe("Phase 4 - Lifestyle");
   // The id's own number wins over the array position.
   expect(phaseLabel("phase-7-beehemoths", 0)).toBe("Phase 7 - Beehemoths");
 });

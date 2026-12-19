@@ -52,6 +52,9 @@ export function drillRulesVersion(
 /** Authored phase ids are `phase-<n>-<suffix>`; the suffix is optional. */
 const PHASE_ID = /^phase-(\d+)(?:-(.*))?$/;
 
+/** Words of an id that read with an apostrophe: only Miko's "Nature's Cycle" and "Life's Everlasting Bloom" use them. */
+const POSSESSIVE_WORDS: Readonly<Record<string, string>> = { natures: "Nature's", lifes: "Life's" };
+
 /**
  * The player-facing label for a top-level phase (R11), derived from its
  * authored id: `phase-3-pond-barrage` becomes "Phase 3 - Pond Barrage". The
@@ -66,7 +69,7 @@ export function phaseLabel(id: string, index: number): string {
   const words = suffix
     .split("-")
     .filter((word) => word.length > 0)
-    .map((word) => `${word[0].toUpperCase()}${word.slice(1)}`);
+    .map((word) => POSSESSIVE_WORDS[word] ?? `${word[0].toUpperCase()}${word.slice(1)}`);
   if (words.length === 0) return `Phase ${number}`;
   return `Phase ${number} - ${words.join(" ")}`;
 }
