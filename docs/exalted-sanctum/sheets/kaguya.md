@@ -87,7 +87,7 @@ These are not repeated below.
 | Lantern | on a circle of radius 3 from 180 degrees, clockwise 360 / 21 = 17.1429 degrees/s, placed there from the first tick |
 | Lantern, ours | `orbit {radiusTiles 3, degreesPerSecond 17.1429, direction "cw", approachSpeedTilesPerSecond 3, initialPhaseDegrees 180}`, spawned at (-3, 0) with `offsets-from-owner`: offset (-0.4, -1.5) if she starts the encounter at her rest place (-2.6, 1.5) |
 | Boss | walks at 6 tiles/s to radius 7 at her station `s`. She holds until 10.9 s. Then, in windows of 5.83 s, she slides 86.3 degrees counter-clockwise along the circle in 2.83 s (30.495 degrees/s, 3.73 tiles/s) and holds 3.0 s |
-| Boss, ours * | 18 sub-phases: `move-to-point {7 cos s, 7 sin s}` at 6 tiles/s for 10.9 s; then nine times `orbit {radiusTiles 7, degreesPerSecond 30.495, direction "ccw", approachSpeedTilesPerSecond 6}` for 2.83 s, with `stationary` for 3.0 s between them. Proposed `s` = 270 (north). Her body must be at most 1.0 wide (rule 7) |
+| Boss, ours * | 18 sub-phases (at most 0.1 tiles from the script in a 60 s run): `move-to-point {7 cos s, 7 sin s}` at 6 tiles/s for 10.9 s; then nine times `orbit {radiusTiles 7, degreesPerSecond 30.495, direction "ccw", approachSpeedTilesPerSecond 6}` for 2.83 s, with `stationary` for 3.0 s between them. Proposed `s` = 270 (north). Her body must be at most 1.0 wide (rule 7) |
 | Helpers | C; a wall helper (below); the lantern: `maxConcurrentMinions` at least 4 |
 
 | # | Shooter | Shot | Shots | Period | First | Angle and place | Stops | Engine |
@@ -335,5 +335,74 @@ Three rods at 6.87 at 0, 120 and 240 degrees; then, after a random 0.2 to 3.0 s 
 | 4.9 and 4.11 | within 0.05 tiles; may count as a hit at their ends (G2) |
 | First volley of 4.8 to 4.11 | one server tick early |
 | K-8, H3-4, H2-13, H4-0 | lives of 2.733, 3.533, 3.133, 3.917 s: 0.015, 0.001, 0.007, 0.010 s short |
+
+## Phase 5: Sonic Projection (damage)
+
+| Item | Value |
+| ---- | ----- |
+| Clock | 46.4 s |
+| Conditions kept | none. **Stunned 1 s** of the lightning does not exist in this game: left out by the plan, a difference |
+| MV-5 variant | the same three sets as Lightning Rod, drawn again. **Proposed: own**, the lightning lines. They are not random at all, they are what the phase is known for, and "orbit" is then seen in Lightning Rod and "marks" in Thunder Dome |
+| Boss | on a circle of radius 2.4, from 0 degrees, 31 degrees/s counter-clockwise |
+| Boss, ours | `JOIN` at 0.5 s: (2.31, -0.64), then `orbit {radiusTiles 2.4, degreesPerSecond 31, direction "ccw"}` |
+| Lantern | none |
+| Helpers | C, and one hex helper at a time: `maxConcurrentMinions` at least 3 |
+
+### Fires Of Every Variant
+
+| # | Shooter | Shot | Shots | Period | First | Angle and place | Stops | Engine |
+| - | ------- | ---- | ----- | -----: | ----: | --------------- | ----- | ------ |
+| 5.1 | H2 | H2-12 | 4 | 0.4 | 0.4 | east, from (-8, -10), (-8, -8), (-8, 7), (-8, 9) at once | end | C: `RING(1, 0, 0, 0, 0)`, `ALL` of the four, `EVERY(0.4, 0.4)` |
+| 5.2 | H3 | H3-3 | 4 | 0.4 | 0.4 | west, from (8, -9), (8, -7), (8, 8), (8, 10) at once | end | C: `RING(1, 0, 180, 0, 0)`, `ALL`, `EVERY(0.4, 0.4)` |
+| 5.3 | K | K-6, K-7 **or** K-5, equal chance | 10 x 36, 9 x 40 or 12 x 30 | 1.41 | 1.22 | a random full circle, from her; 33 volleys | end | on her, three attacks: `RANDOM(10, 3)`, `RANDOM(9, 4)`, `RANDOM(12, 3)`, each with the `TIMES` of its own share of a written order |
+| 5.4 | H1 x 6 | H1-10 | 6 | 3.42 | 2.37 | six helpers on radius 12 at `b = turn + 60 i`, `turn` 0, 20 or 40 at random; heading `b + 180`; 13 volleys | end | hex helper: `ring {arms 6, emitterRadiusTiles 12, FRONT(180), shotHeadingOffsetDegrees 180}` |
+| 5.5 | H1 x 6 | H1-11 | 6 x 2 | 3.42 | 2.37 | the same, 0.6 tiles to each side of the line | end | hex helper, two attacks: radius 12.015, `FRONT(180 ± 2.862)`, offset `180 ∓ 2.862` |
+| 5.6 | H1 x 6 | H1-12 | 6 x 2 | 3.42 | 2.37 | the same, 1.2 tiles to each side | end | hex helper, two attacks: radius 12.06, `FRONT(180 ± 5.711)`, offset `180 ∓ 5.711` |
+
+**The hex helper** is the drum helper of phase 3 with three patterns (0.05 tiles from the centre at 0, 20 and 40 degrees): `firstSpawnSeconds 2.17`, `everySeconds 3.42`, `patternSelection "random"`, `despawnAfterSeconds 0.5`; its attacks use `AT(0, 0)` and `TIMES(0.2)`. All five attacks agree on the turn. The shots of one hex leave as a wedge: the middle one is the fastest to speed up.
+
+### Variant "Own" (Proposed)
+
+| # | Shooter | Shot | Shots | Period | First | Place | Engine |
+| - | ------- | ---- | ----- | -----: | ----: | ----- | ------ |
+| 5.7 | arena | strike S | 2 sides x 10 | 1.8 | 8.0 | vertical lines at `x`: strikes at `y = s (9 - 2 k)`, time + 0.2 k, k = 0 to 9 | one attack on C with 5.8 |
+| 5.8 | arena | strike S | 2 sides x 8 | 2.0 | 8.0 | horizontal lines at `y`: strikes at `x = s (7 - 2 k)`, k = 0 to 7 | as 5.7 |
+
+A strike at `t`: an invisible marker, a circle (0.8 s, size 0.55) from `t + 0.2`, and at `t + 1.0` an area of radius 0.9 with 80 damage that ignores defence, and Stunned 1 s. The strikes run at 10 tiles/s. Outward strikes outside the arena are left out.
+
+| Lines | Values |
+| ----- | ------ |
+| `x`, 8.0 + 1.8 n, 22 lines | 0, -5.4, -4.8, 0.6, 6.0, 4.2, -1.2, -6.6, -3.6, 1.8, 7.2, 3.0, -2.4, -7.8, -2.4, 3.0, 7.2, 1.8, -3.6, -6.6, -1.2, 4.2 |
+| `y`, 8.0 + 2.0 n, 20 lines | 0, -1.4, -9.4, -2.6, 1.2, -6.8, -5.2, 2.8, -4.2, -7.8, 0.2, -1.6, -9.6, -2.4, 1.0, -7.0, -5.0, 3.0, -4.4, -7.6 |
+
+`x` bounces at 3 tiles/s between -7.8 and 7.8, west first; `y` at 4 tiles/s between -10 and 3.3, **south first**. Data-only way: as in phase 1, one attack on C with `TIMES` of every strike + 0.2 and the `LIST` of places: 760 strikes, less those that would hit after 46.4. The shot is `kaguya-strike-s`.
+
+### Variants "Orbit" And "Marks"
+
+The same class runs them, with the same numbers: rows 4.8 to 4.11 and 4.14 to 4.15, unchanged.
+
+### Check Values
+
+| # | First three volleys |
+| - | ------------------- |
+| 5.1, 5.2 | 0.4, 0.8, 1.2: the four places at 0; the four places at 180 |
+| 5.3 | 1.22 from (1.90, -1.47), 2.63 from (0.35, -2.37), 4.04 from (-1.38, -1.96) |
+| 5.4 | 2.37, 5.79, 9.21; `turn` 0: (12, 0) at 180, (6, 10.39) at 240, (-6, 10.39) at 300, ... |
+| 5.5, 5.6 | `turn` 0: (12, ±0.6) and (12, ±1.2) at 180 |
+| 5.7 | 8.0: (0, ±9); 8.2: (0, ±7); 8.4: (0, ±5). Second line 9.8 at x -5.4 |
+| 5.8 | 8.0: (±7, 0); 8.2: (±5, 0); 8.4: (±3, 0). Second line 10.0 at y -1.4 |
+
+### Differences That Remain
+
+| What | Size |
+| ---- | ---- |
+| The extra set is always "own" | two of three sets are never seen here |
+| Stunned 1 s | missing |
+| Order of the three rings of 5.3 | written instead of drawn (G4); the start angle is random in steps of 12, 10 and 10 degrees from her own heading |
+| Strike hit area, with a body of 1.24 x 1.33 | 0.90 on the axes, about 1.0 on a diagonal; the script 0.9 all round |
+| Strike circle | drawn as a still shot; its size in tiles is unknown |
+| Lightning picture after the hit (2.2 s) | missing (G2) |
+| Hexes | the helper steps 0.002 tiles; no visible difference |
+| Her first 0.5 s | under 1 tile |
 
 <!-- END -->
