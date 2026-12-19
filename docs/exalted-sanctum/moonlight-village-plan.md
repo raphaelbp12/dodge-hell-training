@@ -77,6 +77,7 @@ The critic's approval does not replace the independent `/code-review high <numbe
 | MV-10 | An engine change is allowed only for a row of "Suspected Gaps" or for MV-11, and only when the data-only way loses something the player would notice. Every other gap takes the data-only way | no one can approve more during the run |
 | MV-11 | A boss that can be struck has a hit area that covers her sprite. B adds an optional vertical offset to an enemy's body for this | Miko's shots leave from near her feet, so a centred body misses her head |
 | MV-12 | Sizes follow "Sprite Sizes" and are never chosen by eye | the owner asked for fixed ratios |
+| MV-13 | In a study nothing is read as known. Every value of ours, every rule of these documents and every earlier explanation is challenged against the sources and recordings, and every difference is listed, however small | the owner's instruction during the run, 2026-12-19 |
 
 ## Sprite Sizes
 
@@ -126,7 +127,7 @@ Writes only `docs/exalted-sanctum/umi-review.md`.
 2. Compare the timing, angles and positions of Procession, Rage, Remembrance and Finale with Umi Practice and Umi Simulator, as `docs/mechanics.md` and `docs/orrery/` record them. The extract has **no** attack patterns for this fight, so it cannot settle a timing.
 3. Compare her size and her shots' sizes with "Sprite Sizes".
 4. Take screenshots of each phase on the paused clock and compare them with the wiki's description.
-5. Give each difference one label: **wrong** (a source for this fight gives another value, and no document explains ours), **known** (explained in `docs/mechanics.md`) or **owner's choice** (the sources disagree or are silent).
+5. Give each row one label: **matches**, **wrong** (a source for this fight, a recording of it or the owner gives another value) or **owner's choice** (the sources disagree or are silent). The label **known** was removed on the owner's instruction (MV-13): a document of ours that explains a difference does not excuse it.
 
 **Accepted when** every `umi-` shot and every attack of the four phases has a row with our value, each source's value and a label, and no row states a value without naming its source.
 
@@ -232,6 +233,6 @@ The orchestrator fills this in during the run.
 | Unit or phase | State | Commit | Decisions taken and notes |
 | ------------- | ----- | ------ | ------------------------- |
 | A1, first version | rejected by the owner | 59f4e18 | It compared Umi with our own notes, not with the sources. The owner reports many differences from the real fight: sprite and hitbox sizes, shot angles, cadence, and more cage rings in Rage than the real fight has |
-| A1, second version | running | - | Two Opus studies: the wiki and both fan games read first-hand, and recordings of the real fight (`umi-footage.md`). A document of ours excuses a difference only when it gives a real reason |
+| A1, second version | running | - | Two Opus studies: the wiki and both fan games read first-hand, and recordings of the real fight (`umi-footage.md`). Nothing is read as known (MV-13) |
 | A2 sheets, first drafts | to be checked | 6b5f9b1 | Written on Sonnet and stopped before the end. An Opus agent for each dancer derives every number again from the script and finishes the sheet |
 | Dancers' footage study | running | - | Added after the owner's remark: recordings check the sizes, angles and cadences of Miko, Kaguya and Genji (`dancers-footage.md`). The sheets keep the extract's values; a measured disagreement is listed for the owner |
