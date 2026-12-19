@@ -131,9 +131,15 @@ test("drops soaks, benches, test support and the canvas drawer", () => {
       "src/game/simulation/runtime-bounds.soak.test.ts",
       "src/game/simulation/simulation.bench.ts",
       "src/game/simulation/test-support.ts",
+      "src/game/simulation/miko-test-support.ts",
       "src/research/previewDraw.ts",
     ]),
   ).toEqual([]);
+});
+
+test("a *-test-support.ts file is not selected and an ordinary module is", () => {
+  expect(selectMutatedFiles(["src/game/simulation/kaguya-b-test-support.ts"])).toEqual([]);
+  expect(selectMutatedFiles(["src/game/simulation/combat.ts"])).toEqual(["src/game/simulation/combat.ts"]);
 });
 
 test("a changed component test selects the component or the hook beside it", () => {

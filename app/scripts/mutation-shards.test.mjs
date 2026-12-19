@@ -32,7 +32,7 @@ const LINE_RANGE = /:(\d+)-(\d+)$/;
 /** The mutated simulation sources: every non-test .ts file in the directory. */
 function simulationSources() {
   return readdirSync("src/game/simulation")
-    .filter((file) => file.endsWith(".ts") && !/\.(test|property\.test|soak\.test|bench)\.ts$|^test-support\.ts$/.test(file))
+    .filter((file) => file.endsWith(".ts") && !/\.(test|property\.test|soak\.test|bench)\.ts$|(^|-)test-support\.ts$/.test(file))
     .map((file) => `src/game/simulation/${file}`);
 }
 
