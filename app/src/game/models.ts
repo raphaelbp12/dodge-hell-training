@@ -272,6 +272,8 @@ export type EnemyState = {
   spawnedByEnemyId: number | null;
   /** Removed when `spawnedByEnemyId`'s owner leaves the phase or sub-phase that spawned it. */
   despawnOnExit: boolean;
+  /** True: a change of sub-phase of the owner does not remove this `despawnOnExit` minion; only the phase's end does. */
+  staysThroughSubPhases?: boolean;
   /** Resolved once at spawn for a `square-loop` enemy: initial owner distance times the authored factor. */
   squareLoopSpeedTilesPerSecond?: number;
   /** The spawn-time distance to the owner, kept so a later phase entry can re-resolve owner-derived values. */

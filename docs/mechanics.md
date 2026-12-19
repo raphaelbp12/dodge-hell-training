@@ -1029,6 +1029,7 @@ The Moonlight Village fights use 0.5, the rule of the Exalted Sanctum extract; i
 A phase may set `restSeconds` (gap E19 of [the engine gaps](exalted-sanctum/engine-gaps.md)), above 0 and not on the last phase: when the phase ends, by any of its exits, the enemy rests that long, rounded to whole steps, before its next phase starts. A rest is not a phase. It has no name, entry, count, drill, ladder row or replay mark, and the durations shown for a phase do not include it.
 
 - **When it starts:** marks due at the phase's end are fired, and minions with `despawnOnExit` leave. Shots already in the air fly on.
+- **Minions across sub-phases.** A minion with `despawnOnExit` leaves when its owner changes sub-phase, whichever scope spawned it (Killer Bee Queen's Beehemoths rely on this). A phase-level spawn that sets `staysThroughSubPhases: true` keeps its minion through those changes; it leaves when the phase ends. Helpers of a phase with sub-phases (Miko's lanterns) use it.
 - **While it lasts:** the enemy stands still, fires nothing, starts no sub-phase, cannot be struck and does not hurt on contact. Minions that stay, `spawnWaves` and the arena's own hazards go on.
 - **The primary enemy's rest** also stops the survive clock and empties the survive zone, and the phase's `playerConditions` and `strikeClockMultiplier` are off.
 - **After it:** the next phase is entered as usual. Its telegraph, marks, cadences and exits count from that moment.

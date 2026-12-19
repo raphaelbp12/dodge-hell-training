@@ -83,11 +83,17 @@ function despawnPhaseEntryMinions(state: SimulationState, ownerId: number, phase
  * Removes every enemy `ownerId` spawned with `despawnOnExit` set (K: the
  * source's Killer Bees despawning when the Queen switches attacks). Their
  * already-fired shards are untouched - they expire on their own lifetimes,
- * exactly as the once-fired rules require.
+ * exactly as the once-fired rules require. A change of sub-phase (`subPhaseOnly`)
+ * keeps the minions of a phase-level spawn that sets `staysThroughSubPhases`.
  */
-function despawnExitedMinions(state: SimulationState, ownerId: number): void {
+function despawnExitedMinions(state: SimulationState, ownerId: number, subPhaseOnly = false): void {
   state.enemies = state.enemies.filter(
-    (enemy) => !(enemy.spawnedByEnemyId === ownerId && enemy.despawnOnExit),
+    (enemy) =>
+      !(
+        enemy.spawnedByEnemyId === ownerId &&
+        enemy.despawnOnExit &&
+        !(subPhaseOnly && enemy.staysThroughSubPhases)
+      ),
   );
 }
 
@@ -149,6 +155,7 @@ function resolveSpawn(
         startPhaseIndex: spec.startPhaseIndex,
         spawnedByEnemyId: owner.id,
         despawnOnExit: spec.despawnOnExit,
+        staysThroughSubPhases: spec.staysThroughSubPhases === true,
         ownerPositionTiles: owner.positionTiles,
         spawnedAtClockTicks: state.surviveClockTicks,
         ...(instance?.initialAttackDelaySeconds === undefined
@@ -226,7 +233,7 @@ export function enterSubPhase(
   // enterPhase already fired the outgoing phase's due volleys; its clocks no
   // longer match this phase's attacks, so only a sub-phase change fires here.
   if (enemy.phaseEnteredAtSeconds < state.elapsedSeconds) fireDueMarkedVolleys(state, enemy);
-  despawnExitedMinions(state, enemy.id);
+  despawnExitedMinions(state, enemy.id, true);
   const elapsedSeconds = state.elapsedSeconds;
   const phase = archetype.phases[phaseIndex];
   const subPhase = phase.subPhases?.[subPhaseIndex];

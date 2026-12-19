@@ -92,6 +92,7 @@ function phaseSpawnFromAuthored(spawn: AuthoredPhaseSpawn): PhaseSpawnSpec {
     archetypeId: spawn.archetype,
     count: spawn.count,
     despawnOnExit: spawn.despawnOnExit,
+    ...(spawn.staysThroughSubPhases === undefined ? {} : { staysThroughSubPhases: spawn.staysThroughSubPhases }),
     startPhaseIndex: spawn.startPhaseIndex,
     placement: spawn.placement,
   });

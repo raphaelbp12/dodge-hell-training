@@ -397,6 +397,8 @@ export type PhaseSpawnSpec = Readonly<{
   archetypeId: string;
   count: number;
   despawnOnExit: boolean;
+  /** Phase-level spawns only: the minion also stays when the owner changes sub-phase and leaves with the phase. */
+  staysThroughSubPhases?: boolean;
   startPhaseIndex: number;
   placement: SpawnPlacement;
 }>;
