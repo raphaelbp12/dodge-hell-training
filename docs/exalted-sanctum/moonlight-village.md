@@ -121,7 +121,7 @@ Miko herself is our own drawing, on the boss card and in the fight. In the scree
 
 ## Drummer Kaguya: Encounter `drummer-kaguya`
 
-Ported in phases; phases 1 to 3 (Rhythm of an Empty Heart, Thunder Dome, Chorus of Thundering Drums) are done so far. Follows `sheets/kaguya.md`.
+Ported in phases; phases 1 to 4 (Rhythm of an Empty Heart, Thunder Dome, Chorus of Thundering Drums, Lightning Rod) are done so far. Follows `sheets/kaguya.md`.
 
 ### Differences From The Source
 
@@ -150,6 +150,12 @@ Ported in phases; phases 1 to 3 (Rhythm of an Empty Heart, Thunder Dome, Chorus 
 - 3.2 is left out (no damage, no picture). The lantern joins its circle at 1.2 s with two sub-phases, as the sheet proposes; it is up to 0.8 tiles from the script's chase before 1.54 s.
 - The dodge check (a greedy search of nine moves, 0.6 to 1.0 s ahead, every 0.1 s) is hit 16 times and lost 953 HP in 60 s, mostly by the 18-shot rings of the helper circle (HB-10, 40 damage). The values are the script's; the lantern's healing is missing here.
 - Her first helper rows are tested for the first set only; the later sets use the same attacks.
+
+### Phase 4: Lightning Rod
+
+- Only the variant "orbit" is built (the sheet's proposal); "own" and "marks" are never seen. In the extract one of the three is drawn for each run.
+- Each warning of 4.9 and 4.11 is two straight parts (a harmless shot cannot bend): the first from radius 12, the second 0.35 s later from radius 7.04. The ring turns 28.65 degrees a second, so each part comes up to 0.017 s late and up to 0.1 tiles from the sheet's place.
+- The dodge check (a greedy search of nine moves, 0.6 s ahead, every 0.1 s) is hit once (70 HP, a `kaguya-h1-6` shot at 22.4 s) in the 46.4 s; phase 2 is never hit.
 
 ## Shots Against The Wiki
 

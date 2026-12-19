@@ -114,22 +114,22 @@ describe("existing encounter bounds", () => {
     // Plan V61 phase 177: the eleven Switchyard projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Dancer Miko: the eight Miko projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Drummer Kaguya, Thunder Dome: its helpers and the shots of the dome join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    loom: [297770, 17270660],
-    miasma: [774224, 44904992],
-    patience: [1792320, 103954560],
-    "killer-bee-queen": [148806, 8630748],
-    celestial: [530976, 30796608],
-    orrery: [642306, 37253748],
-    "kitsune-umi": [29468, 1709144],
-    leucoryx: [6706264, 388963312],
+    loom: [305250, 17704500],
+    miasma: [793672, 46032976],
+    patience: [1837200, 106557600],
+    "killer-bee-queen": [153294, 8891052],
+    celestial: [544440, 31577520],
+    orrery: [658762, 38208196],
+    "kitsune-umi": [30216, 1752528],
+    leucoryx: [6874190, 398703020],
     // Plan V60 phase 169: Foundry's own figures. Its wheels fire every 0.25 s and its longest shot lives 2.75 s.
-    foundry: [44694, 2592252],
+    foundry: [45816, 2657328],
     // Plan V61 phase 177: Switchyard's own figures. Its fastest source is a rail every 0.1 s, and its longest shot lives 22 tiles at 6 tiles/s.
-    switchyard: [44612, 2587496],
+    switchyard: [45734, 2652572],
     // Dancer Miko's own figures. Its two petal fans fire five shots every 0.6 s.
-    "dancer-miko": [14936, 866288],
+    "dancer-miko": [15310, 887980],
     // Drummer Kaguya's own figures: the strike lists of Rhythm of an Empty Heart and its walls.
-    "drummer-kaguya": [67480, 3913840],
+    "drummer-kaguya": [69350, 4022300],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

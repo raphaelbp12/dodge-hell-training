@@ -1588,6 +1588,36 @@
             "ringRadiusFraction": 0.001
           }
         }
+      ],
+      "restSeconds": 5.4
+    },
+    {
+      "id": "phase-4-lightning-rod",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "move-to-point",
+        "target": "arena-center",
+        "speedTilesPerSecond": 8
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 46.4,
+      "strikeClockMultiplier": 2,
+      "attacks": [],
+      "spawns": [
+        {
+          "archetype": "kaguya-centre-4",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          }
+        }
       ]
     }
   ]

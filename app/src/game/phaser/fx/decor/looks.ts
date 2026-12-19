@@ -111,6 +111,7 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "kaguya-wall-b": { kind: "none", accent: c.ink },
   "kaguya-wall-c": { kind: "none", accent: c.ink },
   "kaguya-wall-d": { kind: "none", accent: c.ink },
+  "kaguya-centre-4": { kind: "none", accent: c.ink },
   "kaguya-drum": { kind: "none", accent: c.ink },
   "kaguya-centre-3": { kind: "none", accent: c.ink },
   "kaguya-dome-k3": { kind: "none", accent: c.ink },
