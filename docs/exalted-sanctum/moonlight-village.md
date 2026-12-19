@@ -168,6 +168,17 @@ Lantern phase, 60 s, Silenced. Genji stands at the centre; his three fans (rows 
 | The lantern is up to 0.32 tiles off until 3.4 s | exact | its legs are straight |
 | The rig of phase 1 is removed when a drill enters a later phase, and so is the lantern of phase 1, which belongs to Genji | one rig that persists | a drill of a later phase would otherwise carry the first phase's shots; phases 2 on need no such removal, as only phase 1 is entered by the fight itself |
 
+### Phase 7: Surging Rapids
+
+Damage phase, 46.4 s, no conditions. Genji's path is authored with the script's real points: 46 chords of the circle of radius 9 at -73 - 16.25 T degrees (the first of 1.5 s at 8 tiles/s, the others of 1 s), and his own shots (row 6, `rapids-<arm>-<j>`, nine attacks) leave the rig from that circle. The rig also fires three random circles from the centre on three lists of times (rows 1 to 3), two turning spirals of three arms (rows 4 and 5, 5 degrees a volley, never reset) and the two columns of bolts (row 7, `columns`).
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| Genji stays inside x ±6.75 and y ±8.5, up to 2.9 tiles from the circle, and slides along the wall | he circles outside the arena | G7: until `ignoresWalls` is added to every phase. The chords are the script's real points; `sage-genji-phase-7.test.ts` has one constant (`WALLS`) to switch at the merge |
+| The random circles start from 12 angles, 10 degrees apart in rows 1 and 3 and 7.5 apart in row 2 | any angle | a `one-of` of fixed bearings (G2); up to 5 and 3.75 degrees off |
+| The volleys due at exactly 46.4 s still leave | the phase ends at 46.4 s | marks due at a phase's end fire |
+| Genji is not on the circle at the start, up to 1.1 s late | exact | the first chord is 1.5 s long, from where he stood |
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.
