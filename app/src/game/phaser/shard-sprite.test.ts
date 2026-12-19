@@ -69,9 +69,9 @@ test.each([
 ])("%s without a hit square hits exactly where its pixels are drawn", (id) => {
   const umi = encounterConfigOf("kitsune-umi");
   // The shot is built from a copy of its authored data without the hit square, so its collision parts are its pixels.
-  const authored = { ...AUTHORED_PROJECTILES[id]! } as { hitSquareHalfTiles?: number };
-  delete authored.hitSquareHalfTiles;
-  const projectile = projectileFromAuthored(authored as typeof AUTHORED_PROJECTILES[string]) as ReturnType<typeof bulletOf>;
+  const projectile = projectileFromAuthored(
+    Object.fromEntries(Object.entries(AUTHORED_PROJECTILES[id]!).filter(([key]) => key !== "hitSquareHalfTiles")) as (typeof AUTHORED_PROJECTILES)[string],
+  ) as ReturnType<typeof bulletOf>;
   const appearance = projectile.appearance!;
   const dot = 0.01;
   const config = {
