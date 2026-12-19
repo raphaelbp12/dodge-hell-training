@@ -925,7 +925,7 @@
       "speedTilesPerSecond": 2,
       "armorPiercing": true,
       "conditions": [],
-      "appearance": "umi-foxfire",
+      "appearance": "umi-foxfire-90",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": {
@@ -1182,7 +1182,7 @@
       "speedTilesPerSecond": 4,
       "armorPiercing": true,
       "conditions": [{ "key": "cursed", "seconds": 1 }],
-      "appearance": "umi-cage-small",
+      "appearance": "umi-cage-90",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 15 }
@@ -1193,7 +1193,7 @@
       "speedTilesPerSecond": 2.5,
       "armorPiercing": true,
       "conditions": [],
-      "appearance": "umi-foxfire",
+      "appearance": "umi-foxfire-80",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": {
@@ -1210,7 +1210,7 @@
       "speedTilesPerSecond": 3,
       "armorPiercing": true,
       "conditions": [],
-      "appearance": "umi-foxfire",
+      "appearance": "umi-foxfire-90",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": {
@@ -1227,7 +1227,7 @@
       "speedTilesPerSecond": 2.2,
       "armorPiercing": true,
       "conditions": [{ "key": "exposed", "seconds": 2 }],
-      "appearance": "umi-curse",
+      "appearance": "umi-curse-180",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 12 }
@@ -1271,7 +1271,7 @@
       "speedTilesPerSecond": 2.7,
       "armorPiercing": true,
       "conditions": [{ "key": "exposed", "seconds": 4 }],
-      "appearance": "umi-star",
+      "appearance": "umi-star-125",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 12, "spinDegreesPerSecond": -60 }

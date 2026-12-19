@@ -13,7 +13,7 @@ const SHEET = {
     speed: 2,
     conditions: [],
     motion: { kind: "accelerating", rangeTiles: 20.5, delaySeconds: 0.75, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 4 },
-    appearance: "umi-foxfire",
+    appearance: "umi-foxfire-90",
     rotationOffset: 45,
   },
   "umi-marker-6": { from: "Umi Simulator Rage", damage: 0, speed: 0, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
@@ -117,7 +117,7 @@ const SHEET = {
     speed: 4,
     conditions: [{ key: "cursed", seconds: 1 }],
     motion: { kind: "linear", rangeTiles: 15 },
-    appearance: "umi-cage-small",
+    appearance: "umi-cage-90",
     rotationOffset: 45,
   },
   "umi-explosion-slow": {
@@ -126,7 +126,7 @@ const SHEET = {
     speed: 2.5,
     conditions: [],
     motion: { kind: "accelerating", rangeTiles: 3.39625, delaySeconds: 0.1, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 0.05 },
-    appearance: "umi-foxfire",
+    appearance: "umi-foxfire-80",
     rotationOffset: 45,
   },
   "umi-explosion-fast": {
@@ -135,7 +135,7 @@ const SHEET = {
     speed: 3,
     conditions: [],
     motion: { kind: "accelerating", rangeTiles: 6.256, delaySeconds: 0.2, accelerationTilesPerSecondSquared: 0.7, finalSpeedTilesPerSecond: 0.05 },
-    appearance: "umi-foxfire",
+    appearance: "umi-foxfire-90",
     rotationOffset: 45,
   },
   "umi-explosion-rainbow": {
@@ -144,7 +144,7 @@ const SHEET = {
     speed: 2.2,
     conditions: [{ key: "exposed", seconds: 2 }],
     motion: { kind: "linear", rangeTiles: 12 },
-    appearance: "umi-curse",
+    appearance: "umi-curse-180",
     rotationOffset: 45,
   },
   "umi-star-fast": {
@@ -177,7 +177,7 @@ const SHEET = {
     speed: 2.7,
     conditions: [{ key: "exposed", seconds: 4 }],
     motion: { kind: "linear", rangeTiles: 12, spinDegreesPerSecond: -60 },
-    appearance: "umi-star",
+    appearance: "umi-star-125",
   },
   "umi-wave": {
     from: "RealmEye wiki, Kitsune Umi, Remembrance",
@@ -244,13 +244,27 @@ const SHEET = {
   },
 } as const;
 
-/** 8 px per tile divided by the fan game's image scale. */
+/** The drawing rule of docs/exalted-sanctum ("Sprite Sizes"): a constant per sheet divided by the extract's Size. */
 const PIXELS_PER_TILE: Record<string, number> = {
-  "umi-mine": 8 / 0.7,
-  "umi-curse": 8 / 0.7,
-  "umi-rain-small": 8 / 0.7,
-  "umi-cage-small": 8 / 0.8,
-  "umi-star": 8 / 0.9,
+  "umi-foxfire": 1057 / 100,
+  "umi-foxfire-90": 1057 / 90,
+  "umi-foxfire-80": 1057 / 80,
+  "umi-cage": 1057 / 120,
+  "umi-cage-90": 1057 / 90,
+  "umi-cage-small": 1057 / 80,
+  "umi-mine": 1057 / 85,
+  "umi-fourway": 1057 / 110,
+  "umi-curse": 2079 / 170,
+  "umi-curse-180": 2079 / 180,
+  "umi-wall": 1057 / 100,
+  "umi-wall-110": 1057 / 110,
+  "umi-rain": 1057 / 110,
+  "umi-rain-small": 1057 / 95,
+  "umi-star": 1057 / 110,
+  "umi-star-125": 1057 / 125,
+  "umi-scythe": 1057 / 110,
+  // Measured in the recordings: the marker is not in the extract.
+  "umi-marker": 10,
 };
 
 test.each(Object.entries(SHEET))("%s matches its source", (id, row) => {
@@ -275,13 +289,13 @@ test.each(Object.entries(SHEET))("%s matches its source", (id, row) => {
   }
   const spec = projectileOf(encounterConfigOf("kitsune-umi"), id);
   expect(spec.appearance?.id).toBe(row.appearance);
-  expect(spec.appearance?.pixelsPerTile).toBeCloseTo(PIXELS_PER_TILE[row.appearance] ?? 8, 12);
+  expect(spec.appearance?.pixelsPerTile).toBeCloseTo(PIXELS_PER_TILE[row.appearance]!, 3);
   expect(spec.appearance?.rotationOffsetDegrees).toBe(
     "rotationOffset" in row ? row.rotationOffset : undefined,
   );
   // A scaled copy names the appearance it copies, whose art is the wiki's.
   const { source } = AUTHORED_APPEARANCES.appearances[row.appearance]!;
-  const copied = /^(umi-[a-z]+) at the Umi Simulator's image scale/.exec(source)?.[1];
+  const copied = /^(umi-[a-z]+) at Size \d+$/.exec(source)?.[1];
   expect(copied === undefined ? source : AUTHORED_APPEARANCES.appearances[copied]!.source).toContain("realmeye.com/wiki/kitsune-umi");
 });
 
