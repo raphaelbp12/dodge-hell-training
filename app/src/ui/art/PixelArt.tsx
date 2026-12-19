@@ -1,4 +1,3 @@
-import { BossEmblem } from "../home/BossEmblem";
 import pixelArt from "./pixel-art.json";
 
 /** Boss sprites are keyed by encounter id, portals by dungeon (docs/boss-art-source.md). */
@@ -36,11 +35,7 @@ export function PixelArt({ id, className }: { id: ArtId; className?: string }) {
   );
 }
 
-/** A boss as its sprite, or as its emblem when the fight is a Dodge Hell original. */
+/** A boss as its sprite. */
 export function BossArt({ encounterId, className }: { encounterId: string; className?: string }) {
-  return encounterId in GRIDS ? (
-    <PixelArt id={encounterId as ArtId} className={className} />
-  ) : (
-    <BossEmblem id={encounterId} className={className} />
-  );
+  return <PixelArt id={encounterId as ArtId} className={className} />;
 }

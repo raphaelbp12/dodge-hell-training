@@ -1,6 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
+import { readCanvasPixels } from "./canvas-pixels.ts";
 import arenaData from "../src/game/data/arena.json" with { type: "json" };
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
+import pixelArt from "../src/ui/art/pixel-art.json" with { type: "json" };
 import crucibleData from "../src/game/data/enemies/foundry-crucible.json" with { type: "json" };
 import {
   enableGodMode,
@@ -118,4 +120,34 @@ test("a drill of phases 3 and 4 shows three furnaces and putting them out ends t
   expect(entered.enemyPhaseIds[0]).toBe(lastHeat.id);
   expect(entered.enemies.filter((enemy) => enemy.archetypeId === furnaceId)).toHaveLength(0);
   expect(entered.elapsedSeconds - started).toBeLessThan(furnaces.exitAfterSeconds!);
+});
+
+// The owner's rule (2026-12-19): a warning is a filter round the boss and never changes its sprite.
+test("the Crucible glows in the warning colour while it telegraphs, and its sprite's own colours stay", async ({ page }) => {
+  await startFromHome(page, "Foundry");
+  await finishCountdown(page, false);
+  const { palette: colours, rows } = pixelArt.foundry;
+  // The iron of the hull's sides: no shot and no effect has this colour.
+  const iron = colours.indexOf("#7b7387");
+  const ironCells = rows.join("").split(iron.toString(36)).length - 1;
+  const cellPixels = (crucibleData.body.widthTiles * encounterData.camera.cssPixelsPerTile) / rows[0].length;
+  const count = async () => {
+    const { data } = await readCanvasPixels(page.locator("canvas"));
+    const seen = { iron: 0, glow: 0 };
+    const [red, green, blue] = [1, 3, 5].map((at) => parseInt(colours[iron].slice(at, at + 2), 16));
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i] === red && data[i + 1] === green && data[i + 2] === blue) seen.iron++;
+      // Amber #FFB347, the colour of the first phase's warning, at the glow's full strength.
+      if (data[i]! > 245 && Math.abs(data[i + 1]! - 0xb3) < 8 && Math.abs(data[i + 2]! - 0x47) < 8) seen.glow++;
+    }
+    return seen;
+  };
+  expect(phases[0].telegraphColor).toBe("amber");
+  await page.clock.runFor(100);
+  const warning = await count();
+  expect(warning.glow).toBeGreaterThan(100);
+  // A filter on the sprite itself blurs it, and then almost no pixel keeps the exact colour.
+  expect(warning.iron).toBeGreaterThan(0.85 * ironCells * cellPixels ** 2);
+  const ended = await stepUntil(page, count, ({ glow }) => glow < 20, 60, 50);
+  expect(ended.glow).toBeLessThan(20);
 });

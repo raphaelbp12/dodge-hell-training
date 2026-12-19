@@ -40,11 +40,6 @@ function stripes(pen: Pen, from: number): void {
   for (let v = from; v <= 0.8; v += 0.4) pen.quad(-0.95, v, 0.95, v, 0.95, v + 0.2, -0.95, v + 0.2, c.ink);
 }
 
-/** A crown worn as a gold band inside the hull. */
-function crownBand(pen: Pen): void {
-  pen.quad(-0.8, -0.98, 0.8, -0.98, 0.8, -0.8, -0.8, -0.8, c.gold);
-}
-
 const bee: LookDrawing = {
   under: (pen, ctx) => {
     shadow(pen);
@@ -54,16 +49,6 @@ const bee: LookDrawing = {
 };
 
 const DRAWINGS: Readonly<Record<Exclude<LookKind, "none">, LookDrawing>> = {
-  queen: {
-    under: (pen, ctx) => {
-      shadow(pen);
-      wings(pen, ctx, 1.05, -0.35);
-    },
-    over: (pen) => {
-      crownBand(pen);
-      stripes(pen, -0.5);
-    },
-  },
   bee,
   nest: {
     under: (pen, ctx) => {
@@ -72,16 +57,6 @@ const DRAWINGS: Readonly<Record<Exclude<LookKind, "none">, LookDrawing>> = {
     },
     over: (pen, ctx) => {
       for (const [u, v] of NEST_CELLS) pen.circle(u, v, 0.24, c.comb).circle(u, v, 0.12, ctx.accent);
-    },
-  },
-  crystal: {
-    under: (pen, ctx) => {
-      shadow(pen);
-      pen.circle(0, 0, 1.3 + 0.08 * Math.sin(ctx.t * 2.4), ctx.accent, a.aura);
-    },
-    over: (pen, ctx) => {
-      for (const [u, v] of DIAGONALS) pen.line(0, 0, u * 0.85, v * 0.85, 0.06, c.crystalLine);
-      pen.circle(0, 0, 0.34 + 0.04 * Math.sin(ctx.t * 4), c.crystalLine).circle(0, 0, 0.22, ctx.accent);
     },
   },
   portal: {
@@ -101,33 +76,6 @@ const DRAWINGS: Readonly<Record<Exclude<LookKind, "none">, LookDrawing>> = {
       pen.circle(0, 0, 0.18, c.ink);
     },
   },
-  cube: {
-    under: (pen, ctx) => {
-      shadow(pen);
-      for (let i = 0; i < 3; i++) {
-        const angle = ctx.t * 0.7 + (i * Math.PI * 2) / 3;
-        pen.circle(Math.cos(angle) * 0.9, Math.sin(angle) * 0.9, 0.55 + 0.08 * Math.sin(ctx.t * 2 + i), ctx.accent, a.aura);
-      }
-    },
-    over: (pen, ctx) => {
-      pen.line(-0.9, -0.9, 0.9, -0.9, 0.08, c.ink).line(0.9, -0.9, 0.9, 0.9, 0.08, c.ink);
-      pen.line(0.9, 0.9, -0.9, 0.9, 0.08, c.ink).line(-0.9, 0.9, -0.9, -0.9, 0.08, c.ink);
-      pen.circle(0, 0, 0.5, c.ink).circle(0, 0, 0.32 + 0.05 * Math.sin(ctx.t * 2), ctx.accent);
-    },
-  },
-  king: {
-    under: (pen, ctx) => {
-      shadow(pen);
-      const sway = 0.08 * Math.sin(ctx.t * 1.8);
-      pen.quad(-0.9, -0.3, 0.9, -0.3, 1.2 + sway, 1.25, -1.2 + sway, 1.25, ctx.accent);
-    },
-    over: (pen, ctx) => {
-      crownBand(pen);
-      // A mantle over the shoulders, clasped in gold.
-      pen.quad(-1, -0.1, 1, -0.1, 1, 0.3, -1, 0.3, ctx.accent);
-      pen.circle(0, 0.1, 0.16, c.gold);
-    },
-  },
   shade: {
     under: (pen, ctx) => {
       for (let i = 1; i <= 3; i++)
@@ -135,17 +83,6 @@ const DRAWINGS: Readonly<Record<Exclude<LookKind, "none">, LookDrawing>> = {
     },
     // An empty hood.
     over: (pen) => void pen.ellipse(0, -0.15, 0.5, 0.6, c.ink),
-  },
-  loom: {
-    under: shadow,
-    over: (pen, ctx) => {
-      pen.circle(0, 0, 0.92, c.ink).circle(0, 0, 0.78, c.goldDark).circle(0, 0, 0.6, c.ink);
-      // The spinning threads stay inside the hull.
-      for (let i = 0; i < 4; i++) {
-        const angle = ctx.t * 0.9 + (i * Math.PI) / 2;
-        pen.line(0, 0, Math.cos(angle) * 0.56, Math.sin(angle) * 0.56, 0.1, ctx.accent, a.thread);
-      }
-    },
   },
   turret: {
     under: (pen, ctx) => {
@@ -155,21 +92,6 @@ const DRAWINGS: Readonly<Record<Exclude<LookKind, "none">, LookDrawing>> = {
     },
     over: (pen, ctx) => {
       pen.circle(0, 0, 0.85, c.ink).circle(0, 0, 0.62, ctx.accent).circle(0, 0, 0.2, c.ink);
-    },
-  },
-  sun: {
-    under: shadow,
-    over: (pen, ctx) => {
-      pen.circle(0, 0, 0.9, ctx.accent).circle(0, 0, 0.6, c.paleGold);
-      // Three short arcs turn clockwise (screen y points down), all inside the hull.
-      for (let i = 0; i < 3; i++) {
-        const start = ctx.t * 0.5 + (i * Math.PI * 2) / 3;
-        for (let s = 0; s < 3; s++) {
-          const from = start + s * 0.3;
-          const to = from + 0.3;
-          pen.line(Math.cos(from) * 0.75, Math.sin(from) * 0.75, Math.cos(to) * 0.75, Math.sin(to) * 0.75, 0.06, c.brass);
-        }
-      }
     },
   },
   planet: {
@@ -196,17 +118,6 @@ const DRAWINGS: Readonly<Record<Exclude<LookKind, "none">, LookDrawing>> = {
     // DC-V59-24: one solid circle; the zone itself is drawn on the floor by survive-zone-ring.ts.
     over: (pen, ctx) => void pen.circle(0, 0, 0.7, ctx.accent),
   },
-  // Plan V60 "Look". No eye: the Crucible's disc is cut by six vents and has nothing at its centre.
-  crucible: {
-    under: shadow,
-    over: (pen, ctx) => {
-      pen.circle(0, 0, 0.92, ctx.accent).circle(0, 0, 0.66, c.heat);
-      for (let i = 0; i < 6; i++) {
-        const angle = (i * Math.PI) / 3 + Math.PI / 6;
-        pen.line(Math.cos(angle) * 0.2, Math.sin(angle) * 0.2, Math.cos(angle) * 0.66, Math.sin(angle) * 0.66, 0.1, c.soot);
-      }
-    },
-  },
   // An iron disc with a grate of three upright heat slots, and three soot rivets. One bright centre would read as an eye.
   furnace: {
     under: shadow,
@@ -217,14 +128,6 @@ const DRAWINGS: Readonly<Record<Exclude<LookKind, "none">, LookDrawing>> = {
         const angle = Math.PI / 2 + (i * Math.PI * 2) / 3;
         pen.circle(Math.cos(angle) * 0.7, Math.sin(angle) * 0.7, 0.09, c.soot);
       }
-    },
-  },
-  // Plan V61 "Look". No faces: the Shunter is a steel block with three pale bars, the wagon the same with one.
-  shunter: {
-    under: shadow,
-    over: (pen, ctx) => {
-      pen.quad(-0.8, -0.8, 0.8, -0.8, 0.8, 0.8, -0.8, 0.8, ctx.accent);
-      for (const v of [-0.45, 0, 0.45]) pen.quad(-0.6, v - 0.08, 0.6, v - 0.08, 0.6, v + 0.08, -0.6, v + 0.08, c.paleSteel);
     },
   },
   wagon: {
@@ -251,9 +154,6 @@ const DRAWINGS: Readonly<Record<Exclude<LookKind, "none">, LookDrawing>> = {
 
 const NEST_CELLS: readonly (readonly [number, number])[] = [
   [-0.45, -0.5], [0.45, -0.5], [0, -0.05], [-0.45, 0.4], [0.45, 0.4], [0, 0.75],
-];
-const DIAGONALS: readonly (readonly [number, number])[] = [
-  [0.75, -0.75], [-0.75, -0.75], [0.75, 0.75], [-0.75, 0.75], [0, -1], [1, 0], [0, 1], [-1, 0],
 ];
 
 export function drawingOf(kind: Exclude<LookKind, "none">): LookDrawing {

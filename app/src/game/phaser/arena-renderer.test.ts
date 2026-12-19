@@ -182,8 +182,8 @@ test("Celestial's ground hazards are circles under every body, and its hidden sp
   const portals = state.enemies.filter((enemy) => enemy.archetypeId === "celestial-portal");
   expect(portals.length).toBeGreaterThan(0);
   expect(indexes("strokeCircle")).toHaveLength(portals.length);
-  // The prism, the four gunners and the player.
-  expect(indexes("fillPoints")).toHaveLength(6);
+  // The four gunners and the player: the prism is a sprite, which `EntityDecor` draws.
+  expect(indexes("fillPoints")).toHaveLength(5);
   expect(Math.max(...indexes("strokeCircle"))).toBeLessThan(Math.min(...indexes("fillPoints")));
 });
 

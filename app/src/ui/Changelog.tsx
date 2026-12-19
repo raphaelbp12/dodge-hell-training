@@ -13,6 +13,7 @@ const ENTRIES: readonly ChangelogEntry[] = [
     label: "19 Dec 2026",
     items: [
       "The Custom bosses on the Training page are now hidden until you turn them on: tick Custom bosses under Feature Flags on the Help page.",
+      "Every boss has new art, drawn for this game, on its card and in its fight. Before a new phase, the boss glows in the warning colour.",
     ],
   },
   {

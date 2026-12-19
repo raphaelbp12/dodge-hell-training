@@ -40,7 +40,6 @@
   "src/game/phaser/fx/audio/voices.ts": "exercised by audio-fx.test.ts, which drives AudioFx against a fake AudioContext",
   "src/game/phaser/fx/audio/policy.ts": "constants only: audio levels, limits and rates",
   "src/ui/achievements/MedalToken.tsx": "static markup, rendered by MedalToast.test.tsx and MedalCase.test.tsx",
-  "src/ui/home/BossEmblem.tsx": "static markup, rendered by BossSelect.test.tsx",
   "src/ui/home/HomeScreen.tsx": "exercised by App.test.tsx and the other App tests, which drive the Home screen through it",
   "src/ui/home/PaladinCard.tsx": "static markup, rendered by the App tests through HomeScreen",
   "src/ui/home/TitleLogo.tsx": "static markup, rendered by the App tests",

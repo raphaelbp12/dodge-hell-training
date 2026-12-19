@@ -2,34 +2,32 @@ import { decorColours } from "./palette";
 
 /** The shared drawings an archetype can wear; `none` draws nothing (ground markings, hidden or point-sized bodies). */
 export type LookKind =
-  | "queen"
   | "bee"
   | "nest"
-  | "crystal"
   | "portal"
-  | "cube"
-  | "king"
   | "shade"
-  | "loom"
   | "turret"
-  | "sun"
   | "planet"
   | "lamp"
-  | "crucible"
   | "furnace"
-  | "shunter"
   | "signal"
   | "wagon"
   | "generic"
   | "none";
 
-export type Look = Readonly<{ kind: LookKind; accent: number }>;
+/** A pixel sprite drawn, centred, in place of the body polygon: a grid in `src/ui/art/pixel-art.json`. */
+export type BodySprite = Readonly<{ art: string; cellsPerTile: number }>;
+
+export type Look = Readonly<{ kind: LookKind; accent: number; sprite?: BodySprite }>;
 
 const c = decorColours;
 
+/** A boss drawn as its sprite over a plain shadow. */
+const boss = (art: string, cellsPerTile: number): Look => ({ kind: "generic", accent: c.thread, sprite: { art, cellsPerTile } });
+
 /** Presentation-only look per enemy archetype id (one entry per file in `src/game/data/enemies/`). */
 export const LOOKS: Readonly<Record<string, Look>> = {
-  "killer-bee-queen": { kind: "queen", accent: c.wingQueen },
+  "killer-bee-queen": boss("killer-bee-queen", 7.5),
   "adolescent-blue-beehemoth": { kind: "bee", accent: c.wingBlue },
   "adolescent-red-beehemoth": { kind: "bee", accent: c.wingRed },
   "adolescent-yellow-beehemoth": { kind: "bee", accent: c.wingYellow },
@@ -40,16 +38,16 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "killer-bee-nest-blue": { kind: "nest", accent: c.wingBlue },
   "killer-bee-nest-red": { kind: "nest", accent: c.wingRed },
   "killer-bee-nest-yellow": { kind: "nest", accent: c.wingYellow },
-  "crystal-worm-child-head": { kind: "crystal", accent: c.crystalCore },
-  "celestial-prism": { kind: "crystal", accent: c.lilac },
+  "crystal-worm-child-head": boss("crystal-worm", 14),
+  "celestial-prism": boss("celestial", 10),
   "celestial-gunner": { kind: "turret", accent: c.lilac },
-  "loom-core": { kind: "loom", accent: c.thread },
+  "loom-core": boss("loom", 15 / 2),
   "loom-post": { kind: "turret", accent: c.thread },
   "loom-shuttle": { kind: "generic", accent: c.thread },
-  "miasma-cube": { kind: "cube", accent: c.miasma },
+  "miasma-cube": boss("miasma", 7.5),
   "miasma-portal": { kind: "portal", accent: c.miasma },
   "miasma-red-portal": { kind: "portal", accent: c.portalRed },
-  "patience-king": { kind: "king", accent: c.royalCape },
+  "patience-king": boss("patience", 10),
   "patience-shade": { kind: "shade", accent: c.shadeGlow },
   // Point-sized (3e-13 tile) body: nothing to dress.
   "patience-turret": { kind: "none", accent: c.ink },
@@ -57,7 +55,7 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "celestial-portal": { kind: "none", accent: c.ink },
   "celestial-spawner": { kind: "none", accent: c.ink },
   // Plan V59 "Look": the Sun, the Lamp and the Wanderer.
-  "orrery-core": { kind: "sun", accent: c.brass },
+  "orrery-core": boss("orrery", 15 / 2),
   "orrery-lamp": { kind: "lamp", accent: c.paleGold },
   "orrery-wanderer": { kind: "planet", accent: c.moonBlue },
   // Point-sized posts, a hidden spawner and a ground-hazard star: nothing to dress.
@@ -73,20 +71,20 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   // DC-V59-31, Transit: the Traveller is dressed like the Wanderer.
   "orrery-traveller": { kind: "planet", accent: c.moonBlue },
   // Leucoryx counter (docs/leucoryx-encounter.md v7): authored placeholder looks.
-  "leucoryx-cylinder": { kind: "cube", accent: c.leucoryxSteel },
+  "leucoryx-cylinder": boss("leucoryx", 7.5),
   "leucoryx-gun": { kind: "turret", accent: c.leucoryxSteel },
   // Ground-hazard portal and hidden tank columns: the renderer draws no body.
   "leucoryx-portal": { kind: "none", accent: c.ink },
   "leucoryx-tank-column": { kind: "none", accent: c.ink },
   // Umi Simulator Rage: hidden controller and hidden lantern zone anchor; the boss is the only drawn enemy.
   "umi-controller": { kind: "none", accent: c.ink },
-  "umi-boss": { kind: "generic", accent: c.crimson },
+  "umi-boss": boss("kitsune-umi", 7.5),
   "umi-lantern": { kind: "none", accent: c.ink },
   // Plan V60 Foundry: the Crucible and its three furnaces.
-  "foundry-crucible": { kind: "crucible", accent: c.copper },
+  "foundry-crucible": boss("foundry", 17 / 2.4),
   "foundry-furnace": { kind: "furnace", accent: c.iron },
   // Plan V61 Switchyard: the Shunter, the signal lamp and the wagon; the post is hidden.
-  "switchyard-shunter": { kind: "shunter", accent: c.steel },
+  "switchyard-shunter": boss("switchyard", 13 / 1.8),
   "switchyard-signal": { kind: "signal", accent: c.lampAmber },
   "switchyard-wagon": { kind: "wagon", accent: c.steel },
   "switchyard-post": { kind: "none", accent: c.ink },
