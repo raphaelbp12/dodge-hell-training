@@ -183,3 +183,30 @@ Twenty-six fires, 26 attacks. The angles in the last column are our single draw 
 - Walker 1 is at x = 3.175 at 0.47 s, 3.65 at 0.66, 4.175 at 0.87, 4.675 at 1.07, 6.5 at 1.8, -1.5 at 5, -6.5 at 7. Walker 2 at x = -6.0 at 8.4, -6.5 at 8.6, -3.5 at 9.8. For V7 to V26 check the first time, the place, the angle, and that every wait lies in its range.
 
 **Still different:** she walks faster in the first 1.8 s, when she does not shoot; the 20 angles and walker 2's six first times are the same in every attempt; a wait takes one of nine values; a pair's two shots start 0.28 tiles to each side and cross 1.1 tiles later instead of starting at one point; walkers and droppers are one step late; the two leaves of V20 and V26 wave the same way, while the source mirrors every second shot (gap G3).
+
+## 4. Falling Petals (damage, 46.4 s)
+
+**Boss.** She walks at 2.5 tiles/s from point to point: each point at a random angle and a random distance of 1.8 to 3.6 tiles from the centre, the next one drawn on arrival. `movement {kind: "wander", speedTilesPerSecond: 2.5, radiusTiles: 3.6, retargetSeconds: 60}`; ours draws the distance from 0 to 3.6 (gap G4). Her archetype needs `initialHeadingDegrees` for F1. **Lantern, helpers:** none. **Ring variant:** 2.
+
+| # | Shooter, shot | Count x gap | Every | First | Angle | Place | Engine |
+| - | ------------- | ----------- | ----: | ----: | ----- | ----- | ------ |
+| F1 | Miko:21 | 5 x 72 | waits 0.8, 0.8, 0.8, 1.4, repeating | 2.2 | her walking direction + 18 (1 + v mod 4) | Miko | **four** attacks `{kind: "ring", arms: 5, emitterRadiusTiles: 0, initialPhaseDegrees: 0, clockwiseDegreesPerSecond: 0, aim: "front", offsetDegrees: X}`: X = 18, 36, 54, 72 with `CAD(3.8, f)`, f = 2.2, 3.0, 3.8, 4.6, `miko-scythe-slow` |
+| F2 | Miko:19, harmless | 8 single | 3.8 | 5.0 | 45 k | 8 points 2 tiles around her, at 45 k | `RING(8, 2, 0, 0)`, off 180, `CAD(3.8, 5.0)`, `miko-star-warning`, a `staged` shot that becomes `miko-star` after 0.6 s |
+| F3 | Miko:20 | 8 single | 3.8 | 5.6 | 45 k + 180 | the **same** 8 points, not her new place | inside F2: the stage keeps place and heading |
+| F4 | Helper 1:15, columns of set 1 | 1 for each column | 0.4 for each column, a new row of columns every 2.4 | 0 | 0 | x = -6.6, -2.2, 2.2, 6.6, walking from y = -10 to 10 at 2 tiles/s | 25 attacks, one for each place `j` = 0..24: `FAN(1, 0, 0)`, `FROM-ALL` the four x at y = -10 + 0.8 j, `CAD(2.4, 0.4 j)`, `miko-still-petal` |
+| F5 | Helper 1:15, columns of set 2 | 1 for each column | the same | 1.2 | 0 | x = -4.4, 0, 4.4, the same walk | 25 attacks: the three x, `CAD(2.4, 1.2 + 0.4 j)` |
+| F6 to F13 | [the eight leaf fires](#the-eight-leaf-fires) | | | | | | eight copies |
+| F14 | Helper A:22 (variant 2) | 1 | 0.6 | 7.0 | the helper's bearing + 180 | 2 helpers at radius 12, 180 + 180 i + 38.2 t | `RING(2, 12, 180, 38.2)`, off 180, `FROM(0, 0)`, `CAD(0.6, 7.0)`, `miko-ring-petal` |
+
+All run to the end of the phase. Fourteen fires, 64 attacks. A column is a helper that drops a petal which does not move and lies there for 1.2 s, so three petals of each column lie on the floor at any moment, 0.8 tiles apart. Because every place and time is fixed, a list of places is **exact**: it needs no hidden enemies (the draft used 28, and lost the petals near both walls). The last petal of a column is at y = 9.2, at 9.6 s; the helper is removed at y = 10.
+
+**Check values**
+
+- F1: 2.2, 3.0, 3.8, then 4.6, 6.0: her walking direction (measure it in the test) + 18, 36, 54, 72, 18, and four more shots 72 apart.
+- F2: 5.0, 8.8, 12.6: from her place, (2, 0), (1.414, 1.414), (0, 2), (-1.414, 1.414), (-2, 0), (-1.414, -1.414), (0, -2), (1.414, -1.414).
+- F3: 5.6, 9.4, 13.2: the same points -> 180, 225, 270, 315, 0, 45, 90, 135.
+- F4: 0 at y = -10; 0.4 at -9.2; 0.8 at -8.4. The second row: 2.4 at -10, together with the first at -5.2.
+- F5: 1.2 at -10; 1.6 at -9.2; 2.0 at -8.4.
+- F14: 7.0: (0.544, 11.988) -> 267.4, (-0.544, -11.988) -> 87.4. 7.6: (-4.167, 11.253) -> 290.32, and the opposite. 8.2: (-8.221, 8.742) -> 313.24, and the opposite.
+
+**Still different:** she sometimes walks closer to the centre; the warning's triangle must be turned by 180 degrees in its appearance (`rotationOffsetDegrees: 270`), because the engine keeps one heading for both stages.
