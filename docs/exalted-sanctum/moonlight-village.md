@@ -179,6 +179,18 @@ Damage phase, 46.4 s. Genji walks to the west, north, east, south, west and nort
 | Row 9 uses the player gate of the engine, 25 degrees, for each of its four helpers | the same | the sheet's G5 is closed |
 | The bot (`runBot`) does not survive this phase: it dies at 21 to 25 s with 11 to 12 hits | - | recorded in the dodge check; the walls are as the sheet has them |
 
+### Phase 5: Downpour On The Barren Fields
+
+Lantern phase, 60 s, Silenced. Genji walks from the centre to (7, 0) in 2.9 s and then round the diamond (7, 0), (0, 7), (-7, 0), (0, -7) at 2.47 tiles/s, in 16 `move-to-point` sub-phases whose running times are rounded to whole steps. He fires a standing shot east every 0.4 s from 3 s. The rig fires four warnings, four random circles of 16 from the diamond's corners, and eleven pairs of walls (rows 1 to 8 and 10). The lantern stays at the centre.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| His body stops at x 6.75 at the east corner, 0.25 tiles short of (7, 0) | he reaches (7, 0) | the arena wall stops a 1.5-wide body; the script's own point is in the data |
+| The masks of the walls come in the order 0, 1, 2 | a draw for each wall | MV-5 / G3: two walls of one event would draw different masks |
+| The random circles start from 1 of 9 angles, 2.5 degrees apart | any angle | up to 1.25 degrees off |
+| A wall's four shots of a place are two attacks: the place and its place + n forward, the place and its place - n back | one shooter in four directions | `ONE` fires from every origin in a set |
+| The bot clears the phase with 3 to 5 hits (HP 550 to 577 of 775) | - | the dodge check |
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.

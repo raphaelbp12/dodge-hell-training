@@ -349,6 +349,20 @@
         }
       ],
       "attacks": []
+    },
+    {
+      "id": "lantern-3",
+      "enterAtHpFraction": 0.5,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": null,
+      "attacks": []
     }
   ]
 }

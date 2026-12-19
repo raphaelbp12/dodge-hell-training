@@ -2814,6 +2814,7 @@
       "exitAfterSeconds": null,
       "exitAfterClockSeconds": 46.4,
       "strikeClockMultiplier": 2,
+      "restSeconds": 5.2,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
@@ -2926,6 +2927,300 @@
         }
       ],
       "attacks": []
+    },
+    {
+      "id": "phase-5-downpour-on-the-barren-fields",
+      "comment": "Phase 5, Downpour on the Barren Fields (lantern, 60 s; sheets/genji.md). Genji walks from the centre to (7, 0) and round the diamond (7, 0), (0, 7), (-7, 0), (0, -7) at 2.47 tiles/s, firing a standing shot every 0.4 s from 3 s; the rig fires warnings, random circles from the four corners of the diamond and eleven pairs of walls with the masks 0, 1, 2 in turn. The lantern stays at the centre.",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 60,
+      "playerConditions": [
+        "silenced"
+      ],
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": [
+        {
+          "id": "corner-1",
+          "durationSeconds": 2.8995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 7,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2.4139
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-2",
+          "durationSeconds": 3.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 7
+            },
+            "speedTilesPerSecond": 2.475
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-3",
+          "durationSeconds": 4.01617,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -7,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2.4647
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-4",
+          "durationSeconds": 3.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -7
+            },
+            "speedTilesPerSecond": 2.475
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-5",
+          "durationSeconds": 4.01617,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 7,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2.4647
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-6",
+          "durationSeconds": 3.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 7
+            },
+            "speedTilesPerSecond": 2.475
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-7",
+          "durationSeconds": 4.01617,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -7,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2.4647
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-8",
+          "durationSeconds": 3.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -7
+            },
+            "speedTilesPerSecond": 2.475
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-9",
+          "durationSeconds": 4.01617,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 7,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2.4647
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-10",
+          "durationSeconds": 3.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 7
+            },
+            "speedTilesPerSecond": 2.475
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-11",
+          "durationSeconds": 4.01617,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -7,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2.4647
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-12",
+          "durationSeconds": 3.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -7
+            },
+            "speedTilesPerSecond": 2.475
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-13",
+          "durationSeconds": 4.01617,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 7,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2.4647
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-14",
+          "durationSeconds": 3.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 7
+            },
+            "speedTilesPerSecond": 2.475
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-15",
+          "durationSeconds": 4.01617,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -7,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2.4647
+          },
+          "attacks": []
+        },
+        {
+          "id": "corner-16",
+          "durationSeconds": 3.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -7
+            },
+            "speedTilesPerSecond": 2.475
+          },
+          "attacks": []
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "genji-rig-5",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.0001
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "id": "standing",
+          "projectile": "genji-g-8",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 0,
+            "emitterRadiusTiles": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                3
+              ]
+            ],
+            "periodSeconds": 0.4
+          }
+        }
+      ]
     }
   ]
 }
