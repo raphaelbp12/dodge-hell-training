@@ -24,7 +24,7 @@ import {
   text,
 } from "./primitives";
 import { validateConditions, validatePermanentConditions } from "./projectile";
-import { validateSpawnWaves } from "./spawn-wave";
+import { rejectUncountedSpawnSources, validateSpawnWaves } from "./spawn-wave";
 import type { AuthoredSpawnWave } from "./spawn-wave";
 
 export type AuthoredProgression = Readonly<{ kind: "none" }>;
@@ -326,6 +326,8 @@ export type AuthoredPhase = Readonly<{
   playerConditions?: readonly ConditionKey[];
   /** DC-V60-2: the phase also ends when every enemy of its own `spawns` is destroyed. Needs `exitAfterSeconds`. */
   exitWhenSpawnsDestroyed?: true;
+  /** A pause of this many seconds between the end of this phase and the start of the next; not on the last phase. */
+  restSeconds?: number;
   telegraphSeconds: number;
   invulnerableOnEnterSeconds: number;
   telegraphColor: TelegraphColorName;
@@ -378,6 +380,7 @@ function validatePhase(
     ...optionalField(phase, "strikeClockMultiplier", path, clockMultiplier),
     ...optionalField(phase, "playerConditions", path, validatePermanentConditions),
     ...(phase.exitWhenSpawnsDestroyed === undefined ? {} : { exitWhenSpawnsDestroyed: true as const }),
+    ...optionalField(phase, "restSeconds", path, positiveNumber),
     ...validateTelegraphTimes(phase, path),
     telegraphColor: validateTelegraphColor(
       phase.telegraphColor,
@@ -447,8 +450,9 @@ function validatePhases(
         "must be strictly less than the previous phase's, unless the previous phase exits by duration",
       );
   }
-  if (phases[phases.length - 1].exitWhenSpawnsDestroyed)
-    reject(`${path}[${phases.length - 1}].exitWhenSpawnsDestroyed`, "must be absent on the last phase");
+  for (const field of ["exitWhenSpawnsDestroyed", "restSeconds"] as const)
+    if (phases[phases.length - 1][field] !== undefined)
+      reject(`${path}[${phases.length - 1}].${field}`, "must be absent on the last phase");
   return phases;
 }
 
@@ -523,28 +527,6 @@ function validateArchetype(
       projectileIds,
       maxConcurrentMinions,
     ),
-  });
-}
-
-/** DC-V60-8 (added after review): the early exit counts by owner and archetype, so no other source may spawn it alive. */
-function rejectUncountedSpawnSources(id: string, archetype: AuthoredArchetype): void {
-  archetype.phases.forEach((phase, index) => {
-    if (!phase.exitWhenSpawnsDestroyed) return;
-    const path = `enemies.archetypes.${id}.phases[${index}].exitWhenSpawnsDestroyed`;
-    // `validatePhase` has already refused the field without phase-level spawns.
-    for (const { archetype: spawned } of phase.spawns!) {
-      if (phase.subPhases?.some((sub) => sub.spawns?.some((spawn) => spawn.archetype === spawned)))
-        reject(path, `cannot be used when a sub-phase of the same phase also spawns ${spawned}`);
-      if (archetype.spawnWaves?.some((wave) => wave.archetype === spawned))
-        reject(path, `cannot be used when a spawn wave also spawns ${spawned}`);
-      const keptByEarlier = archetype.phases.slice(0, index).some((earlier) =>
-        [...(earlier.spawns ?? []), ...(earlier.subPhases ?? []).flatMap((sub) => sub.spawns ?? [])].some(
-          (spawn) => spawn.archetype === spawned && !spawn.despawnOnExit,
-        ),
-      );
-      if (keptByEarlier)
-        reject(path, `cannot be used when an earlier phase keeps ${spawned} alive on exit`);
-    }
   });
 }
 

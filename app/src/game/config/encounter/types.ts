@@ -417,6 +417,8 @@ export type PhaseSpec = Readonly<{
    * and a following phase.
    */
   exitWhenSpawnsDestroyed?: true;
+  /** Gap E19: the enemy rests this long between the end of this phase and the start of the next. Not a phase of its own. */
+  restSeconds?: number;
   telegraphSeconds: number;
   invulnerableOnEnterSeconds: number;
   telegraphColor: TelegraphColorName;

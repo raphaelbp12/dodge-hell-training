@@ -18,7 +18,7 @@ import { ENCOUNTER_CONFIG, PRIMARY_ARCHETYPE_ID } from "../config/encounter/buil
 import type { EncounterConfig } from "../config/encounter/types";
 import { HONEY_DAMAGE_HP, HONEY_DAMAGE_INTERVAL_SECONDS, honeyAt } from "./terrain";
 import { PALADIN_STATS, assertNonnegative } from "../config/stats";
-import { activeAttacks, currentPhaseOf } from "./phase-queries";
+import { activeAttacks, currentPhaseOf, isResting } from "./phase-queries";
 import { applyPhaseTransitions, enterDrillPhase } from "./phases";
 import {
   advanceProjectiles,
@@ -253,7 +253,7 @@ const NO_PHASE_CONDITIONS: readonly ConditionKey[] = [];
 /** Plan V61 DC-V61-11: the conditions of the primary enemy's current phase, so a minion's phase never gives one. */
 function phaseConditionsOf(state: SimulationState): readonly ConditionKey[] {
   const primary = state.enemies.find((enemy) => enemy.archetypeId === state.config.primaryArchetypeId);
-  if (primary === undefined) return NO_PHASE_CONDITIONS;
+  if (primary === undefined || isResting(primary)) return NO_PHASE_CONDITIONS;
   return currentPhaseOf(archetypeOf(state.config, primary.archetypeId), primary).playerConditions ?? NO_PHASE_CONDITIONS;
 }
 
@@ -267,9 +267,15 @@ function strikeMultiplierOf(state: SimulationState, aimRadians: number | null | 
 
 /**
  * Plan V59 DC-V59-13/15, plan V61 DC-V61-6 to DC-V61-8: charges or drains the zone by one step, then adds 1 (or the
- * larger of the lit zone's and the strike multiplier) to the survive clock.
+ * larger of the lit zone's and the strike multiplier) to the survive clock. Gap E19: while the primary enemy rests the
+ * clock stands still and the zone is empty, so `surviveSeconds` stays the sum of the phases.
  */
 function advanceSurviveClock(state: SimulationState, aimRadians: number | null | undefined): void {
+  if (state.enemies.some((enemy) => enemy.archetypeId === state.config.primaryArchetypeId && isResting(enemy))) {
+    state.strikeClockMultiplier = 1;
+    state.surviveZoneChargeSteps = 0;
+    return;
+  }
   state.strikeClockMultiplier = strikeMultiplierOf(state, aimRadians);
   const zone = state.config.surviveZone;
   if (zone === undefined) {

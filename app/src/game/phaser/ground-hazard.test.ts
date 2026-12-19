@@ -76,3 +76,23 @@ test("a hazard with a moved body is drawn where it touches", () => {
   drawGroundHazard(graphics as never, state, enemy, ZOOM);
   expect(centres).toEqual([[3 * pixelsPerTile, 2 * pixelsPerTile], [3 * pixelsPerTile, 2 * pixelsPerTile]]);
 });
+
+test("a resting hazard is not filled, because it does not hurt", () => {
+  const config = encounterConfigOf("celestial");
+  const portal = config.archetypes["celestial-portal"];
+  const striking = portal.phases.findIndex((phase) => (phase.contactDamageHp ?? portal.contactDamageHp) > 0);
+  const state = createSimulation(config, 1);
+  const fills = (restUntilTick?: number) => {
+    const styles: number[][] = [];
+    const graphics: object = new Proxy({}, {
+      get: (_target, method: string) => (...args: number[]) => {
+        if (method === "fillStyle") styles.push(args);
+        return graphics;
+      },
+    });
+    drawGroundHazard(graphics as never, state, { ...state.enemies[0], archetypeId: portal.id, phaseIndex: striking, restUntilTick }, ZOOM);
+    return styles;
+  };
+  expect(fills()).toEqual([[amber, strikeAlpha]]);
+  expect(fills(60)).not.toContainEqual([amber, strikeAlpha]);
+});

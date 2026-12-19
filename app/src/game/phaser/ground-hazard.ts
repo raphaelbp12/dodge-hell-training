@@ -2,7 +2,7 @@ import type Phaser from "phaser";
 import { archetypeOf } from "../config/encounter";
 import type { EnemyState, Vector2 } from "../models";
 import { bodyCenterOf } from "../simulation/enemies";
-import { currentPhaseOf } from "../simulation/phases";
+import { currentPhaseOf, isResting } from "../simulation/phases";
 import type { SimulationState } from "../simulation/simulation";
 import { pixelsPerTile, presentation } from "./presentation";
 
@@ -38,7 +38,7 @@ export function drawGroundHazard(
   const y = center.y * pixelsPerTile;
   const radius = equalAreaRadiusTiles(archetype.verticesTiles) * pixelsPerTile;
   const damages = ({ contactDamageHp = archetype.contactDamageHp }: typeof phase) => contactDamageHp > 0;
-  const striking = damages(phase);
+  const striking = damages(phase) && !isResting(enemy);
   const warning = !striking && archetype.phases.slice(enemy.phaseIndex).some(damages);
   if (striking) graphics.fillStyle(color, strikeAlpha).fillCircle(x, y, radius);
   if (warning) graphics.fillStyle(color, warningAlpha).fillCircle(x, y, radius * (1 - progress));

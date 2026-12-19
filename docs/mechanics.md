@@ -1006,6 +1006,21 @@ An enemy's `body` may set `offsetYTiles` (gap E3 of [the engine gaps](exalted-sa
 
 The offset always points along the arena's north-south axis; it does not turn with a rotated camera. The sprite of such a boss keeps `positionShare` 0.5 in `looks.ts`, because the middle of the hit area, and not the position, is placed there: to keep her feet on the position, use minus the distance from the middle of the sprite to her feet.
 
+### A Rest Between Two Phases (`restSeconds`)
+
+A phase may set `restSeconds` (gap E19 of [the engine gaps](exalted-sanctum/engine-gaps.md)), above 0 and not on the last phase: when the phase ends, by any of its exits, the enemy rests that long, rounded to whole steps, before its next phase starts. A rest is not a phase. It has no name, entry, count, drill, ladder row or replay mark, and the durations shown for a phase do not include it.
+
+- **When it starts:** marks due at the phase's end are fired, and minions with `despawnOnExit` leave. Shots already in the air fly on.
+- **While it lasts:** the enemy stands still, fires nothing, starts no sub-phase, cannot be struck and does not hurt on contact. Minions that stay, `spawnWaves` and the arena's own hazards go on.
+- **The primary enemy's rest** also stops the survive clock and empties the survive zone, and the phase's `playerConditions` and `strikeClockMultiplier` are off.
+- **After it:** the next phase is entered as usual. Its telegraph, marks, cadences and exits count from that moment.
+
+`surviveSeconds` is therefore the sum of the `exitAfterClockSeconds` of the primary enemy's phases, without the rests. The fight lasts longer than that by the sum of its rests.
+
+An enemy with a phase list of its own rests by its own file. To keep a helper in step with the boss, give both the same exits and the same `restSeconds`: exits on the survive clock then fall on the same step and the rests are equally long. A helper without the rest would go on firing during the boss's rest.
+
+A drill of one phase starts at that phase. It rests between two drilled phases and before a loop starts again, not after the last phase of a one-shot. During a rest the HUD already shows the next phase, at the start of its progress, and the boss's health bar is hidden, as for any invulnerable enemy.
+
 ## The Orrery Encounter (Plan V59)
 
 Plan V59 (phases 163-167) added Orrery; its rules version is `orrery-paladin-v5` since the Transit phase (DC-V59-30), which breaks comparison with v4 results. Every value below is trainer-authored (the plan's Value Sheet) and a first build awaiting its play test; nothing is a ROTMG fidelity claim.

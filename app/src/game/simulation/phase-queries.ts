@@ -44,7 +44,12 @@ export function createAttackClocks(
   }));
 }
 
-/** Resolves one enemy's currently active phase. */
+/** Gap E19: whether the enemy's phase has ended and its next one waits for `restSeconds` to pass. */
+export function isResting(enemy: EnemyState): boolean {
+  return enemy.restUntilTick !== undefined;
+}
+
+/** Resolves one enemy's currently active phase; while it rests, the phase that just ended. */
 export function currentPhaseOf(
   archetype: EnemyArchetype,
   enemy: EnemyState,
@@ -56,12 +61,13 @@ export function currentPhaseOf(
  * The active attack set (step 22.4): the phase's own attacks, then the
  * active sub-phase's, in that order, so clock and shard ordering stays
  * deterministic. A phase with no sub-phases returns just its own attacks,
- * exactly as step 22.3 left it.
+ * exactly as step 22.3 left it. A resting enemy has none.
  */
 export function activeAttacks(
   archetype: EnemyArchetype,
   enemy: EnemyState,
 ): readonly AttackSpec[] {
+  if (isResting(enemy)) return [];
   const phase = currentPhaseOf(archetype, enemy);
   if (!phase.subPhases || phase.subPhases.length === 0) return phase.attacks;
   return [...phase.attacks, ...phase.subPhases[enemy.subPhaseIndex].attacks];
@@ -70,12 +76,13 @@ export function activeAttacks(
 /**
  * The active movement (step 22.4): the active sub-phase's override when it
  * authors one, otherwise the phase's own movement - unchanged from step 22.3
- * for a phase with no sub-phases.
+ * for a phase with no sub-phases. A resting enemy stands still.
  */
 export function activeMovement(
   archetype: EnemyArchetype,
   enemy: EnemyState,
 ): MovementSpec {
+  if (isResting(enemy)) return { kind: "stationary" };
   const phase = currentPhaseOf(archetype, enemy);
   const subPhase = phase.subPhases?.[enemy.subPhaseIndex];
   return subPhase?.movement ?? phase.movement;

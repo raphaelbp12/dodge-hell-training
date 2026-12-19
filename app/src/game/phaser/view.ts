@@ -2,7 +2,7 @@ import { primaryArchetype, type EnemyArchetype } from "../config/encounter";
 import { phaseLabel } from "../config/drill";
 import { clampUnit } from "../math";
 import type { DrillSelection } from "../models";
-import { currentPhaseOf } from "../simulation/phases";
+import { isResting, nextPhaseIndexOf } from "../simulation/phases";
 import { surviveClockStepTicks } from "../simulation/survive-zone";
 import type { SimulationState } from "../simulation/simulation";
 
@@ -55,17 +55,18 @@ export function phaseProgressOf(
 /**
  * Derives the live view's phase fields from the simulation alone: the primary
  * enemy's current top-level phase, the shared label helper, the primary
- * archetype's authored phase count and the active drill (R15).
+ * archetype's authored phase count and the active drill (R15). Gap E19: a rest
+ * is no phase, so during one this already names the phase that comes next, at
+ * the start of its progress.
  */
 export function phaseViewOf(state: SimulationState): PhaseView {
   const archetype = primaryArchetype(state.config);
   const primary = state.enemies.find(
     (enemy) => enemy.archetypeId === state.config.primaryArchetypeId,
   );
-  const phaseIndex = primary?.phaseIndex ?? 0;
-  const phase = primary
-    ? currentPhaseOf(archetype, primary)
-    : archetype.phases[0];
+  const resting = primary !== undefined && isResting(primary);
+  const phaseIndex = (resting ? nextPhaseIndexOf(state, archetype, primary) : primary?.phaseIndex) ?? 0;
+  const phase = archetype.phases[phaseIndex];
   const bossHealthFraction =
     primary && primary.healthHp !== null && primary.maxHealthHp !== null
       ? primary.healthHp / primary.maxHealthHp
@@ -83,7 +84,7 @@ export function phaseViewOf(state: SimulationState): PhaseView {
     phaseCount: archetype.phases.length,
     drill: state.drill,
     bossHealthFraction,
-    phaseProgress: primary
+    phaseProgress: primary && !resting
       ? phaseProgressOf(archetype, phaseIndex, bossHealthFraction, secondsInPhase, clockSecondsInPhase)
       : 0,
     phaseEndsAtFraction:
@@ -98,7 +99,7 @@ export function phaseViewOf(state: SimulationState): PhaseView {
         ? null
         : (phase.exitAfterClockSeconds ?? null),
     surviveClockMultiplier: surviveClockStepTicks(state.config, state.surviveZoneChargeSteps, state.strikeClockMultiplier),
-    subPhaseId: primary
+    subPhaseId: primary && !resting
       ? (phase.subPhases?.[primary.subPhaseIndex]?.id ?? null)
       : null,
   };

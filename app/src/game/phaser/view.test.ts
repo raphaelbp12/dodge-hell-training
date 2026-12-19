@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { encounterConfigOf, primaryArchetype } from "../config/encounter";
+import type { DrillSelection } from "../models";
 import { createSimulation } from "../simulation/simulation";
 import { phaseProgressOf, phaseViewOf } from "./view";
 
@@ -81,4 +82,18 @@ test("an encounter whose primary has no health has no boss bar, and the Crystal 
   expect(loom.phaseEndsAtFraction).toBeNull();
   const worm = phaseViewOf(createSimulation(encounterConfigOf("crystal-worm"), 7));
   expect(worm.bossHealthFraction).toBe(1);
+});
+
+test("a rest shows the next phase at its start, in a drill the next drilled one", () => {
+  const config = encounterConfigOf("killer-bee-queen");
+  const resting = (phaseIndex: number, drill: DrillSelection | null) => {
+    const state = createSimulation(config, 7);
+    state.drill = drill;
+    const primary = state.enemies.find((enemy) => enemy.archetypeId === config.primaryArchetypeId)!;
+    Object.assign(primary, { phaseIndex, healthHp: 0.3 * primary.maxHealthHp!, restUntilTick: 60 });
+    return phaseViewOf(state);
+  };
+  expect(resting(1, null)).toMatchObject({ phaseIndex: 2, phaseLabel: "Phase 3 - Pond Barrage", phaseCount: 8, phaseProgress: 0, phaseEndsAtFraction: 0.6, subPhaseId: null });
+  expect(resting(1, { phaseIndices: [1, 5], loop: false })).toMatchObject({ phaseIndex: 5, phaseProgress: 0 });
+  expect(resting(5, { phaseIndices: [1, 5], loop: true }).phaseIndex).toBe(1);
 });

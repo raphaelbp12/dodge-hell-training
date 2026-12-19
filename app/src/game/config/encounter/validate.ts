@@ -392,6 +392,7 @@ function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
   }
   if (phase.strikeClockMultiplier !== undefined)
     clockMultiplier(phase.strikeClockMultiplier, "strikeClockMultiplier");
+  if (phase.restSeconds !== undefined) assertPositive(phase.restSeconds, "restSeconds");
   if (phase.playerConditions !== undefined)
     validatePermanentConditions(phase.playerConditions, "playerConditions");
   if (!TELEGRAPH_COLOR_NAMES.includes(phase.telegraphColor))
@@ -453,8 +454,9 @@ function validatePhases(
     previousPhase = phase;
     validatePhaseSpec(config, phase);
   }
-  if (phases[phases.length - 1].exitWhenSpawnsDestroyed !== undefined)
-    throw new RangeError("exitWhenSpawnsDestroyed must be absent on the last phase");
+  for (const field of ["exitWhenSpawnsDestroyed", "restSeconds"] as const)
+    if (phases[phases.length - 1][field] !== undefined)
+      throw new RangeError(`${field} must be absent on the last phase`);
 }
 
 /**

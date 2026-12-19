@@ -17,7 +17,7 @@ import { applyPlayerHit } from "./health";
 import { archetypeOf, bombOf, projectileOf } from "../config/encounter/lookup";
 import { bodyCenterOf } from "./enemies";
 import { spawnEnemy } from "./spawning";
-import { currentPhaseOf } from "./phase-queries";
+import { currentPhaseOf, isResting } from "./phase-queries";
 import type { EnemyArchetype } from "../config/encounter/types";
 import {
   offsetBetween,
@@ -245,6 +245,12 @@ function resolveContact(
   };
 }
 
+/** Whether touching this enemy does anything now: a phase or a condition hurts, and the enemy does not rest. */
+export function contactHurts(archetype: EnemyArchetype, enemy: EnemyState): boolean {
+  if (isResting(enemy)) return false;
+  return resolveContact(archetype, enemy).contactDamageHp !== 0 || archetype.contactConditions.length > 0;
+}
+
 /**
  * Resolves enemy contact damage (K17), once per fixed step, after enemy
  * movement and before shard advance. Unlike a shard's once-per-shard rule,
@@ -263,9 +269,8 @@ export function resolveEnemyContact(
   for (const enemy of state.enemies) {
     if (state.player.healthHp === 0) break;
     const archetype = archetypeOf(state.config, enemy.archetypeId);
+    if (!contactHurts(archetype, enemy)) continue;
     const { contactDamageHp, contactCooldownSeconds } = resolveContact(archetype, enemy);
-    if (contactDamageHp === 0 && archetype.contactConditions.length === 0)
-      continue;
     if (state.elapsedSeconds < enemy.nextContactEligibleSeconds) continue;
     const enemyStart = enemyStarts.get(enemy.id) ?? enemy.positionTiles;
     const enemyEnd = enemy.positionTiles;

@@ -263,6 +263,8 @@ export type EnemyState = {
   phaseEnteredAtSeconds: number;
   /** DC-V59-26: the survive clock's tick count when the phase was entered. */
   phaseEnteredAtClockTicks: number;
+  /** Gap E19: set only while the enemy rests after `phaseIndex`: the tick its next phase starts at. */
+  restUntilTick?: number;
   /** Index into the active phase's `subPhases`; 0 and unused for a phase with none. */
   subPhaseIndex: number;
   subPhaseEnteredAtSeconds: number;

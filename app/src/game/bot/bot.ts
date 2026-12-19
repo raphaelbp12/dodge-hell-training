@@ -1,5 +1,6 @@
 import { archetypeOf, bombOf } from "../config/encounter/lookup";
 import type { Arena, SimulationInput, Vector2 } from "../models";
+import { contactHurts } from "../simulation/combat";
 import { bodyCenterOf } from "../simulation/enemies";
 import { advanceSimulation, type AdvanceResult, type SimulationState } from "../simulation/simulation";
 import { boundingRadius, findPaths, type Frame, type Move, type Plan, type Segment } from "./path";
@@ -294,9 +295,7 @@ export class Bot {
       const contacts: Frame["contacts"] = [];
       for (const enemy of state.enemies) {
         const archetype = archetypeOf(state.config, enemy.archetypeId);
-        const phase = archetype.phases[enemy.phaseIndex];
-        const damage = phase?.contactDamageHp ?? archetype.contactDamageHp;
-        if (damage === 0 && archetype.contactConditions.length === 0) continue;
+        if (!contactHurts(archetype, enemy)) continue;
         contacts.push({
           ...bodyCenterOf(state.config, enemy),
           radius: boundingRadius(archetype.verticesTiles),
