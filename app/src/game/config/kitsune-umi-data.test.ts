@@ -16,15 +16,6 @@ const SHEET = {
     appearance: "umi-foxfire",
     rotationOffset: 45,
   },
-  "umi-cage-12-5": {
-    from: "Umi Simulator Rage",
-    damage: 100,
-    speed: 6.544984694978735,
-    conditions: [],
-    motion: { kind: "turning", rangeTiles: 19.634954084936204, turnRateDegreesPerSecond: -30 },
-    appearance: "umi-cage",
-    rotationOffset: 45,
-  },
   "umi-marker-6": { from: "Umi Simulator Rage", damage: 0, speed: 0, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
   "umi-marker-8": { from: "Umi Simulator Rage", damage: 0, speed: 1.125, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
   "umi-marker-12": { from: "Umi Simulator Rage", damage: 0, speed: 2.25, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
@@ -311,15 +302,6 @@ test.each([
   expect(Math.abs(radius * Math.SQRT2 - wikiRange)).toBeLessThan(0.2);
 });
 
-test.each([["umi-flame-12", 12], ["umi-flame-10", 10]] as const)("%s circles at its radius, 24 deg/s clockwise, for 3 s", (id, radius) => {
-  const projectile = AUTHORED_PROJECTILES[id]!;
-  if (projectile.type !== "bullet" || projectile.motion.kind !== "turning") throw new Error("a flame must turn");
-  expect(projectile.damageHp).toBe(100);
-  expect(projectile.motion.turnRateDegreesPerSecond).toBe(24);
-  expect(projectile.speedTilesPerSecond).toBeCloseTo((radius * 24 * Math.PI) / 180, 12);
-  expect(projectile.motion.rangeTiles).toBeCloseTo(projectile.speedTilesPerSecond * 3, 12);
-});
-
 test("only the harmless marker flame stays upright whatever its heading", () => {
   for (const id of ["umi-marker", "umi-mine", "umi-foxfire", "umi-cage", "umi-fourway", "umi-curse"])
     expect(AUTHORED_APPEARANCES.appearances[id]!.rotatesWithHeading).toBe(id === "umi-marker" ? false : undefined);
@@ -332,19 +314,6 @@ test("the lanes that close a safe place in Procession and Finale are labelled as
   expect(ours).toEqual([
     [["wall-b-edge", "trainer-authored"]],
     [["fence-south-corners", "trainer-authored"], ["fence-north-corners", "trainer-authored"]],
-  ]);
-});
-
-test("the three cage rings past the sources' four are labelled as ours", () => {
-  const cage = umiController.phases[2]!.attacks.filter((attack) => attack.id.startsWith("cage-"));
-  expect(cage.map((attack) => [attack.pattern.emitterRadiusTiles, attack.tuningSource])).toEqual([
-    [9, "fan-game-extracted"],
-    [10, "fan-game-extracted"],
-    [11, "fan-game-extracted"],
-    [12.5, "fan-game-extracted"],
-    [13.5, "trainer-authored"],
-    [14.5, "trainer-authored"],
-    [15.5, "trainer-authored"],
   ]);
 });
 

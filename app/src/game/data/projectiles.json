@@ -981,66 +981,6 @@
         "turnRateDegreesPerSecond": -22.91825821237586
       }
     },
-    "umi-cage-12-5": {
-      "source": "Umi Simulator Rage objOtherShit2 Step objProj4 radius 12.5 tiles, counter-clockwise 30 deg/s, lifetime 3 s",
-      "damageHp": 100,
-      "speedTilesPerSecond": 6.544984694978735,
-      "armorPiercing": true,
-      "conditions": [],
-      "appearance": "umi-cage",
-      "expiration": "lifetime-only",
-      "hitPolicy": "once-per-shard",
-      "motion": {
-        "kind": "turning",
-        "rangeTiles": 19.634954084936204,
-        "turnRateDegreesPerSecond": -30
-      }
-    },
-    "umi-cage-13-5": {
-      "source": "trainer-authored: the Rage cage carried on past its outermost ring (12.5 tiles), radius 13.5 tiles, clockwise 30 deg/s, lifetime 3 s; not in the fan game",
-      "damageHp": 100,
-      "speedTilesPerSecond": 7.0685834705770345,
-      "armorPiercing": true,
-      "conditions": [],
-      "appearance": "umi-cage",
-      "expiration": "lifetime-only",
-      "hitPolicy": "once-per-shard",
-      "motion": {
-        "kind": "turning",
-        "rangeTiles": 21.205750411731103,
-        "turnRateDegreesPerSecond": 30
-      }
-    },
-    "umi-cage-14-5": {
-      "source": "trainer-authored: the Rage cage carried on past its outermost ring (12.5 tiles), radius 14.5 tiles, counter-clockwise 30 deg/s, lifetime 3 s; not in the fan game",
-      "damageHp": 100,
-      "speedTilesPerSecond": 7.592182246175334,
-      "armorPiercing": true,
-      "conditions": [],
-      "appearance": "umi-cage",
-      "expiration": "lifetime-only",
-      "hitPolicy": "once-per-shard",
-      "motion": {
-        "kind": "turning",
-        "rangeTiles": 22.776546738526,
-        "turnRateDegreesPerSecond": -30
-      }
-    },
-    "umi-cage-15-5": {
-      "source": "trainer-authored: the Rage cage carried on past its outermost ring (12.5 tiles), radius 15.5 tiles, clockwise 30 deg/s, lifetime 3 s; not in the fan game. Added when the 2026-12-16 hitbox cut let the player press deeper into the room's far corner",
-      "damageHp": 100,
-      "speedTilesPerSecond": 8.115781021773632,
-      "armorPiercing": true,
-      "conditions": [],
-      "appearance": "umi-cage",
-      "expiration": "lifetime-only",
-      "hitPolicy": "once-per-shard",
-      "motion": {
-        "kind": "turning",
-        "rangeTiles": 24.347343065320896,
-        "turnRateDegreesPerSecond": 30
-      }
-    },
     "umi-marker-6": {
       "source": "Umi Simulator Rage objUmi deathring Ring(6, 0) objProj5 marker, stationary 2 s then objProj6",
       "damageHp": 0,
@@ -1291,28 +1231,6 @@
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 12 }
-    },
-    "umi-flame-12": {
-      "source": "Umi Simulator Finale objProj10 radius 12 tiles, clockwise 24 deg/s; its 60 s life is split into 3 s stretches (trainer-authored) so a looped drill never shows an old flame beside the new one",
-      "damageHp": 100,
-      "speedTilesPerSecond": 5.026548245743669,
-      "armorPiercing": true,
-      "conditions": [],
-      "appearance": "umi-cage",
-      "expiration": "lifetime-only",
-      "hitPolicy": "once-per-shard",
-      "motion": { "kind": "turning", "rangeTiles": 15.079644737231007, "turnRateDegreesPerSecond": 24 }
-    },
-    "umi-flame-10": {
-      "source": "Umi Simulator Finale objProj10 radius 10 tiles, clockwise 24 deg/s; its 60 s life is split into 3 s stretches (trainer-authored) so a looped drill never shows an old flame beside the new one",
-      "damageHp": 100,
-      "speedTilesPerSecond": 4.1887902047863905,
-      "armorPiercing": true,
-      "conditions": [],
-      "appearance": "umi-cage",
-      "expiration": "lifetime-only",
-      "hitPolicy": "once-per-shard",
-      "motion": { "kind": "turning", "rangeTiles": 12.566370614359172, "turnRateDegreesPerSecond": 24 }
     },
     "umi-star-fast": {
       "source": "RealmEye wiki, Kitsune Umi, Finale (read 2026-12-17): 30 damage, Exposed 3 s, 2.3 tiles/s, range 24 tiles. Spin from Umi Simulator (1 deg a step, counter-clockwise)",
