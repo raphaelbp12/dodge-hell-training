@@ -341,7 +341,7 @@
         "curesBleeding": true
       },
       "spawns": {
-        "comment": "Exalted Sanctum extract, Moonlight Village (docs/exalted-sanctum/moonlight-village.md): Miko at the fight centre, which is the arena centre, at t=0 and never repeated; she spawns her lantern. The player starts at the source's gather point, 4 tiles south. One phase so far, 60 s of the survive clock, so the fight clears at 60 s; each phase added later adds its own length to surviveSeconds. The zone is the source's: 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5, at once (one step of charge), and the lantern cures Bleeding out to 3.5 tiles. The lantern heals 20 HP a second out to 3.5 tiles, and Sick blocks it (`sickBlocksHealing`), so nothing heals while she is Sick, as in the source. Training only.",
+        "comment": "Exalted Sanctum extract, Moonlight Village (docs/exalted-sanctum/moonlight-village.md): Miko at the fight centre, which is the arena centre, at t=0 and never repeated; she spawns her lantern. The player starts at the source's gather point, 4 tiles south. Eight phases, 4 x 60 s and 4 x 46.4 s of the survive clock, so the fight clears at 425.6 s; the rests between phases are not on that clock. The zone is the source's: 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5, at once (one step of charge), and the lantern cures Bleeding out to 3.5 tiles. The lantern heals 20 HP a second out to 3.5 tiles, and Sick blocks it (`sickBlocksHealing`), so nothing heals while she is Sick, as in the source. Training only.",
         "archetype": "miko-dancer",
         "firstSpawnSeconds": 0,
         "everySeconds": null,
