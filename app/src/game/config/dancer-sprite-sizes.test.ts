@@ -91,7 +91,7 @@ const SIZES: readonly (readonly [string, 8 | 16, number])[] = [
 ];
 
 test.each(SIZES)("%s draws %i-sheet Size %i at 1057 or 2079 divided by Size, within 1%%", (id, sheet, size) => {
-  const entry = (appearances.appearances as Record<string, { pixelsPerTile: number }>)[id];
+  const entry = (appearances.appearances as unknown as Record<string, { pixelsPerTile: number }>)[id];
   expect(entry, `${id} exists`).toBeDefined();
   const expected = SHEET_NUMERATOR[sheet] / size;
   expect(Math.abs(entry.pixelsPerTile - expected) / expected).toBeLessThan(0.01);
