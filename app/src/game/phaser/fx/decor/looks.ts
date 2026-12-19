@@ -37,6 +37,15 @@ const boss = (art: string, cellsPerTile: number, positionShare = 0.5): Look => (
   sprite: { art, cellsPerTile, positionShare },
 });
 
+/**
+ * A character of the recreation's client, drawn as its sprite. The client draws a character with its feet on its position
+ * and every shot 0.5 tiles above its point; we draw shots on their points, so the feet go 0.5 tiles BELOW the position:
+ * positionShare = 1 - 0.5 x cellsPerTile / rows. A character's scale is 1000 / Size cells of the original per tile
+ * (Dancer Miko, Size 140: 7.143). The struck area stays centred on the position (`body`, no offset).
+ */
+const standing = (art: string, cellsPerTile: number, rows: number): Look =>
+  boss(art, cellsPerTile, 1 - (0.5 * cellsPerTile) / rows);
+
 /** Presentation-only look per enemy archetype id (one entry per file in `src/game/data/enemies/`). */
 export const LOOKS: Readonly<Record<string, Look>> = {
   "killer-bee-queen": boss("killer-bee-queen", 7.5),
@@ -90,7 +99,8 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "leucoryx-tank-column": { kind: "none", accent: c.ink },
   // Umi Simulator Rage: hidden controller and hidden lantern zone anchor; the boss is the only drawn enemy.
   "umi-controller": { kind: "none", accent: c.ink },
-  "umi-boss": boss("kitsune-umi", 7.5),
+  // The original is 16 cells high at Size 130 (2.08 tiles); ours has 17 rows, so 17 / 2.08 cells per tile.
+  "umi-boss": standing("kitsune-umi", 17 / 2.08, 17),
   "umi-lantern": { kind: "none", accent: c.ink },
   // Plan V60 Foundry: the Crucible and its three furnaces.
   "foundry-crucible": boss("foundry", 17 / 2.4),
@@ -101,11 +111,15 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "switchyard-wagon": { kind: "wagon", accent: c.steel },
   "switchyard-post": { kind: "none", accent: c.ink },
   // Dancer Miko (docs/exalted-sanctum/moonlight-village.md): her shots leave from near her feet. The lantern is a hidden zone anchor, like Umi's.
-  "miko-dancer": boss("dancer-miko", 7.27),
+  "miko-dancer": standing("dancer-miko", 1000 / 140, 16),
   "miko-lantern": { kind: "none", accent: c.ink },
   "miko-edge-spawner": { kind: "none", accent: c.ink },
   "miko-walker-1": { kind: "none", accent: c.ink },
   "miko-walker-2": { kind: "none", accent: c.ink },
+  // Floral Burst: a hidden spawner and its two hidden casters, which only give the fans their heading.
+  "miko-burst-spawner": { kind: "none", accent: c.ink },
+  "miko-fan-caster": { kind: "none", accent: c.ink },
+  "miko-wall-caster": { kind: "none", accent: c.ink },
   // Sage Genji: a struck boss whose 2 x 2 hit area is centred on his position, as the extract has it, and the client draws a character with its feet 0.5 tiles below its position (scale 1000 / Size cells a tile, his sprite has 16 rows). The rigs and the lantern are hidden anchors.
   "genji-sage": boss("sage-genji", 1000 / 140, 1 - (0.5 * 1000) / 140 / 16),
   "genji-lantern": { kind: "none", accent: c.ink },

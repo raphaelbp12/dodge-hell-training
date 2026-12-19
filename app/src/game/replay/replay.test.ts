@@ -71,7 +71,7 @@ test("a Challenge fight's difficulty and drill are checked", () => {
     ).toThrow("Invalid replay file: challenge.drillPhaseIndices must be a phase drill of this encounter");
   // A survive encounter may be drilled too: Kitsune Umi's Rage phase is a Challenge fight.
   expect(() =>
-    validateReplayFile(validFile({ encounterId: "kitsune-umi", challenge: { difficulty: "hard", drillPhaseIndices: [1] } })),
+    validateReplayFile(validFile({ encounterId: "kitsune-umi", challenge: { difficulty: "hard", drillPhaseIndices: [2] } })),
   ).not.toThrow();
 });
 

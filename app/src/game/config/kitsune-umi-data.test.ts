@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { AUTHORED_APPEARANCES, AUTHORED_PROJECTILES, validateProjectiles } from "./data";
 import { encounterConfigOf, projectileOf } from "./encounter";
 import projectilesData from "../data/projectiles.json";
+import umiBoss from "../data/enemies/umi-boss.json";
 import umiController from "../data/enemies/umi-controller.json";
 import { encounterConfigOf as configOf } from "./encounter/authored";
 
@@ -13,18 +14,12 @@ const SHEET = {
     speed: 2,
     conditions: [],
     motion: { kind: "accelerating", rangeTiles: 20.5, delaySeconds: 0.75, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 4 },
-    appearance: "umi-foxfire",
+    appearance: "umi-foxfire-90",
     rotationOffset: 45,
   },
-  "umi-cage-12-5": {
-    from: "Umi Simulator Rage",
-    damage: 100,
-    speed: 6.544984694978735,
-    conditions: [],
-    motion: { kind: "turning", rangeTiles: 19.634954084936204, turnRateDegreesPerSecond: -30 },
-    appearance: "umi-cage",
-    rotationOffset: 45,
-  },
+  "umi-cage-9": { from: "RealmEye wiki, Kitsune Umi, Rage", damage: 70, speed: 4, conditions: [], appearance: "umi-cage", rotationOffset: 45 },
+  "umi-cage-10": { from: "RealmEye wiki, Kitsune Umi, Rage", damage: 100, speed: 4, conditions: [], appearance: "umi-cage", rotationOffset: 45 },
+  "umi-cage-11": { from: "RealmEye wiki, Kitsune Umi, Rage", damage: 100, speed: 4, conditions: [], appearance: "umi-cage", rotationOffset: 45 },
   "umi-marker-6": { from: "Umi Simulator Rage", damage: 0, speed: 0, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
   "umi-marker-8": { from: "Umi Simulator Rage", damage: 0, speed: 1.125, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
   "umi-marker-12": { from: "Umi Simulator Rage", damage: 0, speed: 2.25, conditions: [], staged: 2, next: "umi-mine", appearance: "umi-marker" },
@@ -36,7 +31,7 @@ const SHEET = {
     damage: 40,
     speed: 0.5,
     conditions: [{ key: "exposed", seconds: 5 }],
-    motion: { kind: "linear", rangeTiles: 2.5, spinDegreesPerSecond: -60 },
+    motion: { kind: "linear", rangeTiles: 2.5, spinDegreesPerSecond: 159 },
     appearance: "umi-mine",
   },
   "umi-fourway": {
@@ -75,12 +70,21 @@ const SHEET = {
     appearance: "umi-foxfire",
     rotationOffset: 45,
   },
-  "umi-wall": {
-    from: "RealmEye wiki, Kitsune Umi, Procession",
+  "umi-row": {
+    from: "Exalted Sanctum snapshot 2026-12-18, MV Pattern Helper 3 projectile 27",
     damage: 80,
     speed: 3.5,
     conditions: [],
-    motion: { kind: "linear", rangeTiles: 22.5, spinDegreesPerSecond: -60 },
+    motion: { kind: "linear", rangeTiles: 21, spinDegreesPerSecond: 239 },
+    appearance: "umi-wall-110",
+    rotationOffset: 45,
+  },
+  "umi-wall": {
+    from: "Exalted Sanctum snapshot 2026-12-18, MV Pattern Helper 3 projectile 28",
+    damage: 80,
+    speed: 4,
+    conditions: [],
+    motion: { kind: "linear", rangeTiles: 20, spinDegreesPerSecond: 239 },
     appearance: "umi-wall",
     rotationOffset: 45,
   },
@@ -89,7 +93,7 @@ const SHEET = {
     damage: 60,
     speed: 2,
     conditions: [{ key: "cursed", seconds: 2.4 }],
-    motion: { kind: "linear", rangeTiles: 22 },
+    motion: { kind: "linear", rangeTiles: 20 },
     appearance: "umi-rain",
     rotationOffset: -90,
   },
@@ -98,7 +102,7 @@ const SHEET = {
     damage: 60,
     speed: 3.5,
     conditions: [{ key: "cursed", seconds: 2.4 }],
-    motion: { kind: "linear", rangeTiles: 22 },
+    motion: { kind: "linear", rangeTiles: 20 },
     appearance: "umi-rain-small",
     rotationOffset: -90,
   },
@@ -107,7 +111,6 @@ const SHEET = {
     damage: 50,
     speed: 1.3,
     conditions: [{ key: "cursed", seconds: 2.4 }],
-    motion: { kind: "turning", rangeTiles: 13, turnRateDegreesPerSecond: 13 },
     appearance: "umi-cage-small",
     rotationOffset: 45,
   },
@@ -116,7 +119,6 @@ const SHEET = {
     damage: 50,
     speed: 1.5,
     conditions: [{ key: "cursed", seconds: 2.4 }],
-    motion: { kind: "turning", rangeTiles: 15, turnRateDegreesPerSecond: -13 },
     appearance: "umi-cage-small",
     rotationOffset: 45,
   },
@@ -125,8 +127,8 @@ const SHEET = {
     damage: 60,
     speed: 4,
     conditions: [{ key: "cursed", seconds: 1 }],
-    motion: { kind: "linear", rangeTiles: 15 },
-    appearance: "umi-cage-small",
+    motion: { kind: "linear", rangeTiles: 12 },
+    appearance: "umi-cage-90",
     rotationOffset: 45,
   },
   "umi-explosion-slow": {
@@ -135,7 +137,7 @@ const SHEET = {
     speed: 2.5,
     conditions: [],
     motion: { kind: "accelerating", rangeTiles: 3.39625, delaySeconds: 0.1, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 0.05 },
-    appearance: "umi-foxfire",
+    appearance: "umi-foxfire-80",
     rotationOffset: 45,
   },
   "umi-explosion-fast": {
@@ -144,7 +146,7 @@ const SHEET = {
     speed: 3,
     conditions: [],
     motion: { kind: "accelerating", rangeTiles: 6.256, delaySeconds: 0.2, accelerationTilesPerSecondSquared: 0.7, finalSpeedTilesPerSecond: 0.05 },
-    appearance: "umi-foxfire",
+    appearance: "umi-foxfire-90",
     rotationOffset: 45,
   },
   "umi-explosion-rainbow": {
@@ -153,7 +155,7 @@ const SHEET = {
     speed: 2.2,
     conditions: [{ key: "exposed", seconds: 2 }],
     motion: { kind: "linear", rangeTiles: 12 },
-    appearance: "umi-curse",
+    appearance: "umi-curse-180",
     rotationOffset: 45,
   },
   "umi-star-fast": {
@@ -161,7 +163,7 @@ const SHEET = {
     damage: 30,
     speed: 2.3,
     conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 24, spinDegreesPerSecond: -60 },
+    motion: { kind: "linear", rangeTiles: 24, spinDegreesPerSecond: 159 },
     appearance: "umi-star",
   },
   "umi-star-middle": {
@@ -169,7 +171,7 @@ const SHEET = {
     damage: 30,
     speed: 2,
     conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 24, spinDegreesPerSecond: -60 },
+    motion: { kind: "linear", rangeTiles: 24, spinDegreesPerSecond: 159 },
     appearance: "umi-star",
   },
   "umi-star-slow": {
@@ -177,7 +179,7 @@ const SHEET = {
     damage: 30,
     speed: 1.7,
     conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 24.1, spinDegreesPerSecond: -60 },
+    motion: { kind: "linear", rangeTiles: 24.1, spinDegreesPerSecond: 159 },
     appearance: "umi-star",
   },
   "umi-star-spiral": {
@@ -185,8 +187,8 @@ const SHEET = {
     damage: 40,
     speed: 2.7,
     conditions: [{ key: "exposed", seconds: 4 }],
-    motion: { kind: "linear", rangeTiles: 12, spinDegreesPerSecond: -60 },
-    appearance: "umi-star",
+    motion: { kind: "linear", rangeTiles: 12, spinDegreesPerSecond: 159 },
+    appearance: "umi-star-125",
   },
   "umi-wave": {
     from: "RealmEye wiki, Kitsune Umi, Remembrance",
@@ -253,13 +255,27 @@ const SHEET = {
   },
 } as const;
 
-/** 8 px per tile divided by the fan game's image scale. */
+/** The drawing rule of docs/exalted-sanctum ("Sprite Sizes"): a constant per sheet divided by the extract's Size. */
 const PIXELS_PER_TILE: Record<string, number> = {
-  "umi-mine": 8 / 0.7,
-  "umi-curse": 8 / 0.7,
-  "umi-rain-small": 8 / 0.7,
-  "umi-cage-small": 8 / 0.8,
-  "umi-star": 8 / 0.9,
+  "umi-foxfire": 1057 / 100,
+  "umi-foxfire-90": 1057 / 90,
+  "umi-foxfire-80": 1057 / 80,
+  "umi-cage": 1057 / 120,
+  "umi-cage-90": 1057 / 90,
+  "umi-cage-small": 1057 / 80,
+  "umi-mine": 1057 / 85,
+  "umi-fourway": 1057 / 110,
+  "umi-curse": 2079 / 170,
+  "umi-curse-180": 2079 / 180,
+  "umi-wall": 1057 / 100,
+  "umi-wall-110": 1057 / 110,
+  "umi-rain": 1057 / 110,
+  "umi-rain-small": 1057 / 95,
+  "umi-star": 1057 / 110,
+  "umi-star-125": 1057 / 125,
+  "umi-scythe": 1057 / 110,
+  // Measured in the recordings: the marker is not in the extract.
+  "umi-marker": 10,
 };
 
 test.each(Object.entries(SHEET))("%s matches its source", (id, row) => {
@@ -279,45 +295,23 @@ test.each(Object.entries(SHEET))("%s matches its source", (id, row) => {
       firstStageSeconds: row.staged,
       nextProjectileId: row.next,
     });
-  } else {
+  } else if ("motion" in row) {
     expect(projectile.motion).toEqual(row.motion);
+  } else {
+    // A shot on a path of the extract: kitsune-umi-encounter.test.ts checks where it ends.
+    expect(projectile.motion.kind).toBe("path");
   }
+  expect(projectile.hitSquareHalfTiles).toBe(id.startsWith("umi-marker") ? undefined : 0.5);
   const spec = projectileOf(encounterConfigOf("kitsune-umi"), id);
   expect(spec.appearance?.id).toBe(row.appearance);
-  expect(spec.appearance?.pixelsPerTile).toBeCloseTo(PIXELS_PER_TILE[row.appearance] ?? 8, 12);
+  expect(spec.appearance?.pixelsPerTile).toBeCloseTo(PIXELS_PER_TILE[row.appearance]!, 3);
   expect(spec.appearance?.rotationOffsetDegrees).toBe(
     "rotationOffset" in row ? row.rotationOffset : undefined,
   );
   // A scaled copy names the appearance it copies, whose art is the wiki's.
   const { source } = AUTHORED_APPEARANCES.appearances[row.appearance]!;
-  const copied = /^(umi-[a-z]+) at the Umi Simulator's image scale/.exec(source)?.[1];
+  const copied = /^(umi-[a-z]+) at Size \d+$/.exec(source)?.[1];
   expect(copied === undefined ? source : AUTHORED_APPEARANCES.appearances[copied]!.source).toContain("realmeye.com/wiki/kitsune-umi");
-});
-
-// The wiki gives 4 tiles/s, a 45 degree turn and these damages and ranges; a range is the straight line from start to end.
-test.each([
-  ["umi-cage-9", 9, 70, 12.6, -1],
-  ["umi-cage-10", 10, 100, 14.1, 1],
-  ["umi-cage-11", 11, 100, 15.7, -1],
-] as const)("%s runs a quarter circle of its radius in the wiki's lifetime", (id, radius, damage, wikiRange, direction) => {
-  const projectile = AUTHORED_PROJECTILES[id]!;
-  if (projectile.type !== "bullet" || projectile.motion.kind !== "turning") throw new Error("a cage shot must turn");
-  expect(projectile.source.startsWith("RealmEye wiki, Kitsune Umi, Rage")).toBe(true);
-  expect(projectile.damageHp).toBe(damage);
-  expect(projectile.conditions).toEqual([]);
-  expect(projectile.motion.rangeTiles).toBeCloseTo((radius * Math.PI) / 2, 9);
-  expect(Math.abs(projectile.motion.rangeTiles / projectile.speedTilesPerSecond - wikiRange / 4)).toBeLessThan(0.02);
-  expect(projectile.motion.turnRateDegreesPerSecond * (projectile.motion.rangeTiles / projectile.speedTilesPerSecond)).toBeCloseTo(90 * direction, 6);
-  expect(Math.abs(radius * Math.SQRT2 - wikiRange)).toBeLessThan(0.2);
-});
-
-test.each([["umi-flame-12", 12], ["umi-flame-10", 10]] as const)("%s circles at its radius, 24 deg/s clockwise, for 3 s", (id, radius) => {
-  const projectile = AUTHORED_PROJECTILES[id]!;
-  if (projectile.type !== "bullet" || projectile.motion.kind !== "turning") throw new Error("a flame must turn");
-  expect(projectile.damageHp).toBe(100);
-  expect(projectile.motion.turnRateDegreesPerSecond).toBe(24);
-  expect(projectile.speedTilesPerSecond).toBeCloseTo((radius * 24 * Math.PI) / 180, 12);
-  expect(projectile.motion.rangeTiles).toBeCloseTo(projectile.speedTilesPerSecond * 3, 12);
 });
 
 test("only the harmless marker flame stays upright whatever its heading", () => {
@@ -325,27 +319,10 @@ test("only the harmless marker flame stays upright whatever its heading", () => 
     expect(AUTHORED_APPEARANCES.appearances[id]!.rotatesWithHeading).toBe(id === "umi-marker" ? false : undefined);
 });
 
-test("the lanes that close a safe place in Procession and Finale are labelled as ours", () => {
-  const ours = [umiController.phases[0]!, umiController.phases[3]!].map((phase) =>
-    phase.attacks.filter((attack) => attack.tuningSource !== "fan-game-extracted").map((attack) => [attack.id, attack.tuningSource]),
-  );
-  expect(ours).toEqual([
-    [["wall-b-edge", "trainer-authored"]],
-    [["fence-south-corners", "trainer-authored"], ["fence-north-corners", "trainer-authored"]],
-  ]);
-});
-
-test("the three cage rings past the sources' four are labelled as ours", () => {
-  const cage = umiController.phases[1]!.attacks.filter((attack) => attack.id.startsWith("cage-"));
-  expect(cage.map((attack) => [attack.pattern.emitterRadiusTiles, attack.tuningSource])).toEqual([
-    [9, "fan-game-extracted"],
-    [10, "fan-game-extracted"],
-    [11, "fan-game-extracted"],
-    [12.5, "fan-game-extracted"],
-    [13.5, "trainer-authored"],
-    [14.5, "trainer-authored"],
-    [15.5, "trainer-authored"],
-  ]);
+test("no attack of the fight is our own invention", () => {
+  for (const archetype of [umiController, umiBoss])
+    for (const attack of archetype.phases.flatMap((phase) => phase.attacks as { id: string; tuningSource: string }[]))
+      expect(["footage-measured", "fan-game-extracted"], attack.id).toContain(attack.tuningSource);
 });
 
 test("staged projectiles must point at an existing non-staged bullet", () => {
@@ -365,6 +342,7 @@ test("staged projectiles must point at an existing non-staged bullet", () => {
   const bombEntry = bomb.projectiles["umi-mine"]!;
   delete bombEntry.speedTilesPerSecond;
   delete bombEntry.motion;
+  delete bombEntry.hitSquareHalfTiles;
   bombEntry.type = "bomb";
   bombEntry.rangeTiles = 1;
   bombEntry.travelSeconds = 1;
@@ -372,6 +350,7 @@ test("staged projectiles must point at an existing non-staged bullet", () => {
   expect(() => validateProjectiles(bomb, stepSeconds, appearanceIds)).toThrow(/nextProjectileId/);
 
   const chain = clone();
+  delete chain.projectiles["umi-mine"]!.hitSquareHalfTiles;
   chain.projectiles["umi-mine"]!.motion = {
     kind: "staged",
     firstStageSeconds: 1,

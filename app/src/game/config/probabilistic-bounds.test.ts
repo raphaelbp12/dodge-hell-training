@@ -113,24 +113,24 @@ describe("existing encounter bounds", () => {
     // Plan V60 phase 169: the four Foundry projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Plan V61 phase 177: the eleven Switchyard projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Dancer Miko: the eight Miko projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    // Dancer Miko's phases 2 to 7 (lane C1): her new attacks raise the shared figures of every encounter; no other encounter's data or behaviour changed. Each phase raises them again.
+    // Kitsune Umi takes the real fight's shots (rules version v7), which changed every figure below; no other encounter's data or behaviour changed.
     // Sage Genji's phases 1 to 8 (lane C2): his projectiles raise the shared figures of every encounter, as the largest body of the catalog sets them; no other encounter's data or behaviour changed.
-    loom: [328530, 19054740],
-    miasma: [854200, 49543600],
-    patience: [1976880, 114659040],
-    "killer-bee-queen": [167262, 9701196],
-    celestial: [586344, 34007952],
-    orrery: [709978, 41178724],
-    "kitsune-umi": [32544, 1887552],
-    leucoryx: [7396826, 429015908],
+    loom: [334670, 19410860],
+    miasma: [870164, 50469512],
+    patience: [2013720, 116795760],
+    "killer-bee-queen": [170946, 9914868],
+    celestial: [597396, 34648968],
+    orrery: [723486, 41962188],
+    "kitsune-umi": [33258, 1928964],
+    leucoryx: [7534669, 437010802],
     // Plan V60 phase 169: Foundry's own figures. Its wheels fire every 0.25 s and its longest shot lives 2.75 s.
-    foundry: [49308, 2859864],
+    foundry: [50229, 2913282],
     // Plan V61 phase 177: Switchyard's own figures. Its fastest source is a rail every 0.1 s, and its longest shot lives 22 tiles at 6 tiles/s.
-    switchyard: [49226, 2855108],
+    switchyard: [50147, 2908526],
     // Dancer Miko's own figures. Its two petal fans fire five shots every 0.6 s.
-    "dancer-miko": [64981, 3768898],
+    "dancer-miko": [65795, 3816110],
     // Sage Genji's own figures; each phase of his raises them.
-    "sage-genji": [57736, 3348688],
+    "sage-genji": [58964, 3419912],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

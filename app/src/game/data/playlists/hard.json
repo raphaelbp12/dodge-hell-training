@@ -8,6 +8,6 @@
     { "encounterId": "miasma", "difficulty": "hard" },
     { "encounterId": "patience", "difficulty": "hard" },
     { "encounterId": "celestial", "difficulty": "hard" },
-    { "encounterId": "kitsune-umi", "difficulty": "hard", "drillPhaseIndices": [1] }
+    { "encounterId": "kitsune-umi", "difficulty": "hard", "drillPhaseIndices": [2] }
   ]
 }

@@ -60,7 +60,8 @@ test("standing at the centre doubles the survive clock and the fight clears at t
   const view = await inspect(page);
   expect(view.shards.length).toBeGreaterThan(0);
   expect(view.fallbackShards).toBe(0);
-  // Just short of the goal: about 1 s of lit clock is left, 4 frames; the bound is 20.
+  // Just short of the goal: the jump ends the phase at once, so a 4.5 s rest (18 frames) comes first, then about 1 s
+  // of lit clock (4 frames); 22 frames in all, and the bound is 40.
   await standOnLantern(page, umi.surviveSeconds - 2);
   const ended = await stepUntil(
     page,
@@ -69,7 +70,7 @@ test("standing at the centre doubles the survive clock and the fight clears at t
       return inspect(page);
     },
     (value) => value.result !== null,
-    20,
+    40,
   );
   expect(ended.result?.outcome).toBe("cleared");
 });

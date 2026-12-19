@@ -25,7 +25,9 @@ test("she reaches (0.659, -0.417) at 0.6 s and then circles at radius 0.78, 53.8
   for (let time = 0.8; time <= 14.9; time += 0.1) expect(distance(placeAt(rec, "miko-dancer", time), polar(0.78, -53.8 * time))).toBeLessThan(0.1);
 });
 
-test("the lantern (born with her second sub-phase, 0.6 s late) chases a circle of 5.1 tiles turning 13 degrees/s clockwise from 80 degrees, and is on it from 1.85 s", { timeout: SLOW }, () => {
+test("the lantern (born with the phase, at the centre) chases a circle of 5.1 tiles turning 13 degrees/s clockwise from 80 degrees, and is on it from 1.85 s", { timeout: SLOW }, () => {
+  for (const [time, at] of [[0.5, { x: 0.166, y: 1.49 }], [1, { x: 0.085, y: 2.985 }], [1.5, { x: -0.416, y: 4.387 }]] as const)
+    expect(distance(placeAt(rec, "miko-lantern", time), at), `at ${time}`).toBeLessThan(0.15);
   for (let time = 1.9; time <= 14.9; time += 0.1) expect(distance(placeAt(rec, "miko-lantern", time), polar(5.1, 80 + 13 * time)), `at ${time}`).toBeLessThan(0.15);
   expect(distance(placeAt(rec, "miko-lantern", 5), { x: -4.178, y: 2.925 })).toBeLessThan(0.15);
   expect(distance(placeAt(rec, "miko-lantern", 10), { x: -4.417, y: -2.55 })).toBeLessThan(0.15);
@@ -91,4 +93,13 @@ test("B4, B5: every 2.4 s a warning flies from one of the four corners toward th
   }
   expect(seen.size).toBeGreaterThanOrEqual(2);
   expectHasBearings(shotsAt(rec, "miko-corner-warning", 0), [rec.shots.find((shot) => shot.projectile === "miko-corner-warning")!.bearing]);
+});
+
+test("B4: the corner is never the same twice in a row, over 20 beats (neverRepeats, gap E16)", { timeout: SLOW }, () => {
+  const long = record({ phase: ID, seconds: 49 });
+  const warnings = long.shots.filter((shot) => shot.projectile === "miko-corner-warning");
+  expect(warnings).toHaveLength(21);
+  const cornerOf = (shot: (typeof warnings)[number]) => `${Math.sign(shot.position.x)},${Math.sign(shot.position.y)}`;
+  for (let beat = 1; beat < warnings.length; beat++)
+    expect(cornerOf(warnings[beat]!), `beat ${beat}`).not.toBe(cornerOf(warnings[beat - 1]!));
 });

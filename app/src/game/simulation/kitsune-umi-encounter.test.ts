@@ -1,373 +1,114 @@
 import { expect, test } from "vitest";
 import { archetypeOf, encounterConfigOf, type BulletSpec } from "../config/encounter";
 import { enterPhase } from "./phases";
-import { curvedShardPositionAtAge } from "./projectiles";
+import { advanceShard, createShard, shardOverlapsPlayer } from "./projectiles";
 import { advanceSimulation, createSimulation } from "./simulation";
 import { volleyWarningsOf } from "./volley-warnings";
 
+// Every expected value is typed from a source named in docs/exalted-sanctum/umi-review.md.
 const config = encounterConfigOf("kitsune-umi");
 const step = config.simulation.fixedStepSeconds;
 const idle = { north: false, south: false, east: false, west: false } as const;
-const run = (state: ReturnType<typeof createSimulation>, steps: number) => {
-  for (let index = 0; index < steps; index++)
-    advanceSimulation(state, step, idle);
-};
+type State = ReturnType<typeof createSimulation>;
 
-/** A looped drill of one phase, `skipSteps` steps in. Where the lantern moves, the player waits in the corner it never lights. */
-const drilled = (phaseIndex: number, seed: number, skipSteps: number) => {
+/** A looped drill of one phase with a player that cannot be hurt, `seconds` in. */
+const drilled = (phaseIndex: number, seed: number, seconds = 0): State => {
   const state = createSimulation(config, seed, { drill: { phaseIndices: [phaseIndex], loop: true } });
-  if (phaseIndex !== 1) state.player.positionTiles = { x: 9.7, y: 10.6 };
-  const settings = state.debugSettings;
-  state.debugSettings = { ...settings, godMode: true };
-  run(state, skipSteps);
-  state.debugSettings = settings;
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  run(state, seconds);
   return state;
 };
-/** The 3 s pause Rage, Remembrance and Finale open with. */
-const PAUSE_STEPS = 180;
-const rage = (seed: number) => drilled(1, seed, PAUSE_STEPS);
+const run = (state: State, seconds: number) => {
+  for (let index = 0; index < Math.round(seconds / step); index++) advanceSimulation(state, step, idle);
+};
+const enemy = (state: State, id: string) => state.enemies.find((candidate) => candidate.archetypeId === id)!;
 
-test("the fight loads the 20x22 room, 240 s goal and lantern zone", () => {
-  expect(config.arena.shape).toEqual({
-    kind: "rectangle",
-    centerTiles: { x: 0, y: 0 },
-    halfWidthTiles: 10,
-    halfHeightTiles: 11,
-  });
+test("the fight stands in the centre of the real floor, 15 x 19 tiles, with the real conditions", () => {
+  expect(config.arena.shape).toEqual({ kind: "rectangle", centerTiles: { x: 0, y: 0 }, halfWidthTiles: 7.5, halfHeightTiles: 9.5 });
   expect(config.player.spawnTiles).toEqual({ x: 0, y: 3 });
-  expect(config.permanentConditions).toEqual(["sick"]);
-  expect(config.surviveSeconds).toBe(240);
-  expect(config.surviveZone).toEqual({
-    archetype: "umi-lantern",
-    radiusTiles: 3,
-    chargeSeconds: 3,
-    maxChargeSeconds: 4.5,
-    clockMultiplier: 2,
-  });
+  expect(config.permanentConditions).toEqual(["sick", "silenced", "drought", "petStasis"]);
+  expect(enemy(createSimulation(config, 1), "umi-controller").positionTiles).toEqual({ x: 0, y: 0 });
 });
 
-test("in Rage the controller spawns the boss and the stationary lantern at 76,80 px", () => {
-  const state = rage(1);
-  run(state, 1);
-  expect(state.enemies.map((enemy) => enemy.archetypeId)).toEqual([
-    "umi-controller",
-    "umi-boss",
-    "umi-lantern",
-  ]);
-  expect(state.enemies.filter((enemy) => enemy.archetypeId === "umi-boss")).toHaveLength(1);
-  expect(archetypeOf(config, "umi-controller").drawAs).toBe("hidden");
-  expect(archetypeOf(config, "umi-lantern").drawAs).toBe("hidden");
-  const controller = state.enemies[0]!;
-  const boss = state.enemies[1]!;
-  const lantern = state.enemies[2]!;
-  expect(controller.positionTiles).toEqual({ x: -0.5, y: -1 });
-  expect(lantern.positionTiles).toEqual({ x: -0.5, y: -1 });
-  expect(boss.spawnHomeTiles).toEqual({ x: -0.5, y: -1 });
-  run(state, 240);
-  expect(lantern.positionTiles).toEqual({ x: -0.5, y: -1 });
+test.each([0, 1, 2, 3])("a drill of phase %i spawns the boss and the lantern once, and draws neither helper", (phaseIndex) => {
+  expect(drilled(phaseIndex, 1).enemies.map((candidate) => candidate.archetypeId)).toEqual(["umi-controller", "umi-boss", "umi-lantern"]);
+  for (const id of ["umi-controller", "umi-lantern"]) expect(archetypeOf(config, id).drawAs).toBe("hidden");
 });
 
-test.each([0, 1, 2, 3])("the Training preview's drilled phase %i spawns the boss and lantern once", (phaseIndex) => {
-  const state = drilled(phaseIndex, 1, 0);
-  expect(state.enemies.filter((e) => e.archetypeId === "umi-boss")).toHaveLength(1);
-  expect(state.enemies.filter((e) => e.archetypeId === "umi-lantern")).toHaveLength(1);
-  expect(state.enemies.map((enemy) => enemy.archetypeId)).toEqual([
-    "umi-controller",
-    "umi-boss",
-    "umi-lantern",
-  ]);
-});
-
-test("the Rage boss waits out the pause, drifts 4.5 tiles in 3 s, rests 2 s, then orbits at 27 deg/s", () => {
-  const state = rage(7);
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  const boss = state.enemies.find((enemy) => enemy.archetypeId === "umi-boss")!;
-  expect(boss.positionTiles).toEqual({ x: -0.5, y: -1 });
-  // Find the straight drift direction from two early samples.
-  run(state, 1);
-  const a = boss.positionTiles;
-  run(state, 60);
-  const b = boss.positionTiles;
-  const driftDistance = Math.hypot(b.x - a.x, b.y - a.y);
-  expect(driftDistance).toBeCloseTo(1.5, 6);
-  const driftBearing = Math.atan2(b.y - a.y, b.x - a.x);
-  // At 3 s the boss is 4.5 tiles from home in that direction.
-  run(state, 180 - 61);
-  const driftEnd = boss.positionTiles;
-  expect(Math.hypot(driftEnd.x + 0.5, driftEnd.y + 1)).toBeCloseTo(4.5, 6);
-  expect(Math.atan2(driftEnd.y + 1, driftEnd.x + 0.5)).toBeCloseTo(driftBearing, 6);
-  // Holds through the 2 s rest.
-  run(state, 119);
-  expect(boss.positionTiles.x).toBeCloseTo(driftEnd.x, 9);
-  expect(boss.positionTiles.y).toBeCloseTo(driftEnd.y, 9);
-  // One second into the orbit: 27 deg counter-clockwise.
-  run(state, 60);
-  const orbitAngle = Math.atan2(boss.positionTiles.y + 1, boss.positionTiles.x + 0.5);
-  const radius = Math.hypot(boss.positionTiles.x + 0.5, boss.positionTiles.y + 1);
-  expect(radius).toBeCloseTo(4.5, 6);
-  const turned = (orbitAngle - driftBearing) * (180 / Math.PI);
-  const signed = ((((turned + 180) % 360) + 360) % 360) - 180;
-  expect(signed).toBeCloseTo(-27, 0);
-});
-
-test("the cage fires 28 turning shots from seven radii every 0.3 s from 0.6 s", () => {
-  const state = rage(3);
-  run(state, 36);
-  const cage = state.shards.filter((shard) => shard.projectileId.startsWith("umi-cage"));
-  expect(cage).toHaveLength(28);
-  for (const shard of cage) {
-    const projectile = config.projectiles[shard.projectileId] as BulletSpec;
-    if (projectile.motion.kind !== "turning") throw new Error("cage shard must turn");
-    const radius = projectile.speedTilesPerSecond / (Math.abs(projectile.motion.turnRateDegreesPerSecond) * Math.PI / 180);
-    expect([9, 10, 11, 12.5, 13.5, 14.5, 15.5]).toContain(Math.round(radius * 1e6) / 1e6);
-    expect(Math.hypot(shard.positionTiles.x + 0.5, shard.positionTiles.y + 1)).toBeCloseTo(radius, 6);
-  }
-  run(state, 18);
-  const next = state.shards.filter((shard) => shard.projectileId.startsWith("umi-cage"));
-  expect(next).toHaveLength(56);
-  // A burst shot stays on its ring for its whole life.
-  const sample = next[0]!;
-  const projectile = config.projectiles[sample.projectileId] as BulletSpec;
-  if (projectile.motion.kind !== "turning") throw new Error("cage shard must turn");
-  const radius = projectile.speedTilesPerSecond / (Math.abs(projectile.motion.turnRateDegreesPerSecond) * Math.PI / 180);
-  for (const age of [0.25, 1, 2.5]) {
-    const at = curvedShardPositionAtAge(
-      projectile.motion,
-      projectile.speedTilesPerSecond,
-      sample.positionTiles,
-      sample.orientationRadians,
-      age,
-    );
-    expect(Math.hypot(at.x + 0.5, at.y + 1)).toBeCloseTo(radius, 5);
-  }
-});
-
-// The fan game's cage stops at 12.5 tiles; the room corners are 13.8 to 15.9 tiles from its centre.
-test.each([
-  [-1, -1],
-  [1, -1],
-  [-1, 1],
-  [1, 1],
-])("the cage reaches a player pressed into the corner (%i, %i)", (x, y) => {
-  const state = rage(1);
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  const keys = { north: y < 0, south: y > 0, east: x > 0, west: x < 0 };
-  for (let index = 0; index < 240; index++) advanceSimulation(state, step, keys);
-  state.debugSettings = { ...state.debugSettings, godMode: false };
-  const hits = new Set<number>();
-  for (let index = 0; index < 180; index++) {
-    state.player.healthHp = 700;
-    advanceSimulation(state, step, keys);
-    for (const shard of state.shards)
-      if (shard.hasHitPlayer && shard.projectileId.startsWith("umi-cage")) hits.add(shard.id);
-  }
-  expect(hits.size).toBeGreaterThanOrEqual(5);
-});
-
-test("a mine starts at world angle 0 and spins counter-clockwise at 60 deg/s while its path keeps its heading", () => {
-  const state = rage(11);
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  run(state, 180);
-  const marker = state.shards.find((shard) => shard.projectileId === "umi-marker-8" && Math.abs(shard.velocityTilesPerSecond.y) > 0.1)!;
-  const heading = marker.orientationRadians;
-  run(state, 120);
-  expect(marker.projectileId).toBe("umi-mine");
-  expect(marker.orientationRadians).toBeCloseTo(0, 12);
-  const start = { ...marker.positionTiles };
-  run(state, 60);
-  expect(marker.orientationRadians).toBeCloseTo(-Math.PI / 3, 9);
-  expect(marker.positionTiles.x - start.x).toBeCloseTo(0.5 * Math.cos(heading), 9);
-  expect(marker.positionTiles.y - start.y).toBeCloseTo(0.5 * Math.sin(heading), 9);
-});
-
-test("re-entering a phase does not make the boss jump to another path", () => {
-  const state = rage(7);
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  run(state, 400);
-  const boss = state.enemies.find((enemy) => enemy.archetypeId === "umi-boss")!;
-  const before = { ...boss.positionTiles };
-  enterPhase(state, boss, archetypeOf(config, "umi-boss"), 1);
-  run(state, 1);
-  expect(Math.hypot(boss.positionTiles.x - before.x, boss.positionTiles.y - before.y)).toBeLessThan(0.05);
-});
-
-test("the opening and periodic foxfire rings keep 2 tiles/s for 0.75 s, then speed up to 4 and live 6 s", () => {
-  const state = drilled(1, 5, PAUSE_STEPS - 1);
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  expect(state.shards).toHaveLength(0);
-  run(state, 1);
-  const foxfire = () => state.shards.filter((shard) => shard.projectileId === "umi-foxfire");
-  expect(foxfire()).toHaveLength(12);
-  const shot = foxfire()[0]!;
-  const from = { ...shot.positionTiles };
-  const travelled = () => Math.hypot(shot.positionTiles.x - from.x, shot.positionTiles.y - from.y);
-  run(state, 30);
-  expect(travelled()).toBeCloseTo(2 * 0.5, 4);
-  run(state, 75);
-  // 1 s of speeding up at 1 tile/s per second after the 0.75 s.
-  expect(travelled()).toBeCloseTo(2 * 1.75 + 0.5, 1);
-  expect(shot.lifetimeSeconds).toBeCloseTo(6, 2);
-  // Period ring at 2.5 s.
-  run(state, 150 - 105);
-  expect(foxfire()).toHaveLength(24);
-});
-
-test("the mine field releases 122 harmless markers at 3 s and arms them 2 s later", () => {
-  const state = rage(11);
-  run(state, 179);
-  expect(state.shards.filter((shard) => shard.projectileId.startsWith("umi-marker"))).toHaveLength(0);
-  run(state, 1);
-  const markers = state.shards.filter((shard) => shard.projectileId.startsWith("umi-marker"));
-  expect(markers).toHaveLength(122);
-  const counts = new Map<string, number>();
-  for (const marker of markers)
-    counts.set(marker.projectileId, (counts.get(marker.projectileId) ?? 0) + 1);
-  expect([...counts.values()].sort((a, b) => a - b)).toEqual([6, 8, 12, 16, 32, 48]);
-  // Harmless while markers: keep only the markers, stand on the release point and overlap ring 6; no damage.
-  const boss = state.enemies.find((e) => e.archetypeId === "umi-boss")!;
-  const release = { ...boss.positionTiles };
-  const hp = state.player.healthHp;
-  state.shards = state.shards.filter((shard) => shard.projectileId.startsWith("umi-marker"));
-  state.enemies = [];
-  state.player.positionTiles = { ...release };
-  advanceSimulation(state, step, idle);
-  expect(state.player.healthHp).toBe(hp);
-  expect(state.shards.every((shard) => shard.projectileId.startsWith("umi-marker"))).toBe(true);
-  // Two seconds after release they become damaging slow mines at the reached radii.
-  run(state, 119);
-  const mines = state.shards.filter((shard) => shard.projectileId === "umi-mine");
-  expect(mines).toHaveLength(122);
-  expect(mines[0]!.damageHp).toBe(40);
-  const radii = mines.map((mine) =>
-    Math.hypot(mine.positionTiles.x - release.x, mine.positionTiles.y - release.y),
-  );
-  for (const [radius, expected] of [
-    [0, 0],
-    [1.125, 2.25],
-    [2.25, 4.5],
-    [3.375, 6.75],
-    [4.5, 9],
-    [5.625, 11.25],
-  ] as const) {
-    const ring = radii.filter((value) => Math.abs(value - expected) < 1e-6);
-    expect(ring.length).toBeGreaterThan(0);
-    expect(ring.length).toBe([6, 8, 12, 16, 32, 48][[0, 1.125, 2.25, 3.375, 4.5, 5.625].indexOf(radius)]);
-  }
-});
-
-test("four-way volleys fire two rings of four from 3 s every 0.7 s and rotate 20 deg", () => {
-  const state = rage(13);
-  run(state, 180);
-  const volleys = state.shards.filter((shard) => shard.projectileId === "umi-fourway");
-  expect(volleys).toHaveLength(8);
-  const angles = volleys
-    .map((shard) => (Math.atan2(shard.velocityTilesPerSecond.y, shard.velocityTilesPerSecond.x) * 180) / Math.PI)
-    .map((degrees) => Math.round(((degrees % 360) + 360) % 360))
-    .sort((a, b) => a - b);
-  // Our bearings: ring A starts at 20 + i*90, ring B at 40 + i*90.
-  expect(angles).toEqual([20, 40, 110, 130, 200, 220, 290, 310]);
-  run(state, 42);
-  expect(state.shards.filter((shard) => shard.projectileId === "umi-fourway")).toHaveLength(16);
-});
-
-test("curse rings fire from paired random rim origins every 4 s from 8.1 s, advancing 15 deg per volley", () => {
-  const state = rage(17);
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  const origins = [
-    { x: 9, y: -1 },
-    { x: 6.125, y: -7.625 },
-    { x: -0.5, y: -10.5 },
-    { x: -7.125, y: -7.625 },
-    { x: -10, y: -1 },
-    { x: -7.125, y: 5.625 },
-    { x: -0.5, y: 8.5 },
-    { x: 6.125, y: 5.625 },
-  ];
-  const originIndex = (point: { x: number; y: number }) =>
-    origins.findIndex((origin) => Math.abs(origin.x - point.x) < 1e-9 && Math.abs(origin.y - point.y) < 1e-9);
-  const anglesOf = (shards: ReturnType<typeof state.shards.filter>) =>
-    [
-      ...new Set(
-        shards
-          .map((shard) => Math.round(((Math.atan2(shard.velocityTilesPerSecond.y, shard.velocityTilesPerSecond.x) * 180) / Math.PI + 360) % 360)),
-      ),
-    ].sort((a, b) => a - b);
-  run(state, Math.round(8.1 / step));
-  const first = state.shards.filter((shard) => shard.projectileId === "umi-curse");
-  expect(first.length).toBe(12 * new Set(first.map((shard) => `${shard.spawnPositionTiles.x},${shard.spawnPositionTiles.y}`)).size);
-  const firstOrigins = [...new Set(first.map((shard) => originIndex(shard.spawnPositionTiles)))].sort((a, b) => a - b);
-  expect(firstOrigins.length === 1 || firstOrigins.length === 2).toBe(true);
-  if (firstOrigins.length === 2) {
-    const distance = (firstOrigins[1]! - firstOrigins[0]! + 8) % 8;
-    expect([1, 2, 3]).toContain(distance);
-  }
-  expect(anglesOf(first)).toEqual([0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]);
-  const firstIds = new Set(first.map((shard) => shard.id));
-  // Second volley 0.6 s later reuses the same origins and turns 15 degrees.
-  run(state, Math.round(0.6 / step));
-  const second = state.shards.filter(
-    (shard) => shard.projectileId === "umi-curse" && !firstIds.has(shard.id),
-  );
-  expect(second.length).toBe(first.length);
-  expect(
-    [...new Set(second.map((shard) => originIndex(shard.spawnPositionTiles)))].sort((a, b) => a - b),
-  ).toEqual(firstOrigins);
-  const secondAngles = anglesOf(second);
-  expect(secondAngles.map((angle) => (angle + 15) % 360).sort((a, b) => a - b)).toEqual(
-    anglesOf(first).map((angle) => (angle + 360 - 30) % 360).sort((a, b) => a - b),
-  );
-  // Next cycle starts 4 s after the first, with the ring phase advanced another 15 degrees.
-  const secondIds = new Set(second.map((shard) => shard.id));
-  run(state, Math.round((12.1 - 8.7) / step));
-  const third = state.shards.filter(
-    (shard) => shard.projectileId === "umi-curse" && !firstIds.has(shard.id) && !secondIds.has(shard.id),
-  );
-  expect(third.length % 12).toBe(0);
-  expect(anglesOf(third)).toHaveLength(12);
-  expect(anglesOf(third).map((angle) => (angle + 30) % 360).sort((a, b) => a - b)).toEqual(
-    anglesOf(first).map((angle) => (angle + 360 - 60) % 360).sort((a, b) => a - b),
-  );
-});
-
-test("the survive clock doubles after 3 s charging at the lantern, gives each phase 60 s and clears at 240 s", () => {
+test("Rage comes next to last, each phase lasts 72 s of the survive clock, and 4.5 s of rest lies between two phases", () => {
   const state = createSimulation(config, 19);
   state.debugSettings = { ...state.debugSettings, godMode: true };
-  const named = (id: string) => state.enemies.filter((enemy) => enemy.archetypeId === id);
-  const followLantern = () => {
-    state.player.positionTiles = { ...named("umi-lantern")[0]!.positionTiles };
+  const rests: number[] = [];
+  const entered: string[] = [];
+  let restSteps = 0;
+  // The player stays on the lantern: the clock runs twice as fast after 3 s, so a phase lasts (72 + 3) / 2 = 37.5 s.
+  for (let index = 0; index < 400 * 60 && state.phase === "playing"; index++) {
+    const lantern = enemy(state, "umi-lantern") as ReturnType<typeof enemy> | undefined;
+    if (lantern) state.player.positionTiles = { ...lantern.positionTiles };
     advanceSimulation(state, step, idle);
-  };
-  // Stand on the lantern from the start; the clock charges 0 -> 4.5 s and lights after 3 s.
-  for (let index = 0; index < 3 * 60; index++) followLantern();
-  expect(state.surviveZoneChargeSteps).toBe(180);
-  const clockAt3 = state.surviveClockTicks;
-  for (let index = 0; index < 60; index++) followLantern();
-  expect(state.surviveZoneChargeSteps).toBe(240);
-  expect(state.surviveClockTicks - clockAt3).toBe(120);
-  // Run until cleared, noting the clock each phase starts at.
-  const entered: number[][] = [];
-  let guard = 0;
-  while (state.phase === "playing" && guard++ < 240 * 60) {
-    followLantern();
-    const phaseIndex = named("umi-controller")[0]!.phaseIndex;
-    if (entered.at(-1)?.[0] !== phaseIndex) entered.push([phaseIndex, Math.round(state.surviveClockTicks * step)]);
-    for (const id of ["umi-boss", "umi-lantern"]) expect(named(id).map((enemy) => enemy.phaseIndex)).toEqual([phaseIndex]);
+    const controller = enemy(state, "umi-controller");
+    // A rest is the controller's, while the boss and lantern stand idle where they were.
+    const resting = controller.restUntilTick !== undefined;
+    const { id } = archetypeOf(config, "umi-controller").phases[controller.phaseIndex]!;
+    if (!resting) {
+      if (entered.at(-1) !== id) entered.push(id);
+      if (restSteps > 0) rests.push(restSteps);
+      restSteps = 0;
+    } else restSteps++;
   }
-  expect(entered.map(([phaseIndex]) => phaseIndex)).toEqual([0, 1, 2, 3]);
-  expect(entered.slice(1).map(([, clock]) => clock)).toEqual([60, 120, 180]);
+  expect(entered).toEqual(["phase-1-procession", "phase-2-remembrance", "phase-3-rage", "phase-4-finale"]);
+  for (const rest of rests) expect(Math.abs(rest * step - 4.5)).toBeLessThanOrEqual(2 * step);
+  expect(rests).toHaveLength(3);
   expect(state.phase).toBe("cleared");
-  expect(state.surviveClockTicks * step).toBeGreaterThanOrEqual(240);
-  expect(state.surviveClockTicks * step).toBeLessThan(240 + step * 2);
+  expect(config.surviveSeconds).toBe(4 * 72);
+  expect(Math.abs(state.elapsedSeconds - (4 * 37.5 + 3 * 4.5))).toBeLessThan(0.5);
 });
 
-/** Runs `steps` steps unharmed and returns, per projectile id, every volley with its time and shots. */
-const recordVolleys = (state: ReturnType<typeof createSimulation>, steps: number) => {
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  const volleys: { at: number; shots: typeof state.shards }[] = [];
+test("every Umi shot that hurts hits within 0.5 tiles of the player on both axes, whatever its drawing", () => {
+  const ids = Object.keys(config.projectiles).filter((id) => id.startsWith("umi-") && !id.startsWith("umi-marker"));
+  expect(ids).toHaveLength(30);
+  const context = { config, collisionBoundingRadiusTiles: 2 };
+  const player = { x: 1, y: 2 };
+  for (const id of ids)
+    for (const [dx, dy, hits] of [
+      [0.49, 0, true], [-0.49, 0, true], [0, 0.49, true], [0, -0.49, true], [0.49, 0.49, true],
+      [0.51, 0, false], [-0.51, 0, false], [0, 0.51, false], [0, -0.51, false],
+    ] as const) {
+      const at = { x: player.x + dx, y: player.y + dy };
+      const shard = createShard(config.projectiles[id] as BulletSpec, 1, at, 0.7);
+      expect(shardOverlapsPlayer(context, at, at, player, player, shard), `${id} at ${dx}, ${dy}`).toBe(hits);
+    }
+});
+
+// The extract's shots sweep 45 and 65 degrees seen from where they started, at the launch speed times their life.
+test.each([
+  ["umi-cage-9", -45, 12.56],
+  ["umi-cage-10", 45, 14.14],
+  ["umi-cage-11", -45, 15.71],
+  ["umi-spiral-five", 65, 13],
+  ["umi-spiral-six", -65, 15],
+] as const)("%s swings %i degrees and ends %f tiles from its start", (id, sweep, distance) => {
+  const shard = createShard(config.projectiles[id] as BulletSpec, 1, { x: 0, y: 0 }, 0);
+  const far = { x: 99, y: 99 };
+  const context = { config, collisionBoundingRadiusTiles: 2 };
+  const steps = Math.round(shard.lifetimeSeconds / step);
+  for (let index = 0; index < steps; index++) advanceShard(context, shard, step, far, far);
+  expect(Math.abs(Math.hypot(shard.positionTiles.x, shard.positionTiles.y) - distance)).toBeLessThan(0.1);
+  expect(Math.abs((Math.atan2(shard.positionTiles.y, shard.positionTiles.x) * 180) / Math.PI - sweep)).toBeLessThan(0.5);
+});
+
+type Point = { x: number; y: number };
+/** Runs a drilled phase from its start; returns, per projectile id, every volley with its time and shots. */
+const volleysOf = (phaseIndex: number, seed: number, seconds: number, player: Point = { x: 0, y: 3 }) => {
+  const state = drilled(phaseIndex, seed);
+  const volleys: { at: number; shots: State["shards"] }[] = [];
+  // Shots fired as the phase starts are already in the air. Copies, because a marker turns into a mine later.
+  if (state.shards.length > 0) volleys.push({ at: 0, shots: state.shards.map((shard) => ({ ...shard })) });
   let nextId = state.nextShardId;
-  for (let index = 0; index < steps; index++) {
+  for (let index = 0; index < Math.round(seconds / step); index++) {
+    state.player.positionTiles = { ...player };
     advanceSimulation(state, step, idle);
-    const shots = state.shards.filter((shard) => shard.id >= nextId);
+    const shots = state.shards.filter((shard) => shard.id >= nextId).map((shard) => ({ ...shard }));
     nextId = state.nextShardId;
     if (shots.length > 0) volleys.push({ at: state.elapsedSeconds, shots });
   }
@@ -377,341 +118,392 @@ const recordVolleys = (state: ReturnType<typeof createSimulation>, steps: number
       return own.length > 0 ? [{ at, shots: own }] : [];
     });
 };
-const bearingOf = (shard: { velocityTilesPerSecond: { x: number; y: number } }) =>
-  ((Math.atan2(shard.velocityTilesPerSecond.y, shard.velocityTilesPerSecond.x) * 180) / Math.PI + 360) % 360;
-const FIGHT_CENTRE = { x: -0.5, y: -1 };
+type Volleys = ReturnType<ReturnType<typeof volleysOf>>;
+/** Every volley leaves on its beat, to within two steps. */
+const expectBeat = (volleys: Volleys, first: number, period: number, fewest: number) => {
+  expect(volleys.length).toBeGreaterThanOrEqual(fewest);
+  volleys.forEach(({ at }, index) => expect(Math.abs(at - first - period * index), `volley ${index}`).toBeLessThanOrEqual(2 * step + 1e-9));
+};
+const bearingOf = (shard: State["shards"][number]) => ((((shard.spawnOrientationRadians * 180) / Math.PI) % 360) + 360) % 360;
 
-test("the Procession boss bounces at 7.5 tiles/s and fires 12 fast and 4 slow shots at every bounce", () => {
-  const state = drilled(0, 23, 0);
-  const boss = state.enemies.find((enemy) => enemy.archetypeId === "umi-boss")!;
-  // The decoded bounce points, 1 px per step on a diagonal; the room keeps the boss's body 0.125 tiles off the first.
-  const points = [[-0.5, -10], [3.5, -6.125], [-4.5, 1.875], [3.5, 9.875], [-4.5, 9.875], [3.5, 1.875], [-4.5, -6.125]];
+test("the Procession boss goes left first, bounces at 7.5 tiles/s and fires 12 fast and 4 slow shots at every bounce", () => {
+  const state = drilled(0, 23);
+  const boss = enemy(state, "umi-boss");
+  const points = [[0, -10], [-4, -6], [4, 2], [-4, 10], [4, 10], [-4, 2], [4, -6]] as const;
   const times = [0, 0.754, 2.263, 3.771, 4.838, 6.346, 7.855];
   const seen = times.map(() => Infinity);
-  const loops = 6;
-  const fired: { at: number; fast: number; slow: number }[] = [];
-  let nextId = state.nextShardId;
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  for (let index = 0; index < Math.floor(loops * 8.609 * 60) - 2; index++) {
+  for (let index = 0; index < Math.floor(6 * 8.609 * 60) - 2; index++) {
     advanceSimulation(state, step, idle);
-    const shots = state.shards.filter((shard) => shard.id >= nextId);
-    nextId = state.nextShardId;
-    const fast = shots.filter((shard) => shard.projectileId === "umi-foxfire-fast");
-    const slow = shots.filter((shard) => shard.projectileId === "umi-foxfire-slow");
-    if (fast.length + slow.length > 0) fired.push({ at: state.elapsedSeconds, fast: fast.length, slow: slow.length });
-    // The last loop proves the path does not drift.
-    const late = state.elapsedSeconds - (loops - 1) * 8.609139;
+    const late = state.elapsedSeconds - 5 * 8.609139;
     times.forEach((time, point) => {
       if (Math.abs(late - time) <= step)
-        seen[point] = Math.min(seen[point]!, Math.hypot(boss.positionTiles.x - points[point]![0]!, boss.positionTiles.y - points[point]![1]!));
+        seen[point] = Math.min(seen[point]!, Math.hypot(boss.positionTiles.x - points[point]![0], boss.positionTiles.y - points[point]![1]));
     });
   }
-  for (const distance of seen) expect(distance).toBeLessThan(0.15);
-  expect(fired.every(({ fast, slow }) => fast === 12 && slow === 4)).toBe(true);
-  const expected = Array.from({ length: loops }, (_, loop) => times.map((time) => time + loop * 8.609139)).flat();
-  expect(fired).toHaveLength(expected.length);
-  fired.forEach(({ at }, index) => expect(Math.abs(at - expected[index]!)).toBeLessThan(2 * step));
+  // The wall of our room stops her 0.6 tiles before the ends of the path, which lie on the real room's border.
+  seen.forEach((distance, point) => expect(distance, `point ${point}`).toBeLessThan(Math.abs(points[point]![1]) === 10 ? 0.75 : 0.15));
+  const of = volleysOf(0, 23, 17);
+  for (const [id, count] of [["umi-foxfire-fast", 12], ["umi-foxfire-slow", 4]] as const) {
+    const rings = of(id);
+    expect(rings).toHaveLength(14);
+    rings.forEach(({ at, shots }, index) => {
+      expect(shots).toHaveLength(count);
+      expect(Math.abs(at - times[index % 7]! - Math.floor(index / 7) * 8.609)).toBeLessThanOrEqual(2 * step);
+    });
+  }
 });
 
-test("a boss spawned late in the fight starts its path from the beginning", () => {
-  const bossAfter = (phaseIndex: number, seconds: number) => {
-    const state = drilled(phaseIndex, 7, 5 * 60);
-    state.debugSettings = { ...state.debugSettings, godMode: true };
-    const boss = state.enemies.find((enemy) => enemy.archetypeId === "umi-boss")!;
-    boss.spawnedAtSeconds = state.elapsedSeconds;
-    run(state, Math.round(seconds / step));
-    return boss.positionTiles;
-  };
-  // Procession: half a second along the first diagonal at 7.5 tiles/s, 4 tiles east for every 4 south.
-  const along = (0.5 * 7.5) / Math.SQRT2;
-  const bouncing = bossAfter(0, 0.5);
-  expect(bouncing.x).toBeCloseTo(-0.5 + along, 6);
-  expect(bouncing.y).toBeCloseTo(-10.125 + along, 6);
-  // Rage: still holding at the centre halfway through the pause.
-  expect(bossAfter(1, 1.5)).toEqual(FIGHT_CENTRE);
-});
-
-test("the Procession walls rise in two alternating rows on both sides of the rain", () => {
-  const volleys = recordVolleys(drilled(0, 29, 0), 3 * 60 - 1)("umi-wall");
-  expect(volleys.map(({ at }) => Math.round(at * 10) / 10)).toEqual([0.6, 1, 1.6, 2, 2.6]);
-  volleys.forEach(({ shots }, index) => {
-    expect(shots.map((shard) => shard.spawnPositionTiles.x).sort((a, b) => a - b)).toEqual(
-      index % 2 === 0 ? [-9, -7, -5, 4, 6, 8] : [-8, -6, 5, 7, 9],
-    );
-    for (const shard of shots) {
-      expect(shard.spawnPositionTiles.y).toBe(11);
-      expect(bearingOf(shard)).toBeCloseTo(270, 6);
-      expect(shard.lifetimeSeconds).toBeCloseTo(22.5 / 3.5, 6);
+test("the Procession walls rise in ten lanes, every 0.613 s, the second set 0.4 s after the first, at 4 tiles/s", () => {
+  const walls = volleysOf(0, 29, 12)("umi-wall");
+  const first = walls.filter((_, index) => index % 2 === 0);
+  const second = walls.filter((_, index) => index % 2 === 1);
+  expectBeat(first, 0, 0.613, 19);
+  expectBeat(second, 0.4, 0.613, 19);
+  for (const [set, lanes] of [[first, [-8.5, -6.5, -4.5, 4.5, 6.5, 8.5]], [second, [-7.5, -5.5, 5.5, 7.5]]] as const)
+    for (const { shots } of set) {
+      expect(shots.map((shard) => shard.spawnPositionTiles.x).sort((a, b) => a - b)).toEqual(lanes);
+      for (const shard of shots) {
+        expect(shard.spawnPositionTiles.y).toBe(10);
+        expect(bearingOf(shard)).toBeCloseTo(270, 6);
+        expect(shard.lifetimeSeconds).toBeCloseTo(5, 6);
+      }
     }
-  });
 });
 
-test("the Procession rain drops only the fan game's rows, in its 3 : 2 : 4 proportions", () => {
-  // Columns d of the decoded rows, x = d - 5: {d, d+1, d+5 up to d = 3}, {d, d+4, d+5} and {d, d+4}, for d from 1 to 4.
-  const kinds = new Map<string, number>();
-  for (const d of [1, 2, 3, 4]) {
-    kinds.set([d, d + 1, ...(d <= 3 ? [d + 5] : [])].join(), 0);
-    kinds.set([d, d + 4, d + 5].join(), 1);
-    kinds.set([d, d + 4].join(), 2);
+test("the Procession opens with fast rain alone, a row every 0.614 s, then drops both rains every 0.86 s", () => {
+  const of = volleysOf(0, 31, 30);
+  const fast = of("umi-rain-fast");
+  const slow = of("umi-rain-slow");
+  expectBeat(fast.slice(0, 13), 0, 0.614, 13);
+  expectBeat(fast.slice(13), 7.98, 0.86, 25);
+  expectBeat(slow, 7.5, 0.86, 26);
+  for (const { shots } of [...fast, ...slow]) {
+    expect(shots.length).toBeGreaterThanOrEqual(2);
+    expect(shots.length).toBeLessThanOrEqual(3);
+    for (const shard of shots) {
+      expect([-4, -3, -2, -1, 0, 1, 2, 3, 4]).toContain(shard.spawnPositionTiles.x);
+      expect(shard.spawnPositionTiles.y).toBe(-9.5);
+      expect(bearingOf(shard)).toBeCloseTo(90, 6);
+    }
   }
-  const counts = [0, 0, 0];
-  for (const seed of [1, 2, 3, 4]) {
-    const volleysOf = recordVolleys(drilled(0, seed, 0), 59 * 60);
-    for (const [id, first] of [["umi-rain-slow", 0.6], ["umi-rain-fast", 1]] as const)
-      volleysOf(id).forEach(({ at, shots }, index) => {
-        expect(at).toBeCloseTo(first + index, 1);
-        const kind = kinds.get(shots.map((shard) => shard.spawnPositionTiles.x + 5).sort((a, b) => a - b).join());
-        expect(kind).toBeDefined();
-        counts[kind!]!++;
-        for (const shard of shots) {
-          expect(shard.spawnPositionTiles.y).toBe(-11);
-          expect(bearingOf(shard)).toBeCloseTo(90, 6);
-        }
-      });
-  }
-  const total = counts[0]! + counts[1]! + counts[2]!;
-  expect(total).toBeGreaterThan(460);
-  [3 / 9, 2 / 9, 4 / 9].forEach((share, kind) => expect(Math.abs(counts[kind]! / total - share)).toBeLessThan(0.06));
 });
 
-test("the lantern travels between 8 tiles north and south in Procession and circles the centre in Finale", () => {
-  const procession = drilled(0, 31, 0);
-  procession.debugSettings = { ...procession.debugSettings, godMode: true };
-  const lanternOf = (state: typeof procession) => state.enemies.find((enemy) => enemy.archetypeId === "umi-lantern")!;
-  run(procession, 60);
-  expect(lanternOf(procession).positionTiles.y).toBeCloseTo(-1 - 1.875, 6);
+test("the Procession lantern goes up and down the middle, 8 tiles each way, at 2.48 tiles/s", () => {
+  const state = drilled(0, 31);
+  const lantern = enemy(state, "umi-lantern");
+  run(state, 1);
+  expect(lantern.positionTiles.y).toBeCloseTo(-0.8 - 2.48, 6);
   const ys: number[] = [];
-  for (let index = 0; index < 18 * 60; index++) {
-    run(procession, 1);
-    expect(lanternOf(procession).positionTiles.x).toBe(0);
-    ys.push(lanternOf(procession).positionTiles.y);
+  for (let index = 0; index < 13 * 60; index++) {
+    advanceSimulation(state, step, idle);
+    expect(lantern.positionTiles.x).toBe(0);
+    ys.push(lantern.positionTiles.y);
   }
   expect(Math.min(...ys)).toBeCloseTo(-8, 1);
   expect(Math.max(...ys)).toBeCloseTo(8, 1);
-
-  const finale = drilled(3, 31, PAUSE_STEPS);
-  finale.debugSettings = { ...finale.debugSettings, godMode: true };
-  const angle = () => (Math.atan2(lanternOf(finale).positionTiles.y + 1, lanternOf(finale).positionTiles.x + 0.5) * 180) / Math.PI;
-  const distance = () => Math.hypot(lanternOf(finale).positionTiles.x + 0.5, lanternOf(finale).positionTiles.y + 1);
-  // It waits out the pause at the centre, so it drifts during the first 3 s of fire as in the fan game.
-  expect(distance()).toBeCloseTo(0, 6);
-  run(finale, 60);
-  expect(distance()).toBeCloseTo(1.5, 6);
-  run(finale, 120);
-  expect(distance()).toBeCloseTo(4.5, 6);
-  const start = angle();
-  run(finale, 60);
-  expect(distance()).toBeCloseTo(4.5, 6);
-  expect((start - angle() + 360) % 360).toBeCloseTo(24, 6);
 });
 
-const bearingFromCentre = (at: { x: number; y: number }) =>
-  ((Math.atan2(at.y - FIGHT_CENTRE.y, at.x - FIGHT_CENTRE.x) * 180) / Math.PI + 360) % 360;
-const distanceFromCentre = (at: { x: number; y: number }) => Math.hypot(at.x - FIGHT_CENTRE.x, at.y - FIGHT_CENTRE.y);
+const degreesOf = (at: Point) => ((Math.atan2(at.y, at.x) * 180) / Math.PI + 360) % 360;
 /** The turn from one bearing to another, -180 to 180 degrees, clockwise positive. */
-const turnBetween = (from: number, to: number) => ((to - from + 540) % 360) - 180;
+const turnBetween = (from: number, to: number) => ((((to - from + 180) % 360) + 360) % 360) - 180;
 
-test("in Remembrance the lantern and the orange flame circle clockwise at 20 deg/s on opposite sides", () => {
-  const state = drilled(2, 31, 0);
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  const lantern = state.enemies.find((enemy) => enemy.archetypeId === "umi-lantern")!;
-  const rings: { at: number; spawn: { x: number; y: number }; bearings: number[]; lantern: number }[] = [];
+/** The three rings of the cage: four shots each every 0.408 s from 9, 10 and 11 tiles, the middle ring the other way and half a beat later. */
+const expectCage = (phaseIndex: number) => {
+  const of = volleysOf(phaseIndex, 3, 8);
+  for (const [id, radius, first, side] of [["umi-cage-9", 9, 0, -90], ["umi-cage-10", 10, 0.204, 90], ["umi-cage-11", 11, 0, -90]] as const) {
+    const ring = of(id);
+    expectBeat(ring, first, 0.408, 19);
+    for (const { shots } of ring) {
+      expect(shots).toHaveLength(4);
+      for (const shard of shots) {
+        expect(Math.hypot(shard.spawnPositionTiles.x, shard.spawnPositionTiles.y)).toBeCloseTo(radius, 6);
+        expect(turnBetween(degreesOf(shard.spawnPositionTiles), bearingOf(shard))).toBeCloseTo(side, 6);
+      }
+    }
+  }
+  const cages = archetypeOf(config, "umi-controller").phases[phaseIndex]!.attacks.filter(({ id }) => id.startsWith("cage-"));
+  expect(cages.map(({ id }) => id)).toEqual(["cage-9", "cage-10", "cage-11"]);
+};
+
+test("Remembrance builds up: the cage at once, waves at 1.3 s, stars and scythes at 8.1 s, spirits at 11 s", () => {
+  expectCage(1);
+  const of = volleysOf(1, 37, 25);
+  expectBeat(of("umi-wave"), 1.3, 0.408, 50);
+  expectBeat(of("umi-wave-long-wait"), 1.3, 0.408, 50);
+  expectBeat(of("umi-wave-short-wait"), 1.504, 0.408, 50);
+  expectBeat(of("umi-star-spiral"), 8.1, 0.408, 40);
+  expectBeat(of("umi-scythe"), 8.1, 0.6, 28);
+  for (const id of ["umi-spirit-13", "umi-spirit-12", "umi-spirit-11"]) expectBeat(of(id), 11, 0.8, 17);
+});
+
+test("in Remembrance the lantern and the orange flame circle clockwise at 20 deg/s, 5 tiles out, on opposite sides", () => {
+  const state = drilled(1, 31);
+  const lantern = enemy(state, "umi-lantern");
+  const rings: { spawn: Point; bearings: number[]; lantern: number }[] = [];
   let nextId = state.nextShardId;
-  let before = bearingFromCentre(lantern.positionTiles);
+  let before = degreesOf(lantern.positionTiles);
   for (let index = 0; index < 40 * 60; index++) {
     advanceSimulation(state, step, idle);
-    expect(Math.abs(distanceFromCentre(lantern.positionTiles) - 5)).toBeLessThan(0.03);
+    expect(Math.abs(Math.hypot(lantern.positionTiles.x, lantern.positionTiles.y) - 5)).toBeLessThan(0.03);
     const shots = state.shards.filter((shard) => shard.id >= nextId && shard.projectileId === "umi-scythe");
     nextId = state.nextShardId;
-    if (shots.length > 0)
-      rings.push({ at: state.elapsedSeconds, spawn: shots[0]!.spawnPositionTiles, bearings: shots.map(bearingOf), lantern: bearingFromCentre(lantern.positionTiles) });
+    if (shots.length > 0) rings.push({ spawn: shots[0]!.spawnPositionTiles, bearings: shots.map(bearingOf), lantern: degreesOf(lantern.positionTiles) });
     if (index % 60 === 59) {
-      const now = bearingFromCentre(lantern.positionTiles);
+      const now = degreesOf(lantern.positionTiles);
       expect(Math.abs(turnBetween(before, now) - 20)).toBeLessThan(0.1);
       before = now;
     }
   }
-  expect(rings[0]!.at).toBeCloseTo(PAUSE_STEPS * step + 0.45, 1);
-  expect(rings.length).toBeGreaterThanOrEqual(60);
-  rings.forEach((ring, index) => {
-    expect(Math.abs(ring.at - rings[0]!.at - 0.6 * index)).toBeLessThan(2 * step);
-    expect(distanceFromCentre(ring.spawn)).toBeCloseTo(5, 3);
+  expect(rings.length).toBeGreaterThanOrEqual(50);
+  for (const ring of rings) {
+    expect(Math.hypot(ring.spawn.x, ring.spawn.y)).toBeCloseTo(5, 3);
     expect(ring.bearings).toHaveLength(10);
-    // Opposite the lantern on every lap, and the ring turns with it.
-    expect(Math.abs(Math.abs(turnBetween(ring.lantern, bearingFromCentre(ring.spawn))) - 177.1)).toBeLessThan(1);
+    expect(Math.abs(Math.abs(turnBetween(ring.lantern, degreesOf(ring.spawn))) - 177.1)).toBeLessThan(1);
     expect(Math.abs(turnBetween(ring.lantern, ring.bearings[0]!) + 10.3)).toBeLessThan(1);
-  });
+  }
 });
 
-test("the Remembrance boss turns three arms of stars counter-clockwise and the green flame leaves waves that start in turn", () => {
-  const volleysOf = recordVolleys(drilled(2, 37, 0), 12 * 60);
-  const stars = volleysOf("umi-star-spiral");
+test("the Remembrance stars turn 18 degrees a volley and the waves leave 2 tiles from her, 28.95 degrees a beat", () => {
+  const of = volleysOf(1, 37, 14);
+  const stars = of("umi-star-spiral");
   expect(stars.every(({ shots }) => shots.length === 3)).toBe(true);
-  stars.slice(1).forEach(({ at, shots }, index) => {
-    expect(at - stars[index]!.at).toBeCloseTo(0.4, 1);
-    expect(turnBetween(bearingOf(stars[index]!.shots[0]!), bearingOf(shots[0]!))).toBeCloseTo(-18, 6);
-  });
-  const waves = (["umi-wave", "umi-wave-long-wait", "umi-wave-short-wait"] as const).map(volleysOf);
-  for (const volleys of waves)
-    volleys.forEach(({ shots }, index) => {
+  stars.slice(1).forEach(({ shots }, index) => expect(turnBetween(bearingOf(stars[index]!.shots[0]!), bearingOf(shots[0]!))).toBeCloseTo(-18, 6));
+  for (const id of ["umi-wave", "umi-wave-long-wait", "umi-wave-short-wait"]) {
+    const waves = of(id);
+    waves.forEach(({ shots }, index) => {
       expect(shots).toHaveLength(1);
-      const { spawnPositionTiles, orientationRadians } = shots[0]!;
-      expect(distanceFromCentre(spawnPositionTiles)).toBeCloseTo(2, 6);
-      // Each wave heads straight away from the centre.
-      expect(turnBetween(bearingFromCentre(spawnPositionTiles), (orientationRadians * 180) / Math.PI)).toBeCloseTo(0, 6);
-      if (index > 0)
-        expect(turnBetween(bearingFromCentre(volleys[index - 1]!.shots[0]!.spawnPositionTiles), bearingFromCentre(spawnPositionTiles))).toBeCloseTo(28.6, 6);
+      const { spawnPositionTiles } = shots[0]!;
+      expect(Math.hypot(spawnPositionTiles.x, spawnPositionTiles.y)).toBeCloseTo(2, 6);
+      expect(turnBetween(degreesOf(spawnPositionTiles), bearingOf(shots[0]!))).toBeCloseTo(0, 6);
+      if (index > 0) expect(turnBetween(degreesOf(waves[index - 1]!.shots[0]!.spawnPositionTiles), degreesOf(spawnPositionTiles))).toBeCloseTo(28.95, 6);
     });
-  const [now, long, short] = waves;
-  expect(long![0]!.at).toBe(now![0]!.at);
-  expect(short![0]!.at - now![0]!.at).toBeCloseTo(0.2, 1);
-
-  const state = drilled(2, 37, PAUSE_STEPS + 30);
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  const waiting = state.shards.find((shard) => shard.projectileId === "umi-wave-long-wait")!;
-  run(state, 110);
-  expect(distanceFromCentre(waiting.positionTiles)).toBeCloseTo(2, 6);
-  run(state, 70);
-  expect(distanceFromCentre(waiting.positionTiles)).toBeGreaterThan(2.5);
+  }
 });
 
 test("Remembrance rows of three spirits enter from outside and cross the centre, a thirteenth of a turn apart", () => {
-  const volleysOf = recordVolleys(drilled(2, 41, 0), 30 * 60);
-  const lanes = (["umi-spirit-13", "umi-spirit-12", "umi-spirit-11"] as const).map(volleysOf);
-  const middle = lanes[1]!;
+  const of = volleysOf(1, 41, 35);
+  const [outer, middle, inner] = (["umi-spirit-13", "umi-spirit-12", "umi-spirit-11"] as const).map(of) as [Volleys, Volleys, Volleys];
   expect(middle.length).toBeGreaterThan(26);
-  middle.forEach(({ at, shots }, index) => {
+  middle.forEach(({ shots }, index) => {
     const shot = shots[0]!;
-    expect(shots).toHaveLength(1);
-    expect(distanceFromCentre(shot.spawnPositionTiles)).toBeCloseTo(12, 3);
-    expect(Math.abs(Math.abs(turnBetween(bearingFromCentre(shot.spawnPositionTiles), bearingOf(shot))) - 180)).toBeLessThan(0.1);
+    expect(Math.hypot(shot.spawnPositionTiles.x, shot.spawnPositionTiles.y)).toBeCloseTo(12, 3);
+    expect(Math.abs(Math.abs(turnBetween(degreesOf(shot.spawnPositionTiles), bearingOf(shot))) - 180)).toBeLessThan(0.1);
     if (index > 0) expect(turnBetween(bearingOf(middle[index - 1]!.shots[0]!), bearingOf(shot))).toBeCloseTo(-360 / 13, 6);
-    for (const lane of [lanes[0]!, lanes[2]!]) {
-      expect(lane[index]!.at).toBe(at);
-      expect(bearingOf(lane[index]!.shots[0]!)).toBeCloseTo(bearingOf(shot), 6);
-      // 1.2 tiles along the row's heading and 1.5 across it.
+    for (const lane of [outer, inner]) {
       const from = lane[index]!.shots[0]!.spawnPositionTiles;
       expect(Math.hypot(from.x - shot.spawnPositionTiles.x, from.y - shot.spawnPositionTiles.y)).toBeCloseTo(Math.hypot(1.2, 1.5), 3);
     }
   });
 });
 
+test("Rage has the three cage rings and the lantern in the middle", () => {
+  expectCage(2);
+  expect(enemy(drilled(2, 5, 10), "umi-lantern").positionTiles).toEqual({ x: 0, y: 0 });
+});
+
+test("the Rage boss waits 1.1 s, goes 5 tiles out at 3.2 tiles/s, rests 2.1 s, then circles at 28.3 deg/s counter-clockwise", () => {
+  const state = drilled(2, 7);
+  const at = () => enemy(state, "umi-boss").positionTiles;
+  run(state, 1.1);
+  expect(Math.hypot(at().x, at().y)).toBeLessThan(0.01);
+  run(state, 1);
+  expect(Math.hypot(at().x, at().y)).toBeCloseTo(3.2, 1);
+  run(state, 0.6);
+  const rest = { ...at() };
+  expect(Math.hypot(rest.x, rest.y)).toBeCloseTo(5, 6);
+  run(state, 2);
+  expect(at()).toEqual(rest);
+  // The rest ends at 1.1 + 1.5625 + 2.1 = 4.7625 s; 4.7 s have passed.
+  run(state, 1.0625);
+  expect(Math.hypot(at().x, at().y)).toBeCloseTo(5, 6);
+  expect(Math.abs(turnBetween(degreesOf(rest), degreesOf(at())) + 28.3)).toBeLessThan(0.5);
+});
+
+test("Rage's foxfire ring has 15 shots, the first at the player, every 2.02 s from the start", () => {
+  const player = { x: 3, y: 6 };
+  const rings = volleysOf(2, 5, 20, player)("umi-foxfire");
+  expectBeat(rings, 0, 2.02, 10);
+  for (const { shots } of rings.slice(1)) {
+    expect(shots).toHaveLength(15);
+    const from = shots[0]!.spawnPositionTiles;
+    const toPlayer = degreesOf({ x: player.x - from.x, y: player.y - from.y });
+    expect(Math.abs(turnBetween(toPlayer, bearingOf(shots[0]!)))).toBeLessThan(0.01);
+    expect(turnBetween(bearingOf(shots[0]!), bearingOf(shots[1]!))).toBeCloseTo(24, 6);
+  }
+});
+
+test("Rage's four-way pairs are 15 degrees apart and turn 15 degrees counter-clockwise every 0.61 s from 2.3 s", () => {
+  const volleys = volleysOf(2, 13, 10)("umi-fourway");
+  expectBeat(volleys, 2.3, 0.61, 12);
+  const bearings = volleys.map(({ shots }) => shots.map((shard) => Math.round(bearingOf(shard) * 10) / 10).sort((a, b) => a - b));
+  expect(bearings[0]).toEqual([57.5, 72.5, 147.5, 162.5, 237.5, 252.5, 327.5, 342.5]);
+  expect(bearings[1]).toEqual([42.5, 57.5, 132.5, 147.5, 222.5, 237.5, 312.5, 327.5]);
+});
+
+test("Rage's nova releases 122 harmless markers at 2.4 s and every 6.07 s, which become mines 2 s later, 2.25 tiles a ring", () => {
+  const of = volleysOf(2, 11, 16);
+  for (const count of [6, 8, 12, 16, 32, 48]) {
+    const ring = of(`umi-marker-${count}`);
+    expectBeat(ring, 2.4, 6.07, 3);
+    for (const { shots } of ring) expect(shots).toHaveLength(count);
+  }
+  const state = drilled(2, 11, 2.4);
+  run(state, 2 * step);
+  const release = state.shards.find((shard) => shard.projectileId === "umi-marker-6")!.spawnPositionTiles;
+  expect(state.shards.some((shard) => shard.projectileId === "umi-mine")).toBe(false);
+  run(state, 2);
+  const radii = state.shards
+    .filter((shard) => shard.projectileId === "umi-mine")
+    .map((mine) => Math.round(Math.hypot(mine.positionTiles.x - release.x, mine.positionTiles.y - release.y) / 2.25));
+  expect([0, 1, 2, 3, 4, 5].map((ring) => radii.filter((radius) => radius === ring).length)).toEqual([6, 8, 12, 16, 32, 48]);
+});
+
+test("Rage's curse rings have 15 shots and leave from random points 9.6 tiles out every 3.45 s, the second ring 0.78 s later and half a gap on", () => {
+  const places = new Set<string>();
+  for (const seed of [17, 18, 19, 20]) {
+    const rings = volleysOf(2, seed, 25)("umi-curse");
+    expectBeat(rings.filter((_, index) => index % 2 === 0), 7.7, 3.45, 5);
+    expectBeat(rings.filter((_, index) => index % 2 === 1), 8.48, 3.45, 5);
+    rings.forEach(({ shots }, index) => {
+      const from = new Set(shots.map(({ spawnPositionTiles: { x, y } }) => `${x},${y}`));
+      expect(shots).toHaveLength(15 * from.size);
+      expect(from.size).toBeLessThanOrEqual(2);
+      for (const { spawnPositionTiles } of shots) expect(Math.hypot(spawnPositionTiles.x, spawnPositionTiles.y)).toBeCloseTo(9.6, 3);
+      for (const place of from) places.add(place);
+      if (index % 2 === 1) {
+        expect(from).toEqual(new Set(rings[index - 1]!.shots.map(({ spawnPositionTiles: { x, y } }) => `${x},${y}`)));
+        const offset = (((bearingOf(shots[0]!) - bearingOf(rings[index - 1]!.shots[0]!)) % 24) + 24) % 24;
+        expect(offset).toBeCloseTo(12, 6);
+      }
+    });
+  }
+  expect(places.size).toBeGreaterThan(15);
+});
+
+test("re-entering Rage does not make the boss jump to another path", () => {
+  const state = drilled(2, 7, 6.7);
+  const boss = enemy(state, "umi-boss");
+  const before = { ...boss.positionTiles };
+  enterPhase(state, boss, archetypeOf(config, "umi-boss"), 2);
+  run(state, step);
+  expect(Math.hypot(boss.positionTiles.x - before.x, boss.positionTiles.y - before.y)).toBeLessThan(0.06);
+});
+
+const places = (shots: State["shards"]) => shots.map(({ spawnPositionTiles: { x, y } }) => `${x},${y}`).sort();
+
+test("eight rows of wall flames cross the Finale at 7 to 10 tiles north and south, neighbours in opposite directions, all phase long", () => {
+  const rows = volleysOf(3, 5, 30)("umi-row");
+  expectBeat(rows, 0, 0.408, 73);
+  for (const { shots } of rows) {
+    expect(shots.filter((shard) => Math.abs(turnBetween(0, bearingOf(shard))) < 1e-6).map((shard) => shard.spawnPositionTiles.y).sort((a, b) => a - b)).toEqual([-10, -8, 7, 9]);
+    expect(shots.filter((shard) => Math.abs(turnBetween(180, bearingOf(shard))) < 1e-6).map((shard) => shard.spawnPositionTiles.y).sort((a, b) => a - b)).toEqual([-9, -7, 8, 10]);
+  }
+  const row = config.projectiles["umi-row"] as BulletSpec;
+  expect([row.speedTilesPerSecond, row.damageHp]).toEqual([3.5, 80]);
+});
+
+test("the Finale's fence crosses at 38 degrees: six lanes a side, each 0.6 s, neighbours half a beat apart, from 2 s", () => {
+  const fence = volleysOf(3, 5, 8)("umi-fence");
+  expectBeat(fence, 2, 0.3, 20);
+  const crossings = (volley: number) =>
+    fence[volley]!.shots
+      .filter((shard) => Math.abs(turnBetween(-38, bearingOf(shard))) < 1e-6)
+      .map(({ spawnPositionTiles: { x, y } }) => Math.round((y + x * Math.tan((38 * Math.PI) / 180)) * 10) / 10)
+      .sort((a, b) => a - b);
+  // Where the lanes cross the middle line, as measured in two recordings: 6.9, 8.0, 9.2, 10.4, 11.5 and 12.7.
+  expect(crossings(0)).toEqual([6.8, 9.2, 11.5]);
+  expect(crossings(1)).toEqual([8, 10.3, 12.7]);
+  for (const { shots } of fence) {
+    expect(shots).toHaveLength(12);
+    // Mirrored left to right and top to bottom.
+    for (const mirror of [(p: Point) => ({ x: -p.x, y: p.y }), (p: Point) => ({ x: p.x, y: -p.y })])
+      expect(shots.map(({ spawnPositionTiles }) => mirror(spawnPositionTiles)).map(({ x, y }) => `${x + 0},${y + 0}`).sort()).toEqual(
+        shots.map(({ spawnPositionTiles: { x, y } }) => `${x + 0},${y + 0}`).sort(),
+      );
+  }
+});
+
 test("the Finale boss turns a five-armed ring one way for 12 s, then a six-armed ring the other way", () => {
-  const volleysOf = recordVolleys(drilled(3, 37, 0), 22 * 60);
-  const five = volleysOf("umi-spiral-five");
-  const six = volleysOf("umi-spiral-six");
+  const of = volleysOf(3, 37, 22);
+  const five = of("umi-spiral-five");
+  const six = of("umi-spiral-six");
   expect(five).toHaveLength(20);
+  expectBeat(five, 0.1, 0.605, 20);
+  expectBeat(six, 12.6, 0.605, 15);
   expect(five.every(({ shots }) => shots.length === 5)).toBe(true);
   expect(six.every(({ shots }) => shots.length === 6)).toBe(true);
-  expect(five[0]!.at).toBeCloseTo(PAUSE_STEPS * step + 0.1, 1);
-  expect(six[0]!.at).toBeCloseTo(PAUSE_STEPS * step + 12.6, 1);
-  expect(five.at(-1)!.at).toBeLessThan(six[0]!.at);
-  for (const group of [five, six])
-    group.forEach(({ at }, index) => expect(Math.abs(at - group[0]!.at - 0.605 * index)).toBeLessThan(2 * step));
-  const turn = (group: typeof five, index: number) =>
-    (bearingOf(group[index]!.shots[0]!) - bearingOf(group[0]!.shots[0]!) + 720) % 360;
-  expect(Math.cos((bearingOf(five[0]!.shots[0]!) * Math.PI) / 180)).toBeCloseTo(1, 4);
-  expect(turn(five, 3)).toBeCloseTo(360 - 3 * 18.15, 6);
-  expect(Math.abs(bearingOf(six[0]!.shots[0]!) - 260)).toBeLessThan(0.5);
-  expect(turn(six, 3)).toBeCloseTo(3 * 18.23, 6);
+  expect(turnBetween(bearingOf(five[0]!.shots[0]!), bearingOf(five[1]!.shots[0]!))).toBeCloseTo(-18.15, 6);
+  expect(turnBetween(bearingOf(six[0]!.shots[0]!), bearingOf(six[1]!.shots[0]!))).toBeCloseTo(18.23, 6);
 });
 
-test("a spiral shot bends 65 degrees off its start over its 10 s, each ring against the way it turns", () => {
-  for (const [id, sweep] of [["umi-spiral-five", 65], ["umi-spiral-six", -65]] as const) {
-    const projectile = config.projectiles[id] as BulletSpec;
-    if (projectile.motion.kind !== "turning") throw new Error("a spiral shot must turn");
-    const end = curvedShardPositionAtAge(projectile.motion, projectile.speedTilesPerSecond, { x: 0, y: 0 }, 0, 10);
-    expect((Math.atan2(end.y, end.x) * 180) / Math.PI).toBeCloseTo(sweep, 6);
-  }
-});
-
-test("two flames circle the Finale at 24 deg/s without a gap and fire a star a second toward the centre, at three speeds in turn", () => {
-  const state = drilled(3, 41, 180);
-  state.debugSettings = { ...state.debugSettings, godMode: true };
-  const stars: { flame: string; id: string; offBy: number }[] = [];
-  let nextId = state.nextShardId;
-  for (let index = 0; index < 33 * 60; index++) {
-    const seconds = state.elapsedSeconds - PAUSE_STEPS * step;
-    const places = ([["umi-flame-12", 12, 90], ["umi-flame-10", 10, 270]] as const).map(([id, radius, start]) => {
-      const bearing = ((start + 24 * seconds) * Math.PI) / 180;
-      const place = { x: -0.5 + radius * Math.cos(bearing), y: -1 + radius * Math.sin(bearing) };
-      const flames = state.shards.filter((shard) => shard.projectileId === id);
-      expect(flames).toHaveLength(1);
-      expect(Math.hypot(flames[0]!.positionTiles.x - place.x, flames[0]!.positionTiles.y - place.y)).toBeLessThan(0.12);
-      return { id, place };
-    });
-    advanceSimulation(state, step, idle);
-    for (const star of state.shards.filter((shard) => shard.id >= nextId && shard.projectileId.startsWith("umi-star-"))) {
-      const from = star.spawnPositionTiles;
-      const { id } = places.find(({ place }) => Math.hypot(place.x - from.x, place.y - from.y) < 0.2)!;
-      const toCentre = (Math.atan2(FIGHT_CENTRE.y - from.y, FIGHT_CENTRE.x - from.x) * 180) / Math.PI;
-      stars.push({ flame: id, id: star.projectileId, offBy: ((bearingOf(star) - toCentre + 540) % 360) - 180 });
+test("the Finale's stars come one every 1.16 s from random points 12 tiles out, straight at the centre, at three speeds in turn", () => {
+  const of = volleysOf(3, 41, 35);
+  (["umi-star-fast", "umi-star-middle", "umi-star-slow"] as const).forEach((id, index) => {
+    const stars = of(id);
+    expectBeat(stars, 1.16 * index, 3.48, 9);
+    for (const { shots } of stars) {
+      expect(shots).toHaveLength(1);
+      expect(Math.hypot(shots[0]!.spawnPositionTiles.x, shots[0]!.spawnPositionTiles.y)).toBeCloseTo(12, 3);
+      expect(Math.abs(Math.abs(turnBetween(degreesOf(shots[0]!.spawnPositionTiles), bearingOf(shots[0]!))) - 180)).toBeLessThan(0.01);
     }
-    nextId = state.nextShardId;
-  }
-  for (const id of ["umi-flame-12", "umi-flame-10"])
-    expect(stars.filter(({ flame }) => flame === id).map((star) => star.id)).toEqual(
-      // The first star leaves at the step the recording starts from, so the second one is the first seen.
-      Array.from({ length: 33 }, (_, index) => ["umi-star-middle", "umi-star-slow", "umi-star-fast"][index % 3]),
-    );
-  for (const { offBy } of stars) expect(Math.abs(offBy)).toBeLessThanOrEqual(30.01);
-  expect(Math.max(...stars.map(({ offBy }) => offBy))).toBeGreaterThan(15);
-  expect(Math.min(...stars.map(({ offBy }) => offBy))).toBeLessThan(-15);
+    expect(new Set(stars.map(({ shots }) => places(shots)[0])).size).toBeGreaterThan(4);
+  });
 });
 
-test("Finale explosions alternate sides every 3 s after a 1.5 s warning and add rainbow rings from the seventh", () => {
-  const warningsAt = (seconds: number) =>
-    volleyWarningsOf(drilled(3, 43, PAUSE_STEPS +Math.round(seconds / step)))
-      .map(({ positionTiles }) => `${positionTiles.x},${positionTiles.y}`)
-      .sort();
-  expect(warningsAt(10.4)).toEqual([]);
-  expect(warningsAt(10.6)).toEqual(["-8.5,-1", "7.5,-1"]);
-  expect(warningsAt(14)).toEqual(["-0.5,-9", "-0.5,7"]);
-  const volleysOf = recordVolleys(drilled(3, 43, 0), 40 * 60);
-  const sides = [["-8.5,-1", "7.5,-1"], ["-0.5,-9", "-0.5,7"]];
-  for (const [id, first, count] of [["umi-explosion-slow", 12, 9], ["umi-explosion-fast", 12, 9], ["umi-explosion-rainbow", 30, 3]] as const) {
-    const volleys = volleysOf(id);
+test("Finale explosions alternate sides 7 tiles out every 3.6 s from 11.9 s, warned 1.2 s before, with coloured shots from the seventh", () => {
+  const warningsAt = (seconds: number) => volleyWarningsOf(drilled(3, 43, seconds)).map(({ positionTiles }) => `${positionTiles.x},${positionTiles.y}`).sort();
+  expect(warningsAt(10.6)).toEqual([]);
+  expect(warningsAt(10.8)).toEqual(["-7,0", "7,0"]);
+  expect(warningsAt(14.4)).toEqual(["0,-7", "0,7"]);
+  const of = volleysOf(3, 43, 40);
+  for (const [id, first, count] of [["umi-explosion-slow", 11.9, 8], ["umi-explosion-fast", 11.9, 8], ["umi-explosion-rainbow", 33.5, 2]] as const) {
+    const volleys = of(id);
     expect(volleys).toHaveLength(count);
-    volleys.forEach(({ at, shots }, index) => {
-      expect(at).toBeCloseTo(PAUSE_STEPS * step + first + 3 * index, 1);
+    expectBeat(volleys, first, 3.6, count);
+    volleys.forEach(({ shots }, index) => {
       expect(shots).toHaveLength(16);
-      const from = new Set(shots.map((shard) => `${shard.spawnPositionTiles.x},${shard.spawnPositionTiles.y}`));
-      expect([...from].sort()).toEqual(sides[index % 2]);
+      expect([...new Set(places(shots))]).toEqual(index % 2 === 0 ? ["-7,0", "7,0"] : ["0,-7", "0,7"]);
     });
   }
 });
 
-// The fan game leaves a strip at the right wall in Procession and the corners in Finale untouched; the added lanes close them.
-test.each([
-  [0, -20, 0],
-  [0, 20, 0],
-  [0, -20, 20],
-  [0, 20, 20],
-  [0, -20, -20],
-  [0, 20, -20],
-  [2, -20, 20],
-  [2, 20, 20],
-  [2, -20, -20],
-  [2, 20, -20],
-  [3, -20, 20],
-  [3, 20, 20],
-  [3, -20, -20],
-  [3, 20, -20],
-])("phase %i leaves no safe place against the wall at (%i, %i)", (phaseIndex, x, y) => {
-  const state = drilled(phaseIndex, 5, 8 * 60);
-  const hitTimes = [state.elapsedSeconds];
-  const hits = new Set<number>();
-  for (let index = 0; index < 30 * 60; index++) {
-    state.player.healthHp = 700;
-    state.player.positionTiles = { x, y };
-    advanceSimulation(state, step, idle);
-    for (const shard of state.shards)
-      if (shard.hasHitPlayer && !hits.has(shard.id)) {
-        hits.add(shard.id);
-        hitTimes.push(state.elapsedSeconds);
+test("a player who stays on the lantern still sees the last stage of the Finale", () => {
+  // Lit after 3 s, the phase lasts (72 + 3) / 2 = 37.5 s; the coloured shots start at 33.5 s.
+  expect((archetypeOf(config, "umi-controller").phases[3]!.exitAfterClockSeconds! + 3) / 2).toBeGreaterThan(33.5);
+});
+
+test("the Finale lantern leaves after 0.5 s and circles at 5 tiles, 17.2 deg/s counter-clockwise", () => {
+  const state = drilled(3, 31, 0.5);
+  const at = () => enemy(state, "umi-lantern").positionTiles;
+  expect(Math.hypot(at().x, at().y)).toBeLessThan(0.05);
+  run(state, 2.1);
+  expect(Math.hypot(at().x, at().y)).toBeCloseTo(5, 6);
+  const start = degreesOf(at());
+  run(state, 2);
+  expect(Math.hypot(at().x, at().y)).toBeCloseTo(5, 6);
+  expect(turnBetween(start, degreesOf(at()))).toBeCloseTo(-34.4, 1);
+});
+
+// A corner or an edge of the room must not be safe for long in any phase.
+test.each([0, 1, 2, 3])("phase %i hits a player who stands still at any of the eight wall points at least every 12 s", (phaseIndex) => {
+  for (const x of [-7.2, 0, 7.2])
+    for (const y of [-9.2, 0, 9.2]) {
+      if (x === 0 && y === 0) continue;
+      const state = drilled(phaseIndex, 5, 12);
+      state.debugSettings = { ...state.debugSettings, godMode: false };
+      const hitTimes = [state.elapsedSeconds];
+      const hits = new Set(state.shards.filter((shard) => shard.hasHitPlayer).map((shard) => shard.id));
+      for (let index = 0; index < 40 * 60; index++) {
+        state.player.healthHp = 700;
+        state.player.positionTiles = { x, y };
+        advanceSimulation(state, step, idle);
+        for (const shard of state.shards)
+          if (shard.hasHitPlayer && !hits.has(shard.id)) {
+            hits.add(shard.id);
+            hitTimes.push(state.elapsedSeconds);
+          }
       }
-  }
-  hitTimes.push(state.elapsedSeconds);
-  const gaps = hitTimes.slice(1).map((time, index) => time - hitTimes[index]!);
-  expect(Math.max(...gaps)).toBeLessThan(5);
+      hitTimes.push(state.elapsedSeconds);
+      expect(Math.max(...hitTimes.slice(1).map((time, index) => time - hitTimes[index]!)), `at ${x}, ${y}`).toBeLessThan(12);
+    }
 });

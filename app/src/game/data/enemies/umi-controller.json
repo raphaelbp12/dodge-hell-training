@@ -1,5 +1,5 @@
 {
-  "comment": "Umi Simulator controllers (objOtherShit, objOtherShit2, objOtherShit3) as one: hidden, stationary, unkillable and harmless. Runs the four danmaku phases in the wiki's order, 60 s of the survive clock each, and spawns that phase's boss and lantern. Procession: two walls of shots rise on the left and right (the column at x = 9 is trainer-authored, closing a safe strip at the right edge) while rainbow rain falls between them in randomly drawn columns. Finale: two flames circle the fight centre at 12 and 10 tiles; crossing lines of shots fence in a diamond (the outer lines are trainer-authored, so no room corner is safe); from 12 s a pair of explosions every 3 s, left and right then bottom and top, with rainbow rings from the seventh on; their 1.5 s floor warning is trainer-authored, after the wiki. Remembrance (from the second fan game, Umi Practice, its 0.402 s beat rounded to 0.4 s): fires the cage's rings every 0.4 s (9, 10 and 11 tiles; the four outside them are trainer-authored here, for the room's corners), the ten-shot rings of the orange flame that circles opposite the lantern at 20 deg/s and radius 5, one every 0.6 s from its next of 30 places, and every 0.8 s a row of three spirits from outside the room toward the fight centre, each row 1/13 of a turn counter-clockwise from the last. Neither flame is drawn. Rage, Remembrance and Finale start after a 3 s pause (trainer-authored). Rage: fires the four-radius cage every 0.3 s from 0.6 s (four cardinal points per radius, neighbouring rings in opposite directions; 9, 10 and 11 tiles from Umi Practice with the wiki's shots, 12.5 tiles from Umi Simulator), carries the cage on with three more rings (13.5, 14.5 and 15.5 tiles; trainer-authored, not in the fan game) so no room corner is safe from it, then fires the curse rings from eight rim points on a 4 s cycle from 8 s.",
+  "comment": "Hidden, stationary, unkillable and harmless: stands at the centre of the room, runs the four phases and spawns each phase's boss and lantern. Every value and its source: docs/exalted-sanctum/umi-review.md; the steps that set them: docs/exalted-sanctum/umi-build-spec.md. Procession: two walls of shots rise on the left and right while rainbow rain falls between them. Remembrance: a cage of three rings, the ten-shot rings of the orange flame opposite the lantern, and rows of three spirits from outside the room; neither flame is drawn. Rage: the cage and, every 3.45 s, curse rings from one or two random points 9.6 tiles out. Finale: rows of wall flames cross at the north and south, a fence of crossing lines closes in a diamond, and from 11.9 s a pair of explosions goes off every 3.6 s, with coloured rings from the seventh on.",
   "drawAs": "hidden",
   "spawnTiles": {
     "x": 0,
@@ -20,7 +20,8 @@
       "id": "phase-1-procession",
       "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
-      "exitAfterClockSeconds": 60,
+      "exitAfterClockSeconds": 72,
+      "restSeconds": 4.5,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
@@ -32,7 +33,7 @@
         {
           "id": "wall-a",
           "projectile": "umi-wall",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "spread",
             "shots": 1,
@@ -44,34 +45,34 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 1,
-            "initialDelaySeconds": 0.6
+            "cooldownAfterLastShotSeconds": 0.613,
+            "initialDelaySeconds": 0
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": -9,
-                "y": 11
+                "x": -8.5,
+                "y": 10
               },
               {
-                "x": -7,
-                "y": 11
+                "x": -6.5,
+                "y": 10
               },
               {
-                "x": -5,
-                "y": 11
+                "x": -4.5,
+                "y": 10
               },
               {
-                "x": 4,
-                "y": 11
+                "x": 4.5,
+                "y": 10
               },
               {
-                "x": 6,
-                "y": 11
+                "x": 6.5,
+                "y": 10
               },
               {
-                "x": 8,
-                "y": 11
+                "x": 8.5,
+                "y": 10
               }
             ],
             "jitterTiles": 0,
@@ -94,7 +95,7 @@
         {
           "id": "wall-b",
           "projectile": "umi-wall",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "spread",
             "shots": 1,
@@ -106,26 +107,26 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 1,
-            "initialDelaySeconds": 1
+            "cooldownAfterLastShotSeconds": 0.613,
+            "initialDelaySeconds": 0.4
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": -8,
-                "y": 11
+                "x": -7.5,
+                "y": 10
               },
               {
-                "x": -6,
-                "y": 11
+                "x": -5.5,
+                "y": 10
               },
               {
-                "x": 5,
-                "y": 11
+                "x": 5.5,
+                "y": 10
               },
               {
-                "x": 7,
-                "y": 11
+                "x": 7.5,
+                "y": 10
               }
             ],
             "jitterTiles": 0,
@@ -144,38 +145,9 @@
           }
         },
         {
-          "id": "wall-b-edge",
-          "projectile": "umi-wall",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "spread",
-            "shots": 1,
-            "arcDegrees": 0,
-            "aim": "fixed",
-            "fixedBearingDegrees": -90,
-            "emitterRadiusTiles": 0
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 1,
-            "initialDelaySeconds": 1
-          },
-          "volleyOrigins": {
-            "positionsTiles": [
-              {
-                "x": 9,
-                "y": 11
-              }
-            ],
-            "jitterTiles": 0,
-            "jitterSteps": 1
-          }
-        },
-        {
           "id": "rain-slow",
           "projectile": "umi-rain-slow",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "spread",
             "shots": 1,
@@ -187,46 +159,203 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 1,
-            "initialDelaySeconds": 0.6
+            "cooldownAfterLastShotSeconds": 0.86,
+            "initialDelaySeconds": 7.5
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
                 "x": -4,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": -3,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": -2,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": -1,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": 0,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": 1,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": 2,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": 3,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": 4,
-                "y": -11
+                "y": -9.5
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 3,
+                "indices": [
+                  0,
+                  1,
+                  5
+                ]
+              },
+              {
+                "weight": 3,
+                "indices": [
+                  1,
+                  2,
+                  6
+                ]
+              },
+              {
+                "weight": 3,
+                "indices": [
+                  2,
+                  3,
+                  7
+                ]
+              },
+              {
+                "weight": 3,
+                "indices": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "weight": 2,
+                "indices": [
+                  0,
+                  4,
+                  5
+                ]
+              },
+              {
+                "weight": 2,
+                "indices": [
+                  1,
+                  5,
+                  6
+                ]
+              },
+              {
+                "weight": 2,
+                "indices": [
+                  2,
+                  6,
+                  7
+                ]
+              },
+              {
+                "weight": 2,
+                "indices": [
+                  3,
+                  7,
+                  8
+                ]
+              },
+              {
+                "weight": 4,
+                "indices": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "weight": 4,
+                "indices": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "weight": 4,
+                "indices": [
+                  2,
+                  6
+                ]
+              },
+              {
+                "weight": 4,
+                "indices": [
+                  3,
+                  7
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "rain-fast-opening",
+          "projectile": "umi-rain-fast",
+          "tuningSource": "footage-measured",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                0
+              ]
+            ],
+            "periodSeconds": 0.614,
+            "stopAfterSeconds": 7.5
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -4,
+                "y": -9.5
+              },
+              {
+                "x": -3,
+                "y": -9.5
+              },
+              {
+                "x": -2,
+                "y": -9.5
+              },
+              {
+                "x": -1,
+                "y": -9.5
+              },
+              {
+                "x": 0,
+                "y": -9.5
+              },
+              {
+                "x": 1,
+                "y": -9.5
+              },
+              {
+                "x": 2,
+                "y": -9.5
+              },
+              {
+                "x": 3,
+                "y": -9.5
+              },
+              {
+                "x": 4,
+                "y": -9.5
               }
             ],
             "jitterTiles": 0,
@@ -329,7 +458,7 @@
         {
           "id": "rain-fast",
           "projectile": "umi-rain-fast",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "spread",
             "shots": 1,
@@ -341,46 +470,46 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 1,
-            "initialDelaySeconds": 1
+            "cooldownAfterLastShotSeconds": 0.86,
+            "initialDelaySeconds": 7.98
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
                 "x": -4,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": -3,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": -2,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": -1,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": 0,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": 1,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": 2,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": 3,
-                "y": -11
+                "y": -9.5
               },
               {
                 "x": 4,
-                "y": -11
+                "y": -9.5
               }
             ],
             "jitterTiles": 0,
@@ -493,7 +622,7 @@
               {
                 "offsetTiles": {
                   "x": 0,
-                  "y": -9.125
+                  "y": -10
                 }
               }
             ]
@@ -509,8 +638,8 @@
             "instances": [
               {
                 "offsetTiles": {
-                  "x": 0.5,
-                  "y": 0
+                  "x": 0,
+                  "y": -0.8
                 }
               }
             ]
@@ -519,11 +648,12 @@
       ]
     },
     {
-      "id": "phase-2-rage",
+      "id": "phase-2-remembrance",
       "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
-      "exitAfterClockSeconds": 60,
-      "telegraphSeconds": 3,
+      "exitAfterClockSeconds": 72,
+      "restSeconds": 4.5,
+      "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
       "movement": {
@@ -534,7 +664,7 @@
         {
           "id": "cage-9",
           "projectile": "umi-cage-9",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 4,
@@ -546,14 +676,14 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 0
           }
         },
         {
           "id": "cage-10",
           "projectile": "umi-cage-10",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 4,
@@ -565,14 +695,14 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 0.204
           }
         },
         {
           "id": "cage-11",
           "projectile": "umi-cage-11",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 4,
@@ -584,345 +714,19 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
-          }
-        },
-        {
-          "id": "cage-12-5",
-          "projectile": "umi-cage-12-5",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 12.5,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": -90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
-          }
-        },
-        {
-          "id": "cage-13-5",
-          "projectile": "umi-cage-13-5",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 13.5,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": 90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
-          }
-        },
-        {
-          "id": "cage-14-5",
-          "projectile": "umi-cage-14-5",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 14.5,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": -90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
-          }
-        },
-        {
-          "id": "cage-15-5",
-          "projectile": "umi-cage-15-5",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 15.5,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": 90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
-          }
-        },
-        {
-          "id": "curse-rings",
-          "projectile": "umi-curse",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "ring",
-            "arms": 12,
-            "emitterRadiusTiles": 0,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "perVolleyAdvanceDegrees": -15
-          },
-          "cadence": {
-            "shotsPerBurst": 2,
-            "shotIntervalSeconds": 0.6,
-            "cooldownAfterLastShotSeconds": 3.4,
-            "initialDelaySeconds": 8.1
-          },
-          "volleyOrigins": {
-            "positionsTiles": [
-              {
-                "x": 9,
-                "y": -1
-              },
-              {
-                "x": 6.125,
-                "y": -7.625
-              },
-              {
-                "x": -0.5,
-                "y": -10.5
-              },
-              {
-                "x": -7.125,
-                "y": -7.625
-              },
-              {
-                "x": -10,
-                "y": -1
-              },
-              {
-                "x": -7.125,
-                "y": 5.625
-              },
-              {
-                "x": -0.5,
-                "y": 8.5
-              },
-              {
-                "x": 6.125,
-                "y": 5.625
-              }
-            ],
-            "jitterTiles": 0,
-            "jitterSteps": 1,
-            "selection": "random",
-            "companion": {
-              "chance": 0.6666666666666666,
-              "stepChoices": [
-                1,
-                2,
-                3
-              ]
-            }
-          }
-        }
-      ],
-      "spawns": [
-        {
-          "archetype": "umi-boss",
-          "count": 1,
-          "despawnOnExit": true,
-          "startPhaseIndex": 1,
-          "placement": {
-            "kind": "offsets-from-owner",
-            "instances": [
-              {
-                "offsetTiles": {
-                  "x": 0,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "archetype": "umi-lantern",
-          "count": 1,
-          "despawnOnExit": true,
-          "startPhaseIndex": 1,
-          "placement": {
-            "kind": "offsets-from-owner",
-            "instances": [
-              {
-                "offsetTiles": {
-                  "x": 0,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "phase-3-remembrance",
-      "enterAtHpFraction": 1,
-      "exitAfterSeconds": null,
-      "exitAfterClockSeconds": 60,
-      "telegraphSeconds": 3,
-      "invulnerableOnEnterSeconds": 0,
-      "telegraphColor": "amber",
-      "movement": {
-        "kind": "stationary"
-      },
-      "progression": null,
-      "attacks": [
-        {
-          "id": "cage-9",
-          "projectile": "umi-cage-9",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 9,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": -90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0.4
-          }
-        },
-        {
-          "id": "cage-10",
-          "projectile": "umi-cage-10",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 10,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": 90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0.2
-          }
-        },
-        {
-          "id": "cage-11",
-          "projectile": "umi-cage-11",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 11,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": -90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0.4
-          }
-        },
-        {
-          "id": "cage-12-5",
-          "projectile": "umi-cage-12-5",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 12.5,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": -90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0.2
-          }
-        },
-        {
-          "id": "cage-13-5",
-          "projectile": "umi-cage-13-5",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 13.5,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": 90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0.4
-          }
-        },
-        {
-          "id": "cage-14-5",
-          "projectile": "umi-cage-14-5",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 14.5,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": -90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0.2
-          }
-        },
-        {
-          "id": "cage-15-5",
-          "projectile": "umi-cage-15-5",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 15.5,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": 90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0.4
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 0
           }
         },
         {
           "id": "orange-flame-scythes",
           "projectile": "umi-scythe",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 10,
             "emitterRadiusTiles": 0,
-            "initialPhaseDegrees": 29.6,
+            "initialPhaseDegrees": 122.6,
             "clockwiseDegreesPerSecond": 0,
             "perBurstAdvanceDegrees": 12
           },
@@ -930,129 +734,129 @@
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
             "cooldownAfterLastShotSeconds": 0.6,
-            "initialDelaySeconds": 0.45
+            "initialDelaySeconds": 8.1
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": -4.1704,
-                "y": -4.3954
+                "x": 3.5849,
+                "y": -3.4854
               },
               {
-                "x": -3.3842,
-                "y": -5.0843
+                "x": 4.2312,
+                "y": -2.6639
               },
               {
-                "x": -2.472,
-                "y": -5.5947
+                "x": 4.6926,
+                "y": -1.726
               },
               {
-                "x": -1.4736,
-                "y": -5.9043
+                "x": 4.949,
+                "y": -0.7126
               },
               {
-                "x": -0.4327,
-                "y": -5.9995
+                "x": 4.989,
+                "y": 0.3319
               },
               {
-                "x": 0.6053,
-                "y": -5.8763
+                "x": 4.8109,
+                "y": 1.3619
               },
               {
-                "x": 1.595,
-                "y": -5.5399
+                "x": 4.4227,
+                "y": 2.3324
               },
               {
-                "x": 2.4931,
-                "y": -5.0052
+                "x": 3.8411,
+                "y": 3.201
               },
               {
-                "x": 3.2604,
-                "y": -4.2953
+                "x": 3.0916,
+                "y": 3.9296
               },
               {
-                "x": 3.8634,
-                "y": -3.4415
+                "x": 2.2071,
+                "y": 4.4865
               },
               {
-                "x": 4.2757,
-                "y": -2.4809
+                "x": 1.226,
+                "y": 4.8474
               },
               {
-                "x": 4.4792,
-                "y": -1.4557
+                "x": 0.1914,
+                "y": 4.9963
               },
               {
-                "x": 4.4651,
-                "y": -0.4105
+                "x": -0.8516,
+                "y": 4.9269
               },
               {
-                "x": 4.2341,
-                "y": 0.609
+                "x": -1.8573,
+                "y": 4.6422
               },
               {
-                "x": 3.7961,
-                "y": 1.5581
+                "x": -2.7819,
+                "y": 4.1546
               },
               {
-                "x": 3.1704,
-                "y": 2.3954
+                "x": -3.5849,
+                "y": 3.4854
               },
               {
-                "x": 2.3842,
-                "y": 3.0843
+                "x": -4.2312,
+                "y": 2.6639
               },
               {
-                "x": 1.472,
-                "y": 3.5947
+                "x": -4.6926,
+                "y": 1.726
               },
               {
-                "x": 0.4736,
-                "y": 3.9043
+                "x": -4.949,
+                "y": 0.7126
               },
               {
-                "x": -0.5673,
-                "y": 3.9995
+                "x": -4.989,
+                "y": -0.3319
               },
               {
-                "x": -1.6053,
-                "y": 3.8763
+                "x": -4.8109,
+                "y": -1.3619
               },
               {
-                "x": -2.595,
-                "y": 3.5399
+                "x": -4.4227,
+                "y": -2.3324
               },
               {
-                "x": -3.4931,
-                "y": 3.0052
+                "x": -3.8411,
+                "y": -3.201
               },
               {
-                "x": -4.2604,
-                "y": 2.2953
+                "x": -3.0916,
+                "y": -3.9296
               },
               {
-                "x": -4.8634,
-                "y": 1.4415
+                "x": -2.2071,
+                "y": -4.4865
               },
               {
-                "x": -5.2757,
-                "y": 0.4809
+                "x": -1.226,
+                "y": -4.8474
               },
               {
-                "x": -5.4792,
-                "y": -0.5443
+                "x": -0.1914,
+                "y": -4.9963
               },
               {
-                "x": -5.4651,
-                "y": -1.5895
+                "x": 0.8516,
+                "y": -4.9269
               },
               {
-                "x": -5.2341,
-                "y": -2.609
+                "x": 1.8573,
+                "y": -4.6422
               },
               {
-                "x": -4.7961,
-                "y": -3.5581
+                "x": 2.7819,
+                "y": -4.1546
               }
             ],
             "jitterTiles": 0,
@@ -1062,7 +866,7 @@
         {
           "id": "spirits-13",
           "projectile": "umi-spirit-13",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 1,
@@ -1075,61 +879,61 @@
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
             "cooldownAfterLastShotSeconds": 0.8,
-            "initialDelaySeconds": 0.45
+            "initialDelaySeconds": 11
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": 12.1789,
-                "y": 2.9669
+                "x": 12.6789,
+                "y": 3.9669
               },
               {
-                "x": 12.5701,
-                "y": -3.3797
+                "x": 13.0701,
+                "y": -2.3797
               },
               {
-                "x": 9.9671,
-                "y": -9.1811
+                "x": 10.4671,
+                "y": -8.1811
               },
               {
-                "x": 4.9662,
-                "y": -13.1083
+                "x": 5.4662,
+                "y": -12.1083
               },
               {
-                "x": -1.2869,
-                "y": -14.2616
+                "x": -0.7869,
+                "y": -13.2616
               },
               {
-                "x": -7.3597,
-                "y": -12.3769
+                "x": -6.8597,
+                "y": -11.3769
               },
               {
-                "x": -11.8611,
-                "y": -7.8859
+                "x": -11.3611,
+                "y": -6.8859
               },
               {
-                "x": -13.7598,
-                "y": -1.8174
+                "x": -13.2598,
+                "y": -0.8174
               },
               {
-                "x": -12.6208,
-                "y": 4.4384
+                "x": -12.1208,
+                "y": 5.4384
               },
               {
-                "x": -8.7051,
-                "y": 9.4483
+                "x": -8.2051,
+                "y": 10.4483
               },
               {
-                "x": -2.9097,
-                "y": 12.0646
+                "x": -2.4097,
+                "y": 13.0646
               },
               {
-                "x": 3.4377,
-                "y": 11.688
+                "x": 3.9377,
+                "y": 12.688
               },
               {
-                "x": 8.8831,
-                "y": 8.4047
+                "x": 9.3831,
+                "y": 9.4047
               }
             ],
             "jitterTiles": 0,
@@ -1139,7 +943,7 @@
         {
           "id": "spirits-12",
           "projectile": "umi-spirit-12",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 1,
@@ -1152,61 +956,61 @@
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
             "cooldownAfterLastShotSeconds": 0.8,
-            "initialDelaySeconds": 0.45
+            "initialDelaySeconds": 11
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": 11.2839,
-                "y": 1.2672
+                "x": 11.7839,
+                "y": 2.2672
               },
               {
-                "x": 10.9877,
-                "y": -4.4688
+                "x": 11.4877,
+                "y": -3.4688
               },
               {
-                "x": 8.0599,
-                "y": -9.41
+                "x": 8.5599,
+                "y": -8.41
               },
               {
-                "x": 3.171,
-                "y": -12.4247
+                "x": 3.671,
+                "y": -11.4247
               },
               {
-                "x": -2.5588,
-                "y": -12.8221
+                "x": -2.0588,
+                "y": -11.8221
               },
               {
-                "x": -7.8169,
-                "y": -10.5112
+                "x": -7.3169,
+                "y": -9.5112
               },
               {
-                "x": -11.3989,
-                "y": -6.0214
+                "x": -10.8989,
+                "y": -5.0214
               },
               {
-                "x": -12.484,
-                "y": -0.3812
+                "x": -11.984,
+                "y": 0.6188
               },
               {
-                "x": -10.8238,
-                "y": 5.1172
+                "x": -10.3238,
+                "y": 6.1172
               },
               {
-                "x": -6.7985,
-                "y": 9.2142
+                "x": -6.2985,
+                "y": 10.2142
               },
               {
-                "x": -1.3303,
-                "y": 10.9712
+                "x": -0.8303,
+                "y": 11.9712
               },
               {
-                "x": 4.3282,
-                "y": 9.9858
+                "x": 4.8282,
+                "y": 10.9858
               },
               {
-                "x": 8.8805,
-                "y": 6.4837
+                "x": 9.3805,
+                "y": 7.4837
               }
             ],
             "jitterTiles": 0,
@@ -1216,7 +1020,7 @@
         {
           "id": "spirits-11",
           "projectile": "umi-spirit-11",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 1,
@@ -1229,61 +1033,61 @@
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
             "cooldownAfterLastShotSeconds": 0.8,
-            "initialDelaySeconds": 0.45
+            "initialDelaySeconds": 11
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": 10.3889,
-                "y": -0.4325
+                "x": 10.8889,
+                "y": 0.5675
               },
               {
-                "x": 9.4054,
-                "y": -5.5578
+                "x": 9.9054,
+                "y": -4.5578
               },
               {
-                "x": 6.1526,
-                "y": -9.639
+                "x": 6.6526,
+                "y": -8.639
               },
               {
-                "x": 1.3758,
-                "y": -11.7411
+                "x": 1.8758,
+                "y": -10.7411
               },
               {
-                "x": -3.8307,
-                "y": -11.3825
+                "x": -3.3307,
+                "y": -10.3825
               },
               {
-                "x": -8.2741,
-                "y": -8.6454
+                "x": -7.7741,
+                "y": -7.6454
               },
               {
-                "x": -10.9367,
-                "y": -4.1569
+                "x": -10.4367,
+                "y": -3.1569
               },
               {
-                "x": -11.2083,
-                "y": 1.0549
+                "x": -10.7083,
+                "y": 2.0549
               },
               {
-                "x": -9.0268,
-                "y": 5.7959
+                "x": -8.5268,
+                "y": 6.7959
               },
               {
-                "x": -4.8919,
-                "y": 8.9801
+                "x": -4.3919,
+                "y": 9.9801
               },
               {
-                "x": 0.2492,
-                "y": 9.8779
+                "x": 0.7492,
+                "y": 10.8779
               },
               {
-                "x": 5.2186,
-                "y": 8.2837
+                "x": 5.7186,
+                "y": 9.2837
               },
               {
-                "x": 8.8779,
-                "y": 4.5628
+                "x": 9.3779,
+                "y": 5.5628
               }
             ],
             "jitterTiles": 0,
@@ -1296,7 +1100,7 @@
           "archetype": "umi-boss",
           "count": 1,
           "despawnOnExit": true,
-          "startPhaseIndex": 2,
+          "startPhaseIndex": 1,
           "placement": {
             "kind": "offsets-from-owner",
             "instances": [
@@ -1313,7 +1117,7 @@
           "archetype": "umi-lantern",
           "count": 1,
           "despawnOnExit": true,
-          "startPhaseIndex": 2,
+          "startPhaseIndex": 1,
           "placement": {
             "kind": "offsets-from-owner",
             "instances": [
@@ -1329,11 +1133,12 @@
       ]
     },
     {
-      "id": "phase-4-finale",
+      "id": "phase-3-rage",
       "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
-      "exitAfterClockSeconds": 60,
-      "telegraphSeconds": 3,
+      "exitAfterClockSeconds": 72,
+      "restSeconds": 4.5,
+      "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
       "movement": {
@@ -1342,132 +1147,334 @@
       "progression": null,
       "attacks": [
         {
-          "id": "flame-12",
-          "projectile": "umi-flame-12",
-          "tuningSource": "fan-game-extracted",
+          "id": "cage-9",
+          "projectile": "umi-cage-9",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
-            "arms": 1,
-            "emitterRadiusTiles": 12,
-            "initialPhaseDegrees": 90,
+            "arms": 4,
+            "emitterRadiusTiles": 9,
+            "initialPhaseDegrees": 0,
             "clockwiseDegreesPerSecond": 0,
-            "perVolleyAdvanceDegrees": 72,
-            "shotHeadingOffsetDegrees": 90
+            "shotHeadingOffsetDegrees": -90
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
+            "cooldownAfterLastShotSeconds": 0.408,
             "initialDelaySeconds": 0
           }
         },
         {
-          "id": "flame-10",
-          "projectile": "umi-flame-10",
-          "tuningSource": "fan-game-extracted",
+          "id": "cage-10",
+          "projectile": "umi-cage-10",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
-            "arms": 1,
+            "arms": 4,
             "emitterRadiusTiles": 10,
-            "initialPhaseDegrees": -90,
+            "initialPhaseDegrees": 0,
             "clockwiseDegreesPerSecond": 0,
-            "perVolleyAdvanceDegrees": 72,
             "shotHeadingOffsetDegrees": 90
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
-            "initialDelaySeconds": 0
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 0.204
           }
         },
         {
-          "id": "fence-south",
-          "projectile": "umi-fence",
-          "tuningSource": "fan-game-extracted",
+          "id": "cage-11",
+          "projectile": "umi-cage-11",
+          "tuningSource": "footage-measured",
           "pattern": {
-            "kind": "spread",
-            "shots": 2,
-            "arcDegrees": 90,
-            "aim": "fixed",
-            "fixedBearingDegrees": -90,
-            "emitterRadiusTiles": 0
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 11,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": -90
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.5,
-            "initialDelaySeconds": 0.6
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 0
+          }
+        },
+        {
+          "id": "curse-rings",
+          "projectile": "umi-curse",
+          "tuningSource": "footage-measured",
+          "pattern": {
+            "kind": "ring",
+            "arms": 15,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "perVolleyAdvanceDegrees": -12
+          },
+          "cadence": {
+            "shotsPerBurst": 2,
+            "shotIntervalSeconds": 0.78,
+            "cooldownAfterLastShotSeconds": 2.67,
+            "initialDelaySeconds": 7.7
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": -0.5,
-                "y": 8
+                "x": 9.6,
+                "y": 0
               },
               {
-                "x": -0.5,
-                "y": 9.5
+                "x": 9.4542,
+                "y": 1.667
               },
               {
-                "x": -0.5,
-                "y": 11
+                "x": 9.021,
+                "y": 3.2834
               },
               {
-                "x": -0.5,
-                "y": 12.5
+                "x": 8.3138,
+                "y": 4.8
+              },
+              {
+                "x": 7.354,
+                "y": 6.1708
+              },
+              {
+                "x": 6.1708,
+                "y": 7.354
+              },
+              {
+                "x": 4.8,
+                "y": 8.3138
+              },
+              {
+                "x": 3.2834,
+                "y": 9.021
+              },
+              {
+                "x": 1.667,
+                "y": 9.4542
+              },
+              {
+                "x": 0,
+                "y": 9.6
+              },
+              {
+                "x": -1.667,
+                "y": 9.4542
+              },
+              {
+                "x": -3.2834,
+                "y": 9.021
+              },
+              {
+                "x": -4.8,
+                "y": 8.3138
+              },
+              {
+                "x": -6.1708,
+                "y": 7.354
+              },
+              {
+                "x": -7.354,
+                "y": 6.1708
+              },
+              {
+                "x": -8.3138,
+                "y": 4.8
+              },
+              {
+                "x": -9.021,
+                "y": 3.2834
+              },
+              {
+                "x": -9.4542,
+                "y": 1.667
+              },
+              {
+                "x": -9.6,
+                "y": 0
+              },
+              {
+                "x": -9.4542,
+                "y": -1.667
+              },
+              {
+                "x": -9.021,
+                "y": -3.2834
+              },
+              {
+                "x": -8.3138,
+                "y": -4.8
+              },
+              {
+                "x": -7.354,
+                "y": -6.1708
+              },
+              {
+                "x": -6.1708,
+                "y": -7.354
+              },
+              {
+                "x": -4.8,
+                "y": -8.3138
+              },
+              {
+                "x": -3.2834,
+                "y": -9.021
+              },
+              {
+                "x": -1.667,
+                "y": -9.4542
+              },
+              {
+                "x": 0,
+                "y": -9.6
+              },
+              {
+                "x": 1.667,
+                "y": -9.4542
+              },
+              {
+                "x": 3.2834,
+                "y": -9.021
+              },
+              {
+                "x": 4.8,
+                "y": -8.3138
+              },
+              {
+                "x": 6.1708,
+                "y": -7.354
+              },
+              {
+                "x": 7.354,
+                "y": -6.1708
+              },
+              {
+                "x": 8.3138,
+                "y": -4.8
+              },
+              {
+                "x": 9.021,
+                "y": -3.2834
+              },
+              {
+                "x": 9.4542,
+                "y": -1.667
               }
             ],
             "jitterTiles": 0,
             "jitterSteps": 1,
-            "randomSets": [
+            "selection": "random",
+            "companion": {
+              "chance": 0.7778,
+              "stepChoices": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+              ]
+            }
+          }
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "umi-boss",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 2,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
               {
-                "weight": 1,
-                "indices": [
-                  0,
-                  1,
-                  2,
-                  3
-                ]
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                }
               }
             ]
           }
         },
         {
-          "id": "fence-north",
-          "projectile": "umi-fence",
-          "tuningSource": "fan-game-extracted",
+          "archetype": "umi-lantern",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 2,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-4-finale",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 72,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "rows-east",
+          "projectile": "umi-row",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "spread",
-            "shots": 2,
-            "arcDegrees": 90,
+            "shots": 1,
+            "arcDegrees": 0,
             "aim": "fixed",
-            "fixedBearingDegrees": 90,
+            "fixedBearingDegrees": 0,
             "emitterRadiusTiles": 0
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.5,
-            "initialDelaySeconds": 0.6
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 0
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": -0.5,
+                "x": -8,
                 "y": -10
               },
               {
-                "x": -0.5,
-                "y": -11.5
+                "x": -8,
+                "y": -8
               },
               {
-                "x": -0.5,
-                "y": -13
+                "x": -8,
+                "y": 7
               },
               {
-                "x": -0.5,
-                "y": -14.5
+                "x": -8,
+                "y": 9
               }
             ],
             "jitterTiles": 0,
@@ -1486,97 +1493,40 @@
           }
         },
         {
-          "id": "fence-south-corners",
-          "projectile": "umi-fence",
-          "tuningSource": "trainer-authored",
+          "id": "rows-west",
+          "projectile": "umi-row",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "spread",
-            "shots": 2,
-            "arcDegrees": 90,
+            "shots": 1,
+            "arcDegrees": 0,
             "aim": "fixed",
-            "fixedBearingDegrees": -90,
+            "fixedBearingDegrees": 180,
             "emitterRadiusTiles": 0
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.5,
-            "initialDelaySeconds": 0.6
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 0
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": -0.5,
-                "y": 14
+                "x": 8,
+                "y": -9
               },
               {
-                "x": -0.5,
-                "y": 15.5
+                "x": 8,
+                "y": -7
               },
               {
-                "x": -0.5,
-                "y": 17
+                "x": 8,
+                "y": 8
               },
               {
-                "x": -0.5,
-                "y": 18.5
-              },
-              {
-                "x": -0.5,
-                "y": 20
-              }
-            ],
-            "jitterTiles": 0,
-            "jitterSteps": 1,
-            "randomSets": [
-              {
-                "weight": 1,
-                "indices": [
-                  0,
-                  1,
-                  2,
-                  3,
-                  4
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "id": "fence-north-corners",
-          "projectile": "umi-fence",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "spread",
-            "shots": 2,
-            "arcDegrees": 90,
-            "aim": "fixed",
-            "fixedBearingDegrees": 90,
-            "emitterRadiusTiles": 0
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.5,
-            "initialDelaySeconds": 0.6
-          },
-          "volleyOrigins": {
-            "positionsTiles": [
-              {
-                "x": -0.5,
-                "y": -16
-              },
-              {
-                "x": -0.5,
-                "y": -17.5
-              },
-              {
-                "x": -0.5,
-                "y": -19
-              },
-              {
-                "x": -0.5,
-                "y": -20.5
+                "x": 8,
+                "y": 10
               }
             ],
             "jitterTiles": 0,
@@ -1589,6 +1539,382 @@
                   1,
                   2,
                   3
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "fence-south-east-a",
+          "projectile": "umi-fence",
+          "tuningSource": "footage-measured",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": -38,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.6,
+            "initialDelaySeconds": 2
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -1.5,
+                "y": 8
+              },
+              {
+                "x": 1.5,
+                "y": 8
+              },
+              {
+                "x": 4.5,
+                "y": 8
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "fence-south-east-b",
+          "projectile": "umi-fence",
+          "tuningSource": "footage-measured",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": -38,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.6,
+            "initialDelaySeconds": 2.3
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 3,
+                "y": 8
+              },
+              {
+                "x": 6,
+                "y": 8
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "fence-south-west-a",
+          "projectile": "umi-fence",
+          "tuningSource": "footage-measured",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": -142,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.6,
+            "initialDelaySeconds": 2
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 1.5,
+                "y": 8
+              },
+              {
+                "x": -1.5,
+                "y": 8
+              },
+              {
+                "x": -4.5,
+                "y": 8
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "fence-south-west-b",
+          "projectile": "umi-fence",
+          "tuningSource": "footage-measured",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": -142,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.6,
+            "initialDelaySeconds": 2.3
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": -3,
+                "y": 8
+              },
+              {
+                "x": -6,
+                "y": 8
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "fence-north-east-a",
+          "projectile": "umi-fence",
+          "tuningSource": "footage-measured",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 38,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.6,
+            "initialDelaySeconds": 2
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -1.5,
+                "y": -8
+              },
+              {
+                "x": 1.5,
+                "y": -8
+              },
+              {
+                "x": 4.5,
+                "y": -8
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "fence-north-east-b",
+          "projectile": "umi-fence",
+          "tuningSource": "footage-measured",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 38,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.6,
+            "initialDelaySeconds": 2.3
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": -8
+              },
+              {
+                "x": 3,
+                "y": -8
+              },
+              {
+                "x": 6,
+                "y": -8
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "fence-north-west-a",
+          "projectile": "umi-fence",
+          "tuningSource": "footage-measured",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 142,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.6,
+            "initialDelaySeconds": 2
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 1.5,
+                "y": -8
+              },
+              {
+                "x": -1.5,
+                "y": -8
+              },
+              {
+                "x": -4.5,
+                "y": -8
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "fence-north-west-b",
+          "projectile": "umi-fence",
+          "tuningSource": "footage-measured",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 142,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.6,
+            "initialDelaySeconds": 2.3
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": -8
+              },
+              {
+                "x": -3,
+                "y": -8
+              },
+              {
+                "x": -6,
+                "y": -8
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2
                 ]
               }
             ]
@@ -1597,7 +1923,7 @@
         {
           "id": "explosion-slow-a",
           "projectile": "umi-explosion-slow",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 8,
@@ -1608,29 +1934,29 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
-            "initialDelaySeconds": 12
+            "cooldownAfterLastShotSeconds": 3.6,
+            "initialDelaySeconds": 11.9
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": 7.5,
-                "y": -1
+                "x": 7,
+                "y": 0
               },
               {
-                "x": -0.5,
+                "x": 0,
                 "y": 7
               }
             ],
             "jitterTiles": 0,
             "jitterSteps": 1,
-            "warningSeconds": 1.5
+            "warningSeconds": 1.2
           }
         },
         {
           "id": "explosion-slow-b",
           "projectile": "umi-explosion-slow",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 8,
@@ -1641,29 +1967,29 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
-            "initialDelaySeconds": 12
+            "cooldownAfterLastShotSeconds": 3.6,
+            "initialDelaySeconds": 11.9
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": -8.5,
-                "y": -1
+                "x": -7,
+                "y": 0
               },
               {
-                "x": -0.5,
-                "y": -9
+                "x": 0,
+                "y": -7
               }
             ],
             "jitterTiles": 0,
             "jitterSteps": 1,
-            "warningSeconds": 1.5
+            "warningSeconds": 1.2
           }
         },
         {
           "id": "explosion-fast-a",
           "projectile": "umi-explosion-fast",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 8,
@@ -1674,17 +2000,17 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
-            "initialDelaySeconds": 12
+            "cooldownAfterLastShotSeconds": 3.6,
+            "initialDelaySeconds": 11.9
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": 7.5,
-                "y": -1
+                "x": 7,
+                "y": 0
               },
               {
-                "x": -0.5,
+                "x": 0,
                 "y": 7
               }
             ],
@@ -1695,7 +2021,7 @@
         {
           "id": "explosion-fast-b",
           "projectile": "umi-explosion-fast",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 8,
@@ -1706,18 +2032,18 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
-            "initialDelaySeconds": 12
+            "cooldownAfterLastShotSeconds": 3.6,
+            "initialDelaySeconds": 11.9
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": -8.5,
-                "y": -1
+                "x": -7,
+                "y": 0
               },
               {
-                "x": -0.5,
-                "y": -9
+                "x": 0,
+                "y": -7
               }
             ],
             "jitterTiles": 0,
@@ -1727,7 +2053,7 @@
         {
           "id": "explosion-rainbow-a",
           "projectile": "umi-explosion-rainbow",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 8,
@@ -1738,17 +2064,17 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
-            "initialDelaySeconds": 30
+            "cooldownAfterLastShotSeconds": 3.6,
+            "initialDelaySeconds": 33.5
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": 7.5,
-                "y": -1
+                "x": 7,
+                "y": 0
               },
               {
-                "x": -0.5,
+                "x": 0,
                 "y": 7
               }
             ],
@@ -1759,7 +2085,7 @@
         {
           "id": "explosion-rainbow-b",
           "projectile": "umi-explosion-rainbow",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 8,
@@ -1770,18 +2096,18 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
-            "initialDelaySeconds": 30
+            "cooldownAfterLastShotSeconds": 3.6,
+            "initialDelaySeconds": 33.5
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": -8.5,
-                "y": -1
+                "x": -7,
+                "y": 0
               },
               {
-                "x": -0.5,
-                "y": -9
+                "x": 0,
+                "y": -7
               }
             ],
             "jitterTiles": 0,

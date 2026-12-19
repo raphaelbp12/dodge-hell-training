@@ -14,7 +14,7 @@ const TRIPLES = [[-5, 0, 7], [-5, -1, 3], [-4, 2, 6], [-6, -2, 4], [-1, 3, 6], [
 /** Genji's place at time t: north at 1.40625 tiles/s to radius 4.5, then clockwise at 19.1 degrees a second. */
 const bossAt = (t: number): Vector2 => (t < 3.2 ? { x: 0, y: -1.40625 * t } : polar(4.5, -90 + 19.1 * (t - 3.2)));
 
-test("Sage Genji's encounter: Training rules version, his arena, a body of 1.5 x 2.0 whose hit area is moved up over his drawing", () => {
+test("Sage Genji's encounter: Training rules version, his arena, a body of 2.0 x 2.0 on his position, with no offset", () => {
   expect(CONFIG.rulesVersion).toBe("sage-genji-paladin-v1");
   expect(CONFIG.arena.shape).toMatchObject({ halfWidthTiles: 7.5, halfHeightTiles: 9.5 });
   const state = createSimulation(CONFIG, 1);
@@ -22,10 +22,10 @@ test("Sage Genji's encounter: Training rules version, his arena, a body of 1.5 x
   expect(state.enemies.map((enemy) => enemy.archetypeId)).toEqual(["genji-sage", "genji-rig-1", "genji-lantern"]);
   const boss = CONFIG.archetypes["genji-sage"]!;
   const [xs, ys] = [boss.verticesTiles.map((point) => point.x), boss.verticesTiles.map((point) => point.y)];
-  expect([Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), boss.bodyOffsetYTiles]).toEqual([1.5, 2, -0.79]);
+  expect([Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), boss.bodyOffsetYTiles]).toEqual([2, 2, undefined]);
 });
 
-test("the phase clears at 60 s alone, silences the player throughout, and ends in about half of that beside the lantern", { timeout: SLOW }, () => {
+test("the phase clears at 60 s alone, silences the player throughout, and ends in 36 s beside the lantern (the clock runs 5/3 times within 1.75 tiles)", { timeout: SLOW }, () => {
   expect(idleRun().seconds).toBeCloseTo(60, 1);
   expect(idleRun().end).toBe("cleared");
   expect(idleRun().silenced).toBe(true);
@@ -34,8 +34,8 @@ test("the phase clears at 60 s alone, silences the player throughout, and ends i
     const move = { x: lantern.x - state.player.positionTiles.x, y: lantern.y - state.player.positionTiles.y };
     return distance(lantern, state.player.positionTiles) > 0.5 ? { ...idle, moveVector: move } : idle;
   });
-  expect(near.seconds).toBeGreaterThan(30);
-  expect(near.seconds).toBeLessThan(36);
+  expect(near.seconds).toBeGreaterThan(35.5);
+  expect(near.seconds).toBeLessThan(36.5);
 });
 
 test("Genji walks north to 4.5 tiles in 3.2 s and then clockwise at 19.1 degrees a second; the lantern circles 4.3 tiles out from 1.7 s", { timeout: SLOW }, () => {

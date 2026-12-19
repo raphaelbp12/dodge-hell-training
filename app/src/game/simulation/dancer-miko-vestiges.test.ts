@@ -14,10 +14,10 @@ test("the phase asks for Sick and Drought and lasts 60 s of the survive clock", 
   expect(phase.exitAfterClockSeconds).toBe(60);
 });
 
-test("she reaches (0, -5.45) at 1.8 s and then circles at radius 5.45, 31.2 degrees/s clockwise; the lantern, born at 1.8 s, waits at the centre", { timeout: SLOW }, () => {
+test("she reaches (0, -5.45) at 1.8 s and then circles at radius 5.45, 31.2 degrees/s clockwise; the lantern, born with the phase, waits at the centre", { timeout: SLOW }, () => {
   expect(distance(placeAt(rec, "miko-dancer", 1.8), { x: 0, y: -5.45 })).toBeLessThan(0.1);
   for (let time = 2; time <= 16.9; time += 0.1) expect(distance(placeAt(rec, "miko-dancer", time), polar(5.45, bearingOfBoss(time)))).toBeLessThan(0.1);
-  for (let time = 2; time <= 16.9; time += 0.5) expect(distance(placeAt(rec, "miko-lantern", time), { x: 0, y: 0 })).toBeLessThan(0.05);
+  for (let time = 0.1; time <= 16.9; time += 0.5) expect(distance(placeAt(rec, "miko-lantern", time), { x: 0, y: 0 })).toBeLessThan(0.05);
 });
 
 test("V1: two sick mines 20 degrees apart every 0.6 s from 1.8 s to 9.0 s, thirteen volleys", { timeout: SLOW }, () => {

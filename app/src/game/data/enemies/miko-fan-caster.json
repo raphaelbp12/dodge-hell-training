@@ -1,0 +1,296 @@
+{
+  "comment": "Dancer Miko's Floral Burst, the fan's caster (sheet section 6): a hidden enemy born 0.5 tiles from the centre at a drawn bearing of 0, 30 or 60, which walks to the centre at 0.1 tiles/s. Its heading is its bearing + 180, and four arms 90 apart look the same turned by 180, so the fan and its warnings, which all leave from the centre, share one random angle. Times count from its birth.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 0.1,
+    "heightTiles": 0.1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "despawnAfterSeconds": 2.2,
+  "phases": [
+    {
+      "id": "walk",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "move-to-point",
+        "target": "arena-center",
+        "speedTilesPerSecond": 0.1
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "warning",
+          "projectile": "miko-warning",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.016667
+              ],
+              [
+                0.783333
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "fan-10",
+          "projectile": "miko-fan-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.983333
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "fan-9-left",
+          "projectile": "miko-fan-9",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": -3
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.983333
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "fan-9-right",
+          "projectile": "miko-fan-9",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 3
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.983333
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "fan-8-left",
+          "projectile": "miko-fan-8",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": -6
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.983333
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "fan-8-right",
+          "projectile": "miko-fan-8",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 6
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.983333
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "fan-6-5-left",
+          "projectile": "miko-fan-6-5",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": -9
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.983333
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "fan-6-5-right",
+          "projectile": "miko-fan-6-5",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 9
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.983333
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        }
+      ]
+    }
+  ]
+}

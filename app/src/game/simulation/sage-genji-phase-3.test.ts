@@ -8,7 +8,9 @@ const idleRun = (): Run => (memo ??= watch(2, 60.5));
 const every = (first: number, period: number, until = 60) => Array.from({ length: Math.floor((until - first) / period + 1e-9) + 1 }, (_, k) => first + period * k);
 
 test("a lantern phase of 60 s, silenced, with Genji at the centre", { timeout: SLOW }, () => {
-  expect(idleRun().seconds).toBeGreaterThanOrEqual(60);
+  // The idle player stands for a while within 3.5 tiles of the lantern, where the clock runs 10/9 times, so the phase can end a little before 60 s.
+  expect(idleRun().seconds).toBeGreaterThan(54);
+  expect(idleRun().seconds).toBeLessThanOrEqual(60.05);
   expect(idleRun().silenced).toBe(true);
   for (const t of [1, 20, 59]) expect(distance(atTime(idleRun().boss, t), { x: 0, y: 0 })).toBeLessThan(0.1);
 });

@@ -99,7 +99,7 @@ test("Dancer Miko stands still at the centre with one lantern, and the player st
   expect(idleRun().conditions).toBe(true);
 });
 
-test("the fight clears after 60 s alone, and in about half of that beside the lantern", { timeout: SLOW }, () => {
+test("the fight clears after 60 s alone, and in 36 s beside the lantern (the source's 5/3 times as fast within 1.75 tiles)", { timeout: SLOW }, () => {
   expect(idleRun().end).toBe("cleared");
   expect(idleRun().seconds).toBeCloseTo(60, 1);
   const near = fight((state) => {
@@ -108,8 +108,9 @@ test("the fight clears after 60 s alone, and in about half of that beside the la
     return Math.hypot(move.x, move.y) > 0.5 ? { ...idle, moveVector: move } : idle;
   });
   expect(near.end).toBe("cleared");
-  expect(near.seconds).toBeGreaterThan(30);
-  expect(near.seconds).toBeLessThan(33);
+  // 60 s / (5/3) = 36 s; walking up to the lantern from 4 tiles away adds the rest.
+  expect(near.seconds).toBeGreaterThanOrEqual(36);
+  expect(near.seconds).toBeLessThan(37);
 });
 
 test("the lantern chases the source's circling point at 3 tiles/s and is on its circle from 1.95 s on", { timeout: SLOW }, () => {

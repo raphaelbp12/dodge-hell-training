@@ -361,10 +361,25 @@ export function nextPhaseIndexOf(state: SimulationState, archetype: EnemyArchety
  */
 function startRest(state: SimulationState, enemy: EnemyState, restSeconds: number): void {
   fireDueMarkedVolleys(state, enemy);
-  despawnExitedMinions(state, enemy.id);
+  // Minions that leave with the phase stay through the rest, idle and untouchable; `enterPhase` removes them.
+  // An endless rest keeps them from advancing a phase of their own.
+  for (const minion of state.enemies)
+    if (minion.spawnedByEnemyId === enemy.id && minion.despawnOnExit && !isResting(minion)) {
+      minion.attackClocks = [];
+      minion.invulnerableUntilSeconds = Infinity;
+      minion.restUntilTick = Infinity;
+    }
   enemy.attackClocks = [];
   enemy.invulnerableUntilSeconds = Infinity;
   enemy.restUntilTick = state.ticksElapsed + Math.round(restSeconds / state.config.simulation.fixedStepSeconds);
+  if (enemy.archetypeId !== state.config.primaryArchetypeId) return;
+  // The survive clock stands still in the primary's rest, so a helper whose phase ends on that clock, born a step
+  // later, would never end: it rests with the primary instead, for the rest its own phase authors.
+  for (const other of state.enemies) {
+    const phase = currentPhaseOf(archetypeOf(state.config, other.archetypeId), other);
+    if (other !== enemy && !isResting(other) && phase.exitAfterClockSeconds !== undefined && phase.restSeconds !== undefined)
+      startRest(state, other, phase.restSeconds);
+  }
 }
 
 /** Whether the enemy's current phase ends on this step. */

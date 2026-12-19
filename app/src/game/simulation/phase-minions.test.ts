@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { archetypeOf, primaryArchetype, type EncounterConfig, type PhaseSpawnSpec, type PhaseSpec } from "../config/encounter";
 import { validateEncounterConfig } from "../config/encounter/validate";
 import { SWARM_CONFIG } from "../../test/swarm-config";
+import { isResting } from "./phase-queries";
 import { forceNextSubPhase } from "./phases";
 import { advanceSimulation, createSimulation } from "./simulation";
 import { IDLE_INPUT, STEP_SECONDS } from "./test-support";
@@ -17,7 +18,7 @@ const subPhase = (id: string, spawns: PhaseSpawnSpec[] | null) => ({
 });
 const phase = (id: string, extra: Partial<PhaseSpec>): PhaseSpec => ({ ...PRIMARY.phases[0], id, attacks: [], spawns: null, ...extra });
 
-function setup() {
+function setup(restSeconds?: number) {
   const idle = phase("idle", { exitAfterClockSeconds: undefined });
   const config: EncounterConfig = {
     ...SWARM_CONFIG,
@@ -26,7 +27,7 @@ function setup() {
       [PRIMARY.id]: {
         ...PRIMARY,
         phases: [
-          phase("a", { exitAfterClockSeconds: 2, spawns: [{ ...spawn("phaseHelper"), staysThroughSubPhases: true }, spawn("phaseDefault")], subPhases: [subPhase("one", [spawn("subHelper")]), subPhase("two", null)] }),
+          phase("a", { exitAfterClockSeconds: 2, ...(restSeconds === undefined ? {} : { restSeconds }), spawns: [{ ...spawn("phaseHelper"), staysThroughSubPhases: true }, spawn("phaseDefault")], subPhases: [subPhase("one", [spawn("subHelper")]), subPhase("two", null)] }),
           phase("b", {}),
         ],
       },
@@ -49,6 +50,22 @@ test("a phase minion with staysThroughSubPhases outlives a change of sub-phase, 
   forceNextSubPhase(state, boss, archetypeOf(state.config, PRIMARY.id));
   expect(ids(state)).toEqual(["phaseHelper"]);
   for (let step = 0; step < 3 * 60; step++) advanceSimulation(state, STEP_SECONDS, IDLE_INPUT);
+  expect(boss.phaseIndex).toBe(1);
+  expect(ids(state)).toEqual([]);
+});
+
+test("a phase's lantern stays, idle, through the rest after its phase and is gone when the next phase begins", () => {
+  const state = setup(1);
+  const boss = state.enemies.find((enemy) => enemy.archetypeId === PRIMARY.id)!;
+  const step = () => advanceSimulation(state, STEP_SECONDS, IDLE_INPUT);
+  while (!isResting(boss)) step();
+  const helper = state.enemies.find((enemy) => enemy.archetypeId === "phaseHelper")!;
+  expect(state.enemies).toContain(helper);
+  expect(isResting(helper)).toBe(true);
+  expect(helper.attackClocks).toEqual([]);
+  for (let tick = 0; tick < 50; tick++) step();
+  expect(state.enemies).toContain(helper);
+  while (isResting(boss)) step();
   expect(boss.phaseIndex).toBe(1);
   expect(ids(state)).toEqual([]);
 });

@@ -544,7 +544,8 @@
             "initialDelaySeconds": 0.47
           }
         }
-      ]
+      ],
+      "restSeconds": 5.4
     },
     {
       "id": "done",

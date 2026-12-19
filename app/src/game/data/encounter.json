@@ -205,30 +205,30 @@
       }
     },
     "kitsune-umi": {
-      "rulesVersion": "kitsune-umi-paladin-v6",
+      "rulesVersion": "kitsune-umi-paladin-v7",
       "displayName": "Kitsune Umi",
       "primaryArchetype": "umi-controller",
       "arenaId": "umi-room",
       "playerSpawnTiles": { "x": 0, "y": 3 },
       "maxConcurrentMinions": 2,
-      "surviveSeconds": 240,
-      "permanentConditions": ["sick"],
+      "surviveSeconds": 288,
+      "permanentConditions": ["sick", "silenced", "drought", "petStasis"],
       "surviveZone": {
         "archetype": "umi-lantern",
-        "radiusTiles": 3,
+        "radiusTiles": 2.4,
         "chargeSeconds": 3,
         "maxChargeSeconds": 4.5,
         "clockMultiplier": 2
       },
       "spawns": {
-        "comment": "Umi Simulator Procession, Rage and Finale modes (rooms 2, 1 and 4) and Umi Practice's Remembrance, third, as one fight of four 60 s phases, in the order of the RealmEye page. The controller sits 76, 80 px in the 160x176 px room, which is (-0.5, -1) tiles from the room centre; coordinates here are relative to the room centre, player spawn (80, 112) px is (0, 3). The controller spawns each phase's boss and lantern and removes them when the phase ends, so 2 minions are alive at once. The fight clears at 240 s of the survive clock, double speed while the lantern is lit.",
+        "comment": "Four danmaku phases of Kitsune Umi as one fight, 72 s of the survive clock each. Sources and their order: docs/exalted-sanctum/umi-review.md. Coordinates are relative to the centre of the room, 15 x 19 tiles, where the controller stands. The controller spawns each phase's boss and lantern and removes them when the phase ends, so 2 minions are alive at once. The fight clears at 288 s of the survive clock, double speed while the lantern is lit.",
         "archetype": "umi-controller",
         "firstSpawnSeconds": 0,
         "everySeconds": null,
         "maxConcurrent": 1,
         "placement": {
           "rule": "arena-offset",
-          "offsetTiles": { "x": -0.5, "y": -1 }
+          "offsetTiles": { "x": 0, "y": 0 }
         }
       },
       "session": {
@@ -325,17 +325,21 @@
       "arenaId": "moonlight-courtyard",
       "playerSpawnTiles": { "x": 0, "y": 4 },
       "maxConcurrentMinions": 4,
-      "surviveSeconds": 272.8,
+      "surviveSeconds": 425.6,
       "surviveZone": {
         "archetype": "miko-lantern",
         "radiusTiles": 1.75,
-        "chargeSeconds": 1,
-        "maxChargeSeconds": 1.5,
-        "clockMultiplier": 2,
+        "chargeSeconds": 0.016666666666666666,
+        "maxChargeSeconds": 0.016666666666666666,
+        "clockMultiplier": 1.6666666666666667,
+        "outer": {
+          "radiusTiles": 3.5,
+          "clockMultiplier": 1.1111111111111112
+        },
         "curesBleeding": true
       },
       "spawns": {
-        "comment": "Exalted Sanctum extract, Moonlight Village (docs/exalted-sanctum/moonlight-village.md): Miko at the fight centre, which is the arena centre, at t=0 and never repeated; she spawns her lantern. The player starts at the source's gather point, 4 tiles south. One phase so far, 60 s of the survive clock, so the fight clears at 60 s; each phase added later adds its own length to surviveSeconds. The zone is the source's close range, 1.75 tiles, where its bar fills 1.67 times as fast; the clock multiplier must be a whole number, so it is 2. There is no healing because Sick and Drought stop it in the source, and the lantern still cures Bleeding. Training only.",
+        "comment": "Exalted Sanctum extract, Moonlight Village (docs/exalted-sanctum/moonlight-village.md): Miko at the fight centre, which is the arena centre, at t=0 and never repeated; she spawns her lantern. The player starts at the source's gather point, 4 tiles south. One phase so far, 60 s of the survive clock, so the fight clears at 60 s; each phase added later adds its own length to surviveSeconds. The zone is the source's: 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5, at once (one step of charge), and the lantern cures Bleeding out to 3.5 tiles. There is no healing because Sick and Drought stop it in the source. Training only.",
         "archetype": "miko-dancer",
         "firstSpawnSeconds": 0,
         "everySeconds": null,
