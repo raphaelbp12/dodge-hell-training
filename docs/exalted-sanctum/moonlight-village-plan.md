@@ -269,4 +269,8 @@ The orchestrator fills this in during the run.
 | D, step 1 | done | fb65d8f, 3b847a2 | Part one joined: C4, then C1 |
 | D, step 4, first pull request | done | 2201773, ee62089, 828004a | Changelog, itch.io description and `docs/mechanics.md` for Miko and Umi. Nothing a player reads announces Genji or Kaguya |
 | D, step 3, screenshots | done | - | Taken into `app/moonlight-shots.local/`, on the graphics card and in software; the spin change has two more pictures in `spin/` |
+| Decision taken in the run | decided | c0bb286 | What a leaving minion spawned rests and leaves only with a phase that has a rest; without one it lives on (Orrery's stars) |
+| Decision taken in the run | decided | c0bb286 | The primary's rest clears the pending hits: a staged shot in its first stage whose next stage does damage is removed, unless its stage ends on that step (the script runs pending actions before EndPhase) |
+| Decision taken in the run | decided | c0bb286 | `chasesCirclingPoint` on `orbit`: off the circle the dancer walks toward the point that keeps turning, as the script's `Follow` does |
+| Critic, fourth round | approved | c0bb286 | The critic approved this branch at c0bb286; the gates are next |
 | Step now | done | - | The critic approved at 529d4d8 and the spin change (16f281a, 2a2fc7e) is checked (`vitest` on `src/game`, `src/research`, `src/ui`, `tsc -b`, `oxlint`); the gates of the first pull request (`npm run verify`) ran there; this branch's run is the full `vitest` run, `tsc -b` and `oxlint` of the last commit |

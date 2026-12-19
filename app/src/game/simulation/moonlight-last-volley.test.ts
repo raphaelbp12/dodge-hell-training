@@ -29,7 +29,7 @@ function lastVolleys(encounter: string, bossId: string): number[] {
   return counts;
 }
 test.concurrent("Sage Genji: the volleys due on the step a phase ends still leave", { timeout: SLOW }, () => {
-  // Typed from the script (the volleys it still fires on the step a phase ends: RunLater, RunPhase, then EndPhase), damaging shots only: phase 1 one ring of 20 (rain 29 at 60.0 s); phases 5, 6 and 7 rigs of 32, 4 and 9.
+  // Typed from the script (the volleys it still fires on the step a phase ends: RunLater, RunPhase, then EndPhase), damaging shots only: phase 1 his own wave of 20 `genji-g-6` shots, due at 60.0 s; phases 5, 6 and 7 rigs of 32, 4 and 9.
   expect(lastVolleys("sage-genji", "genji-sage")).toEqual([20, 0, 0, 0, 32, 4, 9]);
 });
 test.concurrent("Drummer Kaguya: the volleys due on the step a phase ends still leave", { timeout: SLOW }, () => {
