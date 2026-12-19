@@ -1,5 +1,5 @@
 {
-  "comment": "Umi Simulator boss (objUmi): unkillable, harmless, non-blocking. The controller spawns it once per phase, starting in that phase. Procession (room 2): bounces between the two walls of shots at 7.5 tiles/s on a closed 8.609 s path and fires a fast ring of 12 and a slow ring of 4 at the start and at every bounce; the fan game's doubled ring in the south-east corner is fired once. Finale (room 4): stands at the fight centre, fires a five-armed ring every 0.605 s turning 18.15 deg counter-clockwise, then from 12.6 s a six-armed ring turning 18.23 deg clockwise (cadence and turn from Umi Practice, because the wiki's shots are slower and live longer than Umi Simulator's); it also fires the stars of the two orbiting flames, one a second each from the flame's place, within 30 deg of the centre, at the wiki's three speeds in turn. Remembrance (from the second fan game, Umi Practice, its 0.402 s beat rounded to 0.4 s): stands at the fight centre, fires a three-armed ring of stars every 0.4 s turning 18 deg counter-clockwise, and the waves of the green flame that circles it clockwise at 71.5 deg/s and radius 2: every 0.4 s one that leaves at once and one that waits 2.5 s, and halfway between them one that waits 1.25 s. Rage (room 1): drifts 1.5 tiles/s in a random direction for 3 s, rests 2 s, orbits the spawn centre counter-clockwise at 27 deg/s and radius 4.5 for 4 s, then repeats orbit and rest. Fires the opening and periodic foxfire rings, the six-ring mine field every 6 s from 3 s, and the two-ring four-way volleys every 0.7 s from 3 s.",
+  "comment": "Unkillable, harmless and non-blocking; the controller spawns her once per phase. Every value and its source: docs/exalted-sanctum/umi-review.md. Procession: bounces between the walls at 7.5 tiles/s on a closed 8.609 s path and fires a fast ring of 12 and a slow ring of 4 at every bounce. Remembrance: stands at the centre, fires a turning three-armed ring of stars and the waves of the green flame that circles her. Rage: waits, goes 5 tiles out, then rests and circles by turns; fires foxfire rings at the player, the six-ring mine field and the four-way volleys. Finale: stands at the centre, fires a five-armed ring, then from 12.6 s a six-armed ring turning the other way, and a star from a random point 12 tiles out every 1.16 s.",
   "spawnTiles": {
     "x": 0,
     "y": 0
@@ -439,11 +439,11 @@
           "marks": {
             "bursts": [
               [
-                3.1
+                0.1
               ]
             ],
             "periodSeconds": 0.605,
-            "stopAfterSeconds": 15.1
+            "stopAfterSeconds": 12.1
           }
         },
         {
@@ -466,267 +466,510 @@
           }
         },
         {
-          "id": "stars-12-fast",
+          "id": "stars-fast",
           "projectile": "umi-star-fast",
           "tuningSource": "fan-game-extracted",
           "pattern": {
-            "kind": "scatter",
+            "kind": "spread",
             "shots": 1,
-            "coneDegrees": 60,
-            "aim": "owner",
+            "arcDegrees": 0,
+            "aim": "arena-center",
             "emitterRadiusTiles": 0
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
+            "cooldownAfterLastShotSeconds": 3.48,
             "initialDelaySeconds": 0
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": -0.5,
-                "y": 11
+                "x": 12,
+                "y": 0
               },
               {
-                "x": -11.9127,
-                "y": 2.7082
+                "x": 11.8177,
+                "y": 2.0838
               },
               {
-                "x": -7.5534,
-                "y": -10.7082
+                "x": 11.2763,
+                "y": 4.1042
               },
               {
-                "x": 6.5534,
-                "y": -10.7082
+                "x": 10.3923,
+                "y": 6
               },
               {
-                "x": 10.9127,
-                "y": 2.7082
+                "x": 9.1925,
+                "y": 7.7135
+              },
+              {
+                "x": 7.7135,
+                "y": 9.1925
+              },
+              {
+                "x": 6,
+                "y": 10.3923
+              },
+              {
+                "x": 4.1042,
+                "y": 11.2763
+              },
+              {
+                "x": 2.0838,
+                "y": 11.8177
+              },
+              {
+                "x": 0,
+                "y": 12
+              },
+              {
+                "x": -2.0838,
+                "y": 11.8177
+              },
+              {
+                "x": -4.1042,
+                "y": 11.2763
+              },
+              {
+                "x": -6,
+                "y": 10.3923
+              },
+              {
+                "x": -7.7135,
+                "y": 9.1925
+              },
+              {
+                "x": -9.1925,
+                "y": 7.7135
+              },
+              {
+                "x": -10.3923,
+                "y": 6
+              },
+              {
+                "x": -11.2763,
+                "y": 4.1042
+              },
+              {
+                "x": -11.8177,
+                "y": 2.0838
+              },
+              {
+                "x": -12,
+                "y": 0
+              },
+              {
+                "x": -11.8177,
+                "y": -2.0838
+              },
+              {
+                "x": -11.2763,
+                "y": -4.1042
+              },
+              {
+                "x": -10.3923,
+                "y": -6
+              },
+              {
+                "x": -9.1925,
+                "y": -7.7135
+              },
+              {
+                "x": -7.7135,
+                "y": -9.1925
+              },
+              {
+                "x": -6,
+                "y": -10.3923
+              },
+              {
+                "x": -4.1042,
+                "y": -11.2763
+              },
+              {
+                "x": -2.0838,
+                "y": -11.8177
+              },
+              {
+                "x": 0,
+                "y": -12
+              },
+              {
+                "x": 2.0838,
+                "y": -11.8177
+              },
+              {
+                "x": 4.1042,
+                "y": -11.2763
+              },
+              {
+                "x": 6,
+                "y": -10.3923
+              },
+              {
+                "x": 7.7135,
+                "y": -9.1925
+              },
+              {
+                "x": 9.1925,
+                "y": -7.7135
+              },
+              {
+                "x": 10.3923,
+                "y": -6
+              },
+              {
+                "x": 11.2763,
+                "y": -4.1042
+              },
+              {
+                "x": 11.8177,
+                "y": -2.0838
               }
             ],
             "jitterTiles": 0,
-            "jitterSteps": 1
+            "jitterSteps": 1,
+            "selection": "random"
           }
         },
         {
-          "id": "stars-12-middle",
+          "id": "stars-middle",
           "projectile": "umi-star-middle",
           "tuningSource": "fan-game-extracted",
           "pattern": {
-            "kind": "scatter",
+            "kind": "spread",
             "shots": 1,
-            "coneDegrees": 60,
-            "aim": "owner",
+            "arcDegrees": 0,
+            "aim": "arena-center",
             "emitterRadiusTiles": 0
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
-            "initialDelaySeconds": 1
+            "cooldownAfterLastShotSeconds": 3.48,
+            "initialDelaySeconds": 1.16
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": -5.3808,
-                "y": 9.9625
+                "x": 12,
+                "y": 0
               },
               {
-                "x": -12.4343,
-                "y": -2.2543
+                "x": 11.8177,
+                "y": 2.0838
               },
               {
-                "x": -2.9949,
-                "y": -12.7378
+                "x": 11.2763,
+                "y": 4.1042
               },
               {
-                "x": 9.8923,
-                "y": -7
+                "x": 10.3923,
+                "y": 6
               },
               {
-                "x": 8.4177,
-                "y": 7.0296
+                "x": 9.1925,
+                "y": 7.7135
+              },
+              {
+                "x": 7.7135,
+                "y": 9.1925
+              },
+              {
+                "x": 6,
+                "y": 10.3923
+              },
+              {
+                "x": 4.1042,
+                "y": 11.2763
+              },
+              {
+                "x": 2.0838,
+                "y": 11.8177
+              },
+              {
+                "x": 0,
+                "y": 12
+              },
+              {
+                "x": -2.0838,
+                "y": 11.8177
+              },
+              {
+                "x": -4.1042,
+                "y": 11.2763
+              },
+              {
+                "x": -6,
+                "y": 10.3923
+              },
+              {
+                "x": -7.7135,
+                "y": 9.1925
+              },
+              {
+                "x": -9.1925,
+                "y": 7.7135
+              },
+              {
+                "x": -10.3923,
+                "y": 6
+              },
+              {
+                "x": -11.2763,
+                "y": 4.1042
+              },
+              {
+                "x": -11.8177,
+                "y": 2.0838
+              },
+              {
+                "x": -12,
+                "y": 0
+              },
+              {
+                "x": -11.8177,
+                "y": -2.0838
+              },
+              {
+                "x": -11.2763,
+                "y": -4.1042
+              },
+              {
+                "x": -10.3923,
+                "y": -6
+              },
+              {
+                "x": -9.1925,
+                "y": -7.7135
+              },
+              {
+                "x": -7.7135,
+                "y": -9.1925
+              },
+              {
+                "x": -6,
+                "y": -10.3923
+              },
+              {
+                "x": -4.1042,
+                "y": -11.2763
+              },
+              {
+                "x": -2.0838,
+                "y": -11.8177
+              },
+              {
+                "x": 0,
+                "y": -12
+              },
+              {
+                "x": 2.0838,
+                "y": -11.8177
+              },
+              {
+                "x": 4.1042,
+                "y": -11.2763
+              },
+              {
+                "x": 6,
+                "y": -10.3923
+              },
+              {
+                "x": 7.7135,
+                "y": -9.1925
+              },
+              {
+                "x": 9.1925,
+                "y": -7.7135
+              },
+              {
+                "x": 10.3923,
+                "y": -6
+              },
+              {
+                "x": 11.2763,
+                "y": -4.1042
+              },
+              {
+                "x": 11.8177,
+                "y": -2.0838
               }
             ],
             "jitterTiles": 0,
-            "jitterSteps": 1
+            "jitterSteps": 1,
+            "selection": "random"
           }
         },
         {
-          "id": "stars-12-slow",
+          "id": "stars-slow",
           "projectile": "umi-star-slow",
           "tuningSource": "fan-game-extracted",
           "pattern": {
-            "kind": "scatter",
+            "kind": "spread",
             "shots": 1,
-            "coneDegrees": 60,
-            "aim": "owner",
+            "arcDegrees": 0,
+            "aim": "arena-center",
             "emitterRadiusTiles": 0
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
-            "initialDelaySeconds": 2
+            "cooldownAfterLastShotSeconds": 3.48,
+            "initialDelaySeconds": 2.32
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": -9.4177,
-                "y": 7.0296
+                "x": 12,
+                "y": 0
               },
               {
-                "x": -10.8923,
-                "y": -7
+                "x": 11.8177,
+                "y": 2.0838
               },
               {
-                "x": 1.9949,
-                "y": -12.7378
+                "x": 11.2763,
+                "y": 4.1042
               },
               {
-                "x": 11.4343,
-                "y": -2.2543
+                "x": 10.3923,
+                "y": 6
               },
               {
-                "x": 4.3808,
-                "y": 9.9625
+                "x": 9.1925,
+                "y": 7.7135
+              },
+              {
+                "x": 7.7135,
+                "y": 9.1925
+              },
+              {
+                "x": 6,
+                "y": 10.3923
+              },
+              {
+                "x": 4.1042,
+                "y": 11.2763
+              },
+              {
+                "x": 2.0838,
+                "y": 11.8177
+              },
+              {
+                "x": 0,
+                "y": 12
+              },
+              {
+                "x": -2.0838,
+                "y": 11.8177
+              },
+              {
+                "x": -4.1042,
+                "y": 11.2763
+              },
+              {
+                "x": -6,
+                "y": 10.3923
+              },
+              {
+                "x": -7.7135,
+                "y": 9.1925
+              },
+              {
+                "x": -9.1925,
+                "y": 7.7135
+              },
+              {
+                "x": -10.3923,
+                "y": 6
+              },
+              {
+                "x": -11.2763,
+                "y": 4.1042
+              },
+              {
+                "x": -11.8177,
+                "y": 2.0838
+              },
+              {
+                "x": -12,
+                "y": 0
+              },
+              {
+                "x": -11.8177,
+                "y": -2.0838
+              },
+              {
+                "x": -11.2763,
+                "y": -4.1042
+              },
+              {
+                "x": -10.3923,
+                "y": -6
+              },
+              {
+                "x": -9.1925,
+                "y": -7.7135
+              },
+              {
+                "x": -7.7135,
+                "y": -9.1925
+              },
+              {
+                "x": -6,
+                "y": -10.3923
+              },
+              {
+                "x": -4.1042,
+                "y": -11.2763
+              },
+              {
+                "x": -2.0838,
+                "y": -11.8177
+              },
+              {
+                "x": 0,
+                "y": -12
+              },
+              {
+                "x": 2.0838,
+                "y": -11.8177
+              },
+              {
+                "x": 4.1042,
+                "y": -11.2763
+              },
+              {
+                "x": 6,
+                "y": -10.3923
+              },
+              {
+                "x": 7.7135,
+                "y": -9.1925
+              },
+              {
+                "x": 9.1925,
+                "y": -7.7135
+              },
+              {
+                "x": 10.3923,
+                "y": -6
+              },
+              {
+                "x": 11.2763,
+                "y": -4.1042
+              },
+              {
+                "x": 11.8177,
+                "y": -2.0838
               }
             ],
             "jitterTiles": 0,
-            "jitterSteps": 1
-          }
-        },
-        {
-          "id": "stars-10-fast",
-          "projectile": "umi-star-fast",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "scatter",
-            "shots": 1,
-            "coneDegrees": 60,
-            "aim": "owner",
-            "emitterRadiusTiles": 0
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
-            "initialDelaySeconds": 0
-          },
-          "volleyOrigins": {
-            "positionsTiles": [
-              {
-                "x": -0.5,
-                "y": -11
-              },
-              {
-                "x": 9.0106,
-                "y": -4.0902
-              },
-              {
-                "x": 5.3779,
-                "y": 7.0902
-              },
-              {
-                "x": -6.3779,
-                "y": 7.0902
-              },
-              {
-                "x": -10.0106,
-                "y": -4.0902
-              }
-            ],
-            "jitterTiles": 0,
-            "jitterSteps": 1
-          }
-        },
-        {
-          "id": "stars-10-middle",
-          "projectile": "umi-star-middle",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "scatter",
-            "shots": 1,
-            "coneDegrees": 60,
-            "aim": "owner",
-            "emitterRadiusTiles": 0
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
-            "initialDelaySeconds": 1
-          },
-          "volleyOrigins": {
-            "positionsTiles": [
-              {
-                "x": 3.5674,
-                "y": -10.1355
-              },
-              {
-                "x": 9.4452,
-                "y": 0.0453
-              },
-              {
-                "x": 1.5791,
-                "y": 8.7815
-              },
-              {
-                "x": -9.1603,
-                "y": 4
-              },
-              {
-                "x": -7.9314,
-                "y": -7.6913
-              }
-            ],
-            "jitterTiles": 0,
-            "jitterSteps": 1
-          }
-        },
-        {
-          "id": "stars-10-slow",
-          "projectile": "umi-star-slow",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "scatter",
-            "shots": 1,
-            "coneDegrees": 60,
-            "aim": "owner",
-            "emitterRadiusTiles": 0
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 3,
-            "initialDelaySeconds": 2
-          },
-          "volleyOrigins": {
-            "positionsTiles": [
-              {
-                "x": 6.9314,
-                "y": -7.6913
-              },
-              {
-                "x": 8.1603,
-                "y": 4
-              },
-              {
-                "x": -2.5791,
-                "y": 8.7815
-              },
-              {
-                "x": -10.4452,
-                "y": 0.0453
-              },
-              {
-                "x": -4.5674,
-                "y": -10.1355
-              }
-            ],
-            "jitterTiles": 0,
-            "jitterSteps": 1
+            "jitterSteps": 1,
+            "selection": "random"
           }
         }
       ],

@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { AUTHORED_APPEARANCES, AUTHORED_PROJECTILES, validateProjectiles } from "./data";
 import { encounterConfigOf, projectileOf } from "./encounter";
 import projectilesData from "../data/projectiles.json";
+import umiBoss from "../data/enemies/umi-boss.json";
 import umiController from "../data/enemies/umi-controller.json";
 import { encounterConfigOf as configOf } from "./encounter/authored";
 
@@ -318,9 +319,10 @@ test("only the harmless marker flame stays upright whatever its heading", () => 
     expect(AUTHORED_APPEARANCES.appearances[id]!.rotatesWithHeading).toBe(id === "umi-marker" ? false : undefined);
 });
 
-test("only the corner lanes of the Finale are still labelled as ours", () => {
-  const ours = umiController.phases.flatMap((phase) => phase.attacks.filter((attack) => attack.tuningSource === "trainer-authored").map((attack) => attack.id));
-  expect(ours).toEqual(["fence-south-corners", "fence-north-corners"]);
+test("no attack of the fight is our own invention", () => {
+  for (const archetype of [umiController, umiBoss])
+    for (const attack of archetype.phases.flatMap((phase) => phase.attacks as { id: string; tuningSource: string }[]))
+      expect(["footage-measured", "fan-game-extracted"], attack.id).toContain(attack.tuningSource);
 });
 
 test("staged projectiles must point at an existing non-staged bullet", () => {

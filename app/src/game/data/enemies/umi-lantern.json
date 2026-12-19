@@ -1,5 +1,5 @@
 {
-  "comment": "Umi Simulator lantern (objLantern): unkillable and harmless. The controller spawns it once per phase, starting in that phase. Procession (room 2): travels at 1.875 tiles/s on the room's centre line between 8 tiles north and 8 tiles south, north first. Rage (room 1): stationary at the fight centre because that room's instance creation code sets speed = 0. Remembrance (from the second fan game, Umi Practice): circles the fight centre clockwise at 20 deg/s and radius 5, along 36 corners; it starts at once, 60 deg before its place when the phase starts firing. Finale (room 4): waits out the phase's 3 s pause (trainer-authored) at the fight centre, drifts 1.5 tiles/s in a random direction for 3 s, then circles the fight centre counter-clockwise at 24 deg/s and radius 4.5. The survive zone it carries has radius 3 tiles; charge cap 4.5 s, lit above 3 s doubling the survive clock. It is a hidden zone anchor, not drawn as a second boss.",
+  "comment": "Unkillable and harmless, hidden: the anchor of the survive zone, which the zone's own ring shows. The controller spawns it once per phase. Every value and its source: docs/exalted-sanctum/umi-review.md. Procession: up and down the middle, 8 tiles each way, at 2.48 tiles/s. Remembrance: circles the centre clockwise at 20 deg/s, 5 tiles out. Rage: stays at the centre. Finale: goes 5 tiles out in a random direction, then circles counter-clockwise at 17.2 deg/s.",
   "drawAs": "hidden",
   "spawnTiles": {
     "x": 0,
@@ -218,14 +218,14 @@
       "telegraphColor": "amber",
       "movement": {
         "kind": "drift-rest-orbit-cycle",
-        "holdSeconds": 3,
-        "driftSpeedTilesPerSecond": 1.5,
-        "driftSeconds": 3,
+        "holdSeconds": 0.5,
+        "driftSpeedTilesPerSecond": 2.5,
+        "driftSeconds": 2,
         "restSeconds": 0,
         "orbitSeconds": 15,
-        "orbitDegreesPerSecond": 24,
+        "orbitDegreesPerSecond": 17.2,
         "direction": "ccw",
-        "orbitRadiusTiles": 4.5
+        "orbitRadiusTiles": 5
       },
       "progression": null,
       "attacks": []

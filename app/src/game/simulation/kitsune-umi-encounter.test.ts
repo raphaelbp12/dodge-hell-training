@@ -3,6 +3,7 @@ import { archetypeOf, encounterConfigOf, type BulletSpec } from "../config/encou
 import { enterPhase } from "./phases";
 import { advanceShard, createShard, shardOverlapsPlayer } from "./projectiles";
 import { advanceSimulation, createSimulation } from "./simulation";
+import { volleyWarningsOf } from "./volley-warnings";
 
 // Every expected value is typed from a source named in docs/exalted-sanctum/umi-review.md.
 const config = encounterConfigOf("kitsune-umi");
@@ -386,4 +387,123 @@ test("re-entering Rage does not make the boss jump to another path", () => {
   enterPhase(state, boss, archetypeOf(config, "umi-boss"), 2);
   run(state, step);
   expect(Math.hypot(boss.positionTiles.x - before.x, boss.positionTiles.y - before.y)).toBeLessThan(0.06);
+});
+
+const places = (shots: State["shards"]) => shots.map(({ spawnPositionTiles: { x, y } }) => `${x},${y}`).sort();
+
+test("eight rows of wall flames cross the Finale at 7 to 10 tiles north and south, neighbours in opposite directions, all phase long", () => {
+  const rows = volleysOf(3, 5, 30)("umi-row");
+  expectBeat(rows, 0, 0.408, 73);
+  for (const { shots } of rows) {
+    expect(shots.filter((shard) => Math.abs(turnBetween(0, bearingOf(shard))) < 1e-6).map((shard) => shard.spawnPositionTiles.y).sort((a, b) => a - b)).toEqual([-10, -8, 7, 9]);
+    expect(shots.filter((shard) => Math.abs(turnBetween(180, bearingOf(shard))) < 1e-6).map((shard) => shard.spawnPositionTiles.y).sort((a, b) => a - b)).toEqual([-9, -7, 8, 10]);
+  }
+  const row = config.projectiles["umi-row"] as BulletSpec;
+  expect([row.speedTilesPerSecond, row.damageHp]).toEqual([3.5, 80]);
+});
+
+test("the Finale's fence crosses at 38 degrees: six lanes a side, each 0.6 s, neighbours half a beat apart, from 2 s", () => {
+  const fence = volleysOf(3, 5, 8)("umi-fence");
+  expectBeat(fence, 2, 0.3, 20);
+  const crossings = (volley: number) =>
+    fence[volley]!.shots
+      .filter((shard) => Math.abs(turnBetween(-38, bearingOf(shard))) < 1e-6)
+      .map(({ spawnPositionTiles: { x, y } }) => Math.round((y + x * Math.tan((38 * Math.PI) / 180)) * 10) / 10)
+      .sort((a, b) => a - b);
+  // Where the lanes cross the middle line, as measured in two recordings: 6.9, 8.0, 9.2, 10.4, 11.5 and 12.7.
+  expect(crossings(0)).toEqual([6.8, 9.2, 11.5]);
+  expect(crossings(1)).toEqual([8, 10.3, 12.7]);
+  for (const { shots } of fence) {
+    expect(shots).toHaveLength(12);
+    // Mirrored left to right and top to bottom.
+    for (const mirror of [(p: Point) => ({ x: -p.x, y: p.y }), (p: Point) => ({ x: p.x, y: -p.y })])
+      expect(shots.map(({ spawnPositionTiles }) => mirror(spawnPositionTiles)).map(({ x, y }) => `${x + 0},${y + 0}`).sort()).toEqual(
+        shots.map(({ spawnPositionTiles: { x, y } }) => `${x + 0},${y + 0}`).sort(),
+      );
+  }
+});
+
+test("the Finale boss turns a five-armed ring one way for 12 s, then a six-armed ring the other way", () => {
+  const of = volleysOf(3, 37, 22);
+  const five = of("umi-spiral-five");
+  const six = of("umi-spiral-six");
+  expect(five).toHaveLength(20);
+  expectBeat(five, 0.1, 0.605, 20);
+  expectBeat(six, 12.6, 0.605, 15);
+  expect(five.every(({ shots }) => shots.length === 5)).toBe(true);
+  expect(six.every(({ shots }) => shots.length === 6)).toBe(true);
+  expect(turnBetween(bearingOf(five[0]!.shots[0]!), bearingOf(five[1]!.shots[0]!))).toBeCloseTo(-18.15, 6);
+  expect(turnBetween(bearingOf(six[0]!.shots[0]!), bearingOf(six[1]!.shots[0]!))).toBeCloseTo(18.23, 6);
+});
+
+test("the Finale's stars come one every 1.16 s from random points 12 tiles out, straight at the centre, at three speeds in turn", () => {
+  const of = volleysOf(3, 41, 35);
+  (["umi-star-fast", "umi-star-middle", "umi-star-slow"] as const).forEach((id, index) => {
+    const stars = of(id);
+    expectBeat(stars, 1.16 * index, 3.48, 9);
+    for (const { shots } of stars) {
+      expect(shots).toHaveLength(1);
+      expect(Math.hypot(shots[0]!.spawnPositionTiles.x, shots[0]!.spawnPositionTiles.y)).toBeCloseTo(12, 3);
+      expect(Math.abs(Math.abs(turnBetween(degreesOf(shots[0]!.spawnPositionTiles), bearingOf(shots[0]!))) - 180)).toBeLessThan(0.01);
+    }
+    expect(new Set(stars.map(({ shots }) => places(shots)[0])).size).toBeGreaterThan(4);
+  });
+});
+
+test("Finale explosions alternate sides 7 tiles out every 3.6 s from 11.9 s, warned 1.2 s before, with coloured shots from the seventh", () => {
+  const warningsAt = (seconds: number) => volleyWarningsOf(drilled(3, 43, seconds)).map(({ positionTiles }) => `${positionTiles.x},${positionTiles.y}`).sort();
+  expect(warningsAt(10.6)).toEqual([]);
+  expect(warningsAt(10.8)).toEqual(["-7,0", "7,0"]);
+  expect(warningsAt(14.4)).toEqual(["0,-7", "0,7"]);
+  const of = volleysOf(3, 43, 40);
+  for (const [id, first, count] of [["umi-explosion-slow", 11.9, 8], ["umi-explosion-fast", 11.9, 8], ["umi-explosion-rainbow", 33.5, 2]] as const) {
+    const volleys = of(id);
+    expect(volleys).toHaveLength(count);
+    expectBeat(volleys, first, 3.6, count);
+    volleys.forEach(({ shots }, index) => {
+      expect(shots).toHaveLength(16);
+      expect([...new Set(places(shots))]).toEqual(index % 2 === 0 ? ["-7,0", "7,0"] : ["0,-7", "0,7"]);
+    });
+  }
+});
+
+test("a player who stays on the lantern still sees the last stage of the Finale", () => {
+  // Lit after 3 s, the phase lasts (72 + 3) / 2 = 37.5 s; the coloured shots start at 33.5 s.
+  expect((archetypeOf(config, "umi-controller").phases[3]!.exitAfterClockSeconds! + 3) / 2).toBeGreaterThan(33.5);
+});
+
+test("the Finale lantern leaves after 0.5 s and circles at 5 tiles, 17.2 deg/s counter-clockwise", () => {
+  const state = drilled(3, 31, 0.5);
+  const at = () => enemy(state, "umi-lantern").positionTiles;
+  expect(Math.hypot(at().x, at().y)).toBeLessThan(0.05);
+  run(state, 2.1);
+  expect(Math.hypot(at().x, at().y)).toBeCloseTo(5, 6);
+  const start = degreesOf(at());
+  run(state, 2);
+  expect(Math.hypot(at().x, at().y)).toBeCloseTo(5, 6);
+  expect(turnBetween(start, degreesOf(at()))).toBeCloseTo(-34.4, 1);
+});
+
+// A corner or an edge of the room must not be safe for long in any phase.
+test.each([0, 1, 2, 3])("phase %i hits a player who stands still at any of the eight wall points at least every 12 s", (phaseIndex) => {
+  for (const x of [-7.2, 0, 7.2])
+    for (const y of [-9.2, 0, 9.2]) {
+      if (x === 0 && y === 0) continue;
+      const state = drilled(phaseIndex, 5, 12);
+      state.debugSettings = { ...state.debugSettings, godMode: false };
+      const hitTimes = [state.elapsedSeconds];
+      const hits = new Set(state.shards.filter((shard) => shard.hasHitPlayer).map((shard) => shard.id));
+      for (let index = 0; index < 40 * 60; index++) {
+        state.player.healthHp = 700;
+        state.player.positionTiles = { x, y };
+        advanceSimulation(state, step, idle);
+        for (const shard of state.shards)
+          if (shard.hasHitPlayer && !hits.has(shard.id)) {
+            hits.add(shard.id);
+            hitTimes.push(state.elapsedSeconds);
+          }
+      }
+      hitTimes.push(state.elapsedSeconds);
+      expect(Math.max(...hitTimes.slice(1).map((time, index) => time - hitTimes[index]!)), `at ${x}, ${y}`).toBeLessThan(12);
+    }
 });
