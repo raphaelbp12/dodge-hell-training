@@ -129,6 +129,9 @@ test("an outer ring is one more thin circle, weaker than the inner edge; without
   expect(strokes[1]!.args.slice(0, 2)).toEqual([enemy.positionTiles.x * pixelsPerTile, enemy.positionTiles.y * pixelsPerTile]);
   const lines = calls.filter((c) => c.method === "lineStyle");
   expect(lines[1]!.args[2]).toBeLessThan(lines[0]!.args[2]!);
+  // Visible on the dark floor even before the zone charges: at least 0.2 opaque and thicker than the inner edge.
+  expect(lines[1]!.args[2]).toBeGreaterThanOrEqual(0.2);
+  expect(lines[1]!.args[0]).toBeGreaterThan(lines[0]!.args[0]!);
   expect(draw(ZONE, 0).calls.filter((c) => c.method === "strokeCircle")).toHaveLength(1);
 });
 

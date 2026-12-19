@@ -12,13 +12,15 @@ export const GLOW_RADII_TILES = [1, 0.82, 0.64, 0.46, 0.28];
 const ICON_HALF_TILES = ICON_SIZE_TILES / 2;
 const PLUS_WIDTH_TILES = 0.12;
 /** The outer ring's edge opacity as a fraction of the inner edge's. */
-const OUTER_EDGE_FRACTION = 0.5;
+const OUTER_EDGE_FRACTION = 0.7;
+/** The outer ring is drawn this many times as thick as the inner edge, so it reads on the dark floor. */
+const OUTER_EDGE_WIDTH_FACTOR = 2;
 const MAX_FRAME_SECONDS = 0.25;
 
 /** The disk's and the edge's opacity: faint idle, growing with the charge, strongest lit. The lit fill stays under 0.25 so bullets read. */
 export function zoneLook(chargeFraction: number, lit: boolean): { fillAlpha: number; edgeAlpha: number } {
   if (lit) return { fillAlpha: 0.22, edgeAlpha: 0.8 };
-  return { fillAlpha: 0.04 + 0.1 * chargeFraction, edgeAlpha: 0.15 + 0.35 * chargeFraction };
+  return { fillAlpha: 0.04 + 0.1 * chargeFraction, edgeAlpha: 0.3 + 0.2 * chargeFraction };
 }
 
 /** The player's soft glow: none unless the zone is lit; steady under reduced motion, a slow pulse otherwise. */
@@ -82,9 +84,9 @@ export function drawSurviveZone(
     graphics.fillStyle(green, fillAlpha).fillCircle(x * pixelsPerTile, y * pixelsPerTile, zone.radiusTiles * pixelsPerTile);
     graphics.lineStyle(LINE_WIDTH_CSS_PIXELS / zoom, green, edgeAlpha);
     graphics.strokeCircle(x * pixelsPerTile, y * pixelsPerTile, zone.radiusTiles * pixelsPerTile);
-    // Gap E17: the outer ring is a thin circle only, weaker than the inner disk's edge.
+    // Gap E17: the outer ring is a thicker circle only, weaker than the inner disk's edge.
     if (zone.outer === undefined) continue;
-    graphics.lineStyle(LINE_WIDTH_CSS_PIXELS / zoom, green, edgeAlpha * OUTER_EDGE_FRACTION);
+    graphics.lineStyle((LINE_WIDTH_CSS_PIXELS * OUTER_EDGE_WIDTH_FACTOR) / zoom, green, edgeAlpha * OUTER_EDGE_FRACTION);
     graphics.strokeCircle(x * pixelsPerTile, y * pixelsPerTile, zone.outer.radiusTiles * pixelsPerTile);
   }
   const frameSeconds = Number.isNaN(field.lastElapsedSeconds) ? 0 : elapsedSeconds - field.lastElapsedSeconds;
