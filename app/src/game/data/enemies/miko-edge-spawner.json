@@ -1,0 +1,65 @@
+{
+  "comment": "Hidden carrier of the edge shooters of Dancer Miko's Vestiges of Bygone Seasons: it is spawned by the phase and spawns the two walkers once each, inside the walls (every enemy is held inside them, so they cannot stand at the edge row y = -10). Values from the Exalted Sanctum extract, docs/exalted-sanctum/sheets/miko.md section 3.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "rectangle",
+    "widthTiles": 0.1,
+    "heightTiles": 0.1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "spawnWaves": [
+    {
+      "archetype": "miko-walker-1",
+      "firstSpawnSeconds": 0.0166667,
+      "everySeconds": 600,
+      "patterns": [
+        [
+          {
+            "x": 2,
+            "y": -8.9
+          }
+        ]
+      ],
+      "maxConcurrent": 1
+    },
+    {
+      "archetype": "miko-walker-2",
+      "firstSpawnSeconds": 0.0166667,
+      "everySeconds": 600,
+      "patterns": [
+        [
+          {
+            "x": -2,
+            "y": -8.9
+          }
+        ]
+      ],
+      "maxConcurrent": 1
+    }
+  ],
+  "phases": [
+    {
+      "id": "edge",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": null,
+      "spawns": null,
+      "attacks": []
+    }
+  ]
+}

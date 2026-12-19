@@ -125,6 +125,23 @@
           "spawns": null
         }
       ]
+    },
+    {
+      "id": "phase-3-vestiges-of-bygone-seasons",
+      "enterAtHpFraction": 0.75,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "move-to-point",
+        "target": "arena-center",
+        "speedTilesPerSecond": 3
+      },
+      "progression": null,
+      "subPhases": null,
+      "spawns": null,
+      "attacks": []
     }
   ]
 }

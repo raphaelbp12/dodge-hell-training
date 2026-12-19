@@ -16,6 +16,8 @@ export type Shot = { projectile: string; time: number; position: Vector2; bearin
 export type Sample = { time: number; position: Vector2 };
 export type Recording = {
   shots: Shot[];
+  /** Shots that changed into another projectile (a staged shot), as they are after the change. */
+  changes: Shot[];
   tracks: Map<string, Sample[]>;
   end: string;
   seconds: number;
@@ -31,13 +33,16 @@ export const polar = (radius: number, degrees: number): Vector2 => ({
   y: radius * Math.sin((degrees * Math.PI) / 180),
 });
 
-/** Records `seconds` of one phase (0-based index) with an unhittable player standing at `player`. Tracks hold each archetype's positions by step. */
-export function record(options: { phase: number; seconds: number; player?: Vector2; input?: (state: State) => SimulationInput; seed?: number }): Recording {
+/** Records `seconds` of one phase (by id) with an unhittable player standing at `player`. Tracks hold each archetype's positions by step. */
+export function record(options: { phase: string; seconds: number; player?: Vector2; input?: (state: State) => SimulationInput; seed?: number }): Recording {
   const { phase, seconds, player = { x: -6.5, y: 8 }, input, seed = 20261219 } = options;
-  const state = createSimulation(MIKO, seed, { drill: { phaseIndices: [phase], loop: false } });
+  const index = MIKO.archetypes["miko-dancer"]!.phases.findIndex((entry) => entry.id === phase);
+  expect(index, `phase ${phase} exists`).toBeGreaterThanOrEqual(0);
+  const state = createSimulation(MIKO, seed, { drill: { phaseIndices: [index], loop: false } });
   state.player.positionTiles = { ...player };
-  const rec: Recording = { shots: [], tracks: new Map(), end: "", seconds: 0 };
+  const rec: Recording = { shots: [], changes: [], tracks: new Map(), end: "", seconds: 0 };
   const seen = new Set<number>();
+  const kind = new Map<number, string>();
   while (state.phase === "playing" && state.elapsedSeconds < seconds) {
     state.player.healthHp = 1e9;
     advanceSimulation(state, STEP, input ? input(state) : IDLE_INPUT);
@@ -47,6 +52,9 @@ export function record(options: { phase: number; seconds: number; player?: Vecto
       rec.tracks.set(enemy.archetypeId, list);
     }
     for (const shard of state.shards) {
+      if (kind.has(shard.id) && kind.get(shard.id) !== shard.projectileId)
+        rec.changes.push({ projectile: shard.projectileId, time: state.elapsedSeconds, position: { ...shard.positionTiles }, bearing: wrap((shard.spawnOrientationRadians * 180) / Math.PI) });
+      kind.set(shard.id, shard.projectileId);
       if (seen.has(shard.id)) continue;
       seen.add(shard.id);
       rec.shots.push({
@@ -87,3 +95,16 @@ export function expectVolleyAt(volley: Shot[], time: number, origin: Vector2, to
   expect(Math.abs(volley[0]!.time - time)).toBeLessThanOrEqual(TIME_SLACK);
   for (const shot of volley) expect(distance(shot.position, origin)).toBeLessThanOrEqual(tolerance + 12 * TIME_SLACK);
 }
+
+/** The shots of one projectile that appeared within `slack` of `time`. */
+export function shotsAt(rec: Recording, projectile: string, time: number, slack = TIME_SLACK): Shot[] {
+  return rec.shots.filter((shot) => shot.projectile === projectile && Math.abs(shot.time - time) <= slack);
+}
+
+/** Every expected bearing has a shot within `slack` degrees in this list (other shots may be there too). */
+export function expectHasBearings(shots: Shot[], expected: readonly number[], slack = 0.05): void {
+  for (const bearing of expected) expect(shots.filter((shot) => apart(shot.bearing, bearing) <= slack).length, `bearing ${bearing}`).toBeGreaterThanOrEqual(1);
+}
+
+/** The phase of the boss with this id. */
+export const phaseOf = (id: string) => MIKO.archetypes["miko-dancer"]!.phases.find((entry) => entry.id === id)!;

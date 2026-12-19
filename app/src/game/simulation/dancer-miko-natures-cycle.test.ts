@@ -1,8 +1,8 @@
 import { expect, test } from "vitest";
 import { SLOW, TIME_SLACK, distance, expectBearings, placeAt, polar, record, volleysOf, wrap } from "./miko-test-support";
 
-// Nature's Cycle (damage phase, index 1) against docs/exalted-sanctum/sheets/miko.md, section 2. Numbers typed from the sheet.
-const rec = record({ phase: 1, seconds: 12 });
+// Nature's Cycle (damage phase) against docs/exalted-sanctum/sheets/miko.md, section 2. Numbers typed from the sheet.
+const rec = record({ phase: "phase-2-natures-cycle", seconds: 12 });
 
 test("she follows the source's circle of 6.1 tiles at 27.69 degrees/s from 1 s on", { timeout: SLOW }, () => {
   for (let time = 1; time <= 11.9; time += 0.1) expect(distance(placeAt(rec, "miko-dancer", time), polar(6.1, (360 / 13) * time))).toBeLessThan(0.1);

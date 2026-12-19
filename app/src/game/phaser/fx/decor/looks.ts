@@ -103,6 +103,9 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   // Dancer Miko (docs/exalted-sanctum/moonlight-village.md): her shots leave from near her feet. The lantern is a hidden zone anchor, like Umi's.
   "miko-dancer": boss("dancer-miko", 7.27),
   "miko-lantern": { kind: "none", accent: c.ink },
+  "miko-edge-spawner": { kind: "none", accent: c.ink },
+  "miko-walker-1": { kind: "none", accent: c.ink },
+  "miko-walker-2": { kind: "none", accent: c.ink },
 };
 
 /** A shadow only, so an archetype added later is still grounded. */
