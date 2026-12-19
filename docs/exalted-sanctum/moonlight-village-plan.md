@@ -80,6 +80,7 @@ The critic's approval does not replace the independent `/code-review high <numbe
 | MV-13 | In a study nothing is read as known. Every value of ours, every rule of these documents and every earlier explanation is challenged against the sources and recordings, and every difference is listed, however small | the owner's instruction during the run, 2026-12-19 |
 | MV-14 | The extract is the main source of truth and the wiki complements it. Where the extract gives a value, it wins. Only where both are silent does a recording of the real fight decide, then Umi Practice, then Umi Simulator, and the row says so | the owner's instruction during the run, 2026-12-19. The extract has Umi's shots but no script of her fight |
 | MV-15 | B also builds a rest between phases, `restSeconds`, as a general feature. It is never shown or counted as a phase | the owner's instruction during the run, 2026-12-19. An exception to MV-10 |
+| MV-16 | The extract's hitbox is used exactly: a shot is a point that hits within 0.5 tiles of the player on both axes. B adds an optional projectile field for it, `hitSquareHalfTiles`, and every harmful bullet of the four bosses uses it, Beauty is Solitary included | the owner's instruction during the run, 2026-12-19. An exception to MV-10; it replaces the 0.45-tile body |
 
 ## Sprite Sizes
 
@@ -96,7 +97,7 @@ Everything keeps the ratio the original has between the player, the bosses and t
 1. **Crop first.** Cut a sprite to its opaque cells before its width in tiles is calculated.
 2. **One drawing, many sizes.** The three dancers and their helpers use 141 combinations of drawing and size. Store one appearance for each combination that is really fired, with the same pixels and its own `pixelsPerTile`.
 3. **A redrawn boss keeps the original's height.** If our grid has another number of rows, use `cellsPerTile = our rows / (the original's opaque rows / 7.27)`.
-4. **The hit area follows its own rule.** A shot's body stays 0.45 tiles, whatever its drawing. A struck boss follows MV-11: her sprite is at least as large as her hit area and at most 35% larger, as `looks.test.ts` checks. If the two disagree, change the hit area, not the sprite.
+4. **The hit area follows its own rule.** A shot hits by MV-16, whatever its drawing. A struck boss follows MV-11: her sprite is at least as large as her hit area and at most 35% larger, as `looks.test.ts` checks; the extract's struck area is 2.0 x 2.0 tiles. If the two disagree, change the hit area, not the sprite.
 5. **Invisible shots stay invisible.** A drawing named `Invisible` or a `Size` of 0 is not given a sprite. The sheet says what the shot is for.
 6. **Prove it.** A test holds a table of each shot's sheet and `Size`, typed from the XML, and checks every `pixelsPerTile` within 1%. In step 4, one comparison image for each dancer shows the player, the boss and each of her shots at the game's scale. Measure them in pixels: each ratio to the player's width is within 5%, or one pixel, of the calculated one. If one is off, correct its number and never its pixels.
 7. **The ratio wins over taste.** A shot that looks too small or too large stays as calculated and is listed in the final report.
@@ -238,6 +239,10 @@ The orchestrator fills this in during the run.
 | A1, second version | running | - | Two Opus studies: the wiki and both fan games read first-hand, and recordings of the real fight (`umi-footage.md`). Nothing is read as known (MV-13) |
 | A1, sources | done | 2e53d22 | 46 differences, all 41 shots and 60 attacks labelled. Where MV-14's order disagrees with the review's, MV-14 wins |
 | A2 Miko, Kaguya, Genji | done | afe5f42, a7be418, 84f938d | Opus derived every number again: 83, 82 and 69 fires. Damage phases are 46.4 s, so the clock totals above changed |
-| Engine gaps | done | - | [engine-gaps.md](engine-gaps.md): four engine changes (E1 shared random place, E2 player in front, E3 body offset, E19 rest between phases), sixteen data-only ways. The hit body stays 0.45, as "Sprite Sizes" fixes; 0.50 is the owner's question. The rests add to the clock totals above: 31.8 s for Miko, 31.6 s for Kaguya and 37.0 s for Genji, if the survive clock runs in a rest |
+| Engine gaps | done | - | [engine-gaps.md](engine-gaps.md): five engine changes (E1 shared random place, E2 player in front, E3 body offset, E19 rest between phases, E18 exact hit square), fifteen data-only ways. The hit area is the extract's exact square (MV-16). The rests do not add to the clock totals above, because the survive clock stands still during a rest; the real fight is longer by 31.8 s for Miko, 31.6 s for Kaguya and 37.0 s for Genji |
+| A1, recordings | done | c170754 | Two 1080p60 recordings; nearly every row on which the fan games disagreed is settled |
+| B, engine (E1, E2, E3, E19) | done | 799c30f on lane/foundation | Miko's corner can come twice in a row, which her script avoids: a difference |
+| B, shot drawings | running | - | - |
+| C4 build specification | running | - | umi-build-spec.md |
 | Arena height | decided | - | `moonlight-courtyard` becomes 19 tiles tall, as the extract's floor. It changes Miko's fingerprint, so it is made right after B, before the lanes start, together with C1's bump to `dancer-miko-paladin-v2`. C1 also corrects what its sheet found in Beauty is Solitary |
 | Dancers' footage study | running | - | Added after the owner's remark: recordings check the sizes, angles and cadences of Miko, Kaguya and Genji (`dancers-footage.md`). The sheets keep the extract's values; a measured disagreement is listed for the owner |

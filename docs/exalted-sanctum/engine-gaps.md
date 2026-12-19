@@ -12,6 +12,7 @@ MV-10 of [the plan](moonlight-village-plan.md#decisions) decides: an engine chan
 | E2 | A shot fired only while the player is in front of the shooter | Genji G5 | Crashing Waves, row 9 | Fire always: about 1.6 times as many of these shots, and standing to the side is no longer rewarded | An optional `playerWithinDegrees` on an attack, read at each shot; the burst ends when it is false | **Engine.** Listed ("An attack that fires only when the player is in front of it") |
 | E3 | A struck boss's hit area is centred on her feet, where her shots leave, and misses her head | MV-11 | every damage phase | None without moving the origin of her shots | An optional vertical offset of an enemy's body | **Engine.** MV-11 |
 | E19 | A rest of 5.4 s after a lantern phase and 5.2 s after a damage phase | Miko G10, Genji G11 | every change of phase | An empty phase between two phases: it appears as a phase in the player's list | An optional `restSeconds` on a phase, for any encounter, never shown as a phase | **Engine.** MV-15, the owner's decision |
+| E18 | The hit area is a square of 1.0 x 1.0 tiles that does not turn: a shot is a point and hits within 0.5 tiles of the player on both axes | Miko G9, Genji G12, Kaguya G12 | every shot | the 0.45-tile body of "Sprite Sizes": 0.503 tiles from the side against the source's 0.5; 85% of the area | an optional projectile field `hitSquareHalfTiles` | **Engine.** MV-16, the owner's decision |
 
 ## Built With Data
 
@@ -31,7 +32,6 @@ MV-10 of [the plan](moonlight-village-plan.md#decisions) decides: an engine chan
 | E15 | A boss who leaves the arena | Genji G7 | Crashing Waves, Surging Rapids, Downpour on the Barren Fields | the boss stops at the wall, and his shots leave from the right place through a hidden helper | he stands up to 2.2 tiles nearer | an enemy that ignores the wall | no |
 | E16 | Spin on shots that curve or change speed, frames, transparency, a random picture | Miko G7, Genji G8, Kaguya G11, G14 | most phases | no spin there, one still frame, one picture | looks only | spin on every motion; frames in an appearance | no |
 | E17 | The lantern's clock: 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5 | Miko G8, Genji G9, Kaguya G13 | every lantern phase | one zone of 1.75 tiles at 2 times | the outer band; the best case is about 5.5 s shorter | a fraction and a second radius | no |
-| E18 | The hit area is a square of 0.5 tiles that does not turn | Miko G9, Genji G12, Kaguya G12 | every shot | the 0.45-tile body of "Sprite Sizes": 0.503 tiles from the side against the source's 0.5 | 0.04 tiles from above and up to 0.19 on a diagonal; 85% of the area. A body of 0.50 gives 94% of the area, but reaches 0.528 from the side | a point against a square | no; the size is the owner's question |
 | E20 | In Combat | Genji G10 | lantern phases | left out | an icon | none | no |
 
 ## Facts The Sheets Corrected

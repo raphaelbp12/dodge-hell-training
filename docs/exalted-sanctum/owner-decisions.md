@@ -2,13 +2,13 @@
 
 This file lists every open decision of the run, so you can decide later.
 The run goes on with the default of each point.
-Answer with the number and the letter, for example `1B`.
+Answer with the number and the letter, for example `2B`.
+Number 1 is decided (MV-16); the other numbers stay as they were.
 
 ## Summary
 
 | # | Question | Default in the run | Recommended |
 | - | -------- | ------------------ | ----------- |
-| 1 | Hit body of the dancers' and Umi's shots | A: 0.45 | C if exactness matters most, else A |
 | 2 | The player's hitbox | keep 0.556 x 0.467 | keep |
 | 3 | The player's drawing | unchanged | unchanged |
 | 4 | Scale of shot sprites | 1057 / Size | 1057 until you say otherwise |
@@ -28,32 +28,16 @@ Answer with the number and the letter, for example `1B`.
 | 18 | A boss who leaves the arena (E15) | data-only | data-only |
 | 19 | Never the same corner twice | can repeat | data-only |
 | 20 | Umi rows with no source | see list | your call |
+| 21 | Where a boss can be struck | A: moved up | A |
 
 ## Hitboxes and sizes
-
-### 1. Hit body of the dancers' and Umi's shots
-
-Which size should these shots hit with?
-
-- Today: our player's hitbox is 0.556 x 0.467 tiles (beveled octagon, centred; the owner cut its height to 60% on 2026-12-16). Shot body is 0.45: hits from 0.503 sideways and 0.458 up and down, 85% of the source's area.
-- Real game: in the extract a shot is a point. It hits within 0.5 tiles of the player on both axes, whatever its sprite. Together a square of 1.0 x 1.0 tiles.
-- Umi's shots, as shipped before this run, hit by their drawing: up to 0.81 tiles away for a flame spear. A, B and C are all much smaller than that.
-
-Options:
-
-- A. Keep 0.45 (default). Hits from 0.503 sideways, 0.458 up and down. Touches the dancers and Umi.
-- B. 0.50. Hits from 0.528 sideways, 0.484 up and down, 94%. Touches the dancers and Umi.
-- C. Engine change: an exact 1.0-tile square for these fights, 100%. Touches the dancers and Umi.
-
-Recommended: C if exactness matters most (you said the hitbox is what matters), else A.
-Default in this run: A.
 
 ### 2. The player's hitbox itself
 
 Keep it, or change it? It is shared by every fight.
 
 - Today: 0.556 x 0.467 tiles.
-- Real game: the player's own size does not matter there. The 1.0-tile square does.
+- Real game: the player's own size does not matter there. The 1.0-tile square does. With MV-16 the player's own hitbox no longer matters in these four fights.
 
 Options:
 
@@ -91,6 +75,21 @@ Options:
 
 - A. 1057 (default). Shots look slightly smaller than the real game.
 - B. 1000. Shots look as big as the real game, so bigger beside our player.
+
+Recommended: A.
+Default in this run: A.
+
+### 21. Where a boss can be struck
+
+Where should the area that the player's weapon hits sit?
+
+- Real game: in the extract the area is 2.0 x 2.0 tiles centred on her position, near her feet.
+- MV-11: the area is moved up to cover her sprite.
+
+Options:
+
+- A. Moved up (default).
+- B. The extract's place, near her feet.
 
 Recommended: A.
 Default in this run: A.
@@ -293,6 +292,7 @@ Default in this run: keep the shipped values.
 
 ## Decided
 
+- The extract's exact hit square, MV-16.
 - Rests between phases are never shown as a phase (MV-15).
 - The order of sources: the extract first, the wiki complements it (MV-14).
 - Nothing is read as known; every value is challenged (MV-13).
