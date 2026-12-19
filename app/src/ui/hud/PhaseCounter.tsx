@@ -1,5 +1,5 @@
 import type { EncounterView } from "../../game/phaser/encounter";
-import { formatSeconds } from "../format";
+import { formatMultiplier, formatSeconds } from "../format";
 import { PHASE_COUNTER_SEGMENTS, filledSegments, phaseNameOf } from "./phaseSegments";
 import styles from "./PhaseCounter.module.css";
 
@@ -31,7 +31,7 @@ export function PhaseCounter({ view }: { view: EncounterView }) {
           Phase {view.phaseIndex + 1} of {view.phaseCount}
         </span>
         <span>
-          {lit && <b>x{view.surviveClockMultiplier}</b>}
+          {lit && <b>{formatMultiplier(view.surviveClockMultiplier)}</b>}
           {formatSeconds((1 - view.phaseProgress) * view.phaseClockSeconds, 1)}
         </span>
       </div>

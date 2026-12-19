@@ -159,6 +159,7 @@ export function archetypeFromAuthored(authored: AuthoredArchetype): EnemyArchety
     ...(authored.body.offsetYTiles === undefined
       ? {}
       : { bodyOffsetYTiles: authored.body.offsetYTiles }),
+    ...(authored.body.ignoresWalls === true ? { ignoresWalls: true as const } : {}),
     ...(authored.health ? { health: authored.health } : {}),
     contactDamageHp: authored.contactDamageHp,
     contactConditions: authored.contactConditions,

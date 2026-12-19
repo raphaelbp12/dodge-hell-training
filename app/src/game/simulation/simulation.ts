@@ -41,7 +41,7 @@ import { healPlayer, regeneratePlayer } from "./health";
 import { restampLiveShards, shardOverlapsPlayer } from "./projectiles";
 import { despawnAgedEnemies, spawnEnemy, updateSpawns, updateSpawnWaves } from "./spawning";
 import { updateAttacks } from "./attacks";
-import { isSurviveZoneLit, surviveClockStepTicks } from "./survive-zone";
+import { isSurviveZoneLit, reachesTicks, surviveClockStepTicks } from "./survive-zone";
 export {
   pushSimulationEvent,
 } from "./state";
@@ -143,6 +143,7 @@ export function createSimulation(
     elapsedSeconds: 0,
     surviveClockTicks: 0,
     surviveZoneChargeSteps: 0,
+    surviveZoneInOuter: false,
     strikeClockMultiplier: 1,
     accumulatorSeconds: 0,
   };
@@ -274,6 +275,7 @@ function advanceSurviveClock(state: SimulationState, aimRadians: number | null |
   if (state.enemies.some((enemy) => enemy.archetypeId === state.config.primaryArchetypeId && isResting(enemy))) {
     state.strikeClockMultiplier = 1;
     state.surviveZoneChargeSteps = 0;
+    state.surviveZoneInOuter = false;
     return;
   }
   state.strikeClockMultiplier = strikeMultiplierOf(state, aimRadians);
@@ -284,29 +286,31 @@ function advanceSurviveClock(state: SimulationState, aimRadians: number | null |
   }
   const { fixedStepSeconds } = state.config.simulation;
   let inside = false;
+  let insideOuter = false;
   for (const enemy of state.enemies) {
-    if (
-      enemy.archetypeId === zone.archetype &&
-      Math.hypot(
-        state.player.positionTiles.x - enemy.positionTiles.x,
-        state.player.positionTiles.y - enemy.positionTiles.y,
-      ) <= zone.radiusTiles
-    )
-      inside = true;
+    if (enemy.archetypeId !== zone.archetype) continue;
+    const distance = Math.hypot(
+      state.player.positionTiles.x - enemy.positionTiles.x,
+      state.player.positionTiles.y - enemy.positionTiles.y,
+    );
+    if (distance <= zone.radiusTiles) inside = true;
+    if (zone.outer !== undefined && distance <= zone.outer.radiusTiles) insideOuter = true;
   }
+  state.surviveZoneInOuter = insideOuter;
   const maxSteps = Math.round(zone.maxChargeSeconds / fixedStepSeconds);
   state.surviveZoneChargeSteps = Math.min(
     maxSteps,
     Math.max(0, state.surviveZoneChargeSteps + (inside ? 1 : -1)),
   );
-  state.surviveClockTicks += surviveClockStepTicks(state.config, state.surviveZoneChargeSteps, state.strikeClockMultiplier);
+  state.surviveClockTicks += surviveClockStepTicks(state.config, state.surviveZoneChargeSteps, state.strikeClockMultiplier, state.surviveZoneInOuter);
 }
 
 /** Plan V61 DC-V61-9/10: a lit zone heals and cures on this step, Sick or not, with or without a survive goal. */
 function applySurviveZoneRecovery(state: SimulationState): void {
   const zone = state.config.surviveZone;
   const { fixedStepSeconds } = state.config.simulation;
-  if (zone === undefined || !isSurviveZoneLit(zone, state.surviveZoneChargeSteps, fixedStepSeconds)) return;
+  if (zone === undefined) return;
+  if (!isSurviveZoneLit(zone, state.surviveZoneChargeSteps, fixedStepSeconds) && !state.surviveZoneInOuter) return;
   if (zone.healHpPerSecond !== undefined) healPlayer(state.player, zone.healHpPerSecond * fixedStepSeconds);
   if (zone.curesBleeding) cureBleeding(state.player);
 }
@@ -436,7 +440,7 @@ export function advanceSimulation(
     // Plan V54 survive goal: a death on this step has already ended the attempt, so it wins.
     // A death sets the phase to "ended", so the phase check alone keeps the death result.
     if (
-      state.surviveClockTicks * fixedStepSeconds >= (state.config.surviveSeconds ?? Infinity) &&
+      reachesTicks(state.surviveClockTicks, (state.config.surviveSeconds ?? Infinity) / fixedStepSeconds) &&
       state.phase === "playing"
     )
       state.phase = "cleared";

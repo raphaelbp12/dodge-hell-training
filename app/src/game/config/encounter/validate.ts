@@ -523,12 +523,13 @@ function validateArchetype(
   if (archetype.bodyOffsetYTiles !== undefined && !Number.isFinite(archetype.bodyOffsetYTiles))
     throw new RangeError("bodyOffsetYTiles must be finite");
   validatePoint(archetype.spawnTiles);
-  assertBodyInsideArena(
-    archetype.verticesTiles,
-    archetype.spawnTiles,
-    config.arena.shape,
-    "Entity collision extent must spawn inside the arena",
-  );
+  if (archetype.ignoresWalls !== true)
+    assertBodyInsideArena(
+      archetype.verticesTiles,
+      archetype.spawnTiles,
+      config.arena.shape,
+      "Entity collision extent must spawn inside the arena",
+    );
 }
 
 /**

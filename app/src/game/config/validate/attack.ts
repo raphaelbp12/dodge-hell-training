@@ -111,6 +111,8 @@ export type AuthoredVolleyOrigins = Readonly<{
    * Needs marks and `jitterTiles` 0; `drawGroupProblem` holds the rules between the attacks.
    */
   drawGroup?: string;
+  /** Gap E16: with a `drawGroup`, beat n draws among all sets but the one beat n-1 drew. Only `true`; every attack of the group authors it alike and has at least two sets. */
+  neverRepeats?: true;
 }>;
 
 type AuthoredAttackBase = Readonly<{
@@ -354,6 +356,9 @@ export function drawGroupProblem(
     const weights = (attack: (typeof attacks)[number]) => attack.volleyOrigins?.randomSets?.map((set) => set.weight).join();
     if (weights(attacks[index]) !== weights(group[0]))
       return problem("needs the same number of randomSets with the same weights on every attack");
+    if ((origins.neverRepeats === true) !== (group[0].volleyOrigins?.neverRepeats === true))
+      return problem("needs neverRepeats on every attack or on none");
+    if (origins.neverRepeats === true && origins.randomSets.length < 2) return problem("needs at least two randomSets with neverRepeats");
     const first = group[0].marks!;
     if (marks.periodSeconds !== first.periodSeconds || marks.bursts.length !== first.bursts.length)
       return problem("needs the same marks.periodSeconds and the same number of bursts on every attack");
@@ -422,6 +427,11 @@ function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrig
     readPoint,
   );
   const group = optionalField(origins, "drawGroup", path, text);
+  const repeats = optionalField(origins, "neverRepeats", path, (flag, flagPath) => {
+    if (flag !== true) reject(flagPath, "must be true when present");
+    if (group.drawGroup === undefined) reject(flagPath, "needs a drawGroup");
+    return true as const;
+  });
   let randomSets: AuthoredVolleyOrigins["randomSets"];
   if ("randomSets" in origins) {
     for (const key of ["selection", "companion", "warningSeconds"])
@@ -464,6 +474,7 @@ function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrig
     ...(companion === undefined ? {} : { companion }),
     ...(randomSets === undefined ? {} : { randomSets }),
     ...group,
+    ...repeats,
   });
 }
 

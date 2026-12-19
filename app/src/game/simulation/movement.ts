@@ -491,11 +491,10 @@ export function updateMovement(state: SimulationState, input: SimulationInput): 
   for (const enemy of state.enemies) {
     const archetype = archetypeOf(config, enemy.archetypeId);
     const startTiles = enemy.positionTiles;
-    enemy.positionTiles = constrainBodyToArena(
-      archetype.verticesTiles,
-      advanceEnemyMovement(state, enemy, archetype, stepSeconds),
-      config.arena,
-    );
+    const moved = advanceEnemyMovement(state, enemy, archetype, stepSeconds);
+    enemy.positionTiles = archetype.ignoresWalls
+      ? moved
+      : constrainBodyToArena(archetype.verticesTiles, moved, config.arena);
     // A square loop owns its heading: turns change it without displacement.
     if (
       !state.debugSettings.chaseArenaCenter &&
