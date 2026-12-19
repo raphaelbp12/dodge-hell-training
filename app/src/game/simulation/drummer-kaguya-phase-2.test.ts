@@ -1,5 +1,7 @@
 import { expect, test } from "vitest";
 import { IDLE_INPUT } from "./test-support";
+import { advanceSimulation, createSimulation } from "./simulation";
+import type { Vector2 } from "../models";
 import { apart, bossAt, CONFIG, distance, expectVolley, fight, headings, polar, SLOW, volleyAt, wrap, type Run } from "./kaguya-test-support";
 
 // Thunder Dome against its sheet, docs/exalted-sanctum/sheets/kaguya.md. The numbers are the sheet's, typed here and
@@ -16,10 +18,11 @@ test("the phase is found by its id, clears after 46.4 s of the survive clock, an
   for (const time of [1.1, 3, 10, 25, 44]) expect(distance(bossAt(run(), time), her(time)), `boss at ${time}`).toBeLessThan(0.15);
 });
 
-test("2.1: three bolts from her place, 0.8 s apart, from 270, then +60 and -30 by turns", { timeout: SLOW }, () => {
-  expectVolley(run(), "kaguya-k-4", 0.016, headings([270, 30, 150]), { from: { x: 1.15, y: 0 }, tiles: 0.05 });
-  expectVolley(run(), "kaguya-k-4", 0.8, headings([330, 90, 210]), { from: { x: 1.01, y: -0.55 }, tiles: 0.06 });
-  expectVolley(run(), "kaguya-k-4", 1.6, headings([300, 60, 180]), { from: { x: 0.62, y: -0.97 }, tiles: 0.06 });
+test("2.1: three bolts from her body, 0.8 s apart, from 270, then +60 and -30 by turns", { timeout: SLOW }, () => {
+  // The script fires `Mv.Volley(C.Dancer, ...)`: from where she stands at that moment, on the path or not. In a drill she starts at the centre and walks 0.13 tiles a step to the circle, hence 0.3 on the first.
+  expectVolley(run(), "kaguya-k-4", 0.016, headings([270, 30, 150]), { from: bossAt(run(), 0.016), tiles: 0.3 });
+  expectVolley(run(), "kaguya-k-4", 0.8, headings([330, 90, 210]), { from: bossAt(run(), 0.8), tiles: 0.1 });
+  expectVolley(run(), "kaguya-k-4", 1.6, headings([300, 60, 180]), { from: bossAt(run(), 1.6), tiles: 0.1 });
   // 270, 330, 300, 360, 330, 390, ...: volley k starts at 270 + 30 (k / 2) or 330 + 30 ((k - 1) / 2).
   for (const k of [3, 4, 5, 20, 40, 55]) {
     const first = k % 2 === 0 ? 270 + 30 * (k / 2) : 330 + 30 * ((k - 1) / 2);
@@ -82,4 +85,19 @@ test("2.4 and 2.5: the mark, five pairs of two shots 15 degrees apart and twelve
   });
   // Our mark shows the pairs from 8.45 s, 1.38 s before they fly.
   expectVolley(run(), "kaguya-mark", 8.45, headings(pairs), { from: marks[0]!, tiles: 0.05 });
+});
+
+test("2.1 in a whole fight: the first volley leaves from where she stands when the phase begins, about 7 tiles from the circle, as the script's Mv.Volley(C.Dancer)", { timeout: SLOW }, () => {
+  const state = createSimulation(CONFIG, 20261219);
+  let found: { shot: Vector2; boss: Vector2 } | undefined;
+  while (state.phase === "playing" && state.elapsedSeconds < 150 && found === undefined) {
+    state.player.healthHp = 1e9;
+    advanceSimulation(state, CONFIG.simulation.fixedStepSeconds, IDLE_INPUT);
+    const shard = state.shards.find((one) => one.projectileId === "kaguya-k-4");
+    const boss = state.enemies.find((enemy) => enemy.archetypeId === "kaguya-drummer")!;
+    if (shard !== undefined) found = { shot: { ...shard.spawnPositionTiles }, boss: { ...boss.positionTiles } };
+  }
+  expect(found).toBeDefined();
+  expect(distance(found!.shot, found!.boss)).toBeLessThan(0.3);
+  expect(distance(found!.shot, { x: 0, y: 0 })).toBeGreaterThan(5);
 });
