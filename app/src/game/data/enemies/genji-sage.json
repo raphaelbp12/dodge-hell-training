@@ -2814,6 +2814,7 @@
       "exitAfterSeconds": null,
       "exitAfterClockSeconds": 46.4,
       "strikeClockMultiplier": 2,
+      "restSeconds": 5.2,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
@@ -3526,6 +3527,814 @@
         }
       ],
       "attacks": []
+    },
+    {
+      "id": "phase-8-tears-in-the-rain",
+      "comment": "Phase 8, Tears In The Rain (finale, lantern, 60 s; sheets/genji.md). Genji walks (0, -3.5), (1.6, -3.5), (-1.6, -3.5) and back; he fires rings of random circles and five-armed fans from his place. The rig fires two streams from the west side, a wall of 18 shots whose open band rises and falls, and 52 drops from the north in a fixed order; the lantern is chased for 1.8 s and then runs its loop at 2 tiles/s. The conditions of all three dancers hold: Sick, Drought, Pet Stasis and Silenced.",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 60,
+      "playerConditions": [
+        "sick",
+        "drought",
+        "petStasis",
+        "silenced"
+      ],
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": [
+        {
+          "id": "lap-1",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 8
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-2",
+          "durationSeconds": 3.1995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-3",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-4",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-5",
+          "durationSeconds": 3.1995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-6",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-7",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-8",
+          "durationSeconds": 3.1995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-9",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-10",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-11",
+          "durationSeconds": 3.1995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-12",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-13",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-14",
+          "durationSeconds": 3.1995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-15",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-16",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-17",
+          "durationSeconds": 3.1995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-18",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-19",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-20",
+          "durationSeconds": 3.1995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-21",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-22",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-23",
+          "durationSeconds": 3.1995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-24",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-25",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-26",
+          "durationSeconds": 3.1995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-27",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-28",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-29",
+          "durationSeconds": 3.1995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.6,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        },
+        {
+          "id": "lap-30",
+          "durationSeconds": 1.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -3.5
+            },
+            "speedTilesPerSecond": 1
+          },
+          "attacks": []
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "genji-rig-8",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.0001
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "id": "circle-8",
+          "projectile": "genji-g-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 8,
+                "arcDegrees": 315,
+                "aim": "fixed",
+                "fixedBearingDegrees": 157.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 8,
+                "arcDegrees": 315,
+                "aim": "fixed",
+                "fixedBearingDegrees": 161.25,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 8,
+                "arcDegrees": 315,
+                "aim": "fixed",
+                "fixedBearingDegrees": 165,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 8,
+                "arcDegrees": 315,
+                "aim": "fixed",
+                "fixedBearingDegrees": 168.75,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 8,
+                "arcDegrees": 315,
+                "aim": "fixed",
+                "fixedBearingDegrees": 172.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 8,
+                "arcDegrees": 315,
+                "aim": "fixed",
+                "fixedBearingDegrees": 176.25,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 8,
+                "arcDegrees": 315,
+                "aim": "fixed",
+                "fixedBearingDegrees": 180,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 8,
+                "arcDegrees": 315,
+                "aim": "fixed",
+                "fixedBearingDegrees": 183.75,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 8,
+                "arcDegrees": 315,
+                "aim": "fixed",
+                "fixedBearingDegrees": 187.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 8,
+                "arcDegrees": 315,
+                "aim": "fixed",
+                "fixedBearingDegrees": 191.25,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 8,
+                "arcDegrees": 315,
+                "aim": "fixed",
+                "fixedBearingDegrees": 195,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 8,
+                "arcDegrees": 315,
+                "aim": "fixed",
+                "fixedBearingDegrees": 198.75,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                24.3
+              ]
+            ],
+            "periodSeconds": 2.8,
+            "stopAfterSeconds": 35.5
+          }
+        },
+        {
+          "id": "circle-9",
+          "projectile": "genji-g-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 9,
+                "arcDegrees": 320,
+                "aim": "fixed",
+                "fixedBearingDegrees": 160,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 9,
+                "arcDegrees": 320,
+                "aim": "fixed",
+                "fixedBearingDegrees": 163.3333,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 9,
+                "arcDegrees": 320,
+                "aim": "fixed",
+                "fixedBearingDegrees": 166.6667,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 9,
+                "arcDegrees": 320,
+                "aim": "fixed",
+                "fixedBearingDegrees": 170,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 9,
+                "arcDegrees": 320,
+                "aim": "fixed",
+                "fixedBearingDegrees": 173.3333,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 9,
+                "arcDegrees": 320,
+                "aim": "fixed",
+                "fixedBearingDegrees": 176.6667,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 9,
+                "arcDegrees": 320,
+                "aim": "fixed",
+                "fixedBearingDegrees": 180,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 9,
+                "arcDegrees": 320,
+                "aim": "fixed",
+                "fixedBearingDegrees": 183.3333,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 9,
+                "arcDegrees": 320,
+                "aim": "fixed",
+                "fixedBearingDegrees": 186.6667,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 9,
+                "arcDegrees": 320,
+                "aim": "fixed",
+                "fixedBearingDegrees": 190,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 9,
+                "arcDegrees": 320,
+                "aim": "fixed",
+                "fixedBearingDegrees": 193.3333,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 9,
+                "arcDegrees": 320,
+                "aim": "fixed",
+                "fixedBearingDegrees": 196.6667,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                35.7
+              ]
+            ],
+            "periodSeconds": 1.4
+          }
+        },
+        {
+          "id": "fan-17",
+          "projectile": "genji-g-9",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 37.5,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 51
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                14.3
+              ],
+              [
+                17.3
+              ],
+              [
+                20.3
+              ]
+            ],
+            "periodSeconds": 120
+          }
+        },
+        {
+          "id": "fan-16",
+          "projectile": "genji-g-9",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 36,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 48
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                25.7
+              ],
+              [
+                28.5
+              ],
+              [
+                31.4
+              ],
+              [
+                34.1
+              ]
+            ],
+            "periodSeconds": 120
+          }
+        },
+        {
+          "id": "fan-15",
+          "projectile": "genji-g-9",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 34.5,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 45
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                37
+              ],
+              [
+                39.8
+              ]
+            ],
+            "periodSeconds": 120
+          }
+        }
+      ]
     }
   ]
 }

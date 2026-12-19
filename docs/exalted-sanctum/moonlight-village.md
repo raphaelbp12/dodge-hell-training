@@ -179,6 +179,21 @@ Damage phase, 46.4 s, no conditions. Genji's path is authored with the script's 
 | The volleys due at exactly 46.4 s still leave | the phase ends at 46.4 s | marks due at a phase's end fire |
 | Genji is not on the circle at the start, up to 1.1 s late | exact | the first chord is 1.5 s long, from where he stood |
 
+### Phase 8: Tears In The Rain
+
+Finale, lantern phase, 60 s. The player holds all three dancers' conditions in it, as the script's `AllAuras` gives them: Sick, Drought, Pet Stasis and Silenced (`playerConditions`; a test checks that they hold from the start to the end of the phase and that the phase before sets none). Genji walks (0, -3.5), (1.6, -3.5), (-1.6, -3.5) and back, a lap of 6.4 s, as 30 sub-phases, and fires rows 5 to 7 (`circle-8`, `circle-9`, `fan-<gap>`) from his place. The rig fires the two west streams (rows 1 and 2), the wall of 18 shots on 30 beats (row 3, `rain-h1-28-<k>`) and the 52 drops (row 4, `drop-<set>-h2-<shot>`, 14 attacks). The lantern is chased for 1.8 s and then runs its loop at 2 tiles/s; its phase is the last entry of `genji-lantern`, and the rig of phase 8 enters it through `startPhaseIndex`.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The drops fall in the fixed order of sets 0, 1, 2, 3, 4, 0, ... | one of five sets drawn for each drop | MV-5, G3: three shots of one drop must come from one set, and the draws cannot be shared |
+| Each stream of row 2 changes its side by volley (two to one side, two to the other) | each of the seven rows changes on its own | G4: mirrored shots and attacks on alternate volleys |
+| The mirrored waves are within 0.048 tiles of the script's | exact | G4: mirrored shots |
+| The volley due at exactly 60.0 s still leaves | the phase ends at 60 s | marks due at a phase's end fire |
+| The random circles start from 12 angles, 3.75 degrees (row 5) and 3.33 degrees (row 6) apart | any angle | a `one-of` of fixed bearings (G2); under 1.9 degrees off |
+| Row 8 (HD:2, 60 invisible shots of 0 damage, which only stops pets for 10 s) is left out | fired | no damage, and its only effect stops pets (Pet Stasis does nothing here) |
+| Genji is up to 0.5 tiles off during his first 1.6 s, the lantern up to 0.16 tiles during its first second | exact | the first chord and legs are straight |
+| The sky does not turn almost black | tint 0x0A0F14 | the arena's drawing, not this phase's |
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.
