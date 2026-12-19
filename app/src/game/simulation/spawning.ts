@@ -7,6 +7,7 @@ import { constrainBodyToArena, pointOnRing } from "./geometry";
 import { createEnemy, liveMinionCount } from "./enemies";
 import { roundingToleranceSeconds } from "./float-tolerance";
 import { resolveEntrySpawns } from "./phases";
+import { isResting } from "./phase-queries";
 
 /**
  * Resolves where the encounter's opening spawn (and every later repeat of
@@ -105,7 +106,7 @@ export function updateSpawnWaves(state: SimulationState): void {
   const { centerTiles } = state.config.arena.shape;
   for (const owner of [...state.enemies]) {
     const waves = archetypeOf(state.config, owner.archetypeId).spawnWaves;
-    if (!waves) continue;
+    if (!waves || isResting(owner)) continue;
     const fired = (owner.spawnWavesFired ??= waves.map(() => 0));
     for (let waveIndex = 0; waveIndex < waves.length; waveIndex++) {
       const wave = waves[waveIndex]!;

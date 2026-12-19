@@ -17,7 +17,7 @@ const OWN = [
   ["kaguya-centre-7", "kaguya-lantern"],
 ];
 const helpers = (state: ReturnType<typeof createSimulation>) =>
-  state.enemies.filter((enemy) => enemy.archetypeId !== BOSS && /^kaguya-(centre|lantern)/.test(enemy.archetypeId)).map((enemy) => enemy.archetypeId).sort();
+  state.enemies.filter((enemy) => enemy.archetypeId !== BOSS && /^kaguya-/.test(enemy.archetypeId)).map((enemy) => enemy.archetypeId).sort();
 
 test("a drill that starts at any phase begins with that phase's helpers and lantern only", { timeout: SLOW }, () => {
   const bossPhases = CONFIG.archetypes[BOSS]!.phases;

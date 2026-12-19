@@ -333,7 +333,7 @@ The rest after Genji's phase 7 is 7.3 s, not 5.2 s: the script sets `WaitMs` 730
 
 ## Drummer Kaguya: Encounter `drummer-kaguya`
 
-All seven phases are ported. Each phase spawns its own helpers and lantern (`despawnOnExit`, `staysThroughSubPhases`): at the start of a phase only its own exist, in a whole fight and in a drill from any phase. The lantern's zone is the extract's: 1.75 tiles at x1.6667 (1 s of charge counts as 1/60 s), 3.5 tiles at x1.1111, 20 HP a second within 3.5 tiles unless the player is Sick, Bleeding cured. Her phases give Pet Stasis (In Combat does not exist here); only the finale gives Sick, Drought, Pet Stasis and Silenced. Follows `sheets/kaguya.md`.
+All seven phases are ported. Each phase spawns its own helpers and lantern (`despawnOnExit`, `staysThroughSubPhases`): at the start of a phase only its own exist (the helpers of helpers, walls and drums, leave with them), in a whole fight and in a drill from any phase. In a rest the helpers and everything they spawned stand idle and spawn no wave, so nothing fires there; only the volley due on the step a phase ends still leaves (`moonlight-rests.test.ts`). The lantern's zone is the extract's: 1.75 tiles at x1.6667 (1 s of charge counts as 1/60 s), 3.5 tiles at x1.1111, 20 HP a second within 3.5 tiles unless the player is Sick, Bleeding cured. Her phases give Pet Stasis (In Combat does not exist here); only the finale gives Sick, Drought, Pet Stasis and Silenced. Follows `sheets/kaguya.md`.
 
 ### Differences From The Source
 

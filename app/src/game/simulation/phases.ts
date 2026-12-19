@@ -92,9 +92,11 @@ function despawnExitedMinions(state: SimulationState, ownerId: number, subPhaseO
     if (enemy.spawnedByEnemyId === ownerId && enemy.despawnOnExit && !(subPhaseOnly && enemy.staysThroughSubPhases))
       removed.add(enemy.id);
   if (removed.size === 0) return;
-  // What a leaving minion spawned leaves with it. Spawners precede what they spawn in the list, so one pass reaches every descendant.
-  for (const enemy of state.enemies)
-    if (enemy.spawnedByEnemyId !== null && removed.has(enemy.spawnedByEnemyId)) removed.add(enemy.id);
+  // What a leaving minion spawned leaves with it when the phase ends (spawners precede what they spawn, so one pass reaches
+  // every descendant); a change of sub-phase takes the minions only: Miko's walkers go on after the spawner that made them.
+  if (!subPhaseOnly)
+    for (const enemy of state.enemies)
+      if (enemy.spawnedByEnemyId !== null && removed.has(enemy.spawnedByEnemyId)) removed.add(enemy.id);
   state.enemies = state.enemies.filter((enemy) => !removed.has(enemy.id));
 }
 
@@ -364,8 +366,13 @@ function startRest(state: SimulationState, enemy: EnemyState, restSeconds: numbe
   fireDueMarkedVolleys(state, enemy);
   // Minions that leave with the phase stay through the rest, idle and untouchable; `enterPhase` removes them.
   // An endless rest keeps them from advancing a phase of their own.
+  // What they spawned leaves with them, so it rests too (spawners precede what they spawn in the list).
+  const leaving = new Set<number>();
   for (const minion of state.enemies)
-    if (minion.spawnedByEnemyId === enemy.id && minion.despawnOnExit && !isResting(minion)) {
+    if ((minion.spawnedByEnemyId === enemy.id && minion.despawnOnExit) || (minion.spawnedByEnemyId !== null && leaving.has(minion.spawnedByEnemyId)))
+      leaving.add(minion.id);
+  for (const minion of state.enemies)
+    if (leaving.has(minion.id) && !isResting(minion)) {
       minion.attackClocks = [];
       minion.invulnerableUntilSeconds = Infinity;
       minion.restUntilTick = Infinity;
