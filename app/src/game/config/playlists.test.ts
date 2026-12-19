@@ -11,7 +11,7 @@ const ENTRY_ORDER = [
   ["miasma", undefined],
   ["patience", undefined],
   ["celestial", undefined],
-  ["kitsune-umi", [1]],
+  ["kitsune-umi", [2]],
 ];
 
 const valid = (overrides: Record<string, unknown> = {}): Record<string, unknown> => ({
@@ -37,7 +37,7 @@ describe("shipped playlists", () => {
   test.each([
     ["killer-bee-queen", 2, "phase-3-pond-barrage"],
     ["killer-bee-queen", 3, "phase-4-glaive-circle"],
-    ["kitsune-umi", 1, "phase-2-rage"],
+    ["kitsune-umi", 2, "phase-3-rage"],
   ])("the drilled phase of %s at index %i is %s", (encounterId, index, phaseId) => {
     const config = encounterConfigOf(encounterId);
     expect(config.archetypes[config.primaryArchetypeId].phases[index].id).toBe(phaseId);

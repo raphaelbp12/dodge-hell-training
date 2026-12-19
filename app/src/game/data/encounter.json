@@ -211,7 +211,7 @@
       "arenaId": "umi-room",
       "playerSpawnTiles": { "x": 0, "y": 3 },
       "maxConcurrentMinions": 2,
-      "surviveSeconds": 240,
+      "surviveSeconds": 288,
       "permanentConditions": ["sick", "silenced", "drought", "petStasis"],
       "surviveZone": {
         "archetype": "umi-lantern",

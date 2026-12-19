@@ -41,21 +41,8 @@
       "attacks": []
     },
     {
-      "id": "phase-2-rage",
+      "id": "phase-2-remembrance",
       "enterAtHpFraction": 0.75,
-      "exitAfterSeconds": null,
-      "telegraphSeconds": 0,
-      "invulnerableOnEnterSeconds": 0,
-      "telegraphColor": "amber",
-      "movement": {
-        "kind": "stationary"
-      },
-      "progression": null,
-      "attacks": []
-    },
-    {
-      "id": "phase-3-remembrance",
-      "enterAtHpFraction": 0.5,
       "exitAfterSeconds": null,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
@@ -205,6 +192,19 @@
             "y": -0.7218
           }
         ]
+      },
+      "progression": null,
+      "attacks": []
+    },
+    {
+      "id": "phase-3-rage",
+      "enterAtHpFraction": 0.5,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
       },
       "progression": null,
       "attacks": []

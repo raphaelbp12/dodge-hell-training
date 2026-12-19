@@ -20,7 +20,8 @@
       "id": "phase-1-procession",
       "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
-      "exitAfterClockSeconds": 60,
+      "exitAfterClockSeconds": 72,
+      "restSeconds": 4.5,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
@@ -519,261 +520,12 @@
       ]
     },
     {
-      "id": "phase-2-rage",
+      "id": "phase-2-remembrance",
       "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
-      "exitAfterClockSeconds": 60,
-      "telegraphSeconds": 3,
-      "invulnerableOnEnterSeconds": 0,
-      "telegraphColor": "amber",
-      "movement": {
-        "kind": "stationary"
-      },
-      "progression": null,
-      "attacks": [
-        {
-          "id": "cage-9",
-          "projectile": "umi-cage-9",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 9,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": -90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
-          }
-        },
-        {
-          "id": "cage-10",
-          "projectile": "umi-cage-10",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 10,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": 90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
-          }
-        },
-        {
-          "id": "cage-11",
-          "projectile": "umi-cage-11",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 11,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": -90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
-          }
-        },
-        {
-          "id": "cage-12-5",
-          "projectile": "umi-cage-12-5",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 12.5,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": -90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
-          }
-        },
-        {
-          "id": "cage-13-5",
-          "projectile": "umi-cage-13-5",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 13.5,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": 90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
-          }
-        },
-        {
-          "id": "cage-14-5",
-          "projectile": "umi-cage-14-5",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 14.5,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": -90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
-          }
-        },
-        {
-          "id": "cage-15-5",
-          "projectile": "umi-cage-15-5",
-          "tuningSource": "trainer-authored",
-          "pattern": {
-            "kind": "ring",
-            "arms": 4,
-            "emitterRadiusTiles": 15.5,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "shotHeadingOffsetDegrees": 90
-          },
-          "cadence": {
-            "shotsPerBurst": 1,
-            "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.3,
-            "initialDelaySeconds": 0.6
-          }
-        },
-        {
-          "id": "curse-rings",
-          "projectile": "umi-curse",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "ring",
-            "arms": 12,
-            "emitterRadiusTiles": 0,
-            "initialPhaseDegrees": 0,
-            "clockwiseDegreesPerSecond": 0,
-            "perVolleyAdvanceDegrees": -15
-          },
-          "cadence": {
-            "shotsPerBurst": 2,
-            "shotIntervalSeconds": 0.6,
-            "cooldownAfterLastShotSeconds": 3.4,
-            "initialDelaySeconds": 8.1
-          },
-          "volleyOrigins": {
-            "positionsTiles": [
-              {
-                "x": 9,
-                "y": -1
-              },
-              {
-                "x": 6.125,
-                "y": -7.625
-              },
-              {
-                "x": -0.5,
-                "y": -10.5
-              },
-              {
-                "x": -7.125,
-                "y": -7.625
-              },
-              {
-                "x": -10,
-                "y": -1
-              },
-              {
-                "x": -7.125,
-                "y": 5.625
-              },
-              {
-                "x": -0.5,
-                "y": 8.5
-              },
-              {
-                "x": 6.125,
-                "y": 5.625
-              }
-            ],
-            "jitterTiles": 0,
-            "jitterSteps": 1,
-            "selection": "random",
-            "companion": {
-              "chance": 0.6666666666666666,
-              "stepChoices": [
-                1,
-                2,
-                3
-              ]
-            }
-          }
-        }
-      ],
-      "spawns": [
-        {
-          "archetype": "umi-boss",
-          "count": 1,
-          "despawnOnExit": true,
-          "startPhaseIndex": 1,
-          "placement": {
-            "kind": "offsets-from-owner",
-            "instances": [
-              {
-                "offsetTiles": {
-                  "x": 0,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "archetype": "umi-lantern",
-          "count": 1,
-          "despawnOnExit": true,
-          "startPhaseIndex": 1,
-          "placement": {
-            "kind": "offsets-from-owner",
-            "instances": [
-              {
-                "offsetTiles": {
-                  "x": 0,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "phase-3-remembrance",
-      "enterAtHpFraction": 1,
-      "exitAfterSeconds": null,
-      "exitAfterClockSeconds": 60,
-      "telegraphSeconds": 3,
+      "exitAfterClockSeconds": 72,
+      "restSeconds": 4.5,
+      "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
       "movement": {
@@ -1296,6 +1048,257 @@
           "archetype": "umi-boss",
           "count": 1,
           "despawnOnExit": true,
+          "startPhaseIndex": 1,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "umi-lantern",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 1,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 4.3691,
+                  "y": -2.4312
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-3-rage",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 72,
+      "restSeconds": 4.5,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "cage-9",
+          "projectile": "umi-cage-9",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 9,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": -90
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.3,
+            "initialDelaySeconds": 0.6
+          }
+        },
+        {
+          "id": "cage-10",
+          "projectile": "umi-cage-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 10,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 90
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.3,
+            "initialDelaySeconds": 0.6
+          }
+        },
+        {
+          "id": "cage-11",
+          "projectile": "umi-cage-11",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 11,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": -90
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.3,
+            "initialDelaySeconds": 0.6
+          }
+        },
+        {
+          "id": "cage-12-5",
+          "projectile": "umi-cage-12-5",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 12.5,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": -90
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.3,
+            "initialDelaySeconds": 0.6
+          }
+        },
+        {
+          "id": "cage-13-5",
+          "projectile": "umi-cage-13-5",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 13.5,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 90
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.3,
+            "initialDelaySeconds": 0.6
+          }
+        },
+        {
+          "id": "cage-14-5",
+          "projectile": "umi-cage-14-5",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 14.5,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": -90
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.3,
+            "initialDelaySeconds": 0.6
+          }
+        },
+        {
+          "id": "cage-15-5",
+          "projectile": "umi-cage-15-5",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 15.5,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 90
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.3,
+            "initialDelaySeconds": 0.6
+          }
+        },
+        {
+          "id": "curse-rings",
+          "projectile": "umi-curse",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 12,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "perVolleyAdvanceDegrees": -15
+          },
+          "cadence": {
+            "shotsPerBurst": 2,
+            "shotIntervalSeconds": 0.6,
+            "cooldownAfterLastShotSeconds": 3.4,
+            "initialDelaySeconds": 8.1
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 9,
+                "y": -1
+              },
+              {
+                "x": 6.125,
+                "y": -7.625
+              },
+              {
+                "x": -0.5,
+                "y": -10.5
+              },
+              {
+                "x": -7.125,
+                "y": -7.625
+              },
+              {
+                "x": -10,
+                "y": -1
+              },
+              {
+                "x": -7.125,
+                "y": 5.625
+              },
+              {
+                "x": -0.5,
+                "y": 8.5
+              },
+              {
+                "x": 6.125,
+                "y": 5.625
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "selection": "random",
+            "companion": {
+              "chance": 0.6666666666666666,
+              "stepChoices": [
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "umi-boss",
+          "count": 1,
+          "despawnOnExit": true,
           "startPhaseIndex": 2,
           "placement": {
             "kind": "offsets-from-owner",
@@ -1319,8 +1322,8 @@
             "instances": [
               {
                 "offsetTiles": {
-                  "x": 4.3691,
-                  "y": -2.4312
+                  "x": 0,
+                  "y": 0
                 }
               }
             ]
@@ -1332,8 +1335,8 @@
       "id": "phase-4-finale",
       "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
-      "exitAfterClockSeconds": 60,
-      "telegraphSeconds": 3,
+      "exitAfterClockSeconds": 72,
+      "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
       "movement": {

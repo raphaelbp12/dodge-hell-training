@@ -336,7 +336,7 @@ test("the lanes that close a safe place in Procession and Finale are labelled as
 });
 
 test("the three cage rings past the sources' four are labelled as ours", () => {
-  const cage = umiController.phases[1]!.attacks.filter((attack) => attack.id.startsWith("cage-"));
+  const cage = umiController.phases[2]!.attacks.filter((attack) => attack.id.startsWith("cage-"));
   expect(cage.map((attack) => [attack.pattern.emitterRadiusTiles, attack.tuningSource])).toEqual([
     [9, "fan-game-extracted"],
     [10, "fan-game-extracted"],
