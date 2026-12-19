@@ -128,15 +128,19 @@ The owner asked on 2026-12-19 for the wiki's projectile sprites. Each was read f
 | MV Flower Bolt | `1cvkfdD.png` | 8 x 8 | 100, 90 or 80 | points where it flies |
 | MV Leaf Scythe | `7VWsCHB.png` | 8 x 8 | 90 | spins at 240 degrees per second |
 
-**Size.** Measured on 2026-12-19 in the owner's screenshot of the fight, as the square root of a sprite's area divided by its number of coloured cells:
+**Size.** The first reading from a screenshot (a petal 14.85, a leaf 11.75 cells a tile) is superseded by MV-19: `pixelsPerTile` is `1000 / Size` for an 8x8 sheet and `2000 / Size` for a 16x16 sheet, from the recreation's client. D measured what the game now draws (step D, 2026-12-19; `app/moonlight-shots.local/compare.mjs` draws each sprite at 60 pixels a tile and measures its coloured box; `comparison-miko.png` and `comparison-umi.png` hold the pictures). The last column is the measured width minus the width the rule gives, in tiles.
 
-| In the screenshot | Pixels | Against the character | `pixelsPerTile` |
-| ----------------- | -----: | --------------------: | --------------: |
-| the character's height | 35 | 1 | - |
-| a petal cell, 16x16 sheet, size 140 (18 whole petals) | 3.03 | 0.087 | 14.85 |
-| a leaf cell, 8x8 sheet, size 90 (2 whole leaves) | 3.83 | 0.109 | 11.75 |
+| Measured | Miko (28 shots) | Umi (18 shots) |
+| -------- | --------------- | -------------- |
+| Our player's body | 0.567 x 0.467 tiles (config 0.556 x 0.467) | the same |
+| The boss, in the fight | 1.983 x 2.250 tiles | 2.333 x 2.083 tiles |
+| Width of a shot | 0.533 (petal-small-75) to 1.267 (warning-180) | 0.383 (rain-small) to 1.183 (curse-180) |
+| Difference from the rule | 0 on 8 shots, -0.01 on 8, -0.03 on 3, -0.04 on 4; 5 shots (petal, bolt, bolt-90, bolt-80, leaf) have no size of their own to compare with | 0 on all 18 (the markers and rains are 0.4 to 0.67 tall, as their art is) |
+| Worst Miko shots | `miko-petal-scythe-85`, `miko-flower-star-120`, `miko-petal-bolt-120` and `miko-petal-spike-120`, each -0.04 tiles | - |
 
-The character is about 26 pixels wide without its sword, and ours is 0.556 tiles wide. Its 35 pixels of height are the 0.778 tiles our character had before its hitbox, and with it its drawing, was cut to 0.467. Both give about 45 screenshot pixels for one of our tiles, so a petal (34 pixels, 0.75 tiles) keeps its ratio to the character's width. It looks larger next to our character's height than in the original, because of that cut. The bolts are not in the screenshot; they take the leaf's scale, as both come from an 8x8 sheet. At equal size a cell of the 16x16 sheet is drawn half as large as a cell of an 8x8 sheet, within 2%.
+The Miko differences are the rounded `pixelsPerTile` of the data against the exact `1000 / Size`: the largest, 0.04 tiles, is about 5% of a shot. They are not a rule of ours. The character's height is 0.467 tiles, 0.8 in the client; the owner keeps it (owner-decisions 2 and 3), so every shot looks larger next to our character than in the original.
+
+**Screenshots.** `app/moonlight-shots.local/miko/` holds two pictures of each of the eight phases, `phase-N.png` at 9 to 12 s and `phase-N-b.png` 8 s later, and `rest.png`. All sixteen were looked at: the phase names read "Nature's Cycle" and "Life's Everlasting Bloom", the lantern's outer circle shows on the floor, and no shot is cut off or out of scale next to the character.
 
 Miko herself is our own drawing, on the boss card and in the fight. The client draws a character with its feet on its position and a shot 0.5 tiles above its point; we draw shots on their points, so her feet stand 0.5 tiles below her position, at 1000 / 140 = 7.143 cells a tile (16 rows, 2.24 tiles; `positionShare` 0.777). Her 2.0 x 2.0 struck area is centred on her position and she can pass the walls (`ignoresWalls`).
 
