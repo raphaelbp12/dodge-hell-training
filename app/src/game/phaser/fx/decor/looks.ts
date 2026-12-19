@@ -38,7 +38,7 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "killer-bee-nest-blue": { kind: "nest", accent: c.wingBlue },
   "killer-bee-nest-red": { kind: "nest", accent: c.wingRed },
   "killer-bee-nest-yellow": { kind: "nest", accent: c.wingYellow },
-  "crystal-worm-child-head": boss("crystal-worm", 14),
+  "crystal-worm-child-head": boss("crystal-worm", 10),
   "celestial-prism": boss("celestial", 10),
   "celestial-gunner": { kind: "turret", accent: c.lilac },
   "loom-core": boss("loom", 15 / 2),

@@ -13,7 +13,7 @@ On 2026-12-19 the owner replaced the boss copies with drawings made for this gam
 | `killer-bee-queen` | Killer Bee Queen | new | 17 x 16 |
 | `kitsune-umi` | Kitsune Umi | new | 19 x 17 |
 | `miasma` | Chancellor Dammah | new | 17 x 16 |
-| `crystal-worm` | Crystal Worm | new | 22 x 23 |
+| `crystal-worm` | Crystal Worm, its head only: the head is the monster (owner, 2026-12-19) | new | 15 x 14 |
 | `patience` | The Forgotten King | the wiki sprite's outline | 22 x 26 |
 | `celestial` | Oryx the Mad God 3, exalted form | the wiki sprite's outline | 25 x 29 |
 | `leucoryx` | Archbishop Leucoryx | the wiki sprite's outline | 15 x 16 |
