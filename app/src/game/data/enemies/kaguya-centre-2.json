@@ -1,0 +1,746 @@
+{
+  "comment": "Kaguya's pattern helper for Thunder Dome (docs/exalted-sanctum/sheets/kaguya.md, phase 2): hidden and at the fight centre. It fires her bolts (from her place, a list of her places), the marks and the booms, and spawns a dome helper one step before each dome.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 0.1,
+    "heightTiles": 0.1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "spawnWaves": [
+    {
+      "archetype": "kaguya-dome-k3",
+      "firstSpawnSeconds": 2.5833,
+      "everySeconds": 13.6,
+      "patterns": [
+        [
+          {
+            "x": -0.06179,
+            "y": -1.148339
+          }
+        ],
+        [
+          {
+            "x": -0.881467,
+            "y": 0.738591
+          }
+        ],
+        [
+          {
+            "x": 1.119799,
+            "y": 0.261822
+          }
+        ],
+        [
+          {
+            "x": -0.462607,
+            "y": -1.052851
+          }
+        ]
+      ],
+      "maxConcurrent": 1,
+      "patternSelection": "cycle"
+    },
+    {
+      "archetype": "kaguya-dome-k2",
+      "firstSpawnSeconds": 4.3833,
+      "everySeconds": 13.6,
+      "patterns": [
+        [
+          {
+            "x": -1.062615,
+            "y": -0.439715
+          }
+        ],
+        [
+          {
+            "x": 0.285993,
+            "y": 1.113871
+          }
+        ],
+        [
+          {
+            "x": 0.719342,
+            "y": -0.897244
+          }
+        ],
+        [
+          {
+            "x": -1.149407,
+            "y": -0.036925
+          }
+        ]
+      ],
+      "maxConcurrent": 1,
+      "patternSelection": "cycle"
+    },
+    {
+      "archetype": "kaguya-dome-k2",
+      "firstSpawnSeconds": 6.1833,
+      "everySeconds": 13.6,
+      "patterns": [
+        [
+          {
+            "x": -0.855154,
+            "y": 0.768903
+          }
+        ],
+        [
+          {
+            "x": 1.128254,
+            "y": 0.222582
+          }
+        ],
+        [
+          {
+            "x": -0.49907,
+            "y": -1.036064
+          }
+        ],
+        [
+          {
+            "x": -0.855154,
+            "y": 0.768903
+          }
+        ]
+      ],
+      "maxConcurrent": 1,
+      "patternSelection": "cycle"
+    },
+    {
+      "archetype": "kaguya-dome-k3",
+      "firstSpawnSeconds": 7.9833,
+      "everySeconds": 13.6,
+      "patterns": [
+        [
+          {
+            "x": 0.324693,
+            "y": 1.103211
+          }
+        ],
+        [
+          {
+            "x": 0.687591,
+            "y": -0.921802
+          }
+        ],
+        [
+          {
+            "x": -1.149996,
+            "y": 0.003211
+          }
+        ],
+        [
+          {
+            "x": 0.324693,
+            "y": 1.103211
+          }
+        ]
+      ],
+      "maxConcurrent": 1,
+      "patternSelection": "cycle"
+    },
+    {
+      "archetype": "kaguya-dome-k2",
+      "firstSpawnSeconds": 9.7833,
+      "everySeconds": 13.6,
+      "patterns": [
+        [
+          {
+            "x": 1.135335,
+            "y": 0.183071
+          }
+        ],
+        [
+          {
+            "x": -0.534924,
+            "y": -1.018016
+          }
+        ],
+        [
+          {
+            "x": -0.493275,
+            "y": 1.038836
+          }
+        ],
+        [
+          {
+            "x": 1.135335,
+            "y": 0.183071
+          }
+        ]
+      ],
+      "maxConcurrent": 1,
+      "patternSelection": "cycle"
+    },
+    {
+      "archetype": "kaguya-dome-k3",
+      "firstSpawnSeconds": 11.5833,
+      "everySeconds": 13.6,
+      "patterns": [
+        [
+          {
+            "x": 0.655001,
+            "y": -0.945237
+          }
+        ],
+        [
+          {
+            "x": -1.149183,
+            "y": 0.043344
+          }
+        ],
+        [
+          {
+            "x": 0.724342,
+            "y": 0.893212
+          }
+        ],
+        [
+          {
+            "x": 0.655001,
+            "y": -0.945237
+          }
+        ]
+      ],
+      "maxConcurrent": 1,
+      "patternSelection": "cycle"
+    },
+    {
+      "archetype": "kaguya-dome-k3",
+      "firstSpawnSeconds": 13.3833,
+      "everySeconds": 13.6,
+      "patterns": [
+        [
+          {
+            "x": -0.570126,
+            "y": -0.998727
+          }
+        ],
+        [
+          {
+            "x": -0.45672,
+            "y": 1.055418
+          }
+        ],
+        [
+          {
+            "x": 1.118319,
+            "y": -0.268072
+          }
+        ],
+        [
+          {
+            "x": -0.570126,
+            "y": -0.998727
+          }
+        ]
+      ],
+      "maxConcurrent": 1,
+      "patternSelection": "cycle"
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase-2-thunder-dome",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "bolts-a",
+          "projectile": "kaguya-k-4",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 3,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 270,
+            "clockwiseDegreesPerSecond": 0,
+            "perVolleyAdvanceDegrees": 30
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1.6,
+            "initialDelaySeconds": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 1.15,
+                "y": 0
+              },
+              {
+                "x": 0.621614,
+                "y": -0.96752
+              },
+              {
+                "x": -0.477993,
+                "y": -1.045955
+              },
+              {
+                "x": -1.138357,
+                "y": -0.163229
+              },
+              {
+                "x": -0.752648,
+                "y": 0.869494
+              },
+              {
+                "x": 0.324693,
+                "y": 1.103211
+              },
+              {
+                "x": 1.103663,
+                "y": 0.323152
+              },
+              {
+                "x": 0.868443,
+                "y": -0.753862
+              },
+              {
+                "x": -0.164818,
+                "y": -1.138128
+              },
+              {
+                "x": -1.046622,
+                "y": -0.476532
+              },
+              {
+                "x": -0.966652,
+                "y": 0.622964
+              },
+              {
+                "x": 0.001606,
+                "y": 1.149999
+              },
+              {
+                "x": 0.968387,
+                "y": 0.620263
+              },
+              {
+                "x": 1.045287,
+                "y": -0.479453
+              },
+              {
+                "x": 0.161639,
+                "y": -1.138584
+              },
+              {
+                "x": -0.870544,
+                "y": -0.751434
+              },
+              {
+                "x": -1.102757,
+                "y": 0.326233
+              },
+              {
+                "x": -0.321611,
+                "y": 1.104113
+              },
+              {
+                "x": 0.755074,
+                "y": 0.867389
+              },
+              {
+                "x": 1.137897,
+                "y": -0.166407
+              },
+              {
+                "x": 0.47507,
+                "y": -1.047286
+              },
+              {
+                "x": -0.624314,
+                "y": -0.965781
+              },
+              {
+                "x": -1.149996,
+                "y": 0.003211
+              },
+              {
+                "x": -0.61891,
+                "y": 0.969253
+              },
+              {
+                "x": 0.480912,
+                "y": 1.044617
+              },
+              {
+                "x": 1.138808,
+                "y": 0.160049
+              },
+              {
+                "x": 0.750217,
+                "y": -0.871593
+              },
+              {
+                "x": -0.327772,
+                "y": -1.1023
+              },
+              {
+                "x": -1.104561,
+                "y": -0.320069
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "bolts-b",
+          "projectile": "kaguya-k-4",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 3,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 330,
+            "clockwiseDegreesPerSecond": 0,
+            "perVolleyAdvanceDegrees": 30
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1.6,
+            "initialDelaySeconds": 0.8
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 1.009296,
+                "y": -0.5512
+              },
+              {
+                "x": 0.081822,
+                "y": -1.147086
+              },
+              {
+                "x": -0.920841,
+                "y": -0.688877
+              },
+              {
+                "x": -1.077314,
+                "y": 0.402362
+              },
+              {
+                "x": -0.243808,
+                "y": 1.123858
+              },
+              {
+                "x": 0.81374,
+                "y": 0.812605
+              },
+              {
+                "x": 1.123517,
+                "y": -0.245377
+              },
+              {
+                "x": 0.400858,
+                "y": -1.077874
+              },
+              {
+                "x": -0.690162,
+                "y": -0.919878
+              },
+              {
+                "x": -1.14697,
+                "y": 0.083423
+              },
+              {
+                "x": -0.549791,
+                "y": 1.010064
+              },
+              {
+                "x": 0.552609,
+                "y": 1.008525
+              },
+              {
+                "x": 1.147199,
+                "y": 0.08022
+              },
+              {
+                "x": 0.687591,
+                "y": -0.921802
+              },
+              {
+                "x": -0.403866,
+                "y": -1.076751
+              },
+              {
+                "x": -1.124198,
+                "y": -0.242239
+              },
+              {
+                "x": -0.811468,
+                "y": 0.814874
+              },
+              {
+                "x": 0.246946,
+                "y": 1.123173
+              },
+              {
+                "x": 1.078433,
+                "y": 0.399352
+              },
+              {
+                "x": 0.918914,
+                "y": -0.691446
+              },
+              {
+                "x": -0.085025,
+                "y": -1.146853
+              },
+              {
+                "x": -1.010831,
+                "y": -0.54838
+              },
+              {
+                "x": -1.007753,
+                "y": 0.554017
+              },
+              {
+                "x": -0.078618,
+                "y": 1.14731
+              },
+              {
+                "x": 0.922761,
+                "y": 0.686303
+              },
+              {
+                "x": 1.076186,
+                "y": -0.405369
+              },
+              {
+                "x": 0.240669,
+                "y": -1.124535
+              },
+              {
+                "x": -0.816006,
+                "y": -0.810329
+              },
+              {
+                "x": -1.122827,
+                "y": 0.248514
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "marks",
+          "projectile": "kaguya-mark",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": -7.5,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 2,
+              "arcDegrees": 15
+            }
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 2.81,
+            "initialDelaySeconds": 8.45
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 5.196152,
+                "y": 3
+              },
+              {
+                "x": -3.856726,
+                "y": 4.596267
+              },
+              {
+                "x": -3.856726,
+                "y": -4.596267
+              },
+              {
+                "x": 5.196152,
+                "y": -3
+              },
+              {
+                "x": 2.052121,
+                "y": 5.638156
+              },
+              {
+                "x": -5.908847,
+                "y": 1.041889
+              },
+              {
+                "x": 0,
+                "y": -6
+              },
+              {
+                "x": 5.908847,
+                "y": 1.041889
+              },
+              {
+                "x": -2.052121,
+                "y": 5.638156
+              },
+              {
+                "x": -5.196152,
+                "y": -3
+              },
+              {
+                "x": 3.856726,
+                "y": -4.596267
+              },
+              {
+                "x": 3.856726,
+                "y": 4.596267
+              },
+              {
+                "x": -5.196152,
+                "y": 3
+              },
+              {
+                "x": -2.052121,
+                "y": -5.638156
+              },
+              {
+                "x": 5.908847,
+                "y": -1.041889
+              },
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": -5.908847,
+                "y": -1.041889
+              },
+              {
+                "x": 2.052121,
+                "y": -5.638156
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "booms",
+          "projectile": "kaguya-ha-13",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 12,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 180,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 2.81,
+            "initialDelaySeconds": 10.03
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 5.196152,
+                "y": 3
+              },
+              {
+                "x": -3.856726,
+                "y": 4.596267
+              },
+              {
+                "x": -3.856726,
+                "y": -4.596267
+              },
+              {
+                "x": 5.196152,
+                "y": -3
+              },
+              {
+                "x": 2.052121,
+                "y": 5.638156
+              },
+              {
+                "x": -5.908847,
+                "y": 1.041889
+              },
+              {
+                "x": 0,
+                "y": -6
+              },
+              {
+                "x": 5.908847,
+                "y": 1.041889
+              },
+              {
+                "x": -2.052121,
+                "y": 5.638156
+              },
+              {
+                "x": -5.196152,
+                "y": -3
+              },
+              {
+                "x": 3.856726,
+                "y": -4.596267
+              },
+              {
+                "x": 3.856726,
+                "y": 4.596267
+              },
+              {
+                "x": -5.196152,
+                "y": 3
+              },
+              {
+                "x": -2.052121,
+                "y": -5.638156
+              },
+              {
+                "x": 5.908847,
+                "y": -1.041889
+              },
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": -5.908847,
+                "y": -1.041889
+              },
+              {
+                "x": 2.052121,
+                "y": -5.638156
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -48,6 +48,25 @@ import mikoBurstSpawnerData from "../data/enemies/miko-burst-spawner.json";
 import mikoDancerData from "../data/enemies/miko-dancer.json";
 import mikoFanCasterData from "../data/enemies/miko-fan-caster.json";
 import mikoLanternData from "../data/enemies/miko-lantern.json";
+import kaguyaCentre1Data from "../data/enemies/kaguya-centre-1.json";
+import kaguyaBolt7CrossData from "../data/enemies/kaguya-bolt-7-cross.json";
+import kaguyaBolt7PlusData from "../data/enemies/kaguya-bolt-7-plus.json";
+import kaguyaCentre7Data from "../data/enemies/kaguya-centre-7.json";
+import kaguyaCentre6Data from "../data/enemies/kaguya-centre-6.json";
+import kaguyaHex5Data from "../data/enemies/kaguya-hex-5.json";
+import kaguyaCentre5Data from "../data/enemies/kaguya-centre-5.json";
+import kaguyaDrummerData from "../data/enemies/kaguya-drummer.json";
+import kaguyaLanternData from "../data/enemies/kaguya-lantern.json";
+import kaguyaWallAData from "../data/enemies/kaguya-wall-a.json";
+import kaguyaWallBData from "../data/enemies/kaguya-wall-b.json";
+import kaguyaWallCData from "../data/enemies/kaguya-wall-c.json";
+import kaguyaWallDData from "../data/enemies/kaguya-wall-d.json";
+import kaguyaCentre2Data from "../data/enemies/kaguya-centre-2.json";
+import kaguyaDomeK2Data from "../data/enemies/kaguya-dome-k2.json";
+import kaguyaDomeK3Data from "../data/enemies/kaguya-dome-k3.json";
+import kaguyaCentre3Data from "../data/enemies/kaguya-centre-3.json";
+import kaguyaDrumData from "../data/enemies/kaguya-drum.json";
+import kaguyaCentre4Data from "../data/enemies/kaguya-centre-4.json";
 import mikoEdgeSpawnerData from "../data/enemies/miko-edge-spawner.json";
 import mikoWalker1Data from "../data/enemies/miko-walker-1.json";
 import mikoWalker2Data from "../data/enemies/miko-walker-2.json";
@@ -253,6 +272,25 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "miko-dancer": mikoDancerData,
   "miko-fan-caster": mikoFanCasterData,
   "miko-lantern": mikoLanternData,
+  "kaguya-drummer": kaguyaDrummerData,
+  "kaguya-lantern": kaguyaLanternData,
+  "kaguya-centre-1": kaguyaCentre1Data,
+  "kaguya-bolt-7-cross": kaguyaBolt7CrossData,
+  "kaguya-bolt-7-plus": kaguyaBolt7PlusData,
+  "kaguya-centre-7": kaguyaCentre7Data,
+  "kaguya-centre-6": kaguyaCentre6Data,
+  "kaguya-hex-5": kaguyaHex5Data,
+  "kaguya-centre-5": kaguyaCentre5Data,
+  "kaguya-wall-a": kaguyaWallAData,
+  "kaguya-wall-b": kaguyaWallBData,
+  "kaguya-wall-c": kaguyaWallCData,
+  "kaguya-wall-d": kaguyaWallDData,
+  "kaguya-centre-4": kaguyaCentre4Data,
+  "kaguya-drum": kaguyaDrumData,
+  "kaguya-centre-3": kaguyaCentre3Data,
+  "kaguya-dome-k3": kaguyaDomeK3Data,
+  "kaguya-dome-k2": kaguyaDomeK2Data,
+  "kaguya-centre-2": kaguyaCentre2Data,
   "miko-edge-spawner": mikoEdgeSpawnerData,
   "miko-walker-1": mikoWalker1Data,
   "miko-walker-2": mikoWalker2Data,

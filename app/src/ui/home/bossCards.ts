@@ -76,6 +76,16 @@ export const BOSS_CARDS: readonly BossCard[] = [
     unpolished: true,
   },
   {
+    id: "drummer-kaguya",
+    displayName: "Drummer Kaguya",
+    group: "RotMG",
+    place: "Moonlight Village",
+    portal: "moonlight-village",
+    accent: "#5AA9E6",
+    encounterIds: ["drummer-kaguya"],
+    unpolished: true,
+  },
+  {
     id: "patience",
     displayName: "Shatters: Patience",
     group: "RotMG",

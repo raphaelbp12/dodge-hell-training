@@ -13,12 +13,12 @@ test("every encounter is on exactly one card, and the default encounter's card l
   expect(BOSS_CARDS[0].encounterIds).toEqual([DEFAULT_ENCOUNTER_ID]);
 });
 
-test("Loom, Orrery, Foundry and Switchyard are Custom, Oryx 3 holds its three fights, and only the Queen and Dancer Miko are unpolished", () => {
+test("Loom, Orrery, Foundry and Switchyard are Custom, Oryx 3 holds its three fights, and only the Queen, Dancer Miko and Drummer Kaguya are unpolished", () => {
   const ids = (cards: typeof BOSS_CARDS) => cards.map((card) => card.id);
   expect(ids(BOSS_CARDS.filter((card) => card.group === "Custom"))).toEqual(["loom", "orrery", "foundry", "switchyard"]);
   expect(cardOf("foundry")).toMatchObject({ displayName: "Foundry", accent: "#E58B4A", encounterIds: ["foundry"] });
   expect(cardOf("switchyard")).toMatchObject({ displayName: "Switchyard", accent: "#6FE0C0", encounterIds: ["switchyard"] });
-  expect(ids(BOSS_CARDS.filter((card) => card.unpolished))).toEqual(["killer-bee-queen", "dancer-miko", "sage-genji"]);
+  expect(ids(BOSS_CARDS.filter((card) => card.unpolished))).toEqual(["killer-bee-queen", "dancer-miko", "sage-genji", "drummer-kaguya"]);
   for (const id of ["miasma", "leucoryx", "celestial"]) expect(cardOf(id).displayName).toBe("Oryx 3");
   expect(() => cardOf("nope")).toThrow(/nope/);
 });

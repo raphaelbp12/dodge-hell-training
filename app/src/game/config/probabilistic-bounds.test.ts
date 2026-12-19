@@ -114,21 +114,23 @@ describe("existing encounter bounds", () => {
     // Plan V61 phase 177: the eleven Switchyard projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Dancer Miko: the eight Miko projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Kitsune Umi takes the real fight's shots (rules version v7), which changed every figure below; no other encounter's data or behaviour changed.
-    // Sage Genji's phases 1 to 8 (lane C2): his projectiles raise the shared figures of every encounter, as the largest body of the catalog sets them; no other encounter's data or behaviour changed.
-    loom: [334670, 19410860],
-    miasma: [870164, 50469512],
-    patience: [2013720, 116795760],
-    "killer-bee-queen": [170946, 9914868],
-    celestial: [597396, 34648968],
-    orrery: [723486, 41962188],
-    "kitsune-umi": [33258, 1928964],
-    leucoryx: [7534669, 437010802],
+    // Sage Genji (phases 1 to 8) and Drummer Kaguya (phases 1 to 7): its helpers and the shots of the dome join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
+    loom: [441970, 25634260],
+    miasma: [1149144, 66650352],
+    patience: [2657520, 154136160],
+    "killer-bee-queen": [235326, 13648908],
+    celestial: [790536, 45851088],
+    orrery: [959546, 55653668],
+    "kitsune-umi": [43988, 2551304],
+    leucoryx: [9943554, 576726132],
     // Plan V60 phase 169: Foundry's own figures. Its wheels fire every 0.25 s and its longest shot lives 2.75 s.
-    foundry: [50229, 2913282],
+    foundry: [66324, 3846792],
     // Plan V61 phase 177: Switchyard's own figures. Its fastest source is a rail every 0.1 s, and its longest shot lives 22 tiles at 6 tiles/s.
-    switchyard: [50147, 2908526],
+    switchyard: [66242, 3842036],
     // Dancer Miko's own figures. Its two petal fans fire five shots every 0.6 s.
-    "dancer-miko": [65795, 3816110],
+    "dancer-miko": [87255, 5060790],
+    // Drummer Kaguya's own figures: the strike lists of Rhythm of an Empty Heart and its walls.
+    "drummer-kaguya": [103530, 6004740],
     // Sage Genji's own figures; each phase of his raises them.
     "sage-genji": [58964, 3419912],
   };

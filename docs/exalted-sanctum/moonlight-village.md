@@ -285,6 +285,73 @@ Finale, lantern phase, 60 s. The player holds all three dancers' conditions in i
 ### The Circling Shots
 
 `genji-h1-19/20/21` and `genji-h2-18/19/20` fly straight for 0.333 s at their own speed and then circle the point they left (radius 1.0, 2.0, 3.0, 1.0, 2.0 and 2.33 tiles). `sage-genji-circles.test.ts` follows one shot of each in the fight at four ages (0.2, 1.0, 2.5, 5.0 s). The straight leg matches the formula to 1e-6 tiles. On the circle the engine's path wanders from the ideal one by up to 4 percent of the radius and 3.6 degrees round it (the largest seen is 0.07 tiles at radius 1.0 and 0.19 tiles at radius 3.0), because the engine turns once a step; the test accepts 6 percent and 4 degrees.
+## Drummer Kaguya: Encounter `drummer-kaguya`
+
+All seven phases are ported. Each phase spawns its own helpers and lantern (`despawnOnExit`, `staysThroughSubPhases`): at the start of a phase only its own exist, in a whole fight and in a drill from any phase. The lantern's zone is the extract's: 1.75 tiles at x1.6667 (1 s of charge counts as 1/60 s), 3.5 tiles at x1.1111, 20 HP a second within 3.5 tiles unless the player is Sick, Bleeding cured. Her phases give Pet Stasis (In Combat does not exist here); only the finale gives Sick, Drought, Pet Stasis and Silenced. Follows `sheets/kaguya.md`.
+
+### Differences From The Source
+
+- Her nine slides are chains of eight `move-to-point` chords on the circle of radius 7 and not `orbit`: the config guard keeps orbit radius plus body circumradius inside the arena's 7.5, and her 2 x 2 body does not fit at radius 7. The chords leave her up to 0.04 tiles inside the circle.
+- A hold and slide window is 350 steps, 5.8333 s, against 5.83 s in the sheet: up to 0.03 s of drift by the ninth.
+- The lightning picture of a strike stays 0.4 s after its hit, not 2 s, so it does not read as a hazard. It is a harmless shot.
+- Strikes are drawn as a ring of the hit radius while they wait, and as a disc on the hit. The extract has no such marker.
+- The phase's 1,458 strikes are listed in full; the last ones fall after the 60 s clock and never fire.
+- Her sprite is our own drawing (9 x 16 cells). It is drawn as Dancer Miko is: 1000 / 140 cells of the original per tile, feet 0.5 tiles below her position, because the recreation's client draws every shot 0.5 tiles above its point and we draw shots on their points. Her body is the extract's 2.0 x 2.0 tiles at her position, and she ignores walls.
+
+### Phase 2: Thunder Dome
+
+- She has no sub-phases: one `orbit` of radius 1.15 with `initialPhaseDegrees 0` puts her on the script's circle from the start. The sheet's JOIN (a walk to her place at 1.1 s) would give her sub-phases, and a sub-phase change removes the helper; the first 1.1 s differ by at most about 1 tile.
+- The opening of a dome is any angle (the width is exact), and K-2 or K-3 follow a fixed order (K-3, K-2, K-2, K-3, K-2, K-3, K-3), as the sheet proposes.
+- A mark is shown from 8.45 s, 1.38 s before its pairs, instead of 1.8 s.
+- Her bolts (2.1) leave from the list of her places, so a bolt starts up to 0.02 tiles from where she is drawn.
+
+### Phase 3: Chorus Of Thundering Drums
+
+- She circles at radius 0.49 with one `orbit` and `initialPhaseDegrees 0`, as in phase 2 (her first 0.5 s differ by under 1 tile).
+- The drum helper is born one step before the script's tick, so its rows come up to 0.011 s earlier than the sheet's times.
+- Drum angles, the start of 3.1 and the singles of 3.9 are drawn from 6, 6 and 7 values instead of continuously, and the second set's angle is drawn like the others (not the first plus 60). The pair of 3.10 has no random 8 degrees.
+- The helper circle of 3.11 starts at bearing 0, not at the first set's angle; its random 6 to 11 degrees are six whole degrees. The second rings of 3.12 are written: 11 beats (2, 4, 7, 9, 12, 14, 17, 19, 22, 26, 29) alternately from the next helper and the one after.
+- 3.2 is left out (no damage, no picture). The lantern joins its circle at 1.2 s with two sub-phases, as the sheet proposes; it is up to 0.8 tiles from the script's chase before 1.54 s.
+- The dodge check (a greedy search of nine moves, 0.5 s ahead, every 0.1 s; HP floored at 400 so that healing shows) with the extract's zone and 20 HP/s healing: a bot that ignores the lantern is hit 17 times, loses 1,300 HP and is healed 366 (by chance, when it stands near the lantern); a bot that keeps within 3.5 tiles of the lantern when it can is hit 5 to 7 times, loses 255 to 315 HP and is healed 208 to 255, and the zone ends the phase at 47 to 50 s. The values are the script's; the heavy hits come from the 18-shot rings of the helper circle (HB-10, 40 damage), so the phase is meant to be fought from the lantern.
+- Her first helper rows are tested for the first set only; the later sets use the same attacks.
+
+### Phase 4: Lightning Rod
+
+- Only the variant "orbit" is built (the sheet's proposal); "own" and "marks" are never seen. In the extract one of the three is drawn for each run.
+- Each warning of 4.9 and 4.11 is two straight parts (a harmless shot cannot bend): the first from radius 12, the second 0.35 s later from radius 7.04. The ring turns 28.65 degrees a second, so each part comes up to 0.017 s late and up to 0.1 tiles from the sheet's place.
+- The dodge check (a greedy search of nine moves, 0.6 s ahead, every 0.1 s) is hit once (70 HP, a `kaguya-h1-6` shot at 22.4 s) in the 46.4 s; phase 2 is never hit.
+
+### Sonic Projection (phase 5, variant "own")
+
+Tested against the sheet by `drummer-kaguya-phase-5.test.ts`; fires 5.1 to 5.8 are all tested. Dodge check (throwaway, nine moves looked ahead 0.5 s every 0.1 s, one seed): cleared at 46.4 s with 3 hits, 240 of 775 HP; a bot that ignores the hexes died at 20 s, so the hexes and the rings near her are the phase's danger.
+
+- Her three rings of 5.3 are a written order, 11 volleys of each kind (a fixed shuffle), not a draw (gap G4). The start angle is random in steps of 12, 10 and 10 degrees from her own heading.
+- Stunned 1 s of the strike does not exist in this game: the strike deals 80 and nothing else.
+- Strikes: 760 are on the sheet's lines; the 40 whose hit would come after 46.4 s are left out (720). A strike is a ring of radius 0.9 while it waits (0.8 s from 0.2 s after its time) and a disc on its hit; the disc stays 0.4 s, not 2.2 s (one still frame, G11). The hit is a circle of 0.9 around the player's point, the script's area.
+- Her first 0.5 s: she walks from where she stands to (2.31, -0.64) in 0.5 s at 4.8 tiles/s, which is exact only from the fight centre (the drill start); in a full fight she comes from the end of the phase before and is on the circle a little later.
+- The hex helper steps 0.003 tiles a second toward the centre so that its five attacks read one heading; it stands 0.05 tiles from the centre at 0, 20 or 40 degrees, as on the sheet.
+- The two other sets of lines of the sheet ("orbit", "marks") are not built; this is "own".
+
+### Unfaltering Drums (phase 6)
+
+Tested by `drummer-kaguya-phase-6.test.ts`; fires 6.1 to 6.16 are all tested. Dodge check (throwaway bot, one seed): cleared at 46.4 s with 1 hit, 40 of 775 HP.
+
+- Drum warning and shot are one shot, `kaguya-drum-shot`: a still warning at each corner of the drum for 1.72 s, then `kaguya-hb-2`. The corners stand instead of a ring 1.2 tiles around the drum, and the warning ends with the shot instead of 0.7 s before it.
+- The three circling drum helpers are not enemies: the rings leave from the places of one hidden helper's `ring` and `LIST`. The fans of 6.8 to 6.13 use a list of the helper's places computed for each volley time (14 and 13 places).
+- Her ring 6.14 starts at one of six angles 15 degrees apart from her own heading, which turns. Her first volley (0.37 s) falls inside her 0.5 s walk to the circle, up to 1.5 tiles from the script.
+- The drums' places (6 pairs) are drawn once for each burst, both volleys of a burst the same.
+- 6.1 may end with a 0-damage hit on the player if it stands on a warning when it ends (gap G2).
+- A drill that starts after phase 1 keeps phase 1's helper and lantern from the fight's start; `kaguya-b-test-support.ts` removes them. Real fights remove them at the phase's end.
+
+### Light within the Storm (phase 7, the finale)
+
+Tested by `drummer-kaguya-phase-7.test.ts`; fires 7.1 to 7.15 are tested (7.6 is left out). A test shows Sick, Drought and Silenced hold in the finale and not in Unfaltering Drums nor in the rest before it. Dodge check (throwaway bot, one seed): cleared at 40.6 s (in the zone) with 10 hits, 360 of 775 HP.
+
+- 7.1 and 7.2 are written the full way: one attack for each helper and volley (92), each a `one-of` of five tilts from -20 to 20 in steps of 10 (the script draws any tilt; up to 5 degrees, 1 tile at the centre).
+- Starts of 7.8 to 7.13 are three angles 10 degrees apart (up to 5 degrees). 7.12 fires 12 shots instead of 14 (two directions lose their second shot).
+- Bolts: 20 places (a grid of 16 within 0.4 of the centre and 4 at 4.7 tiles) instead of any; the order of cross and plus is written (crosses are bolts 3, 6 and 10 of each bag of ten). A bolt helper is spawned at 2.2 + 4 n s, so its first warning is at 3.0 s.
+- Her warning (7.7) stands at the script's places, not at where our Kaguya stands (up to 2.3 tiles in the first 2 s, 0.07 tiles of drift after).
+- Lantern: up to 0.35 tiles from the script in the first 1.8 s.
 
 ## Shots Against The Wiki
 

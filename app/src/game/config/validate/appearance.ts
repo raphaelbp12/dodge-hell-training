@@ -44,8 +44,8 @@ export type AuthoredAppearances = Readonly<{
   appearances: Readonly<Record<string, AuthoredAppearance>>;
 }>;
 
-const expectedAppearanceCount = 164;
-const expectedAppearanceTemplateCount = 65;
+const expectedAppearanceCount = 168;
+const expectedAppearanceTemplateCount = 69;
 
 function positiveSafeInteger(value: unknown, path: string): number {
   const number = positiveNumber(value, path);

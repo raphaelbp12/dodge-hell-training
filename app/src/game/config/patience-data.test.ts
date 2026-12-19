@@ -67,7 +67,7 @@ test("identity, arena, player, capacity and permanent conditions match sheet sec
 test("Patience is registered additively, with its own fingerprint entry and no extra encounter", () => {
   expect(ENCOUNTER_LIST.map((e) => e.id)).toContain("patience");
   expect(fingerprint.patience.rulesVersion).toBe("patience-paladin-v4");
-  expect(Object.keys(fingerprint).sort()).toEqual(["celestial", "crystal-worm", "dancer-miko", "foundry", "killer-bee-queen", "kitsune-umi", "leucoryx", "loom", "miasma", "orrery", "patience", "sage-genji", "switchyard"]);
+  expect(Object.keys(fingerprint).sort()).toEqual(["celestial", "crystal-worm", "dancer-miko", "drummer-kaguya", "foundry", "killer-bee-queen", "kitsune-umi", "leucoryx", "loom", "miasma", "orrery", "patience", "sage-genji", "switchyard"]);
   expect(Object.keys(AUTHORED_ARCHETYPES).filter((id) => id.startsWith("patience-")).sort()).toEqual([
     "patience-king",
     "patience-shade",
