@@ -372,6 +372,8 @@
           "radiusTiles": 3.5,
           "clockMultiplier": 1.1111111111111112
         },
+        "healHpPerSecond": 20,
+        "sickBlocksHealing": true,
         "curesBleeding": true
       },
       "spawns": {
