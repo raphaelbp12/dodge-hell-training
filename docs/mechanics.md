@@ -990,7 +990,7 @@ Kitsune Umi is a survive encounter in the 15 x 19 tile `umi-room` rectangle; its
 
 ### Never The Same Place Twice (`drawGroup` with `neverRepeats`)
 
-`volleyOrigins.neverRepeats: true` (gap E16 of [the engine gaps](exalted-sanctum/engine-gaps.md); only `true`, only with `randomSets` and a `drawGroup`) changes how a group draws: beat 0 draws among all sets, and beat n draws, by weight, among all sets except the one beat n-1 drew. Every attack of the group must author it alike and the group needs at least two sets (the validator rejects it otherwise). The answer for a beat is derived from the group's seed alone, replayed from beat 0, so it never depends on which attack asks first or when. Without the field the drawn places are exactly as before.
+`volleyOrigins.neverRepeats: true` (gap E21 of [the engine gaps](exalted-sanctum/engine-gaps.md); only `true`, only with `randomSets` and a `drawGroup`) changes how a group draws: beat 0 draws among all sets, and beat n draws, by weight, among all sets except the one beat n-1 drew. Every attack of the group must author it alike and the group needs at least two sets (the validator rejects it otherwise). The answer for a beat is derived from the group's seed alone, replayed from beat 0, so it never depends on which attack asks first or when. Without the field the drawn places are exactly as before.
 
 ### A Shot Only With The Player In Front (`playerWithinDegrees`)
 

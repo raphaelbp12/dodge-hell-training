@@ -48,3 +48,12 @@ All three sheets found these independently. They replace what the plan, the port
 | `Loop(speed, points)` for a boss | `waypoint-loop` | `move-to-point` sub-phases (E14) |
 
 The sheets' own lists of wrong rules hold the smaller ones. B corrects the porting guide from them.
+
+## Status After The First Pull Request
+
+Built and used: E18 and E19 by Umi and Miko; E1, E15, E17 and E21 by Miko alone. Built, used by no fight yet: E2 (Genji's Crashing Waves, second pull request) and E3, which MV-17 made unused. E4 to E14, E16 and E20 take the data-only way, as listed. Four fields came with the run that these tables do not number; each is in [mechanics.md](../mechanics.md):
+
+- `surviveZone.sickBlocksHealing`: the lantern heals nobody who is Sick, as the recreation's server does.
+- `staysThroughSubPhases` on a phase-level spawn: a helper stays through the sub-phases of its owner's phase (Miko's lanterns).
+- A helper whose phase ends on the survive clock rests together with the primary enemy, for its own `restSeconds` (commit f90df7a): the clock stands still in the primary's rest, so Miko's walkers, born a step later, would otherwise never end their phase.
+- `hitCircleRadiusTiles` beside `hitSquareHalfTiles` (E18), and the edge of both hit areas misses (MV-19).
