@@ -379,3 +379,10 @@ test("the Firework Trail shots run through its ten pictures (cells 330 to 339 of
   for (const id of ["umi-curse", "umi-curse-180"])
     expect(AUTHORED_APPEARANCES.appearances[id]!.tintCycle, id).toEqual({ secondsPerColor: 0.2, colors });
 });
+
+// MV Spirit Projectile (cells 366 to 375 of the 8x8 sheet, 0.2 s each): the middle shade of each cell times 255/214.
+test("the rain shots run through the ten pictures of MV Spirit Projectile, 0.2 s each", () => {
+  const colors = ["#FF7837", "#FFB923", "#FFE018", "#B5E446", "#6EE663", "#63CFDC", "#5EC3FF", "#B6BFE8", "#ECBDC5", "#FF916B"];
+  for (const id of ["umi-rain", "umi-rain-small"])
+    expect(AUTHORED_APPEARANCES.appearances[id]!.tintCycle, id).toEqual({ secondsPerColor: 0.2, colors });
+});

@@ -846,15 +846,15 @@
       "template": "umi-rain",
       "pixelsPerTile": 9.0909,
       "rotationOffsetDegrees": -90,
-      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
+      "tintCycle": { "secondsPerColor": 0.2, "colors": ["#FF7837", "#FFB923", "#FFE018", "#B5E446", "#6EE663", "#63CFDC", "#5EC3FF", "#B6BFE8", "#ECBDC5", "#FF916B"] },
       "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
-      "source": "RealmEye Kitsune Umi page, MV Spirit Projectile, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; pixel grid copied exactly; its three shades in grey so that tintCycle colours them, as the page calls these rainbow shots"
+      "source": "RealmEye Kitsune Umi page, MV Spirit Projectile, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; pixel grid copied exactly; its three shades in grey so that tintCycle colours them, as the page calls these rainbow shots; the ten colours are the middle shades of the object's own ten frames (cells 366 to 375 of the 8x8 extract sheet) x 255/214, 0.2 s each"
     },
     "umi-rain-small": {
       "template": "umi-rain",
       "pixelsPerTile": 10.5263,
       "rotationOffsetDegrees": -90,
-      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
+      "tintCycle": { "secondsPerColor": 0.2, "colors": ["#FF7837", "#FFB923", "#FFE018", "#B5E446", "#6EE663", "#63CFDC", "#5EC3FF", "#B6BFE8", "#ECBDC5", "#FF916B"] },
       "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
       "source": "umi-rain at Size 95"
     },

@@ -818,7 +818,7 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 
 **Why deferred.** It was found while reviewing the Moonlight Village screenshots; it is outside that branch, and the owner has not approved a fix.
 
-**Blocked on.** A user decision that players without a graphics card matter, and a cause found by comparing the two renderers (`app/moonlight-shots.local/gpu/`).
+**Blocked on.** A user decision that players without a graphics card matter, and a cause found by comparing the two renderers (the same paused moment drawn by SwiftShader shows pieces of turned sprites missing; drawn by the NVIDIA card through Direct3D 11 it is whole).
 
 **Fidelity gap this leaves.** Players whose browser has no graphics card may see turned sprites with pieces missing; the hit areas are unchanged.
 

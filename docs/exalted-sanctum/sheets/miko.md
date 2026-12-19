@@ -54,7 +54,7 @@ Angles: 0 east, 90 south, positive clockwise. Places: tiles from the fight centr
 
 **Differences that every phase keeps**, beyond its own list:
 
-1. The source waits 5.4 s after a lantern phase and 5.2 s after a damage phase with no attacks, and 7.3 s after Youthful Spring before the finale; we wait 0 (gap G10).
+1. The source waits 5.4 s after a lantern phase and 5.2 s after a damage phase with no attacks, and 7.3 s after Youthful Spring before the finale; we wait the same (the rests are built).
 2. Any volley due at 0 s fires one step (0.017 s) later.
 3. Hit area: see the table above (gap G9).
 4. The clock's speed inside the lantern's zones (gap G8). In a damage phase her health also follows the player's damage, which we replace by the factor 2.
