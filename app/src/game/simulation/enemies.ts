@@ -122,7 +122,7 @@ export function createEnemy(
     subPhaseEnteredAtSeconds: spawnedAtSeconds,
     spawnedByEnemyId: options.spawnedByEnemyId ?? null,
     despawnOnExit: options.despawnOnExit ?? false,
-    staysThroughSubPhases: options.staysThroughSubPhases ?? false,
+    ...(options.staysThroughSubPhases ? { staysThroughSubPhases: true } : {}),
     ...(ownerDistanceTiles === undefined ? {} : { ownerDistanceAtSpawnTiles: ownerDistanceTiles }),
     ...(instanceDelay === undefined ? {} : { instanceInitialAttackDelaySeconds: instanceDelay }),
     ...(instanceOrbitPhase === undefined ? {} : { instanceOrbitPhaseDegrees: instanceOrbitPhase }),

@@ -290,6 +290,6 @@ test("neverRepeats is true, needs a drawGroup, and a hand-built group needs two 
     volleyOrigins: { positionsTiles: [{ x: 1, y: 2 }, { x: 3, y: 4 }], jitterTiles: 0, jitterSteps: 1, randomSets: [{ weight: 1, indices: [0] }, { weight: 1, indices: [1] }], ...extra },
   });
   expect(() => validateAttackSpec(base, sets({ drawGroup: "g", neverRepeats: true }))).not.toThrow();
-  rejects(sets({ drawGroup: "g", neverRepeats: false } as object), "neverRepeats must be true when present");
+  rejects(sets({ drawGroup: "g", neverRepeats: false } satisfies object), "neverRepeats must be true when present");
   rejects(sets({ neverRepeats: true }), "neverRepeats needs a drawGroup");
 });

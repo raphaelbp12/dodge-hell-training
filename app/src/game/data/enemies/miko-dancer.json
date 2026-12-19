@@ -8,7 +8,7 @@
     "shape": "beveled-octagon",
     "widthTiles": 2,
     "heightTiles": 2,
-    "offsetYTiles": -0.79
+    "ignoresWalls": true
   },
   "initialHeadingDegrees": 0,
   "contactDamageHp": 0,
@@ -2032,18 +2032,7 @@
               }
             }
           ],
-          "spawns": [
-            {
-              "archetype": "miko-lantern",
-              "count": 1,
-              "despawnOnExit": true,
-              "startPhaseIndex": 1,
-              "placement": {
-                "kind": "arena-ring",
-                "ringRadiusFraction": 0.001
-              }
-            }
-          ]
+          "spawns": null
         }
       ],
       "spawns": [
@@ -2056,6 +2045,17 @@
             "kind": "arena-ring",
             "ringRadiusFraction": 0.001
           }
+        },
+        {
+          "archetype": "miko-lantern",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 1,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "attacks": []
@@ -9152,21 +9152,22 @@
               }
             }
           ],
-          "spawns": [
-            {
-              "archetype": "miko-lantern",
-              "count": 1,
-              "despawnOnExit": true,
-              "startPhaseIndex": 2,
-              "placement": {
-                "kind": "arena-ring",
-                "ringRadiusFraction": 0.001
-              }
-            }
-          ]
+          "spawns": null
         }
       ],
-      "spawns": null,
+      "spawns": [
+        {
+          "archetype": "miko-lantern",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 2,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          },
+          "staysThroughSubPhases": true
+        }
+      ],
       "attacks": [
         {
           "id": "corner-warning-a",
@@ -9217,7 +9218,8 @@
                 "indices": []
               }
             ],
-            "drawGroup": "corner"
+            "drawGroup": "corner",
+            "neverRepeats": true
           }
         },
         {
@@ -9269,7 +9271,8 @@
                 "indices": []
               }
             ],
-            "drawGroup": "corner"
+            "drawGroup": "corner",
+            "neverRepeats": true
           }
         },
         {
@@ -9321,7 +9324,8 @@
                 "indices": []
               }
             ],
-            "drawGroup": "corner"
+            "drawGroup": "corner",
+            "neverRepeats": true
           }
         },
         {
@@ -9373,7 +9377,8 @@
                 ]
               }
             ],
-            "drawGroup": "corner"
+            "drawGroup": "corner",
+            "neverRepeats": true
           }
         },
         {
@@ -9575,7 +9580,8 @@
                 "indices": []
               }
             ],
-            "drawGroup": "corner"
+            "drawGroup": "corner",
+            "neverRepeats": true
           }
         },
         {
@@ -9777,7 +9783,8 @@
                 "indices": []
               }
             ],
-            "drawGroup": "corner"
+            "drawGroup": "corner",
+            "neverRepeats": true
           }
         },
         {
@@ -9979,7 +9986,8 @@
                 "indices": []
               }
             ],
-            "drawGroup": "corner"
+            "drawGroup": "corner",
+            "neverRepeats": true
           }
         },
         {
@@ -10181,7 +10189,8 @@
                 ]
               }
             ],
-            "drawGroup": "corner"
+            "drawGroup": "corner",
+            "neverRepeats": true
           }
         }
       ]

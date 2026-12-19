@@ -89,8 +89,6 @@ The bolts are named by their launch speed. All shot values match the wiki's Beau
 
 | Ours | Source | Why |
 | ---- | ------ | --- |
-| The clock runs 2 times as fast in the zone, after 1 s in it and for up to 0.5 s after leaving | 1.67 times within 1.75 tiles and 1.11 times within 3.5, at once | `clockMultiplier` must be a whole number and the zone has one radius; staying close takes about 31 s here and 36 s there |
-| Bleeding is cured within 1.75 tiles | within 3.5 tiles | one zone radius |
 | A leaf fan takes one of 15 bearings, 2.5 degrees apart | any bearing within 17.5 degrees | a `scatter` would move each leaf of a fan alone; the `one-of` takes as many fans as needed |
 | The petals' curve is a chain of `path` legs | a bearing that swings 70 degrees over the petal's life | `path` bends by heading; the fit is within 0.05 tiles |
 | The lantern chases that point in five legs of `move-to-point` (at most 0.12 tiles off) and then circles from where it stands | it chases a point that already circles | `orbit` walks straight; the legs follow the chase and both agree from 1.95 s on |
@@ -99,20 +97,18 @@ The bolts are named by their launch speed. All shot values match the wiki's Beau
 
 ### Phases 2 To 5 (Lane C1)
 
-Sheet: [sheets/miko.md](sheets/miko.md), sections 2 to 5. Every fire of these phases is tested against its check values in `dancer-miko-natures-cycle.test.ts`, `dancer-miko-vestiges.test.ts`, `dancer-miko-falling-petals.test.ts` and `dancer-miko-everlasting-bloom.test.ts`. A phase rests 5.4 s (lantern phases) or 5.2 s (damage phases) before the next one. Her body is 2.0 x 2.0 tiles with `offsetYTiles: -0.79` (MV-11) and her sprite is centred on it. The variants of MV-5: Nature's Cycle 1, Falling Petals 2.
+Sheet: [sheets/miko.md](sheets/miko.md), sections 2 to 5. Every fire of these phases is tested against its check values in `dancer-miko-natures-cycle.test.ts`, `dancer-miko-vestiges.test.ts`, `dancer-miko-falling-petals.test.ts` and `dancer-miko-everlasting-bloom.test.ts`. A phase rests 5.4 s (lantern phases) or 5.2 s (damage phases) before the next one. Her struck area is the extract's 2.0 x 2.0 tiles centred on her position, which is near her feet (`ignoresWalls`, no `offsetYTiles`); her sprite stands with its feet on that position. The zone is the source's: 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5, at once, with the cure of Bleeding out to 3.5. Her lantern is born with the phase at the source's time and walks the source's path (`staysThroughSubPhases`), and the corner attack never repeats a corner (`neverRepeats`). The variants of MV-5: Nature's Cycle 1, Falling Petals 2.
 
 Differences that these phases keep, besides those of Beauty is Solitary:
 
 | Ours | Source | Why |
 | ---- | ------ | --- |
 | In the first 0.83 s of Nature's Cycle she is up to 0.82 tiles off the source's path, and one pair of mines leaves 0.76 tiles away | she chases a point that already circles | `orbit` walks straight out; its start angle is the source's place after 0.77 s |
-| The lantern of Vestiges of Bygone Seasons appears 1.8 s late and that of Life's Everlasting Bloom 0.6 s late (it then runs straight to the source's place at 1.85 s) | it exists from the start of the phase | entering a sub-phase removes every `despawnOnExit` minion of the boss, so her last sub-phase spawns the lantern |
 | In Vestiges she walks to her circle at 6.5 tiles/s in the first 1.8 s | 3 tiles/s | after Nature's Cycle she can be 11.6 tiles away; she shoots nothing in this time |
 | The 20 edge angles and walker 2's six first times are the same in every attempt, and a wait takes one of nine values | drawn anew in each attempt, any value in the range | engine gap G2; `cooldownChoicesSeconds` closes G5 |
 | Both leaves of an edge pair wave the same way; the two dropper leaves wave to opposite sides | every second shot is mirrored | gap G3 |
 | The warning triangle of Falling Petals is turned 180 degrees in its drawing (270) and is solid | 30% see-through | a `staged` shot keeps one heading for both stages; gap G7 |
 | In Falling Petals she picks points up to 3.6 tiles from the centre, some nearer than 1.8 | 1.8 to 3.6 tiles | `wander` has no inner radius (gap G4) |
-| The corner attack of Life's Everlasting Bloom draws its corner with a `drawGroup` and may repeat a corner; the warning flies at an even 2.66 tiles/s | a corner is never the same twice in a row | waits for the engine's `neverRepeats` (gap G6 for the warning) |
 | In Life's Everlasting Bloom she walks to the circle's point at 8 tiles/s for 0.6 s | she chases a point that already circles | she shoots nothing then |
 | Blooms, edge walkers and droppers fire one step late | at their start times | the helpers' first volley follows their birth by a step |
 

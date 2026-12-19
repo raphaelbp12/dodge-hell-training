@@ -80,9 +80,10 @@ test("only Orrery, Kitsune Umi, Switchyard and Dancer Miko ship zones, and they 
   expect(ENCOUNTER_CONFIGS["dancer-miko"].surviveZone).toEqual({
     archetype: "miko-lantern",
     radiusTiles: 1.75,
-    chargeSeconds: 1,
-    maxChargeSeconds: 1.5,
-    clockMultiplier: 2,
+    chargeSeconds: 0.016666666666666666,
+    maxChargeSeconds: 0.016666666666666666,
+    clockMultiplier: 1.6666666666666667,
+    outer: { radiusTiles: 3.5, clockMultiplier: 1.1111111111111112 },
     curesBleeding: true,
   });
 });
@@ -90,7 +91,7 @@ test("only Orrery, Kitsune Umi, Switchyard and Dancer Miko ship zones, and they 
 test("only Orrery, Kitsune Umi, Leucoryx, Switchyard and Dancer Miko carry their own normal-fight survive goals", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
     expect(config.surviveSeconds, id).toBe(
-      id === "orrery" ? 210 : id === "kitsune-umi" || id === "switchyard" ? 240 : id === "leucoryx" || id === "dancer-miko" ? 60 : undefined,
+      id === "orrery" ? 210 : id === "kitsune-umi" || id === "switchyard" ? 240 : id === "leucoryx" ? 60 : id === "dancer-miko" ? 272.8 : undefined, // Miko: 60 + 46.4 + 60 + 46.4 + 60 s of her five phases
     );
 });
 
