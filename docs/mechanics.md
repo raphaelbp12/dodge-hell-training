@@ -1089,6 +1089,22 @@ Dancer Miko (id `dancer-miko`, rules version `dancer-miko-paladin-v2`) is the fi
 - **Projectiles.** 53 `miko-` shots (petals, bolts named by launch speed, leaves and the later phases' shots), every one a point that hits within 0.5 tiles of the player on each axis (`hitSquareHalfTiles`), and drawn at 1000 / Size or 2000 / Size pixels per tile.
 - **What is ours.** Her portrait, the leaf fans' bearings in steps of 2.5 degrees, the petals' curve as a chain of `path` legs and the corner draw (`neverRepeats`) are trainer-authored approximations; the record's difference tables list each one and why.
 
+## The Sage Genji Encounter (Exalted Sanctum Extract)
+
+Sage Genji (id `sage-genji`, rules version `sage-genji-paladin-v1`) is the second dancer of the Moonlight Village; his source record is [exalted-sanctum/moonlight-village.md](exalted-sanctum/moonlight-village.md) and his phase sheet [exalted-sanctum/sheets/genji.md](exalted-sanctum/sheets/genji.md). Training only, marked unpolished, in no Challenge playlist. He is built like Dancer Miko (above): the same `moonlight-courtyard`, the same lantern zone, the same struck area (2.0 x 2.0 tiles centred on his position), the same hit square of half a tile, shots drawn at 1000 / Size or 2000 / Size pixels per tile.
+
+- **Clock.** Eight phases and 425.6 s of survive clock: 1 Unyielding Water on Stone, 2 Bursting Fountain, 3 Torrent of Memories, 4 Crashing Waves, 5 Downpour on the Barren Fields, 6 Converging Tides, 7 Surging Rapids and 8 the finale, Tears in the Rain. Phases 1, 3, 5 and 8 are lantern phases of 60 s; 2, 4, 6 and 7 are damage phases of 46.4 s with `strikeClockMultiplier` 2. The rest is 5.4 s after a lantern phase, 5.2 s after a damage phase, 7.3 s before the finale (the script's `WaitMs` 7300) and none after it: 39.1 s of rests in all.
+- **Conditions.** Silenced in phases 1, 3 and 5; none in the damage phases; Sick, Drought, Pet Stasis and Silenced in the finale. Only Sick stops the lantern's 20 HP a second of Healing within 3.5 tiles, so the lantern heals in phases 1, 3 and 5 and not in the finale.
+- **Helpers and shots.** One rig helper for each phase (`genji-rig-1` to `-8`) and the lantern fire what Genji does not; the fight allows 4 minions at once. 71 `genji-` shots.
+
+## The Drummer Kaguya Encounter (Exalted Sanctum Extract)
+
+Drummer Kaguya (id `drummer-kaguya`, rules version `drummer-kaguya-paladin-v1`) is the third dancer; her phase sheet is [exalted-sanctum/sheets/kaguya.md](exalted-sanctum/sheets/kaguya.md). She is built like Dancer Miko and Sage Genji: the same courtyard, lantern, struck area, hit square and sprite scale. Training only, marked unpolished, in no Challenge playlist.
+
+- **Clock.** Seven phases and 365.6 s of survive clock: 1 Rhythm of an Empty Heart, 2 Thunder Dome, 3 Chorus of Thundering Drums, 4 Lightning Rod, 5 Sonic Projection, 6 Unfaltering Drums and 7 the finale, Light within the Storm. Phases 1, 3 and 7 are lantern phases of 60 s; 2, 4, 5 and 6 are damage phases of 46.4 s with `strikeClockMultiplier` 2. The rest is 5.4 s after a lantern phase, 5.2 s after a damage phase, 7.3 s before the finale and none after it: 33.7 s of rests in all.
+- **Conditions.** Pet Stasis in phases 1 and 3, none in the damage phases, Sick, Drought, Pet Stasis and Silenced in the finale. The lantern heals 20 HP a second within 3.5 tiles in phases 1 and 3, and not in the finale (Sick).
+- **Helpers and shots.** Each phase has its own helpers (centres, walls, drums, domes), 19 files in all with the lantern; the fight allows 5 minions at once. 57 `kaguya-` shots.
+
 ## The Patience Encounter (Plan V47)
 
 Plan V47 (phases 141-144) added `Shatters: Patience` (id `patience`, rules version `patience-paladin-v3`) as a fifth encounter. The other four stay unchanged. Every value comes from [the Patience value sheet](patience-encounter.md) (version 1). Timings are steps / 60 s, distances are 64 px = 1 tile, and angles use the application convention (0 east, 90 south, y south).
