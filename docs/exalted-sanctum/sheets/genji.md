@@ -113,4 +113,38 @@ A new encounter `sage-genji`.
 - The sides of k = 1, 2 and 3 are always north, east and south; in the script each is a coin toss.
 - The warning: 1 ms late in the script, 0 here.
 
+## Phase 2: Bursting Fountain (damage, 46.4 s)
+
+**MV-5 variant: "straight twirls".** Each twirl's cross is turned by 0 half of the time and by a random -40 to 30 degrees otherwise; here always 0. Everything else keeps its random draw.
+
+**Boss**: wanders on x = 2.8 sin(0.83 T), y = 2.8 sin(1.21 T + 1), radians, chased at 8 tiles/s. Engine: a chain of `move-to-point` sub-phases every 0.8 s through the curve (59 of them, within 0.35 tiles of it; every 0.4 s would be within 0.09). He fires nothing. **G6**
+
+| # | Shooter | Shot | Count x gap | Period | First | Angle | Place | Stops | Engine (all on the rig) |
+| - | ------- | ---- | ----------- | -----: | ----: | ----- | ----- | ----- | ------ |
+| 1 | H2 | H2:6 | 6 x 60 | 4.0 | 0 | random -165 to -105 | (0, 0) | end | `RANDOM(6, -165, 60, 13)`, `AT((0, 0))`, `MARKS([0], 4)` |
+| 2 | H2 | H2:7 | 5 x 72 | 3.4 | 0.8 | same range | (0, 0) | end | `RANDOM(5, -165, 60, 13)`, `MARKS([0.8], 3.4)` |
+| 3 | H2 | H2:9 | 3 x 120 | 2.2 | 1.6 | same range | (0, 0) | end | `RANDOM(3, -165, 60, 13)`, `MARKS([1.6], 2.2)` |
+| 4 | H2 | H2:8 | 4 x 90 | 2.8 | 2.4 | same range | (0, 0) | end | `RANDOM(4, -165, 60, 13)`, `MARKS([2.4], 2.8)` |
+| 5 | H1 x 4 | H1:37 | 4 x 90 | 1.81, twice each | 0.6 and 2.0 | turn, 0 | (-8, -10), (-8, 10), (8, -10), (8, 10) | end | two attacks: `RING(4, 0, 0, 0, 0)`, `ALL(corners)`, `MARKS([0.6], 1.81)` and `MARKS([2.0], 1.81)` |
+| 6 | H1 x 3 | H1:37 | 4 x 90 | 3.02, twice each | 0.6 and 2.0 | turn, 0 | start at the boss, then 3.5 tiles/s along 60 (k mod 2) + 120 j | end | six attacks (j = 0, 1, 2 for each of the two volleys): `RING(4, 0, 0, 0, 0)`, `AT(16 points)`, `MARKS([0.6], 3.02)` or `([2.0], 3.02)` |
+| 7 | HA | HA:0 | 1 from each of 2 places | 0.6, twice each | 6.86 and 7.06 | 90 | (x, -10) and (x - 7, -10), x random 0 to 7, the same x for both volleys | end | `ONE(90)`, `SETS((-7..7, -10), 8 pairs)`, `marks {bursts: [[6.86, 7.06]], periodSeconds: 0.6}` |
+
+**Points of row 6.** The boss's path does not depend on the player, so these are fixed: point k = W(3.02 k) + r (cos a, sin a), with W the path above, a = 60 (k mod 2) + 120 j, r = 2.1 for the first volley and 7.0 for the second, k = 0 to 15. W(3.02 k) starts (0, 2.356), (1.661, -2.795), (-2.674, 2.516), (2.645, -1.590).
+
+**Check values**
+
+| Row | First three volleys |
+| --- | ------------------- |
+| 1 to 4 | at 0, 4, 8; at 0.8, 4.2, 7.6; at 1.6, 3.8, 6.0; at 2.4, 5.2, 8.0. All from (0, 0) |
+| 5 | 0.6, 2.0, 2.41 from the four corners: 0, 90, 180, 270 |
+| 6 | 0.6 from (2.1, 2.356), (-1.05, 4.175), (-1.05, 0.537); 2.0 from 7 tiles along the same lines: (7, 2.356), (-3.5, 8.418), (-3.5, -3.706); 3.62 from (2.711, -0.977), (-0.439, -2.795), (2.711, -4.614) |
+| 7 | 6.86, 7.06, 7.46: heading 90, two places 7 apart |
+
+**Remaining differences**
+
+- Random circles step by 4.6 degrees, so an angle is up to 2.3 degrees off a true draw. More entries make the step smaller.
+- The twirl's turn is always 0 (up to 40 degrees off). A shared random turn for both volleys is **G3**. Closer in data only: split row 5 into one attack for each of eight events of a 14.48 s cycle, every other one with a fixed turn such as -30, -10, 10 and 25.
+- The boss is up to 0.35 tiles off his curve, and up to 1 s late at the start if the phase before ended far away. Row 6 does not follow him then: its points stay the script's.
+- A new twirl flashes blue for 0.6 s in the script. Ours appears with its first shots. A harmless marker shot at the same points would show it; the six spots of row 6 need it most.
+
 <!-- NEXT -->
