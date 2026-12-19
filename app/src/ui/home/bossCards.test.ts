@@ -4,7 +4,7 @@ import {
   ENCOUNTER_LIST,
   encounterConfigOf,
 } from "../../game/config/encounter";
-import { BOSS_CARDS, bestSecondsOf, cardOf } from "./bossCards";
+import { BOSS_CARDS, bestSecondsOf, cardOf, isCustomBoss } from "./bossCards";
 
 test("every encounter is on exactly one card, and the default encounter's card leads", () => {
   expect(BOSS_CARDS.flatMap((card) => card.encounterIds).sort()).toEqual(
@@ -21,6 +21,15 @@ test("Loom, Orrery, Foundry and Switchyard are Custom, Oryx 3 holds its three fi
   expect(ids(BOSS_CARDS.filter((card) => card.unpolished))).toEqual(["killer-bee-queen"]);
   for (const id of ["miasma", "leucoryx", "celestial"]) expect(cardOf(id).displayName).toBe("Oryx 3");
   expect(() => cardOf("nope")).toThrow(/nope/);
+});
+
+test("the feature flag covers exactly the encounters on Custom cards", () => {
+  expect(ENCOUNTER_LIST.map((entry) => entry.id).filter(isCustomBoss).sort()).toEqual([
+    "foundry",
+    "loom",
+    "orrery",
+    "switchyard",
+  ]);
 });
 
 test("the best is the longest full-fight survival under the current rules only", () => {
