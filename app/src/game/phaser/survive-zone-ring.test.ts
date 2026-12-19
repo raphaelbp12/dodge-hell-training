@@ -120,7 +120,7 @@ test("with no camera rotation the hourglass keeps its two triangles, apex at the
   expect(bottom![0]!.y).toBeGreaterThan(0);
 });
 
-test("an outer ring is one more thin circle, weaker than the inner edge; without it there is one circle", () => {
+test("an outer ring is one more, thicker circle, weaker than the inner edge; without it there is one circle", () => {
   const outer = { ...ZONE, outer: { radiusTiles: 4, clockMultiplier: 1.5 } };
   const { calls, state } = draw(outer as never, 0);
   const enemy = state.enemies.find((e) => e.archetypeId === ZONE.archetype)!;

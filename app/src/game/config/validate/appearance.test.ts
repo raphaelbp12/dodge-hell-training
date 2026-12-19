@@ -108,6 +108,21 @@ test("validateAppearances keeps a tint cycle and rejects a bad one", () => {
   expect(withCycle({ ...tintCycle, colors: ["red"] })).toThrow(/tintCycle\.colors/);
 });
 
+test("validateAppearances keeps tint choices and rejects a bad list", () => {
+  const withChoices = (value: unknown) => {
+    const copy = JSON.parse(JSON.stringify(appearancesData)) as {
+      appearances: Record<string, Record<string, unknown>>;
+    };
+    copy.appearances["umi-curse"]!.tintChoices = value;
+    return () => validateAppearances(copy);
+  };
+  const tintChoices = ["#102030", "#405060"];
+  expect(withChoices(tintChoices)()).toMatchObject({ appearances: { "umi-curse": { tintChoices } } });
+  expect(withChoices([])).toThrow(/tintChoices/);
+  expect(withChoices(["red"])).toThrow(/tintChoices/);
+  expect(withChoices("#102030")).toThrow(/tintChoices/);
+});
+
 test("validateAppearances rejects a grid that uses an undeclared palette letter", () => {
   const bad = {
     pixelsPerTile: 12.8,

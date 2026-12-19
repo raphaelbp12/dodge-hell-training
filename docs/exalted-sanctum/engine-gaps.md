@@ -14,7 +14,7 @@ MV-10 of [the plan](moonlight-village-plan.md#decisions) decides: an engine chan
 | E15 | A boss who leaves the arena | Genji G7 | Crashing Waves, Surging Rapids, Downpour on the Barren Fields | the boss stops at the wall, 2.2 tiles nearer | an enemy that ignores the wall | **Engine.** MV-17 |
 | E17 | The lantern's clock: 5/3 times within 1.75 tiles and 10/9 times within 3.5, at once; Bleeding cured within 3.5 | Miko G8, Genji G9, Kaguya G13 | every lantern phase | one zone of 1.75 tiles at 2 times | a fraction and a second radius | **Engine.** MV-17 |
 | E21 | The corner attack never draws the same corner twice in a row | Miko's script | Life's Everlasting Bloom, Youthful Spring | a corner can repeat | a rule against a repeat in the random set | **Engine.** MV-17 |
-| E19 | A rest of 5.4 s after a lantern phase and 5.2 s after a damage phase | Miko G10, Genji G11 | every change of phase | An empty phase between two phases: it appears as a phase in the player's list | An optional `restSeconds` on a phase, for any encounter, never shown as a phase | **Engine.** MV-15, the owner's decision |
+| E19 | A rest of 5.4 s after a lantern phase and 5.2 s after a damage phase (7.3 s after Miko's Youthful Spring) | Miko G10, Genji G11 | every change of phase | An empty phase between two phases: it appears as a phase in the player's list | An optional `restSeconds` on a phase, for any encounter, never shown as a phase | **Engine.** MV-15, the owner's decision |
 | E18 | The hit area is a square of 1.0 x 1.0 tiles that does not turn: a shot is a point and hits within 0.5 tiles of the player on both axes | Miko G9, Genji G12, Kaguya G12 | every shot | the 0.45-tile body of "Sprite Sizes": 0.503 tiles from the side against the source's 0.5; 85% of the area | an optional projectile field `hitSquareHalfTiles` | **Engine.** MV-16, the owner's decision |
 
 ## Built With Data
@@ -53,7 +53,7 @@ The sheets' own lists of wrong rules hold the smaller ones. B corrects the porti
 
 E16 is built in part: `spinDegreesPerSecond` also on `accelerating` motion (Umi's scythe), and `tintChoices` on an appearance, one colour a shard keeps (Umi's stars); frames are a `tintCycle`. Transparency and spin on every motion are not built.
 
-Built and used: E18 and E19 by Umi and Miko; E1, E15, E17 and E21 by Miko alone. Built, used by no fight yet: E2 (Genji's Crashing Waves, second pull request) and E3, which MV-17 made unused. E4 to E14, E16 and E20 take the data-only way, as listed. Four fields came with the run that these tables do not number; each is in [mechanics.md](../mechanics.md):
+Built and used: E18 and E19 by Umi and Miko; E1, E15, E17 and E21 by Miko alone. Built, used by no fight yet: E2 (Genji's Crashing Waves, second pull request) and E3, which MV-17 made unused. E4 to E14 and E20 take the data-only way, as listed; E16 is built in part (above). Four fields came with the run that these tables do not number; each is in [mechanics.md](../mechanics.md):
 
 - `surviveZone.sickBlocksHealing`: the lantern heals nobody who is Sick, as the recreation's server does.
 - `staysThroughSubPhases` on a phase-level spawn: a helper stays through the sub-phases of its owner's phase (Miko's lanterns).

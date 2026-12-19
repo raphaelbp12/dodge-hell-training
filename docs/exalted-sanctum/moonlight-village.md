@@ -128,19 +128,19 @@ The owner asked on 2026-12-19 for the wiki's projectile sprites. Each was read f
 | MV Flower Bolt | `1cvkfdD.png` | 8 x 8 | 100, 90 or 80 | points where it flies |
 | MV Leaf Scythe | `7VWsCHB.png` | 8 x 8 | 90 | spins at 240 degrees per second |
 
-**Size.** The first reading from a screenshot (a petal 14.85, a leaf 11.75 cells a tile) is superseded by MV-19: `pixelsPerTile` is `1000 / Size` for an 8x8 sheet and `2000 / Size` for a 16x16 sheet, from the recreation's client. D measured what the game now draws (step D, 2026-12-19; `app/moonlight-shots.local/compare.mjs` draws each sprite at 60 pixels a tile and measures its coloured box; `comparison-miko.png` and `comparison-umi.png` hold the pictures). The last column is the measured width minus the width the rule gives, in tiles.
+**Size.** The first reading from a screenshot (a petal 14.85, a leaf 11.75 cells a tile) is superseded by MV-19: `pixelsPerTile` is `1000 / Size` for an 8x8 sheet and `2000 / Size` for a 16x16 sheet, from the recreation's client. D measured what the game now draws (step D, 2026-12-19; `app/moonlight-shots.local/compare.mjs` draws each sprite at 60 pixels a tile and measures its coloured box; `comparison-miko.png` and `comparison-umi.png` hold the pictures). The difference row is the data's `pixelsPerTile` against the rule's value, as `compare.mjs` computes it: `(ppt - exp) / exp * 100`, a percentage.
 
 | Measured | Miko (28 shots) | Umi (18 shots) |
 | -------- | --------------- | -------------- |
 | Our player's body | 0.567 x 0.467 tiles (config 0.556 x 0.467) | the same |
 | The boss, in the fight | 1.983 x 2.250 tiles | 2.333 x 2.083 tiles |
 | Width of a shot | 0.533 (petal-small-75) to 1.267 (warning-180) | 0.383 (rain-small) to 1.183 (curse-180) |
-| Difference from the rule | 0 on 8 shots, -0.01 on 8, -0.03 on 3, -0.04 on 4; 5 shots (petal, bolt, bolt-90, bolt-80, leaf) have no size of their own to compare with | 0 on all 18 (the markers and rains are 0.4 to 0.67 tall, as their art is) |
-| Worst Miko shots | `miko-petal-scythe-85`, `miko-flower-star-120`, `miko-petal-bolt-120` and `miko-petal-spike-120`, each -0.04 tiles | - |
+| Difference from the rule (percentage of `pixelsPerTile`) | 0 on 8 shots, -0.01% on 8, -0.03% on 3, -0.04% on 4; the five shots petal, bolt, bolt-90, bolt-80 and leaf have a Size in the XML (140, 100, 90, 80, 90) and all five match | 0 on all 18 (the markers and rains are 0.4 to 0.67 tall, as their art is) |
+| Worst Miko shots | `miko-petal-scythe-85`, `miko-flower-star-120`, `miko-petal-bolt-120` and `miko-petal-spike-120`, each -0.04% | - |
 
-The Miko differences are the rounded `pixelsPerTile` of the data against the exact `1000 / Size`: the largest, 0.04 tiles, is about 5% of a shot. They are not a rule of ours. The character's height is 0.467 tiles, 0.8 in the client; the owner keeps it (owner-decisions 2 and 3), so every shot looks larger next to our character than in the original.
+The Miko differences are the rounded `pixelsPerTile` of the data against the exact `1000 / Size`: the largest is 0.04 percent, which is about 0.0004 tiles on a shot. They are not a rule of ours. The character's height is 0.467 tiles, 0.8 in the client; left at the run's default, open for the owner (owner-decisions 2 and 3), so every shot looks larger next to our character than in the original.
 
-**Screenshots.** `app/moonlight-shots.local/miko/` holds two pictures of each of the eight phases, `phase-N.png` at 9 to 12 s and `phase-N-b.png` 8 s later, and `rest.png`. All sixteen were looked at: the phase names read "Nature's Cycle" and "Life's Everlasting Bloom", the lantern's outer circle shows on the floor, and no shot is cut off or out of scale next to the character.
+**Screenshots.** `app/moonlight-shots.local/miko/` holds two pictures of each of the eight phases, `phase-N.png` at 9 to 12 s and `phase-N-b.png` 8 s later, and `rest.png`. They were taken on a graphics card (NVIDIA RTX 4080, Direct3D 11, through Chrome), all seventeen were looked at, and every shot is whole: the phase names read "Nature's Cycle" and "Life's Everlasting Bloom", the lantern's outer circle shows on the floor, and no shot is out of scale next to the character. Software rendering (SwiftShader, the Playwright default) draws pieces of turned sprites missing; the cause is not proven, and the same drawing path was there before this branch (deferred-work D81). The pictures of Umi (`app/moonlight-shots.local/umi/`, thirteen) were retaken the same way.
 
 Miko herself is our own drawing, on the boss card and in the fight. The client draws a character with its feet on its position and a shot 0.5 tiles above its point; we draw shots on their points, so her feet stand 0.5 tiles below her position, at 1000 / 140 = 7.143 cells a tile (16 rows, 2.24 tiles; `positionShare` 0.777). Her 2.0 x 2.0 struck area is centred on her position and she can pass the walls (`ignoresWalls`).
 

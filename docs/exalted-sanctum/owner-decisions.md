@@ -22,7 +22,7 @@ No point must be answered for the run to go on. Numbers 1 (MV-16), 4 (MV-19), 10
 | 14 | Previous dancer joins damage phases (MV-4) | no | no |
 | 15 | Random start angle, shared angles (E10, E11) | data-only | data-only |
 | 16 | Harmless warnings (E12) | data-only | data-only |
-| 17 | Spin, animation, transparency (E16) | data-only | data-only |
+| 17 | Spin, animation, transparency (E16) | data-only; now partly built (spin on accelerating shots, tintChoices) | data-only; now partly built |
 | 20 | Umi rows with no source (start, health) | keep shipped | your call |
 | 24 | Umi's 288 s and Rage third, in the Challenge too | A: keep | A |
 | 25 | The lantern's radius 2.4 (Umi Practice alone) | A: 2.4 | A |
@@ -34,7 +34,7 @@ The owner decided that the extract is always followed (MV-17). These open points
 - 14: the previous dancer joins damage phases. The script has it; a second boss on screen is a feature of its own.
 - 11: fog that hurts instead of a wall.
 - 12: Healing and Energized for 3 s after a phase.
-- 15, 16 and 17: chance between fixed steps, harmless warnings and looks (E10, E11, E12, E16) take the data-only way.
+- 15, 16 and 17: chance between fixed steps and harmless warnings (E10, E11, E12) take the data-only way; looks (E16) are now partly built: spin on accelerating shots and `tintChoices`.
 - The fixed phase order and variants (MV-2, MV-5): the script draws them at random.
 
 Where the recordings differ from the extract: [dancers-footage.md](dancers-footage.md), information only.
@@ -224,7 +224,7 @@ Each lets data follow the script more closely. Default for all: the data-only wa
 
 ### 17. Spin on curving shots, animated and half-transparent sprites (E16)
 
-- Today: no spin there, one still frame. Looks only.
+- Today: spin on `linear` and `accelerating` shots and `tintChoices` are built (Umi); no spin on other motions, no transparency. Looks only.
 - Options: A. Data-only (default). B. Engine: spin on every motion, frames in an appearance.
 - Recommended: A. Default: A.
 

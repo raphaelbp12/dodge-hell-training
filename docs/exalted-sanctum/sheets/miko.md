@@ -54,7 +54,7 @@ Angles: 0 east, 90 south, positive clockwise. Places: tiles from the fight centr
 
 **Differences that every phase keeps**, beyond its own list:
 
-1. The source waits 5.4 s after a lantern phase and 5.2 s after a damage phase with no attacks; we wait 0 (gap G10).
+1. The source waits 5.4 s after a lantern phase and 5.2 s after a damage phase with no attacks, and 7.3 s after Youthful Spring before the finale; we wait 0 (gap G10).
 2. Any volley due at 0 s fires one step (0.017 s) later.
 3. Hit area: see the table above (gap G9).
 4. The clock's speed inside the lantern's zones (gap G8). In a damage phase her health also follows the player's damage, which we replace by the factor 2.
@@ -387,7 +387,7 @@ The warning's three cells have one shape and differ only in colour, so one white
 | G7 | Spin on shots that are not `linear`; random drawings; see-through pixels | every Small Petal, Scythe, Star and Autumn Leaf with a speed change or curve | They point where they fly. Autumn Leaves: one drawing each, different between the corner and edge shots. Only the looks change; the hit area is nearly round | Let `spinDegreesPerSecond` apply to `accelerating`, `path` and `staged` | no |
 | G8 | The lantern clock: 1.67 times as fast within 1.75 tiles and 1.11 within 3.5, at once, with healing and the cure of Bleeding out to 3.5 | phases 1, 3, 5 | As phase 1: 2 times within 1.75 after 1 s. Staying close takes about 31 s instead of 36, staying at 3 tiles 60 instead of 54 | `clockMultiplier` as a fraction (30000 / 18000) and a second, outer radius with its own multiplier and the cure | no |
 | G9 | The hit area is a square that does not turn | every shot | A body of **0.50** instead of 0.45: reach 0.528 sideways, 0.484 up and down, 94% of the source's area instead of 85%. Needs a decision, because the plan fixes 0.45 | A shot's hit test as a point against a square of +-0.5 (closed by E18 (`hitSquareHalfTiles`)) | no |
-| G10 | 5.4 s of rest after a lantern phase, 5.2 s after a damage phase | every change of phase | A phase without attacks and with `exitAfterSeconds` between two phases. Costs six extra entries in the phase list | `restSeconds` on a phase | no |
+| G10 | 5.4 s of rest after a lantern phase, 5.2 s after a damage phase, 7.3 s after Youthful Spring before the finale | every change of phase | A phase without attacks and with `exitAfterSeconds` between two phases. Costs six extra entries in the phase list | `restSeconds` on a phase | no |
 
 Closed without a gap, although the plan suspected them: Miko's long lists (F1, as four attacks), the petal columns (F4, F5: 50 timed places, exact), helpers on a turning circle that fire full circles (B1, B2, P17, P18: lists of places, exact), the shared random angles of Floral Burst (hidden casters, exact).
 

@@ -85,7 +85,7 @@ The rows have new numbers. Documents written before this version use the old one
 | 25 | Her Procession path | right first | left first; the same speed and lap (R) | **wrong** | 6 |
 | 26 | Remembrance starts all at once | every attack within 0.5 s | a build-up over 11 s (R) | **wrong** | 7 |
 | 27 | Remembrance's beat | 0.4 s | 0.408 s (R) | **wrong**, small | 7 |
-| 28 | The lantern's way out in Remembrance | always the same direction | another direction each time (R) | **wrong**, small | left out: needs a random choice of direction that the engine lacks, not in "Suspected Gaps", and its source is a recording, not the extract (MV-10) |
+| 28 | The lantern's way out in Remembrance | always the same direction | another direction each time (R) | **wrong**, small | left out: the engine draws a random bearing (`drift-rest-orbit-cycle`, which Umi's Finale lantern uses); what is missing is sharing that bearing with the orange flame opposite. Not in "Suspected Gaps", and its source is a recording, not the extract (MV-10) |
 | 29 | Walls and rows before the phase | start with the phase | about 1 s before the phase bar (R) | **wrong**, small | left out: starting a wall before its phase needs an engine feature not in "Suspected Gaps", and its source is a recording, about 1 s (MV-10) |
 
 ### C. Pictures
@@ -104,7 +104,7 @@ The rows have new numbers. Documents written before this version use the old one
 | 39 | The rainbow shots' colours | five tints, 0.5 s each | ten pictures, 0.2 s each (X) | **wrong**, small | built in D (MV-14, the Firework Trail's ten frames, `tintCycle`) |
 | 40 | The explosion's warning | a circle | a triangle that points at the centre (R) | **wrong**, small | left out: a drawing, the owner's open choice (owner-decisions 9) |
 | 41 | The fence is not announced | nothing | moving triangles on the floor for about 2 s (R) | **wrong**, small | left out: a drawing, the owner's open choice (owner-decisions 9) |
-| 42 | The player is too small next to everything | 0.556 x 0.467 tiles | 8 cells of 0.1 tile: 0.8 tall, 0.7 to 0.83 wide with the weapon (R) | **wrong**, whole game | left out: the owner keeps the player's box and drawing (owner-decisions 2 and 3) |
+| 42 | The player is too small next to everything | 0.556 x 0.467 tiles | 8 cells of 0.1 tile: 0.8 tall, 0.7 to 0.83 wide with the weapon (R) | **wrong**, whole game | left out: left at the run's default, open for the owner (owner-decisions 2 and 3) |
 | 43 | Every shot is 5.7% smaller in tiles than in the recordings once step 4 is done | `1057 / Size` | `1000 / Size` (R) | **owner's choice**: the plan's fixed rule | stays |
 
 ### D. Rules Around The Fight
