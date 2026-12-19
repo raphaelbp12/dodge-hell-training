@@ -2,6 +2,7 @@ import { expect, type Page } from "@playwright/test";
 import { readCanvasPixels } from "./canvas-pixels.ts";
 import appearanceData from "../src/game/data/projectile-appearances.json" with { type: "json" };
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
+import pixelArt from "../src/ui/art/pixel-art.json" with { type: "json" };
 import projectileData from "../src/game/data/projectiles.json" with { type: "json" };
 import { hexToNumber, palette } from "../src/game/config/palette.ts";
 import { decorColours } from "../src/game/phaser/fx/decor/palette.ts";
@@ -398,6 +399,10 @@ export async function sourceCall(
   );
 }
 
+/** The boss of the fight `seededUrl` pins is a sprite, so its pixels are known by its own colours, which no shot shares. */
+const wormColourValues = new Set(pixelArt["crystal-worm"].palette.map(hexToNumber));
+
+/** `enemy` counts coral bodies and the Crystal Worm's sprite. */
 export async function renderedPixels(page: Page) {
   const { data, region } = await readCanvasPixels(page.locator("canvas"));
   const width = region.width;
@@ -423,7 +428,10 @@ export async function renderedPixels(page: Page) {
       ((red << 16) | (green << 8) | blue) === decorColours.carapace
     )
       counts.player++;
-    if (red > 200 && green > 70 && green < 160 && blue < 150) {
+    if (
+      (red > 200 && green > 70 && green < 160 && blue < 150) ||
+      wormColourValues.has((red << 16) | (green << 8) | blue)
+    ) {
       counts.enemy++;
       enemyX += (offset / 4) % width;
       enemyY += Math.floor(offset / 4 / width);

@@ -8,11 +8,7 @@ export const decorColours = {
   shadow: 0x0a070e,
   ink: 0x241a2c,
   gold: 0xb8862a,
-  goldDark: 0x7a5418,
-  royalCape: 0x4a2a6a,
   comb: 0x5a3a20,
-  crystalCore: 0x5fd0d8,
-  crystalLine: 0x2e5a6a,
   lilac: 0x8c7bd0,
   miasma: 0x4e8a5a,
   portalRed: 0x8e2a3a,
@@ -22,12 +18,10 @@ export const decorColours = {
   wingBlue: 0x8cb8e8,
   wingRed: 0x6a2e3e,
   wingYellow: 0xe8d070,
-  // Plan V59 Orrery: brass #B08D4A and pale gold #F3DFA2, each nudged one step off the shot colours they equal.
-  brass: 0xb08d4b,
+  // Plan V59 Orrery: pale gold #F3DFA2, nudged one step off the shot colour it equals.
   paleGold: 0xf3dfa3,
-  // Plan V60 Foundry: copper #B4633A, iron #4A4540 and soot #17120F, each nudged one step. Copper and soot equal shot colours; iron did in the first draft.
+  // Plan V60 Foundry: iron #4A4540 and soot #17120F, each nudged one step. Soot equals a shot colour; iron did in the first draft.
   // Heat #F0A04B is moved to #F0C04C: any heat tint over the floor, with red above 200 and green below 160, is counted as an enemy.
-  copper: 0xb4633b,
   heat: 0xf0c04c,
   iron: 0x4a4541,
   soot: 0x16120e,
@@ -43,7 +37,6 @@ export const decorColours = {
   nightBlue: 0x3f5a96,
   // Leucoryx counter (docs/leucoryx-encounter.md v7): authored steel colour placeholder.
   leucoryxSteel: 0x6f9aa8,
-  crimson: 0xa83232,
   // The player's Carapace: body, wing cases and their ridges.
   carapaceBody: 0x16222a,
   carapace: 0x2f7c80,

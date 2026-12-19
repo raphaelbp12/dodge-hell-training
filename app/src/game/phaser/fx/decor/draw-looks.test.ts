@@ -24,7 +24,7 @@ function recordingPen() {
 }
 
 const KINDS: Exclude<LookKind, "none">[] = [
-  "queen", "bee", "nest", "crystal", "portal", "cube", "king", "shade", "loom", "turret", "generic", "sun", "planet", "lamp", "crucible", "furnace", "shunter", "signal", "wagon",
+  "bee", "nest", "portal", "shade", "turret", "generic", "planet", "lamp", "furnace", "signal", "wagon",
 ];
 const context = (t: number): DecorContext => ({ t, lookX: 0.6, lookY: -0.8, accent: 0x123456, seed: 3 });
 
@@ -43,9 +43,9 @@ it.each(KINDS)("the %s under-body layer draws something", (kind) => {
   expect(seen.shapes).toBeGreaterThan(0);
 });
 
-it.each(["sun", "planet"] as const)("the %s draws markings over its body", (kind) => {
+it("the planet draws markings over its body", () => {
   const { pen, seen } = recordingPen();
-  drawingOf(kind).over(pen, context(1));
+  drawingOf("planet").over(pen, context(1));
   expect(seen.shapes).toBeGreaterThan(1);
 });
 
@@ -59,30 +59,7 @@ it("the Lamp's body is one solid circle and its under layer is only the shadow",
   expect(under.seen.shapes).toBe(1);
 });
 
-it("the Sun's arcs turn clockwise", () => {
-  const first = (t: number) => {
-    const points: number[][] = [];
-    const pen = { circle: () => pen, line: (...p: number[]) => (points.push(p), pen) };
-    drawingOf("sun").over(pen as unknown as Pen, context(t));
-    return Math.atan2(points[0]![1]!, points[0]![0]!);
-  };
-  // Screen y points down, so a clockwise turn increases the angle.
-  expect(first(1)).toBeGreaterThan(first(0));
-});
-
-// Plan V60 "Look": no faces. A disc with a ring and a bright centre reads as an eye, so the Crucible's
-// disc is cut by radial vents with nothing at its centre, and the Furnace glows through a grate.
-it("the Crucible is a copper ring round a heat disc cut by six vents, with no circle at its centre", () => {
-  const circles: number[][] = [];
-  const lines: number[][] = [];
-  const pen = { circle: (...p: number[]) => (circles.push(p), pen), line: (...p: number[]) => (lines.push(p), pen) };
-  drawingOf("crucible").over(pen as unknown as Pen, context(1));
-  expect(circles.map((p) => p[3])).toEqual([context(1).accent, c.heat]);
-  expect(lines).toHaveLength(6);
-  for (const [fromU, fromV] of lines) expect(Math.hypot(fromU!, fromV!)).toBeGreaterThan(0.1);
-  for (const [u, v] of circles) expect([u, v]).toEqual([0, 0]);
-});
-
+// Plan V60 "Look": no faces. A disc with a ring and a bright centre reads as an eye, so the Furnace glows through a grate.
 it("the Furnace is an iron disc with a grate of three heat slots and no second circle at its centre", () => {
   const circles: number[][] = [];
   const quads: number[][] = [];
@@ -91,17 +68,6 @@ it("the Furnace is an iron disc with a grate of three heat slots and no second c
   expect(quads.map((p) => p[8])).toEqual([c.heat, c.heat, c.heat]);
   for (let i = 1; i < quads.length; i++) expect(quads[i]![0]!).toBeGreaterThan(quads[i - 1]![2]!);
   expect(circles.filter((p) => p[0] === 0 && p[1] === 0)).toHaveLength(1);
-});
-
-it("the Crucible and the Furnace stand still, whatever the time", () => {
-  for (const kind of ["crucible", "furnace"] as const) {
-    const shapes = (t: number) => {
-      const { pen, seen } = recordingPen();
-      drawingOf(kind).over(pen, context(t));
-      return seen.coordinates;
-    };
-    expect(shapes(0)).toEqual(shapes(7.3));
-  }
 });
 
 /** Records every shape of the over layer with its colour, which is the last number of a circle, a quad or a line. */
@@ -118,17 +84,7 @@ function overShapes(kind: Exclude<LookKind, "none">, t = 1) {
   return { quads, circles, lines };
 }
 
-// Plan V61 "Look": no faces. The Shunter is a steel block with three pale bars, the wagon the same with one bar.
-it("the Shunter is a steel block with three pale horizontal bars and no circle", () => {
-  const { quads, circles } = overShapes("shunter");
-  expect(circles).toHaveLength(0);
-  expect(quads.map((p) => p[8])).toEqual([context(1).accent, c.paleSteel, c.paleSteel, c.paleSteel]);
-  for (const bar of quads.slice(1)) {
-    expect(bar[2]! - bar[0]!).toBeGreaterThan(bar[5]! - bar[1]!);
-    expect(bar[2]! - bar[0]!).toBeLessThan(quads[0]![2]! - quads[0]![0]!);
-  }
-});
-
+// Plan V61 "Look": no faces. The wagon is a steel block with one pale bar.
 it("the wagon is a steel block with one pale bar and no circle", () => {
   const { quads, circles } = overShapes("wagon");
   expect(circles).toHaveLength(0);
@@ -151,8 +107,8 @@ it("the signal lamp is an amber ring crossed by one horizontal bar, with no circ
   expect(v0! * v2!).toBeLessThan(0);
 });
 
-it("the Shunter, the lamp and the wagon stand still, whatever the time", () => {
-  for (const kind of ["shunter", "signal", "wagon"] as const) {
+it("the Furnace, the signal lamp and the wagon stand still, whatever the time", () => {
+  for (const kind of ["furnace", "signal", "wagon"] as const) {
     const shapes = (t: number) => {
       const { pen, seen } = recordingPen();
       drawingOf(kind).over(pen, context(t));

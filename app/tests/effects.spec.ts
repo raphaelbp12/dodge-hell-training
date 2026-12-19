@@ -34,7 +34,8 @@ test("full effects draw through a whole attempt without errors and keep bodies r
       frameMilliseconds,
     ),
   ).toBeGreaterThan(0);
-  const pixels = await renderedPixels(page);
+  // Shots draw above bodies and can cover the small player for a frame, as in home.spec.ts.
+  const pixels = await stepUntil(page, () => renderedPixels(page), ({ player }) => player > 10, 40, frameMilliseconds);
   expect(pixels.player).toBeGreaterThan(10);
   expect(pixels.enemy).toBeGreaterThan(10);
   expect(pixels.healthBar).toBeGreaterThan(150);

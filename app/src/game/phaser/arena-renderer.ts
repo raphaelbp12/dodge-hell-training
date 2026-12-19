@@ -2,7 +2,6 @@ import Phaser from "phaser";
 import { uprightOrientation } from "./camera-upright";
 import { archetypeOf, bombOf, projectileOf, type EncounterConfig, type ProjectileAppearanceSpec } from "../config/encounter";
 import { transformBodyVertices } from "../simulation/geometry";
-import { currentPhaseOf } from "../simulation/phases";
 import type { DetonationEvent, SimulationState } from "../simulation/simulation";
 import type { ShardState, Vector2 } from "../models";
 import { bombExplosionFrameIndex } from "./appearance-pixels";
@@ -21,9 +20,11 @@ import {
   type AppearanceTextureKeys,
 } from "./projectile-textures";
 import { pixelsPerTile, presentation } from "./presentation";
+import { telegraphColourOf } from "./telegraph";
 import { tilesToPixelPoints } from "./tile-pixels";
 import { Backdrop } from "./fx/backdrop";
 import { EntityDecor } from "./fx/entity-decor";
+import { lookOf } from "./fx/decor/looks";
 
 function hexColourToNumber(hex: string): number {
   return Phaser.Display.Color.HexStringToColor(hex).color;
@@ -404,18 +405,14 @@ export class ArenaRenderer {
         drawGroundHazard(this.bodies, state, enemy, zoom);
     for (const enemy of enemies) {
       const archetype = archetypeOf(state.config, enemy.archetypeId);
-      if (archetype.drawAs) continue;
-      const phase = currentPhaseOf(archetype, enemy);
-      const isTelegraphing =
-        state.elapsedSeconds <
-        enemy.phaseEnteredAtSeconds + phase.telegraphSeconds;
+      // A boss with a sprite is drawn by `EntityDecor`.
+      if (archetype.drawAs || lookOf(enemy.archetypeId).sprite) continue;
+      const telegraph = telegraphColourOf(state, enemy);
       draw(
         this.bodies,
         archetype.verticesTiles,
         enemy.positionTiles,
-        isTelegraphing
-          ? presentation.telegraphColors[phase.telegraphColor]
-          : presentation.enemy,
+        telegraph ? presentation.telegraphColors[telegraph] : presentation.enemy,
       );
     }
     draw(
