@@ -253,25 +253,25 @@ Lantern phase, 60 s, Silenced. Genji walks from the centre to (7, 0) in 2.9 s an
 
 ### Phase 6: Converging Tides
 
-Damage phase, 46.4 s, nothing random. Genji runs to (3.459, 2.009) in 1.5 s and orbits radius 4 at 20.1 deg/s clockwise (two sub-phases). The rig fires the converging waves of four helpers on radius 12 (the wave and its mirror on alternate volleys), the turning helpers of radius 6, ten shots from six places in turn, and the outward helpers of radius 9.8.
+Damage phase, 46.4 s, nothing random. Genji is one `orbit` of radius 4 at 20.1 deg/s clockwise with `chasesCirclingPoint`: from wherever he stands he walks at 8 tiles/s toward the point of the circle that has already turned, as the script's `Follow` does. The rig fires the converging waves of four helpers on radius 12 (the wave and its mirror on alternate volleys), the turning helpers of radius 6, ten shots from six places in turn, and the outward helpers of radius 9.8.
 
 | Difference | Source | Why |
 | ---------- | ------ | --- |
 | The mirrored wave leaves at 180 - 42.5 = 137.5 degrees from the volley's angle | 136.7812 (43.2188 less) | the shot's own note in `projectiles.json` says 42.5 and its path was fitted with that launch heading; the test allows 1 degree |
-| Genji is up to 0.8 tiles off during his first 1.5 s | exact | two sub-phases: a straight run and then the orbit |
+| Genji is up to 2.2 tiles off the script's `Follow` from the same start in the first 2 s of phase 5 and up to 3.3 in the first 2 s of phase 2 (chords of 0.4 s) | exact | a leg of 2 s to the script's point at 2 s; from 2.1 s within 0.2 tiles (`moonlight-paths.test.ts`) |
 | A volley whose time is not a whole step leaves one step late | exact | 60 Hz steps |
 | The bot clears the phase with 0 hits | - | the dodge check |
 
 ### Phase 7: Surging Rapids
 
-Damage phase, 46.4 s, no conditions. Genji's path is authored with the script's real points: 46 chords of the circle of radius 9 at -73 - 16.25 T degrees (the first of 1.5 s at 8 tiles/s, the others of 1 s), and his own shots (row 6, `rapids-<arc>-<j>`, nine attacks) leave the rig from his one place on that circle, three arcs of three shots turned 120 degrees from each other (the source's `Arcs(3)`). The rig also fires three random circles from the centre on three lists of times (rows 1 to 3), two turning spirals of three arms (rows 4 and 5, 5 degrees a volley, never reset) and the two columns of bolts (row 7, `columns`).
+Damage phase, 46.4 s, no conditions. Genji's path is authored with the script's real points: 46 chords of the circle of radius 9 at -73 - 16.25 T degrees (a first leg of 2 s at 8 tiles/s to the script's point at 2 s, the others of 1 s), and his own shots (row 6, `rapids-<arc>-<j>`, nine attacks) leave the rig from his one place on that circle, three arcs of three shots turned 120 degrees from each other (the source's `Arcs(3)`). The rig also fires three random circles from the centre on three lists of times (rows 1 to 3), two turning spirals of three arms (rows 4 and 5, 5 degrees a volley, never reset) and the two columns of bolts (row 7, `columns`).
 
 | Difference | Source | Why |
 | ---------- | ------ | --- |
 | Row 6 (`rapids-<arm>-<j>`) leaves the rig from the circle, not from Genji | G:2 leaves Genji | a ring restarts with every sub-phase, and his 46 chords are 46 sub-phases, so a ring on him would lose its spin; the rig's ring at radius 9 is on his circle within 0.1 tiles |
 | The random circles start from 12 angles, 10 degrees apart in rows 1 and 3 and 7.5 apart in row 2 | any angle | a `one-of` of fixed bearings (G2); up to 5 and 3.75 degrees off |
-| The volleys due at exactly 46.4 s still leave | the phase ends at 46.4 s | marks due at a phase's end fire |
-| Genji is not on the circle at the start, up to 1.1 s late | exact | the first chord is 1.5 s long, from where he stood |
+| The volleys due at exactly 46.4 s still leave, from the helpers too | the phase ends at 46.4 s | the script ticks a phase before it ends it (`moonlight-last-volley.test.ts`) |
+| Genji is not on the circle at the start | exact | the first leg is 2 s long, from where he stood, to the script's point at 2 s |
 
 ### Phase 8: Tears In The Rain
 
@@ -333,7 +333,7 @@ The rest after Genji's phase 7 is 7.3 s, not 5.2 s: the script sets `WaitMs` 730
 
 ## Drummer Kaguya: Encounter `drummer-kaguya`
 
-All seven phases are ported. Each phase spawns its own helpers and lantern (`despawnOnExit`, `staysThroughSubPhases`): at the start of a phase only its own exist (the helpers of helpers, walls and drums, leave with them), in a whole fight and in a drill from any phase. In a rest the helpers and everything they spawned stand idle and spawn no wave, so nothing fires there; only the volley due on the step a phase ends still leaves (`moonlight-rests.test.ts`). The lantern's zone is the extract's: 1.75 tiles at x1.6667 (1 s of charge counts as 1/60 s), 3.5 tiles at x1.1111, 20 HP a second within 3.5 tiles unless the player is Sick, Bleeding cured. Her phases give Pet Stasis (In Combat does not exist here); only the finale gives Sick, Drought, Pet Stasis and Silenced. Follows `sheets/kaguya.md`.
+All seven phases are ported. Each phase spawns its own helpers and lantern (`despawnOnExit`, `staysThroughSubPhases`): at the start of a phase only its own exist (the helpers of helpers, walls and drums, leave with them), in a whole fight and in a drill from any phase. In a rest the helpers and everything they spawned stand idle and spawn no wave, so nothing fires there; only the volley due on the step a phase ends still leaves, from the helpers too, as the script ticks a phase before it ends it (`moonlight-rests.test.ts`, `moonlight-last-volley.test.ts`). Nothing that can hurt is left to land in a rest: staged shots that would turn into a hit or a shot after the phase's end are left out (Kaguya phase 1: strikes whose marker is after 59 s; phase 6: the drum burst at 45.3 s). The lantern's zone is the extract's: 1.75 tiles at x1.6667 (1 s of charge counts as 1/60 s), 3.5 tiles at x1.1111, 20 HP a second within 3.5 tiles unless the player is Sick, Bleeding cured. Her phases give Pet Stasis (In Combat does not exist here); only the finale gives Sick, Drought, Pet Stasis and Silenced. Follows `sheets/kaguya.md`.
 
 ### Differences From The Source
 
@@ -341,16 +341,15 @@ All seven phases are ported. Each phase spawns its own helpers and lantern (`des
 - A hold and slide window is 350 steps, 5.8333 s, against 5.83 s in the sheet: up to 0.03 s of drift by the ninth.
 - The lightning picture of a strike stays 0.4 s after its hit, not 2 s, so it does not read as a hazard. It is a harmless shot.
 - Strikes are drawn as a ring of the hit radius while they wait, and as a disc on the hit. The script marks a strike too, with a `CircleTelegraph` effect of 0.8 x 0.4 sent 0.2 s after it spawns the marker (MoonlightVillage.cs.txt:838-842); ours is our own ring and disc, drawn at the hit radius.
-- The script fires 1,856 strikes in phase 1; ours lists 1,430. The missing ones land outside the arena, and the last ones listed fall after the 60 s clock and never fire.
+- The script fires 1,856 strikes in phase 1; ours lists 1,402. Of the 1,458 inside the arena, 56 have a marker after 59 s: their hit would fall in the rest, and the script's EndPhase clears them, so they are left out. If the lantern shortens the phase, strikes already marked still turn into hits up to 1.0 s after it ends (staged shots are not cleared by a rest): a difference.
 - Her first station in phase 1 is fixed, not drawn at random: it can be up to 180 degrees round the circle from the script's, and the steps after it are exact.
 - Her sprite is our own drawing (9 x 16 cells). It is drawn as Dancer Miko is: 1000 / 140 cells of the original per tile, feet 0.5 tiles below her position, because the recreation's client draws every shot 0.5 tiles above its point and we draw shots on their points. Her body is the extract's 2.0 x 2.0 tiles at her position, and she ignores walls.
 
 ### Phase 2: Thunder Dome
 
-- Her circles (phases 2, 3, 5 and 6) are one `orbit` each with `chasesCirclingPoint`: she walks at 8 tiles/s toward the point of the circle that has already turned, as the script's `Follow` does, from wherever she stands, and is on the circle within 2 s. Her chains of legs (phases 1 and 7) start with a 2 s leg at 8 tiles/s to where the script has her. `moonlight-paths.test.ts` compares every phase with the script's formula, from the fight's own start and from seven starts, within 0.2 tiles from 2.1 s.
+- Her circles (phases 2, 3, 5 and 6) are one `orbit` each with `chasesCirclingPoint`: she walks at 8 tiles/s toward the point of the circle that has already turned, as the script's `Follow` does, from wherever she stands, and is on the circle within 2 s. Phase 7 is a chain of legs that starts with a 2 s leg at 8 tiles/s to where the script has her; phase 1 starts with a 10.9 s leg at 6 tiles/s to her station, as the script does. Her bolts (2.1) leave from her body, as the script's `Mv.Volley(C.Dancer)` does, so in a whole fight the first volley leaves where she stood when the phase began. `moonlight-paths.test.ts` compares every phase with the script's formula, from the fight's own start and from seven starts, within 0.2 tiles from 2.1 s.
 - The opening of a dome is any angle (the width is exact), and K-2 or K-3 follow a fixed order (K-3, K-2, K-2, K-3, K-2, K-3, K-3), as the sheet proposes.
 - A mark is shown from 8.45 s, 1.38 s before its pairs, instead of 1.8 s.
-- Her bolts (2.1) leave from the list of her places, so a bolt starts up to 0.02 tiles from where she is drawn.
 
 ### Phase 3: Chorus Of Thundering Drums
 

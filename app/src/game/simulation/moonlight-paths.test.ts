@@ -74,7 +74,7 @@ function worst(encounter: string, bossId: string, paths: Path[], follow: boolean
   return result;
 }
 
-/** Each phase on its own (a drill), the dancer put at a corner of the arena first: the worst distance from the path from 2.5 s on. */
+/** Each phase on its own (a drill), the dancer put at a corner of the arena first: the worst distance from the path from 2.1 s on. */
 function worstFrom(encounter: string, bossId: string, paths: Path[], start: Vector2): number[] {
   const config = encounterConfigOf(encounter);
   const step = config.simulation.fixedStepSeconds;
