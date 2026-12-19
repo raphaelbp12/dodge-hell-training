@@ -354,6 +354,8 @@ The mirrored copy has every turn rate negated and the heading 17.7 **counter**-c
 
 Sheets: `moonlightVillageObjects8x8Embed_.png` and `moonlightVillageObjects16x16Embed_.png`. Opaque sizes are read from the PNG. None is named Invisible or has Size 0. `rotationOffsetDegrees` is 45 for `AngleCorrection` 1 and 90 for 2; a drawing without one spins at the given degrees per second. Ratio is the drawn width to our player's 0.556 tiles.
 
+Note: the `pixelsPerTile` and width figures in this table were worked out with 1057 and 2079; the data now uses 1000 and 2000 (see [the plan](../moonlight-village-plan.md#sprite-sizes)).
+
 | Drawing | Sheet, cell | Opaque | Turn | Shots at Size -> `pixelsPerTile`, width in tiles, ratio | Wiki image |
 | ------- | ----------- | ------ | ---- | ------------------------------------------------------- | ---------- |
 | MV Small Petal | 8x8, 0xF0 | 7 x 7 | 45, and spins at 720 | 100 (fans) -> 10.57, 0.662, 1.19. 90 (walls, edge petals) -> 11.74, 0.596, 1.07. 75 (still petal) -> 14.09, 0.497, 0.89 | B fills in |
