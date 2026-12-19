@@ -8,5 +8,8 @@ export const bossHealthPercent = (fraction: number): number =>
 export const healthPercent = (hp: number, max: number): number =>
   Math.max(0, Math.min(100, (hp / max) * 100));
 
+/** A clock multiplier with at most two decimals and no trailing zeros: 2 is "x2", 5/3 is "x1.67". */
+export const formatMultiplier = (multiplier: number): string => `x${Number(multiplier.toFixed(2))}`;
+
 export const formatZoom = (zoom: number): string =>
   zoom.toFixed(3).replace(/0+$/, "").replace(/\.$/, "");

@@ -127,10 +127,10 @@ test("a normal fight with a survive goal shows the survive clock against it and 
   const orrery = encounterConfigOf("orrery");
   mount({ config: orrery, displayName: "Orrery" });
   const goal = orrery.surviveSeconds!;
-  publish(encounterView({ status: "running", surviveClockSeconds: 30, surviveZone: { chargeFraction: 1, lit: false } }));
+  publish(encounterView({ status: "running", surviveClockSeconds: 30, surviveZone: { chargeFraction: 1, lit: false, clockMultiplier: null } }));
   expect(screen.getByText(`${(goal - 30).toFixed(1)} s`)).toBeInTheDocument();
   expect(screen.queryByText(/x2/)).not.toBeInTheDocument();
-  publish(encounterView({ status: "running", surviveClockSeconds: 30, surviveZone: { chargeFraction: 1, lit: true } }));
+  publish(encounterView({ status: "running", surviveClockSeconds: 30, surviveZone: { chargeFraction: 1, lit: true, clockMultiplier: 2 } }));
   expect(screen.getByText(/x2/)).toBeInTheDocument();
 });
 

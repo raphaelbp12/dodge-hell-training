@@ -44,7 +44,9 @@ import orreryWandererData from "../data/enemies/orrery-wanderer.json";
 import miasmaCubeData from "../data/enemies/miasma-cube.json";
 import miasmaPortalData from "../data/enemies/miasma-portal.json";
 import miasmaRedPortalData from "../data/enemies/miasma-red-portal.json";
+import mikoBurstSpawnerData from "../data/enemies/miko-burst-spawner.json";
 import mikoDancerData from "../data/enemies/miko-dancer.json";
+import mikoFanCasterData from "../data/enemies/miko-fan-caster.json";
 import mikoLanternData from "../data/enemies/miko-lantern.json";
 import kaguyaCentre1Data from "../data/enemies/kaguya-centre-1.json";
 import kaguyaBolt7CrossData from "../data/enemies/kaguya-bolt-7-cross.json";
@@ -65,6 +67,10 @@ import kaguyaDomeK3Data from "../data/enemies/kaguya-dome-k3.json";
 import kaguyaCentre3Data from "../data/enemies/kaguya-centre-3.json";
 import kaguyaDrumData from "../data/enemies/kaguya-drum.json";
 import kaguyaCentre4Data from "../data/enemies/kaguya-centre-4.json";
+import mikoEdgeSpawnerData from "../data/enemies/miko-edge-spawner.json";
+import mikoWalker1Data from "../data/enemies/miko-walker-1.json";
+import mikoWalker2Data from "../data/enemies/miko-walker-2.json";
+import mikoWallCasterData from "../data/enemies/miko-wall-caster.json";
 import patienceKingData from "../data/enemies/patience-king.json";
 import patienceShadeData from "../data/enemies/patience-shade.json";
 import patienceTurretData from "../data/enemies/patience-turret.json";
@@ -252,7 +258,9 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "switchyard-signal": switchyardSignalData,
   "switchyard-wagon": switchyardWagonData,
   "switchyard-post": switchyardPostData,
+  "miko-burst-spawner": mikoBurstSpawnerData,
   "miko-dancer": mikoDancerData,
+  "miko-fan-caster": mikoFanCasterData,
   "miko-lantern": mikoLanternData,
   "kaguya-drummer": kaguyaDrummerData,
   "kaguya-lantern": kaguyaLanternData,
@@ -273,6 +281,10 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "kaguya-dome-k3": kaguyaDomeK3Data,
   "kaguya-dome-k2": kaguyaDomeK2Data,
   "kaguya-centre-2": kaguyaCentre2Data,
+  "miko-edge-spawner": mikoEdgeSpawnerData,
+  "miko-walker-1": mikoWalker1Data,
+  "miko-walker-2": mikoWalker2Data,
+  "miko-wall-caster": mikoWallCasterData,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(

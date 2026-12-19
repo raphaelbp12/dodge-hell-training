@@ -42,6 +42,8 @@ export type SimulationState = {
   /** Plan V59: the clock the survive goal reads; runs faster than `ticksElapsed` while a zone is lit. */
   surviveClockTicks: number;
   surviveZoneChargeSteps: number;
+  /** Gap E17: the player stood within the zone's outer radius on the last step (false without an outer ring or at rest). */
+  surviveZoneInOuter: boolean;
   /** Plan V61 DC-V61-6: the strike multiplier the last step's survive clock used; 1 when the sword touched nothing. */
   strikeClockMultiplier: number;
   accumulatorSeconds: number;

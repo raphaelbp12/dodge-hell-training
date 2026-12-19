@@ -53,6 +53,8 @@ export type CreateEnemyOptions = Readonly<{
   startPhaseIndex?: number;
   spawnedByEnemyId?: number | null;
   despawnOnExit?: boolean;
+  /** A phase-level minion with `despawnOnExit` that a change of sub-phase leaves in place. */
+  staysThroughSubPhases?: boolean;
   /** The owner's position at spawn: the one reference for owner-distance gates and square-loop speed. */
   ownerPositionTiles?: Vector2;
   /** Replaces the initial delay of every cadence attack clock of this instance. */
@@ -120,6 +122,7 @@ export function createEnemy(
     subPhaseEnteredAtSeconds: spawnedAtSeconds,
     spawnedByEnemyId: options.spawnedByEnemyId ?? null,
     despawnOnExit: options.despawnOnExit ?? false,
+    ...(options.staysThroughSubPhases ? { staysThroughSubPhases: true } : {}),
     ...(ownerDistanceTiles === undefined ? {} : { ownerDistanceAtSpawnTiles: ownerDistanceTiles }),
     ...(instanceDelay === undefined ? {} : { instanceInitialAttackDelaySeconds: instanceDelay }),
     ...(instanceOrbitPhase === undefined ? {} : { instanceOrbitPhaseDegrees: instanceOrbitPhase }),

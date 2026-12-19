@@ -259,6 +259,11 @@ export function validateAttackSpec(
       attack.volleyOrigins;
     if (positionsTiles.length === 0)
       throw new RangeError("volleyOrigins must list at least one position");
+    const { neverRepeats } = attack.volleyOrigins;
+    if (neverRepeats !== undefined && neverRepeats !== true)
+      throw new RangeError("volleyOrigins neverRepeats must be true when present");
+    if (neverRepeats === true && drawGroup === undefined)
+      throw new RangeError("volleyOrigins neverRepeats needs a drawGroup");
     for (const point of positionsTiles) validatePoint(point);
     assertNonnegative(jitterTiles, "jitterTiles");
     assertPositiveSafeInteger(jitterSteps, "jitterSteps");

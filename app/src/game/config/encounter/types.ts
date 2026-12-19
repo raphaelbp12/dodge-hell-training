@@ -397,6 +397,8 @@ export type PhaseSpawnSpec = Readonly<{
   archetypeId: string;
   count: number;
   despawnOnExit: boolean;
+  /** Phase-level spawns only: the minion also stays when the owner changes sub-phase and leaves with the phase. */
+  staysThroughSubPhases?: boolean;
   startPhaseIndex: number;
   placement: SpawnPlacement;
 }>;
@@ -457,6 +459,8 @@ export type EnemyArchetype = Readonly<{
   verticesTiles: readonly Vector2[];
   /** Gap E3: tiles from the position down (negative: up) to the middle of the hit area; see `bodyCenterOf`. */
   bodyOffsetYTiles?: number;
+  /** Gap E15: the enemy is not held by the arena walls (the player always is); only `true` is authored. */
+  ignoresWalls?: true;
   /** Ordered, strictly descending by `enterAtHpFraction`; the first is always 1 (K09). */
   phases: readonly PhaseSpec[];
   /** Absent entirely for an enemy with no sourced hit-point total, e.g. the Crystal Worm. */
@@ -495,8 +499,10 @@ export type SurviveZone = Readonly<{
   radiusTiles: number;
   chargeSeconds: number;
   maxChargeSeconds: number;
-  /** An integer of at least 2. */
+  /** A finite number above 1 (the lantern's 5/3 is authored as 1.6666666666666667). */
   clockMultiplier: number;
+  /** Gap E17: a wider ring, `radiusTiles` above the zone's, where the clock runs `clockMultiplier` (above 1, below the zone's) without charging, and healing and the cure of Bleeding work. */
+  outer?: Readonly<{ radiusTiles: number; clockMultiplier: number }>;
   /** Plan V61 DC-V61-9/10: HP per second a lit zone heals, even while Sick. Positive. */
   healHpPerSecond?: number;
   /** Plan V61 DC-V61-9: a lit zone ends Bleeding on every step. Only `true` is authored. */

@@ -269,6 +269,7 @@ export type AuthoredPhaseSpawn = Readonly<{
   archetype: string;
   count: number;
   despawnOnExit: boolean;
+  staysThroughSubPhases?: boolean;
   startPhaseIndex: number;
   placement: AuthoredSpawnPlacement;
 }>;
@@ -292,6 +293,9 @@ function validatePhaseSpawn(
     archetype: text(spawn.archetype, `${path}.archetype`),
     count,
     despawnOnExit: boolean(spawn.despawnOnExit, `${path}.despawnOnExit`),
+    ...(spawn.staysThroughSubPhases === undefined
+      ? {}
+      : { staysThroughSubPhases: boolean(spawn.staysThroughSubPhases, `${path}.staysThroughSubPhases`) }),
     startPhaseIndex:
       spawn.startPhaseIndex === undefined
         ? 0

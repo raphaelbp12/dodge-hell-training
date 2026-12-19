@@ -51,8 +51,8 @@
     "umi-room": {
       "kind": "rectangle",
       "centerTiles": { "x": 0, "y": 0 },
-      "halfWidthTiles": 10,
-      "halfHeightTiles": 11,
+      "halfWidthTiles": 7.5,
+      "halfHeightTiles": 9.5,
       "hazards": []
     },
     "leucoryx-rectangle": {

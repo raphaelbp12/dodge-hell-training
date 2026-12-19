@@ -13,10 +13,10 @@ How to port a phase is in [the porting guide](porting-guide.md), and what is kno
 | 1 | A1 Umi review; A2 sheets for Miko, Genji and Kaguya | four agents in parallel, documents only |
 | 2 | B shared foundation | one agent at a time, on the main branch of the run |
 | 3 | C1 Miko, C2 Genji, C3 Kaguya, C4 Umi fixes | four agents in parallel, each in its own worktree and branch |
-| 4 | D join the lanes, compare the sizes, look at every phase | the orchestrator |
-| 5 | Critic loop | one Opus critic, until it approves |
-| 6 | Final gates, once | the `verifier` |
-| 7 | Push, one pull request, CI | the orchestrator and the `verifier` |
+| 4 | D join the lanes, compare the sizes, look at every phase. Part one: C4, C1, B. Part two: C2, C3, on a branch that starts from part one | the orchestrator |
+| 5 | Critic loop | one Opus critic for each pull request, until it approves |
+| 6 | Final gates, once for each pull request | the `verifier` |
+| 7 | Push, two pull requests, CI (MV-18) | the orchestrator and the `verifier` |
 
 B comes before the lanes because every lane needs the same engine and the same `projectiles.json`.
 
@@ -25,7 +25,7 @@ B comes before the lanes because every lane needs the same engine and the same `
 The run follows the orchestrated mode of the `implement-phase` skill. Where this file differs from that skill or from `AGENTS.md`, this file wins: these are the owner's rules for this run.
 
 - **The orchestrator coordinates.** It holds the order, the decisions and the agents' reports. It leaves implementation to agents and does the joining itself.
-- **One branch, one pull request.** The run's branch is `implement/moonlight-village`, made from the latest `main`. Nothing can be merged to `main` during the run, so the lanes branch from it and join it again locally.
+- **Two branches, two pull requests (MV-18).** The first branch is `implement/moonlight-village`, made from the latest `main`, with the shared foundation, Kitsune Umi and Dancer Miko. The second is `implement/moonlight-village-2`, which starts from the first, with Sage Genji and Drummer Kaguya. Nothing can be merged to `main` during the run, so the lanes branch from it and join it again locally.
 - **Lanes may run at the same time**, because each has a worktree of its own. Inside one worktree, only one agent implements at a time. Start a lane agent with `isolation: "worktree"`. Its first command is `git switch -c lane/<name> implement/moonlight-village`, because a new worktree may start from another commit; then `npm ci` in `app/`.
 - **Models.** The owner's instructions during the run, 2026-12-19. `opus` studies and decides: the sheets, the Umi review, the footage studies, the design of engine changes, the critic, and a repair plan for an item that failed twice. It does not edit code or data. `sonnet` at low effort executes: engine code, shots, lanes, fixes. `haiku` for the `verifier` and for mechanical edits.
 - **Every brief** names the worktree's root, the unit, the files it may change and the checks it may run, and says: run long commands in the foreground, commit locally after each phase, never push, and do not stop before the unit is finished. If an agent returns early, continue the same agent.
@@ -38,21 +38,21 @@ The run follows the orchestrated mode of the `implement-phase` skill. Where this
 | When | What runs |
 | ---- | --------- |
 | While building, after each phase, after joining a lane, and during the critic loop | only the focused test files (`npx vitest run <path>`) and `npx tsc -b` |
-| **Once, after the critic has approved** | `npm run verify`; then the new and changed browser specs with 10 repeats, and once under CPU load |
-| **Once, on the pushed version, in CI** | the mutation tests of the changed files, the full browser suite, the benchmark and the soak |
+| **Once for each pull request, after its critic has approved** | `npm run verify`; then the new and changed browser specs with 10 repeats, and once under CPU load |
+| **Once for each pull request, on the pushed version, in CI** | the mutation tests of the changed files, the full browser suite, the benchmark and the soak |
 
 - No agent runs `npm run verify`, a mutation command or Playwright before step 6. The exception is a throwaway script that takes screenshots.
 - After a failed gate, repair it and run only that gate again. If the repair changed more than a test, the critic checks the repaired lines.
-- Push once, after step 6. If CI is red, fix every failure it shows in one push and wait again, until it is green. A failure that `main` shows too is reported, not fixed.
-- The full mutation suite is never run, and no mutation command runs locally.
+- Push each pull request once, after its step 6. If CI is red, fix every failure it shows in one push and wait again, until it is green. A failure that `main` shows too is reported, not fixed.
+- The full mutation suite is never run, and no mutation command runs locally: mutation tests run only in CI, for both pull requests.
 - `npm run verify` can exit 1 only because the Killer Bee Queen's eight-phase test uses more than half of its time limit. Record that, run `npm run build` by itself, and do not run `verify` again.
 - A heavy run has the computer to itself: no lane or critic works during step 6.
 
 ## The Critic Loop
 
-After step 4 the orchestrator starts the `critic` agent (Opus, read-only) with the repository root, this file, the sheets and the base commit. It never gives it a report or a summary of the work.
+After step 4 of each pull request the orchestrator starts a `critic` agent for it (Opus, read-only) with the repository root, this file, the sheets and the base commit. It never gives it a report or a summary of the work.
 
-1. The critic judges every acceptance criterion of every unit and returns `APPROVED` or `NOT APPROVED`.
+1. The critic judges every acceptance criterion of every unit of its pull request (MV-18) and returns `APPROVED` or `NOT APPROVED`.
 2. For `NOT APPROVED`, the orchestrator sends each `FAIL` and each defect, in the critic's words, to an implementing agent. It commits the fixes after their focused tests pass.
 3. The same critic checks the failed items and the changed lines again.
 4. Repeat from 2 until the critic returns `APPROVED`. There is no limit on rounds, which replaces the single re-check in `AGENTS.md` and the skill.
@@ -67,7 +67,7 @@ The critic's approval does not replace the independent `/code-review high <numbe
 | -- | -------- | --- |
 | MV-1 | Kaguya and Genji are encounters of their own, like Miko | each can be practised alone |
 | MV-2 | Phases come in the fixed order of the table below | random order is deferred item D46 |
-| MV-3 | Miko's finale is left out | the extract repeats one of her lantern phases, while the wiki describes a different fight |
+| MV-3 | **Replaced by MV-17.** Miko's finale is left out | the extract repeats one of her lantern phases, while the wiki describes a different fight |
 | MV-4 | The previous dancer does not join in during damage phases | a second boss on screen is a feature of its own |
 | MV-5 | Where the original draws one of several variants for a phase, each phase always uses one, and a boss's phases use different ones | the player meets most variants without an engine change |
 | MV-6 | Pull request #7 (the Queen rebuild) waits until this is merged | it changes the same engine files |
@@ -75,12 +75,14 @@ The critic's approval does not replace the independent `/code-review high <numbe
 | MV-8 | New bosses are Training only and marked Unpolished | the owner plays them before they enter a Challenge |
 | MV-9 | Wiki sprites may be copied and the recreation's timings used for this dungeon | the owner confirmed on 2026-12-19 that permission is given |
 | MV-10 | An engine change is allowed only for a row of "Suspected Gaps" or for MV-11, and only when the data-only way loses something the player would notice. Every other gap takes the data-only way | no one can approve more during the run |
-| MV-11 | A boss that can be struck has a hit area that covers her sprite. B adds an optional vertical offset to an enemy's body for this | Miko's shots leave from near her feet, so a centred body misses her head |
+| MV-11 | **Replaced by MV-17.** A boss that can be struck has a hit area that covers her sprite. B adds an optional vertical offset to an enemy's body for this | Miko's shots leave from near her feet, so a centred body misses her head |
 | MV-12 | Sizes follow "Sprite Sizes" and are never chosen by eye | the owner asked for fixed ratios |
 | MV-13 | In a study nothing is read as known. Every value of ours, every rule of these documents and every earlier explanation is challenged against the sources and recordings, and every difference is listed, however small | the owner's instruction during the run, 2026-12-19 |
 | MV-14 | The extract is the main source of truth and the wiki complements it. Where the extract gives a value, it wins. Only where both are silent does a recording of the real fight decide, then Umi Practice, then Umi Simulator, and the row says so | the owner's instruction during the run, 2026-12-19. The extract has Umi's shots but no script of her fight |
 | MV-15 | B also builds a rest between phases, `restSeconds`, as a general feature. It is never shown or counted as a phase | the owner's instruction during the run, 2026-12-19. An exception to MV-10 |
 | MV-16 | The extract's hitbox is used exactly: a shot is a point that hits within 0.5 tiles of the player on both axes. B adds an optional projectile field for it, `hitSquareHalfTiles`, and every harmful bullet of the four bosses uses it, Beauty is Solitary included | the owner's instruction during the run, 2026-12-19. An exception to MV-10; it replaces the 0.45-tile body. Best evidence, not proven for the current client: [hitbox-evidence.md](hitbox-evidence.md) |
+| MV-17 | The extracted data is always followed. Where a recording, the wiki or an earlier decision disagrees with it, the extract wins, and the engine is changed where data cannot say what it says about how a fight plays. In this run: (a) the lantern clock runs 5/3 times within 1.75 tiles and 10/9 times within 3.5, at once, and Bleeding is cured within 3.5; (b) bosses walk where the script sends them, through the arena's wall; (c) a boss's struck area is 2.0 x 2.0 tiles centred on its position, for all three, and the 35% rule of `looks.test.ts` is replaced for these three by a test for exactly that area; (d) the corner attack never draws the same corner twice in a row; (e) Miko gets the script's finale: her first lantern phase, Beauty is Solitary, once more for 60 s with the title "Finale" and the conditions of all three dancers (Sick, Drought, Pet Stasis, Silenced), so 8 phases and 425.6 s of clock. Umi is unchanged: the extract has her shots but no script of her fight, so recordings fill only what it does not say | the owner's instruction during the run, 2026-12-19. It replaces MV-3 and MV-11 and is an exception to MV-10 for the gaps E15 and E17 and for "never the same corner twice in a row" |
+| MV-18 | The work ships as two pull requests. The first has the shared foundation, Kitsune Umi and Dancer Miko, on `implement/moonlight-village`. The second has Sage Genji and Drummer Kaguya, on `implement/moonlight-village-2`, which starts from the first. Each gets its own critic, one `npm run verify` and CI. Mutation tests run only in CI, for both | the owner's instruction during the run, so that the first part can be played earlier |
 
 ## Sprite Sizes
 
@@ -97,14 +99,14 @@ Everything keeps the ratio the original has between the player, the bosses and t
 1. **Crop first.** Cut a sprite to its opaque cells before its width in tiles is calculated.
 2. **One drawing, many sizes.** The three dancers and their helpers use 141 combinations of drawing and size. Store one appearance for each combination that is really fired, with the same pixels and its own `pixelsPerTile`.
 3. **A redrawn boss keeps the original's height.** If our grid has another number of rows, use `cellsPerTile = our rows / (the original's opaque rows / 7.27)`.
-4. **The hit area follows its own rule.** A shot hits by MV-16, whatever its drawing. A struck boss follows MV-11: her sprite is at least as large as her hit area and at most 35% larger, as `looks.test.ts` checks; the extract's struck area is 2.0 x 2.0 tiles. If the two disagree, change the hit area, not the sprite.
+4. **The hit area follows its own rule.** A shot hits by MV-16, whatever its drawing. A struck boss follows MV-17: her struck area is exactly the extract's 2.0 x 2.0 tiles centred on her position, and for the three dancers a test for exactly that area replaces the 35% rule of `looks.test.ts`. The sprite is not resized to fit it.
 5. **Invisible shots stay invisible.** A drawing named `Invisible` or a `Size` of 0 is not given a sprite. The sheet says what the shot is for.
 6. **Prove it.** A test holds a table of each shot's sheet and `Size`, typed from the XML, and checks every `pixelsPerTile` within 1%. In step 4, one comparison image for each dancer shows the player, the boss and each of her shots at the game's scale. Measure them in pixels: each ratio to the player's width is within 5%, or one pixel, of the calculated one. If one is off, correct its number and never its pixels.
 7. **The ratio wins over taste.** A shot that looks too small or too large stays as calculated and is listed in the final report.
 
 ## The Phases
 
-A lantern phase lasts 60 s and a damage phase 46.4 s on the clock (43.5 s until A2 corrected it), or half of that when the player does what the phase asks. The kinds alternate while both remain, and the finale comes last.
+A lantern phase lasts 60 s and a damage phase 46.4 s on the clock (43.5 s until A2 corrected it), or half of that when the player does what the phase asks. The kinds alternate while both remain, and the finale comes last. Miko's finale (MV-17) carries the conditions of all three dancers.
 
 | # | Miko | Kaguya | Genji |
 | - | ---- | ------ | ----- |
@@ -115,10 +117,10 @@ A lantern phase lasts 60 s and a damage phase 46.4 s on the clock (43.5 s until 
 | 5 | Life's Everlasting Bloom (lantern) | Sonic Projection (damage) | Downpour on the Barren Fields (lantern) |
 | 6 | Floral Burst (damage) | Unfaltering Drums (damage) | Converging Tides (damage) |
 | 7 | Youthful Spring (damage) | Light within the Storm (finale, lantern) | Surging Rapids (damage) |
-| 8 | - | - | Tears in the Rain (finale, lantern) |
-| Clock | 365.6 s | 365.6 s | 425.6 s |
+| 8 | Beauty is Solitary again (finale, lantern, titled "Finale", MV-17) | - | Tears in the Rain (finale, lantern) |
+| Clock | 425.6 s | 365.6 s | 425.6 s |
 
-That is 21 phases to port: 6, 7 and 8. The finales are counted as 60 s. If A2 finds another length, the sheet's value is used and the clock totals follow.
+That is 22 phases to port: 6, 7 and 8, plus Miko's finale. The finales are counted as 60 s. If A2 finds another length, the sheet's value is used and the clock totals follow.
 
 ## Units
 
@@ -162,11 +164,11 @@ These come from reading the dungeon document. None is proven yet.
 
 The Stunned condition of Sonic Projection does not exist in this game. It is left out and recorded as a difference.
 
-**Accepted when** all 21 phases have a sheet, every row names an engine field or a gap, and every gap has a data-only way, an engine change and a decision.
+**Accepted when** all 21 phases have a sheet (Miko's in the first pull request, Genji's and Kaguya's in the second), every row names an engine field or a gap, and every gap has a data-only way, an engine change and a decision.
 
 ### B - Shared Foundation
 
-1. Build the engine changes MV-10 allows and the body offset of MV-11, each with a failing test first and its documentation in `docs/mechanics.md`.
+1. Build the engine changes MV-10 allows and those of MV-17 (E15, E17, the corner rule; the body offset of MV-11 is built but unused), each with a failing test first and its documentation in `docs/mechanics.md`.
 2. Add every converted shot the sheets fire to `projectiles.json` and `projectile-appearances.json`, with pixel grids copied through the `wiki-sprites` skill and sizes from "Sprite Sizes". Name them `miko-`, `kaguya-` and `genji-`, and add the last two to the edge clamp in `projectile-textures.ts`.
 3. Update the "Licence And Provenance" section of the porting guide to MV-9.
 
@@ -174,9 +176,9 @@ If Chrome or the wiki cannot be reached, copy the pixels from the extract's spri
 
 **Accepted when** each engine change has a test that fails without it, existing encounters keep their rules versions and fingerprints, the size test of "Sprite Sizes" passes for every added shot, and each shot's damage, conditions and range equal its wiki row or the difference is recorded.
 
-### C1 - Miko, Six Phases
+### C1 - Miko, Seven More Phases
 
-Owns `enemies/miko-*.json`. Adds phases 2 to 7, gives her body the offset of MV-11, and raises `surviveSeconds` to the clock total and `rulesVersion` to `dancer-miko-paladin-v2`, once for the whole unit.
+Owns `enemies/miko-*.json`. Adds phases 2 to 8 (phase 8 is the finale of MV-17), gives her the 2.0 x 2.0 struck area of MV-17, and raises `surviveSeconds` to the clock total and `rulesVersion` to `dancer-miko-paladin-v2`, once for the whole unit.
 
 ### C2 - Genji, Eight Phases
 
@@ -194,7 +196,7 @@ Owns `enemies/kaguya-*.json`. A new encounter, `drummer-kaguya`, in the same are
 - **Record every difference** from the source in `moonlight-village.md`, in the lane's own section, with its reason. A difference is allowed only when the engine lacks the means, a decision above asks for it, or the game's scope rules it out.
 - **Do not change the engine.** A gap found late takes the data-only way and is recorded.
 
-**Accepted when** every phase of the lane is in the table's order, each fire of its sheet is either tested or recorded as an allowed difference, the encounter clears at its clock time, and the steps of the porting guide's "Adding A New Encounter" are done.
+**Accepted when** (judged for C1 in the first pull request, for C2 and C3 in the second) every phase of the lane is in the table's order, each fire of its sheet is either tested or recorded as an allowed difference, the encounter clears at its clock time, and the steps of the porting guide's "Adding A New Encounter" are done.
 
 ### C4 - Umi Fixes
 
@@ -204,12 +206,12 @@ Owns `enemies/umi-*.json` and the `umi-` shots. Changes every row A1 labelled **
 
 ### D - Join And Look
 
-1. Join the lanes one at a time: C4, C1, C2, C3. Keep both sides' lines, raise the counts (the all-bosses medal becomes Thirteen Crowns with Genji and Fourteen with Kaguya), let the fingerprint tests print the new hashes, and run the counting and fingerprint tests.
+1. Join the lanes one at a time. Part one (first pull request): C4, C1. Part two (second pull request, on `implement/moonlight-village-2`): C2, C3. Keep both sides' lines, raise the counts (the all-bosses medal becomes Thirteen Crowns with Genji and Fourteen with Kaguya, both in the second pull request), let the fingerprint tests print the new hashes, and run the counting and fingerprint tests.
 2. Make the comparison images of "Sprite Sizes" and correct every size that is off.
-3. Take a screenshot of each of the 21 phases and of Umi's changed phases at two or more times, into `app/moonlight-shots.local/`. The orchestrator looks at every one and has what is plainly wrong fixed: a hidden boss, a wrong or missing sprite, a shot pointing the wrong way, an empty phase.
-4. Update `Changelog.tsx`, `docs/mechanics.md` and `docs/itch-io/description.html` once for the whole run.
+3. Take a screenshot of each phase of the bosses in the pull request (Miko's and Umi's changed phases in the first, Genji's and Kaguya's in the second) at two or more times, into `app/moonlight-shots.local/`. The orchestrator looks at every one and has what is plainly wrong fixed: a hidden boss, a wrong or missing sprite, a shot pointing the wrong way, an empty phase.
+4. Update `Changelog.tsx`, `docs/mechanics.md` and `docs/itch-io/description.html` once for each pull request: a boss's documents, medals, Changelog and itch.io text go into the pull request that has the boss.
 
-**Accepted when** the joined branch holds every lane, the size measurements are recorded in `moonlight-village.md` and within their limits, and every phase has its screenshots.
+**Accepted when** (judged in both pull requests, for the bosses present) the joined branch holds every lane of its part, the size measurements are recorded in `moonlight-village.md` and within their limits, and every phase has its screenshots.
 
 ## Who May Touch What
 
@@ -225,9 +227,9 @@ Only one agent uses Chrome at a time: A1 in step 1 and B in step 2.
 
 ## The Pull Request And The Final Report
 
-The pull request follows the repository's template. It says what a player sees, lists the differences from the source and the checks with their real results, and leaves "Independent review" open. Keep one commit for each phase, so that it can be reviewed commit by commit.
+Each of the two pull requests follows the repository's template. It says what a player sees, lists the differences from the source and the checks with their real results, and leaves "Independent review" open. Keep one commit for each phase, so that it can be reviewed commit by commit.
 
-The final report gives: the pull request, how to open each boss, the folder of screenshots, the critic's verdict and its number of rounds, the checks, the decisions taken during the run, the sizes that look odd, and Umi's **owner's choice** rows.
+The final report gives: both pull requests, how to open each boss, the folder of screenshots, the critic's verdict and its number of rounds, the checks, the decisions taken during the run, the sizes that look odd, and Umi's **owner's choice** rows.
 
 ## Progress
 
@@ -244,7 +246,11 @@ The orchestrator fills this in during the run.
 | B, engine (E1, E2, E3, E19) | done | 799c30f on lane/foundation | Miko's corner can come twice in a row, which her script avoids: a difference |
 | B, shot drawings | done | 2cdf24e on lane/foundation | - |
 | B, shots | done | 813d591 on lane/foundation | 173 entries, checked against the object XML |
-| B, exact hit square, arena height, Miko v2 | running | - | - |
-| C4 build specification | running | - | umi-build-spec.md |
+| B, exact hit square, arena height, Miko v2 | complete | 8fdbca5, merged | - |
+| C4 study and build specification | done | 1500fdb | umi-review.md rewritten with new row numbers; umi-build-spec.md |
+| C1, C2, C3, C4 | running | - | Started 2026-12-19. Since 17:15 each of C1, C2 and C3 is split between two agents: lanes miko and miko-b, genji and genji-b, kaguya and kaguya-b |
 | Arena height | decided | - | `moonlight-courtyard` becomes 19 tiles tall, as the extract's floor. It changes Miko's fingerprint, so it is made right after B, before the lanes start, together with C1's bump to `dancer-miko-paladin-v2`. C1 also corrects what its sheet found in Beauty is Solitary |
+| Decision taken in the run | decided | - | Umi and her lantern stay visible and idle during a rest (engine change in C4), because they are helpers of a hidden controller and would otherwise vanish for 4.5 s |
+| Decision taken in the run | decided | - | The test that a shot hits where its pixels are drawn is kept for the engine's rule, although no Umi shot uses that rule any more |
 | Dancers' footage study | done | 03e1842 | All 21 phases seen. It disagrees with the extract's choreography in about 20 places and measures the size constants as 1000, 2000 and 1000. MV-14 keeps the extract; decisions 4, 22 and 23 of owner-decisions.md |
+| MV-17: exact clock, walls, corners, finale, struck area | running | - | - |

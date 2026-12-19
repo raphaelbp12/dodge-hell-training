@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { bossHealthPercent, formatSeconds, formatZoom, healthPercent } from "./format";
+import { bossHealthPercent, formatMultiplier, formatSeconds, formatZoom, healthPercent } from "./format";
 
 test("formatSeconds keeps the caller's digit count", () => {
   expect(formatSeconds(1.234, 2)).toBe("1.23 s");
@@ -21,4 +21,8 @@ test("formatZoom trims trailing zeros", () => {
   expect(formatZoom(1)).toBe("1");
   expect(formatZoom(1.5)).toBe("1.5");
   expect(formatZoom(0.125)).toBe("0.125");
+});
+
+test("formatMultiplier prints at most two decimals without trailing zeros", () => {
+  expect([2, 5 / 3, 10 / 9, 1.5].map(formatMultiplier)).toEqual(["x2", "x1.67", "x1.11", "x1.5"]);
 });

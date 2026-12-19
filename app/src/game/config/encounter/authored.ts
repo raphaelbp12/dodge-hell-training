@@ -92,6 +92,7 @@ function phaseSpawnFromAuthored(spawn: AuthoredPhaseSpawn): PhaseSpawnSpec {
     archetypeId: spawn.archetype,
     count: spawn.count,
     despawnOnExit: spawn.despawnOnExit,
+    ...(spawn.staysThroughSubPhases === undefined ? {} : { staysThroughSubPhases: spawn.staysThroughSubPhases }),
     startPhaseIndex: spawn.startPhaseIndex,
     placement: spawn.placement,
   });
@@ -159,6 +160,7 @@ export function archetypeFromAuthored(authored: AuthoredArchetype): EnemyArchety
     ...(authored.body.offsetYTiles === undefined
       ? {}
       : { bodyOffsetYTiles: authored.body.offsetYTiles }),
+    ...(authored.body.ignoresWalls === true ? { ignoresWalls: true as const } : {}),
     ...(authored.health ? { health: authored.health } : {}),
     contactDamageHp: authored.contactDamageHp,
     contactConditions: authored.contactConditions,
@@ -359,7 +361,8 @@ function pointBodyOf({ hitSquareHalfTiles: half, hitCircleRadiusTiles: radius }:
   return side === undefined ? undefined : { shape: "rectangle", widthTiles: side, heightTiles: side };
 }
 
-function projectileFromAuthored(authored: AuthoredProjectile): ProjectileSpec {
+/** Exported so a test can build a shot from authored data it has changed. */
+export function projectileFromAuthored(authored: AuthoredProjectile): ProjectileSpec {
   const appearance = authored.appearance
     ? STATIC_APPEARANCES[authored.appearance]
     : null;

@@ -162,3 +162,40 @@ test("the runtime validator checks the draw groups of a phase and of each sub-ph
   expect(() => configWith([], [{ ...subPhase, attacks: PAIR.slice(0, 1) }])).toThrow('drawGroup "corner" is used by one attack only');
   expect(() => configWith(PAIR, [{ ...subPhase, attacks: PAIR }])).toThrow('drawGroup "corner" is already used by the phase');
 });
+
+// Gap E16: `neverRepeats` keeps a beat from drawing the set the beat before drew.
+function neverAttack(id: string, marks: AttackMarks, randomSets: Sets = ANY_CORNER): MarkedAttackSpec {
+  const base = attack(id, marks, randomSets);
+  return { ...base, volleyOrigins: { ...base.volleyOrigins!, neverRepeats: true } };
+}
+const FAST: AttackMarks = { bursts: [[0]], periodSeconds: 0.5 };
+
+test("with neverRepeats 200 beats never repeat a corner, every corner is drawn and two attacks agree", () => {
+  const fired = run(createSimulation(configWith([neverAttack("a", FAST), neverAttack("b", FAST)]), 11), 100);
+  const beats = Array.from({ length: 200 }, (_, beat) => at(fired, 0.5 * beat));
+  for (const [beat, corners] of beats.entries()) {
+    expect(corners).toHaveLength(2);
+    expect(corners[0]).toBe(corners[1]);
+    if (beat > 0) expect(corners[0]).not.toBe(beats[beat - 1][0]);
+  }
+  expect(new Set(beats.map(([corner]) => corner)).size).toBe(4);
+});
+
+test("neverRepeats depends on the seed, honours the weights and avoids the previous set even when it is the heaviest", () => {
+  const corners = (seed: number) => run(createSimulation(configWith([neverAttack("a", FAST), neverAttack("b", FAST)]), seed), 20).map(({ corner }) => corner);
+  expect(corners(1)).not.toEqual(corners(2));
+  const heavy = [{ weight: 1000, indices: [0] }, { weight: 1, indices: [1] }];
+  const fired = run(createSimulation(configWith([neverAttack("a", FAST, heavy), neverAttack("b", FAST, heavy)]), 3), 10);
+  expect(fired.map(({ corner }) => corner).slice(0, 8)).toEqual(expect.arrayContaining([0, 1]));
+  const beats = Array.from({ length: 20 }, (_, beat) => at(fired, 0.5 * beat)[0]);
+  beats.slice(1).forEach((corner, index) => expect(corner).not.toBe(beats[index]));
+});
+
+test("neverRepeats answers for a beat whichever attack asks first", () => {
+  // The shots' beat 1 comes before the warning's beat 1, so the second attack asks first there.
+  const late: AttackMarks = { bursts: [[0.4]], periodSeconds: 0.5 };
+  const lateFirst = run(createSimulation(configWith([neverAttack("late", late), neverAttack("early", FAST)]), 6), 20);
+  const earlyFirst = run(createSimulation(configWith([neverAttack("early", FAST), neverAttack("late", late)]), 6), 20);
+  expect(at(lateFirst, 0.5 * 7)).toEqual(at(earlyFirst, 0.5 * 7));
+  expect(at(lateFirst, 0.5 * 7 + 0.4)).toEqual(at(lateFirst, 0.5 * 7));
+});

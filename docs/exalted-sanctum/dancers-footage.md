@@ -1,5 +1,7 @@
 # The Three Dancers In Recordings Of The Real Fight
 
+The owner decided that the extract is followed (MV-17), so nothing in this document is built.
+
 Measured on 2026-12-19 from recordings of Realm of the Mad God Exalt, to check the Exalted Sanctum extract, our size rules and the shipped phase Beauty is Solitary. The extract's shot values come from the game client, but its choreography is one author's recreation. Nothing here was taken as known beforehand.
 
 ## Where The Extract Or Our Size Rules Disagree With The Real Game

@@ -71,11 +71,10 @@ export function repositionPrimaryEnemy(state: SimulationState): void {
   );
   if (!enemy) return;
   const resolved = resolveSpawnPosition(state, state.config.spawns, state.config.arena);
-  enemy.positionTiles = constrainBodyToArena(
-    archetypeOf(state.config, enemy.archetypeId).verticesTiles,
-    resolved,
-    state.config.arena,
-  );
+  const archetype = archetypeOf(state.config, enemy.archetypeId);
+  enemy.positionTiles = archetype.ignoresWalls
+    ? resolved
+    : constrainBodyToArena(archetype.verticesTiles, resolved, state.config.arena);
 }
 
 /**
