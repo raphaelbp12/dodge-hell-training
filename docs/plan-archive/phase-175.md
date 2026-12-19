@@ -4,7 +4,7 @@
 
 ### Step 175.1 - `healHpPerSecond` And `curesBleeding`
 
-Status: pending. Dependencies: 174.1.
+Status: complete. Dependencies: 174.1.
 
 **Implementation prompt**
 

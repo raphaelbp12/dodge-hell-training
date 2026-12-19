@@ -284,62 +284,78 @@ Gates:
 
 | Phase | Title | Status | Dependencies |
 | ----- | ----- | ------ | ------------ |
-| 172 | Bullets That Fly In Legs | pending | none |
-| 173 | Enemies That Walk To Any Point | pending | none |
-| 174 | Striking Speeds The Survive Clock | pending | none |
-| 175 | A Zone That Heals And Cures | pending | 174 |
-| 176 | Conditions For One Phase | pending | 175 |
-| 177 | Switchyard Data | pending | 172, 173, 176 |
-| 178 | Switchyard Look | pending | 177 |
-| 179 | Switchyard Acceptance And Handoff | pending | 178 |
+| 172 | Bullets That Fly In Legs | complete | none |
+| 173 | Enemies That Walk To Any Point | complete | none |
+| 174 | Striking Speeds The Survive Clock | complete | none |
+| 175 | A Zone That Heals And Cures | complete | 174 |
+| 176 | Conditions For One Phase | complete | 175 |
+| 177 | Switchyard Data | complete | 172, 173, 176 |
+| 178 | Switchyard Look | complete | 177 |
+| 179 | Switchyard Acceptance And Handoff | complete | 178 |
 
 ## Phase 172: Bullets That Fly In Legs
 
-Status: pending. Dependencies: none. [Phase 172](plan/phase-172.md).
+Status: complete. Dependencies: none. [Phase 172 record](plan-archive/phase-172.md).
 
-- 172.1 The `path` Motion - pending. Dependencies: none.
+A projectile with the `path` motion flies an ordered list of straight or turning legs and expires when the last one ends; both validators share one rule list for the legs.
+
+- 172.1 The `path` Motion - complete. Dependencies: none.
 
 ## Phase 173: Enemies That Walk To Any Point
 
-Status: pending. Dependencies: none. [Phase 173](plan/phase-173.md).
+Status: complete. Dependencies: none. [Phase 173 record](plan-archive/phase-173.md).
 
-- 173.1 A Point As The Target Of `move-to-point` - pending. Dependencies: none.
+An enemy can walk to any point relative to the arena centre and stop there, and its attacks keep time with the stops.
+
+- 173.1 A Point As The Target Of `move-to-point` - complete. Dependencies: none.
 
 ## Phase 174: Striking Speeds The Survive Clock
 
-Status: pending. Dependencies: none. [Phase 174](plan/phase-174.md).
+Status: complete. Dependencies: none. [Phase 174 record](plan-archive/phase-174.md).
 
-- 174.1 The `strikeClockMultiplier` Field - pending. Dependencies: none.
+While the sword touches the boss the survive clock runs at the phase's multiplier; a lit zone's multiplier never adds to it, the larger one applies.
+
+- 174.1 The `strikeClockMultiplier` Field - complete. Dependencies: none.
 
 ## Phase 175: A Zone That Heals And Cures
 
-Status: pending. Dependencies: 174. [Phase 175](plan/phase-175.md).
+Status: complete. Dependencies: 174. [Phase 175 record](plan-archive/phase-175.md).
 
-- 175.1 `healHpPerSecond` And `curesBleeding` - pending. Dependencies: 174.1.
+A lit survive zone can heal the player each step, Sick or not, and end Bleeding.
+
+- 175.1 `healHpPerSecond` And `curesBleeding` - complete. Dependencies: 174.1.
 
 ## Phase 176: Conditions For One Phase
 
-Status: pending. Dependencies: 175. [Phase 176](plan/phase-176.md).
+Status: complete. Dependencies: 175. [Phase 176 record](plan-archive/phase-176.md).
 
-- 176.1 The `playerConditions` Field - pending. Dependencies: 175.1.
-- 176.2 Benchmark - pending. Dependencies: 172.1, 173.1, 174.1, 175.1, 176.1.
+A condition can belong to one phase of the boss and the HUD shows "This phase"; the benchmark gate passed against the base commit.
+
+- 176.1 The `playerConditions` Field - complete. Dependencies: 175.1.
+- 176.2 Benchmark - complete. Dependencies: 172.1, 173.1, 174.1, 175.1, 176.1.
 
 ## Phase 177: Switchyard Data
 
-Status: pending. Dependencies: 172, 173, 176. [Phase 177](plan/phase-177.md).
+Status: complete. Dependencies: 172, 173, 176. [Phase 177 record](plan-archive/phase-177.md).
 
-- 177.1 Projectiles, Arena And Enemies - pending. Dependencies: 172.1, 173.1, 176.1.
-- 177.2 Encounter Entry And The Fight Test - pending. Dependencies: 177.1.
+Switchyard can be played from start to clear in Training with the values of the sheet; the review found that ordered origins restarted at every stop, and they now keep their place.
+
+- 177.1 Projectiles, Arena And Enemies - complete. Dependencies: 172.1, 173.1, 176.1.
+- 177.2 Encounter Entry And The Fight Test - complete. Dependencies: 177.1.
 
 ## Phase 178: Switchyard Look
 
-Status: pending. Dependencies: 177. [Phase 178](plan/phase-178.md).
+Status: complete. Dependencies: 177. [Phase 178 record](plan-archive/phase-178.md).
 
-- 178.1 Backdrop And Enemy Looks - pending. Dependencies: 177.2.
+Switchyard has its own backdrop of rails and signal lights and its own drawings for the Shunter, the lamp and the wagons.
+
+- 178.1 Backdrop And Enemy Looks - complete. Dependencies: 177.2.
 
 ## Phase 179: Switchyard Acceptance And Handoff
 
-Status: pending. Dependencies: 178. [Phase 179](plan/phase-179.md).
+Status: complete. Dependencies: 178. [Phase 179 record](plan-archive/phase-179.md).
 
-- 179.1 Browser Acceptance - pending. Dependencies: 178.1.
-- 179.2 Documentation Handoff - pending. Dependencies: 179.1.
+Switchyard has a browser spec and its documents; the two gate commands that still exit 1 fail the same way on the base commit, as the record shows.
+
+- 179.1 Browser Acceptance - complete. Dependencies: 178.1.
+- 179.2 Documentation Handoff - complete. Dependencies: 179.1.

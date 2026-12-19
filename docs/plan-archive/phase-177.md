@@ -4,7 +4,7 @@
 
 ### Step 177.1 - Projectiles, Arena And Enemies
 
-Status: pending. Dependencies: 172.1, 173.1, 176.1.
+Status: complete. Dependencies: 172.1, 173.1, 176.1.
 
 **Implementation prompt**
 
@@ -32,7 +32,7 @@ Run that file, the data and validation suites, `arena-staircase.test.ts`, `looks
 
 ### Step 177.2 - Encounter Entry And The Fight Test
 
-Status: pending. Dependencies: 177.1.
+Status: complete. Dependencies: 177.1.
 
 **Implementation prompt**
 

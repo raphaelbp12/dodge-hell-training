@@ -4,7 +4,7 @@
 
 ### Step 176.1 - The `playerConditions` Field
 
-Status: pending. Dependencies: 175.1.
+Status: complete. Dependencies: 175.1.
 
 **Implementation prompt**
 
@@ -40,7 +40,7 @@ Run those files and `npx tsc -b`.
 
 ### Step 176.2 - Benchmark
 
-Status: pending. Dependencies: 172.1, 173.1, 174.1, 175.1, 176.1.
+Status: complete. Dependencies: 172.1, 173.1, 174.1, 175.1, 176.1.
 
 **Implementation prompt**
 

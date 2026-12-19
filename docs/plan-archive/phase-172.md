@@ -4,7 +4,7 @@
 
 ### Step 172.1 - The `path` Motion
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 

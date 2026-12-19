@@ -4,7 +4,7 @@
 
 ### Step 179.1 - Browser Acceptance
 
-Status: pending. Dependencies: 178.1.
+Status: complete. Dependencies: 178.1.
 
 **Implementation prompt**
 
@@ -36,11 +36,19 @@ Results: `CI=true npx playwright test tests/switchyard.spec.ts --retries=0`: 3 p
 
 Practice bot, `BOT_LAB=1 BOT_PLAYLIST=baseline BOT_MAX_SECONDS=60 BOT_ENCOUNTER=switchyard npx vitest run --project node src/game/bot/bot.lab.test.ts`: seed 1 survives the 60 s limit with 0 hits and 775 of 775 HP, and ends in phase 1 (the Shunter has no health, so there is no boss HP to report). Information for the owner's tuning, not a gate.
 
-`npm run verify`, the mutation diff, the full browser suite and the benchmark are left to the orchestrator.
+Final gates of the plan, run on 2026-12-19 at `5b1f36c` on the Windows development PC:
+
+- Critic (Opus, high effort): approved after one fix round. It found that every `edge-burst` came from the first corner and two places with assertions that could not fail. After the approval came an explicit `"cycle"` selection counting as ordered (its own note, test first) and `path-motion.ts` joining the `simulation-rules` mutation shard, which the first `npm run verify` found missing.
+- `npm run verify`: lint and typecheck pass; 5,613 tests pass and 2 are skipped; the command exits 1, because an existing Killer Bee Queen timeline test used 15.75 s of its 30 s limit, over the slow-test budget. On the base `d3cf229`, the same day and PC, it used 16.2 s and the command exits 1 the same way. `npm run build`, run separately, passes.
+- Full non-soak browser suite: 109 of 110 pass at once; `effects.spec.ts` (the Queen's full-effects test) passed on its first retry, with 10 player pixels where more than 10 are required, so the command exits 1. Without retries on the base `d3cf229` it fails 6 of 6, with 8 to 10 pixels.
+- Mutation diff, in a clone with LF line endings: 796 mutants in 29 files, 87.2 percent detected, and `mutation-summary.mjs --changed` exits 0: a test reaches every changed line. A first run was cut off at `DIFF_BUDGET_MINUTES` (24) with 793 of 796 tested and wrote no report, so the recorded run used 90 minutes in that clone only and took 25. The pull-request job keeps 24 and can be cut off the same way.
+- Five mutants on changed lines survive: `validate-attack.ts:321` (the check of each projectile choice, which had no test before this plan either; only an argument was added), `validate/projectile.ts:125` and `:150` (`>` against `>=` exactly on a tolerance), `simulation.ts:251` (the content of the shared empty condition list) and `simulation.ts:262` (no test lists another enemy before the boss).
+- The benchmark was not repeated: no module on the hot-path list changed after step 176.2.
+- Not run: the `@soak` tests and CI, because nothing was pushed.
 
 ### Step 179.2 - Documentation Handoff
 
-Status: pending. Dependencies: 179.1.
+Status: complete. Dependencies: 179.1.
 
 **Implementation prompt**
 

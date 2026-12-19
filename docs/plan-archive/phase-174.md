@@ -4,7 +4,7 @@
 
 ### Step 174.1 - The `strikeClockMultiplier` Field
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 

@@ -4,7 +4,7 @@
 
 ### Step 178.1 - Backdrop And Enemy Looks
 
-Status: pending. Dependencies: 177.2.
+Status: complete. Dependencies: 177.2.
 
 **Implementation prompt**
 

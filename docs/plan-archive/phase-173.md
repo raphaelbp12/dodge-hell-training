@@ -4,7 +4,7 @@
 
 ### Step 173.1 - A Point As The Target Of `move-to-point`
 
-Status: pending. Dependencies: none.
+Status: complete. Dependencies: none.
 
 **Implementation prompt**
 
