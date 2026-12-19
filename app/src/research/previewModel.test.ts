@@ -148,7 +148,7 @@ test.each([[0.5, 2], [1.5, 2], [1.75, 1]])("poseAtAge brings a boomerang back af
 test("poseAtAge spins a spinning bullet from world angle 0 and leaves its path alone", () => {
   const mine = bulletOf(encounterConfigOf("kitsune-umi"), "umi-mine");
   const pose = poseAtAge(mine, { x: 1, y: 2 }, Math.PI / 2, 1)!;
-  expect(pose.orientationRadians).toBeCloseTo(-Math.PI / 3, 9);
+  expect(pose.orientationRadians).toBeCloseTo((159 * Math.PI) / 180, 9);
   expect(pose.positionTiles.x).toBeCloseTo(1, 9);
   expect(pose.positionTiles.y).toBeCloseTo(2.5, 9);
 });

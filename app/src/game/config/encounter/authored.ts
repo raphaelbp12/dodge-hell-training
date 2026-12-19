@@ -359,7 +359,8 @@ function pointBodyOf({ hitSquareHalfTiles: half, hitCircleRadiusTiles: radius }:
   return side === undefined ? undefined : { shape: "rectangle", widthTiles: side, heightTiles: side };
 }
 
-function projectileFromAuthored(authored: AuthoredProjectile): ProjectileSpec {
+/** Exported so a test can build a shot from authored data it has changed. */
+export function projectileFromAuthored(authored: AuthoredProjectile): ProjectileSpec {
   const appearance = authored.appearance
     ? STATIC_APPEARANCES[authored.appearance]
     : null;
