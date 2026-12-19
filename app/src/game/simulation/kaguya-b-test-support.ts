@@ -32,7 +32,8 @@ export function fightIds({ phases, seconds, player = { x: -6.5, y: 8 }, input, s
   const state = startDrill(phases, seed);
   state.player.positionTiles = { ...player };
   const run: RunB = { shots: [], boss: [], lantern: [], end: "", seconds: 0, hits: [], hitPlaces: [], conditions: [] };
-  const seen = new Set<number>();
+  // A staged shot turns into its next shot in place, with the same id: a change of projectile is seen as a new shot.
+  const seen = new Map<number, string>();
   const pending = [...sample];
   while (state.phase === "playing" && state.elapsedSeconds < seconds) {
     state.player.healthHp = 1e9;
@@ -48,8 +49,8 @@ export function fightIds({ phases, seconds, player = { x: -6.5, y: 8 }, input, s
     const lantern = state.enemies.find((enemy) => enemy.archetypeId === "kaguya-lantern");
     run.lantern.push(lantern ? { ...lantern.positionTiles } : null);
     for (const shard of state.shards) {
-      if (seen.has(shard.id)) continue;
-      seen.add(shard.id);
+      if (seen.get(shard.id) === shard.projectileId) continue;
+      seen.set(shard.id, shard.projectileId);
       const shot: Shot = {
         projectile: shard.projectileId,
         time: state.elapsedSeconds,

@@ -1646,6 +1646,170 @@
             "ringRadiusFraction": 0.001
           }
         }
+      ],
+      "restSeconds": 5.2
+    },
+    {
+      "id": "phase-6-unfaltering-drums",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 46.4,
+      "strikeClockMultiplier": 2,
+      "attacks": [
+        {
+          "id": "rings-k-0",
+          "projectile": "kaguya-k-0",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": -10,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 20
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 5,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 20
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 20,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 20
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 35,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 20
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 50,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 20
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 65,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 20
+                }
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.37
+              ]
+            ],
+            "periodSeconds": 1.62
+          }
+        }
+      ],
+      "subPhases": [
+        {
+          "id": "join",
+          "durationSeconds": 0.5,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0.633028,
+              "y": -0.455715
+            },
+            "speedTilesPerSecond": 1.56
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "orbit",
+          "durationSeconds": 100,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "orbit",
+            "radiusTiles": 0.78,
+            "degreesPerSecond": 71.5,
+            "direction": "ccw",
+            "approachSpeedTilesPerSecond": 3
+          },
+          "attacks": [],
+          "spawns": null
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "kaguya-centre-6",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          }
+        }
       ]
     }
   ]

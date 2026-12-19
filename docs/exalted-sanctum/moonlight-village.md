@@ -145,6 +145,17 @@ Tested against the sheet by `drummer-kaguya-phase-5.test.ts`; fires 5.1 to 5.8 a
 - The hex helper steps 0.003 tiles a second toward the centre so that its five attacks read one heading; it stands 0.05 tiles from the centre at 0, 20 or 40 degrees, as on the sheet.
 - The two other sets of lines of the sheet ("orbit", "marks") are not built; this is "own".
 
+### Unfaltering Drums (phase 6)
+
+Tested by `drummer-kaguya-phase-6.test.ts`; fires 6.1 to 6.16 are all tested. Dodge check (throwaway bot, one seed): cleared at 46.4 s with 1 hit, 40 of 775 HP.
+
+- Drum warning and shot are one shot, `kaguya-drum-shot`: a still warning at each corner of the drum for 1.72 s, then `kaguya-hb-2`. The corners stand instead of a ring 1.2 tiles around the drum, and the warning ends with the shot instead of 0.7 s before it.
+- The three circling drum helpers are not enemies: the rings leave from the places of one hidden helper's `ring` and `LIST`. The fans of 6.8 to 6.13 use a list of the helper's places computed for each volley time (14 and 13 places).
+- Her ring 6.14 starts at one of six angles 15 degrees apart from her own heading, which turns. Her first volley (0.37 s) falls inside her 0.5 s walk to the circle, up to 1.5 tiles from the script.
+- The drums' places (6 pairs) are drawn once for each burst, both volleys of a burst the same.
+- 6.1 may end with a 0-damage hit on the player if it stands on a warning when it ends (gap G2).
+- A drill that starts after phase 1 keeps phase 1's helper and lantern from the fight's start; `kaguya-b-test-support.ts` removes them. Real fights remove them at the phase's end.
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.

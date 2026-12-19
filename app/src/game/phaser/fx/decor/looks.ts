@@ -107,6 +107,7 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "kaguya-drummer": boss("drummer-kaguya", 7.27, 0.97),
   "kaguya-lantern": { kind: "none", accent: c.ink },
   "kaguya-centre-1": { kind: "none", accent: c.ink },
+  "kaguya-centre-6": { kind: "none", accent: c.ink },
   "kaguya-hex-5": { kind: "none", accent: c.ink },
   "kaguya-centre-5": { kind: "none", accent: c.ink },
   "kaguya-wall-a": { kind: "none", accent: c.ink },

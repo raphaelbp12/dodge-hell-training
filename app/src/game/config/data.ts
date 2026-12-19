@@ -47,6 +47,7 @@ import miasmaRedPortalData from "../data/enemies/miasma-red-portal.json";
 import mikoDancerData from "../data/enemies/miko-dancer.json";
 import mikoLanternData from "../data/enemies/miko-lantern.json";
 import kaguyaCentre1Data from "../data/enemies/kaguya-centre-1.json";
+import kaguyaCentre6Data from "../data/enemies/kaguya-centre-6.json";
 import kaguyaHex5Data from "../data/enemies/kaguya-hex-5.json";
 import kaguyaCentre5Data from "../data/enemies/kaguya-centre-5.json";
 import kaguyaDrummerData from "../data/enemies/kaguya-drummer.json";
@@ -247,6 +248,7 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "kaguya-drummer": kaguyaDrummerData,
   "kaguya-lantern": kaguyaLanternData,
   "kaguya-centre-1": kaguyaCentre1Data,
+  "kaguya-centre-6": kaguyaCentre6Data,
   "kaguya-hex-5": kaguyaHex5Data,
   "kaguya-centre-5": kaguyaCentre5Data,
   "kaguya-wall-a": kaguyaWallAData,
