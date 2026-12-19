@@ -3,7 +3,7 @@
 This file lists every open decision of the run, so you can decide later.
 The run goes on with the default of each point.
 Answer with the number and the letter, for example `2B`.
-No point must be answered for the run to go on. Numbers 1, 4, 10, 13, 18, 19, 21, 22 and 23 are decided (MV-16, MV-17, MV-19); the other numbers stay open.
+No point must be answered for the run to go on. Numbers 1 (MV-16), 4 (MV-19), 10, 13, 18, 19, 21, 22 and 23 (MV-17) are decided and built in the first pull request (Umi and Miko); the other numbers stay open. Sage Genji and Drummer Kaguya come in the second pull request, and so do the parts of 13, 18, 19 and 21 that concern them.
 
 ## Summary
 
@@ -11,14 +11,14 @@ No point must be answered for the run to go on. Numbers 1, 4, 10, 13, 18, 19, 21
 | - | -------- | ------------------ | ----------- |
 | 2 | The player's hitbox | keep 0.556 x 0.467 | keep |
 | 3 | The player's drawing | unchanged | unchanged (the client draws it 0.8 x 0.8 tiles) |
-| 4 | Scale of sprites | decided: 1000, 2000, 1000 / Size | - |
+| 4 | Scale of sprites | decided (MV-19): 1000, 2000, 1000 / Size | - |
 | 5 | Umi's five missing phases | not built | see point 5 |
 | 6 | Umi's phase order | fixed (D46 deferred) | keep fixed |
 | 7 | True Umi | not built | not built |
 | 8 | The Climax of the last phase | not built | needs a number |
-| 9 | Her poses, lantern, flames, warning sign | not drawn | draw later |
-| 11 | Fog that hurts at the edge | a wall | wall |
-| 12 | Conditions and healing between phases | none | none |
+| 9 | Her poses, lantern, flames, warning sign | not drawn (Miko's lantern is not drawn either, only its circles) | draw later |
+| 11 | Fog that hurts at the edge (outside the floor) | a wall | wall |
+| 12 | Healing and Energized for 3 s after a lantern phase | none | none |
 | 14 | Previous dancer joins damage phases (MV-4) | no | no |
 | 15 | Random start angle, shared angles (E10, E11) | data-only | data-only |
 | 16 | Harmless warnings (E12) | data-only | data-only |
@@ -108,7 +108,7 @@ Default in this run: A. This is the orchestrator's default, not your decision.
 
 Random order, or fixed?
 
-- Today: fixed. After C4 the order is Procession, Remembrance, Rage, Finale, as in the real fight (umi-review row 45, built).
+- Today: fixed. After C4 the order is Procession, Remembrance, Rage, Finale, as in the real fight (umi-review row 45, built). Miko's eight phases are fixed too (MV-2, MV-5); the script draws hers at random.
 - Real game: the first five come in a changing order, then Rage, then the last phase (row 46). Random order is deferred item D46.
 
 Options:
@@ -181,8 +181,8 @@ Default in this run: A.
 
 Add them?
 
-- Today: Sick only, for the whole attempt. C4 adds Pet Stasis, Silenced and Drought (umi-review row 47, built).
-- Real game: Stunned (it does not exist in our engine), In Combat (row 48), and 3 s of Healing and Energized after a phase (row 49). These three are still not built.
+- Today: Umi's player has Sick, Silenced, Drought and Pet Stasis for the whole attempt (umi-review row 47, built). Miko gives Sick and Drought in her lantern phases only, none in a damage phase, and all four in the finale (built, MV-17). Her lantern heals 20 HP a second out to 3.5 tiles, which Sick blocks.
+- Real game: Stunned (it does not exist in our engine), In Combat (row 48), and 3 s of Healing and Energized after a phase (row 49). These three are still not built. The lantern's Healing is built, as the script has it; the 3 s of Healing and Energized after a lantern phase is not: Miko's worth at most 60 HP.
 
 Options:
 
@@ -266,12 +266,14 @@ Default in this run: A.
 
 ## Decided
 
+- 1: the extract's hit square is built (MV-16): `hitSquareHalfTiles` 0.5 on all 78 harmful shots of Umi and Miko, Beauty is Solitary included. Since MV-19 a shot that only touches the edge or a corner misses; the sweep over each fixed step stays.
+- 4: built (MV-19): `pixelsPerTile` is 1000 / Size for 8x8 sheets and 2000 / Size for 16x16 sheets (the shots of both fights lie between 8 and 20), and a character has 1000 / Size cells per tile. A boss is drawn with its feet 0.5 tiles below its position, her shots 0.5 tiles higher (MV-19, feet rule).
 - 22 (A), 23 (A): the extract is followed everywhere; patterns it lacks are not built (MV-17).
-- 10: the lantern clock is built as the extract has it, 5/3 times within 1.75 tiles and 10/9 within 3.5, at once (E17, MV-17).
-- 13 (B): Miko gets the extract's finale, her first lantern phase once more for 60 s (MV-17).
-- 18 (B): bosses walk where the script sends them, through the wall (E15, MV-17).
-- 19 (B): the corner attack never draws the same corner twice in a row (E21, MV-17).
-- 21: a boss's struck area is the extract's 2.0 x 2.0 tiles centred on its position (MV-17).
+- 10: the lantern clock is built as the extract has it, 5/3 times within 1.75 tiles and 10/9 within 3.5, at once (E17, MV-17; `surviveZone.outer`); Bleeding is cured within 3.5 tiles.
+- 13 (B): built: Miko's `phase-8-finale`, her first lantern phase once more for 60 s, with Sick, Drought, Pet Stasis and Silenced (MV-17). Eight phases, 425.6 s of clock, `dancer-miko-paladin-v2`.
+- 18 (B): built for Miko: `ignoresWalls` on `miko-dancer` (E15, MV-17). Umi's boss walks inside the room.
+- 19 (B): built: `volleyOrigins.neverRepeats` (E21 in engine-gaps.md, MV-17) in the corner attacks of Life's Everlasting Bloom and Youthful Spring.
+- 21: built for Miko: a struck area of exactly 2.0 x 2.0 tiles centred on her position (MV-17); `looks.test.ts` tests it in place of the 35% rule.
 - Rests between phases and the pause before a phase (old decision 20, row 44, now umi-review rows 55 and 56): built as MV-15's `restSeconds`, 4.5 s, with no pause inside a phase, as the recordings show.
 - The shot cadence of Umi's `cage-10` (old decision 20): built from the recordings, 0.408 s from the start of the phase, with the middle ring half a beat later (MV-13, MV-14; rows 10 and 27).
 - The extract's exact hit square, MV-16: best evidence, not proven for the current client. See [hitbox-evidence.md](hitbox-evidence.md).
