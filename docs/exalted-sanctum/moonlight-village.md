@@ -173,18 +173,16 @@ The extract's script repeats Beauty is Solitary for 60 s with the title "Finale"
 
 ## Drummer Kaguya: Encounter `drummer-kaguya`
 
-Ported in phases; phases 1 to 4 (Rhythm of an Empty Heart, Thunder Dome, Chorus of Thundering Drums, Lightning Rod) are done so far. Follows `sheets/kaguya.md`.
+All seven phases are ported. Each phase spawns its own helpers and lantern (`despawnOnExit`, `staysThroughSubPhases`): at the start of a phase only its own exist, in a whole fight and in a drill from any phase. The lantern's zone is the extract's: 1.75 tiles at x1.6667 (1 s of charge counts as 1/60 s), 3.5 tiles at x1.1111, 20 HP a second within 3.5 tiles unless the player is Sick, Bleeding cured. Her phases give Pet Stasis (In Combat does not exist here); only the finale gives Sick, Drought, Pet Stasis and Silenced. Follows `sheets/kaguya.md`.
 
 ### Differences From The Source
 
-- Her body is 1.0 x 2.0 tiles, with an `offsetYTiles` of -1.03 that centres it on the sprite. The extract has 2.0 x 2.0, but a wider body is stopped by the wall in phase 1. It becomes 2.0 x 2.0 when the engine can let enemies ignore walls (owner decision: the extract is followed).
-- Her nine slides are chains of eight `move-to-point` chords on the circle of radius 7 and not `orbit`: the config guard keeps orbit radius plus body circumradius inside the arena's 7.5, and a 1 x 2 body does not fit at radius 7. The chords leave her up to 0.04 tiles inside the circle.
+- Her nine slides are chains of eight `move-to-point` chords on the circle of radius 7 and not `orbit`: the config guard keeps orbit radius plus body circumradius inside the arena's 7.5, and her 2 x 2 body does not fit at radius 7. The chords leave her up to 0.04 tiles inside the circle.
 - A hold and slide window is 350 steps, 5.8333 s, against 5.83 s in the sheet: up to 0.03 s of drift by the ninth.
 - The lightning picture of a strike stays 0.4 s after its hit, not 2 s, so it does not read as a hazard. It is a harmless shot.
 - Strikes are drawn as a ring of the hit radius while they wait, and as a disc on the hit. The extract has no such marker.
 - The phase's 1,458 strikes are listed in full; the last ones fall after the 60 s clock and never fire.
-- Her sprite is our own drawing (9 x 16 cells, 7.27 cells a tile).
-- Phase 1's helpers (the centre and the walls) keep firing after a phase that ends early, and a drill that starts after phase 1 still opens with phase 1's helpers and lantern. The engine removes a helper with `despawnOnExit` at every sub-phase change of its owner, so she cannot use it. Our stop: the centre's phase and the lantern's phase end on the survive clock (60 s, as hers), then they are quiet, the lantern is parked at (0, -60), and an age limit removes both (60.3 s and 61 s). Walls still spawn until that age if the phase ended early.
+- Her sprite is our own drawing (9 x 16 cells). It is drawn as Dancer Miko is: 1000 / 140 cells of the original per tile, feet 0.5 tiles below her position, because the recreation's client draws every shot 0.5 tiles above its point and we draw shots on their points. Her body is the extract's 2.0 x 2.0 tiles at her position, and she ignores walls.
 
 ### Phase 2: Thunder Dome
 
@@ -235,13 +233,11 @@ Tested by `drummer-kaguya-phase-6.test.ts`; fires 6.1 to 6.16 are all tested. Do
 
 Tested by `drummer-kaguya-phase-7.test.ts`; fires 7.1 to 7.15 are tested (7.6 is left out). A test shows Sick, Drought and Silenced hold in the finale and not in Unfaltering Drums nor in the rest before it. Dodge check (throwaway bot, one seed): cleared at 40.6 s (in the zone) with 10 hits, 360 of 775 HP.
 
-- `playerConditions` are Sick, Drought and Silenced; Pet Stasis and In Combat do not exist here.
 - 7.1 and 7.2 are written the full way: one attack for each helper and volley (92), each a `one-of` of five tilts from -20 to 20 in steps of 10 (the script draws any tilt; up to 5 degrees, 1 tile at the centre).
 - Starts of 7.8 to 7.13 are three angles 10 degrees apart (up to 5 degrees). 7.12 fires 12 shots instead of 14 (two directions lose their second shot).
 - Bolts: 20 places (a grid of 16 within 0.4 of the centre and 4 at 4.7 tiles) instead of any; the order of cross and plus is written (crosses are bolts 3, 6 and 10 of each bag of ten). A bolt helper is spawned at 2.2 + 4 n s, so its first warning is at 3.0 s.
 - Her warning (7.7) stands at the script's places, not at where our Kaguya stands (up to 2.3 tiles in the first 2 s, 0.07 tiles of drift after).
 - Lantern: up to 0.35 tiles from the script in the first 1.8 s.
-- Helpers and the lantern are spawned with `despawnOnExit false`: a boss sub-phase change despawns every minion that has it set, and her triangle is made of sub-phases. The helper leaves by age (`despawnAfterSeconds`, the phase clock plus 0.3 s); it outlives a phase that the zone or the sword ends early. The lantern of phase 7 is spawned with `startPhaseIndex` 1; the merge sets its index.
 
 ## Shots Against The Wiki
 

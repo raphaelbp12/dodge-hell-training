@@ -14,9 +14,9 @@ const range = (from: number, to: number, step: number) => {
 };
 
 test("the encounter is Kaguya's, in the Moonlight courtyard, and the phase clears after 60 s of the survive clock", { timeout: SLOW }, () => {
-  expect(CONFIG.rulesVersion).toBe("drummer-kaguya-paladin-v1");
+  expect(CONFIG.rulesVersion).toBe("drummer-kaguya-paladin-v3");
   expect(CONFIG.primaryArchetypeId).toBe("kaguya-drummer");
-  expect(CONFIG.surviveZone).toMatchObject({ archetype: "kaguya-lantern", radiusTiles: 1.75, clockMultiplier: 2 });
+  expect(CONFIG.surviveZone).toMatchObject({ archetype: "kaguya-lantern", radiusTiles: 1.75, clockMultiplier: 1.6666666666666667 });
   expect(run().end).toBe("cleared");
   expect(run().seconds).toBeCloseTo(60, 1);
 });

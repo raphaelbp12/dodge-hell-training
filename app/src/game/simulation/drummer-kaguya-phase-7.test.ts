@@ -14,21 +14,21 @@ const times = (projectile: string) => [...new Set(run().shots.filter((shot) => s
 const TILTS = [-20, -10, 0, 10, 20];
 const ROUGH = { tiles: 0.15, degrees: 1.2 };
 
-test("the finale clears after 60 s of the survive clock, with all three dancers' conditions", { timeout: SLOW }, () => {
+test("the finale clears after 60 s of the survive clock, with the script's four auras (Sick, Drought, Pet Stasis, Silenced)", { timeout: SLOW }, () => {
   const phase = CONFIG.archetypes["kaguya-drummer"]!.phases.find((entry) => entry.id === PHASE)!;
   expect(phase.exitAfterClockSeconds).toBe(60);
-  expect([...(phase.playerConditions ?? [])].sort()).toEqual(["drought", "sick", "silenced"]);
+  expect([...(phase.playerConditions ?? [])].sort()).toEqual(["drought", "petStasis", "sick", "silenced"]);
   expect(run().end).toBe("cleared");
   expect(run().seconds).toBeCloseTo(60, 1);
 });
 
-test("Sick, Drought and Silenced hold in the finale and not in the phase before it, nor in the rest between", { timeout: SLOW }, () => {
+test("Sick, Drought, Pet Stasis and Silenced hold in the finale and not in the phase before it, nor in the rest between", { timeout: SLOW }, () => {
   const both = fightIds({ phases: [BEFORE, PHASE], seconds: 57, sample: [30, 46, 49, 56] });
   const keys = (time: number) => both.conditions.find((entry) => entry.time === time)!.keys.sort();
   expect(keys(30)).toEqual([]); // Unfaltering Drums
   expect(keys(46)).toEqual([]);
   expect(keys(49)).toEqual([]); // the rest of 5.2 s
-  expect(keys(56)).toEqual(["drought", "sick", "silenced"]); // Light within the Storm, started at 51.6 s
+  expect(keys(56)).toEqual(["drought", "petStasis", "sick", "silenced"]); // Light within the Storm, started at 51.6 s
 });
 
 test("she walks the triangle (2.2, -1.2), (0, 2.5), (-2.2, -1.2) at 2.2 tiles a second, and the lantern circles radius 5.3 counter-clockwise at 5.4 degrees a second from 90", { timeout: SLOW }, () => {

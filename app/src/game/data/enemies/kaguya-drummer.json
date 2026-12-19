@@ -6,9 +6,9 @@
   },
   "body": {
     "shape": "beveled-octagon",
-    "widthTiles": 1,
+    "widthTiles": 2,
     "heightTiles": 2,
-    "offsetYTiles": -1.03
+    "ignoresWalls": true
   },
   "contactDamageHp": 0,
   "contactConditions": [],
@@ -1413,7 +1413,10 @@
           "staysThroughSubPhases": true
         }
       ],
-      "restSeconds": 5.4
+      "restSeconds": 5.4,
+      "playerConditions": [
+        "petStasis"
+      ]
     },
     {
       "id": "phase-2-thunder-dome",
@@ -1594,7 +1597,10 @@
           "staysThroughSubPhases": true
         }
       ],
-      "restSeconds": 5.4
+      "restSeconds": 5.4,
+      "playerConditions": [
+        "petStasis"
+      ]
     },
     {
       "id": "phase-4-lightning-rod",
@@ -2044,6 +2050,7 @@
       "playerConditions": [
         "sick",
         "drought",
+        "petStasis",
         "silenced"
       ],
       "attacks": [],

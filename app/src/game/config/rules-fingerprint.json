@@ -48,7 +48,7 @@
     "sha256": "64fa37f38cbf872806a6f90fc2854502e276f0c59cbd91a05e4b7e1c851d06a8"
   },
   "drummer-kaguya": {
-    "rulesVersion": "drummer-kaguya-paladin-v2",
-    "sha256": "04483c0bf7b3518ce3ca0d8e6ebb0857b0ea429612779999af903882547dada5"
+    "rulesVersion": "drummer-kaguya-paladin-v3",
+    "sha256": "a2e971c0ba3c5a7ea7e16a4bba740f43d1f4bb8152adcc096f11c979aac052ef"
   }
 }

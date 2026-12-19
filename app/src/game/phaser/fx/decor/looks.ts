@@ -113,8 +113,8 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   // Dancer Miko (docs/exalted-sanctum/moonlight-village.md): her shots leave from near her feet. The lantern is a hidden zone anchor, like Umi's.
   "miko-dancer": standing("dancer-miko", 1000 / 140, 16),
   "miko-lantern": { kind: "none", accent: c.ink },
-  // Drummer Kaguya (docs/exalted-sanctum/sheets/kaguya.md): her shots leave from her feet, the bottom row of her sprite. Every helper is hidden.
-  "kaguya-drummer": boss("drummer-kaguya", 7.27, 0.97),
+  // Drummer Kaguya (docs/exalted-sanctum/sheets/kaguya.md): drawn as Miko is, 1000 / Size 140, feet half a tile below her position. Every helper is hidden.
+  "kaguya-drummer": standing("drummer-kaguya", 1000 / 140, 16),
   "kaguya-lantern": { kind: "none", accent: c.ink },
   "kaguya-centre-1": { kind: "none", accent: c.ink },
   "kaguya-bolt-7-cross": { kind: "none", accent: c.ink },
