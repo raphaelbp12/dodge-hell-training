@@ -231,11 +231,25 @@ function emitSelected(
 
 type RandomSets = NonNullable<NonNullable<AttackSpec["volleyOrigins"]>["randomSets"]>;
 
-/** The set that `unit`, a value in [0, 1), picks in proportion to the weights. */
-function weightedIndices(randomSets: RandomSets, unit: number): readonly number[] {
-  let left = unit * randomSets.reduce((sum, set) => sum + set.weight, 0);
+/** The number of the set that `unit`, a value in [0, 1), picks in proportion to the weights, never the set `skip`. */
+function weightedSet(randomSets: RandomSets, unit: number, skip = -1): number {
+  const weightOf = (index: number) => (index === skip ? 0 : randomSets[index].weight);
+  let left = unit * randomSets.reduce((sum, _set, index) => sum + weightOf(index), 0);
   let drawn = 0;
-  while (drawn < randomSets.length - 1 && left >= randomSets[drawn].weight) left -= randomSets[drawn++].weight;
+  while (drawn < randomSets.length - 1 && left >= weightOf(drawn)) left -= weightOf(drawn++);
+  return drawn;
+}
+
+const weightedIndices = (randomSets: RandomSets, unit: number): readonly number[] => randomSets[weightedSet(randomSets, unit)].indices;
+
+/**
+ * Gap E16: the set beat `beat` of a `neverRepeats` group draws, from the group's seed alone: beat 0 among all sets,
+ * every later beat among all but the one before. Replayed from beat 0 on each call, so the answer never depends on
+ * which attack asks first. shortcut: O(beat) per volley, fine for a fight's few dozen beats; memoise if one runs thousands.
+ */
+function neverRepeatingSet(randomSets: RandomSets, seed: number, beat: number): readonly number[] {
+  let drawn = weightedSet(randomSets, unitAt(seed, 0));
+  for (let n = 1; n <= beat; n++) drawn = weightedSet(randomSets, unitAt(seed, n), drawn);
   return randomSets[drawn].indices;
 }
 
@@ -273,7 +287,9 @@ function volleyOriginIndices(
   if (origins.selection !== "random" && randomSets === undefined)
     return [clock.volleysFired % count];
   if (randomSets !== undefined && drawGroup !== undefined)
-    return weightedIndices(randomSets, unitAt(drawGroupSeed(state, enemy, drawGroup), groupIndex));
+    return origins.neverRepeats
+      ? neverRepeatingSet(randomSets, drawGroupSeed(state, enemy, drawGroup), groupIndex)
+      : weightedIndices(randomSets, unitAt(drawGroupSeed(state, enemy, drawGroup), groupIndex));
   if (
     clock.volleyOriginGroupIndex !== groupIndex ||
     clock.volleyOriginIndices === undefined

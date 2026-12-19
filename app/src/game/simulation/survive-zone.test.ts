@@ -98,7 +98,7 @@ test("only Orrery, Kitsune Umi, Switchyard and Dancer Miko ship zones, and they 
 test("only Orrery, Kitsune Umi, Leucoryx, Switchyard and Dancer Miko carry their own normal-fight survive goals", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
     expect(config.surviveSeconds, id).toBe(
-      id === "orrery" ? 210 : id === "kitsune-umi" || id === "switchyard" ? 240 : id === "leucoryx" || id === "dancer-miko" ? 60 : id === "sage-genji" ? 425.6 : undefined,
+      id === "orrery" ? 210 : id === "kitsune-umi" || id === "switchyard" ? 240 : id === "leucoryx" ? 60 : id === "dancer-miko" ? 272.8 : id === "sage-genji" ? 425.6 : undefined,
     );
 });
 
@@ -236,7 +236,6 @@ test.each([
   ["chargeSeconds", { chargeSeconds: 0 }],
   ["maxChargeSeconds", { maxChargeSeconds: 1 }],
   ["clockMultiplier", { clockMultiplier: 1 }],
-  ["clockMultiplier", { clockMultiplier: 2.5 }],
 ])("an authored zone with a bad %s is rejected", (field, patch) => {
   expect(() => validateEncounterData(dataWithZone({ ...goodZone, ...patch }))).toThrow(field);
 });
@@ -443,4 +442,61 @@ test.each([
 
 test("a hand-built zone with valid healing and cure passes", () => {
   expect(() => validateEncounterConfig(defaultZoneWith({ healHpPerSecond: 30, curesBleeding: true }))).not.toThrow();
+});
+
+// Gap E17: the lantern's clock, fractions and an outer ring.
+const LANTERN_INNER = 5 / 3;
+const LANTERN_OUTER = 10 / 9;
+const lantern = (seconds: number): EncounterConfig => ({
+  ...BASE,
+  surviveSeconds: seconds,
+  surviveZone: { ...ZONE, radiusTiles: 1.75, chargeSeconds: STEP, maxChargeSeconds: STEP, clockMultiplier: LANTERN_INNER, outer: { radiusTiles: 3.5, clockMultiplier: LANTERN_OUTER }, healHpPerSecond: 24, curesBleeding: true },
+});
+
+function stepsToClear(config: EncounterConfig, dx: number): number {
+  const state = startGodMode(config, SEED);
+  let steps = 0;
+  while (state.phase === "playing" && steps < 10_000) {
+    stepAt(state, dx);
+    steps++;
+  }
+  return steps;
+}
+
+test("60 s at 5/3 ends after exactly 36.0 s, and 54.0 s at 10/9 after exactly 48.6 s", () => {
+  expect(stepsToClear(lantern(60), 1)).toBe(2160);
+  expect(stepsToClear(lantern(54), 3)).toBe(Math.round(48.6 / STEP));
+  expect(stepsToClear(lantern(60), OUTSIDE)).toBe(3600);
+});
+
+test("the outer ring runs the clock without charging, and heals and cures Bleeding there", () => {
+  const state = startGodMode(lantern(60), SEED);
+  state.player.healthHp = START_HP;
+  applyConditions(state.player, [BLEED]);
+  stepAt(state, 3);
+  expect(state.surviveZoneChargeSteps).toBe(0);
+  expect(state.surviveZoneInOuter).toBe(true);
+  expect(state.surviveClockTicks).toBeCloseTo(LANTERN_OUTER, 12);
+  expect(state.player.bleeding).toBeNull();
+  expect(state.player.healthHp).toBeGreaterThan(START_HP - 1);
+  stepAt(state, OUTSIDE);
+  expect(state.surviveZoneInOuter).toBe(false);
+});
+
+test("without an outer ring nothing works outside the lit zone", () => {
+  const plain = { ...lantern(60), surviveZone: { ...lantern(60).surviveZone!, outer: undefined } };
+  const state = startGodMode(plain, SEED);
+  stepAt(state, 3);
+  expect(state.surviveClockTicks).toBe(1);
+  expect(state.surviveZoneInOuter).toBe(false);
+});
+
+test("zone multipliers accept fractions and an outer ring is checked against the zone", () => {
+  const zone = { ...goodZone, clockMultiplier: 1.5 };
+  expect(() => validateEncounterData(dataWithZone(zone))).not.toThrow();
+  expect(() => validateEncounterData(dataWithZone({ ...zone, clockMultiplier: 1 }))).toThrow("must be above 1");
+  const outer = { radiusTiles: zone.radiusTiles + 1, clockMultiplier: 1.2 };
+  expect(() => validateEncounterData(dataWithZone({ ...zone, outer }))).not.toThrow();
+  expect(() => validateEncounterData(dataWithZone({ ...zone, outer: { ...outer, radiusTiles: zone.radiusTiles } }))).toThrow("must exceed");
+  expect(() => validateEncounterData(dataWithZone({ ...zone, outer: { ...outer, clockMultiplier: 1.5 } }))).toThrow("must be below");
 });

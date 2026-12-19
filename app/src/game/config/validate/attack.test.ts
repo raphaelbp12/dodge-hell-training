@@ -311,3 +311,24 @@ test.each([
 ])("validateAttack rejects a player gate with %s", (_name, extra, reason) => {
   expect(gated(extra)).toThrow(`attacks[0].playerWithinDegrees ${reason}`);
 });
+
+test("neverRepeats is kept as true only, and only with a drawGroup", () => {
+  const never = { ...GROUPED, randomSets: [{ weight: 1, indices: [0] }, { weight: 1, indices: [0] }], neverRepeats: true };
+  expect(authoredWith(never).volleyOrigins).toEqual(never);
+  expect(authoredWith(GROUPED).volleyOrigins).not.toHaveProperty("neverRepeats");
+  expect(() => authoredWith({ ...never, neverRepeats: false })).toThrow("volleyOrigins.neverRepeats must be true");
+  expect(() => authoredWith({ ...never, drawGroup: undefined })).toThrow("volleyOrigins.neverRepeats needs a drawGroup");
+});
+
+test("drawGroupProblem needs neverRepeats alike on every attack of a group and at least two sets", () => {
+  const two = [{ weight: 1, indices: [0] }, { weight: 1, indices: [1] }];
+  const never = { randomSets: two, neverRepeats: true as const };
+  const member = { ...GROUP_MEMBER, volleyOrigins: { ...GROUP_MEMBER.volleyOrigins!, ...never } };
+  expect(drawGroupProblem([member, member])).toBeUndefined();
+  expect(drawGroupProblem([member, { ...member, volleyOrigins: { ...member.volleyOrigins, neverRepeats: undefined } }])).toEqual({
+    index: 1,
+    reason: expect.stringContaining("neverRepeats on every attack or on none"),
+  });
+  const one = { ...member, volleyOrigins: { ...member.volleyOrigins, randomSets: [two[0]] } };
+  expect(drawGroupProblem([one, one])).toEqual({ index: 0, reason: expect.stringContaining("at least two randomSets") });
+});

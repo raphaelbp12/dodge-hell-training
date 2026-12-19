@@ -92,6 +92,7 @@ function phaseSpawnFromAuthored(spawn: AuthoredPhaseSpawn): PhaseSpawnSpec {
     archetypeId: spawn.archetype,
     count: spawn.count,
     despawnOnExit: spawn.despawnOnExit,
+    ...(spawn.staysThroughSubPhases === undefined ? {} : { staysThroughSubPhases: spawn.staysThroughSubPhases }),
     startPhaseIndex: spawn.startPhaseIndex,
     placement: spawn.placement,
   });
@@ -159,6 +160,7 @@ export function archetypeFromAuthored(authored: AuthoredArchetype): EnemyArchety
     ...(authored.body.offsetYTiles === undefined
       ? {}
       : { bodyOffsetYTiles: authored.body.offsetYTiles }),
+    ...(authored.body.ignoresWalls === true ? { ignoresWalls: true as const } : {}),
     ...(authored.health ? { health: authored.health } : {}),
     contactDamageHp: authored.contactDamageHp,
     contactConditions: authored.contactConditions,

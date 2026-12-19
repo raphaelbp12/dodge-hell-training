@@ -1,6 +1,7 @@
 import type Phaser from "phaser";
+import type { SurviveZone } from "../config/encounter/types";
 import type { SimulationState } from "../simulation/state";
-import { isSurviveZoneLit } from "../simulation/survive-zone";
+import { isSurviveZoneLit, zoneClockMultiplier } from "../simulation/survive-zone";
 import { decorColours } from "./fx/decor/palette";
 import { pixelsPerTile } from "./presentation";
 import { ICON_SIZE_TILES, particleAlpha, stepParticles, type Particle, type ParticleField } from "./survive-zone-particles";
@@ -10,6 +11,8 @@ const LINE_WIDTH_CSS_PIXELS = 1.5;
 export const GLOW_RADII_TILES = [1, 0.82, 0.64, 0.46, 0.28];
 const ICON_HALF_TILES = ICON_SIZE_TILES / 2;
 const PLUS_WIDTH_TILES = 0.12;
+/** The outer ring's edge opacity as a fraction of the inner edge's. */
+const OUTER_EDGE_FRACTION = 0.5;
 const MAX_FRAME_SECONDS = 0.25;
 
 /** The disk's and the edge's opacity: faint idle, growing with the charge, strongest lit. The lit fill stays under 0.25 so bullets read. */
@@ -29,8 +32,13 @@ export type SurviveView = {
   /** The clock the survive goal reads; `elapsedSeconds` runs at real speed. */
   surviveClockSeconds: number;
   /** The zone's charge as a fraction of its lit threshold (at most 1) and whether it is lit; `null` without a zone. */
-  surviveZone: { chargeFraction: number; lit: boolean } | null;
+  surviveZone: { chargeFraction: number; lit: boolean; clockMultiplier: number | null } | null;
 };
+
+function workingMultiplier(zone: SurviveZone, state: SimulationState): number | null {
+  const multiplier = zoneClockMultiplier(zone, state.surviveZoneChargeSteps, state.config.simulation.fixedStepSeconds, state.surviveZoneInOuter);
+  return multiplier > 1 ? multiplier : null;
+}
 
 export function surviveView(state: SimulationState): SurviveView {
   const { fixedStepSeconds } = state.config.simulation;
@@ -43,6 +51,8 @@ export function surviveView(state: SimulationState): SurviveView {
         : {
             chargeFraction: Math.min(1, (state.surviveZoneChargeSteps * fixedStepSeconds) / zone.chargeSeconds),
             lit: isSurviveZoneLit(zone, state.surviveZoneChargeSteps, fixedStepSeconds),
+            // Gap E17: the multiplier that works now (the lit zone's, or the outer ring's), for the HUD.
+            clockMultiplier: workingMultiplier(zone, state),
           },
   };
 }
@@ -72,6 +82,10 @@ export function drawSurviveZone(
     graphics.fillStyle(green, fillAlpha).fillCircle(x * pixelsPerTile, y * pixelsPerTile, zone.radiusTiles * pixelsPerTile);
     graphics.lineStyle(LINE_WIDTH_CSS_PIXELS / zoom, green, edgeAlpha);
     graphics.strokeCircle(x * pixelsPerTile, y * pixelsPerTile, zone.radiusTiles * pixelsPerTile);
+    // Gap E17: the outer ring is a thin circle only, weaker than the inner disk's edge.
+    if (zone.outer === undefined) continue;
+    graphics.lineStyle(LINE_WIDTH_CSS_PIXELS / zoom, green, edgeAlpha * OUTER_EDGE_FRACTION);
+    graphics.strokeCircle(x * pixelsPerTile, y * pixelsPerTile, zone.outer.radiusTiles * pixelsPerTile);
   }
   const frameSeconds = Number.isNaN(field.lastElapsedSeconds) ? 0 : elapsedSeconds - field.lastElapsedSeconds;
   field.lastElapsedSeconds = elapsedSeconds;

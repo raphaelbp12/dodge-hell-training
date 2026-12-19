@@ -991,6 +991,10 @@ Kitsune Umi is a survive encounter in the 20 x 22 tile `umi-room` rectangle; its
 - **Rules.** Every attack of a group needs `marks` with the same `periodSeconds` and the same number of bursts, and `jitterTiles` 0. `stopAfterSeconds` may differ. A name used by one attack only is an error, and so is a name used both by a phase's own attacks and by one of its sub-phases.
 - **Randomness.** The first volley of a group takes one number from the seeded stream, and beat n is value n of a stream of its own that starts there. The number is kept with the marks of the group's first attack, so it lasts across sub-phases, is drawn afresh when the phase is entered again, and is part of every copy of the state. Draws are independent: the same place can come twice in a row. An attack without a `drawGroup` draws as before.
 
+### Never The Same Place Twice (`drawGroup` with `neverRepeats`)
+
+`volleyOrigins.neverRepeats: true` (gap E16 of [the engine gaps](exalted-sanctum/engine-gaps.md); only `true`, only with `randomSets` and a `drawGroup`) changes how a group draws: beat 0 draws among all sets, and beat n draws, by weight, among all sets except the one beat n-1 drew. Every attack of the group must author it alike and the group needs at least two sets (the validator rejects it otherwise). The answer for a beat is derived from the group's seed alone, replayed from beat 0, so it never depends on which attack asks first or when. Without the field the drawn places are exactly as before.
+
 ### A Shot Only With The Player In Front (`playerWithinDegrees`)
 
 An attack may set `playerWithinDegrees` (gap E2 of [the engine gaps](exalted-sanctum/engine-gaps.md)), above 0 and below 180. At each shot of a burst the engine takes the direction from the place the shot would leave to the player. The shot leaves only if that direction is at most this many degrees, to either side, from the shot's heading. A shot held back ends its burst: the later shots of the same burst stay out even if the player comes back in front.
@@ -1006,6 +1010,14 @@ An enemy's `body` may set `offsetYTiles` (gap E3 of [the engine gaps](exalted-sa
 
 The offset always points along the arena's north-south axis; it does not turn with a rotated camera. The sprite of such a boss keeps `positionShare` 0.5 in `looks.ts`, because the middle of the hit area, and not the position, is placed there: to keep her feet on the position, use minus the distance from the middle of the sprite to her feet.
 
+### A Clock Multiplier With Fractions And An Outer Ring (`surviveZone.clockMultiplier`, `surviveZone.outer`)
+
+Gap E17 of [the engine gaps](exalted-sanctum/engine-gaps.md). A zone's `clockMultiplier` is any finite number above 1, no longer an integer of at least 2 (a phase's `strikeClockMultiplier` keeps the integer rule). The lantern's 5/3 is authored as `1.6666666666666667`. The optional `outer` is `{ "radiusTiles", "clockMultiplier" }` with a radius above the zone's and a multiplier above 1 and below the zone's. While the player is within it and the inner zone is not lit, the clock runs at the outer multiplier at once, without charging; healing and the cure of Bleeding work within the outer radius as well as in a lit zone. The clock is still the larger of the zone's and the strike multiplier, never the product, and a resting boss stops it. The clock now adds fractions, so a length is reached within a millionth of a tick: 60 s at 5/3 ends after exactly 36.0 s. The HUD prints the multiplier that works with at most two decimals (`x2`, `x1.67`), and the outer radius is drawn as a thin, weaker circle.
+
+### An Enemy That Ignores The Walls (`body.ignoresWalls`)
+
+An enemy's `body` may set `"ignoresWalls": true` (gap E15 of [the engine gaps](exalted-sanctum/engine-gaps.md); only `true` is authored). The arena walls then do not hold that enemy: its movement, spawn and repositioning skip the pull back into the arena, and its authored spawn point may lie outside it. The player is always held by the walls. Its shots, weapon hits, drawing and camera work outside the arena as they do for helpers. The debug-tuned Crystal Worm config never carries the flag.
+
 ### A Shot That Is A Point (`hitSquareHalfTiles`, `hitCircleRadiusTiles`)
 
 A bullet of any motion kind except `staged` may set one of two fields, above 0 and at most 2 tiles, and never with `body` or on a bomb. The shot is then a point: it hits while its position is at most `hitSquareHalfTiles` from the player's position on each arena axis (edge included, no turning with the shot's heading), or at most `hitCircleRadiusTiles` away in a straight line. The player's outline and the shot's own body play no part. The test is swept over each step, with the shot and the player both moving, so a fast shot cannot skip the area. Bombs, contact damage, terrain and walls are unchanged, and the practice bot grows the area by its margin.
@@ -1017,6 +1029,7 @@ The Moonlight Village fights use 0.5, the rule of the Exalted Sanctum extract; i
 A phase may set `restSeconds` (gap E19 of [the engine gaps](exalted-sanctum/engine-gaps.md)), above 0 and not on the last phase: when the phase ends, by any of its exits, the enemy rests that long, rounded to whole steps, before its next phase starts. A rest is not a phase. It has no name, entry, count, drill, ladder row or replay mark, and the durations shown for a phase do not include it.
 
 - **When it starts:** marks due at the phase's end are fired, and minions with `despawnOnExit` leave. Shots already in the air fly on.
+- **Minions across sub-phases.** A minion with `despawnOnExit` leaves when its owner changes sub-phase, whichever scope spawned it (Killer Bee Queen's Beehemoths rely on this). A phase-level spawn that sets `staysThroughSubPhases: true` keeps its minion through those changes; it leaves when the phase ends. Helpers of a phase with sub-phases (Miko's lanterns) use it.
 - **While it lasts:** the enemy stands still, fires nothing, starts no sub-phase, cannot be struck and does not hurt on contact. Minions that stay, `spawnWaves` and the arena's own hazards go on.
 - **The primary enemy's rest** also stops the survive clock and empties the survive zone, and the phase's `playerConditions` and `strikeClockMultiplier` are off.
 - **After it:** the next phase is entered as usual. Its telegraph, marks, cadences and exits count from that moment.

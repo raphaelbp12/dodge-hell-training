@@ -149,7 +149,7 @@ test("the goal call states the goal and how to meet it", () => {
 });
 
 test("the survive bar shows x2 only while the zone is lit", () => {
-  const view = (lit: boolean) => encounterView({ status: "running", surviveClockSeconds: 4, surviveZone: { chargeFraction: 1, lit } });
+  const view = (lit: boolean) => encounterView({ status: "running", surviveClockSeconds: 4, surviveZone: { chargeFraction: 1, lit, clockMultiplier: lit ? 2 : null } });
   const { container, rerender } = render(<SurviveBar displayName="Orrery" surviveSeconds={60} view={view(true)} />);
   expect(container).toHaveTextContent("x2");
   rerender(<SurviveBar displayName="Orrery" surviveSeconds={60} view={view(false)} />);
@@ -164,7 +164,7 @@ test("plan V59 step 164.2: the remaining time follows the survive clock and x2 s
   const { rerender } = render(
     <RailGoal
       challenge={challenge}
-      view={encounterView({ status: "running", elapsedSeconds: 4, surviveClockSeconds: 10, surviveZone: { chargeFraction: 1, lit: true } })}
+      view={encounterView({ status: "running", elapsedSeconds: 4, surviveClockSeconds: 10, surviveZone: { chargeFraction: 1, lit: true, clockMultiplier: 2 } })}
     />,
   );
   expect(screen.getByLabelText("Time remaining")).toHaveTextContent(`${(seconds - 10).toFixed(1)} s`);
@@ -172,9 +172,20 @@ test("plan V59 step 164.2: the remaining time follows the survive clock and x2 s
   rerender(
     <RailGoal
       challenge={challenge}
-      view={encounterView({ status: "running", elapsedSeconds: 4, surviveClockSeconds: 4, surviveZone: { chargeFraction: 0.5, lit: false } })}
+      view={encounterView({ status: "running", elapsedSeconds: 4, surviveClockSeconds: 4, surviveZone: { chargeFraction: 0.5, lit: false, clockMultiplier: null } })}
     />,
   );
   expect(screen.getByLabelText("Time remaining")).toHaveTextContent(`${(seconds - 4).toFixed(1)} s`);
   expect(screen.getByLabelText("Time remaining")).not.toHaveTextContent("x2");
+});
+
+test("the survive bar prints the zone's real multiplier, also while only the outer ring works", () => {
+  const view = (clockMultiplier: number) =>
+    encounterView({ status: "running", surviveClockSeconds: 4, surviveZone: { chargeFraction: 0, lit: false, clockMultiplier } });
+  const { container, rerender } = render(<SurviveBar displayName="Umi" surviveSeconds={60} view={view(5 / 3)} />);
+  expect(container).toHaveTextContent("x1.67");
+  rerender(<SurviveBar displayName="Umi" surviveSeconds={60} view={view(10 / 9)} />);
+  expect(container).toHaveTextContent("x1.11");
+  const rail = render(<RailGoal challenge={session()} view={view(5 / 3)} />);
+  expect(rail.container).toHaveTextContent("x1.67");
 });
