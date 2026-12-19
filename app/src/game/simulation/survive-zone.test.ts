@@ -63,7 +63,7 @@ test("only Orrery, Kitsune Umi, Switchyard and Dancer Miko ship zones, and they 
   });
   expect(ENCOUNTER_CONFIGS["kitsune-umi"].surviveZone).toEqual({
     archetype: "umi-lantern",
-    radiusTiles: 3,
+    radiusTiles: 2.4,
     chargeSeconds: 3,
     maxChargeSeconds: 4.5,
     clockMultiplier: 2,

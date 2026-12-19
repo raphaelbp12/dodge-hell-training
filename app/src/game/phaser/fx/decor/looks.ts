@@ -90,7 +90,8 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "leucoryx-tank-column": { kind: "none", accent: c.ink },
   // Umi Simulator Rage: hidden controller and hidden lantern zone anchor; the boss is the only drawn enemy.
   "umi-controller": { kind: "none", accent: c.ink },
-  "umi-boss": boss("kitsune-umi", 7.5),
+  // The extract's idle figure is 16 cells high at 7.83 cells a tile; ours has 17 rows. Her position is at her feet.
+  "umi-boss": boss("kitsune-umi", 8.32, 1),
   "umi-lantern": { kind: "none", accent: c.ink },
   // Plan V60 Foundry: the Crucible and its three furnaces.
   "foundry-crucible": boss("foundry", 17 / 2.4),

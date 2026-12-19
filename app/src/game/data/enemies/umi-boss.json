@@ -5,9 +5,9 @@
     "y": 0
   },
   "body": {
-    "shape": "beveled-octagon",
-    "widthTiles": 2.375,
-    "heightTiles": 2
+    "shape": "rectangle",
+    "widthTiles": 0.2,
+    "heightTiles": 0.2
   },
   "contactDamageHp": 0,
   "contactConditions": [],
