@@ -299,4 +299,42 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 - Random circles step by 2.5 degrees (1.25 off at most). The angles differ between the two circles of a pair, as in the script.
 - A standing shot drifts 0.011 tiles in its life, and is laid up to 0.2 tiles off near the west and east corners.
 
+## Phase 6: Converging Tides (damage, 46.4 s)
+
+**MV-5 variant: none needed.** Nothing in this phase is random.
+
+**Boss**: chases a point on radius 4 at 20.1 T degrees. Engine: a sub-phase of 1.5 s with `move-to-point` to (3.459, 2.009) at 8 tiles/s, then `orbit {radiusTiles: 4, degreesPerSecond: 20.1, direction: "cw", approachSpeedTilesPerSecond: 8, initialPhaseDegrees: 30.15}`. He fires nothing.
+
+| # | Shooter | Shot | Count x gap | Period | First | Angle | Place | Stops | Engine (all on the rig) |
+| - | ------- | ---- | ----------- | -----: | ----: | ----- | ----- | ----- | ------ |
+| 1 | H1 x 4 | H1:0 | 1 | 0.2 | 0 | to the centre | radius 12 at 90 i + 57.1 T | end | two attacks on alternate volleys, because the wave changes side (**G4**): `RING(4, 12, 0, 57.1, 180)`, `MARKS([0], 0.4)` and, with the mirrored shot, `RING(4, 12, 0, 57.1, 136.7812)`, `MARKS([0.2], 0.4)` |
+| 2 | H2 | H2:0 | 1 | 1.2 | 0 | outward + 149 | radius 6 at 20 T | end | `RING(1, 6, 0, 20, 149)`, `MARKS([0], 1.2)` |
+| 3 | H2 | H2:15 | 1 | 1.2 | 0 | outward + 174 | same | end | `RING(1, 6, 0, 20, 174)`, `MARKS([0], 1.2)` |
+| 4 | H2 | H2:14 | 1 | 1.2 | 3.6 | outward + 163 | same | end | `RING(1, 6, 0, 20, 163)`, `MARKS([3.6], 1.2)` |
+| 5 | H3 | H3:33 | 10 x 36 | 8.1 | 4.2 | 18, fixed | radius 3.7 at 18.3 T | end | `RING(10, 0, 18, 0, 0)`, `AT(6 points)`, `MARKS([4.2], 8.1)` |
+| 6 | HA x 2 | HA:2 | 2 | 0.4 | 6.6 | outward + 151 and + 313 | radius 9.8 at 11.4 T and at -11.4 T | end | four attacks: `RING(1, 9.8, 0, 11.4 or -11.4, 151 or 313)`, `MARKS([6.6], 0.4)` |
+| 7 | HB x 2 | HB:0 | 2 | 0.4 | 6.6 | outward - 176 and - 1 | radius 9.8 at 180 + 11.7 T and 180 - 11.7 T | end | four attacks: `RING(1, 9.8, 180, 11.7 or -11.7, -176 or -1)`, `MARKS([6.6], 0.4)` |
+
+- **Points of row 5**: (0.841, 3.603), (-2.612, -2.620), (3.600, 0.852), (-3.510, 1.171), (2.367, -2.843), (-0.516, 3.664).
+- Rows 6 and 7 are eight attacks of one shot each. A `FAN` would also move the place each shot leaves from.
+
+**Check values**
+
+| Row | First three volleys |
+| --- | ------------------- |
+| 1 | helper 0: 0 (12, 0) 180; 0.2 (11.762, 2.376) 191.42; 0.4 (11.059, 4.658) 202.84. The others are 90, 180 and 270 further round. The first and third volley bend clockwise first, the second the other way. The mirrored shot's launch heading is 43.2188 less |
+| 2 | 0 (6, 0) 149; 1.2 (5.481, 2.440) 173; 2.4 (4.015, 4.459) 197 |
+| 3 | the same places: 174; 198; 222 |
+| 4 | 3.6 (1.854, 5.706) 235; 4.8 (-0.627, 5.967) 259; 6.0 (-3.000, 5.196) 283 |
+| 5 | 4.2, 12.3, 20.4 from the first three points: 18, 54, 90, ... |
+| 6 | 11.4, +151: 6.6 (2.497, 9.477) 226.24; 7.0 (1.735, 9.645) 230.80; 7.4 (0.963, 9.753) 235.36. The other helper mirrors the place in y: 75.76; 71.20; 66.64. The +313 shots add 162 |
+| 7 | 11.7, -176: 6.6 (-2.168, -9.557) 81.22; 7.0 (-1.381, -9.702) 85.90; 7.4 (-0.585, -9.783) 90.58. The other helper: 286.78; 282.10; 277.42, y mirrored. The -1 shots add 175 |
+
+**Remaining differences**
+
+- The mirrored wave of row 1 is fitted by hand and is within 0.048 tiles of the script's curve.
+- A volley whose time is not a whole step leaves one step late: up to 0.2 tiles and 0.95 degrees further round for row 1, under 0.04 tiles and 0.34 degrees for the rest.
+- Genji is up to 0.8 tiles off during his first 1.5 s.
+- HA:2 and HB:0 are the same shot twice. One id is enough in data; the sheet keeps both names so that each row can be checked.
+
 <!-- NEXT -->
