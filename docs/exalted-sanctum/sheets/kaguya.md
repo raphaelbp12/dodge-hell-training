@@ -405,4 +405,63 @@ The same class runs them, with the same numbers: rows 4.8 to 4.11 and 4.14 to 4.
 | Hexes | the helper steps 0.002 tiles; no visible difference |
 | Her first 0.5 s | under 1 tile |
 
+## Phase 6: Unfaltering Drums (damage)
+
+| Item | Value |
+| ---- | ----- |
+| Clock | 46.4 s |
+| Conditions kept | none |
+| MV-5 variant | none drawn for the phase. The drums' places and her ring's start are random |
+| Boss | on a circle of radius 0.78, from 0 degrees, 71.5 degrees/s counter-clockwise |
+| Boss, ours | `JOIN` at 0.5 s: (0.63, -0.46), then `orbit {radiusTiles 0.78, degreesPerSecond 71.5, direction "ccw"}` |
+| Lantern | none |
+| Helpers | C: `maxConcurrentMinions` at least 2 |
+
+Three H1 helpers circle at radius 7.5, at `b = 30 + 120 i + 45.8 T` (clockwise). Every heading below is measured from `b`, so 180 is "toward the centre".
+
+| # | Shooter | Shot | Shots for each helper | Period | First | Headings from `b` | Stops | Engine |
+| - | ------- | ---- | --------------------- | -----: | ----: | ----------------- | ----- | ------ |
+| 6.1 | H1 x 3 | H1-38 (warning) | 2 x 30 | - | 0, 1.0, 1.6, 2.0 | ±15 | after 2.0 | C, two attacks `RING(3, 7.5, 30, 45.8, ±15)`, `TIMES(0, 1, 1.6, 2)`, `LEAD(2, "kaguya-spent")` |
+| 6.2 | H1 x 3 | H1-7 | 2 x 16 | - | 1.0 | ±8 | once | see below |
+| 6.3 | H1 x 3 | H1-7 | 4 x 16 | - | 1.6 | ±8, ±24 | once | see below |
+| 6.4 | H1 x 3 | H1-7 | 6 x 16 | - | 2.2 | ±8, ±24, ±40 | once | see below |
+| 6.5 | H1 x 3 | H1-7 | 8 x 16 | 0.6 | 2.8 | ±8, ±24, ±40, ±56 | end | 6.2 to 6.5 are eight attacks `RING(3, 7.5, 30, 45.8, turn)`: `EVERY(0.6, 1)` for ±8, `EVERY(0.6, 1.6)` for ±24, `EVERY(0.6, 2.2)` for ±40, `EVERY(0.6, 2.8)` for ±56 |
+| 6.6 | H1 x 3 | H1-6 | 1 | - | 1.6 | 180 | once | `RING(3, 7.5, 30, 45.8, 180)`, `TIMES(1.6)` |
+| 6.7 | H1 x 3 | H1-6 | 2 x 20 | - | 3.2 | 170, 190 | once | two attacks, `TIMES(3.2)` |
+| 6.8 | H1 x 3 | H1-6 | 9 x 15 | 3.2 | 3.8 | -123 to -3 | end | with 6.9, one attack for each helper *: `RING(1, 0, 201.04 + 120 i, 0, 0)` with `FAN(17, 15)`, `perVolleyAdvanceDegrees 146.56`, `EVERY(3.2, 3.8)`, `LIST` of the helper's 14 places |
+| 6.9 | H1 x 3 | H1-6 | 9 x 15 | 3.2 | 3.8 | -3 to 117 | end | **-3 is fired twice**, by 6.8 and 6.9. The second one: `RING(3, 7.5, 30, 45.8, -3)`, `EVERY(3.2, 3.8)` |
+| 6.10 | H1 x 3 | H1-6 | 2 x 20 | 3.2 | 3.8 | 167, 187 | end | two attacks `RING(3, 7.5, 30, 45.8, turn)` |
+| 6.11 | H1 x 3 | H1-6 | 9 x 15 | 3.2 | 5.4 | -116 to 4 | end | as 6.8 from 281.32 + 120 i, `EVERY(3.2, 5.4)` |
+| 6.12 | H1 x 3 | H1-6 | 9 x 15 | 3.2 | 5.4 | 4 to 124 | end | 4 is fired twice: as 6.9 with 4 |
+| 6.13 | H1 x 3 | H1-6 | 2 x 20 | 3.2 | 5.4 | 174, 194 | end | as 6.10 |
+| 6.14 | K | K-0 | 4 x 90 twice | 1.62 | 0.37 | a random full circle and the same 20 degrees back, from her | end | on her: `one-of` of 6 `ring {arms 4, emitterRadiusTiles 0, FRONT(15 i - 10)}` with `FAN(2, 20)`, `marks {bursts [[0.37]], periodSeconds 1.62}` |
+| 6.15 | HA x 2 | HA-40 (warning) | 4 | 2.65 | 8.2 plus one tick | standing, 1.2 tiles from each drum at 0, 90, 180, 270 | end | shown by 6.16 |
+| 6.16 | HB x 8 | HB-2 | 4 x 90 from 180 | 2.65 | 9.92 plus one tick, and 10.12 | from the four corners (±0.3, ±0.3) of each drum | end | C: `RING(4, 0, 0, 0, 0)`, `cadence {shotsPerBurst 2, shotIntervalSeconds 0.2, cooldownAfterLastShotSeconds 2.45, initialDelaySeconds 8.2}`, 48 places with `randomSets` of 6 sets of 8, shot `LEAD(1.72, "kaguya-hb-2")` |
+
+**Drums.** Every 2.65 s from 8.0 (15 times) two drums come at radius 6.5, at `b` and `b + 180`, `b = 15 + 30 n` at random: 6 different pairs. An invisible marker stands there for 1.85 s.
+
+6.15 and 6.16 must agree on the place, and two attacks cannot share a draw. So the warning and the shots are one attack *: the shot stands as the warning picture for 1.72 s and then flies. Both volleys of a burst use the same set (tested).
+
+### Check Values
+
+| # | First three volleys |
+| - | ------------------- |
+| 6.1 | 0: (6.5, 3.75) 15 and 45, (-6.5, 3.75) 135 and 165, (0, -7.5) 255 and 285. 1.0: (1.84, 7.27) 60.8 and 90.8. 1.6: (-1.72, 7.30) 88.3 and 118.3 |
+| 6.2 to 6.5 | 1.0: (1.84, 7.27) 67.8, 83.8. 1.6: (-1.72, 7.30) 79.3, 95.3, 111.3, 127.3. 2.2: (-4.90, 5.68) 90.8 to 170.8 |
+| 6.6, 6.7 | 1.6: (-1.72, 7.30) 283.3. 3.2: (-7.49, 0.45) 346.6 and 6.6 |
+| 6.8 to 6.10 | 3.8: (-6.85, -3.06) 81.0 to 321.0, and 11.0, 31.0. 7.0: (7.40, -1.22) 227.6 on. 10.2: 14.2 on |
+| 6.11 to 6.13 | 5.4: (0.96, -7.44) 161.3 to 41.3, and 91.3, 111.3. 8.6: (3.30, 6.73) 307.9 on |
+| 6.14 | 0.37 from (0.70, -0.35), 1.99 from (-0.62, -0.48), 3.61 from (-0.16, 0.76) |
+| 6.16 | `b` 15: drums at (6.28, 1.68) and (-6.28, -1.68); warning 8.2, shots 9.92 and 10.12, then + 2.65 |
+
+### Differences That Remain
+
+| What | Size |
+| ---- | ---- |
+| Drum warning | at the four corners instead of 1.2 tiles around; 1.72 s up to the shot instead of 1.0 s that ends 0.7 s before it; the second volley's marker stays 0.2 s more |
+| Start of 6.14 | 6 angles 15 degrees apart from her own heading, which itself turns |
+| 6.1 ends partly inside the arena | one-step hit of 0 damage possible at the end (G2) |
+| Drum shots | one server tick early |
+| Her first 0.5 s | under 1.5 tiles |
+
 <!-- END -->
