@@ -9,7 +9,7 @@ const NONE = 0;
 // The drawing's `rotationOffsetDegrees` is AngleCorrection x 45 where our grid is the sheet cell unturned. Every Genji and Kaguya row is compared too; Rain Drop's AngleCorrection 7 is written -1 (315 degrees is -45).
 // Grids drawn turned, with the reason:
 const TURNED: Readonly<Record<string, readonly [number, string]>> = {
-  "umi-marker": [0, "a harmless round disc that never turns with its heading (rotatesWithHeading: false), so the cell's own turn would show nothing"],
+  "umi-marker": [0, "drawn upright on purpose; its silhouette is Umi Simulator's shot5, not the sheet cell, and no extract shot is recorded for it"],
   "miko-warning-100": [270, "the warning's triangle is turned by 180 degrees in its appearance, because the engine keeps one heading for both stages (sheets/miko.md, the warning)"],
 };
 const SPINS: readonly (readonly [string, string, number, number | undefined, number | undefined])[] = [
