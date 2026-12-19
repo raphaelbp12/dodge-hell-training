@@ -244,7 +244,10 @@ The orchestrator fills this in during the run.
 | B, engine (E1, E2, E3, E19) | done | 799c30f on lane/foundation | Miko's corner can come twice in a row, which her script avoids: a difference |
 | B, shot drawings | done | 2cdf24e on lane/foundation | - |
 | B, shots | done | 813d591 on lane/foundation | 173 entries, checked against the object XML |
-| B, exact hit square, arena height, Miko v2 | running | - | - |
-| C4 build specification | running | - | umi-build-spec.md |
+| B, exact hit square, arena height, Miko v2 | complete | 8fdbca5, merged | - |
+| C4 study and build specification | done | 1500fdb | umi-review.md rewritten with new row numbers; umi-build-spec.md |
+| C1, C2, C3, C4 | running | - | Started 2026-12-19 |
 | Arena height | decided | - | `moonlight-courtyard` becomes 19 tiles tall, as the extract's floor. It changes Miko's fingerprint, so it is made right after B, before the lanes start, together with C1's bump to `dancer-miko-paladin-v2`. C1 also corrects what its sheet found in Beauty is Solitary |
+| Decision taken in the run | decided | - | Umi and her lantern stay visible and idle during a rest (engine change in C4), because they are helpers of a hidden controller and would otherwise vanish for 4.5 s |
+| Decision taken in the run | decided | - | The test that a shot hits where its pixels are drawn is kept for the engine's rule, although no Umi shot uses that rule any more |
 | Dancers' footage study | done | 03e1842 | All 21 phases seen. It disagrees with the extract's choreography in about 20 places and measures the size constants as 1000, 2000 and 1000. MV-14 keeps the extract; decisions 4, 22 and 23 of owner-decisions.md |

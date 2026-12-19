@@ -30,8 +30,10 @@ Number 1 is decided (MV-16); the other numbers stay as they were.
 | 17 | Spin, animation, transparency (E16) | data-only | data-only |
 | 18 | A boss who leaves the arena (E15) | data-only | data-only |
 | 19 | Never the same corner twice | can repeat | data-only |
-| 20 | Umi rows with no source | see list | your call |
+| 20 | Umi rows with no source (start, health) | keep shipped | your call |
 | 21 | Where a boss can be struck | A: moved up | A |
+| 24 | Umi's 288 s and Rage third, in the Challenge too | A: keep | A |
+| 25 | The lantern's radius 2.4 (Umi Practice alone) | A: 2.4 | A |
 
 ## Extract against recordings (most important)
 
@@ -169,7 +171,7 @@ Default in this run: A.
 Build Spirited Away, Playful Chase, Light Show, Fireworks Display and Bright Flares?
 
 - Today: Umi has four phases.
-- Real game: they exist (umi-review row 36).
+- Real game: they exist, seven phases a fight (umi-review row 44). The five were not measured.
 
 Options:
 
@@ -182,8 +184,8 @@ Default in this run: A. This is the orchestrator's default, not your decision.
 
 Random order, or fixed?
 
-- Today: fixed. Rage comes before Remembrance.
-- Real game: the first five come in a changing order, then Rage, then the last phase. Random order is deferred item D46.
+- Today: fixed. After C4 the order is Procession, Remembrance, Rage, Finale, as in the real fight (umi-review row 45, built).
+- Real game: the first five come in a changing order, then Rage, then the last phase (row 46). Random order is deferred item D46.
 
 Options:
 
@@ -197,7 +199,7 @@ Default in this run: A.
 
 Build her?
 
-- Today: missing. Real game: she exists (umi-review row 36).
+- Today: missing. Real game: she exists (umi-review row 44; the wiki adds her).
 
 Options:
 
@@ -211,7 +213,7 @@ Default in this run: A.
 
 Add it?
 
-- Today: missing. Wiki: the fire rate of all attacks increases. No source gives a number.
+- Today: missing (umi-review row 9). Wiki: the fire rate of all attacks increases. No source gives a number; the recordings saw the explosions keep their 3.6 s beat until 37 s.
 
 Options:
 
@@ -225,7 +227,7 @@ Default in this run: A.
 
 Draw her poses, the visible lantern, the two flames of Remembrance and the warning sign?
 
-- Today: not drawn (umi-review 3.1 and 3.2).
+- Today: not drawn (umi-review rows 31, 35 and 36). The build spec lists them as medium work: drawings, a pose per phase, two companions in Remembrance.
 
 Options:
 
@@ -257,7 +259,7 @@ Default in this run: A.
 
 Fog (25 damage, Sick) instead of a wall?
 
-- Today: a wall. Real game: fog, and the player can walk into it (umi-review row 40).
+- Today: a wall, and the four corner tiles of the room are safe floor. Real game: fog (25 damage, Sick, Silenced), and the player can walk into it (umi-review row 50).
 
 Options:
 
@@ -271,8 +273,8 @@ Default in this run: A.
 
 Add them?
 
-- Today: none. Sick lasts the whole attempt for Umi.
-- Real game: Stunned (it does not exist in our engine), In Combat, and 3 s of healing after a phase (umi-review rows 38 and 39).
+- Today: Sick only, for the whole attempt. C4 adds Pet Stasis, Silenced and Drought (umi-review row 47, built).
+- Real game: Stunned (it does not exist in our engine), In Combat (row 48), and 3 s of Healing and Energized after a phase (row 49). These three are still not built.
 
 Options:
 
@@ -351,15 +353,40 @@ Each lets data follow the script more closely. Default for all: the data-only wa
 
 Each needs your value. Until then the shipped value stays.
 
-- Row 44, the pause before a phase. Today: 3 s before Rage, Remembrance and the Finale, none before Procession, on the survive clock. UP plays 3.05 s of her transformation before any phase, off the clock. W is silent.
-- Row 45, the player's start. Today: (0.5, 4). UP has (0, 2), US has (0.5, 4), X's dancers 4 south.
-- Row 46, the player's health and speed. Today: 775 HP, 7.06 t/s. No source fixes them. UP's defaults are 1,000 and 7.73.
-- Phase `cage-10`, shot cadence. Today: every 0.4 s from 0.2 s. It matches UP. W's table for this phase lists only the 9 and 11 rings.
+- Row 58, the player's start. Today: (0, 3). UP has (0, 2). X, W and R are silent.
+- Row 59, the player's health and speed. Today: 775 HP, 7.06 t/s. No source fixes them. UP's defaults are 1,000 and 7.73.
+- Row 43, the scale of every shot: see decision 4.
 
 Default in this run: keep the shipped values.
 
+### 24. Umi's length and the place of Rage
+
+Umi's fight is now 288 s of clock: 4 phases of 72 s, plus rests of 4.5 s (umi-review rows 53 and 55). Rage moved from second to third place (row 45), also in the Challenge playlists. Her old Challenge runs start again from zero.
+
+Options:
+
+- A. Keep the new length and order in the Challenge playlists too (default).
+- B. Restore the old order there (Rage second) and keep the new phases.
+
+Recommended: A.
+Default in this run: A.
+
+### 25. The lantern's radius for Umi
+
+The radius is 2.4 tiles instead of 3 (umi-review row 51). It rests on Umi Practice alone. X, W and the recordings do not say.
+
+Options:
+
+- A. 2.4 tiles (default).
+- B. Restore 3 tiles.
+
+Recommended: A.
+Default in this run: A.
+
 ## Decided
 
+- Rests between phases and the pause before a phase (old decision 20, row 44, now umi-review rows 55 and 56): built as MV-15's `restSeconds`, 4.5 s, with no pause inside a phase, as the recordings show.
+- The shot cadence of Umi's `cage-10` (old decision 20): built from the recordings, 0.408 s from the start of the phase, with the middle ring half a beat later (MV-13, MV-14; rows 10 and 27).
 - The extract's exact hit square, MV-16: best evidence, not proven for the current client. See [hitbox-evidence.md](hitbox-evidence.md).
 - Rests between phases are never shown as a phase (MV-15).
 - The order of sources: the extract first, the wiki complements it (MV-14).
