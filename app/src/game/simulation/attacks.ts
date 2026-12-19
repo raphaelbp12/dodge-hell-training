@@ -8,6 +8,7 @@ import type {
 import type { AttackClockState, EnemyState, Vector2 } from "../models";
 import { nextUnitRandom, pickRandom } from "./state";
 import type { SimulationState } from "./state";
+import { seedFromUnit, unitAt } from "./random";
 import { activeAttacks } from "./phase-queries";
 import { archetypeOf, projectileOf } from "../config/encounter/lookup";
 import { createBomb } from "./bombs";
@@ -226,6 +227,27 @@ function emitSelected(
   });
 }
 
+type RandomSets = NonNullable<NonNullable<AttackSpec["volleyOrigins"]>["randomSets"]>;
+
+/** The set that `unit`, a value in [0, 1), picks in proportion to the weights. */
+function weightedIndices(randomSets: RandomSets, unit: number): readonly number[] {
+  let left = unit * randomSets.reduce((sum, set) => sum + set.weight, 0);
+  let drawn = 0;
+  while (drawn < randomSets.length - 1 && left >= randomSets[drawn].weight) left -= randomSets[drawn++].weight;
+  return randomSets[drawn].indices;
+}
+
+/**
+ * The seed of one `drawGroup`, kept on the marks of the group's first attack and drawn by whichever
+ * of its volleys fires first. A seed and not a list of draws, so beats may overlap, end early or run
+ * for ever; the marks carry it across sub-phases and into every copy of the state.
+ */
+function drawGroupSeed(state: SimulationState, enemy: EnemyState, drawGroup: string): number {
+  const attacks = activeAttacks(archetypeOf(state.config, enemy.archetypeId), enemy);
+  const first = attacks.findIndex((attack) => attack.volleyOrigins?.drawGroup === drawGroup);
+  return (enemy.attackClocks[first].marks!.drawGroupSeed ??= seedFromUnit(nextUnitRandom(state)));
+}
+
 /**
  * DC-V51-3: which entries of `positionsTiles` this volley fires from. A cycling
  * origin uses `volleysFired mod positionsTiles.length` and draws nothing. A
@@ -233,28 +255,30 @@ function emitSelected(
  * companion chance (if authored), then the companion step choice when it
  * succeeds; the drawn indices are reused by every volley of that group.
  * `randomSets` also draws once per group: one set, in proportion to its weight.
+ * With a `drawGroup` that set belongs to the beat, the burst's index, for every
+ * attack of the group.
  */
 function volleyOriginIndices(
   state: SimulationState,
+  enemy: EnemyState,
   attack: AttackSpec,
   clock: AttackClockState,
   groupIndex: number,
 ): readonly number[] {
   const origins = attack.volleyOrigins!;
   const count = origins.positionsTiles.length;
-  const { randomSets } = origins;
+  const { randomSets, drawGroup } = origins;
   if (origins.selection !== "random" && randomSets === undefined)
     return [clock.volleysFired % count];
+  if (randomSets !== undefined && drawGroup !== undefined)
+    return weightedIndices(randomSets, unitAt(drawGroupSeed(state, enemy, drawGroup), groupIndex));
   if (
     clock.volleyOriginGroupIndex !== groupIndex ||
     clock.volleyOriginIndices === undefined
   ) {
     if (randomSets !== undefined) {
-      let left = nextUnitRandom(state) * randomSets.reduce((sum, set) => sum + set.weight, 0);
-      let drawn = 0;
-      while (drawn < randomSets.length - 1 && left >= randomSets[drawn].weight) left -= randomSets[drawn++].weight;
       clock.volleyOriginGroupIndex = groupIndex;
-      clock.volleyOriginIndices = randomSets[drawn].indices;
+      clock.volleyOriginIndices = weightedIndices(randomSets, nextUnitRandom(state));
       return clock.volleyOriginIndices;
     }
     const primary = Math.min(count - 1, Math.floor(nextUnitRandom(state) * count));
@@ -290,7 +314,7 @@ function volleyOriginTilesList(
   const drawStep = () =>
     Math.floor(nextUnitRandom(state) * (2 * jitterSteps + 1)) - jitterSteps;
   const scale = jitterTiles / jitterSteps;
-  return volleyOriginIndices(state, attack, clock, groupIndex).map((index) => {
+  return volleyOriginIndices(state, enemy, attack, clock, groupIndex).map((index) => {
     const position = positionsTiles[index]!;
     const jitterX = drawStep();
     const jitterY = drawStep();

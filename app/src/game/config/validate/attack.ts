@@ -105,6 +105,12 @@ export type AuthoredVolleyOrigins = Readonly<{
    * `warningSeconds`.
    */
   randomSets?: readonly Readonly<{ weight: number; indices: readonly number[] }>[];
+  /**
+   * Attacks of one enemy with the same name share one draw per beat: burst n of each of them fires from
+   * set k of its own `randomSets`, the same k for all. An empty set keeps its attack silent on that draw.
+   * Needs marks and `jitterTiles` 0; `drawGroupProblem` holds the rules between the attacks.
+   */
+  drawGroup?: string;
 }>;
 
 type AuthoredAttackBase = Readonly<{
@@ -302,6 +308,52 @@ export function validateAttack(
   });
 }
 
+/**
+ * What is wrong with the draw groups of one phase's or sub-phase's `attacks`, and on which attack;
+ * shared by the authored and the runtime validator. Beats are counted in bursts, so every attack of a
+ * group must repeat alike. `phaseAttacks` are the phase's own attacks when `attacks` is a sub-phase's:
+ * those keep counting across sub-phases, so a name cannot span both lists.
+ */
+export function drawGroupProblem(
+  attacks: readonly Readonly<{ volleyOrigins?: AuthoredVolleyOrigins; marks?: AuthoredAttackMarks }>[],
+  phaseAttacks: typeof attacks = [],
+): Readonly<{ index: number; reason: string }> | undefined {
+  for (const [index, { volleyOrigins: origins, marks }] of attacks.entries()) {
+    const name = origins?.drawGroup;
+    if (origins === undefined || name === undefined) continue;
+    const problem = (reason: string) => ({ index, reason: `"${name}" ${reason}` });
+    const sameName = (attack: (typeof attacks)[number]) => attack.volleyOrigins?.drawGroup === name;
+    if (origins.randomSets === undefined) return problem("needs randomSets");
+    if (origins.jitterTiles !== 0) return problem("needs jitterTiles 0, or its volleys would leave from different places");
+    if (marks === undefined) return problem("needs an attack timed by marks");
+    if (phaseAttacks.some(sameName)) return problem("is already used by the phase's own attacks");
+    const group = attacks.filter(sameName);
+    if (group.length === 1) return problem("is used by one attack only, so it shares nothing");
+    const weights = (attack: (typeof attacks)[number]) => attack.volleyOrigins?.randomSets?.map((set) => set.weight).join();
+    if (weights(attacks[index]) !== weights(group[0]))
+      return problem("needs the same number of randomSets with the same weights on every attack");
+    const first = group[0].marks!;
+    if (marks.periodSeconds !== first.periodSeconds || marks.bursts.length !== first.bursts.length)
+      return problem("needs the same marks.periodSeconds and the same number of bursts on every attack");
+  }
+  return undefined;
+}
+
+type AttackList = Readonly<{ attacks: Parameters<typeof drawGroupProblem>[0] }>;
+
+/** Rejects a phase whose own draw groups, or those of one of its sub-phases, have a problem. */
+export function rejectDrawGroupProblems(
+  path: string,
+  phase: AttackList & Readonly<{ subPhases: readonly AttackList[] | null }>,
+): void {
+  const check = (listPath: string, ...lists: Parameters<typeof drawGroupProblem>) => {
+    const problem = drawGroupProblem(...lists);
+    if (problem) reject(`${listPath}.attacks[${problem.index}].volleyOrigins.drawGroup`, problem.reason);
+  };
+  check(path, phase.attacks);
+  phase.subPhases?.forEach((subPhase, index) => check(`${path}.subPhases[${index}]`, subPhase.attacks, phase.attacks));
+}
+
 /** DC-V59-29: only such a cadence has a next shot time that is known before any draw. */
 function hasOneFixedCooldown(timing: ReturnType<typeof validateAttackTiming>): boolean {
   if (!("cadence" in timing) || timing.cadence.kind === "probabilistic") return false;
@@ -347,6 +399,7 @@ function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrig
     "must be a nonempty array of points",
     readPoint,
   );
+  const group = optionalField(origins, "drawGroup", path, text);
   let randomSets: AuthoredVolleyOrigins["randomSets"];
   if ("randomSets" in origins) {
     for (const key of ["selection", "companion", "warningSeconds"])
@@ -362,17 +415,20 @@ function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrig
         const indicesReason = "must be a nonempty array of position indices";
         return Object.freeze({
           weight: positiveNumber(set.weight, `${setPath}.weight`),
-          indices: frozenList(
-            set.indices,
-            `${setPath}.indices`,
-            indicesReason,
-            indicesReason,
-            (value, indexPath) => {
-              const index = finiteNumber(value, indexPath);
-              if (positionsTiles[index] === undefined) reject(indexPath, "must index positionsTiles");
-              return index;
-            },
-          ),
+          indices:
+            group.drawGroup !== undefined && Array.isArray(set.indices) && set.indices.length === 0
+              ? Object.freeze([])
+              : frozenList(
+                  set.indices,
+                  `${setPath}.indices`,
+                  indicesReason,
+                  indicesReason,
+                  (value, indexPath) => {
+                    const index = finiteNumber(value, indexPath);
+                    if (positionsTiles[index] === undefined) reject(indexPath, "must index positionsTiles");
+                    return index;
+                  },
+                ),
         });
       },
     );
@@ -385,6 +441,7 @@ function validateVolleyOrigins(value: unknown, path: string): AuthoredVolleyOrig
     ...(selection === undefined ? {} : { selection }),
     ...(companion === undefined ? {} : { companion }),
     ...(randomSets === undefined ? {} : { randomSets }),
+    ...group,
   });
 }
 

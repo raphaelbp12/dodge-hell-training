@@ -1,4 +1,4 @@
-import { validateAttack } from "./attack";
+import { rejectDrawGroupProblems, validateAttack } from "./attack";
 import type { AuthoredAttack } from "./attack";
 import { validateBody } from "./body";
 import type { AuthoredBody } from "./body";
@@ -370,7 +370,7 @@ function validatePhase(
       reject(`${path}.exitWhenSpawnsDestroyed`, "needs phase-level spawns");
   }
   const seenAttackIds = new Set<string>();
-  return Object.freeze({
+  const built: AuthoredPhase = Object.freeze({
     id: text(phase.id, `${path}.id`),
     enterAtHpFraction,
     exitAfterSeconds,
@@ -404,6 +404,8 @@ function validatePhase(
     ...optionalField(phase, "contactDamageHp", path, nonnegativeNumber),
     ...optionalField(phase, "contactCooldownSeconds", path, nonnegativeNumber),
   });
+  rejectDrawGroupProblems(path, built);
+  return built;
 }
 
 /**

@@ -20,6 +20,7 @@ import {
 import type { Vector2 } from "../../models";
 import { validatePermanentConditions } from "../validate/projectile";
 import { clockMultiplier } from "../validate/primitives";
+import { drawGroupProblem } from "../validate/attack";
 
 function assertBodyInsideArena(
   vertices: Parameters<typeof transformBodyVertices>[0],
@@ -371,8 +372,14 @@ function validateSpawnSpecs(
   for (const spawn of spawns) validateSpawnSpec(config, spawn);
 }
 
+function validateDrawGroups(...lists: Parameters<typeof drawGroupProblem>): void {
+  const problem = drawGroupProblem(...lists);
+  if (problem) throw new RangeError(`drawGroup ${problem.reason}`);
+}
+
 function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
   for (const attack of phase.attacks) validateAttackSpec(config, attack);
+  validateDrawGroups(phase.attacks);
   validateMovementSpec(phase.movement);
   if (phase.progression !== null) validateProgressionSpec(phase.progression);
   validateTelegraphSpec(phase);
@@ -392,8 +399,10 @@ function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
   if (phase.subPhases !== null) {
     if (phase.subPhases.length === 0)
       throw new RangeError("subPhases must not be an empty array");
-    for (const subPhase of phase.subPhases)
+    for (const subPhase of phase.subPhases) {
       validateSubPhaseSpec(config, subPhase);
+      validateDrawGroups(subPhase.attacks, phase.attacks);
+    }
   }
   if (phase.exitWhenSpawnsDestroyed !== undefined) {
     if (phase.exitWhenSpawnsDestroyed !== true)

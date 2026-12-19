@@ -238,7 +238,7 @@ export function validateAttackSpec(
   }
   validatePatternShape(pattern);
   if (attack.volleyOrigins !== undefined) {
-    const { positionsTiles, jitterTiles, jitterSteps, selection, companion, randomSets } =
+    const { positionsTiles, jitterTiles, jitterSteps, selection, companion, randomSets, drawGroup } =
       attack.volleyOrigins;
     if (positionsTiles.length === 0)
       throw new RangeError("volleyOrigins must list at least one position");
@@ -283,7 +283,7 @@ export function validateAttackSpec(
         throw new RangeError("volleyOrigins randomSets must not be empty");
       for (const { weight, indices } of randomSets) {
         assertPositive(weight, "volleyOrigins randomSets weight");
-        if (indices.length === 0 || indices.some((index) => positionsTiles[index] === undefined))
+        if ((indices.length === 0 && drawGroup === undefined) || indices.some((index) => positionsTiles[index] === undefined))
           throw new RangeError("volleyOrigins randomSets indices must index positionsTiles");
       }
     }

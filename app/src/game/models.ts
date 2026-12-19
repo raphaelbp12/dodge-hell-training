@@ -221,6 +221,8 @@ export type AttackClockState = {
     throughOffsetSeconds: number;
     /** The attack's marks with the segment's effective period resolved at entry (plan V30 D-30-6). */
     resolved: AttackMarks;
+    /** Only on the first attack of a `drawGroup` that has fired: beat n of the whole group draws value n of this seed's stream. */
+    drawGroupSeed?: number;
   };
 };
 
