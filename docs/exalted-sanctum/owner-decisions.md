@@ -276,7 +276,7 @@ Default in this run: A.
 - 21: built for Miko: a struck area of exactly 2.0 x 2.0 tiles centred on her position (MV-17); `looks.test.ts` tests it in place of the 35% rule.
 - Rests between phases and the pause before a phase (old decision 20, row 44, now umi-review rows 55 and 56): built as MV-15's `restSeconds`, 4.5 s, with no pause inside a phase, as the recordings show.
 - The shot cadence of Umi's `cage-10` (old decision 20): built from the recordings, 0.408 s from the start of the phase, with the middle ring half a beat later (MV-13, MV-14; rows 10 and 27).
-- The extract's exact hit square, MV-16: best evidence, not proven for the current client. See [hitbox-evidence.md](hitbox-evidence.md).
+- The extract's exact hit square, MV-16: settled. The owner considers the hitbox settled (2026-12-19) after a study of the recreation's client. Note: Exalt's own run-time formula was not read, while its data fits the same square. See [hitbox-evidence.md](hitbox-evidence.md).
 - Rests between phases are never shown as a phase (MV-15).
 - The order of sources: the extract first, the wiki complements it (MV-14).
 - Nothing is read as known; every value is challenged (MV-13).

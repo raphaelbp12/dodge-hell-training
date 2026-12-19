@@ -2050,7 +2050,7 @@ Small: one field or function and its test. Medium: a feature of its own. Large: 
 
 ## Risks
 
-1. **The hit square is not proven for the current client** ([evidence](hitbox-evidence.md)). It is one number in each shot, so a correction is cheap.
+1. **The hit square is settled** (the owner, 2026-12-19; [evidence](hitbox-evidence.md)). Exalt's own run-time formula was not read, while its data fits the same square. It is one number in each shot.
 2. **The Rage of the Challenge changes** with the fight. Its survive time stays; its best runs start again from zero because of the new rules version.
 3. **The fight is longer:** 288 s of the clock instead of 240, plus 13.5 s of rests.
 4. **Other lanes change the same shared files:** the count of appearances, the bounds of every encounter, the projectile catalog. Take the numbers that the tests print, not the ones in this document, when they differ.

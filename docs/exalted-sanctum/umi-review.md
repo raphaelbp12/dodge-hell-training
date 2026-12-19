@@ -274,7 +274,7 @@ The lantern, 5 tiles out at 20 deg/s clockwise, **matches** (R).
 
 ## Not Checked
 
-- The hit rule is the best evidence, not proof, for the current client: see [hitbox-evidence.md](hitbox-evidence.md).
+- The hit rule is settled (the owner, 2026-12-19; Exalt's own run-time formula was not read, while its data fits the same square): see [hitbox-evidence.md](hitbox-evidence.md).
 - The lantern's reach and the way it speeds up the clock rest on Umi Practice alone. No recording shows them.
 - The stars of the Finale, the half beat between the cage rings and the aim of her flame ring rest on Umi Practice. R is silent or does not contradict them.
 - R saw the start of the spirits in Remembrance only roughly (about 11 s).
