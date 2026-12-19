@@ -129,10 +129,12 @@ test("a link to one of Oryx 3's fights opens its card on that fight, and the pic
   expect(adapter.config).toBe(encounterConfigOf("celestial"));
 });
 
-test("only the Queen's page says it is unpolished", async () => {
+test("only the Queen's and Dancer Miko's pages say they are unpolished", async () => {
   const user = userEvent.setup();
   window.history.pushState({}, "", "/?encounter=killer-bee-queen");
   render(<App />);
+  expect(screen.getByText("This fight still needs tuning.")).toBeVisible();
+  await user.click(screen.getByRole("radio", { name: "Dancer Miko" }));
   expect(screen.getByText("This fight still needs tuning.")).toBeVisible();
   await user.click(screen.getByRole("radio", { name: "Crystal Worm" }));
   expect(screen.queryByText("This fight still needs tuning.")).not.toBeInTheDocument();

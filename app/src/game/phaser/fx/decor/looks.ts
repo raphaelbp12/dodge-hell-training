@@ -15,15 +15,24 @@ export type LookKind =
   | "generic"
   | "none";
 
-/** A pixel sprite drawn, centred, in place of the body polygon: a grid in `src/ui/art/pixel-art.json`. */
-export type BodySprite = Readonly<{ art: string; cellsPerTile: number }>;
+/** A pixel sprite drawn in place of the body polygon: a grid in `src/ui/art/pixel-art.json`. */
+export type BodySprite = Readonly<{
+  art: string;
+  cellsPerTile: number;
+  /** Where the enemy's position, from which its shots leave, lies on the sprite: 0 is its top edge, 0.5 its middle, 1 its bottom. */
+  positionShare: number;
+}>;
 
 export type Look = Readonly<{ kind: LookKind; accent: number; sprite?: BodySprite }>;
 
 const c = decorColours;
 
 /** A boss drawn as its sprite over a plain shadow. */
-const boss = (art: string, cellsPerTile: number): Look => ({ kind: "generic", accent: c.thread, sprite: { art, cellsPerTile } });
+const boss = (art: string, cellsPerTile: number, positionShare = 0.5): Look => ({
+  kind: "generic",
+  accent: c.thread,
+  sprite: { art, cellsPerTile, positionShare },
+});
 
 /** Presentation-only look per enemy archetype id (one entry per file in `src/game/data/enemies/`). */
 export const LOOKS: Readonly<Record<string, Look>> = {
@@ -88,6 +97,9 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "switchyard-signal": { kind: "signal", accent: c.lampAmber },
   "switchyard-wagon": { kind: "wagon", accent: c.steel },
   "switchyard-post": { kind: "none", accent: c.ink },
+  // Dancer Miko (docs/exalted-sanctum/moonlight-village.md): her shots leave from near her feet. The lantern is a hidden zone anchor, like Umi's.
+  "miko-dancer": boss("dancer-miko", 7.27, 0.86),
+  "miko-lantern": { kind: "none", accent: c.ink },
 };
 
 /** A shadow only, so an archetype added later is still grounded. */

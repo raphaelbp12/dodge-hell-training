@@ -1,0 +1,38 @@
+{
+  "comment": "The lantern of Dancer Miko's lantern phases (Exalted Sanctum, MV Lantern System): unkillable, harmless and the carrier of the survive zone. Beauty is Solitary: it leaves the fight centre at 3 tiles/s and then circles it clockwise at 20.1 deg/s and radius 4.8. The source's lantern chases a point that is already circling from -37 deg at t=0; ours walks straight to the ring, which takes 1.6 s, so its phase is 1.6 s x 20.1 deg/s later, -4.84 deg, and both stand at the same place from then on.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 1,
+    "heightTiles": 1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "phase-1-beauty-is-solitary",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 4.8,
+        "degreesPerSecond": 20.1,
+        "direction": "cw",
+        "approachSpeedTilesPerSecond": 3,
+        "initialPhaseDegrees": -4.84
+      },
+      "progression": null,
+      "attacks": []
+    }
+  ]
+}

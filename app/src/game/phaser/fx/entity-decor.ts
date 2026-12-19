@@ -113,8 +113,9 @@ export class EntityDecor {
         const colour = telegraph && presentation.telegraphColors[telegraph];
         const { body: image, halo } = this.placeSprite(sprites++, look.sprite, enemy.positionTiles, orientation, colour);
         // Its shadow lies at the sprite's feet, which can be below the hitbox.
-        const [halfWidth, halfHeight] = [image.displayWidth / pixelsPerTile / 2, image.displayHeight / pixelsPerTile / 2];
-        const pen = this.pen.frame(this.under, enemy.positionTiles, orientation, halfWidth, halfHeight);
+        const toSide = image.displayWidth / 2 / pixelsPerTile;
+        const toFeet = (image.displayHeight * (1 - look.sprite.positionShare)) / pixelsPerTile;
+        const pen = this.pen.frame(this.under, enemy.positionTiles, orientation, toSide, toFeet);
         drawing.under(pen, ctx);
         // The canvas renderer has no filters, so the warning is a disc behind the sprite there.
         if (colour !== null && !halo.filters) pen.circle(0, 0, 1.2, colour);
@@ -148,6 +149,7 @@ export class EntityDecor {
     for (const image of [pair.body, pair.halo])
       image
         .setTexture(texture)
+        .setOrigin(0.5, sprite.positionShare)
         .setPosition(position.x * pixelsPerTile, position.y * pixelsPerTile)
         .setScale(pixelsPerTile / sprite.cellsPerTile)
         .setRotation(orientation);

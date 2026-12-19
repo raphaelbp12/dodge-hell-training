@@ -337,6 +337,21 @@
     "foundry-slag": {
       "frameOuterPixels": [4, 5, 7, 9, 13],
       "borderPixels": 1
+    },
+    "miko-petal": {
+      "widthPixels": 11,
+      "heightPixels": 11,
+      "rows": ["....ABBBBA.", "..BCCCBBAAA", ".BDDDCCABBA", "BDDDCCABBBB", "CDDCCABBCBB", "CCCCABBCCCB", ".CCBBBDDCCA", "....BDDDCB.", "....CDDCCB.", "....CCCCA..", ".....CCA..."]
+    },
+    "miko-bolt": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": ["..AA....", "..AAABB.", "..BAACB.", "...BAAA.", "...BBAAA", "..D..BAA", ".E......", "E......."]
+    },
+    "miko-leaf": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": ["...AAB..", "..A.BCB.", "C....BCB", "A....BCB", "AB..BCBA", "AABCCBBA", ".AABBBA.", "..AAAA.."]
     }
   },
   "appearances": {
@@ -817,6 +832,40 @@
       "palette": { "A": "#14171C", "B": "#FFD27A" },
       "bodyColor": "#FFD27A",
       "source": "trainer-authored, plan V61"
+    },
+    "miko-petal": {
+      "template": "miko-petal",
+      "pixelsPerTile": 14.85,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#CE77C1", "B": "#E793BB", "C": "#FFAEB6", "D": "#FFD6D6" },
+      "source": "RealmEye Dancer Miko page, MV Large Cherry Petal, https://www.realmeye.com/wiki/dancer-miko, read 2026-12-19; colours and pixel grid copied exactly, after undoing the page's 45 degree turn; size measured against the character in the owner's screenshot (docs/exalted-sanctum/moonlight-village.md)"
+    },
+    "miko-bolt": {
+      "template": "miko-bolt",
+      "pixelsPerTile": 10.57,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#CE77C1", "B": "#966BAD", "C": "#63478C", "D": "#A05B53", "E": "#7A444A" },
+      "source": "RealmEye Dancer Miko page, MV Flower Bolt, https://www.realmeye.com/wiki/dancer-miko, read 2026-12-19; colours and pixel grid copied exactly, after undoing the page's 45 degree turn; size measured against the character in the owner's screenshot (docs/exalted-sanctum/moonlight-village.md)"
+    },
+    "miko-bolt-90": {
+      "template": "miko-bolt",
+      "pixelsPerTile": 11.75,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#CE77C1", "B": "#966BAD", "C": "#63478C", "D": "#A05B53", "E": "#7A444A" },
+      "source": "miko-bolt at the original's size 90"
+    },
+    "miko-bolt-80": {
+      "template": "miko-bolt",
+      "pixelsPerTile": 13.22,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#CE77C1", "B": "#966BAD", "C": "#63478C", "D": "#A05B53", "E": "#7A444A" },
+      "source": "miko-bolt at the original's size 80"
+    },
+    "miko-leaf": {
+      "template": "miko-leaf",
+      "pixelsPerTile": 11.75,
+      "palette": { "A": "#486A31", "B": "#72A54B", "C": "#487C34" },
+      "source": "RealmEye Dancer Miko page, MV Leaf Scythe, https://www.realmeye.com/wiki/dancer-miko, read 2026-12-19; colours and pixel grid copied exactly, after undoing the page's 45 degree turn; size measured against the character in the owner's screenshot (docs/exalted-sanctum/moonlight-village.md)"
     }
   }
 }

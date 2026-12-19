@@ -12,6 +12,7 @@ On 2026-12-19 the owner replaced the boss copies with drawings made for this gam
 | --- | --- | --- | --- |
 | `killer-bee-queen` | Killer Bee Queen | new | 17 x 16 |
 | `kitsune-umi` | Kitsune Umi | new | 19 x 17 |
+| `dancer-miko` | Dancer Miko | new | 15 x 16 |
 | `miasma` | Chancellor Dammah | new | 17 x 16 |
 | `crystal-worm` | Crystal Worm, its head only: the head is the monster (owner, 2026-12-19) | new | 15 x 14 |
 | `patience` | The Forgotten King | the wiki sprite's outline | 22 x 26 |
@@ -23,7 +24,7 @@ On 2026-12-19 the owner replaced the boss copies with drawings made for this gam
 
 The style: no face and nothing that reads as an eye, at most nine flat colours with a light and a dark tone for each material, and no outlines.
 
-In a fight the sprite is drawn in place of the hitbox polygon, centred on it and never smaller (`LOOKS` in `app/src/game/phaser/fx/decor/looks.ts`). No boss deals contact damage. While a boss telegraphs a phase, a glow filter in the telegraph colour surrounds the sprite. The filter is on a copy behind it, so the sprite itself does not change (owner, 2026-12-19).
+In a fight the sprite is drawn in place of the hitbox polygon, centred on it and never smaller. Dancer Miko, who cannot be hit, is the exception: her position is near her feet ([source record](exalted-sanctum/moonlight-village.md)) (`LOOKS` in `app/src/game/phaser/fx/decor/looks.ts`). No boss deals contact damage. While a boss telegraphs a phase, a glow filter in the telegraph colour surrounds the sprite. The filter is on a copy behind it, so the sprite itself does not change (owner, 2026-12-19).
 
 ## Portals
 
