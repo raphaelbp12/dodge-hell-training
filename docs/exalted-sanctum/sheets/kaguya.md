@@ -176,4 +176,47 @@ The helper is removed 2.02 s after its mark. Its picture, as in Thunder Dome, is
 
 If "own" is picked, G1 applies in this phase (it is in the plan's list). The nearest data-only way is a fixed list of 12 to 24 rods (angles 30 degrees apart), each its own attack with its 16 trail points and its pauses taken from `cooldownChoicesSeconds`, which loses the random line.
 
+## 5. Sonic Projection (damage)
+
+| Item | Value |
+| ---- | ----- |
+| Kind, clock | damage, `exitAfterClockSeconds: 43.5`, `strikeClockMultiplier: 2` |
+| Conditions kept on the player | none |
+| MV-5 variant | the same random helper set as Lightning Rod (own, orbit, marks). **Pick: marks**, because Lightning Rod took orbit and marks needs no engine change. The "own" variant (lightning lines with Stunned) is listed below; it needs G1, and its Stunned is dropped as the plan says. |
+| Boss | follows a circle of radius 2.4, start 0, spin -31 (counter-clockwise): `orbit {radiusTiles 2.4, degreesPerSecond 31, direction "ccw", approachSpeedTilesPerSecond 8, initialPhaseDegrees 0}` |
+| Lantern | none in a damage phase |
+
+### Fires common to every variant
+
+| # | Shooter | Shot | Shots, gap | Every | First | Angle | Place | Engine field |
+| - | ------- | ---- | ---------- | ----- | ----- | ----- | ----- | ------------ |
+| S1 | four H2 helpers, all fire at each time | H2-12 | 1 shot each | 0.4 | 0.4 | 0 (east) | x = -8 (outside the wall at x = -7.5) at y = -10, -8, 7, 9; the shots fly east along these rows | omit the y = -10 shooter: its row cannot touch the player (half-height 9). Three attacks, each `volleyOrigins {positionsTiles [{-8, y}]}`, `ring {arms 1, emitterRadiusTiles 0, initialPhaseDegrees 0}`, `cooldownAfterLastShotSeconds 0.4`, `initialDelaySeconds 0.4` |
+| S2 | four H3 helpers | H3-3 | 1 shot each | 0.4 | 0.4 | 180 (west) | x = 8 at y = -9, -7, 8, 10 | omit y = 10 (outside); three attacks with `initialPhaseDegrees 180`, x = 8 |
+| S3 | K | K-6 or K-7 or K-5, one at random (equal chance) each time | K-6: 10 shots gap 36; K-7: 9 shots gap 40; K-5: 12 shots gap 30 (all full rings) | 1.41 | 1.22 | random start in 0..360 | the boss | three attacks, one for each shot, with `ring {arms 10 / 9 / 12, emitterRadiusTiles 0}` inside a `one-of` of rings at N phases (a ring of `n` arms only needs `360 / n` degrees of phase) and the kinds taken in turn: `cooldownAfterLastShotSeconds 4.23`, `initialDelaySeconds 1.22 / 2.63 / 4.04`. The random order of the three kinds is lost: **gap G8** (the shot and its count are drawn together) |
+| S4 | the boss's six hex helpers (below) | H1-10 | 1 shot per hex, heading toward the centre | 3.42 | 2.17 + 0.2 = 2.37 | `b + 180` where `b = turn + 60 i`, `i` = 0..5, `turn` = 0, 20 or 40 (equal chance, drawn once for the six) | the hex point at radius 12 and angle `b` | `ring {arms 6, emitterRadiusTiles 12, initialPhaseDegrees 0, perVolleyAdvanceDegrees 20, shotHeadingOffsetDegrees 180}`, `cooldownAfterLastShotSeconds 3.42`, `initialDelaySeconds 2.37`: the turn runs 0, 20, 40, 60 (= 0 for six arms), so the cycle is exact and only the random order is lost (G6) |
+| S5 | the same hexes | H1-11 | 1 shot per side | 3.42 | 2.37 | heading `b + 180` | 0.6 tile to the left and right of the hex point (perpendicular to `b`) | two attacks, `ring {arms 6, emitterRadiusTiles 12.015, initialPhaseDegrees +2.862 / -2.862, perVolleyAdvanceDegrees 20, shotHeadingOffsetDegrees 177.138 / 182.862}` (the point is 12.015 from the centre at `b` plus or minus 2.862 degrees, and the heading stays `b + 180`) |
+| S6 | the same hexes | H1-12 | 1 shot per side | 3.42 | 2.37 | heading `b + 180` | 1.2 tiles to each side | two attacks, `emitterRadiusTiles 12.06`, `initialPhaseDegrees +5.711 / -5.711`, `shotHeadingOffsetDegrees 174.289 / 185.711` |
+
+The hex helpers live 0.6 s each (made at the time of the mark, fire 0.2 s later, are removed 0.6 s after). Nothing else uses them. S4 to S6 draw 30 shots per time (six hexes times five lines).
+
+### Variant "marks" (pick)
+
+| # | Shooter | Shot | Shots, gap | Every | First | Angle | Place | Engine field |
+| - | ------- | ---- | ---------- | ----- | ----- | ----- | ----- | ------------ |
+| S7 | an HA helper | HA-12 | 5 pairs of 2 shots (gap 15), pair `p` at `-15 + 72 p` | 2.825 | 9.48 + 1.42 = 10.9 | as D5 | radius 6, angle `270 + 100 j` (18 points) | as L10 |
+| S8 | the same helper | HA-13 | 12 shots, gap 30, from 180 | 2.825 | 11.1 | 180 | same point | as L11 |
+
+### Variant "orbit" (not picked)
+
+Exactly L8 and L9 of Lightning Rod (the same helpers, times and shots, including HA-17 and HA-20 that the converter refuses: G4).
+
+### Variant "own" (not picked)
+
+| # | Shooter | Shot | What | Time | Engine field |
+| - | ------- | ---- | ---- | ---- | ------------ |
+| S9 | 4 HA sweep markers (they follow the lines), 4 HB at (+-8, +-10) and 8 HC at (+-8, -10, -3.3, 3.3, 10) | none | they fire nothing in this phase | 8.0 | omit |
+| S10 | the arena | strike S | a vertical line at `x = wx`, every 1.8 s; a horizontal line at `y = wy`, every 2.0 s | 8.0, 9.8, 11.6 ... (20 vertical lines in 43.5 s) and 8.0, 10.0 ... (18 horizontal lines) | `bomb` attacks as R9: see below. G1 |
+
+Sweep: `u = (T - 8.0)`, `wx` is a triangle wave of speed 3 between -7.8 and 7.8, 0 at `u = 0` and first moving west; `wy` is a triangle wave of speed 4 between -10 and 3.3, 0 at `u = 0` and first moving south. A line makes strikes in each of two sides (-1, +1) as two runners that step every 0.2 s and are 2 tiles apart: an inner runner and an outer one beyond it. In the arena (outer ones are outside it: omit): vertical line at `wx`: for side `s`, strike `k` (k = 0..9) at `y = s (9 - 2 k)`, time `t0 + 0.2 k` (10 per side, 20 per line); horizontal line at `wy`: strike `k` (k = 0..7) at `x = s (7 - 2 k)`, time `t0 + 0.2 k` (8 per side, 16 per line). Strike S: a telegraph at the point at `t`, a circle from `t + 0.2` (radius 0.8), at `t + 1.0` an area of radius 0.9: damage 80, **Stunned 1.0 s (does not exist here: dropped)**, armor-piercing; the lightning picture stays until `t + 3.2`. One `bomb`: `rangeTiles 0`, `travelSeconds 1.0`, `detonationRadiusTiles 0.9`, `damageHp 80`, no condition. Totals: 400 + 288 = 688 strikes in the arena, all in `volleyOrigins` lists with one attack for each runner kind, as in R9/R10. Nothing a player would notice is lost except Stunned.
+
 <!-- END -->
