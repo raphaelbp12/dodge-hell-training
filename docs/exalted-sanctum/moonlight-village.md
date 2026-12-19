@@ -118,3 +118,35 @@ The owner asked on 2026-12-19 for the wiki's projectile sprites. Each was read f
 The character is about 26 pixels wide without its sword, and ours is 0.556 tiles wide. Its 35 pixels of height are the 0.778 tiles our character had before its hitbox, and with it its drawing, was cut to 0.467. Both give about 45 screenshot pixels for one of our tiles, so a petal (34 pixels, 0.75 tiles) keeps its ratio to the character's width. It looks larger next to our character's height than in the original, because of that cut. The bolts are not in the screenshot; they take the leaf's scale, as both come from an 8x8 sheet. At equal size a cell of the 16x16 sheet is drawn half as large as a cell of an 8x8 sheet, within 2%.
 
 Miko herself is our own drawing, on the boss card and in the fight. In the screenshot one of her cells is 6.19 pixels, which is 7.27 cells for one of our tiles, so she stands 2.2 tiles tall; her shots leave from 86% of the way down, near her feet. Her 1.4-tile body is not drawn. It never matters in this phase: she deals no contact damage and cannot be hurt.
+
+## Shots Against The Wiki
+
+Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.
+
+**Differences of definition, not of value**
+
+| What | Wiki | Extract and ours |
+| ---- | ---- | ---------------- |
+| Range of a shot that circles or boomerangs | the distance flown: Miko's Floral Burst 46.8, 57.6, 64.8, 72 and 7.2 to 50.4; Kaguya's `kaguya-ha-4` to `-11` 12.1 to 12.2 | the distance from the launch point at the end: 6.5 to 10 and 1 to 7 (a shot that circles keeps its radius); 11.3 |
+| Pet-only Stasis, In Combat | listed as conditions | left out (no effect here) |
+| Rounding | 21.8, 33.8, 21.3, 21.2, 20.6, 12, 15.8, 35.9 | 21.75, 33.75, 21.25, 21.19, 20.64, 12.0018, 15.75 |
+| Acceleration of Genji's shots | `0.3 tiles/sec2` for Genji's slowing accelerators (XML 3) | 3 tiles/s per second, from the XML |
+
+**Differences of value**
+
+| Shot | Wiki | Extract and ours |
+| ---- | ---- | ---------------- |
+| `genji-h2-0`, `-14`, `-15` (rain drops, 60, Slowed 1.5) | range 20 | 19.8 (6.6, 9.9 and 4.95 s of life) |
+| `genji-h1-2`, `genji-h3-1` (80, speed 3.3) | range 20 | 19.8 |
+| `genji-h2-2`, `genji-h4-1` (80, speed 3.8) | range 20 | 20.14 |
+| `genji-g-3` (60, speed 2, accelerating after 1 s to 5) | Slowed for 5 s | Slowed 2 s |
+| `genji-h4-5` (50, wave of 1 tile) | Exposed 3 s | Slowed 1.5 s |
+| Kaguya's strike S (Sonic Projection) | 90 damage, Stunned 1 s, radius 1.1 | 80 damage, radius 0.9, Stunned 1 s (the script, not an object; Stunned has no key in the app) |
+
+**Wiki rows with no shot in the extract's scripts for that dancer**
+
+- Miko: Wonderous Blossom (100 Bleeding 3 Curse 3; 90 Bleeding 3 In Combat 3), the Backup Dancer rows, the Last Word's four rows, and the two variant-3 leaves (70 Curse 5, 60 Bleeding 5) that the extract defines but never fires.
+- Kaguya: As the Sky Falls (120 Exposed 5; 75 Silenced 3; 80 Exposed 5; 140 Exposed 4; strike 80 Slowed 1.2, radius 1.1) and Static Circuit (120 Stasis 8 tiles/s twice; 120; 80), and her Backup Dancer rows.
+- Genji: 100 Exposed 5 (8 to 1 tiles/s); 100 Exposed 5 Silenced 1 (3, range 15); 40 Exposed 3 (2.3, range 18.4); 50 Silenced 3 (1.5, range 15, twice; 2, range 16); the two red-circle rains (110 Slowed 2 and 80 Weak 2, radius 0.7); and `120, speed 6, range 3`, which is Kaguya's `kaguya-h1-7`.
+
+Everything else matches the wiki in damage, conditions, armour piercing, speed and range, to the wiki's rounding. The wiki's sprite for Long Lightning shows cell 0xEB; the object's first texture is 0xE5, which we draw.
