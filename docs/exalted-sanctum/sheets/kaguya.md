@@ -464,4 +464,75 @@ Three H1 helpers circle at radius 7.5, at `b = 30 + 120 i + 45.8 T` (clockwise).
 | Drum shots | one server tick early |
 | Her first 0.5 s | under 1.5 tiles |
 
+## Phase 7: Light Within The Storm (finale, lantern)
+
+| Item | Value |
+| ---- | ----- |
+| Clock | **60 s.** It starts 7.3 s after phase 6. Notices at 0, 12.1, 27.3 and 39.4 |
+| Conditions kept | all auras: `playerConditions ["sick", "drought", "silenced"]`. Silenced has no effect here. Pet Stasis and In Combat do not exist |
+| MV-5 variant | none drawn for the phase. The bolts' kind and place, the ring starts and the fans' tilt are random |
+| Boss | walks the triangle (-2.2, -1.2), (2.2, -1.2), (0, 2.5) at 2.2 tiles/s: 2.0, 1.957 and 1.957 s |
+| Boss, ours * | three sub-phases that repeat: `move-to-point` at 2.2 tiles/s to (2.2, -1.2) for 1.995 s, (0, 2.5) for 1.945 s, (-2.2, -1.2) for 1.962 s. The engine rounds a duration up to a whole step, so 2.0, 1.95 and 1.9667 drift 0.66 tiles in the phase and these 0.07 |
+| Lantern | chases, at 3 tiles/s from the centre, a point on a circle of radius 5.3 from 90 degrees, 5.4 degrees/s counter-clockwise. On it from 1.79 s |
+| Lantern, ours | two sub-phases as in phase 3: `move-to-point (0.88, 5.23)` at 3 tiles/s for 1.767 s, then `orbit {radiusTiles 5.3, degreesPerSecond 5.4, direction "ccw"}` |
+| Helpers | C, the lantern, one bolt helper at a time: `maxConcurrentMinions` at least 4 |
+
+| # | Shooter | Shot | Shots | Period | First | Angle and place | Stops | Engine |
+| - | ------- | ---- | ----- | -----: | ----: | --------------- | ----- | ------ |
+| 7.1 | H4 x 4 | H4-8 | 4 x 2 | 3.2 | 0 | helpers on radius 12 at `b = 90 + 90 i + 28.8 T`; headings `b + 155`, `b + 205`, both plus one random -20 to 20 for each helper | after 9.6 | see below |
+| 7.2 | H4 x 4 | H4-8 | 4 x 3 | list | 12.6 | the same helpers; `b + 130`, `b + 180`, `b + 230`, plus the random tilt | end | see below |
+| 7.3 | HD | HD-9 | 4 | 0.2 | 0 | pinwheel, radius 9 | end | C: `PIN(9)`, `EVERY(0.2, 0)`, shot `kaguya-h2-13` |
+| 7.4 | HD | HD-10 | 4 | 0.2 | 0 | pinwheel backward, radius 10 | end | C: `PINBACK(10)`, `EVERY(0.2, 0)`, shot `kaguya-h3-4` |
+| 7.5 | HD | HD-11 | 4 | 0.2 | 0 | pinwheel, radius 11 | end | C: `PIN(11)`, `EVERY(0.2, 0)`, shot `kaguya-h4-0` |
+| 7.6 | HD | HD-2, invisible | 60 | 13.7 | 0.2 | random circle | end | leave out |
+| 7.7 | K | K-29 (warning) | 1 | 4.0 | 2.2 | stands at her place for 1.2 s, pointing north | end | C: `LEAD(1.2, "kaguya-spent")` at speed 0, `RING(1, 0, 270, 0, 0)`, `EVERY(4, 2.2)`, `LIST` of 15 places |
+| 7.8 | HB | HB-11 | 12 x 30 | 12.0 | 15.3, 16.1 | random circle from (-2.2, -1.2) | after 16.1 | C: `RANDOM(12, 3)`, `AT(-2.2, -1.2)`, `TIMES(15.3, 16.1, 27.3, 28.1, 28.9, 39.3, 40.1, 40.9, 51.3, 52.1, 52.9)` |
+| 7.9 | HB | HB-11 | 12 x 30 | 12.0 | 27.3, 28.1, 28.9 | as 7.8 | end | in 7.8 |
+| 7.10 | HC | HC-2 | 12 x 30 | 12.0 | 19.3, 20.1 | random circle from (2.2, -1.2) | after 20.1 | C: `RANDOM(12, 3)`, `AT(2.2, -1.2)`, `TIMES(19.3, 20.1, 31.3, 32.1, 32.9, 43.3, 44.1, 44.9, 55.3, 56.1, 56.9)` |
+| 7.11 | HC | HC-2 | 12 x 30 | 12.0 | 31.3, 32.1, 32.9 | as 7.10 | end | in 7.10 |
+| 7.12 | HA | HA-39 | 14 x 30 | list | 13.0, 23.3, 35.3, 36.9 | random circle from (0, 2.5). 14 shots 30 degrees apart are 420 degrees: **two directions are fired twice** | once each | C: `RANDOM(12, 3)`, `AT(0, 2.5)`, `TIMES(13, 14, 23.3, 24.3, 35.3, 36.1, 36.9)` |
+| 7.13 | HA | HA-39 | 12 x 30 | list | 14.0, 24.3, 36.1 | random circle from (0, 2.5) | once each | in 7.12 |
+| 7.14 | H2 | H2-32 (warning) and H2-31 | 4 and 4 x 4 at each strike | 4.0 | 2.2 (bolt) | "plus" bolt, below | end | bolt helper |
+| 7.15 | H3 | H3-20 (warning) and H3-41 | 4 and 4 x 4 at each strike | 4.0 | 2.2 (bolt) | "cross" bolt, below | end | bolt helper |
+
+**Times of 7.2**: 12.6, 15.4, 18.2, 21.0, 23.6, 26.0, 28.4, 30.8, 33.2, 35.4, 37.4, 39.4, then the same eleven pauses again: 42.2, 45.0, 47.8, 50.4, 52.8, 55.2, 57.6, 60.0 (the last one does not count).
+
+**7.1 and 7.2 in data.** The smaller way: one `RING(4, 12, 90, 28.8, turn)` for each heading, with `TIMES`: 5 attacks, everything exact but the tilt. The full way: one attack for each helper and volley (4 x 4 + 19 x 4 = 92), a `one-of` of five `spread {shots 2 or 3, arcDegrees 50 or 100, aim "fixed", fixedBearingDegrees b + 180 + tilt, emitterRadiusTiles 0}` with tilts -20, -10, 0, 10, 20, at the helper's place. A tilt of 20 degrees moves a shot 4.4 tiles at the centre, so the player does notice it. Proposed: the full way, written by a small script.
+
+**Bolts.** 15, every 4.0 s from 2.2. Each is a "cross" or a "plus", drawn from a bag of ten that holds three crosses. Its centre is random within ±0.4 of the fight centre (4 in 5) or 4.7 tiles from it at a random angle (1 in 5). It closes in from outside, a ring of four strikes every 0.4 s, and ends with one strike at its centre.
+
+| Kind | Rings of four strikes | Directions of the arms | Each strike fires |
+| ---- | --------------------- | ---------------------- | ----------------- |
+| plus | radius 12.9, 8.6, 4.3 at +0.8, +1.2, +1.6; the centre at +2.0 | 0, 90, 180, 270 | at 45, 135, 225, 315 |
+| cross | radius 17.2, 12.9, 8.6, 4.3 at +0.4, +0.8, +1.2, +1.6; the centre at +2.0 | 45, 135, 225, 315 | at 0, 90, 180, 270 |
+
+A strike fires the warning at once and the real shots 0.6, 0.8, 1.0 and 1.2 s later.
+
+Data-only way *: two hidden archetypes of one phase, `movement stationary`, `despawnAfterSeconds 3.4`, spawned by C **at the bolt's centre**. For each ring and each `m` = 0 to 3 one attack `RING(4, r, 0 or 45, 0, 45 + 90 m or 90 m - 45)`, and for the centre one `RING(4, 0, 45 or 0, 0, 0)`; each twice, once for the warning (`LEAD(7, "kaguya-spent")`) and once for the lightning: 26 attacks for a plus, 34 for a cross. Ten `spawnWaves` on C, one for each place in the bag: `firstSpawnSeconds` 2.1833 + 4 n, `everySeconds 40`, `maxConcurrent 1`, `patternSelection "random"` over 20 places (16 near the centre, 4 at 4.7 tiles). The place stays random; only the order of kinds is written. Proposed crosses: bolts 3, 6 and 10.
+
+### Check Values
+
+| # | First three volleys |
+| - | ------------------- |
+| 7.1 | 0: (0, 12) 245 and 295, (-12, 0) 335 and 25, (0, -12) 65 and 115, (12, 0) 155 and 205, each ± 20. 3.2: (-11.99, -0.45) 337.2 and 27.2. 6.4: (0.90, -11.97) 69.3 and 119.3 |
+| 7.2 | 12.6: (-0.60, 11.98) 222.9, 272.9, 322.9. 15.4: (-11.92, 1.35) 303.5, 353.5, 43.5. 18.2: (-3.28, -11.54) 24.2, 74.2, 124.2 |
+| 7.3 to 7.5 | 0, 0.2, 0.4: as 1.2, as 4.2, as 1.1 |
+| 7.7 | 2.2 (1.98, -0.82), 6.2 (-1.57, -1.2), 10.2 (-0.37, 1.88), all at 270 |
+| 7.8 to 7.13 | the times and places of the table |
+| 7.14 | bolt 2.2 at (0, 0): warnings 3.0 from (±12.9, 0), (0, ±12.9); 3.4 from 8.6; 3.8 from 4.3; 4.2 from (0, 0). Lightning 3.6, 3.8, 4.0, 4.2 from 12.9 |
+| 7.15 | warnings 2.6 from (±12.16, ±12.16); 3.0 from (±9.12, ±9.12); 3.4 from (±6.08, ±6.08) |
+
+### Differences That Remain
+
+| What | Size |
+| ---- | ---- |
+| Order of cross and plus | written instead of drawn |
+| Centre of a bolt | 20 places instead of any |
+| Tilt of 7.1 and 7.2 | steps of 10 degrees: up to 5 degrees, 1 tile at the centre. With the smaller way up to 20 degrees |
+| 7.12 | 12 shots instead of 14: two directions lose a second, identical shot |
+| Starts of 7.8 to 7.13 | 3 angles 10 degrees apart: up to 5 degrees |
+| 7.7 | may count as a hit of 0 when it ends (G2) |
+| Her first 2.0 s | she walks straight to (2.2, -1.2) and waits: up to 2.3 tiles from the script |
+| Lantern | up to 0.32 tiles in the first 1.8 s |
+
 <!-- END -->
