@@ -2937,6 +2937,7 @@
       "playerConditions": [
         "silenced"
       ],
+      "restSeconds": 5.4,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
@@ -3221,6 +3222,66 @@
           }
         }
       ]
+    },
+    {
+      "id": "phase-6-converging-tides",
+      "comment": "Phase 6, Converging Tides (damage, 46.4 s; sheets/genji.md). Nothing here is random. Genji runs to the circle of radius 4 in 1.5 s and then orbits it at 20.1 deg/s; the rig fires the converging waves from radius 12, the turning helpers, ten shots from six places and the outward helpers.",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 46.4,
+      "strikeClockMultiplier": 2,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": [
+        {
+          "id": "run",
+          "durationSeconds": 1.4995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 3.459,
+              "y": 2.009
+            },
+            "speedTilesPerSecond": 8
+          },
+          "attacks": []
+        },
+        {
+          "id": "orbit",
+          "durationSeconds": 46.66617,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "orbit",
+            "radiusTiles": 4,
+            "degreesPerSecond": 20.1,
+            "direction": "cw",
+            "approachSpeedTilesPerSecond": 8,
+            "initialPhaseDegrees": 30.15
+          },
+          "attacks": []
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "genji-rig-6",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.0001
+          }
+        }
+      ],
+      "attacks": []
     }
   ]
 }

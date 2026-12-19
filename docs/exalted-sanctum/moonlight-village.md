@@ -191,6 +191,21 @@ Lantern phase, 60 s, Silenced. Genji walks from the centre to (7, 0) in 2.9 s an
 | A wall's four shots of a place are two attacks: the place and its place + n forward, the place and its place - n back | one shooter in four directions | `ONE` fires from every origin in a set |
 | The bot clears the phase with 3 to 5 hits (HP 550 to 577 of 775) | - | the dodge check |
 
+### Phase 6: Converging Tides
+
+Damage phase, 46.4 s, nothing random. Genji runs to (3.459, 2.009) in 1.5 s and orbits radius 4 at 20.1 deg/s clockwise (two sub-phases). The rig fires the converging waves of four helpers on radius 12 (the wave and its mirror on alternate volleys), the turning helpers of radius 6, ten shots from six places in turn, and the outward helpers of radius 9.8.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The mirrored wave leaves at 180 - 42.5 = 137.5 degrees from the volley's angle | 136.7812 (43.2188 less) | the shot's own note in `projectiles.json` says 42.5 and its path was fitted with that launch heading; the test allows 1 degree |
+| Genji is up to 0.8 tiles off during his first 1.5 s | exact | two sub-phases: a straight run and then the orbit |
+| A volley whose time is not a whole step leaves one step late | exact | 60 Hz steps |
+| The bot clears the phase with 0 hits | - | the dodge check |
+
+### The Circling Shots
+
+`genji-h1-19/20/21` and `genji-h2-18/19/20` fly straight for 0.333 s at their own speed and then circle the point they left (radius 1.0, 2.0, 3.0, 1.0, 2.0 and 2.33 tiles). `sage-genji-circles.test.ts` follows one shot of each in the fight at four ages (0.2, 1.0, 2.5, 5.0 s). The straight leg matches the formula to 1e-6 tiles. On the circle the engine's path wanders from the ideal one by up to 4 percent of the radius and 3.6 degrees round it (the largest seen is 0.07 tiles at radius 1.0 and 0.19 tiles at radius 3.0), because the engine turns once a step; the test accepts 6 percent and 4 degrees.
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.
