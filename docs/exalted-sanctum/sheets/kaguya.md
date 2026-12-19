@@ -73,7 +73,7 @@ These are not repeated below.
 | Damage bonus: ours is twice as fast while the sword touches her | the script counts damage dealt against 2,520,000 health |
 | Healing near the lantern (within 3.5 tiles, outside the finale) | missing here; curing Bleeding exists |
 | `Stasis` on pets, `In Combat` from a shot | dropped, no effect here |
-| A spin on a shot that curves | done: the spin belongs to the shot's drawing (`spinDegreesPerSecond` on the appearance, `Static Ball` 159 degrees a second), so `path` shots turn too |
+| A spin on a shot that curves | built: `Static Ball` (Rotation 360) turns 159 degrees a second, a property of its drawing (`spinDegreesPerSecond` on the appearance), whatever the motion |
 | The pause between phases | the script removes its helpers and waits (5.4 s after a lantern phase, 5.2 s after a damage phase, 7.3 s before the finale), and gives Healing and Energized for 3 s after a lantern phase; ours starts the next phase at once |
 | The other two dancers | one circles and shoots in the damage phases of the second and third dancer; left out by MV-4 |
 
@@ -558,8 +558,8 @@ A new encounter `drummer-kaguya` needs the eight steps of "Adding A New Encounte
 
 | Drawing | Sheet and cell | Opaque | Turn |
 | ------- | -------------- | ------ | ---- |
-| Static Ball | objects 8x8, 0xE4 | 8 x 8 | spins 360 degrees/s |
-| Small Static Ball | objects 8x8, 0xE9 | 6 x 6 | spins 240 degrees/s |
+| Static Ball | objects 8x8, 0xE4 | 8 x 8 | spins 159 degrees/s (Rotation 360) |
+| Small Static Ball | objects 8x8, 0xE9 | 6 x 6 | spins 239 degrees/s (Rotation 240) |
 | Long Lightning | objects 8x8, 0xE5 or 0xEB at random | 8 x 8 | `AngleCorrection` 1 (45 degrees) |
 | Lightning Spike | objects 8x8, 0xE6 | 7 x 7 | 1 |
 | Electric Spike | objects 8x8, 0xE7 | 6 x 6 | 1 |

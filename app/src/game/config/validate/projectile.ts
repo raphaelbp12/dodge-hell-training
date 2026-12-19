@@ -264,6 +264,7 @@ function validateProjectileMotion(
   path: string,
 ): AuthoredProjectileMotion {
   const motion = record(value, path);
+  rejectAuthoredFields(motion, path, ["spinDegreesPerSecond"], "is the drawing's: author spinDegreesPerSecond on the appearance");
   if (motion.kind === "path") {
     rejectAuthoredFields(
       motion,

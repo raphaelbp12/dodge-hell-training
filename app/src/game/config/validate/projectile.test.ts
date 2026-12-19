@@ -364,3 +364,13 @@ test("validateProjectile still needs a body or an appearance when a shot has no 
   const { hitSquareHalfTiles: _half, ...none } = POINT_PROJECTILE;
   expect(() => validateProjectile(none, "p", TEST_STEP_SECONDS)).toThrow("must define a body, an appearance or both");
 });
+
+test.each([
+  { kind: "linear", rangeTiles: 6 },
+  { kind: "accelerating", delaySeconds: 0, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 2, rangeTiles: 3 },
+  { kind: "turning", delaySeconds: 0, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 2, rangeTiles: 3, turnRateDegreesPerSecond: 10 },
+])("validateProjectile rejects an authored motion spin on a $kind shot and names the appearance", (motion) => {
+  expect(() =>
+    validateProjectile({ ...VALID_PROJECTILE, motion: { ...motion, spinDegreesPerSecond: 240 } }, "spin", TEST_STEP_SECONDS),
+  ).toThrow(/motion\.spinDegreesPerSecond.*spinDegreesPerSecond on the appearance/);
+});

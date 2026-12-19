@@ -2256,7 +2256,7 @@
       }
     },
     "miko-still-petal": {
-      "source": "Exalted Sanctum extract, MV Pattern Helper 1 15 (stands still: 0.001 tiles/s so that it can spin)",
+      "source": "Exalted Sanctum extract, MV Pattern Helper 1 15 (stands still: the validator wants a positive speed, so 0.001 tiles/s over a range of a few thousandths of a tile; its turn is its appearance's)",
       "damageHp": 70,
       "speedTilesPerSecond": 0.001,
       "armorPiercing": true,
@@ -4626,7 +4626,7 @@
       "motion": { "kind": "linear", "rangeTiles": 18 }
     },
     "genji-g-8": {
-      "source": "Exalted Sanctum extract, MV Sage Genji 8 (Speed 0 in the extract: stands still; 0.001 tiles/s stands for it because a shot's speed must be above zero)",
+      "source": "Exalted Sanctum extract, MV Sage Genji 8 (stands still: the validator wants a positive speed, so 0.001 tiles/s over a range of a few thousandths of a tile; its turn is its appearance's)",
       "damageHp": 70,
       "speedTilesPerSecond": 0.001,
       "armorPiercing": true,

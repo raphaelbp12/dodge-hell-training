@@ -34,7 +34,7 @@ The owner decided that the extract is always followed (MV-17). These open points
 - 14: the previous dancer joins damage phases. The script has it; a second boss on screen is a feature of its own.
 - 11: fog that hurts instead of a wall.
 - 12: Healing and Energized for 3 s after a phase.
-- 15, 16 and 17: chance between fixed steps and harmless warnings (E10, E11, E12) take the data-only way; looks (E16) are now partly built: spin on accelerating shots and `tintChoices`.
+- 15, 16 and 17: chance between fixed steps and harmless warnings (E10, E11, E12) take the data-only way; looks (E16) are now partly built: spin on every drawing and `tintChoices`.
 - The fixed phase order and variants (MV-2, MV-5): the script draws them at random.
 
 Where the recordings differ from the extract: [dancers-footage.md](dancers-footage.md), information only.
@@ -225,7 +225,7 @@ Each lets data follow the script more closely. Default for all: the data-only wa
 ### 17. Spin on curving shots, animated and half-transparent sprites (E16)
 
 - Today: spin on every drawing (`spinDegreesPerSecond` on the appearance, whatever the shot's motion) and `tintChoices` are built; no transparency, and Autumn Leaves draws one of its six pictures. Looks only.
-- Options: A. Data-only (default). B. Engine: spin on every motion, frames in an appearance.
+- Options: A. Data-only (default). B. Engine: frames in an appearance, transparency, a random picture (spin is built).
 - Recommended: A. Default: A.
 
 ## Umi: sources are silent
