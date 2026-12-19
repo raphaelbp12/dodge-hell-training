@@ -331,6 +331,7 @@ function appearanceFromAuthored(
       ? {}
       : { rotatesWithHeading: authored.rotatesWithHeading }),
     ...(authored.tintCycle === undefined ? {} : { tintCycle: authored.tintCycle }),
+    ...(authored.tintChoices === undefined ? {} : { tintChoices: authored.tintChoices }),
   });
 }
 

@@ -1346,7 +1346,7 @@
       "appearance": "umi-scythe",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
-      "motion": { "kind": "accelerating", "rangeTiles": 3.6, "delaySeconds": 0, "accelerationTilesPerSecondSquared": 1, "finalSpeedTilesPerSecond": 0.05 },
+      "motion": { "kind": "accelerating", "rangeTiles": 3.6, "delaySeconds": 0, "accelerationTilesPerSecondSquared": 1, "finalSpeedTilesPerSecond": 0.05, "spinDegreesPerSecond": 239 },
       "hitSquareHalfTiles": 0.5
     },
     "umi-spirit-13": {

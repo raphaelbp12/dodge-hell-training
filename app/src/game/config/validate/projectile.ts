@@ -47,6 +47,7 @@ export type AuthoredProjectileMotion =
       accelerationTilesPerSecondSquared: number;
       /** Positive and different from the bullet's initial `speedTilesPerSecond`. */
       finalSpeedTilesPerSecond: number;
+      spinDegreesPerSecond?: number;
     }>
   | Readonly<{
       kind: "step";
@@ -376,6 +377,7 @@ function validateProjectileMotion(
         motion.finalSpeedTilesPerSecond,
         `${path}.finalSpeedTilesPerSecond`,
       ),
+      ...optionalField(motion, "spinDegreesPerSecond", path, finiteNumber),
     });
   }
   reject(

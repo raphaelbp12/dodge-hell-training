@@ -222,7 +222,8 @@ const SHEET = {
     damage: 80,
     speed: 3,
     conditions: [],
-    motion: { kind: "accelerating", rangeTiles: 3.6, delaySeconds: 0, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 0.05 },
+    // MV Flame Scythe: <Rotation>240</Rotation>, in milliseconds a radian: 239 degrees a second clockwise.
+    motion: { kind: "accelerating", rangeTiles: 3.6, delaySeconds: 0, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 0.05, spinDegreesPerSecond: 239 },
     appearance: "umi-scythe",
     rotationOffset: 45,
   },
@@ -363,4 +364,18 @@ test("the Umi projectile sheet keeps the Rage encounter's cost and timing data o
   const config = configOf("kitsune-umi");
   expect(config.projectiles["umi-marker-6"]).toBeDefined();
   expect(config.primaryArchetypeId).toBe("umi-controller");
+});
+
+// MV-14: the extract's sheets. Each shade of a picture is the grey of the template times the tint, so a tint is the
+// picture's middle shade divided by the grey's 214/255, per channel and at most 255.
+test("the stars keep one of the four colours of MV Firework Vortex (cells 270 to 273 of the 8x8 sheet)", () => {
+  for (const id of ["umi-star", "umi-star-125"])
+    expect(AUTHORED_APPEARANCES.appearances[id]!.tintChoices, id).toEqual(["#5EC3FF", "#FFFF87", "#66FF69", "#FF7513"]);
+  for (const id of ["umi-star", "umi-star-125"]) expect(AUTHORED_APPEARANCES.appearances[id]!.tintCycle, id).toBeUndefined();
+});
+
+test("the Firework Trail shots run through its ten pictures (cells 330 to 339 of the 16x16 sheet), 0.2 s each", () => {
+  const colors = ["#FF7837", "#FFB923", "#FFE018", "#B5E446", "#6EE663", "#63CFDC", "#5EC3FF", "#B6BFE8", "#ECBDC5", "#FF916B"];
+  for (const id of ["umi-curse", "umi-curse-180"])
+    expect(AUTHORED_APPEARANCES.appearances[id]!.tintCycle, id).toEqual({ secondsPerColor: 0.2, colors });
 });

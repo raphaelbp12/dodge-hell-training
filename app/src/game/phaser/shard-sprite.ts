@@ -21,12 +21,18 @@ export function shardSpriteRotation(
   return uprightOrientation(cameraRotation, heading) + offsetRadians;
 }
 
-/** The colour a shard's sprite is multiplied by at `ageSeconds`; white, which changes nothing, without a `tintCycle`. */
+/** The colour a shard's sprite is multiplied by at `ageSeconds`; white, which changes nothing, without a `tintCycle` or `tintChoices`. */
 export function shardSpriteTint(
-  appearance: Pick<ProjectileAppearanceSpec, "tintCycle">,
+  appearance: Pick<ProjectileAppearanceSpec, "tintCycle" | "tintChoices">,
   ageSeconds: number,
+  shardId = 0,
 ): number {
-  const { tintCycle } = appearance;
+  const { tintCycle, tintChoices } = appearance;
+  if (tintChoices !== undefined) {
+    // An integer hash of the id: the picks look random and never touch the simulation's random stream.
+    const pick = Math.imul(shardId + 1, 2654435761) >>> 16;
+    return Number.parseInt(tintChoices[pick % tintChoices.length]!.slice(1), 16);
+  }
   if (tintCycle === undefined) return 0xffffff;
   const { colors, secondsPerColor } = tintCycle;
   const color = colors[Math.floor(ageSeconds / secondsPerColor) % colors.length]!;

@@ -242,7 +242,7 @@ export function spinOrientationAtAge(
   motion: BulletSpec["motion"],
   ageSeconds: number,
 ): number | undefined {
-  if (motion.kind !== "linear" || motion.spinDegreesPerSecond === undefined) return undefined;
+  if ((motion.kind !== "linear" && motion.kind !== "accelerating") || motion.spinDegreesPerSecond === undefined) return undefined;
   return ((motion.spinDegreesPerSecond * Math.PI) / 180) * ageSeconds;
 }
 
@@ -456,6 +456,8 @@ function moveShard(
       shard.spawnOrientationRadians,
       shard.ageSeconds + elapsedSeconds,
     );
+    const spin = spinOrientationAtAge(projectile.motion, shard.ageSeconds + elapsedSeconds);
+    if (spin !== undefined) shard.orientationRadians = spin;
   } else if (projectile.motion.kind === "path") {
     const pose = pathPoseAtAge(
       projectile.motion.legs,

@@ -96,12 +96,12 @@ The rows have new numbers. Documents written before this version use the old one
 | 31 | Her poses | one still drawing | a side view while she walks; 2.45 x 2.75 tiles with ribbons in the Finale; a cauldron beside her in Remembrance (R) | **wrong** | stays |
 | 32 | Her shots leave her middle | the sprite is centred on the shots' origin | they leave her feet (R, UP) | **wrong** | 1 |
 | 33 | Spinning shots | wall, mine and stars 60 deg/s counter-clockwise | clockwise: wall 239 deg/s, mine and stars 159 (X `Rotation` 240 and 360, in milliseconds a radian) | **wrong** | 5 |
-| 34 | The scythe does not spin | 0 | 239 deg/s clockwise (X); about 240 (R, which confirms the reading of `Rotation`) | **wrong** | stays |
+| 34 | The scythe does not spin | 0 | 239 deg/s clockwise (X); about 240 (R, which confirms the reading of `Rotation`) | **wrong** | built in D (MV-14, the scythe `Rotation` 240) |
 | 35 | The two flames of Remembrance are invisible | not drawn | a green one 2 tiles out, an orange one 5 tiles out (W, R) | **wrong** | stays |
 | 36 | The lantern is invisible | a disc on the floor | a lantern, grey when off and yellow when lit (R) | **wrong** | stays |
 | 37 | The nova's harmless flames | 0.5 x 0.75 tiles | about 0.4 tiles wide (R) | **wrong** | 4 |
-| 38 | The stars' colours | each star changes tint every 0.5 s | each star keeps one of four colours (X) | **wrong** | stays |
-| 39 | The rainbow shots' colours | five tints, 0.5 s each | ten pictures, 0.2 s each (X) | **wrong**, small | stays |
+| 38 | The stars' colours | each star changes tint every 0.5 s | each star keeps one of four colours (X) | **wrong** | built in D (MV-14, `RandomTexture` of four, `tintChoices`) |
+| 39 | The rainbow shots' colours | five tints, 0.5 s each | ten pictures, 0.2 s each (X) | **wrong**, small | built in D (MV-14, the Firework Trail's ten frames, `tintCycle`) |
 | 40 | The explosion's warning | a circle | a triangle that points at the centre (R) | **wrong**, small | stays |
 | 41 | The fence is not announced | nothing | moving triangles on the floor for about 2 s (R) | **wrong**, small | stays |
 | 42 | The player is too small next to everything | 0.556 x 0.467 tiles | 8 cells of 0.1 tile: 0.8 tall, 0.7 to 0.83 wide with the weapon (R) | **wrong**, whole game | stays |

@@ -36,6 +36,8 @@ export type AuthoredAppearance = Readonly<{
   rotatesWithHeading?: boolean;
   /** Colours the drawn sprite is multiplied by in turn, from the shard's birth. Drawing only. */
   tintCycle?: Readonly<{ secondsPerColor: number; colors: readonly string[] }>;
+  /** One colour the sprite is multiplied by, chosen once per shard; drawing only. */
+  tintChoices?: readonly string[];
 }>;
 
 export type AuthoredAppearances = Readonly<{
@@ -77,6 +79,11 @@ function validateTintCycle(value: unknown, path: string): NonNullable<AuthoredAp
     secondsPerColor: positiveNumber(cycle.secondsPerColor, `${path}.secondsPerColor`),
     colors: frozenList(cycle.colors, `${path}.colors`, reason, reason, colour),
   });
+}
+
+function validateTintChoices(value: unknown, path: string): readonly string[] {
+  const reason = "must be a nonempty array of colours";
+  return frozenList(value, path, reason, reason, colour);
 }
 
 function validateAppearanceTemplate(
@@ -216,6 +223,7 @@ export function validateAppearances(value: unknown): AuthoredAppearances {
             ? {}
             : { rotatesWithHeading: appearance.rotatesWithHeading }),
           ...optionalField(appearance, "tintCycle", path, validateTintCycle),
+          ...optionalField(appearance, "tintChoices", path, validateTintChoices),
         };
         if (template.kind === "pixels") {
           for (const [rowIndex, row] of template.rows.entries()) {
