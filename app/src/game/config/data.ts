@@ -53,6 +53,9 @@ import kaguyaWallAData from "../data/enemies/kaguya-wall-a.json";
 import kaguyaWallBData from "../data/enemies/kaguya-wall-b.json";
 import kaguyaWallCData from "../data/enemies/kaguya-wall-c.json";
 import kaguyaWallDData from "../data/enemies/kaguya-wall-d.json";
+import kaguyaCentre2Data from "../data/enemies/kaguya-centre-2.json";
+import kaguyaDomeK2Data from "../data/enemies/kaguya-dome-k2.json";
+import kaguyaDomeK3Data from "../data/enemies/kaguya-dome-k3.json";
 import patienceKingData from "../data/enemies/patience-king.json";
 import patienceShadeData from "../data/enemies/patience-shade.json";
 import patienceTurretData from "../data/enemies/patience-turret.json";
@@ -249,6 +252,9 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "kaguya-wall-b": kaguyaWallBData,
   "kaguya-wall-c": kaguyaWallCData,
   "kaguya-wall-d": kaguyaWallDData,
+  "kaguya-dome-k3": kaguyaDomeK3Data,
+  "kaguya-dome-k2": kaguyaDomeK2Data,
+  "kaguya-centre-2": kaguyaCentre2Data,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(

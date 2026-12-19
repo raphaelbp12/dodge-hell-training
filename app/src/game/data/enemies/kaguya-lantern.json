@@ -15,6 +15,7 @@
   "contactArmorPiercing": false,
   "contactCooldownSeconds": 0,
   "blocksPlayer": false,
+  "despawnAfterSeconds": 61,
   "phases": [
     {
       "id": "phase-1-rhythm-of-an-empty-heart",
@@ -29,6 +30,25 @@
         "degreesPerSecond": 17.1429,
         "direction": "cw",
         "approachSpeedTilesPerSecond": 3
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 60,
+      "attacks": []
+    },
+    {
+      "id": "phase-1-rhythm-of-an-empty-heart-parked",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "move-to-point",
+        "target": {
+          "x": 0,
+          "y": -60
+        },
+        "speedTilesPerSecond": 100
       },
       "progression": null,
       "attacks": []

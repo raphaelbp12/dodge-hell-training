@@ -1410,6 +1410,39 @@
             ]
           }
         }
+      ],
+      "restSeconds": 5.4
+    },
+    {
+      "id": "phase-2-thunder-dome",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 1.15,
+        "degreesPerSecond": 35.8,
+        "direction": "ccw",
+        "approachSpeedTilesPerSecond": 8,
+        "initialPhaseDegrees": 0
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 46.4,
+      "strikeClockMultiplier": 2,
+      "attacks": [],
+      "spawns": [
+        {
+          "archetype": "kaguya-centre-2",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          }
+        }
       ]
     }
   ]

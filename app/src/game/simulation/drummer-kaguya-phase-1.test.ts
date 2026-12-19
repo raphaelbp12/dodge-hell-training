@@ -73,6 +73,11 @@ test("1.3 to 1.6: four walls, each with its warning at 0.18 s and five volleys o
   expectVolley(run(), "kaguya-h3-20", 5.84, wall({ x: 2.0841, y: 2.1578 }, -7.8422, 90, 12.0841, 180), { tiles: 0.1 });
   // Wall 3 at 8.46, sides (-1, 1), anchor 23 degrees again.
   expectVolley(run(), "kaguya-h3-20", 8.66, wall({ x: 2.7613, y: 1.172 }, 11.172, 270, -7.2387, 0), { tiles: 0.1 });
+  // The fifth volley of each wall is at 1.0 s of its own, 0.2 s after the fourth at 0.8 s and 0.22 s after
+  expectVolley(run(), "kaguya-h3-19", 3.02 + 0.82, wall({ x: 2.7613, y: 1.172 }, 11.172, 270, 12.7613, 180), { tiles: 0.1 });
+  expectVolley(run(), "kaguya-h3-19", 5.84 + 0.82, wall({ x: 2.0841, y: 2.1578 }, -7.8422, 90, 12.0841, 180), { tiles: 0.1 });
+  expectVolley(run(), "kaguya-h3-19", 8.66 + 0.82, wall({ x: 2.7613, y: 1.172 }, 11.172, 270, -7.2387, 0), { tiles: 0.1 });
+  expect(volleyAt(run(), "kaguya-h3-19", 3.02 + 1.2)).toHaveLength(0);
   // A wall every 2.82 s: 22 of them, the last at 59.22 s.
   const warnings = [...new Set(run().shots.filter((shot) => shot.projectile === "kaguya-h3-20").map((shot) => shot.time.toFixed(1)))];
   expect(warnings).toHaveLength(22);
@@ -104,6 +109,17 @@ test("1.10 and 1.11: the lines of strikes at 0 s (x of +8 and -8) and the crosse
     const volley = volleyAt(run(), "kaguya-strike-r", time);
     for (const want of cross(v, h)) expect(volley.filter((shot) => distance(shot.position, want) < 0.05), `${time}: ${JSON.stringify(want)}`).toHaveLength(1);
   }
+  // The sheet's 1,458 strikes: 4 lines of 13 at 0 s, 16 beats of 3 lines of 13 from 3.6 s, 17 crosses of 2 x 13 and 2 x 10.
+  expect(4 * 13 + 16 * 3 * 13 + 17 * (2 * 13 + 2 * 10)).toBe(1458);
+  // Ours fires every one whose time falls inside the 60 s clock (the line at 3.6 k starts at 3.6 k, the cross at 1 + 3.6 k, 0.2 s between strikes and 0.2 s to the marker).
+  const times: number[] = [];
+  const push = (start: number, count: number) => times.push(...Array.from({ length: count }, (_, k) => start + 0.2 * k + 0.2));
+  for (const _ of [0, 1, 2, 3]) push(0, 13);
+  for (let k = 1; k <= 16; k++) for (const _ of [0, 1, 2]) push(3.6 * k, 13);
+  for (let k = 0; k <= 16; k++) for (const count of [13, 13, 10, 10]) push(1 + 3.6 * k, count);
+  expect(times).toHaveLength(1458);
+  const inClock = times.filter((time) => time < 59.9).length;
+  expect(run().shots.filter((shot) => shot.projectile === "kaguya-strike-r" && shot.time < 59.9)).toHaveLength(inClock);
   // Strikes keep coming to the end of the phase (the last of the sheet's 1,458 fall after its 60 s clock).
   expect(run().shots.filter((shot) => shot.projectile === "kaguya-strike-r" && shot.time > 55).length).toBeGreaterThan(0);
   // The area hits within the end of 1.2 s and burns for one step; the flash stays 0.4 s.

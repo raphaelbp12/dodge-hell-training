@@ -121,7 +121,7 @@ Miko herself is our own drawing, on the boss card and in the fight. In the scree
 
 ## Drummer Kaguya: Encounter `drummer-kaguya`
 
-Ported in phases; only phase 1, Rhythm of an Empty Heart, is done so far. Follows `sheets/kaguya.md`.
+Ported in phases; phases 1 and 2 (Rhythm of an Empty Heart, Thunder Dome) are done so far. Follows `sheets/kaguya.md`.
 
 ### Differences From The Source
 
@@ -132,7 +132,14 @@ Ported in phases; only phase 1, Rhythm of an Empty Heart, is done so far. Follow
 - Strikes are drawn as a ring of the hit radius while they wait, and as a disc on the hit. The extract has no such marker.
 - The phase's 1,458 strikes are listed in full; the last ones fall after the 60 s clock and never fire.
 - Her sprite is our own drawing (9 x 16 cells, 7.27 cells a tile).
-- Not yet done: the dodge check and a screenshot of phase 1, and phases 2 to 7.
+- Phase 1's helpers (the centre and the walls) keep firing after a phase that ends early, and a drill that starts after phase 1 still opens with phase 1's helpers and lantern. The engine removes a helper with `despawnOnExit` at every sub-phase change of its owner, so she cannot use it. Our stop: the centre's phase and the lantern's phase end on the survive clock (60 s, as hers), then they are quiet, the lantern is parked at (0, -60), and an age limit removes both (60.3 s and 61 s). Walls still spawn until that age if the phase ended early.
+
+### Phase 2: Thunder Dome
+
+- She has no sub-phases: one `orbit` of radius 1.15 with `initialPhaseDegrees 0` puts her on the script's circle from the start. The sheet's JOIN (a walk to her place at 1.1 s) would give her sub-phases, and a sub-phase change removes the helper; the first 1.1 s differ by at most about 1 tile.
+- The opening of a dome is any angle (the width is exact), and K-2 or K-3 follow a fixed order (K-3, K-2, K-2, K-3, K-2, K-3, K-3), as the sheet proposes.
+- A mark is shown from 8.45 s, 1.38 s before its pairs, instead of 1.8 s.
+- Her bolts (2.1) leave from the list of her places, so a bolt starts up to 0.02 tiles from where she is drawn.
 
 ## Shots Against The Wiki
 
