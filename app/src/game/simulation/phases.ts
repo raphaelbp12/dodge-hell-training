@@ -375,6 +375,8 @@ function startRest(state: SimulationState, enemy: EnemyState, restSeconds: numbe
       leaving.add(minion.id);
   for (const minion of state.enemies)
     if (leaving.has(minion.id) && !isResting(minion)) {
+      // The script ticks a phase before it ends it: the volley due on this step still leaves, from the helpers too.
+      fireDueMarkedVolleys(state, minion);
       minion.attackClocks = [];
       minion.invulnerableUntilSeconds = Infinity;
       minion.restUntilTick = Infinity;
