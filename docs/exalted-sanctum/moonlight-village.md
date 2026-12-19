@@ -264,7 +264,7 @@ Damage phase, 46.4 s, nothing random. Genji runs to (3.459, 2.009) in 1.5 s and 
 
 ### Phase 7: Surging Rapids
 
-Damage phase, 46.4 s, no conditions. Genji's path is authored with the script's real points: 46 chords of the circle of radius 9 at -73 - 16.25 T degrees (the first of 1.5 s at 8 tiles/s, the others of 1 s), and his own shots (row 6, `rapids-<arm>-<j>`, nine attacks) leave the rig from that circle. The rig also fires three random circles from the centre on three lists of times (rows 1 to 3), two turning spirals of three arms (rows 4 and 5, 5 degrees a volley, never reset) and the two columns of bolts (row 7, `columns`).
+Damage phase, 46.4 s, no conditions. Genji's path is authored with the script's real points: 46 chords of the circle of radius 9 at -73 - 16.25 T degrees (the first of 1.5 s at 8 tiles/s, the others of 1 s), and his own shots (row 6, `rapids-<arc>-<j>`, nine attacks) leave the rig from his one place on that circle, three arcs of three shots turned 120 degrees from each other (the source's `Arcs(3)`). The rig also fires three random circles from the centre on three lists of times (rows 1 to 3), two turning spirals of three arms (rows 4 and 5, 5 degrees a volley, never reset) and the two columns of bolts (row 7, `columns`).
 
 | Difference | Source | Why |
 | ---------- | ------ | --- |

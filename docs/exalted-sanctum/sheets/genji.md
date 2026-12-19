@@ -353,7 +353,7 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 | 3 | H3 | H3:16 | 3 x 120 | list P16, after 31.4 | 0.8 | random | (0, 0) | end | `RANDOM(3, 0, 120, 12)`, P16, `periodSeconds: 31.4` |
 | 4 | H1 | H1:5 | 3 x 120 | 9 volleys 0.2 apart, then 1.4 | 0.2 | 287 + 5 per volley, never reset | (0, 0) | end | `RING(3, 0, 287, 0, 0)`, `perVolleyAdvanceDegrees: 5`, `MARKS([0.2, 0.4, .., 1.8], 3)` |
 | 5 | H1 | H1:30 | 3 x 120 | as row 4 | 0.2 | 289 + 5 per volley | (0, 0) | end | as row 4 with 289 |
-| 6 | G | G:2 | 3 x 20 in each of 3 arms 120 apart | 2.0 | 3.85 | outward + 139 | radius 9 at -73 - 16.25 T | end | nine attacks: `RING(1, 9, -73, -16.25, o)`, o = 139, 159, 179, each + 0, 120, 240, `MARKS([3.85], 2)` |
+| 6 | G | G:2 | 3 x 20 in each of 3 arcs 120 apart | 2.0 | 3.85 | outward + 139 | Genji, on the circle of radius 9 at -73 - 16.25 T | end | `MvFire.Of(' ', 2, 3, 20, 2000, 3850).Bearing(139).Arcs(3)` (Festival.cs.txt:1643): all nine shots leave Genji and only the heading turns 120 degrees for each arc. Nine attacks: `RING(1, 9, -73, -16.25, o)`, o = 139, 159, 179, 259, 279, 299, 19, 39, 59, `MARKS([3.85], 2)` |
 | 7 | HA | HA:0 | 1 from each of 2 places | 0.6, twice each | 8.08 and 8.28 | 90 | (x, -10) and (x - 7, -10), x random 0 to 7, the same for both volleys | end | as row 7 of phase 2 with `marks {bursts: [[8.08, 8.28]], periodSeconds: 0.6}` |
 
 **The times**, in seconds from the phase's start:

@@ -807,9 +807,9 @@
             "kind": "ring",
             "arms": 1,
             "emitterRadiusTiles": 9,
-            "initialPhaseDegrees": 47,
+            "initialPhaseDegrees": -73,
             "clockwiseDegreesPerSecond": -16.25,
-            "shotHeadingOffsetDegrees": 139
+            "shotHeadingOffsetDegrees": 259
           },
           "marks": {
             "bursts": [
@@ -828,9 +828,9 @@
             "kind": "ring",
             "arms": 1,
             "emitterRadiusTiles": 9,
-            "initialPhaseDegrees": 47,
+            "initialPhaseDegrees": -73,
             "clockwiseDegreesPerSecond": -16.25,
-            "shotHeadingOffsetDegrees": 159
+            "shotHeadingOffsetDegrees": 279
           },
           "marks": {
             "bursts": [
@@ -849,9 +849,9 @@
             "kind": "ring",
             "arms": 1,
             "emitterRadiusTiles": 9,
-            "initialPhaseDegrees": 47,
+            "initialPhaseDegrees": -73,
             "clockwiseDegreesPerSecond": -16.25,
-            "shotHeadingOffsetDegrees": 179
+            "shotHeadingOffsetDegrees": 299
           },
           "marks": {
             "bursts": [
@@ -870,9 +870,9 @@
             "kind": "ring",
             "arms": 1,
             "emitterRadiusTiles": 9,
-            "initialPhaseDegrees": 167,
+            "initialPhaseDegrees": -73,
             "clockwiseDegreesPerSecond": -16.25,
-            "shotHeadingOffsetDegrees": 139
+            "shotHeadingOffsetDegrees": 379
           },
           "marks": {
             "bursts": [
@@ -891,9 +891,9 @@
             "kind": "ring",
             "arms": 1,
             "emitterRadiusTiles": 9,
-            "initialPhaseDegrees": 167,
+            "initialPhaseDegrees": -73,
             "clockwiseDegreesPerSecond": -16.25,
-            "shotHeadingOffsetDegrees": 159
+            "shotHeadingOffsetDegrees": 399
           },
           "marks": {
             "bursts": [
@@ -912,9 +912,9 @@
             "kind": "ring",
             "arms": 1,
             "emitterRadiusTiles": 9,
-            "initialPhaseDegrees": 167,
+            "initialPhaseDegrees": -73,
             "clockwiseDegreesPerSecond": -16.25,
-            "shotHeadingOffsetDegrees": 179
+            "shotHeadingOffsetDegrees": 419
           },
           "marks": {
             "bursts": [

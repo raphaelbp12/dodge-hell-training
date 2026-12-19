@@ -55,7 +55,7 @@ test("rows 4 and 5: three arms turn 5 degrees a volley, never reset, nine volley
   }
 });
 
-test("row 6: 9 shots at 3.85, 5.85, 7.85 ... leave three arms 120 apart on the circle, each arm with three shots 20 apart", { timeout: SLOW }, () => {
+test("row 6: 9 shots at 3.85, 5.85, 7.85 ... all leave Genji on the circle, in three arcs 120 apart of three shots 20 apart", { timeout: SLOW }, () => {
   const volleys = volleysOf(idleRun(), "genji-g-2");
   const times = Array.from({ length: 22 }, (_, k) => 3.85 + 2 * k);
   expectTimes(volleys, times);
@@ -70,10 +70,10 @@ test("row 6: 9 shots at 3.85, 5.85, 7.85 ... leave three arms 120 apart on the c
   volleys.slice(0, 6).forEach((volley, k) => {
     expect(volley).toHaveLength(9);
     const t = 3.85 + 2 * k;
-    for (const arm of [0, 120, 240]) {
-      const angle = -73 - 16.25 * t + arm;
-      for (const extra of [139, 159, 179]) check(volley, polar(9, angle).x, polar(9, angle).y, wrap(angle + extra));
-    }
+    // The source (`MvFire...Bearing(139).Arcs(3)`, Festival.cs.txt:1643) fires all three arcs from Genji, who stands on the circle: only the heading turns 120 degrees for each arc.
+    const angle = -73 - 16.25 * t;
+    for (const arm of [0, 120, 240])
+      for (const extra of [139, 159, 179]) check(volley, polar(9, angle).x, polar(9, angle).y, wrap(angle + extra + arm));
   });
 });
 
