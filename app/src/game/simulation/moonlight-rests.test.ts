@@ -13,7 +13,7 @@ test.concurrent.each([
   const config = encounterConfigOf(encounter);
   const step = config.simulation.fixedStepSeconds;
   const state = createSimulation(config, 20261219);
-  const seen = new Set<number>();
+  const seen = new Set<string>();
   let previous = new Set<number>();
   let phaseSeen = -1;
   let restShots = 0;
@@ -26,10 +26,12 @@ test.concurrent.each([
     const boss = state.enemies.find((enemy) => enemy.archetypeId === bossId);
     if (!boss) break;
     const resting = boss.restUntilTick !== undefined;
-    const fresh = state.shards.filter((shard) => !seen.has(shard.id));
-    fresh.forEach((shard) => seen.add(shard.id));
+    // A staged shot that turns into its next stage keeps its id and counts as a shot of that stage.
+    const fresh = state.shards.filter((shard) => !seen.has(`${shard.id}:${shard.projectileId}`));
+    fresh.forEach((shard) => seen.add(`${shard.id}:${shard.projectileId}`));
     // The volley due on the step a phase ends still leaves (the sheet's "due at 60.0 s"); after that step nothing does.
-    if (resting && wasResting) restShots += fresh.length;
+    // Harmless warnings (damage 0) may still end in a rest; a shot that can hurt may not.
+    if (resting && wasResting) restShots += fresh.filter((shard) => shard.damageHp > 0).length;
     wasResting = resting;
     const helpers = state.enemies.filter((enemy) => enemy.archetypeId !== bossId);
     if (resting) previous = new Set(helpers.map((enemy) => enemy.id));
