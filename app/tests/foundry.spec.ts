@@ -8,6 +8,7 @@ import {
   inspect,
   installControlledClock,
   NORTH_SEED,
+  showCustomBosses,
   startFromHome,
   stepUntil,
   trackGames,
@@ -20,7 +21,10 @@ const lastHeat = phases[3];
 const furnaceSpawn = furnaces.spawns![0];
 const furnaceId = furnaceSpawn.archetype;
 
-test.beforeEach(async ({ page }) => installControlledClock(page));
+test.beforeEach(async ({ page }) => {
+  await installControlledClock(page);
+  await showCustomBosses(page);
+});
 
 /**
  * Test seam on the running scene, as `cutBossHealth` uses it: leaves each furnace one hit point, so the

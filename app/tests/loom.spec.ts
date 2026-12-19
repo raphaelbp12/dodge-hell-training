@@ -6,9 +6,13 @@ import {
   NORTH_SEED,
   inspect,
   finishCountdown,
+  showCustomBosses,
 } from "./helpers.ts";
 
-test.beforeEach(async ({ page }) => installControlledClock(page));
+test.beforeEach(async ({ page }) => {
+  await installControlledClock(page);
+  await showCustomBosses(page);
+});
 
 test("Loom starts with its core, its shuttles and its wall posts (plan V40 phase 124)", async ({
   page,

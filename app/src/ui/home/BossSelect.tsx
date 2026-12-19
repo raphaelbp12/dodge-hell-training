@@ -8,14 +8,16 @@ import styles from "./BossSelect.module.css";
 type Props = Readonly<{
   selectedId: string;
   records: readonly AttemptRecord[];
+  /** The "Custom bosses" feature flag: without it the Custom group is not shown. */
+  customBosses: boolean;
   onSelect: (encounterId: string) => void;
 }>;
 
 /** The boss radio group as dungeon portals, RotMG then Custom; the selected boss steps out of its portal. */
-export function BossSelect({ selectedId, records, onSelect }: Props) {
+export function BossSelect({ selectedId, records, customBosses, onSelect }: Props) {
   return (
     <fieldset className={styles.select} aria-label="Encounter">
-      {BOSS_GROUPS.map((group) => {
+      {BOSS_GROUPS.filter((group) => customBosses || group !== "Custom").map((group) => {
         const cards = BOSS_CARDS.filter((card) => card.group === group);
         return (
           <div key={group} className={styles.group} style={{ "--cards": cards.length } as CSSProperties}>

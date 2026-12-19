@@ -24,6 +24,7 @@ type Props = Readonly<{
   historySnapshot: HistorySnapshot;
   earnedMedals: readonly EarnedMedal[];
   rulesVersion: string;
+  customBosses: boolean;
   startButton: RefObject<HTMLButtonElement | null>;
   onSelectEncounter: (id: string) => void;
   onDrillChange: (drill: DrillSelection | null) => void;
@@ -86,6 +87,7 @@ export function HomeScreen(props: Props) {
         <BossSelect
           selectedId={props.encounterId}
           records={props.historySnapshot.records}
+          customBosses={props.customBosses}
           onSelect={props.onSelectEncounter}
         />
         <div className={styles.intel}>

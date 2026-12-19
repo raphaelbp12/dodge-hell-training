@@ -142,6 +142,16 @@ test("a rules version mismatch shows a banner naming both versions and still pla
   expect(adapter.active).toBe(1);
 });
 
+test("a custom boss's replay plays with the custom bosses hidden, and Training then shows the default boss", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await pickReplay(replayJson({ encounterId: "loom", rulesVersion: encounterConfigOf("loom").rulesVersion }));
+  expect(await screen.findByRole("heading", { name: "Loom", level: 1 })).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Stop" }));
+  await user.click(screen.getByRole("button", { name: "Training" }));
+  expect(screen.getByRole("radio", { name: "Killer Bee Queen" })).toBeChecked();
+});
+
 test("Stop returns to the Replays screen it was started from", async () => {
   const user = userEvent.setup();
   render(<App />);

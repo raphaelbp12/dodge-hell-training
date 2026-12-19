@@ -85,7 +85,10 @@ export function cardOf(encounterId: string): BossCard {
   return card;
 }
 
-const SHORT_NAMES: Readonly<Record<string, string>> = {
+/** Whether the "Custom bosses" feature flag hides this encounter from Training. */
+export const isCustomBoss = (encounterId: string): boolean => cardOf(encounterId).group === "Custom";
+
+const SHORT_NAMES:Readonly<Record<string, string>> = {
   "killer-bee-queen": "Queen",
   "kitsune-umi": "Umi",
   miasma: "Miasma",

@@ -9,6 +9,7 @@ import {
   installControlledClock,
   NORTH_SEED,
   seededUrl,
+  showCustomBosses,
   startFromHome,
   stepUntil,
   trackGames,
@@ -20,7 +21,10 @@ const phases = shunterData.phases;
 const marshalling = phases[0];
 const signals = phases[1];
 
-test.beforeEach(async ({ page }) => installControlledClock(page));
+test.beforeEach(async ({ page }) => {
+  await installControlledClock(page);
+  await showCustomBosses(page);
+});
 
 type Simulation = { player: { positionTiles: { x: number; y: number }; healthHp: number } };
 
