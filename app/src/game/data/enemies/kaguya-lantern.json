@@ -117,6 +117,52 @@
       },
       "progression": null,
       "attacks": []
+    },
+    {
+      "id": "phase-7-light-within-the-storm",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [],
+      "subPhases": [
+        {
+          "id": "join",
+          "durationSeconds": 1.767,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0.883874,
+              "y": 5.225779
+            },
+            "speedTilesPerSecond": 3
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "orbit",
+          "durationSeconds": 100,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "orbit",
+            "radiusTiles": 5.3,
+            "degreesPerSecond": 5.4,
+            "direction": "ccw",
+            "approachSpeedTilesPerSecond": 3
+          },
+          "attacks": [],
+          "spawns": null
+        }
+      ]
     }
   ]
 }

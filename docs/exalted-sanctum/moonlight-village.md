@@ -157,6 +157,40 @@ Ported in phases; phases 1 to 4 (Rhythm of an Empty Heart, Thunder Dome, Chorus 
 - Each warning of 4.9 and 4.11 is two straight parts (a harmless shot cannot bend): the first from radius 12, the second 0.35 s later from radius 7.04. The ring turns 28.65 degrees a second, so each part comes up to 0.017 s late and up to 0.1 tiles from the sheet's place.
 - The dodge check (a greedy search of nine moves, 0.6 s ahead, every 0.1 s) is hit once (70 HP, a `kaguya-h1-6` shot at 22.4 s) in the 46.4 s; phase 2 is never hit.
 
+### Sonic Projection (phase 5, variant "own")
+
+Tested against the sheet by `drummer-kaguya-phase-5.test.ts`; fires 5.1 to 5.8 are all tested. Dodge check (throwaway, nine moves looked ahead 0.5 s every 0.1 s, one seed): cleared at 46.4 s with 3 hits, 240 of 775 HP; a bot that ignores the hexes died at 20 s, so the hexes and the rings near her are the phase's danger.
+
+- Her three rings of 5.3 are a written order, 11 volleys of each kind (a fixed shuffle), not a draw (gap G4). The start angle is random in steps of 12, 10 and 10 degrees from her own heading.
+- Stunned 1 s of the strike does not exist in this game: the strike deals 80 and nothing else.
+- Strikes: 760 are on the sheet's lines; the 40 whose hit would come after 46.4 s are left out (720). A strike is a ring of radius 0.9 while it waits (0.8 s from 0.2 s after its time) and a disc on its hit; the disc stays 0.4 s, not 2.2 s (one still frame, G11). The hit is a circle of 0.9 around the player's point, the script's area.
+- Her first 0.5 s: she walks from where she stands to (2.31, -0.64) in 0.5 s at 4.8 tiles/s, which is exact only from the fight centre (the drill start); in a full fight she comes from the end of the phase before and is on the circle a little later.
+- The hex helper steps 0.003 tiles a second toward the centre so that its five attacks read one heading; it stands 0.05 tiles from the centre at 0, 20 or 40 degrees, as on the sheet.
+- The two other sets of lines of the sheet ("orbit", "marks") are not built; this is "own".
+
+### Unfaltering Drums (phase 6)
+
+Tested by `drummer-kaguya-phase-6.test.ts`; fires 6.1 to 6.16 are all tested. Dodge check (throwaway bot, one seed): cleared at 46.4 s with 1 hit, 40 of 775 HP.
+
+- Drum warning and shot are one shot, `kaguya-drum-shot`: a still warning at each corner of the drum for 1.72 s, then `kaguya-hb-2`. The corners stand instead of a ring 1.2 tiles around the drum, and the warning ends with the shot instead of 0.7 s before it.
+- The three circling drum helpers are not enemies: the rings leave from the places of one hidden helper's `ring` and `LIST`. The fans of 6.8 to 6.13 use a list of the helper's places computed for each volley time (14 and 13 places).
+- Her ring 6.14 starts at one of six angles 15 degrees apart from her own heading, which turns. Her first volley (0.37 s) falls inside her 0.5 s walk to the circle, up to 1.5 tiles from the script.
+- The drums' places (6 pairs) are drawn once for each burst, both volleys of a burst the same.
+- 6.1 may end with a 0-damage hit on the player if it stands on a warning when it ends (gap G2).
+- A drill that starts after phase 1 keeps phase 1's helper and lantern from the fight's start; `kaguya-b-test-support.ts` removes them. Real fights remove them at the phase's end.
+
+### Light within the Storm (phase 7, the finale)
+
+Tested by `drummer-kaguya-phase-7.test.ts`; fires 7.1 to 7.15 are tested (7.6 is left out). A test shows Sick, Drought and Silenced hold in the finale and not in Unfaltering Drums nor in the rest before it. Dodge check (throwaway bot, one seed): cleared at 40.6 s (in the zone) with 10 hits, 360 of 775 HP.
+
+- `playerConditions` are Sick, Drought and Silenced; Pet Stasis and In Combat do not exist here.
+- 7.1 and 7.2 are written the full way: one attack for each helper and volley (92), each a `one-of` of five tilts from -20 to 20 in steps of 10 (the script draws any tilt; up to 5 degrees, 1 tile at the centre).
+- Starts of 7.8 to 7.13 are three angles 10 degrees apart (up to 5 degrees). 7.12 fires 12 shots instead of 14 (two directions lose their second shot).
+- Bolts: 20 places (a grid of 16 within 0.4 of the centre and 4 at 4.7 tiles) instead of any; the order of cross and plus is written (crosses are bolts 3, 6 and 10 of each bag of ten). A bolt helper is spawned at 2.2 + 4 n s, so its first warning is at 3.0 s.
+- Her warning (7.7) stands at the script's places, not at where our Kaguya stands (up to 2.3 tiles in the first 2 s, 0.07 tiles of drift after).
+- Lantern: up to 0.35 tiles from the script in the first 1.8 s.
+- Helpers and the lantern are spawned with `despawnOnExit false`: a boss sub-phase change despawns every minion that has it set, and her triangle is made of sub-phases. The helper leaves by age (`despawnAfterSeconds`, the phase clock plus 0.3 s); it outlives a phase that the zone or the sword ends early. The lantern of phase 7 is spawned with `startPhaseIndex` 1; the merge sets its index.
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.

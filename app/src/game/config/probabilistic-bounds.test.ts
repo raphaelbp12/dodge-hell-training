@@ -113,23 +113,23 @@ describe("existing encounter bounds", () => {
     // Plan V60 phase 169: the four Foundry projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Plan V61 phase 177: the eleven Switchyard projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Dancer Miko: the eight Miko projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    // Drummer Kaguya, Thunder Dome: its helpers and the shots of the dome join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    loom: [305250, 17704500],
-    miasma: [793672, 46032976],
-    patience: [1837200, 106557600],
-    "killer-bee-queen": [153294, 8891052],
-    celestial: [544440, 31577520],
-    orrery: [658762, 38208196],
-    "kitsune-umi": [30216, 1752528],
-    leucoryx: [6874190, 398703020],
+    // Drummer Kaguya, phases 1 to 7: its helpers and the shots of the dome join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
+    loom: [429550, 24913900],
+    miasma: [1116852, 64777416],
+    patience: [2583000, 149814000],
+    "killer-bee-queen": [227874, 13216692],
+    celestial: [768180, 44554440],
+    orrery: [932222, 54068876],
+    "kitsune-umi": [42646, 2473468],
+    leucoryx: [9664725, 560554050],
     // Plan V60 phase 169: Foundry's own figures. Its wheels fire every 0.25 s and its longest shot lives 2.75 s.
-    foundry: [45816, 2657328],
+    foundry: [64461, 3738738],
     // Plan V61 phase 177: Switchyard's own figures. Its fastest source is a rail every 0.1 s, and its longest shot lives 22 tiles at 6 tiles/s.
-    switchyard: [45734, 2652572],
+    switchyard: [64379, 3733982],
     // Dancer Miko's own figures. Its two petal fans fire five shots every 0.6 s.
-    "dancer-miko": [15310, 887980],
+    "dancer-miko": [21525, 1248450],
     // Drummer Kaguya's own figures: the strike lists of Rhythm of an Empty Heart and its walls.
-    "drummer-kaguya": [69350, 4022300],
+    "drummer-kaguya": [100425, 5824650],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);
