@@ -98,7 +98,7 @@ test("B4, B5: every 2.4 s a warning flies from one of the four corners toward th
     expect(shot.bearing, `warning at ${shot.time}`).toBeCloseTo(sheet[`${Math.sign(shot.position.x)},${Math.sign(shot.position.y)}`]!, 1);
 });
 
-test("B4: the corner is never the same twice in a row, over 20 beats (neverRepeats, gap E16)", { timeout: SLOW }, () => {
+test("B4: the corner is never the same twice in a row, over 20 beats (neverRepeats, gap E21)", { timeout: SLOW }, () => {
   const long = record({ phase: ID, seconds: 49 });
   const warnings = long.shots.filter((shot) => shot.projectile === "miko-corner-warning");
   expect(warnings).toHaveLength(21);

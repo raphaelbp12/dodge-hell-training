@@ -40,9 +40,9 @@ Umi's 25 shots are client values that the wiki-based Kitsune Umi encounter could
 
 ## The Arena
 
-The fight centre is (122.5, 113.5) on the map. During the fight the floor outside x 115 to 130, y 104 to 122 becomes Ethereal Fog: 25 damage with Sick and Silenced. The free floor is therefore **15 x 18 tiles**, from 9.5 tiles north of the fight centre to 8.5 south, without its two northern corner tiles.
+The fight centre is (122.5, 113.5) on the map. During the fight the floor outside x 115 to 130, y 104 to 122 becomes Ethereal Fog: 25 damage with Sick and Silenced. The free floor is built as **15 x 19 tiles**, 9.5 tiles to the north and to the south of the fight centre, without its four corner tiles (dancers-footage.md, engine-gaps.md).
 
-`moonlight-courtyard` is that rectangle with two differences: it is centred on the fight centre, so its walls are half a tile further south, and its edge is a wall, not fog.
+`moonlight-courtyard` is that rectangle, centred on the fight centre, and its edge is a wall, not fog.
 
 ## Phases And What They Need
 
@@ -168,11 +168,10 @@ The marker that circles at radius 5 never shoots and is not built: it has no sho
 
 ### Finale
 
-The extract's script repeats Beauty is Solitary for 60 s with the title "Finale" and, in that phase, the conditions of all three dancers: Sick, Drought, Pet Stasis and Silenced (`phase-8-finale`). The phase is a copy of phase 1 made by script (`dancer-miko-finale.test.ts` proves that its fifteen attacks equal phase 1's and that its first 20 s fire the same shots step for step), so every difference listed for Beauty Is Solitary above holds here too.
+The extract's script repeats Beauty is Solitary for 60 s with the title "Finale" and, in that phase, the conditions of all three dancers: Sick, Drought, Pet Stasis and Silenced (`phase-8-finale`). The phase is a copy of phase 1 made by script (`dancer-miko-finale.test.ts` proves that its fifteen attacks equal phase 1's and that its first 20 s fire the same shots step for step), so every difference listed for Beauty Is Solitary above holds here too. Like the script, the copy walks her to the centre at 8 tiles/s and creates the lantern at the centre, so this is no difference of ours.
 
 | Ours | Source | Why |
 | ---- | ------ | --- |
-| She walks to the centre at 8 tiles/s at the start, and the lantern starts at the arena centre | She is where the previous phase left her, the lantern at her side | The attacks that leave from her place (the two petal spirals) must leave from the centre, as in phase 1 |
 | The wiki describes a fight of its own ("Petals carried by the Wind") | The extract repeats her first lantern phase | Owner decision 2026-12-19: the extract is followed |
 
 ## Shots Against The Wiki

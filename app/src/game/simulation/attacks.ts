@@ -243,7 +243,7 @@ function weightedSet(randomSets: RandomSets, unit: number, skip = -1): number {
 const weightedIndices = (randomSets: RandomSets, unit: number): readonly number[] => randomSets[weightedSet(randomSets, unit)].indices;
 
 /**
- * Gap E16: the set beat `beat` of a `neverRepeats` group draws, from the group's seed alone: beat 0 among all sets,
+ * Gap E21: the set beat `beat` of a `neverRepeats` group draws, from the group's seed alone: beat 0 among all sets,
  * every later beat among all but the one before. Replayed from beat 0 on each call, so the answer never depends on
  * which attack asks first. shortcut: O(beat) per volley, fine for a fight's few dozen beats; memoise if one runs thousands.
  */

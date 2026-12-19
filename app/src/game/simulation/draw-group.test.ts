@@ -163,7 +163,7 @@ test("the runtime validator checks the draw groups of a phase and of each sub-ph
   expect(() => configWith(PAIR, [{ ...subPhase, attacks: PAIR }])).toThrow('drawGroup "corner" is already used by the phase');
 });
 
-// Gap E16: `neverRepeats` keeps a beat from drawing the set the beat before drew.
+// Gap E21: `neverRepeats` keeps a beat from drawing the set the beat before drew.
 function neverAttack(id: string, marks: AttackMarks, randomSets: Sets = ANY_CORNER): MarkedAttackSpec {
   const base = attack(id, marks, randomSets);
   return { ...base, volleyOrigins: { ...base.volleyOrigins!, neverRepeats: true } };
