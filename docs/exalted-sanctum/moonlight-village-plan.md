@@ -102,7 +102,7 @@ Everything keeps the ratio the original has between the player, the bosses and t
 
 ## The Phases
 
-A lantern phase lasts 60 s and a damage phase 43.5 s on the clock, or half of that when the player does what the phase asks. The kinds alternate while both remain, and the finale comes last.
+A lantern phase lasts 60 s and a damage phase 46.4 s on the clock (43.5 s until A2 corrected it), or half of that when the player does what the phase asks. The kinds alternate while both remain, and the finale comes last.
 
 | # | Miko | Kaguya | Genji |
 | - | ---- | ------ | ----- |
@@ -114,7 +114,7 @@ A lantern phase lasts 60 s and a damage phase 43.5 s on the clock, or half of th
 | 6 | Floral Burst (damage) | Unfaltering Drums (damage) | Converging Tides (damage) |
 | 7 | Youthful Spring (damage) | Light within the Storm (finale, lantern) | Surging Rapids (damage) |
 | 8 | - | - | Tears in the Rain (finale, lantern) |
-| Clock | 354 s | 354 s | 414 s |
+| Clock | 365.6 s | 365.6 s | 425.6 s |
 
 That is 21 phases to port: 6, 7 and 8. The finales are counted as 60 s. If A2 finds another length, the sheet's value is used and the clock totals follow.
 
@@ -235,5 +235,8 @@ The orchestrator fills this in during the run.
 | ------------- | ----- | ------ | ------------------------- |
 | A1, first version | rejected by the owner | 59f4e18 | It compared Umi with our own notes, not with the sources. The owner reports many differences from the real fight: sprite and hitbox sizes, shot angles, cadence, and more cage rings in Rage than the real fight has |
 | A1, second version | running | - | Two Opus studies: the wiki and both fan games read first-hand, and recordings of the real fight (`umi-footage.md`). Nothing is read as known (MV-13) |
-| A2 sheets, first drafts | to be checked | 6b5f9b1 | Written on Sonnet and stopped before the end. An Opus agent for each dancer derives every number again from the script and finishes the sheet |
+| A1, sources | done | 2e53d22 | 46 differences, all 41 shots and 60 attacks labelled. Where MV-14's order disagrees with the review's, MV-14 wins |
+| A2 Miko, Kaguya, Genji | done | afe5f42, a7be418, 84f938d | Opus derived every number again: 83, 82 and 69 fires. Damage phases are 46.4 s, so the clock totals above changed |
+| Engine gaps | done | - | [engine-gaps.md](engine-gaps.md): three engine changes (E1 shared random place, E2 player in front, E3 body offset), seventeen data-only ways. The hit body stays 0.45, as "Sprite Sizes" fixes; 0.50 is the owner's question. The rests between phases are left out |
+| Arena height | decided | - | `moonlight-courtyard` becomes 19 tiles tall, as the extract's floor. It changes Miko's fingerprint, so it is made right after B, before the lanes start, together with C1's bump to `dancer-miko-paladin-v2`. C1 also corrects what its sheet found in Beauty is Solitary |
 | Dancers' footage study | running | - | Added after the owner's remark: recordings check the sizes, angles and cadences of Miko, Kaguya and Genji (`dancers-footage.md`). The sheets keep the extract's values; a measured disagreement is listed for the owner |

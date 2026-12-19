@@ -1,0 +1,49 @@
+# Engine Gaps Of The Three Dancers
+
+Written 2026-12-19 by the orchestrator from the sheets of [Miko](sheets/miko.md), [Kaguya](sheets/kaguya.md) and [Genji](sheets/genji.md). Each gap stands here once; "In the sheets" gives its number there, and the sheet holds the exact fields of the data-only way.
+
+MV-10 of [the plan](moonlight-village-plan.md#decisions) decides: an engine change is made only for a row of "Suspected Gaps" or for MV-11, and only when the data-only way loses something a player would notice. Every other gap takes the data-only way, and what it loses is recorded as a difference in `moonlight-village.md`.
+
+## Built By B
+
+| # | Gap | In the sheets | Phases | Data-only way, and what it loses | Engine change | Decision |
+| - | --- | ------------- | ------ | -------------------------------- | ------------- | -------- |
+| E1 | Several attacks must use the same random place, such as a corner's warning and the shots that follow it | Miko G1, Kaguya G1, Genji G3 | Miko: Life's Everlasting Bloom, Youthful Spring. Others where their places are a random set | A fixed order of places. After a few attempts the order can be learned, so the warning no longer matters | An optional `drawGroup` name on `volleyOrigins.randomSets`: attacks of one enemy with the same name reuse the set drawn by the group's first volley of the beat | **Engine.** Listed ("Helpers that appear ... at a random corner") |
+| E2 | A shot fired only while the player is in front of the shooter | Genji G5 | Crashing Waves, row 9 | Fire always: about 1.6 times as many of these shots, and standing to the side is no longer rewarded | An optional `playerWithinDegrees` on an attack, read at each shot; the burst ends when it is false | **Engine.** Listed ("An attack that fires only when the player is in front of it") |
+| E3 | A struck boss's hit area is centred on her feet, where her shots leave, and misses her head | MV-11 | every damage phase | None without moving the origin of her shots | An optional vertical offset of an enemy's body | **Engine.** MV-11 |
+
+## Built With Data
+
+| # | Gap | In the sheets | Phases | Data-only way | What a player loses | Smallest engine change | Listed |
+| - | --- | ------------- | ------ | ------------- | ------------------- | ---------------------- | ------ |
+| E4 | Long fixed lists of angles | Genji G1 | Unyielding Water on Stone | 68 rings with a mark each | nothing | a list of phases on `ring` | yes |
+| E5 | Random waits between volleys | Miko G5 | Vestiges of Bygone Seasons | `cooldownChoicesSeconds` with nine values | nothing noticeable | none | yes |
+| E6 | Lightning along lines | Kaguya G8 | Rhythm of an Empty Heart, Sonic Projection | one attack with a long ordered list of places | nothing | a line of strikes as a pattern | yes |
+| E7 | Rods at random angles and times | Kaguya G3 | Lightning Rod | not needed: MV-5 gives the phase the variant "orbit" | nothing in that variant | a random pause between volleys | yes |
+| E8 | Bolts at random places | Kaguya G9 | Light within the Storm | bolt helpers | the order of kinds and places among the 20 bolts | none worth it | yes |
+| E9 | Walls with a random anchor and sides | Kaguya G7 | Rhythm of an Empty Heart | wall helpers with a written walk and order of sides | chance between attempts | a wall pattern with a random anchor | no; the plan lists only Genji's walls, which data expresses exactly |
+| E10 | A `ring` inside a `one-of` ignores its own start angle | Kaguya G5, Genji G2, Miko's rules | every random full circle | `spread`s, or a helper with a random heading | angles between the steps, 2.5 to 15 degrees apart | read the drawn entry's phase | no |
+| E11 | An angle or a wave side drawn once and shared, or mirrored on each second shot | Miko G2, G3; Genji G3, G4; Kaguya G1, G4, G10 | Vestiges of Bygone Seasons, Torrent of Memories, Downpour on the Barren Fields, Converging Tides, Tears in the Rain, Chorus of Thundering Drums, Sonic Projection, Unfaltering Drums, Light within the Storm | a fixed angle or order, a short-lived helper with a random heading, or mirrored `path` shots; each sheet names one | the same lanes in each attempt where the order is fixed | a named draw for angles | no |
+| E12 | A harmless moving shot counts as a hit of 0 | Miko G6, Kaguya G2, Genji's rules | every moving warning | `staged`, whose last stage has an outline that touches nobody | the corner warning flies at an even speed | `harmless` on a bullet | no |
+| E13 | A fan from a helper away from the centre | Kaguya G6 | Lightning Rod, Unfaltering Drums, Light within the Storm | one attack for each heading | nothing | `armPattern` that starts at the arm's point | no |
+| E14 | Boss paths that are not a plain circle, a wander with an inner radius, an orbit that stops at a wall | Genji G6, Miko G4, Kaguya G15 | Bursting Fountain, Crashing Waves, Downpour on the Barren Fields, Converging Tides, Surging Rapids, Tears in the Rain, Falling Petals, Rhythm of an Empty Heart | chains of `move-to-point`; `wander` with radius 3.6; a body of at most 1.0 | at most 0.35 tiles; some short legs near the centre | `waypoint-loop` with arena places, `minimumRadiusTiles` | no |
+| E15 | A boss who leaves the arena | Genji G7 | Crashing Waves, Surging Rapids, Downpour on the Barren Fields | the boss stops at the wall, and his shots leave from the right place through a hidden helper | he stands up to 2.2 tiles nearer | an enemy that ignores the wall | no |
+| E16 | Spin on shots that curve or change speed, frames, transparency, a random picture | Miko G7, Genji G8, Kaguya G11, G14 | most phases | no spin there, one still frame, one picture | looks only | spin on every motion; frames in an appearance | no |
+| E17 | The lantern's clock: 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5 | Miko G8, Genji G9, Kaguya G13 | every lantern phase | one zone of 1.75 tiles at 2 times | the outer band; the best case is about 5.5 s shorter | a fraction and a second radius | no |
+| E18 | The hit area is a square of 0.5 tiles that does not turn | Miko G9, Genji G12, Kaguya G12 | every shot | the 0.45-tile body of "Sprite Sizes": 0.503 tiles from the side against the source's 0.5 | 0.04 tiles from above and up to 0.19 on a diagonal; 85% of the area. A body of 0.50 gives 94% of the area, but reaches 0.528 from the side | a point against a square | no; the size is the owner's question |
+| E19 | A rest of 5.2 to 5.4 s between phases | Miko G10, Genji G11 | every change of phase | left out. An empty phase between two phases would do it, but it appears as a phase in the player's list and changes the clock totals of the plan | shots of one phase are still in the air when the next begins | `restSeconds` on a phase | no |
+| E20 | In Combat | Genji G10 | lantern phases | left out | an icon | none | no |
+
+## Facts The Sheets Corrected
+
+All three sheets found these independently. They replace what the plan, the porting guide and the source record said.
+
+| Fact | Before | Now |
+| ---- | ------ | --- |
+| A damage phase alone | 43.5 s | **46.4 s** |
+| Clock totals | 354, 354 and 414 s | Miko 365.6 s, Kaguya 365.6 s, Genji 425.6 s |
+| The free floor | 15 x 18 tiles, off centre | 15 x 19 tiles, 9.5 to the north and to the south of the fight centre |
+| `.Random()` on a full circle | a `ring` inside a `one-of` | fires every time at angle 0 (E10): use `spread`s |
+| `Loop(speed, points)` for a boss | `waypoint-loop` | `move-to-point` sub-phases (E14) |
+
+The sheets' own lists of wrong rules hold the smaller ones. B corrects the porting guide from them.
