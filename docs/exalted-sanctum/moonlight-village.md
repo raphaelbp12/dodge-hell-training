@@ -157,6 +157,17 @@ Damage phase, 46.4 s (the strike doubles the clock). Genji wanders along x = 2.8
 | The columns' x is one of 15 values, the same for both volleys of a burst | the same | one draw for each burst |
 | The wander is a chain of straight chords | a smooth curve | `move-to-point` only; the error stays under 0.4 tiles |
 
+### Phase 3: Torrent Of Memories
+
+Lantern phase, 60 s, Silenced. Genji stands at the centre; his three fans (rows 7 to 9) turn by a fixed 45.8 degrees a volley (MV-5, G3). The rig fires the walls of four from eight places (rows 2 and 3), four turning helpers on radius 12 (rows 4 to 6), random opposite pairs (rows 10 to 12) and twelve stars with their warnings (rows 13 and 14). The lantern is chased from the centre for 4.6 s in six legs and then runs the loop at 2.6 tiles/s in 14 legs.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| Genji's fan always starts at angle 0 and turns by 45.8 degrees a volley | a random angle for each fan | three separate draws would break the fan apart (G3) |
+| The random pairs start from 1 of 12 angles, 15 degrees apart | any angle | a `one-of` of fixed bearings; up to 7.5 degrees off |
+| The lantern is up to 0.32 tiles off until 3.4 s | exact | its legs are straight |
+| The rig of phase 1 is removed when a drill enters a later phase, and so is the lantern of phase 1, which belongs to Genji | one rig that persists | a drill of a later phase would otherwise carry the first phase's shots; phases 2 on need no such removal, as only phase 1 is entered by the fight itself |
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.

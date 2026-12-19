@@ -34,6 +34,321 @@
       "progression": null,
       "subPhases": null,
       "attacks": []
+    },
+    {
+      "id": "lantern-2",
+      "enterAtHpFraction": 0.75,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": [
+        {
+          "id": "chase-1",
+          "durationSeconds": 0.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0.976,
+              "y": 2.814
+            },
+            "speedTilesPerSecond": 2.9786
+          },
+          "attacks": []
+        },
+        {
+          "id": "chase-2",
+          "durationSeconds": 0.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0.121,
+              "y": 5.591
+            },
+            "speedTilesPerSecond": 2.9057
+          },
+          "attacks": []
+        },
+        {
+          "id": "chase-3",
+          "durationSeconds": 0.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.564,
+              "y": 6.802
+            },
+            "speedTilesPerSecond": 2.9456
+          },
+          "attacks": []
+        },
+        {
+          "id": "chase-4",
+          "durationSeconds": 0.4995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -3.826,
+              "y": 6.275
+            },
+            "speedTilesPerSecond": 2.7353
+          },
+          "attacks": []
+        },
+        {
+          "id": "chase-5",
+          "durationSeconds": 0.4995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -3.999,
+              "y": 4.795
+            },
+            "speedTilesPerSecond": 2.9803
+          },
+          "attacks": []
+        },
+        {
+          "id": "chase-6",
+          "durationSeconds": 0.5995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4,
+              "y": 3.04
+            },
+            "speedTilesPerSecond": 2.9251
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-1",
+          "durationSeconds": 3.86617,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4,
+              "y": -7
+            },
+            "speedTilesPerSecond": 2.5967
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-2",
+          "durationSeconds": 3.08283,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4,
+              "y": -7
+            },
+            "speedTilesPerSecond": 2.5947
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-3",
+          "durationSeconds": 5.38283,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4,
+              "y": 7
+            },
+            "speedTilesPerSecond": 2.6007
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-4",
+          "durationSeconds": 3.08283,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4,
+              "y": 7
+            },
+            "speedTilesPerSecond": 2.5947
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-5",
+          "durationSeconds": 5.38283,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4,
+              "y": -7
+            },
+            "speedTilesPerSecond": 2.6007
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-6",
+          "durationSeconds": 3.08283,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4,
+              "y": -7
+            },
+            "speedTilesPerSecond": 2.5947
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-7",
+          "durationSeconds": 5.38283,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4,
+              "y": 7
+            },
+            "speedTilesPerSecond": 2.6007
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-8",
+          "durationSeconds": 3.08283,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4,
+              "y": 7
+            },
+            "speedTilesPerSecond": 2.5947
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-9",
+          "durationSeconds": 5.38283,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4,
+              "y": -7
+            },
+            "speedTilesPerSecond": 2.6007
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-10",
+          "durationSeconds": 3.08283,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4,
+              "y": -7
+            },
+            "speedTilesPerSecond": 2.5947
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-11",
+          "durationSeconds": 5.38283,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4,
+              "y": 7
+            },
+            "speedTilesPerSecond": 2.6007
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-12",
+          "durationSeconds": 3.08283,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4,
+              "y": 7
+            },
+            "speedTilesPerSecond": 2.5947
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-13",
+          "durationSeconds": 5.38283,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4,
+              "y": -7
+            },
+            "speedTilesPerSecond": 2.6007
+          },
+          "attacks": []
+        },
+        {
+          "id": "loop-14",
+          "durationSeconds": 3.08283,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4,
+              "y": -7
+            },
+            "speedTilesPerSecond": 2.5947
+          },
+          "attacks": []
+        }
+      ],
+      "attacks": []
     }
   ]
 }

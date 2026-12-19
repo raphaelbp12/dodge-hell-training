@@ -31,26 +31,7 @@
       },
       "progression": null,
       "subPhases": null,
-      "spawns": [
-        {
-          "archetype": "genji-lantern",
-          "count": 1,
-          "despawnOnExit": true,
-          "startPhaseIndex": 0,
-          "placement": {
-            "kind": "offsets-from-owner",
-            "instances": [
-              {
-                "offsetTiles": {
-                  "x": 0,
-                  "y": 0
-                },
-                "headingDegrees": 0
-              }
-            ]
-          }
-        }
-      ],
+      "spawns": null,
       "attacks": [
         {
           "id": "warning",

@@ -43,7 +43,25 @@
         {
           "archetype": "genji-rig-1",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                },
+                "headingDegrees": 0
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "genji-lantern",
+          "count": 1,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "offsets-from-owner",
@@ -1769,6 +1787,7 @@
       "exitAfterSeconds": null,
       "exitAfterClockSeconds": 46.4,
       "strikeClockMultiplier": 2,
+      "restSeconds": 5.2,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
@@ -2676,6 +2695,116 @@
         }
       ],
       "attacks": []
+    },
+    {
+      "id": "phase-3-torrent-of-memories",
+      "comment": "Phase 3, Torrent of Memories (lantern, 60 s; sheets/genji.md). Genji stands at the centre and fires three fans that turn 45.8 degrees a volley (MV-5). The rig fires the walls of four, four turning helpers, random pairs and twelve stars; the lantern is chased from the centre for 4.6 s and then runs the loop at 2.6 tiles/s.",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 60,
+      "playerConditions": [
+        "silenced"
+      ],
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "move-to-point",
+        "target": {
+          "x": 0,
+          "y": 0
+        },
+        "speedTilesPerSecond": 8
+      },
+      "progression": null,
+      "subPhases": null,
+      "spawns": [
+        {
+          "archetype": "genji-rig-3",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.0001
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "id": "fan-3",
+          "projectile": "genji-g-3",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 3,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 15,
+            "clockwiseDegreesPerSecond": 0,
+            "perVolleyAdvanceDegrees": 45.8,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 2,
+              "arcDegrees": 30
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.2
+              ]
+            ],
+            "periodSeconds": 1.8
+          }
+        },
+        {
+          "id": "fan-5",
+          "projectile": "genji-g-5",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 3,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 15,
+            "clockwiseDegreesPerSecond": 0,
+            "perVolleyAdvanceDegrees": 45.8,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 2,
+              "arcDegrees": 30
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.2
+              ]
+            ],
+            "periodSeconds": 1.8
+          }
+        },
+        {
+          "id": "fan-4",
+          "projectile": "genji-g-4",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 3,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 15,
+            "clockwiseDegreesPerSecond": 0,
+            "perVolleyAdvanceDegrees": 45.8
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.2
+              ]
+            ],
+            "periodSeconds": 1.8
+          }
+        }
+      ]
     }
   ]
 }
