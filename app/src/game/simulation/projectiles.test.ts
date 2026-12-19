@@ -429,14 +429,32 @@ function pointHits(
   return shardOverlapsPlayer(pointContext(shot, playerScale), from, to, ORIGIN, playerTo, createShard(shot, 1, from, heading));
 }
 
-test.each([0, 0.4, Math.PI / 4, 2.5])("a point shot hits within its square on each axis, edge included, at heading %f and for any player outline", (heading) => {
+test.each([0, 0.4, Math.PI / 4, 2.5])("a point shot hits within its square on each axis, the edge excluded, at heading %f and for any player outline", (heading) => {
   for (const playerScale of [1, 2]) {
     const hit = (x: number, y: number) => pointHits(at(x, y), at(x, y), { heading, playerScale });
-    for (const [x, y] of [[0.499, 0], [-0.499, 0], [0, 0.499], [0, -0.499], [0.5, 0], [0.49, 0.49], [-0.49, 0.49]])
+    for (const [x, y] of [[0.499, 0], [-0.499, 0], [0, 0.499], [0, -0.499], [0.49, 0.49], [-0.49, 0.49]])
       expect(hit(x, y)).toBe(true);
-    for (const [x, y] of [[0.501, 0], [-0.501, 0], [0, 0.501], [0, -0.501], [0.51, 0.49], [0.49, 0.51]])
+    for (const [x, y] of [[0.5, 0], [-0.5, 0], [0, 0.5], [0.5, 0.5], [0.501, 0], [-0.501, 0], [0, 0.501], [0, -0.501], [0.51, 0.49], [0.49, 0.51]])
       expect(hit(x, y)).toBe(false);
   }
+});
+
+test("a point shot that only touches the edge or a corner misses; one that goes inside hits, also from the edge in the next step", () => {
+  expect(pointHits(at(0.5, 0))).toBe(false); // standing on the edge
+  expect(pointHits(at(0.5, -3), at(0.5, 3))).toBe(false); // along the edge
+  expect(pointHits(at(0.5, 0), at(0.5, 0.2))).toBe(false);
+  expect(pointHits(at(-1, 0), at(0.5, 0))).toBe(true); // ends on the edge it went through the inside to reach
+  expect(pointHits(at(-1, 0.5), at(0.5, 0.5))).toBe(false); // along the top edge
+  expect(pointHits(at(1, 1), at(0.5, 0.5))).toBe(false); // ends on a corner
+  expect(pointHits(at(0.5, 0.5), at(-1, -1))).toBe(true); // leaves a corner inwards
+  expect(pointHits(at(1, 0), at(0.5, 0))).toBe(false); // ends on the edge from outside
+  expect(pointHits(at(0.5, 0), at(0, 0))).toBe(true); // next step goes inwards
+  expect(pointHits(at(1, 0), at(0, 1))).toBe(false); // the diagonal meets only the corner
+  expect(pointHits(at(1, 0), at(0, 0.9))).toBe(true);
+  const circle: BulletSpec = { ...POINT_SHOT, hitSquareHalfTiles: undefined, hitCircleRadiusTiles: 0.8 };
+  expect(pointHits(at(0.8, 0), at(0.8, 0), { shot: circle })).toBe(false);
+  expect(pointHits(at(0.8, -3), at(0.8, 3), { shot: circle })).toBe(false); // grazes the circle
+  expect(pointHits(at(0.8, 0), at(0, 0), { shot: circle })).toBe(true);
 });
 
 test("a point shot is swept over the step, with the player moving too", () => {
