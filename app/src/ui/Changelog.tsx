@@ -13,7 +13,8 @@ const ENTRIES: readonly ChangelogEntry[] = [
     label: "19 Dec 2026",
     items: [
       "The Custom bosses on the Training page are now hidden until you turn them on: tick Custom bosses under Feature Flags on the Help page.",
-      "A new Training boss, Dancer Miko, with her first phase, Beauty is Solitary. Stay close to her lantern to make the clock run twice as fast. More phases will follow.",
+      "A new Training boss, Dancer Miko, now the whole fight: 8 phases and 425.6 seconds of clock, with a short rest between phases. Near her lantern the clock runs 5/3 times as fast within 1.75 tiles and 10/9 times as fast within 3.5. In her damage phases the clock runs twice as fast while your sword touches her. Her best runs start again from zero.",
+      "Kitsune Umi now follows the real fight: a smaller room, three cage rings instead of seven, smaller shots that hit only close to you, walls of flames in the Finale, and Rage as the third phase. Her best runs start again from zero.",
       "Every boss has new art, drawn for this game, on its card and in its fight. Before a new phase, the boss glows in the warning colour.",
       "In Dancer Miko a shot now hits within half a tile of you on each axis, shown by a square around your character.",
     ],
