@@ -145,7 +145,7 @@ Data-only way *: **one attack on C for all 1,458 strikes**: `RING(1, 0, 0, 0, 0)
 | Walls: one written walk and a fixed order of sides | the choice between attempts is lost; every place, gap and time is exact. First wall 0.017 s late |
 | Strike hit area, with the proposed body of 1.04 x 1.13 | reaches 0.80 sideways, 0.79 up or down, 0.91 on a diagonal; the script 0.8 all round |
 | Strike circle | drawn from `t + 0.2` to the hit (1.0 s) instead of 0.8 s; its size in tiles is unknown (rule 10) |
-| Lightning picture after the hit (2.0 s) | missing, see G2 |
+| Lightning picture after the hit (2.0 s) | kept by a second attack on C: the same `LIST`, every time + 1.2, a still `LEAD(2, "kaguya-spent")` drawn as the lightning. One still frame instead of nine (G11) |
 | Strikes outside the arena (left out) | their pictures, up to 15.5 tiles from the centre |
 | Scenery: helpers at (±8, ±10), (±8, ±3.3) and on the edges at the bouncing points | invisible in the script too, as no picture style is set: no loss |
 | 1.1: 3.917 s of life instead of 3.927; 1.2: 3.133 instead of 3.140 | the last 0.04 and 0.03 tiles of flight |
@@ -399,9 +399,9 @@ The same class runs them, with the same numbers: rows 4.8 to 4.11 and 4.14 to 4.
 | The extra set is always "own" | two of three sets are never seen here |
 | Stunned 1 s | missing |
 | Order of the three rings of 5.3 | written instead of drawn (G4); the start angle is random in steps of 12, 10 and 10 degrees from her own heading |
-| Strike hit area, with a body of 1.24 x 1.33 | 0.90 on the axes, about 1.0 on a diagonal; the script 0.9 all round |
+| Strike hit area, with a body of 1.24 x 1.33 | 0.90 sideways, 0.89 up or down, 1.03 on a diagonal; the script 0.9 all round |
 | Strike circle | drawn as a still shot; its size in tiles is unknown |
-| Lightning picture after the hit (2.2 s) | missing (G2) |
+| Lightning picture after the hit (2.2 s) | kept as in phase 1, with `LEAD(2.2, "kaguya-spent")` at every time + 1.0; one still frame (G11) |
 | Hexes | the helper steps 0.002 tiles; no visible difference |
 | Her first 0.5 s | under 1 tile |
 
@@ -534,5 +534,137 @@ Data-only way *: two hidden archetypes of one phase, `movement stationary`, `des
 | 7.7 | may count as a hit of 0 when it ends (G2) |
 | Her first 2.0 s | she walks straight to (2.2, -1.2) and waits: up to 2.3 tiles from the script |
 | Lantern | up to 0.32 tiles in the first 1.8 s |
+
+## Encounter
+
+| Item | Value |
+| ---- | ----- |
+| Object | `MV Drummer Kaguya`, 16x16 character sheet, cell 0x65, opaque 9 x 16 cells, `Size` 140: 7.27 cells per tile, 1.24 wide and 2.2 tall. Her idle frames are 0x8A to 0x8C |
+| Health and defence | 2,520,000 health; no `Defense` in the object. Immune to Paralyzed, Petrify, Slowed, Stunned, Dazed and Stasis |
+| Rest place | (-2.6, 1.5); the players gather at (0, 4) |
+| Body | at most 1.0 wide, or she stops in phase 1 (rule 7). A hit area wider than that needs its own field, apart from the body that the wall stops |
+| Primary enemy | her archetype, because the strike clock and `playerConditions` read it |
+| `surviveSeconds` | 3 lantern phases x 60 + 4 damage phases x 46.4 = **365.6 s** (354 with the wrong 43.5) |
+| `maxConcurrentMinions` | at least 4 |
+| `surviveZone` | one radius (1.75) with `clockMultiplier 2`; the 3.5-tile zone is lost (G13) |
+
+A new encounter `drummer-kaguya` needs the eight steps of "Adding A New Encounter" in the porting guide. Archetypes: Kaguya, her lantern (one for each path: phases 1, 3, 7), `kaguya-centre`, four wall helpers, two dome helpers, the drum helper, the hex helper and two bolt helpers.
+
+## Shots
+
+52 distinct shots. Every shot passes through players (`MultiHit`). The body is 0.45 tiles for all (rule 9). **Width** is the drawn width in tiles; **ratio** is width / 0.556, our player. "B fills in" the wiki image of every row: no document names one.
+
+### Drawings
+
+| Drawing | Sheet and cell | Opaque | Turn |
+| ------- | -------------- | ------ | ---- |
+| Static Ball | objects 8x8, 0xE4 | 8 x 8 | spins 360 degrees/s |
+| Small Static Ball | objects 8x8, 0xE9 | 6 x 6 | spins 240 degrees/s |
+| Long Lightning | objects 8x8, 0xE5 or 0xEB at random | 8 x 8 | `AngleCorrection` 1 (45 degrees) |
+| Lightning Spike | objects 8x8, 0xE6 | 7 x 7 | 1 |
+| Electric Spike | objects 8x8, 0xE7 | 6 x 6 | 1 |
+| Short Lightning | objects 8x8, 0xE8 | 6 x 6 | 1 |
+| White Sonic Boom | objects 16x16, 0x7E | 11 x 11 | 1; partly transparent (alpha 203) |
+| Gold Sonic Boom | objects 16x16, 0x7F | 11 x 11 | 1; alpha 129 and 168 |
+| Warning | objects 16x16, 0x72, 0x73, 0x74, 0.25 s each | 14 x 14 triangle pointing north | 2 (90 degrees); alpha 179; colours `#ffaf00`, `#fbe256`, `#ffecae` |
+| Warning Variant | objects 16x16, 0x81, 0x82, 0x83 | 16 x 12 arrow pointing east | none; alpha 158; colours `#ff2c00`, `#ff6f00`, `#ffb200` |
+| Lightning (strike) | objects 16x16, nine frames of 0.075 s from cell 439 | B measures | none |
+
+"Objects" is the dungeon's own object sheet of that cell size.
+
+### Shots She Fires
+
+AP means the shot ignores defence. `accelerating` fields are delay, acceleration, final speed.
+
+| Id | Script | Damage | Conditions (s) | Speed | Range | Motion | Drawing | Size | px/tile | Width | Ratio |
+| -- | ------ | -----: | -------------- | ----: | ----: | ------ | ------- | ---: | ------: | ----: | ----: |
+| `kaguya-k-0` | K-0 | 150 | - | 3 | 15 | linear | White Sonic Boom | 180 | 11.55 | 0.952 | 1.71 |
+| `kaguya-k-2` | K-2 | 100 | Exposed 3 | 3 | 4 s | path, 4 legs, curves clockwise | Static Ball | 100 | 10.57 | 0.757 | 1.36 |
+| `kaguya-k-3` | K-3 | 100 | Exposed 3 | 3 | 4 s | the mirror of K-2 | Static Ball | 100 | 10.57 | 0.757 | 1.36 |
+| `kaguya-k-4` | K-4 | 80 | Armor Broken 3 | 4 | 20 | linear | Lightning Spike | 120 | 8.81 | 0.795 | 1.43 |
+| `kaguya-k-5` | K-5 | 150 | Exposed 4 | 3 | 7 s | path, 5 legs (swing 40) | Gold Sonic Boom | 120 | 17.32 | 0.635 | 1.14 |
+| `kaguya-k-6` | K-6 | 150 | Exposed 4 | 3 | 7 s | path, 6 legs (60) | Gold Sonic Boom | 120 | 17.32 | 0.635 | 1.14 |
+| `kaguya-k-7` | K-7 | 150 | Exposed 4 | 3 | 7 s | path, 8 legs (80) | Gold Sonic Boom | 120 | 17.32 | 0.635 | 1.14 |
+| `kaguya-k-8` | K-8 | 50 AP | - | 4 | 2.748 s | path, 6 legs, below | Static Ball | 120 | 8.81 | 0.908 | 1.63 |
+| `kaguya-k-20` | K-20 | 70 AP | Exposed 5 | 2 | 10 s | path, 9 legs (100) | Electric Spike | 90 | 11.74 | 0.511 | 0.92 |
+| `kaguya-k-21` | K-21 | 70 AP | Exposed 5 | 2 | 10 s | the mirror of K-20 | Electric Spike | 90 | 11.74 | 0.511 | 0.92 |
+| `kaguya-k-29` | K-29 | 0 | - | 0 | 1.2 s | `LEAD` | Warning | 200 | 10.39 | 1.347 | 2.42 |
+| `kaguya-k-30` | K-30 | 150 | - | 2 | 10 | linear | White Sonic Boom | 150 | 13.86 | 0.794 | 1.43 |
+| `kaguya-h1-6` | H1-6 | 70 AP | - | 4 | 20 | linear | Electric Spike | 120 | 8.81 | 0.681 | 1.23 |
+| `kaguya-h1-7` | H1-7 | 120 | - | 6 | 3 | linear | Gold Sonic Boom | 140 | 14.85 | 0.741 | 1.33 |
+| `kaguya-h1-10` | H1-10 | 80 AP | - | 3 | 21.625 | accelerating 0.8, 5, 3.5 | Lightning Spike | 100 | 10.57 | 0.662 | 1.19 |
+| `kaguya-h1-11` | H1-11 | 80 AP | - | 2.5 | 24.27 | accelerating 0.83, 5, 3.5 | Lightning Spike | 90 | 11.74 | 0.596 | 1.07 |
+| `kaguya-h1-12` | H1-12 | 80 AP | - | 2 | 13.605 | accelerating 0.86, 5, 3.5 | Lightning Spike | 80 | 13.21 | 0.530 | 0.95 |
+| `kaguya-h1-13` | H1-13 | 120 | - | 5 | 5.6 s | boomerang, turns back at 2.8 s | Long Lightning | 110 | 9.61 | 0.833 | 1.50 |
+| `kaguya-h1-38` | H1-38 | 0 | - | 1.5 | 3 | `LEAD` 2 s | Warning | 160 | 12.99 | 1.077 | 1.94 |
+| `kaguya-h2-12` | H2-12 | 80 AP | - | 3.5 | 21 | linear | Static Ball | 100 | 10.57 | 0.757 | 1.36 |
+| `kaguya-h2-13` | H2-13, HD-9 | 70 AP | - | 4 | 3.14 s | path, 4 legs | Long Lightning | 110 | 9.61 | 0.833 | 1.50 |
+| `kaguya-h2-31` | H2-31, H3-41 | 40 AP | - | 4 | 28 | linear | Long Lightning | 90 | 11.74 | 0.681 | 1.23 |
+| `kaguya-h3-20` | H3-20, H2-32 | 0 | - | 4.7 | 32.9 | `LEAD` 7 s | Warning Variant | 120 | 17.32 | 0.924 x 0.693 | 1.66 |
+| `kaguya-h3-3` | H3-3 | 80 AP | - | 3.5 | 21 | linear | Static Ball | 110 | 9.61 | 0.833 | 1.50 |
+| `kaguya-h3-4` | H3-4, HD-10 | 90 AP | - | 4 | 3.534 s | path, 4 legs | Long Lightning | 110 | 9.61 | 0.833 | 1.50 |
+| `kaguya-h3-19` | H3-19 | 60 AP | Silenced 2 | 4 | 28 | linear | Long Lightning | 100 | 10.57 | 0.757 | 1.36 |
+| `kaguya-h4-0` | H4-0, HD-11 | 90 AP | - | 4 | 3.927 s | path, 7 legs, below | Long Lightning | 110 | 9.61 | 0.833 | 1.50 |
+| `kaguya-h4-8` | H4-8 | 30 AP | - | 2.5 | 24 | linear | Static Ball | 85 | 12.44 | 0.643 | 1.16 |
+| `kaguya-ha-4` to `-7` | HA-4 to HA-7 | 60 AP | - | 0, then 8, 7.5, 7, 6.5 | 11.3 | path, 5 legs, below | Long Lightning | 100 | 10.57 | 0.757 | 1.36 |
+| `kaguya-ha-8` to `-11` | HA-8 to HA-11 | 60 AP | - | the same | 11.3 | the mirrors | Long Lightning | 100 | 10.57 | 0.757 | 1.36 |
+| `kaguya-ha-12` | HA-12 | 90 | Armor Broken 3 | 4 | 20 | linear | Gold Sonic Boom | 110 | 18.90 | 0.582 | 1.05 |
+| `kaguya-ha-13` | HA-13 | 80 | - | 3.5 | 20 | linear | Short Lightning | 100 | 10.57 | 0.568 | 1.02 |
+| `kaguya-ha-17`, `-20` | HA-17, HA-20 | 0 | - | 17 | 12 | two `LEAD` parts | Warning | 150 | 13.86 | 1.010 | 1.82 |
+| `kaguya-ha-28` | HA-28 | 70 AP | Exposed 4 | 2.5 | 20 | linear | Small Static Ball | 100 | 10.57 | 0.568 | 1.02 |
+| `kaguya-ha-29` | HA-29 | 80 AP | Exposed 4 | 3.5 | 21 | linear | Static Ball | 90 | 11.74 | 0.681 | 1.23 |
+| `kaguya-ha-30` | HA-30 | 90 AP | Exposed 4 | 4.5 | 22.5 | linear | Static Ball | 90 | 11.74 | 0.681 | 1.23 |
+| `kaguya-ha-31` | HA-31 | 0 | - | 4.5 | 22.5 | `LEAD` 5 s | Warning | 180 | 11.55 | 1.212 | 2.18 |
+| `kaguya-ha-37` | HA-37 | 75 AP | Exposed 4 | 1.8 | 21.6 | linear | Short Lightning | 100 | 10.57 | 0.568 | 1.02 |
+| `kaguya-ha-39` | HA-39, HB-11, HC-2 | 40 AP | Exposed 3 | 3.2 | 16 | linear | White Sonic Boom | 140 | 14.85 | 0.741 | 1.33 |
+| `kaguya-ha-40` | HA-40 | 0 | - | 0 | 1.0 s | first stage of row 6.16 | Warning | 150 | 13.86 | 1.010 | 1.82 |
+| `kaguya-hb-2` | HB-2 | 40 AP | In Combat, dropped | 4.5 | 18 | linear | White Sonic Boom | 120 | 17.32 | 0.635 | 1.14 |
+| `kaguya-hb-3` | HB-3 ("own" rods only) | 80 AP | Paralyzed 0.4 | 4.1 | 24.19 | linear | Static Ball | 140 | 7.55 | 1.060 | 1.91 |
+| `kaguya-hb-4` | HB-4 ("own" rods only) | 60 AP | - | 0 | 2.0 s | linear, 0.01 tiles/s, range 0.02 | Small Static Ball | 100 | 10.57 | 0.568 | 1.02 |
+| `kaguya-hb-10` | HB-10 | 40 AP | Silenced 3 | 0.8 | 18.2667 | accelerating 0, 1.5, 2.8 | Gold Sonic Boom | 115 | 18.08 | 0.608 | 1.09 |
+| none | HD-2 | 0 | Stasis, pets only | 10 | - | wavy | Invisible, `Size` 0 | 0 | - | - | - |
+
+HD-2 exists to hold pets still. It is never shown and needs no shot here. K-25 to K-28 are fired only when she supports another dancer (left out by MV-4).
+
+### Shots Of Our Own
+
+| Id | What it is |
+| -- | ---------- |
+| `kaguya-strike-r` | `LEAD(1.0)` at speed 0, drawn as a circle, then a hit that lives one step: 90 AP, Slowed 2, `linear` at 0.6 tiles/s with range 0.01, body `beveled-octagon` 1.04 x 1.13. Tested: it hits 1.217 s after the strike's time |
+| `kaguya-strike-s` | the same with `LEAD(0.8)`, 80 AP, no condition, body 1.24 x 1.33. Tested: it hits 1.017 s after the strike's time |
+| `kaguya-mark` | `LEAD(1.3833, "kaguya-ha-12")`, drawn as the mark helper |
+| `kaguya-spent` | the end of every harmless shot: 0 damage, `linear` at 1 tile/s, range 0.01 (G2) |
+
+### Paths Written By Hand
+
+The converter's legs are right for K-2, K-3, K-5 to K-7, K-20, K-21, H2-13 and H3-4 (at most 0.05 tiles off). It writes legs of one or two steps for K-8 and H4-0, and refuses or splits HA-4 to HA-11, HA-17, HA-20, HA-40 and HB-4. Use these instead.
+
+- **K-8** (seconds, turn in degrees/s, end speed): 0.45, 32.662, 4.033; 0.4667, 32.13, 4.135; 0.45, 31.164, 4.294; 0.45, 29.938, 4.507; 0.4667, 28.566, 4.776; 0.45, 27.196, 5.076. Off by at most 0.015 tiles.
+- **H4-0**: 0.5667, -22.87, 4.026; 0.55, -22.593, 4.099; 0.5667, -22.078, 4.221; 0.55, -21.39, 4.381; 0.5667, -20.6, 4.584; 0.55, -19.774, 4.815; 0.5667, -18.96, 5.081. Off by at most 0.017 tiles.
+- **HA-4, 5, 6, 7** (in steps of 1/60 s): stand for 12; speed up for 5, 4, 4, 4 to 8, 7.5, 7, 6.5 tiles/s; straight to step 58, 62, 65, 69; `turnDegrees` 42.45, 43.00, 43.50, 43.99; straight to step 105, 112, 119, 127. Off by at most 0.043 tiles. HA-8 to HA-11 turn the other way.
+
+## Gaps
+
+None is decided here. "Table" says whether the plan's "Suspected Gaps" lists it.
+
+| # | Gap | Where | Data-only way, and what is lost | Smallest engine change | Table |
+| - | --- | ----- | ------------------------------- | ---------------------- | ----- |
+| G1 | One random draw shared by several attacks | 2.2 and 2.3, 3.3 to 3.10, 5.4 to 5.6, 6.15 and 6.16 | a short-lived helper whose random heading all its attacks read with `FRONT`. Lost: only the ±8 degrees of 3.10 | a named draw that attacks of one phase can share | no |
+| G2 | A harmless shot counts as a hit | 1.3, 1.5, 3.3, 3.4, 4.9, 4.11, 6.1, 7.7, 7.14, 7.15 | `LEAD` that ends as `kaguya-spent`. Lost: one hit of 0 if the player stands on the place where it ends. Tested way round it: give `kaguya-spent` an outline in `shapes.json` that lies far from its position, so it touches nobody. It is a trick and needs a comment | let `nextProjectileId` be left out | no |
+| G3 | Rods at random angles and times | 4.12, 4.13 | not needed with "orbit". Else: a helper with a random heading for each rod, seven archetypes for `n`. Lost: the random pauses of 0.2 to 3.0 s | a random pause between volleys | yes, under lines |
+| G4 | A volley that draws its shot, each with its own count | 5.3 | three attacks with a written order. Lost: the draw | let a `one-of` entry name its projectile | no |
+| G5 | `ring` in a `one-of` ignores its own phase and turn | 3.1, 3.9, 3.11, 5.3, 6.14, 7.8 to 7.13 | `RANDOM` with `FRONT`. Lost: angles between the steps (5 to 7.5 degrees) | read the entry's phase; or a random start on a ring | no |
+| G6 | A fan from a helper away from the centre | 4.7, 6.1 to 6.13, 7.1, 7.2 | one attack for each heading, or `LIST` with radius 0. Nothing lost | `armPattern` that starts at the arm's point | no |
+| G7 | Walls with a random anchor and sides | 1.3 to 1.6 | wall helpers with a written walk and order of sides. Lost: chance between attempts | a wall pattern with a random anchor | only for Genji |
+| G8 | Lightning along lines | 1.10, 1.11, 5.7, 5.8 | one attack with a long `LIST`. Nothing lost but size: 1,458 and 760 places | a line of strikes as a pattern | yes |
+| G9 | Bolts at random places | 7.14, 7.15 | bolt helpers. Lost: the order of kinds and places between the 20 | none worth it | yes |
+| G10 | A random tilt for each helper's fan | 7.1, 7.2 | 92 written attacks, or 5 without the tilt (up to 4.4 tiles at the centre) | a random heading offset on a ring | no |
+| G11 | Animated and half-transparent pictures, random picture | warnings, strikes, Long Lightning | one still frame in full colour, or `tintCycle`. Lost: the flicker. Warnings look heavier than in the game | frames and alpha in an appearance | no |
+| G12 | Hit areas: the 0.5 square and round areas | every shot and strike | body 0.45 and the octagon. Lost: up to 0.19 tiles on a diagonal | a point test against a square of 0.5 | no |
+| G13 | Clock bonus: 60, 54 and 36 s, two zones | lantern phases | multiplier 2 in one zone. Lost: the outer zone; the best case is 5.5 s shorter | a multiplier of 5/3 and a second radius | no |
+| G14 | Spin on a curved shot | K-2, K-3, K-8 | none: the ball does not turn. A small loss | `spinDegreesPerSecond` on `path` | no |
+| G15 | An orbit stops for good at a wall | 1.7, 1.8 | body of at most 1.0 | move on along the circle when the wall stops the body | no |
+
+**Recommended for an engine change**: G5 first, because it makes a wrong fight without any error, then G2. Both are small, but neither is in the plan's table, so MV-10 does not allow them in this run.
 
 <!-- END -->
