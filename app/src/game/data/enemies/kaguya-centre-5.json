@@ -44,6 +44,7 @@
       "patternSelection": "random"
     }
   ],
+  "despawnAfterSeconds": 46.7,
   "phases": [
     {
       "id": "phase-5-sonic-projection",

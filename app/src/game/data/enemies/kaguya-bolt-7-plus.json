@@ -1,0 +1,618 @@
+{
+  "comment": "One plus bolt of Light within the Storm (sheet phase 7): a hidden helper put at the bolt's centre. Rings of four strikes close in on it, each with a warning and four lightning shots, and it leaves after 3.4 s.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 0.1,
+    "heightTiles": 0.1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "despawnAfterSeconds": 3.4,
+  "phases": [
+    {
+      "id": "phase-7-light-within-the-storm",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "ring-12.9-0-warning",
+          "projectile": "kaguya-h3-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 12.9,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 45
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.8
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-12.9-0-bolt",
+          "projectile": "kaguya-h2-31",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 12.9,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 45
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.4,
+                1.6,
+                1.8,
+                2
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-12.9-1-warning",
+          "projectile": "kaguya-h3-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 12.9,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 135
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.8
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-12.9-1-bolt",
+          "projectile": "kaguya-h2-31",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 12.9,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 135
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.4,
+                1.6,
+                1.8,
+                2
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-12.9-2-warning",
+          "projectile": "kaguya-h3-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 12.9,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 225
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.8
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-12.9-2-bolt",
+          "projectile": "kaguya-h2-31",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 12.9,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 225
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.4,
+                1.6,
+                1.8,
+                2
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-12.9-3-warning",
+          "projectile": "kaguya-h3-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 12.9,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 315
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.8
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-12.9-3-bolt",
+          "projectile": "kaguya-h2-31",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 12.9,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 315
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.4,
+                1.6,
+                1.8,
+                2
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-8.6-0-warning",
+          "projectile": "kaguya-h3-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 8.6,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 45
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.2
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-8.6-0-bolt",
+          "projectile": "kaguya-h2-31",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 8.6,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 45
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.8,
+                2,
+                2.2,
+                2.4
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-8.6-1-warning",
+          "projectile": "kaguya-h3-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 8.6,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 135
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.2
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-8.6-1-bolt",
+          "projectile": "kaguya-h2-31",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 8.6,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 135
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.8,
+                2,
+                2.2,
+                2.4
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-8.6-2-warning",
+          "projectile": "kaguya-h3-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 8.6,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 225
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.2
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-8.6-2-bolt",
+          "projectile": "kaguya-h2-31",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 8.6,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 225
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.8,
+                2,
+                2.2,
+                2.4
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-8.6-3-warning",
+          "projectile": "kaguya-h3-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 8.6,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 315
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.2
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-8.6-3-bolt",
+          "projectile": "kaguya-h2-31",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 8.6,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 315
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.8,
+                2,
+                2.2,
+                2.4
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-4.3-0-warning",
+          "projectile": "kaguya-h3-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 4.3,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 45
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-4.3-0-bolt",
+          "projectile": "kaguya-h2-31",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 4.3,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 45
+          },
+          "marks": {
+            "bursts": [
+              [
+                2.2,
+                2.4,
+                2.6,
+                2.8
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-4.3-1-warning",
+          "projectile": "kaguya-h3-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 4.3,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 135
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-4.3-1-bolt",
+          "projectile": "kaguya-h2-31",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 4.3,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 135
+          },
+          "marks": {
+            "bursts": [
+              [
+                2.2,
+                2.4,
+                2.6,
+                2.8
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-4.3-2-warning",
+          "projectile": "kaguya-h3-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 4.3,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 225
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-4.3-2-bolt",
+          "projectile": "kaguya-h2-31",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 4.3,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 225
+          },
+          "marks": {
+            "bursts": [
+              [
+                2.2,
+                2.4,
+                2.6,
+                2.8
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-4.3-3-warning",
+          "projectile": "kaguya-h3-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 4.3,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 315
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "ring-4.3-3-bolt",
+          "projectile": "kaguya-h2-31",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 4.3,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 315
+          },
+          "marks": {
+            "bursts": [
+              [
+                2.2,
+                2.4,
+                2.6,
+                2.8
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "centre-warning",
+          "projectile": "kaguya-h3-20",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 45,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                2
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        },
+        {
+          "id": "centre-bolt",
+          "projectile": "kaguya-h2-31",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 45,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                2.6,
+                2.8,
+                3,
+                3.2
+              ]
+            ],
+            "periodSeconds": 1000
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -18,7 +18,11 @@ export function startDrill(phases: string[], seed = SEED): State {
   const indices = phases.map(phaseIndex);
   const state = createSimulation(CONFIG, seed, { drill: { phaseIndices: indices, loop: false } });
   if (Math.min(...indices) > 0) {
-    const firstLantern = state.enemies.find((enemy) => enemy.archetypeId === "kaguya-lantern");
+    // A lantern phase's entry already replaced the first lantern; only a damage phase leaves it.
+    const lanterns = state.enemies.filter((enemy) => enemy.archetypeId === "kaguya-lantern");
+    const bossPhases = CONFIG.archetypes["kaguya-drummer"]!.phases;
+    const drilledLantern = indices.some((index) => bossPhases[index]!.spawns?.some((spawn) => spawn.archetypeId === "kaguya-lantern"));
+    const firstLantern = drilledLantern ? undefined : lanterns[0];
     state.enemies = state.enemies.filter((enemy) => enemy !== firstLantern && !/^kaguya-(centre-1|wall-)/.test(enemy.archetypeId));
   }
   return state;

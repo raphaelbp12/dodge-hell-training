@@ -156,6 +156,18 @@ Tested by `drummer-kaguya-phase-6.test.ts`; fires 6.1 to 6.16 are all tested. Do
 - 6.1 may end with a 0-damage hit on the player if it stands on a warning when it ends (gap G2).
 - A drill that starts after phase 1 keeps phase 1's helper and lantern from the fight's start; `kaguya-b-test-support.ts` removes them. Real fights remove them at the phase's end.
 
+### Light within the Storm (phase 7, the finale)
+
+Tested by `drummer-kaguya-phase-7.test.ts`; fires 7.1 to 7.15 are tested (7.6 is left out). A test shows Sick, Drought and Silenced hold in the finale and not in Unfaltering Drums nor in the rest before it. Dodge check (throwaway bot, one seed): cleared at 40.6 s (in the zone) with 10 hits, 360 of 775 HP.
+
+- `playerConditions` are Sick, Drought and Silenced; Pet Stasis and In Combat do not exist here.
+- 7.1 and 7.2 are written the full way: one attack for each helper and volley (92), each a `one-of` of five tilts from -20 to 20 in steps of 10 (the script draws any tilt; up to 5 degrees, 1 tile at the centre).
+- Starts of 7.8 to 7.13 are three angles 10 degrees apart (up to 5 degrees). 7.12 fires 12 shots instead of 14 (two directions lose their second shot).
+- Bolts: 20 places (a grid of 16 within 0.4 of the centre and 4 at 4.7 tiles) instead of any; the order of cross and plus is written (crosses are bolts 3, 6 and 10 of each bag of ten). A bolt helper is spawned at 2.2 + 4 n s, so its first warning is at 3.0 s.
+- Her warning (7.7) stands at the script's places, not at where our Kaguya stands (up to 2.3 tiles in the first 2 s, 0.07 tiles of drift after).
+- Lantern: up to 0.35 tiles from the script in the first 1.8 s.
+- Helpers and the lantern are spawned with `despawnOnExit false`: a boss sub-phase change despawns every minion that has it set, and her triangle is made of sub-phases. The helper leaves by age (`despawnAfterSeconds`, the phase clock plus 0.3 s); it outlives a phase that the zone or the sword ends early. The lantern of phase 7 is spawned with `startPhaseIndex` 1; the merge sets its index.
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.

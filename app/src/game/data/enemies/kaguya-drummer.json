@@ -1810,6 +1810,98 @@
             "ringRadiusFraction": 0.001
           }
         }
+      ],
+      "restSeconds": 5.2
+    },
+    {
+      "id": "phase-7-light-within-the-storm",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 60,
+      "playerConditions": [
+        "sick",
+        "drought",
+        "silenced"
+      ],
+      "attacks": [],
+      "subPhases": [
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "kaguya-centre-7",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          }
+        },
+        {
+          "archetype": "kaguya-lantern",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 1,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          }
+        }
       ]
     }
   ]
