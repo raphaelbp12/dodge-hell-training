@@ -113,22 +113,22 @@ describe("existing encounter bounds", () => {
     // Plan V60 phase 169: the four Foundry projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Plan V61 phase 177: the eleven Switchyard projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Dancer Miko: the eight Miko projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    loom: [277070, 16070060],
-    miasma: [720404, 41783432],
-    patience: [1668120, 96750960],
-    "killer-bee-queen": [136386, 7910388],
-    celestial: [493716, 28635528],
-    orrery: [596766, 34612428],
-    "kitsune-umi": [27398, 1589084],
-    leucoryx: [6241549, 362009842],
+    loom: [338270, 19619660],
+    miasma: [879524, 51012392],
+    patience: [2035320, 118048560],
+    "killer-bee-queen": [173106, 10040148],
+    celestial: [603876, 35024808],
+    orrery: [731406, 42421548],
+    "kitsune-umi": [33518, 1944044],
+    leucoryx: [7615489, 441698362],
     // Plan V60 phase 169: Foundry's own figures. Its wheels fire every 0.25 s and its longest shot lives 2.75 s.
-    foundry: [41589, 2412162],
+    foundry: [50769, 2944602],
     // Plan V61 phase 177: Switchyard's own figures. Its fastest source is a rail every 0.1 s, and its longest shot lives 22 tiles at 6 tiles/s.
-    switchyard: [41507, 2407406],
+    switchyard: [50687, 2939846],
     // Dancer Miko's own figures. Its two petal fans fire five shots every 0.6 s.
-    "dancer-miko": [13901, 806258],
+    "dancer-miko": [16961, 983738],
     // Drummer Kaguya's own figures: the strike lists of Rhythm of an Empty Heart and its walls.
-    "drummer-kaguya": [62305, 3613690],
+    "drummer-kaguya": [77605, 4501090],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

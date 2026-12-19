@@ -1,0 +1,202 @@
+{
+  "comment": "One hex of Sonic Projection (sheet phase 5): a hidden helper 0.05 tiles from the centre at 0, 20 or 40 degrees that walks toward the centre; its five rings of six shots, all read from its heading, leave from radius 12 and fly toward the centre. It leaves after 0.5 s.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 0.1,
+    "heightTiles": 0.1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "despawnAfterSeconds": 0.5,
+  "phases": [
+    {
+      "id": "phase-5-sonic-projection",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "move-to-point",
+        "target": "arena-center",
+        "speedTilesPerSecond": 0.003
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "hex-10",
+          "projectile": "kaguya-h1-10",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 6,
+            "emitterRadiusTiles": 12,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 180,
+            "aim": "front",
+            "offsetDegrees": 180
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.2
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "hex-11-0",
+          "projectile": "kaguya-h1-11",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 6,
+            "emitterRadiusTiles": 12.015,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 177.138,
+            "aim": "front",
+            "offsetDegrees": 182.862
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.2
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "hex-11-1",
+          "projectile": "kaguya-h1-11",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 6,
+            "emitterRadiusTiles": 12.015,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 182.862,
+            "aim": "front",
+            "offsetDegrees": 177.138
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.2
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "hex-12-0",
+          "projectile": "kaguya-h1-12",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 6,
+            "emitterRadiusTiles": 12.06,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 174.289,
+            "aim": "front",
+            "offsetDegrees": 185.711
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.2
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "hex-12-1",
+          "projectile": "kaguya-h1-12",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 6,
+            "emitterRadiusTiles": 12.06,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": 185.711,
+            "aim": "front",
+            "offsetDegrees": 174.289
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.2
+              ]
+            ],
+            "periodSeconds": 1000
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        }
+      ]
+    }
+  ]
+}

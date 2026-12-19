@@ -134,6 +134,17 @@ Ported in phases; only phase 1, Rhythm of an Empty Heart, is done so far. Follow
 - Her sprite is our own drawing (9 x 16 cells, 7.27 cells a tile).
 - Not yet done: the dodge check and a screenshot of phase 1, and phases 2 to 7.
 
+### Sonic Projection (phase 5, variant "own")
+
+Tested against the sheet by `drummer-kaguya-phase-5.test.ts`; fires 5.1 to 5.8 are all tested. Dodge check (throwaway, nine moves looked ahead 0.5 s every 0.1 s, one seed): cleared at 46.4 s with 3 hits, 240 of 775 HP; a bot that ignores the hexes died at 20 s, so the hexes and the rings near her are the phase's danger.
+
+- Her three rings of 5.3 are a written order, 11 volleys of each kind (a fixed shuffle), not a draw (gap G4). The start angle is random in steps of 12, 10 and 10 degrees from her own heading.
+- Stunned 1 s of the strike does not exist in this game: the strike deals 80 and nothing else.
+- Strikes: 760 are on the sheet's lines; the 40 whose hit would come after 46.4 s are left out (720). A strike is a ring of radius 0.9 while it waits (0.8 s from 0.2 s after its time) and a disc on its hit; the disc stays 0.4 s, not 2.2 s (one still frame, G11). The hit is a circle of 0.9 around the player's point, the script's area.
+- Her first 0.5 s: she walks from where she stands to (2.31, -0.64) in 0.5 s at 4.8 tiles/s, which is exact only from the fight centre (the drill start); in a full fight she comes from the end of the phase before and is on the circle a little later.
+- The hex helper steps 0.003 tiles a second toward the centre so that its five attacks read one heading; it stands 0.05 tiles from the centre at 0, 20 or 40 degrees, as on the sheet.
+- The two other sets of lines of the sheet ("orbit", "marks") are not built; this is "own".
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.
