@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import appearances from "../data/projectile-appearances.json";
 
 // "Sprite Sizes" rule 6 of docs/exalted-sanctum/moonlight-village-plan.md. Each row: appearance, sheet (8 for 8x8, 16 for 16x16), the `Size` of a shot that uses it, the drawing's object (its `File` is the sheet), and that shot's object and projectile id, all in the object XML, so a reader can check a row there: `<Object id=shooter><Projectile id=n>` has `ObjectId` and `Size`.
-const SHEET_NUMERATOR = { 8: 1057, 16: 2079 } as const;
+const SHEET_NUMERATOR = { 8: 1000, 16: 2000 } as const;
 const SIZES: readonly (readonly [string, 8 | 16, number, string, string, number])[] = [
   ["miko-petal-small-100", 8, 100, "MV Small Petal", "MV Dancer Miko", 7],
   ["miko-petal-small-90", 8, 90, "MV Small Petal", "MV Dancer Miko", 11],
@@ -90,7 +90,7 @@ const SIZES: readonly (readonly [string, 8 | 16, number, string, string, number]
   ["genji-ice-shard-105", 8, 105, "MV Ice Shard", "MV Pattern Helper A", 3],
 ];
 
-test.each(SIZES)("%s draws %i-sheet Size %i at 1057 or 2079 divided by Size, within 1%%", (id, sheet, size) => {
+test.each(SIZES)("%s draws %i-sheet Size %i at 1000 or 2000 divided by Size, within 1%%", (id, sheet, size) => {
   const entry = (appearances.appearances as unknown as Record<string, { pixelsPerTile: number }>)[id];
   expect(entry, `${id} exists`).toBeDefined();
   const expected = SHEET_NUMERATOR[sheet] / size;

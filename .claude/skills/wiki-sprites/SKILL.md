@@ -36,7 +36,7 @@ Copy the projectile sprites of `$ARGUMENTS` (if that reads as a literal placehol
 
 `pixelsPerTile` says how many cells make one tile; a larger number draws a smaller sprite. Use the first source that exists:
 
-1. **The object XML's `Size`:** `1057 / Size` for a sprite of an 8x8 sheet, `2079 / Size` for a 16x16 sheet. A cell of the larger sheet is drawn half as large, which is easy to miss.
+1. **The object XML's `Size`:** `1000 / Size` for a sprite of an 8x8 sheet, `2000 / Size` for a 16x16 sheet (Moonlight Village; the recreation's client draws one 8x8 cell 0.1 tiles wide at Size 100). A cell of the larger sheet is drawn half as large, which is easy to miss.
 2. **A screenshot of the fight:** for a sprite that nothing overlaps, the square root of (its area in pixels / its number of art cells) is the size of one cell, whichever way it is turned. Divide the pixels of one tile by it. One tile is the width of a character without its weapon, divided by 0.556.
 3. **Neither:** ask the user for a screenshot. Do not guess from the wiki.
 

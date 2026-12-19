@@ -69,6 +69,12 @@ export function validateEncounterConfig(config: EncounterConfig): void {
     throw new RangeError("surviveZone.archetype must name an archetype of the encounter");
   if (config.surviveZone?.healHpPerSecond !== undefined)
     assertPositive(config.surviveZone.healHpPerSecond, "surviveZone.healHpPerSecond");
+  if (config.surviveZone?.sickBlocksHealing !== undefined) {
+    if (config.surviveZone.sickBlocksHealing !== true)
+      throw new RangeError("surviveZone.sickBlocksHealing must be true when present");
+    if (config.surviveZone.healHpPerSecond === undefined)
+      throw new RangeError("surviveZone.sickBlocksHealing needs surviveZone.healHpPerSecond");
+  }
   if (config.surviveZone?.curesBleeding !== undefined && config.surviveZone.curesBleeding !== true)
     throw new RangeError("surviveZone.curesBleeding must be true when present");
   const outer = config.surviveZone?.outer;
