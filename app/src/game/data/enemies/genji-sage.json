@@ -6,9 +6,9 @@
   },
   "body": {
     "shape": "beveled-octagon",
-    "widthTiles": 1.5,
+    "widthTiles": 2,
     "heightTiles": 2,
-    "offsetYTiles": -0.79
+    "ignoresWalls": true
   },
   "contactDamageHp": 0,
   "contactConditions": [],

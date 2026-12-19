@@ -211,7 +211,7 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 
 **MV-5 variant: "west, north, east, south, west, north".** The script draws six sides once per phase: west or east, then north or south, in turn. The holes and the loose shots stay random per wave.
 
-**Boss**: walks to the side of each slot: (∓7.5, 0) or (0, ∓10.5), at distance / time left, held between 2.6 and 8 tiles/s. He leaves for slot 0 at 0 and for slot j at 4.7 + 6.8 (j - 1), and stands there when the wave starts. Our walls stop his 1.4-tile body at x ±6.8 and y ±8.3 (**G7**). Engine: six `move-to-point` sub-phases to (-6.8, 0), (0, -8.3), (6.8, 0), (0, 8.3), (-6.8, 0), (0, -8.3) at 2.6 tiles/s, the first 4.7 s long, the next four 6.8 s, the last 60 s. He fires nothing.
+**Boss**: walks to the side of each slot: (∓7.5, 0) or (0, ∓10.5), at distance / time left, held between 2.6 and 8 tiles/s. He leaves for slot 0 at 0 and for slot j at 4.7 + 6.8 (j - 1), and stands there when the wave starts. He ignores the walls (`body.ignoresWalls`), so he reaches those places. Engine: six `move-to-point` sub-phases to (-7.5, 0), (0, -10.5), (7.5, 0), (0, 10.5), (-7.5, 0), (0, -10.5) at 2.6 tiles/s, the first 4.7 s long, the next four 6.8 s, the last 60 s. He fires nothing.
 
 **The waves.** Slot k starts at 2.9 + 6.8 k and has four waves, 1.4 s apart for west and east, 1.2 s for north and south. The last wave is at 40.5 s; after it only the ring fires. **The wall comes from the side opposite Genji and flies towards him; the loose shots start behind him and fly the other way.**
 
@@ -225,7 +225,7 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 | 6 | H4 | H4:6 | as row 2 | loose, set x 1 | 90 | `ONE(90)`, `SETS(18 points, 6 sets)`, marks of row 2 |
 | 7 | H1 | H1:31 | as row 3 | loose, set x -1 | 180 | as row 5 |
 | 8 | H2 | H2:30 | as row 4 | loose, set x -1 | 270 | as row 6 |
-| 9 | HA x 4 | HA:1 | bursts of 3, 0.4 apart, from 7.2; the next burst starts 2.4, 2.6 or 2.8 s after the last one | radius 11.5 at 90 i - 21.3 (T - 6.8) | to the centre | four attacks: `RING(1, 11.5, 90 i + 144.84, -21.3, 180)`, `cadence {shotsPerBurst: 3, shotIntervalSeconds: 0.4, cooldownChoicesSeconds: [1.6, 1.8, 2.0], initialDelaySeconds: 7.2}`. The player gate is missing: **G5** |
+| 9 | HA x 4 | HA:1 | bursts of 3, 0.4 apart, from 7.2; the next burst starts 2.4, 2.6 or 2.8 s after the last one | radius 11.5 at 90 i - 21.3 (T - 6.8) | to the centre | four attacks: `RING(1, 11.5, 90 i + 144.84, -21.3, 180)`, `cadence {shotsPerBurst: 3, shotIntervalSeconds: 0.4, cooldownChoicesSeconds: [1.6, 1.8, 2.0], initialDelaySeconds: 7.2}`. The player gate is `playerWithinDegrees` 25 on each helper (built; **G5** is closed) |
 
 - **A wall** has two rows, row = 0 and 1, with the same holes. It is 1 tile thick and fills the side but for its holes. It does not follow anybody.
 - **Every wave needs its own inner burst** in `marks`. Waves written in one burst all draw the same holes.
@@ -245,7 +245,7 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 
 **Remaining differences**
 
-- Row 9 fires at everybody. In the script a helper fires a shot only if the player is within 25 degrees of its line to the centre, and gives up the rest of the burst if not. Within 4.86 tiles of the centre that is always so. At 6 tiles from the centre 61% of the ring's places would fire, at 8 tiles 42%. Averaged over the whole floor it is 63%, so **ours fires about 1.6 times as many of these shots at a player who roams**, and all of them at one near the edge.
+- Row 9's player gate is built (`playerWithinDegrees` 25), so nothing is missing; this note no longer applies.
 - Genji stands 0.7 tiles nearer the centre at the west and east and **2.2 tiles nearer at the north and south**. He reaches his place up to 0.9 s early.
 - The sides come in a known order.
 

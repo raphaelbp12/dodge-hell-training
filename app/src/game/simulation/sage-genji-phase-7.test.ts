@@ -16,12 +16,8 @@ const LAST = END + 0.01; // a volley at exactly 46.4 s still leaves (a rain voll
 
 /** Where the script puts him: a circle of radius 9 at -73 - 16.25 T degrees, outside the arena. */
 const circle = (t: number): Vector2 => polar(9, -73 - 16.25 * t);
-/**
- * Our walls hold him inside x ±6.75 and y ±8.5 (sheet G7) and he slides along them, so he is up to 2.9 tiles from the script's circle.
- * When `ignoresWalls` is added to every phase after the merge: set WALLS to false (he is then within 0.3 tiles of the circle).
- */
-const WALLS = true;
-const REACH = WALLS ? 3.0 : 0.3;
+/** He ignores the walls, so he stays within 0.3 tiles of the script's circle (a chord is up to 0.09 off). */
+const REACH = 0.3;
 
 test("a damage phase of 46.4 s with no conditions, and the strike doubles the clock", { timeout: SLOW }, () => {
   const phase = CONFIG.archetypes["genji-sage"]!.phases[phaseIndexOf(ID)]!;
@@ -31,10 +27,9 @@ test("a damage phase of 46.4 s with no conditions, and the strike doubles the cl
   expect(phase.playerConditions ?? []).toEqual([]);
 });
 
-test("Genji circles at radius 9 at -73 - 16.25 T degrees: on it until the walls hold him, and held inside them", { timeout: SLOW }, () => {
+test("Genji circles at radius 9 at -73 - 16.25 T degrees: on it all the way, outside the arena", { timeout: SLOW }, () => {
   for (const t of [3, 4]) expect(distance(atTime(idleRun().boss, t), circle(t)), `boss at ${t}`).toBeLessThan(0.3);
   for (const t of [6, 10, 15, 20, 25, 30, 35, 40, 45]) expect(distance(atTime(idleRun().boss, t), circle(t)), `boss at ${t}`).toBeLessThan(REACH);
-  if (WALLS) for (const row of idleRun().boss) expect(Math.abs(row.position.x) <= 6.8 && Math.abs(row.position.y) <= 8.6, `boss inside at ${row.time}`).toBe(true);
 });
 
 test("rows 1 to 3: circles of 3, 4 and 3 shots leave the centre at the times of three lists, each from a random start angle in 0 to 120 or 90", { timeout: SLOW }, () => {

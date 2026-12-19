@@ -4,8 +4,8 @@ import { apart, atTime, distance, expectTimes, SLOW, volleysOf, watch, type Run,
 // Phase 5, Downpour on the Barren Fields, against sheets/genji.md. The numbers are the sheet's, typed here and not read from our data.
 let memo: Run | undefined;
 const idleRun = (): Run => (memo ??= watch(4, 61, { x: -6.5, y: 8 }));
-// Until the walls let Genji through, his 1.5-wide body stops at x +-6.75; the script walks him to (+-7, 0).
-const EAST_STOP = 6.75;
+// He ignores the walls and walks to the script's (+-7, 0).
+const EAST_STOP = 7;
 const every = (first: number, period: number, until = 60) => Array.from({ length: Math.floor((until - first) / period + 1e-9) + 1 }, (_, k) => first + period * k);
 const MASKS = ["#######.#.#.#.#.#.#######.", ".######..###...###..######", "#########..###..#########."];
 const EVENTS: [number, number, number, number][] = [[16.6, 2.928, -4.072, 130], [20.6, 4.086, 2.914, 40], [24.6, -2.9, 4.1, 130], [28.6, -4.114, -2.886, 40], [32.6, 2.873, -4.127, 130], [36.6, 4.141, 2.859, 40], [40.6, -2.845, 4.155, 130], [44.6, -4.169, -2.831, 40], [48.6, 2.818, -4.182, 130], [52.6, 4.196, 2.804, 40], [56.6, -2.79, 4.21, 130]];

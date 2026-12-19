@@ -150,7 +150,6 @@ Built from [the sheet](sheets/genji.md), in the plan's order. Training only and 
 | ---- | ------------------- | --- |
 | One rig for each phase, spawned by the boss when the phase starts, quiet after the phase's clock exit and removed a second later | one rig for the whole fight, with eight phases | a drill of a later phase has its rig, and no rest has to be kept in step. A rig stands 0.00075 tiles from the centre (`arena-ring`, the smallest fraction that is allowed) except in phase 1, where the boss is at the centre and the rig is spawned on him |
 | `maxConcurrentMinions` 4 | 2 | the previous phase's rig stays up to a second after its phase, and a short phase can end before the one before it is removed |
-| The boss's body is 1.5 x 2.0 tiles, with `offsetYTiles` -0.79 | 2.0 x 2.0 hit area (extract) | the plan does not let a body be wider than the drawing: the drawing is 13 cells wide, 1.79 tiles. The offset puts the 1.5 x 2.0 body on the drawing: his shots leave from 86% of the way down his 16 rows, so the middle of the drawing is (0.86 - 0.5) x 16 / 7.27 = 0.79 tiles above his place |
 | The warning flies as a harmless `staged` shot | a shot of 0 damage | our engine counts a 0-damage shot as a hit |
 | The player is Silenced in the lantern phases; In Combat is left out | Silenced and In Combat every 0.5 s | In Combat does not exist here |
 | Shots are points that hit within 0.5 tiles of the player on both axes | the same | `hitSquareHalfTiles: 0.5` on every shot |
@@ -195,10 +194,10 @@ Damage phase, 46.4 s. Genji walks to the west, north, east, south, west and nort
 
 | Difference | Source | Why |
 | ---------- | ------ | --- |
-| His body stops at x +-6.75 and y +-8.5, and he reaches the north and south places about 0.5 s late | he walks through the arena wall to (+-7.5, 0) and (0, +-10.5) | the arena wall stops an enemy; the 0.05 in x is the 1.5-wide body against the sheet's 6.8. The script's own points are in the data, so only the wall limits them |
 | The sides come in the order west, north, east, south, west, north | the same | MV-5 |
 | Row 9 uses the player gate of the engine, 25 degrees, for each of its four helpers | the same | the sheet's G5 is closed |
-| The bot (`runBot`) does not survive this phase: it dies at 21 to 25 s with 11 to 12 hits | - | recorded in the dodge check; the walls are as the sheet has them |
+| The first side is always west, then north, east, south, west, north | the script draws the first side at random (west or east, then north or south) | MV-5 |
+| Dodge check: survivable by a player who plans about 2 s ahead and stays within 3 x 4 tiles of the centre; a greedy bot that looks 1 s ahead takes 5 to 13 hits | - | the Opus study of the phase: every shot is ported correctly and 6 of 6 seeds were cleared with 0 hits on replayed routes |
 
 ### Phase 5: Downpour On The Barren Fields
 
@@ -206,7 +205,6 @@ Lantern phase, 60 s, Silenced. Genji walks from the centre to (7, 0) in 2.9 s an
 
 | Difference | Source | Why |
 | ---------- | ------ | --- |
-| His body stops at x 6.75 at the east corner, 0.25 tiles short of (7, 0) | he reaches (7, 0) | the arena wall stops a 1.5-wide body; the script's own point is in the data |
 | The masks of the walls come in the order 0, 1, 2 | a draw for each wall | MV-5 / G3: two walls of one event would draw different masks |
 | The random circles start from 1 of 9 angles, 2.5 degrees apart | any angle | up to 1.25 degrees off |
 | A wall's four shots of a place are two attacks: the place and its place + n forward, the place and its place - n back | one shooter in four directions | `ONE` fires from every origin in a set |
@@ -229,7 +227,7 @@ Damage phase, 46.4 s, no conditions. Genji's path is authored with the script's 
 
 | Difference | Source | Why |
 | ---------- | ------ | --- |
-| Genji stays inside x ±6.75 and y ±8.5, up to 2.9 tiles from the circle, and slides along the wall | he circles outside the arena | G7: until `ignoresWalls` is added to every phase. The chords are the script's real points; `sage-genji-phase-7.test.ts` has one constant (`WALLS`) to switch at the merge |
+| Row 6 (`rapids-<arm>-<j>`) leaves the rig from the circle, not from Genji | G:2 leaves Genji | a ring restarts with every sub-phase, and his 46 chords are 46 sub-phases, so a ring on him would lose its spin; the rig's ring at radius 9 is on his circle within 0.1 tiles |
 | The random circles start from 12 angles, 10 degrees apart in rows 1 and 3 and 7.5 apart in row 2 | any angle | a `one-of` of fixed bearings (G2); up to 5 and 3.75 degrees off |
 | The volleys due at exactly 46.4 s still leave | the phase ends at 46.4 s | marks due at a phase's end fire |
 | Genji is not on the circle at the start, up to 1.1 s late | exact | the first chord is 1.5 s long, from where he stood |

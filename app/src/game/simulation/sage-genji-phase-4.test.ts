@@ -4,8 +4,8 @@ import { apart, atTime, distance, expectTimes, SLOW, volleysOf, watch, type Run,
 // Phase 4, Crashing Waves, against sheets/genji.md. The numbers are the sheet's, typed here and not read from our data.
 let memo: Run | undefined;
 const idleRun = (): Run => (memo ??= watch(3, 47, { x: 0, y: 0 }));
-// Until the walls let Genji through, his 1.5 x 2.0 body stops at x +-6.75 and y +-8.5; the script walks him to (+-7.5, 0) and (0, +-10.5).
-const STOP = { west: { x: -6.75, y: 0 }, north: { x: 0, y: -8.5 }, east: { x: 6.75, y: 0 }, south: { x: 0, y: 8.5 } };
+// He ignores the walls and walks to the script's points (+-7.5, 0) and (0, +-10.5).
+const STOP = { west: { x: -7.5, y: 0 }, north: { x: 0, y: -10.5 }, east: { x: 7.5, y: 0 }, south: { x: 0, y: 10.5 } };
 const TW = [2.9, 4.3, 5.7, 7.1, 30.1, 31.5, 32.9, 34.3];
 const TN = [9.7, 10.9, 12.1, 13.3, 36.9, 38.1, 39.3, 40.5];
 const TE = [16.5, 17.9, 19.3, 20.7];

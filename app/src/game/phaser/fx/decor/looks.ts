@@ -106,8 +106,8 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "miko-edge-spawner": { kind: "none", accent: c.ink },
   "miko-walker-1": { kind: "none", accent: c.ink },
   "miko-walker-2": { kind: "none", accent: c.ink },
-  // Sage Genji: a struck boss, so his hit area (body.offsetYTiles) moves over the sprite and the sprite stays centred on it. The rigs and the lantern are hidden anchors.
-  "genji-sage": boss("sage-genji", 7.27),
+  // Sage Genji: a struck boss whose 2 x 2 hit area is centred on his position, as the extract has it, and the client draws a character with its feet 0.5 tiles below its position (scale 1000 / Size cells a tile, his sprite has 16 rows). The rigs and the lantern are hidden anchors.
+  "genji-sage": boss("sage-genji", 1000 / 140, 1 - (0.5 * 1000) / 140 / 16),
   "genji-lantern": { kind: "none", accent: c.ink },
   "genji-rig-1": { kind: "none", accent: c.ink },
   "genji-rig-2": { kind: "none", accent: c.ink },

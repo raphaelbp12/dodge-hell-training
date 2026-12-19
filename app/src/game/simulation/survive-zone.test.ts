@@ -88,9 +88,10 @@ test("only Orrery, Kitsune Umi, Switchyard and Dancer Miko ship zones, and they 
   expect(ENCOUNTER_CONFIGS["sage-genji"].surviveZone).toEqual({
     archetype: "genji-lantern",
     radiusTiles: 1.75,
-    chargeSeconds: 1,
-    maxChargeSeconds: 1.5,
-    clockMultiplier: 2,
+    chargeSeconds: 0.016666666666666666,
+    maxChargeSeconds: 0.016666666666666666,
+    clockMultiplier: 1.6666666666666667,
+    outer: { radiusTiles: 3.5, clockMultiplier: 1.1111111111111112 },
     curesBleeding: true,
   });
 });
