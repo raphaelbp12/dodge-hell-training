@@ -249,9 +249,20 @@ The orchestrator fills this in during the run.
 | B, shots | done | 813d591 on lane/foundation | 173 entries, checked against the object XML |
 | B, exact hit square, arena height, Miko v2 | complete | 8fdbca5, merged | - |
 | C4 study and build specification | done | 1500fdb | umi-review.md rewritten with new row numbers; umi-build-spec.md |
-| C1, C2, C3, C4 | running | - | Started 2026-12-19. Since 17:15 each of C1, C2 and C3 is split between two agents: lanes miko and miko-b, genji and genji-b, kaguya and kaguya-b |
+| C4 Umi fixes | complete | 2fd0f35 to 2ae8296, merged as fb65d8f | Nine `fix(umi)` commits: room, rest and Rage third, cage rings, shot sizes, Procession, Remembrance, Rage, Finale. Rules version `kitsune-umi-paladin-v7`. 288 s of clock |
+| C1 Miko, phases 2 to 8 | complete | 5fe4392 to 0f1567d (merged d83081f), 68c528d, 10a0384, 1bb8acd (merged 3b847a2), f653576 | All eight phases, 425.6 s of clock, `dancer-miko-paladin-v2`. Each phase has its simulation test; `dancer-miko-fight.test.ts` holds the whole fight |
+| C2, C3 | second pull request | - | Genji and Kaguya come in `implement/moonlight-village-2` (MV-18) |
 | Arena height | decided | - | `moonlight-courtyard` becomes 19 tiles tall, as the extract's floor. It changes Miko's fingerprint, so it is made right after B, before the lanes start, together with C1's bump to `dancer-miko-paladin-v2`. C1 also corrects what its sheet found in Beauty is Solitary |
 | Decision taken in the run | decided | - | Umi and her lantern stay visible and idle during a rest (engine change in C4), because they are helpers of a hidden controller and would otherwise vanish for 4.5 s |
 | Decision taken in the run | decided | - | The test that a shot hits where its pixels are drawn is kept for the engine's rule, although no Umi shot uses that rule any more |
 | Dancers' footage study | done | 03e1842 | All 21 phases seen. It disagrees with the extract's choreography in about 20 places and measures the size constants as 1000, 2000 and 1000. MV-14 keeps the extract; decisions 4, 22 and 23 of owner-decisions.md |
-| MV-17: exact clock, walls, corners, finale, struck area | running | - | - |
+| MV-17: exact clock, walls, corners, finale, struck area | done | fc3c5d7, cca81ca, 23407e4, 1bb8acd, f653576 | Lantern clock 5/3 and 10/9 (E17), `ignoresWalls` (E15), `neverRepeats` (E21), the finale, the 2.0 x 2.0 struck area |
+| MV-19: edge, scale, feet | done | 991e104, 2c9ea8c, ef3c09e | A shot on the edge misses; `pixelsPerTile` 1000 / Size and 2000 / Size; the boss is drawn with its feet 0.5 tiles below its position |
+| Decision taken in the run | decided | b1120ba | A phase-level helper may stay through its owner's sub-phases (`staysThroughSubPhases`): Miko's lanterns |
+| Decision taken in the run | decided | 812b5d7 | The lantern's Healing does not reach a Sick player (`sickBlocksHealing`), as the recreation's server does. Miko is Sick in every lantern phase, so nothing heals there |
+| Decision taken in the run | decided | f90df7a | A helper whose phase ends on the survive clock rests together with the primary, for its own `restSeconds` (Miko's walkers) |
+| Decision taken in the run | decided | - | Miko's Energized, the 3 s of Healing after a lantern phase (at most 60 HP), the fog outside and the previous dancer in damage phases are not built; they are recorded in `moonlight-village.md` and `owner-decisions.md` |
+| D, step 1 | done | d06c650 | Part one joined: C4, then C1 |
+| D, step 4, first pull request | done | 2201773, ee62089, 828004a | Changelog, itch.io description and `docs/mechanics.md` for Miko and Umi. Nothing a player reads announces Genji or Kaguya |
+| D, step 3, screenshots | running | - | Another agent takes them into `app/moonlight-shots.local/` |
+| Step now | running | - | Documents of unit D, then the checks (`vitest` on `src/ui`, `src/research`, `src/game/config`, `tsc -b`, `oxlint`), then the critic and `npm run verify` of the first pull request
