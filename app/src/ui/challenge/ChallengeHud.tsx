@@ -1,6 +1,6 @@
 import type { EncounterView } from "../../game/phaser/encounter";
 import type { ChallengeSession } from "../challengeSession";
-import { bossHealthPercent, formatSeconds } from "../format";
+import { bossHealthPercent, formatMultiplier, formatSeconds } from "../format";
 import { healthGoalProgress, type ChallengeGoal } from "./goal";
 import appStyles from "../../App.module.css";
 import styles from "./Challenge.module.css";
@@ -70,7 +70,7 @@ export function RailGoal({ challenge, view }: { challenge: ChallengeSession; vie
         <>
           <output aria-label="Time remaining" aria-live="off">
             {formatSeconds(remainingOf(goal.surviveSeconds, view), 1)}
-            {view.surviveZone?.lit && <b className={appStyles.railGoalKicker}> x2</b>}
+            {view.surviveZone?.clockMultiplier != null && <b className={appStyles.railGoalKicker}> {formatMultiplier(view.surviveZone.clockMultiplier)}</b>}
           </output>
           <span className={appStyles.railGoalTrack} aria-hidden="true">
             <span style={{ width: percent(remainingOf(goal.surviveSeconds, view) / goal.surviveSeconds) }} />
@@ -111,7 +111,7 @@ export function SurviveBar({ displayName, surviveSeconds, view }: { displayName:
       </div>
       <div className={styles.surviveLabel}>
         Survive <b>{formatSeconds(remaining, 1)}</b>
-        {view.surviveZone?.lit && <b> x2</b>}
+        {view.surviveZone?.clockMultiplier != null && <b> {formatMultiplier(view.surviveZone.clockMultiplier)}</b>}
       </div>
     </div>
   );

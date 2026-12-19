@@ -97,9 +97,9 @@ test("surviveView reports the clock and the charge fraction, null without a zone
   const state = createSimulation({ ...BASE, surviveZone: ZONE }, 1);
   state.surviveClockTicks = STEPS_PER_SECOND * 3;
   state.surviveZoneChargeSteps = STEPS_PER_SECOND / 2;
-  expect(surviveView(state)).toEqual({ surviveClockSeconds: 3, surviveZone: { chargeFraction: 0.5, lit: false } });
+  expect(surviveView(state)).toEqual({ surviveClockSeconds: 3, surviveZone: { chargeFraction: 0.5, lit: false, clockMultiplier: null } });
   state.surviveZoneChargeSteps = STEPS_PER_SECOND * 5;
-  expect(surviveView(state).surviveZone).toEqual({ chargeFraction: 1, lit: true });
+  expect(surviveView(state).surviveZone).toEqual({ chargeFraction: 1, lit: true, clockMultiplier: 2 });
   expect(surviveView(createSimulation(BASE, 1)).surviveZone).toBeNull();
 });
 
@@ -118,4 +118,22 @@ test("with no camera rotation the hourglass keeps its two triangles, apex at the
   expect(top![2]).toEqual({ x: 0, y: 0 });
   expect(top![0]!.y).toBeLessThan(0);
   expect(bottom![0]!.y).toBeGreaterThan(0);
+});
+
+test("an outer ring is one more thin circle, weaker than the inner edge; without it there is one circle", () => {
+  const outer = { ...ZONE, outer: { radiusTiles: 4, clockMultiplier: 1.5 } };
+  const { calls, state } = draw(outer as never, 0);
+  const enemy = state.enemies.find((e) => e.archetypeId === ZONE.archetype)!;
+  const strokes = calls.filter((c) => c.method === "strokeCircle");
+  expect(strokes.map((c) => c.args[2])).toEqual([2.5 * pixelsPerTile, 4 * pixelsPerTile]);
+  expect(strokes[1]!.args.slice(0, 2)).toEqual([enemy.positionTiles.x * pixelsPerTile, enemy.positionTiles.y * pixelsPerTile]);
+  const lines = calls.filter((c) => c.method === "lineStyle");
+  expect(lines[1]!.args[2]).toBeLessThan(lines[0]!.args[2]!);
+  expect(draw(ZONE, 0).calls.filter((c) => c.method === "strokeCircle")).toHaveLength(1);
+});
+
+test("surviveView reports the outer ring's multiplier while only it works", () => {
+  const state = createSimulation({ ...BASE, surviveZone: { ...ZONE, outer: { radiusTiles: 4, clockMultiplier: 1.5 } } }, 1);
+  state.surviveZoneInOuter = true;
+  expect(surviveView(state).surviveZone).toEqual({ chargeFraction: 0, lit: false, clockMultiplier: 1.5 });
 });

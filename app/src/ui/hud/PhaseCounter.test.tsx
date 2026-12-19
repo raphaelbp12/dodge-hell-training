@@ -35,7 +35,7 @@ test("the counter shows the clock's multiplier only while the clock is sped", ()
   expect(container).toHaveTextContent("x2");
   expect(container.firstElementChild).toHaveAttribute("data-lit", "true");
   // Training: the zone is lit, but the clock still adds one tick a step.
-  rerender(<PhaseCounter view={eclipse({ surviveZone: { chargeFraction: 1, lit: true }, surviveClockMultiplier: 1 })} />);
+  rerender(<PhaseCounter view={eclipse({ surviveZone: { chargeFraction: 1, lit: true, clockMultiplier: 2 }, surviveClockMultiplier: 1 })} />);
   expect(container).not.toHaveTextContent("x2");
   expect(container.firstElementChild).not.toHaveAttribute("data-lit");
 });

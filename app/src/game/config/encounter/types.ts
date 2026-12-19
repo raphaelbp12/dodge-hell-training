@@ -495,8 +495,10 @@ export type SurviveZone = Readonly<{
   radiusTiles: number;
   chargeSeconds: number;
   maxChargeSeconds: number;
-  /** An integer of at least 2. */
+  /** A finite number above 1 (the lantern's 5/3 is authored as 1.6666666666666667). */
   clockMultiplier: number;
+  /** Gap E17: a wider ring, `radiusTiles` above the zone's, where the clock runs `clockMultiplier` (above 1, below the zone's) without charging, and healing and the cure of Bleeding work. */
+  outer?: Readonly<{ radiusTiles: number; clockMultiplier: number }>;
   /** Plan V61 DC-V61-9/10: HP per second a lit zone heals, even while Sick. Positive. */
   healHpPerSecond?: number;
   /** Plan V61 DC-V61-9: a lit zone ends Bleeding on every step. Only `true` is authored. */

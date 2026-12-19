@@ -34,7 +34,14 @@ export function nonnegativeNumber(value: unknown, path: string): number {
   return number;
 }
 
-/** DC-V59-15, DC-V61-6: a survive-clock multiplier, shared by the zone and the strike field. */
+/** Gap E17: a survive-clock multiplier of a zone: any finite number above 1. */
+export function zoneMultiplier(value: unknown, path: string): number {
+  const number = finiteNumber(value, path);
+  if (number <= 1) reject(path, "must be above 1");
+  return number;
+}
+
+/** DC-V59-15, DC-V61-6: the strike field's survive-clock multiplier: an integer of at least 2. */
 export function clockMultiplier(value: unknown, path: string): number {
   const number = finiteNumber(value, path);
   if (!Number.isInteger(number) || number < 2) reject(path, "must be an integer of at least 2");

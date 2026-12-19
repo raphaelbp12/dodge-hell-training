@@ -10,6 +10,7 @@ import { createAttackClocks, currentPhaseOf, isResting } from "./phase-queries";
 import { degreesToRadians } from "../config/encounter/build";
 import { derivedMarkPeriod } from "./marks";
 import { nextDrillPhaseIndex } from "../config/drill";
+import { reachesTicks } from "./survive-zone";
 export {
   createAttackClocks,
   currentPhaseOf,
@@ -369,8 +370,10 @@ function phaseEnds(state: SimulationState, enemy: EnemyState, archetype: EnemyAr
     phase.exitAfterClockSeconds === undefined
       ? phase.exitAfterSeconds !== null &&
         state.elapsedSeconds - enemy.phaseEnteredAtSeconds >= phase.exitAfterSeconds
-      : state.surviveClockTicks - enemy.phaseEnteredAtClockTicks >=
-        Math.round(phase.exitAfterClockSeconds / state.config.simulation.fixedStepSeconds);
+      : reachesTicks(
+          state.surviveClockTicks - enemy.phaseEnteredAtClockTicks,
+          Math.round(phase.exitAfterClockSeconds / state.config.simulation.fixedStepSeconds),
+        );
   // A scripted phase's own exitAfterSeconds is a minimum dwell time, not just
   // an alternate trigger: health-based advance is gated on it too, so a
   // duplicated threshold (K09, e.g. the Killer Bee Queen's phase 6 into 7)
