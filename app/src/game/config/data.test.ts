@@ -68,7 +68,7 @@ test("sourceUpscale defaults to 1 when absent and is set on the three hive appea
 
 test("every Killer Bee Queen projectile names an appearance, and the Crystal Worm keeps its body", () => {
   const queenIds = Object.keys(AUTHORED_PROJECTILES).filter(
-    (id) => id !== "crystal-worm-child-shard" && !id.startsWith("loom-") && !id.startsWith("miasma-") && !id.startsWith("patience-") && !id.startsWith("celestial-") && !id.startsWith("orrery-") && !id.startsWith("umi-") && !id.startsWith("leucoryx-") && !id.startsWith("foundry-") && !id.startsWith("switchyard-") && !id.startsWith("miko-"),
+    (id) => id !== "crystal-worm-child-shard" && !id.startsWith("loom-") && !id.startsWith("miasma-") && !id.startsWith("patience-") && !id.startsWith("celestial-") && !id.startsWith("orrery-") && !id.startsWith("umi-") && !id.startsWith("leucoryx-") && !id.startsWith("foundry-") && !id.startsWith("switchyard-") && !id.startsWith("miko-") && !id.startsWith("kaguya-") && !id.startsWith("genji-"),
   );
   expect(queenIds).toHaveLength(45);
   for (const id of queenIds) {
