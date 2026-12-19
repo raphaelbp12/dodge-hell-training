@@ -119,6 +119,21 @@ The character is about 26 pixels wide without its sword, and ours is 0.556 tiles
 
 Miko herself is our own drawing, on the boss card and in the fight. In the screenshot one of her cells is 6.19 pixels, which is 7.27 cells for one of our tiles, so she stands 2.2 tiles tall; her shots leave from 86% of the way down, near her feet. Her 1.4-tile body is not drawn. It never matters in this phase: she deals no contact damage and cannot be hurt.
 
+## Drummer Kaguya: Encounter `drummer-kaguya`
+
+Ported in phases; only phase 1, Rhythm of an Empty Heart, is done so far. Follows `sheets/kaguya.md`.
+
+### Differences From The Source
+
+- Her body is 1.0 x 2.0 tiles, with an `offsetYTiles` of -1.03 that centres it on the sprite. The extract has 2.0 x 2.0, but a wider body is stopped by the wall in phase 1. It becomes 2.0 x 2.0 when the engine can let enemies ignore walls (owner decision: the extract is followed).
+- Her nine slides are chains of eight `move-to-point` chords on the circle of radius 7 and not `orbit`: the config guard keeps orbit radius plus body circumradius inside the arena's 7.5, and a 1 x 2 body does not fit at radius 7. The chords leave her up to 0.04 tiles inside the circle.
+- A hold and slide window is 350 steps, 5.8333 s, against 5.83 s in the sheet: up to 0.03 s of drift by the ninth.
+- The lightning picture of a strike stays 0.4 s after its hit, not 2 s, so it does not read as a hazard. It is a harmless shot.
+- Strikes are drawn as a ring of the hit radius while they wait, and as a disc on the hit. The extract has no such marker.
+- The phase's 1,458 strikes are listed in full; the last ones fall after the 60 s clock and never fire.
+- Her sprite is our own drawing (9 x 16 cells, 7.27 cells a tile).
+- Not yet done: the dodge check and a screenshot of phase 1, and phases 2 to 7.
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.
