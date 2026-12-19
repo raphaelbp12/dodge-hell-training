@@ -158,4 +158,49 @@ Mate sets (offsets from the centre in tiles, **before** `sign`; the shot's place
 
 Per wave: an X wave is 38 places minus 2 x (5 or 5 or 5 or 5 or 8) holes, and 4 mates; a Y wave is 34 places minus 2 x (3 or 3 or 6), and 3 mates. The plan's "How Many Shots Fit" counts: an X wave is at most 38 + 4 = 42 shards live; the wave lasts 19.8 / 3.3 = 6.0 s, so up to 4 waves (the 4th wave's 6 s overlaps the next slot's first) is 168 shards. The implementer checks that against the shard bound.
 
+## Phase 5: Downpour On The Barren Fields (lantern)
+
+**MV-5 variant: "masks in turn"** (the script draws one of three wall masks per event at random; here the events use mask 0, 1, 2, 0, 1, 2, ... in order). The rings of 16 use the data-only random phase (one-of ring, 9 phases).
+
+**Boss**: walks from the centre out to (7, 0) in 2.9 s (2.414 tiles per second), then loops a diamond (7, 0), (0, 7), (-7, 0), (0, -7) at 2.47 tiles per second (each side is 9.8995 tiles, 4.008 s), clockwise on screen. The boss's place matters twice: the wall events use it (P5-10) and its own shot is left behind it along the path (P5-9). Engine: `subPhases` of `move-to-point`: sub-phase 0 to (7, 0) at 4.0 tiles per second for 2.9 s (the dancer enters from the previous phase's end at (0, -9), and catches the path point within the 2.9 s), then sub-phases each of 4.008 s at 2.47 tiles per second to (0, 7), (-7, 0), (0, -7), (7, 0), repeating (15 sub-phases of 4.008 s: 60.1 s); the last lasts 99 s. A `waypoint-loop` counts its age from the spawn and so cannot be used for a boss in this phase.
+
+**Lantern**: `Still`: the lantern chases the centre point at 3 tiles per second, so it stands at (0, 0). Engine: spawned at the centre, `movement: {"kind": "stationary"}`.
+
+| # | Shooter | Shot | Count, gap | Period | First | Angle | Place | Stops | Engine |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P5-1 | HB at (0, 5.5) | HB:13 (warning, damage 0, speed 0, lifetime 1.0 s) | 1 | 6.0 | 2.0 | 270 | (0, 5.5) | end | `genji-hb-13` stationary marker: `spread {shots 1, arcDegrees 0, aim fixed, fixedBearingDegrees 270, emitterRadiusTiles 0}`, `volleyOrigins {positionsTiles [(0,5.5)]}`, `marks {bursts [[2.0]], periodSeconds 6.0}` |
+| P5-2 | HD at (0, -5.5) | HD:3 (warning) | 1 | 6.0 | 2.0 | 90 | (0, -5.5) | end | as P5-1 with `genji-hd-3`, `fixedBearingDegrees 90`, origin (0, -5.5) |
+| P5-3 | HB at (0, 7) | HB:1 (Ice Shard, 70, exposed 3 s) | 16, 22.5 (a ring of 16) | 6.0 | 3.0 | random | (0, 7) | end | `genji-hb-1`: `pattern one-of` of 9 `ring {arms 16, emitterRadiusTiles 0, initialPhaseDegrees 2.5 i (i = 0..8), clockwiseDegreesPerSecond 0}`, `volleyOrigins {positionsTiles [(0,7)]}`, `marks {bursts [[3.0]], periodSeconds 6.0}` |
+| P5-4 | HD at (0, -7) | HD:0 (Ice Shard, same values) | 16, 22.5 | 6.0 | 3.0 | random | (0, -7) | end | as P5-3 with `genji-hd-0`, origin (0, -7) |
+| P5-5 | HA at (5.5, 0) | HA:40 (warning, speed 0) | 1 | 6.0 | 5.0 | 180 | (5.5, 0) | end | as P5-1 with `genji-ha-40`, `fixedBearingDegrees 180`, `bursts [[5.0]]` |
+| P5-6 | HC at (-5.5, 0) | HC:3 (warning, speed 0) | 1 | 6.0 | 5.0 | 0 | (-5.5, 0) | end | as P5-1 with `genji-hc-3`, `fixedBearingDegrees 0`, `bursts [[5.0]]` |
+| P5-7 | HA at (7, 0) | HA:3 (Ice Shard) | 16, 22.5 | 6.0 | 6.0 | random | (7, 0) | end | as P5-3 with `genji-ha-3`, origin (7, 0), `bursts [[6.0]]` |
+| P5-8 | HC at (-7, 0) | HC:0 (Ice Shard) | 16, 22.5 | 6.0 | 6.0 | random | (-7, 0) | end | as P5-3 with `genji-hc-0`, origin (-7, 0), `bursts [[6.0]]` |
+| P5-9 | G (the boss) | G:8 (Water Spinner, damage 70, speed 0, lifetime 11 s, spins) | 1 | 0.4 | 3.0 | 0 | the boss's place | end | `genji-g-8` stationary (see the Stationary shot rule: `accelerating`, `speedTilesPerSecond 0`, `delaySeconds 10.99`, a large acceleration, `rangeTiles 0.02`): `spread {shots 1, arcDegrees 0, aim fixed, fixedBearingDegrees 0, emitterRadiusTiles 0}`, `marks {bursts [[3.0]], periodSeconds 0.4}` from the boss (it moves, so the trail follows the boss's sub-phase path). The spin (Rotation 180) is lost: **G5**. At most 11 / 0.4 = 28 spinners are alive |
+| P5-10 | G (the boss), "walls" | G:7 (Water Twirl, 100) | 1 per place, four lines per slot | 4.0 | 16.6 (11 events: 16.6, 20.6, ..., 56.6) | a and a + 180, `a` = 40 on an even edge and 130 on an odd edge | from the boss's place at the event, along the line through the boss at right angles to `a`, 26 slots 1 tile apart (see below) | end | **G2** (suspected: walls on a moving boss) |
+
+**The wall of P5-10.** At each event the boss stands at `g` (table below). Let `a` be 40 degrees when the edge number is even and 130 when it is odd, `n = (cos a, sin a)` the heading and `u = (-sin a, cos a)` the line. The edge number is `floor((T - 2.9) / 4.008) mod 4` with T the event time, the same index as the table. The mask is one of three strings of 26 slots; a `#` at slot `i` means a wall at `k = i - 12.5`. A `#` fires four shots: from `g + u k - n` heading `a + 180`; from `g + u k` heading `a`; from `g + u k` heading `a + 180`; from `g + u k + n` heading `a`.
+
+| Mask | String | `#` count | Shots per event |
+| --- | --- | --- | --- |
+| 0 | `#######.#.#.#.#.#.#######.` | 19 | 76 |
+| 1 | `.######..###...###..######` | 18 | 72 |
+| 2 | `#########..###..#########.` | 21 | 84 |
+
+| Event | T (s) | Edge | `a` | `g` (x, y), the boss's place | Mask (MV-5) |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 16.6 | 3 | 130 | (2.93, -4.07) | 0 |
+| 1 | 20.6 | 0 | 40 | (4.09, 2.91) | 1 |
+| 2 | 24.6 | 1 | 130 | (-2.90, 4.10) | 2 |
+| 3 | 28.6 | 2 | 40 | (-4.11, -2.89) | 0 |
+| 4 | 32.6 | 3 | 130 | (2.87, -4.13) | 1 |
+| 5 | 36.6 | 0 | 40 | (4.14, 2.86) | 2 |
+| 6 | 40.6 | 1 | 130 | (-2.85, 4.15) | 0 |
+| 7 | 44.6 | 2 | 40 | (-4.17, -2.83) | 1 |
+| 8 | 48.6 | 3 | 130 | (2.82, -4.18) | 2 |
+| 9 | 52.6 | 0 | 40 | (4.20, 2.80) | 0 |
+| 10 | 56.6 | 1 | 130 | (-2.79, 4.21) | 1 |
+
+(`g` is the script's path at T; the boss follows it at 8 tiles per second and is on it. An event whose `T` is after the phase ends does not fire: the phase lasts 60 s alone, less when a player stays in the lantern's ring.) Data-only way: 22 attacks `genji-p5-wall-<event>-forward` (heading `a`; origins `g + u k` and `g + u k + n` for every `#` of the event's mask) and `genji-p5-wall-<event>-back` (heading `a + 180`; origins `g + u k - n` and `g + u k`), each `spread {shots 1, arcDegrees 0, aim fixed, fixedBearingDegrees a or a + 180, emitterRadiusTiles 0}`, `volleyOrigins` listing the places as arena-relative points (up to 42 each), `marks {bursts [[event T]]}`. That is data-only and exact for the MV-5 variant, but it freezes the boss position: it would not follow a boss that moves differently.
+
 <!-- END -->
