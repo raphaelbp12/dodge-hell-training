@@ -337,4 +337,42 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 - Genji is up to 0.8 tiles off during his first 1.5 s.
 - HA:2 and HB:0 are the same shot twice. One id is enough in data; the sheet keeps both names so that each row can be checked.
 
+## Phase 7: Surging Rapids (damage, 46.4 s)
+
+**MV-5 variant: none needed.** Nothing is drawn for the phase as a whole.
+
+**Boss**: circles **outside the arena**, radius 9 at -73 - 16.25 T degrees. Our walls hold him at x ±6.8 and y ±8.3 (**G7**). Engine: 46 `move-to-point` sub-phases along the held-back circle, the first 1.5 s at 8 tiles/s, the others 1 s. A plain `orbit` of radius 6.8 at 16.25 degrees/s counter-clockwise is the simple way: one entry, up to 2.2 tiles inside his place. He fires nothing in our data; the rig fires his shots from the right place.
+
+| # | Shooter | Shot | Count x gap | Period | First | Angle | Place | Stops | Engine (all on the rig) |
+| - | ------- | ---- | ----------- | -----: | ----: | ----- | ----- | ----- | ------ |
+| 1 | H3 | H3:2 | 3 x 120 | list P2, repeats after 32.4 | 0 | random | (0, 0) | end | `RANDOM(3, 0, 120, 12)`, `AT((0, 0))`, `marks.bursts`: one inner burst per time of P2, `periodSeconds: 32.4` |
+| 2 | H3 | H3:15 | 4 x 90 | list P15, after 32.0 | 0.4 | random | (0, 0) | end | `RANDOM(4, 0, 90, 12)`, P15, `periodSeconds: 32` |
+| 3 | H3 | H3:16 | 3 x 120 | list P16, after 31.4 | 0.8 | random | (0, 0) | end | `RANDOM(3, 0, 120, 12)`, P16, `periodSeconds: 31.4` |
+| 4 | H1 | H1:5 | 3 x 120 | 9 volleys 0.2 apart, then 1.4 | 0.2 | 287 + 5 per volley, never reset | (0, 0) | end | `RING(3, 0, 287, 0, 0)`, `perVolleyAdvanceDegrees: 5`, `MARKS([0.2, 0.4, .., 1.8], 3)` |
+| 5 | H1 | H1:30 | 3 x 120 | as row 4 | 0.2 | 289 + 5 per volley | (0, 0) | end | as row 4 with 289 |
+| 6 | G | G:2 | 3 x 20 in each of 3 arms 120 apart | 2.0 | 3.85 | outward + 139 | radius 9 at -73 - 16.25 T | end | nine attacks: `RING(1, 9, -73, -16.25, o)`, o = 139, 159, 179, each + 0, 120, 240, `MARKS([3.85], 2)` |
+| 7 | HA | HA:0 | 1 from each of 2 places | 0.6, twice each | 8.08 and 8.28 | 90 | (x, -10) and (x - 7, -10), x random 0 to 7, the same for both volleys | end | as row 7 of phase 2 with `marks {bursts: [[8.08, 8.28]], periodSeconds: 0.6}` |
+
+**The times**, in seconds from the phase's start:
+
+- P2: 0, 1.2, 2.2, 3.4, 4.2, 5.6, 6.4, 7.6, 8.8, 10.4, 11.4, 12.4, 13.8, 15.0, 16.2, 17.2, 18.6, 20.4, 21.6, 23.4, 24.8, 26.0, 27.0, 28.6, 29.6, 30.8, 31.6, then + 32.4.
+- P15: 0.4, 2.0, 3.4, 5.0, 5.8, 7.2, 8.8, 10.2, 11.2, 12.0, 13.6, 15.2, 16.4, 17.6, 19.0, 20.0, 21.8, 22.4, 24.0, 24.6, 25.4, 26.8, 28.2, 29.2, 30.8, then + 32.0.
+- P16: 0.8, 2.4, 4.0, 4.8, 5.8, 6.4, 7.8, 9.2, 10.2, 11.6, 12.4, 13.4, 15.0, 16.0, 17.6, 18.4, 19.8, 21.4, 23.0, 24.8, 26.0, 27.2, 28.8, 30.4, 31.2, then + 31.4.
+
+**Check values**
+
+| Row | First three volleys |
+| --- | ------------------- |
+| 1 to 3 | 0, 1.2, 2.2; 0.4, 2.0, 3.4; 0.8, 2.4, 4.0 from (0, 0) |
+| 4 | 0.2, 0.4, 0.6: 287, 292, 297 and + 120, + 240. Volley 10 is at 3.2 with 332 |
+| 5 | the same times: 289, 294, 299 |
+| 6 | 3.85 (-6.426, -6.301) 3.44; 5.85 (-8.805, -1.862) 330.94; 7.85 (-8.427, 3.161) 298.44; then + 20, + 40 and the two other arms |
+| 7 | 8.08, 8.28, 8.68: heading 90, two places 7 apart |
+
+**Remaining differences**
+
+- Genji's sprite is up to 2.2 tiles nearer the centre than in the script, so his shots of row 6 seem to start beside him. With his place corrected to ours instead, the shots would start up to 2.2 tiles too near.
+- Random circles step by 10 degrees in rows 1 and 3 (up to 5 off) and 7.5 in row 2 (up to 3.75 off).
+- He is up to 1.1 s late on his circle at the start.
+
 <!-- NEXT -->
