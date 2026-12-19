@@ -79,6 +79,7 @@ The critic's approval does not replace the independent `/code-review high <numbe
 | MV-12 | Sizes follow "Sprite Sizes" and are never chosen by eye | the owner asked for fixed ratios |
 | MV-13 | In a study nothing is read as known. Every value of ours, every rule of these documents and every earlier explanation is challenged against the sources and recordings, and every difference is listed, however small | the owner's instruction during the run, 2026-12-19 |
 | MV-14 | The extract is the main source of truth and the wiki complements it. Where the extract gives a value, it wins. Only where both are silent does a recording of the real fight decide, then Umi Practice, then Umi Simulator, and the row says so | the owner's instruction during the run, 2026-12-19. The extract has Umi's shots but no script of her fight |
+| MV-15 | B also builds a rest between phases, `restSeconds`, as a general feature. It is never shown or counted as a phase | the owner's instruction during the run, 2026-12-19. An exception to MV-10 |
 
 ## Sprite Sizes
 
@@ -237,6 +238,6 @@ The orchestrator fills this in during the run.
 | A1, second version | running | - | Two Opus studies: the wiki and both fan games read first-hand, and recordings of the real fight (`umi-footage.md`). Nothing is read as known (MV-13) |
 | A1, sources | done | 2e53d22 | 46 differences, all 41 shots and 60 attacks labelled. Where MV-14's order disagrees with the review's, MV-14 wins |
 | A2 Miko, Kaguya, Genji | done | afe5f42, a7be418, 84f938d | Opus derived every number again: 83, 82 and 69 fires. Damage phases are 46.4 s, so the clock totals above changed |
-| Engine gaps | done | - | [engine-gaps.md](engine-gaps.md): three engine changes (E1 shared random place, E2 player in front, E3 body offset), seventeen data-only ways. The hit body stays 0.45, as "Sprite Sizes" fixes; 0.50 is the owner's question. The rests between phases are left out |
+| Engine gaps | done | - | [engine-gaps.md](engine-gaps.md): four engine changes (E1 shared random place, E2 player in front, E3 body offset, E19 rest between phases), sixteen data-only ways. The hit body stays 0.45, as "Sprite Sizes" fixes; 0.50 is the owner's question. The rests add to the clock totals above: 31.8 s for Miko, 31.6 s for Kaguya and 37.0 s for Genji, if the survive clock runs in a rest |
 | Arena height | decided | - | `moonlight-courtyard` becomes 19 tiles tall, as the extract's floor. It changes Miko's fingerprint, so it is made right after B, before the lanes start, together with C1's bump to `dancer-miko-paladin-v2`. C1 also corrects what its sheet found in Beauty is Solitary |
 | Dancers' footage study | running | - | Added after the owner's remark: recordings check the sizes, angles and cadences of Miko, Kaguya and Genji (`dancers-footage.md`). The sheets keep the extract's values; a measured disagreement is listed for the owner |
