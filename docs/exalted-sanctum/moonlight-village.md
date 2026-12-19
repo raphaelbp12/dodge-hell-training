@@ -194,6 +194,7 @@ Built from [the sheet](sheets/genji.md), in the plan's order. Training only and 
 | Shots are points that hit within 0.5 tiles of the player on both axes | the same | `hitSquareHalfTiles: 0.5` on every shot |
 | The 1.0 s wait before the first phase is left out | the script waits 1.0 s | the fight starts at once; the 3 s countdown is ours |
 | A drill loop of phase 1 starts him where he stands, not at the centre | he starts at the centre | his path and his rig are laid out from the centre |
+| `genji-bolt-variant-*` draws one still frame, 0x76 (16 x 8 cells) | the extract animates two frames of 0.3 s, 0x76 and 0x154 (15 x 10 cells) | looks only (E16); not built. The frames differ in shape, not only in colour, so `tintCycle` cannot draw them |
 | `genji-bubble-*` is always the picture 0xDF | the extract picks one of three pictures (0xDF, 0xE2, 0xE3) at random | looks only (E16); not built. The three differ in shape and size, not only in colour, so `tintChoices` cannot draw them |
 
 ### Phase 1: Unyielding Water On Stone
