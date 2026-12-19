@@ -1307,7 +1307,6 @@
       "patternSelection": "random"
     }
   ],
-  "despawnAfterSeconds": 60.3,
   "phases": [
     {
       "id": "phase-7-light-within-the-storm",

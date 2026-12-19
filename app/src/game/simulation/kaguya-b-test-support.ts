@@ -10,22 +10,9 @@ export const phaseIndex = (id: string): number => {
   return index;
 };
 
-/**
- * A drill that starts after phase 1 keeps what the fight's own start spawned for phase 1 (its pattern helper, walls and lantern);
- * a real fight removes them at the phase's end. They are taken out here, so that only the drilled phase is on the field.
- */
+/** A drill of the named phases: only their own helpers and lantern exist (the phases' spawns leave with the phase). */
 export function startDrill(phases: string[], seed = SEED): State {
-  const indices = phases.map(phaseIndex);
-  const state = createSimulation(CONFIG, seed, { drill: { phaseIndices: indices, loop: false } });
-  if (Math.min(...indices) > 0) {
-    // A lantern phase's entry already replaced the first lantern; only a damage phase leaves it.
-    const lanterns = state.enemies.filter((enemy) => enemy.archetypeId === "kaguya-lantern");
-    const bossPhases = CONFIG.archetypes["kaguya-drummer"]!.phases;
-    const drilledLantern = indices.some((index) => bossPhases[index]!.spawns?.some((spawn) => spawn.archetypeId === "kaguya-lantern"));
-    const firstLantern = drilledLantern ? undefined : lanterns[0];
-    state.enemies = state.enemies.filter((enemy) => enemy !== firstLantern && !/^kaguya-(centre-1|wall-)/.test(enemy.archetypeId));
-  }
-  return state;
+  return createSimulation(CONFIG, seed, { drill: { phaseIndices: phases.map(phaseIndex), loop: false } });
 }
 
 export type RunB = Run & { hitPlaces: Vector2[]; conditions: { time: number; keys: string[] }[] };

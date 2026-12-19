@@ -355,13 +355,13 @@
       }
     },
     "drummer-kaguya": {
-      "rulesVersion": "drummer-kaguya-paladin-v1",
+      "rulesVersion": "drummer-kaguya-paladin-v2",
       "displayName": "Drummer Kaguya",
       "primaryArchetype": "kaguya-drummer",
       "arenaId": "moonlight-courtyard",
       "playerSpawnTiles": { "x": 0, "y": 4 },
       "maxConcurrentMinions": 5,
-      "surviveSeconds": 212.8,
+      "surviveSeconds": 365.6,
       "surviveZone": {
         "archetype": "kaguya-lantern",
         "radiusTiles": 1.75,

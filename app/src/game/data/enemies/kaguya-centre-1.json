@@ -185,7 +185,6 @@
       "patternSelection": "cycle"
     }
   ],
-  "despawnAfterSeconds": 60.3,
   "phases": [
     {
       "id": "phase-1-rhythm-of-an-empty-heart",
@@ -198,7 +197,6 @@
         "kind": "stationary"
       },
       "progression": null,
-      "exitAfterClockSeconds": 60,
       "attacks": [
         {
           "id": "pinwheel-11",
@@ -14869,19 +14867,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "phase-1-over",
-      "enterAtHpFraction": 1,
-      "exitAfterSeconds": null,
-      "telegraphSeconds": 0,
-      "invulnerableOnEnterSeconds": 0,
-      "telegraphColor": "amber",
-      "movement": {
-        "kind": "stationary"
-      },
-      "progression": null,
-      "attacks": []
     }
   ]
 }

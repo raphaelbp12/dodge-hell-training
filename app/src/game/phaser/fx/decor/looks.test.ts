@@ -101,8 +101,8 @@ it.each(sprites.filter((sprite) => sprite.positionShare === 0.5 && !fromSource.h
 });
 
 it("centres the sprite of every boss that can be struck on its hit area, so the size check above covers it", () => {
-  for (const { id, art, cellsPerTile, positionShare } of sprites) {
-    const { health, phases, body } = enemyFiles[`../../../data/enemies/${id}.json`]!;
+  for (const { id, positionShare } of sprites) {
+    const { health, phases } = enemyFiles[`../../../data/enemies/${id}.json`]!;
     const struck = health !== undefined || phases.some((phase) => phase.strikeClockMultiplier !== undefined);
     // Miko and Umi are the exceptions: the extract strikes them at their position, near their feet, and draws them above it.
     if (struck && id !== "miko-dancer" && id !== "umi-boss") expect(positionShare, `${id}: move the hit area with body.offsetYTiles, not the sprite with positionShare`).toBe(0.5);

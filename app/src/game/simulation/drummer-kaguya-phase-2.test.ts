@@ -1,17 +1,12 @@
 import { expect, test } from "vitest";
 import { IDLE_INPUT } from "./test-support";
-import { apart, bossAt, CONFIG, distance, expectVolley, fight, headings, polar, SLOW, volleyAt, wrap, type Run, type State } from "./kaguya-test-support";
+import { apart, bossAt, CONFIG, distance, expectVolley, fight, headings, polar, SLOW, volleyAt, wrap, type Run } from "./kaguya-test-support";
 
 // Thunder Dome against its sheet, docs/exalted-sanctum/sheets/kaguya.md. The numbers are the sheet's, typed here and
 // not read from our data. Run as a drill of the phase (found by its id), 47 s alone in a far corner.
 const PHASE = CONFIG.archetypes["kaguya-drummer"]!.phases.findIndex((phase) => phase.id === "phase-2-thunder-dome");
 let memo: Run | undefined;
-/** A drill still opens with phase 1's helpers (they outlive the sub-phases that would remove them); this phase is checked without them. */
-const withoutPhaseOne = (state: State) => {
-  state.enemies = state.enemies.filter((enemy) => !/^kaguya-(centre-1|wall-.)$/.test(enemy.archetypeId) && !(enemy.archetypeId === "kaguya-lantern" && enemy.phaseIndex < 2));
-  return IDLE_INPUT;
-};
-const run = (): Run => (memo ??= fight({ phase: PHASE, seconds: 47, input: withoutPhaseOne }));
+const run = (): Run => (memo ??= fight({ phase: PHASE, seconds: 47 }));
 const her = (time: number) => polar(1.15, -35.8 * time);
 
 test("the phase is found by its id, clears after 46.4 s of the survive clock, and she circles at radius 1.15, 35.8 degrees a second counter-clockwise", { timeout: SLOW }, () => {
@@ -72,7 +67,6 @@ test("2.4 and 2.5: the mark, five pairs of two shots 15 degrees apart and twelve
     phase: PHASE,
     seconds: 16,
     input: (state) => {
-      withoutPhaseOne(state);
       for (const shard of state.shards)
         if (shard.projectileId === "kaguya-ha-12" && !seen.has(shard.id)) {
           seen.add(shard.id);

@@ -15,7 +15,6 @@
   "contactArmorPiercing": false,
   "contactCooldownSeconds": 0,
   "blocksPlayer": false,
-  "despawnAfterSeconds": 61,
   "phases": [
     {
       "id": "phase-1-rhythm-of-an-empty-heart",
@@ -32,30 +31,11 @@
         "approachSpeedTilesPerSecond": 3
       },
       "progression": null,
-      "exitAfterClockSeconds": 60,
-      "attacks": []
-    },
-    {
-      "id": "phase-1-rhythm-of-an-empty-heart-parked",
-      "enterAtHpFraction": 1,
-      "exitAfterSeconds": 1000,
-      "telegraphSeconds": 0,
-      "invulnerableOnEnterSeconds": 0,
-      "telegraphColor": "amber",
-      "movement": {
-        "kind": "move-to-point",
-        "target": {
-          "x": 0,
-          "y": -60
-        },
-        "speedTilesPerSecond": 100
-      },
-      "progression": null,
       "attacks": []
     },
     {
       "id": "phase-3-chorus-of-thundering-drums",
-      "enterAtHpFraction": 1,
+      "enterAtHpFraction": 0.75,
       "exitAfterSeconds": null,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
@@ -64,7 +44,6 @@
         "kind": "stationary"
       },
       "progression": null,
-      "exitAfterClockSeconds": 60,
       "subPhases": [
         {
           "id": "join",
@@ -101,26 +80,8 @@
       "attacks": []
     },
     {
-      "id": "phase-3-chorus-of-thundering-drums-parked",
-      "enterAtHpFraction": 1,
-      "exitAfterSeconds": 1000,
-      "telegraphSeconds": 0,
-      "invulnerableOnEnterSeconds": 0,
-      "telegraphColor": "amber",
-      "movement": {
-        "kind": "move-to-point",
-        "target": {
-          "x": 0,
-          "y": -60
-        },
-        "speedTilesPerSecond": 100
-      },
-      "progression": null,
-      "attacks": []
-    },
-    {
       "id": "phase-7-light-within-the-storm",
-      "enterAtHpFraction": 1,
+      "enterAtHpFraction": 0.5,
       "exitAfterSeconds": null,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,

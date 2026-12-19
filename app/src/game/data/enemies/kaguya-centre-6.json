@@ -15,7 +15,6 @@
   "contactArmorPiercing": false,
   "contactCooldownSeconds": 0,
   "blocksPlayer": false,
-  "despawnAfterSeconds": 46.7,
   "phases": [
     {
       "id": "phase-6-unfaltering-drums",

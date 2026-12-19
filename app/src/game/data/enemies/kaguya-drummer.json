@@ -1385,17 +1385,18 @@
         {
           "archetype": "kaguya-centre-1",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.001
-          }
+          },
+          "staysThroughSubPhases": true
         },
         {
           "archetype": "kaguya-lantern",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "offsets-from-owner",
@@ -1408,7 +1409,8 @@
                 "headingDegrees": 0
               }
             ]
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "restSeconds": 5.4
@@ -1441,7 +1443,8 @@
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.001
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "restSeconds": 5.2
@@ -1576,17 +1579,19 @@
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.001
-          }
+          },
+          "staysThroughSubPhases": true
         },
         {
           "archetype": "kaguya-lantern",
           "count": 1,
           "despawnOnExit": true,
-          "startPhaseIndex": 2,
+          "startPhaseIndex": 1,
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.001
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "restSeconds": 5.4
@@ -1616,7 +1621,8 @@
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.001
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "restSeconds": 5.2
@@ -1847,12 +1853,13 @@
         {
           "archetype": "kaguya-centre-5",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.001
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "restSeconds": 5.2
@@ -2011,12 +2018,13 @@
         {
           "archetype": "kaguya-centre-6",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.001
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "restSeconds": 5.2
@@ -2093,22 +2101,24 @@
         {
           "archetype": "kaguya-centre-7",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.001
-          }
+          },
+          "staysThroughSubPhases": true
         },
         {
           "archetype": "kaguya-lantern",
           "count": 1,
-          "despawnOnExit": false,
-          "startPhaseIndex": 4,
+          "despawnOnExit": true,
+          "startPhaseIndex": 2,
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.001
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ]
     }

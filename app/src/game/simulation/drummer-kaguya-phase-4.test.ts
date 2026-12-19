@@ -1,17 +1,11 @@
 import { expect, test } from "vitest";
-import { IDLE_INPUT } from "./test-support";
-import { bossAt, CONFIG, distance, expectVolley, fight, headings, polar, SLOW, volleyAt, wrap, type Run, type State } from "./kaguya-test-support";
+import { bossAt, CONFIG, distance, expectVolley, fight, headings, polar, SLOW, volleyAt, wrap, type Run } from "./kaguya-test-support";
 
 // Lightning Rod, variant "orbit", against its sheet, docs/exalted-sanctum/sheets/kaguya.md. The numbers are the sheet's,
 // typed here and not read from our data. Run as a drill of the phase (found by its id), 47 s alone in a far corner.
 const PHASE = CONFIG.archetypes["kaguya-drummer"]!.phases.findIndex((phase) => phase.id === "phase-4-lightning-rod");
-/** A drill still opens with phase 1's helpers (see phase 2's test); this phase is checked without them. */
-const withoutPhaseOne = (state: State) => {
-  state.enemies = state.enemies.filter((enemy) => !/^kaguya-(centre-1|wall-.)$/.test(enemy.archetypeId) && !(enemy.archetypeId === "kaguya-lantern" && enemy.phaseIndex < PHASE));
-  return IDLE_INPUT;
-};
 let memo: Run | undefined;
-const run = (): Run => (memo ??= fight({ phase: PHASE, seconds: 47, input: withoutPhaseOne }));
+const run = (): Run => (memo ??= fight({ phase: PHASE, seconds: 47 }));
 /** The sheet's times are the helper's own; ours leave one step (0.017 s) after them at most. */
 const EARLY = 0.02;
 const volley = (id: string, time: number) => volleyAt(run(), id, time - EARLY);

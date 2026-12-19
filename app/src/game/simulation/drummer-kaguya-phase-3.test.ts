@@ -1,17 +1,11 @@
 import { expect, test } from "vitest";
-import { IDLE_INPUT } from "./test-support";
-import { apart, bossAt, CONFIG, distance, fight, polar, SLOW, volleyAt, wrap, type Run, type State } from "./kaguya-test-support";
+import { apart, bossAt, CONFIG, distance, fight, polar, SLOW, volleyAt, wrap, type Run } from "./kaguya-test-support";
 
 // Chorus of Thundering Drums against its sheet, docs/exalted-sanctum/sheets/kaguya.md. The numbers are the sheet's,
 // typed here and not read from our data. Run as a drill of the phase (found by its id), 61 s alone in a far corner.
 const PHASE = CONFIG.archetypes["kaguya-drummer"]!.phases.findIndex((phase) => phase.id === "phase-3-chorus-of-thundering-drums");
-/** A drill still opens with phase 1's helpers (see phase 2's test); this phase is checked without them. */
-const withoutPhaseOne = (state: State) => {
-  state.enemies = state.enemies.filter((enemy) => !/^kaguya-(centre-1|wall-.)$/.test(enemy.archetypeId) && !(enemy.archetypeId === "kaguya-lantern" && enemy.phaseIndex < PHASE));
-  return IDLE_INPUT;
-};
 let memo: Run | undefined;
-const run = (): Run => (memo ??= fight({ phase: PHASE, seconds: 61, input: withoutPhaseOne }));
+const run = (): Run => (memo ??= fight({ phase: PHASE, seconds: 61 }));
 /** Her helpers are born one step before the script's tick, so their rows come up to 0.011 s before the sheet's times. */
 const EARLY = 0.02;
 const at = (shots: ReturnType<typeof volleyAt>, place: { x: number; y: number }, tiles = 0.1) => shots.filter((shot) => distance(shot.position, place) <= tiles);
