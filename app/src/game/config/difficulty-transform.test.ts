@@ -195,3 +195,14 @@ test("a sub-phase scales against its own anchor, not its phase's", () => {
     expect(scaled.subPhases![index].durationSeconds).toBe(sub.durationSeconds);
   }
 });
+
+test("a rest keeps its length at every multiplier", () => {
+  const primary = QUEEN.archetypes[QUEEN.primaryArchetypeId];
+  const [first, ...rest] = primary.phases;
+  const withRest: EncounterConfig = {
+    ...QUEEN,
+    archetypes: { ...QUEEN.archetypes, [QUEEN.primaryArchetypeId]: { ...primary, phases: [{ ...first, restSeconds: 5.4 }, ...rest] } },
+  };
+  const result = applyDifficultyMultipliers(withRest, { fireRateMultiplier: 2, damageMultiplier: 2, healthMultiplier: 2 });
+  expect(result.archetypes[QUEEN.primaryArchetypeId].phases[0].restSeconds).toBe(5.4);
+});

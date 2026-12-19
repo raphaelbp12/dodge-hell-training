@@ -37,6 +37,30 @@ OBJECTS = """<?xml version="1.0" encoding="utf-8"?>
       <ConditionEffect duration="4">Curse</ConditionEffect>
     </Projectile>
   </Object>
+  <Object id="MV Pattern Helper 1" type="0x4">
+    <Projectile id="16">
+      <Damage>100</Damage><Speed>40</Speed><LifetimeMS>4000</LifetimeMS><Acceleration>-40</Acceleration>
+    </Projectile>
+    <Projectile id="15">
+      <Damage>70</Damage><Speed>0</Speed><LifetimeMS>1200</LifetimeMS>
+    </Projectile>
+    <Projectile id="38">
+      <Damage>30</Damage><Speed>35</Speed><LifetimeMS>8000</LifetimeMS><Acceleration>-5</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+    </Projectile>
+    <Projectile id="26">
+      <Damage>40</Damage><Speed>35</Speed><LifetimeMS>9000</LifetimeMS><Acceleration>-80</Acceleration>
+      <AccelerationDelay>4500</AccelerationDelay><SpeedClamp>10</SpeedClamp>
+      <Amplitude>0.8</Amplitude><Frequency>2</Frequency>
+    </Projectile>
+    <Projectile id="0">
+      <Damage>120</Damage><Speed>30</Speed><LifetimeMS>8000</LifetimeMS>
+      <Amplitude>3.5</Amplitude><Frequency>1</Frequency>
+    </Projectile>
+    <Projectile id="31">
+      <Damage>10</Damage><Speed>30</Speed><LifetimeMS>8000</LifetimeMS>
+    </Projectile>
+  </Object>
   <Object id="MV Pattern Helper 2" type="0x3">
     <Projectile id="7">
       <Damage>75</Damage><Speed>24</Speed><LifetimeMS>8000</LifetimeMS>
@@ -68,9 +92,9 @@ def shot(object_id, projectile_id):
     return next(p for p in obj.findall("Projectile") if p.get("id", "0") == projectile_id)
 
 
-def convert(object_id, projectile_id):
+def convert(object_id, projectile_id, mirrored=False):
     with contextlib.redirect_stderr(io.StringIO()) as err:
-        _, entry = cs.convert(shot(object_id, projectile_id), object_id, projectile_id, "x.xml")
+        _, entry = cs.convert(shot(object_id, projectile_id), object_id, projectile_id, "x.xml", mirrored)
     return entry, err.getvalue()
 
 
@@ -157,10 +181,64 @@ class ConvertTests(unittest.TestCase):
             {"kind": "wavy", "rangeTiles": 6, "amplitudeTiles": 0.5, "frequencyHz": 1},
         )
 
-    def test_final_speed_zero_becomes_0_05_and_says_so(self):
-        entry, err = convert("MV Pattern Helper 2", "6")
-        self.assertEqual(entry["motion"]["finalSpeedTilesPerSecond"], 0.05)
-        self.assertIn("0.05", err)
+    def test_a_shot_that_slows_to_a_stop_is_a_path_that_stands_until_its_life_is_over(self):
+        # Miko sheet, Helper 1:16: 4 tiles/s, braking at 4 tiles/s^2, life 4 s. `accelerating` would end it after 0.98 s.
+        entry, _ = convert("MV Pattern Helper 1", "16")
+        self.assertEqual(entry["speedTilesPerSecond"], 4)
+        self.assertEqual(entry["motion"], {"kind": "path", "legs": [{"seconds": 1, "endSpeedTilesPerSecond": 0}, {"seconds": 3}]})
+
+    def test_a_delayed_stop_starts_with_a_leg_that_only_waits(self):
+        # Miko sheet, Helper A:38: 3.5 tiles/s, braking by 0.5 tiles/s^2 from 1 s, stopping at 7 s, life 8 s.
+        entry, _ = convert("MV Pattern Helper 1", "38")
+        self.assertEqual(entry["motion"]["legs"], [{"seconds": 1}, {"seconds": 7, "endSpeedTilesPerSecond": 0}])
+
+    def test_a_stop_at_the_end_of_life_is_still_a_path(self):
+        entry, _ = convert("MV Pattern Helper 2", "6")
+        self.assertEqual(entry["motion"], {"kind": "path", "legs": [{"seconds": 3, "endSpeedTilesPerSecond": 0}]})
+
+    def test_speed_zero_is_a_path_with_one_moving_leg(self):
+        # Miko sheet, Helper 1:15: a petal that stands for 1.2 s.
+        entry, _ = convert("MV Pattern Helper 1", "15")
+        self.assertEqual(entry["speedTilesPerSecond"], 0)
+        self.assertEqual(entry["motion"], {"kind": "path", "legs": [{"seconds": 1.2, "endSpeedTilesPerSecond": 0.001}]})
+
+    def test_a_wave_that_changes_speed_is_a_path_within_0_05_tiles(self):
+        # Miko sheet, Helper 1:26: launch speed 3.6739 and launch heading 17.7 degrees clockwise (sqrt(3.5^2 + 1.117^2), atan(1.117 / 3.5)).
+        entry, err = convert("MV Pattern Helper 1", "26")
+        self.assertEqual(entry["motion"]["kind"], "path")
+        self.assertAlmostEqual(entry["speedTilesPerSecond"], 3.6739, places=3)
+        self.assertIn("launch heading +17.7", err)
+        self.assertLessEqual(self.wave_error(entry, "26", 17.7), cs.FIT_TOLERANCE_TILES)
+
+    def test_a_mirrored_wave_swings_to_the_other_side_first(self):
+        entry, err = convert("MV Pattern Helper 1", "26", mirrored=True)
+        plain, _ = convert("MV Pattern Helper 1", "26")
+        self.assertIn("launch heading -17.7", err)
+        self.assertAlmostEqual(entry["speedTilesPerSecond"], 3.6739, places=3)
+        self.assertLessEqual(self.wave_error(entry, "26", -17.7, mirrored=True), cs.FIT_TOLERANCE_TILES)
+        self.assertLess(entry["motion"]["legs"][0]["turnRateDegreesPerSecond"] * plain["motion"]["legs"][0]["turnRateDegreesPerSecond"], 0)
+
+    def test_a_plain_wave_stays_wavy_but_its_mirror_is_a_path(self):
+        # Genji sheet, H1:0: 3.5 tiles to each side; the mirrored copy cannot be `wavy`.
+        entry, _ = convert("MV Pattern Helper 1", "0")
+        self.assertEqual(entry["motion"]["kind"], "wavy")
+        mirrored, err = convert("MV Pattern Helper 1", "0", mirrored=True)
+        self.assertEqual(mirrored["motion"]["kind"], "path")
+        self.assertLess(cs.position(cs.Shot(shot("MV Pattern Helper 1", "0"), True), 1000)[1], 0)
+        self.assertLessEqual(self.wave_error(mirrored, "0", -math.degrees(math.atan2(3.5 * 2 * math.pi / 8, 3)), mirrored=True), cs.FIT_TOLERANCE_TILES)
+
+    def test_mirroring_a_shot_without_a_wave_is_refused(self):
+        with self.assertRaisesRegex(cs.Refused, "nothing to mirror"):
+            cs.convert(shot("MV Pattern Helper 1", "31"), "MV Pattern Helper 1", "31", "x.xml", True)
+
+    def wave_error(self, entry, projectile_id, launch, mirrored=False):
+        s = cs.Shot(shot("MV Pattern Helper 1", projectile_id), mirrored)
+        total = sum(leg["seconds"] for leg in entry["motion"]["legs"])
+        ages = [k * cs.STEP for k in range(round(total / cs.STEP) + 1)]
+        turn = math.radians(launch)
+        points = cs.path_points(entry["motion"]["legs"], entry["speedTilesPerSecond"], ages)
+        turned = [(x * math.cos(turn) - y * math.sin(turn), x * math.sin(turn) + y * math.cos(turn)) for x, y in points]
+        return max(math.dist(p, cs.true_pos(s, t)) for p, t in zip(turned, ages))
 
     def test_skipped_conditions_are_named(self):
         entry, err = convert("MV Dancer Miko", "0")

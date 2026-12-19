@@ -19,7 +19,10 @@ export type LookKind =
 export type BodySprite = Readonly<{
   art: string;
   cellsPerTile: number;
-  /** Where the enemy's position, from which its shots leave, lies on the sprite: 0 is its top edge, 0.5 its middle, 1 its bottom. */
+  /**
+   * Where the middle of the hit area lies on the sprite: 0 is its top edge, 0.5 its middle, 1 its bottom. A boss the
+   * player can strike keeps 0.5 and moves the hit area with `body.offsetYTiles` in the enemy's file instead.
+   */
   positionShare: number;
 }>;
 

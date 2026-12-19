@@ -982,6 +982,51 @@ Kitsune Umi is a survive encounter in the 20 x 22 tile `umi-room` rectangle; its
 - **The three outer cage rings are ours.** The fan game's cage stops at 12.5 tiles, but three corners of the room lie outside it and a player can reach them before it closes. The rings at 13.5 and 14.5 tiles (`trainer-authored`) close them (owner request, 2026-12-16). The 2026-12-16 player hitbox cut let the player press 0.16 tiles deeper into the far corner, out of the 14.5-tile ring's reach, so a 15.5-tile ring (`trainer-authored`, clockwise) closes it again (owner request, 2026-12-16).
 - **New mechanics.** `step` motion holds a straight shot's initial speed until `stepAfterSeconds` and then switches to `speedAfterTilesPerSecond` (no shot uses it since v5); an `accelerating` shot may start from rest, and slows down when its final speed is the lower one; `staged` motion is a harmless first stage that becomes another projectile in place; the ring pattern accepts `perVolleyAdvanceDegrees` and `shotHeadingOffsetDegrees`; `drift-rest-orbit-cycle` movement is the boss's drift/rest/orbit schedule, and its optional `holdSeconds` waits at the spawn point first; `waypoint-loop` movement follows a closed path of corners from the spawn point at a constant speed; and random volley origins draw once per burst group. `volleyOrigins.randomSets` draws one weighted set of positions per burst group and fires from all of them: the rain's rows use it, and a single set fires a whole wall or fence at once. A `linear` shot may set `spinDegreesPerSecond`: its body starts at world angle 0 and spins while its path keeps its heading, as the mine does at 60 deg/s counter-clockwise. An appearance's `rotationOffsetDegrees` turns both the sprite and the hitbox taken from it, so a shot hits where it is drawn. `rotatesWithHeading: false` keeps a sprite upright on screen and is allowed only on a harmless `staged` shot, the marker flame. `tintCycle` multiplies a sprite by each colour in turn; the curse shot uses the fan game's five, 0.5 s each. The wall, rain and star sprites are the page's Flame Twirl, Spirit Projectile and Firework Vortex, pixel for pixel; the rain and the star keep only the image's three shades, which the same five colours tint, because the page calls them rainbow shots and colourful stars. Finale reuses Rage's sprites at the fan game's scales. The six Rage projectile sprites keep the fan game's outlines at 8 px/tile, so the hitboxes are unchanged, and take their colours from the images on RealmEye's Kitsune Umi page, read 2026-12-16 (owner request); the harmless marker is darkened to 0.8 and the curse shot keeps only the image's three shades, which `tintCycle` colours. The mine and the curse shot are drawn at 0.7 of that scale, as in the fan game. The boss uses the shared generic look; the lantern is a hidden zone anchor, so only the boss is drawn as an enemy and the floor disk marks the zone.
 
+### A Place Shared By Several Attacks (`drawGroup`)
+
+`volleyOrigins.drawGroup` is an optional name beside `randomSets` (gap E1 of [the engine gaps](exalted-sanctum/engine-gaps.md)). Attacks of one enemy with the same name share one random draw per beat, so a warning and the shots that follow it use the same random place. Two enemies of one kind each draw for themselves.
+
+- **The beat.** Beat n is burst n of every attack of the group, counted from the start of the phase or sub-phase that lists them. With marks that repeat every 2.4 s, a warning at `[[0]]` and triples at `[[1.2, 1.6]]` belong to one beat. Beats may overlap: shots that come later than the next warning still use the place of their own warning.
+- **The sets.** The draw picks set k, in proportion to the weights, and every attack fires from set k of its own list. The number of sets and their weights must be the same on every attack; the positions and indices may differ. An empty `indices` list, allowed only with a `drawGroup`, keeps that attack silent on that draw. So four attacks, each with one filled set, give each corner its own angle and its own shot.
+- **Rules.** Every attack of a group needs `marks` with the same `periodSeconds` and the same number of bursts, and `jitterTiles` 0. `stopAfterSeconds` may differ. A name used by one attack only is an error, and so is a name used both by a phase's own attacks and by one of its sub-phases.
+- **Randomness.** The first volley of a group takes one number from the seeded stream, and beat n is value n of a stream of its own that starts there. The number is kept with the marks of the group's first attack, so it lasts across sub-phases, is drawn afresh when the phase is entered again, and is part of every copy of the state. Draws are independent: the same place can come twice in a row. An attack without a `drawGroup` draws as before.
+
+### A Shot Only With The Player In Front (`playerWithinDegrees`)
+
+An attack may set `playerWithinDegrees` (gap E2 of [the engine gaps](exalted-sanctum/engine-gaps.md)), above 0 and below 180. At each shot of a burst the engine takes the direction from the place the shot would leave to the player. The shot leaves only if that direction is at most this many degrees, to either side, from the shot's heading. A shot held back ends its burst: the later shots of the same burst stay out even if the player comes back in front.
+
+The cadence does not change. The next burst starts when it would have started, random waits included, and the random numbers drawn are the same. The attack needs a `cadence` with bursts (not `marks`, not `probabilistic`), a pattern of one shot and no `volleyOrigins`; a ring of four shooters is four attacks, so that each one decides for itself.
+
+### A Hit Area Above The Enemy's Position (`body.offsetYTiles`)
+
+An enemy's `body` may set `offsetYTiles` (gap E3 of [the engine gaps](exalted-sanctum/engine-gaps.md), ruling MV-11): the middle of the hit area lies that many tiles south of the enemy's position, so a negative value moves it up over a sprite that stands on the position. It is for a boss whose shots leave from her feet and who must be struck on her sprite. Absent or 0 is the position itself.
+
+- **Moved:** where the sword strikes, contact damage, the drawn body, sprite, ground circle and health bar, the damage numbers, and what the practice bot aims at and avoids.
+- **Not moved:** the places shots leave from and aim from, movement and chasing, the arena walls and spawn checks, owner distances and the survive zone. These use the position, so a moved hit area can reach past a wall.
+
+The offset always points along the arena's north-south axis; it does not turn with a rotated camera. The sprite of such a boss keeps `positionShare` 0.5 in `looks.ts`, because the middle of the hit area, and not the position, is placed there: to keep her feet on the position, use minus the distance from the middle of the sprite to her feet.
+
+### A Shot That Is A Point (`hitSquareHalfTiles`, `hitCircleRadiusTiles`)
+
+A bullet of any motion kind except `staged` may set one of two fields, above 0 and at most 2 tiles, and never with `body` or on a bomb. The shot is then a point: it hits while its position is at most `hitSquareHalfTiles` from the player's position on each arena axis (edge included, no turning with the shot's heading), or at most `hitCircleRadiusTiles` away in a straight line. The player's outline and the shot's own body play no part. The test is swept over each step, with the shot and the player both moving, so a fast shot cannot skip the area. Bombs, contact damage, terrain and walls are unchanged, and the practice bot grows the area by its margin.
+
+The Moonlight Village fights use 0.5, the rule of the Exalted Sanctum extract; its evidence and limits are in [exalted-sanctum/hitbox-evidence.md](exalted-sanctum/hitbox-evidence.md). While such a fight runs, a thin square on the arena's axes shows the area around the player; it turns with the camera, like the arena.
+
+### A Rest Between Two Phases (`restSeconds`)
+
+A phase may set `restSeconds` (gap E19 of [the engine gaps](exalted-sanctum/engine-gaps.md)), above 0 and not on the last phase: when the phase ends, by any of its exits, the enemy rests that long, rounded to whole steps, before its next phase starts. A rest is not a phase. It has no name, entry, count, drill, ladder row or replay mark, and the durations shown for a phase do not include it.
+
+- **When it starts:** marks due at the phase's end are fired, and minions with `despawnOnExit` leave. Shots already in the air fly on.
+- **While it lasts:** the enemy stands still, fires nothing, starts no sub-phase, cannot be struck and does not hurt on contact. Minions that stay, `spawnWaves` and the arena's own hazards go on.
+- **The primary enemy's rest** also stops the survive clock and empties the survive zone, and the phase's `playerConditions` and `strikeClockMultiplier` are off.
+- **After it:** the next phase is entered as usual. Its telegraph, marks, cadences and exits count from that moment.
+
+`surviveSeconds` is therefore the sum of the `exitAfterClockSeconds` of the primary enemy's phases, without the rests. The fight lasts longer than that by the sum of its rests.
+
+An enemy with a phase list of its own rests by its own file. To keep a helper in step with the boss, give both the same exits and the same `restSeconds`: exits on the survive clock then fall on the same step and the rests are equally long. A helper without the rest would go on firing during the boss's rest.
+
+A drill of one phase starts at that phase. It rests between two drilled phases and before a loop starts again, not after the last phase of a one-shot. During a rest the HUD already shows the next phase, at the start of its progress, and the boss's health bar is hidden, as for any invulnerable enemy.
+
 ## The Orrery Encounter (Plan V59)
 
 Plan V59 (phases 163-167) added Orrery; its rules version is `orrery-paladin-v5` since the Transit phase (DC-V59-30), which breaks comparison with v4 results. Every value below is trainer-authored (the plan's Value Sheet) and a first build awaiting its play test; nothing is a ROTMG fidelity claim.
@@ -1023,13 +1068,13 @@ Plan V61 (phases 172-179) added Switchyard (id `switchyard`, rules version `swit
 
 ## The Dancer Miko Encounter (Exalted Sanctum Extract)
 
-Dancer Miko (id `dancer-miko`, rules version `dancer-miko-paladin-v1`) is the first fight ported from the Exalted Sanctum extract; its source record, with every table, is [exalted-sanctum/moonlight-village.md](exalted-sanctum/moonlight-village.md). Training only, marked unpolished, in no Challenge playlist. Every value comes from that record or is trainer-authored; nothing here is a claim of ROTMG fidelity.
+Dancer Miko (id `dancer-miko`, rules version `dancer-miko-paladin-v2`) is the first fight ported from the Exalted Sanctum extract; its source record, with every table, is [exalted-sanctum/moonlight-village.md](exalted-sanctum/moonlight-village.md). Training only, marked unpolished, in no Challenge playlist. Every value comes from that record or is trainer-authored; nothing here is a claim of ROTMG fidelity.
 
-- **Encounter.** A survive encounter: Miko (`miko-dancer`, no health to cut down) stands at the centre of the `moonlight-courtyard` (rectangle, half width 7.5 tiles, half height 9) from t=0 and is never repeated; the player starts 4 tiles south of her. The attempt clears at 60 s, the length of the one phase so far. Each phase added later adds its own length to `surviveSeconds`.
+- **Encounter.** A survive encounter: Miko (`miko-dancer`, no health to cut down) stands at the centre of the `moonlight-courtyard` (rectangle, half width 7.5 tiles, half height 9.5: the extract's 15 x 19 floor) from t=0 and is never repeated; the player starts 4 tiles south of her. The attempt clears at 60 s, the length of the one phase so far. Each phase added later adds its own length to `surviveSeconds`.
 - **Phase.** `phase-1-beauty-is-solitary`: two spirals of five petals every 0.6 s that curve against each other, rings of four bolts that close in from 12 tiles out on one slowly turning wheel, and leaf fans from eight emitters outside the walls.
 - **Zone.** The hidden `miko-lantern` carries the survive zone: radius 1.75 tiles, 1 s of charge up to 1.5 s, `clockMultiplier` 2, `curesBleeding` true and no healing. The source speeds the clock by 1.67 times at close range and 1.11 times at 3.5 tiles; ours is one radius and a whole number.
 - **Projectiles.** Eight `miko-` shots: two petals (`miko-petal-clockwise`, `miko-petal-counter-clockwise`, bent by `path` legs), five bolts named by launch speed (`miko-bolt-3`, `-3-5`, `-4-5`, `-5`, `-6`) and `miko-leaf`.
-- **What is ours.** Her portrait, the 0.45-tile bodies, the lantern walking straight to its ring and the leaf fans on five fixed bearings are trainer-authored approximations; the record's "Differences From The Source" table lists each one and why. Wonderous Blossom, her damage phase, and the later phases are not ported yet.
+- **What is ours.** Her portrait, the lantern walking straight to its ring and the leaf fans on five fixed bearings are trainer-authored approximations; the record's "Differences From The Source" table lists each one and why. Wonderous Blossom, her damage phase, and the later phases are not ported yet.
 
 ## The Patience Encounter (Plan V47)
 

@@ -10,6 +10,8 @@ import type {
   AuthoredAppearanceTemplate,
   AuthoredArchetype,
   AuthoredAttack,
+  AuthoredBody,
+  AuthoredBullet,
   AuthoredPhase,
   AuthoredPhaseSpawn,
   AuthoredProjectile,
@@ -81,6 +83,7 @@ export function attackSpecFromAuthored(attack: AuthoredAttack): AttackSpec {
       ? {}
       : { minimumOwnerDistanceTiles: attack.minimumOwnerDistanceTiles }),
     ...(attack.volleyOrigins === undefined ? {} : { volleyOrigins: attack.volleyOrigins }),
+    ...(attack.playerWithinDegrees === undefined ? {} : { playerWithinDegrees: attack.playerWithinDegrees }),
   });
 }
 
@@ -117,6 +120,7 @@ function phaseSpecFromAuthored(phase: AuthoredPhase): PhaseSpec {
     ...(phase.strikeClockMultiplier === undefined ? {} : { strikeClockMultiplier: phase.strikeClockMultiplier }),
     ...(phase.playerConditions === undefined ? {} : { playerConditions: phase.playerConditions }),
     ...(phase.exitWhenSpawnsDestroyed === undefined ? {} : { exitWhenSpawnsDestroyed: phase.exitWhenSpawnsDestroyed }),
+    ...(phase.restSeconds === undefined ? {} : { restSeconds: phase.restSeconds }),
     telegraphSeconds: phase.telegraphSeconds,
     invulnerableOnEnterSeconds: phase.invulnerableOnEnterSeconds,
     telegraphColor: phase.telegraphColor,
@@ -152,6 +156,9 @@ export function archetypeFromAuthored(authored: AuthoredArchetype): EnemyArchety
       authored.body.widthTiles,
       authored.body.heightTiles,
     ),
+    ...(authored.body.offsetYTiles === undefined
+      ? {}
+      : { bodyOffsetYTiles: authored.body.offsetYTiles }),
     ...(authored.health ? { health: authored.health } : {}),
     contactDamageHp: authored.contactDamageHp,
     contactConditions: authored.contactConditions,
@@ -345,13 +352,22 @@ const STATIC_APPEARANCES: Readonly<Record<string, ProjectileAppearanceSpec>> =
  */
 export const PROJECTILE_APPEARANCES = STATIC_APPEARANCES;
 
+/** The area of a point shot as a body. It never decides a hit: it keeps the bounding radii true and is drawn when there is no sprite. */
+function pointBodyOf({ hitSquareHalfTiles: half, hitCircleRadiusTiles: radius }: AuthoredBullet): AuthoredBody | undefined {
+  // For a circle, the square inside it: its corners lie on the circle.
+  const side = half !== undefined ? 2 * half : radius !== undefined ? radius * Math.SQRT2 : undefined;
+  return side === undefined ? undefined : { shape: "rectangle", widthTiles: side, heightTiles: side };
+}
+
 function projectileFromAuthored(authored: AuthoredProjectile): ProjectileSpec {
   const appearance = authored.appearance
     ? STATIC_APPEARANCES[authored.appearance]
     : null;
   if (authored.appearance && !appearance)
     throw new RangeError(`Unknown projectile appearance: ${authored.appearance}`);
-  if (!appearance && !authored.body)
+  const pointBody = authored.type === "bullet" ? pointBodyOf(authored) : undefined;
+  const body = authored.body ?? (appearance ? undefined : pointBody);
+  if (!appearance && !body)
     throw new RangeError(`Projectile ${authored.id} has no body or appearance`);
   if (
     appearance?.rotatesWithHeading === false &&
@@ -363,7 +379,7 @@ function projectileFromAuthored(authored: AuthoredProjectile): ProjectileSpec {
 
   let verticesTiles: readonly Vector2[];
   let collisionPartsTiles: readonly (readonly Vector2[])[];
-  if (appearance && !authored.body) {
+  if (appearance && !body) {
     if (appearance.bomb) {
       const bombBody = scaleBody(
         loadOutline("beveled-octagon"),
@@ -386,14 +402,16 @@ function projectileFromAuthored(authored: AuthoredProjectile): ProjectileSpec {
       }
     }
   } else {
-    const outline = loadOutline(authored.body!.shape);
+    const outline = loadOutline(body!.shape);
     verticesTiles = scaleBody(
       outline,
-      authored.body!.widthTiles,
-      authored.body!.heightTiles,
+      body!.widthTiles,
+      body!.heightTiles,
     );
     collisionPartsTiles = Object.freeze([verticesTiles]);
   }
+  if (pointBody)
+    collisionPartsTiles = Object.freeze([scaleBody(loadOutline("rectangle"), pointBody.widthTiles, pointBody.heightTiles)]);
 
   const common = {
     id: authored.id,
@@ -419,6 +437,8 @@ function projectileFromAuthored(authored: AuthoredProjectile): ProjectileSpec {
     type: "bullet",
     speedTilesPerSecond: authored.speedTilesPerSecond,
     motion: authored.motion,
+    ...(authored.hitSquareHalfTiles === undefined ? {} : { hitSquareHalfTiles: authored.hitSquareHalfTiles }),
+    ...(authored.hitCircleRadiusTiles === undefined ? {} : { hitCircleRadiusTiles: authored.hitCircleRadiusTiles }),
   });
 }
 

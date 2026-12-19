@@ -1,18 +1,19 @@
 import type { EnemyArchetype, PhaseSpawnSpec, PhaseSpec } from "../config/encounter/types";
 import type { EnemyState, SimulationEvent } from "../models";
-import { applyOwnerDerivedInstance, createEnemy, liveMinionCount } from "./enemies";
+import { applyOwnerDerivedInstance, bodyCenterOf, createEnemy, liveMinionCount } from "./enemies";
 import { fireDueMarkedVolleys } from "./attacks";
 import { pushSimulationEvent } from "./state";
 import type { SimulationState } from "./state";
 import { archetypeOf } from "../config/encounter/lookup";
 import { arenaInradiusTiles, pointOnRing } from "./geometry";
-import { createAttackClocks, currentPhaseOf } from "./phase-queries";
+import { createAttackClocks, currentPhaseOf, isResting } from "./phase-queries";
 import { degreesToRadians } from "../config/encounter/build";
 import { derivedMarkPeriod } from "./marks";
 import { nextDrillPhaseIndex } from "../config/drill";
 export {
   createAttackClocks,
   currentPhaseOf,
+  isResting,
   activeAttacks,
   activeMovement,
 } from "./phase-queries";
@@ -31,7 +32,7 @@ export function healthFraction(enemy: EnemyState): number {
 function setHealthToPhaseEntry(
   enemy: EnemyState,
   phase: PhaseSpec,
-  elapsedSeconds: number,
+  { config, elapsedSeconds }: SimulationState,
   events: SimulationEvent[] | undefined,
 ): void {
   if (enemy.healthHp === null || enemy.maxHealthHp === null) return;
@@ -41,7 +42,7 @@ function setHealthToPhaseEntry(
   const common = {
     enemyId: enemy.id,
     archetypeId: enemy.archetypeId,
-    positionTiles: { ...enemy.positionTiles },
+    positionTiles: { ...bodyCenterOf(config, enemy) },
     elapsedSeconds,
   };
   if (enemy.healthHp < beforeHp)
@@ -287,6 +288,7 @@ export function enterPhase(
   despawnExitedMinions(state, enemy.id);
   const elapsedSeconds = state.elapsedSeconds;
   const phase = archetype.phases[index];
+  delete enemy.restUntilTick;
   enemy.phaseIndex = index;
   enemy.phaseEnteredAtSeconds = elapsedSeconds;
   enemy.phaseEnteredAtClockTicks = state.surviveClockTicks;
@@ -329,17 +331,36 @@ export function enterDrillPhase(
   events?: SimulationEvent[],
 ): void {
   despawnPhaseEntryMinions(state, enemy.id, archetype.phases[index]);
-  setHealthToPhaseEntry(enemy, archetype.phases[index], state.elapsedSeconds, events);
+  setHealthToPhaseEntry(enemy, archetype.phases[index], state, events);
   enterPhase(state, enemy, archetype, index);
 }
 
-/** Advances one enemy by at most one phase; the caller loops to cross several thresholds in one step. */
-function tryAdvancePhase(
-  state: SimulationState,
-  enemy: EnemyState,
-  archetype: EnemyArchetype,
-  events: SimulationEvent[] | undefined,
-): boolean {
+/** Only the primary enemy can be drilled; a phase-driven minion always advances normally. */
+function isDrilled(state: SimulationState, archetype: EnemyArchetype): boolean {
+  return state.drill !== null && archetype.id === state.config.primaryArchetypeId;
+}
+
+/** The phase that follows the enemy's current one, in its drill if it has one; null when nothing follows. */
+export function nextPhaseIndexOf(state: SimulationState, archetype: EnemyArchetype, enemy: EnemyState): number | null {
+  if (isDrilled(state, archetype)) return nextDrillPhaseIndex(state.drill!, enemy.phaseIndex);
+  const next = enemy.phaseIndex + 1;
+  return next < archetype.phases.length ? next : null;
+}
+
+/**
+ * Gap E19: ends the enemy's phase and keeps it idle and untouchable for `restSeconds`, a whole number of steps.
+ * `phaseIndex` stays on the phase that ended, so a rest never shows as a phase; `enterPhase` ends it.
+ */
+function startRest(state: SimulationState, enemy: EnemyState, restSeconds: number): void {
+  fireDueMarkedVolleys(state, enemy);
+  despawnExitedMinions(state, enemy.id);
+  enemy.attackClocks = [];
+  enemy.invulnerableUntilSeconds = Infinity;
+  enemy.restUntilTick = state.ticksElapsed + Math.round(restSeconds / state.config.simulation.fixedStepSeconds);
+}
+
+/** Whether the enemy's current phase ends on this step. */
+function phaseEnds(state: SimulationState, enemy: EnemyState, archetype: EnemyArchetype): boolean {
   const phase = currentPhaseOf(archetype, enemy);
   const nextIndex = enemy.phaseIndex + 1;
   const isFinalPhase = nextIndex >= archetype.phases.length;
@@ -373,28 +394,40 @@ function tryAdvancePhase(
         candidate.spawnedByEnemyId === enemy.id &&
         phase.spawns!.some((spawn) => spawn.archetypeId === candidate.archetypeId),
     );
-  if (!byHealth && !byDuration && !bySpawnsDestroyed) return false;
-  // K01/step 22.5: the one approved exception to the monotonic rule. Only the
-  // primary enemy can be drilled; a phase-driven minion always advances
-  // normally. Every jump uses the normal drill entry path.
-  if (state.drill !== null && archetype.id === state.config.primaryArchetypeId) {
-    const nextDrillIndex = nextDrillPhaseIndex(state.drill, enemy.phaseIndex);
-    if (nextDrillIndex === null) {
+  return byHealth || byDuration || bySpawnsDestroyed;
+}
+
+/** Advances one enemy by at most one phase; the caller loops to cross several thresholds in one step. */
+function tryAdvancePhase(
+  state: SimulationState,
+  enemy: EnemyState,
+  archetype: EnemyArchetype,
+  events: SimulationEvent[] | undefined,
+): boolean {
+  if (isResting(enemy)) {
+    if (state.ticksElapsed < enemy.restUntilTick!) return false;
+  } else if (!phaseEnds(state, enemy, archetype)) return false;
+  const drilled = isDrilled(state, archetype);
+  const nextIndex = nextPhaseIndexOf(state, archetype, enemy);
+  if (nextIndex === null) {
+    if (drilled) {
       // The drilled segment ends here too, so its due marks fire first.
       fireDueMarkedVolleys(state, enemy);
       state.phase = "cleared";
-      return false;
     }
-    // `applyWeaponDamage` sets "cleared" when the primary reaches zero health;
-    // that health-zero exit is the drill loop boundary, so the jump undoes it.
-    const primaryHealthReachedZero = enemy.healthHp === 0;
-    enterDrillPhase(state, enemy, archetype, nextDrillIndex, events);
-    if (primaryHealthReachedZero && state.phase === "cleared")
-      state.phase = "playing";
-    return true;
+    return false;
   }
-  if (isFinalPhase) return false;
-  enterPhase(state, enemy, archetype, nextIndex);
+  // `applyWeaponDamage` sets "cleared" when the primary reaches zero health;
+  // that health-zero exit is the drill loop boundary, so the jump undoes it.
+  if (drilled && enemy.healthHp === 0 && state.phase === "cleared") state.phase = "playing";
+  const { restSeconds } = currentPhaseOf(archetype, enemy);
+  if (restSeconds !== undefined && !isResting(enemy)) {
+    startRest(state, enemy, restSeconds);
+    return false;
+  }
+  // K01/step 22.5: a drill is the one approved exception to the monotonic rule, and every jump uses the normal drill entry path.
+  if (drilled) enterDrillPhase(state, enemy, archetype, nextIndex, events);
+  else enterPhase(state, enemy, archetype, nextIndex);
   return true;
 }
 
@@ -410,7 +443,7 @@ function tryAdvanceSubPhase(
   archetype: EnemyArchetype,
 ): boolean {
   const phase = currentPhaseOf(archetype, enemy);
-  if (!phase.subPhases || phase.subPhases.length === 0) return false;
+  if (isResting(enemy) || !phase.subPhases || phase.subPhases.length === 0) return false;
   const subPhase = phase.subPhases[enemy.subPhaseIndex];
   if (
     state.elapsedSeconds - enemy.subPhaseEnteredAtSeconds <
@@ -425,7 +458,7 @@ function tryAdvanceSubPhase(
 /**
  * Debug panel's "next sub-phase" action (step 22.5, K12): advances past the
  * authored duration gate on command. A no-op when the active phase has no
- * sub-phases.
+ * sub-phases or the enemy rests.
  */
 export function forceNextSubPhase(
   state: SimulationState,
@@ -433,7 +466,7 @@ export function forceNextSubPhase(
   archetype: EnemyArchetype,
 ): void {
   const phase = currentPhaseOf(archetype, enemy);
-  if (!phase.subPhases || phase.subPhases.length === 0) return;
+  if (isResting(enemy) || !phase.subPhases || phase.subPhases.length === 0) return;
   const nextIndex = (enemy.subPhaseIndex + 1) % phase.subPhases.length;
   enterSubPhase(state, enemy, archetype, enemy.phaseIndex, nextIndex);
 }

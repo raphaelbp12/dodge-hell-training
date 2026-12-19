@@ -16,12 +16,12 @@ import {
   type VisibleCondition,
 } from "../simulation/conditions";
 import { hasCondition } from "../simulation/conditions";
+import { bodyCenterOf } from "../simulation/enemies";
 import { forceNextSubPhase } from "../simulation/phases";
-import type { CreateSimulationOptions } from "../simulation/simulation";
+import type { CreateSimulationOptions, DetonationEvent } from "../simulation/simulation";
 import { arbitrarySeed } from "../simulation/random";
 import type { AcceptedHit, DrillSelection, SimulationEvent, Vector2 } from "../models";
 import { SessionController, type AttemptResult } from "../session/session";
-import type { DetonationEvent } from "../simulation/simulation";
 import { surviveView, type SurviveView } from "./survive-zone-ring";
 import { HitAudio } from "./hit-audio";
 import {
@@ -734,7 +734,7 @@ class EncounterScene extends Phaser.Scene {
       }
       this.drawHealthBar(
         graphics,
-        tilesToPixels(enemy.positionTiles),
+        tilesToPixels(bodyCenterOf(this.state.config, enemy)),
         enemyHealthBarLayout(enemy, this.state.elapsedSeconds, {
           ...barInput,
           bottomTiles: hitboxBottomTiles(

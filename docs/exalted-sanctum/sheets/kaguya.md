@@ -598,13 +598,13 @@ AP means the shot ignores defence. `accelerating` fields are delay, acceleration
 | `kaguya-h1-13` | H1-13 | 120 | - | 5 | 5.6 s | boomerang, turns back at 2.8 s | Long Lightning | 110 | 9.61 | 0.833 | 1.50 |
 | `kaguya-h1-38` | H1-38 | 0 | - | 1.5 | 3 | `LEAD` 2 s | Warning | 160 | 12.99 | 1.077 | 1.94 |
 | `kaguya-h2-12` | H2-12 | 80 AP | - | 3.5 | 21 | linear | Static Ball | 100 | 10.57 | 0.757 | 1.36 |
-| `kaguya-h2-13` | H2-13, HD-9 | 70 AP | - | 4 | 3.14 s | path, 4 legs | Long Lightning | 110 | 9.61 | 0.833 | 1.50 |
+| `kaguya-h2-13` | H2-13, HD-9 | 70 AP | - | 4 | 3.14 s | path, 4 legs | Static Ball | 110 | 9.61 | 0.833 | 1.50 |
 | `kaguya-h2-31` | H2-31, H3-41 | 40 AP | - | 4 | 28 | linear | Long Lightning | 90 | 11.74 | 0.681 | 1.23 |
 | `kaguya-h3-20` | H3-20, H2-32 | 0 | - | 4.7 | 32.9 | `LEAD` 7 s | Warning Variant | 120 | 17.32 | 0.924 x 0.693 | 1.66 |
 | `kaguya-h3-3` | H3-3 | 80 AP | - | 3.5 | 21 | linear | Static Ball | 110 | 9.61 | 0.833 | 1.50 |
-| `kaguya-h3-4` | H3-4, HD-10 | 90 AP | - | 4 | 3.534 s | path, 4 legs | Long Lightning | 110 | 9.61 | 0.833 | 1.50 |
+| `kaguya-h3-4` | H3-4, HD-10 | 90 AP | - | 4 | 3.534 s | path, 4 legs | Static Ball | 110 | 9.61 | 0.833 | 1.50 |
 | `kaguya-h3-19` | H3-19 | 60 AP | Silenced 2 | 4 | 28 | linear | Long Lightning | 100 | 10.57 | 0.757 | 1.36 |
-| `kaguya-h4-0` | H4-0, HD-11 | 90 AP | - | 4 | 3.927 s | path, 7 legs, below | Long Lightning | 110 | 9.61 | 0.833 | 1.50 |
+| `kaguya-h4-0` | H4-0, HD-11 | 90 AP | - | 4 | 3.927 s | path, 7 legs, below | Static Ball | 110 | 9.61 | 0.833 | 1.50 |
 | `kaguya-h4-8` | H4-8 | 30 AP | - | 2.5 | 24 | linear | Static Ball | 85 | 12.44 | 0.643 | 1.16 |
 | `kaguya-ha-4` to `-7` | HA-4 to HA-7 | 60 AP | - | 0, then 8, 7.5, 7, 6.5 | 11.3 | path, 5 legs, below | Long Lightning | 100 | 10.57 | 0.757 | 1.36 |
 | `kaguya-ha-8` to `-11` | HA-8 to HA-11 | 60 AP | - | the same | 11.3 | the mirrors | Long Lightning | 100 | 10.57 | 0.757 | 1.36 |
@@ -660,7 +660,7 @@ None is decided here. "Table" says whether the plan's "Suspected Gaps" lists it.
 | G9 | Bolts at random places | 7.14, 7.15 | bolt helpers. Lost: the order of kinds and places between the 20 | none worth it | yes |
 | G10 | A random tilt for each helper's fan | 7.1, 7.2 | 92 written attacks, or 5 without the tilt (up to 4.4 tiles at the centre) | a random heading offset on a ring | no |
 | G11 | Animated and half-transparent pictures, random picture | warnings, strikes, Long Lightning | one still frame in full colour, or `tintCycle`. Lost: the flicker. Warnings look heavier than in the game | frames and alpha in an appearance | no |
-| G12 | Hit areas: the 0.5 square and round areas | every shot and strike | body 0.45 and the octagon. Lost: up to 0.19 tiles on a diagonal | a point test against a square of 0.5 | no |
+| G12 | Hit areas: the 0.5 square and round areas | every shot and strike | body 0.45 and the octagon. Lost: up to 0.19 tiles on a diagonal | a point test against a square of 0.5 (closed by E18 (`hitSquareHalfTiles`)) | no |
 | G13 | Clock bonus: 60, 54 and 36 s, two zones | lantern phases | multiplier 2 in one zone. Lost: the outer zone; the best case is 5.5 s shorter | a multiplier of 5/3 and a second radius | no |
 | G14 | Spin on a curved shot | K-2, K-3, K-8 | none: the ball does not turn. A small loss | `spinDegreesPerSecond` on `path` | no |
 | G15 | An orbit stops for good at a wall | 1.7, 1.8 | body of at most 1.0 | move on along the circle when the wall stops the body | no |

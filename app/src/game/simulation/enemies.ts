@@ -27,6 +27,21 @@ export function boundingRadiusTiles(config: EncounterConfig): number {
     )
   );
 }
+
+/**
+ * The middle of an enemy's hit area when it stands at `positionTiles`: what the sword and contact touch and
+ * what is drawn. Shots, movement, the arena walls, spawning and the survive zone keep to the position itself.
+ */
+export function bodyCenterOf(
+  config: EncounterConfig,
+  enemy: Pick<EnemyState, "archetypeId" | "positionTiles">,
+  positionTiles: Vector2 = enemy.positionTiles,
+): Vector2 {
+  const offsetYTiles = archetypeOf(config, enemy.archetypeId).bodyOffsetYTiles;
+  if (offsetYTiles === undefined) return positionTiles;
+  return { x: positionTiles.x, y: positionTiles.y + offsetYTiles };
+}
+
 /**
  * Builds one enemy instance with one attack clock per authored attack, each
  * anchored at the enemy's spawn time, so a later arrival serves its own

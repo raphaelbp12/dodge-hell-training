@@ -32,8 +32,8 @@ function createTexture(
   texture.refresh();
   texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
   // Phaser repeats a texture whose sides are powers of two, so the edge of a turned 8 x 8 sprite shows a thin line of its opposite side.
-  // shortcut: Kitsune Umi and Dancer Miko only; the Queen's 8 x 8 ball and glaive have the same fault. Drop the condition once changing that fight's drawing is approved.
-  if (/^(umi|miko)-/.test(appearance.id)) {
+  // shortcut: Kitsune Umi and the three Moonlight Village dancers only; the Queen's 8 x 8 ball and glaive have the same fault. Drop the condition once changing that fight's drawing is approved.
+  if (/^(umi|miko|kaguya|genji)-/.test(appearance.id)) {
     texture.setWrap(Phaser.Textures.WrapMode.CLAMP_TO_EDGE);
     // Keeps each art pixel sharp but smooths its edge, which is jagged on a turned sprite.
     texture.setSmoothPixelArt(true);

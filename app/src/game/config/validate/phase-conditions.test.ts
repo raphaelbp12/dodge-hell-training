@@ -55,3 +55,19 @@ test.each(REJECTED)("the runtime validator rejects %s in playerConditions", (_na
 test.each([[["sick"]], [["sick", "silenced"]]])("the runtime validator accepts playerConditions %j", (keys) => {
   expect(() => validateEncounterConfig(withConditions(keys))).not.toThrow();
 });
+
+// Gap E19 of docs/exalted-sanctum/engine-gaps.md.
+test("authored data reads restSeconds, and the runtime keeps it only where authored", () => {
+  const read = authoredCore((phases) => void (phases[0].restSeconds = 5.4))()["orrery-core"];
+  const runtime = archetypeFromAuthored(read);
+  for (const { phases } of [read, runtime]) {
+    expect(phases[0].restSeconds).toBe(5.4);
+    expect("restSeconds" in phases[1]).toBe(false);
+  }
+});
+
+test("authored data rejects a rest of no length, and one on the last phase", () => {
+  for (const value of [0, -1, "5"])
+    expect(authoredCore((phases) => void (phases[0].restSeconds = value))).toThrow(/phases\[0\]\.restSeconds/);
+  expect(authoredCore((phases) => void (phases[1].restSeconds = 1))).toThrow(/phases\[1\]\.restSeconds must be absent on the last phase/);
+});

@@ -3,6 +3,8 @@ import {
   arbitrarySeed,
   assertSeed,
   nextSeed,
+  seedFromUnit,
+  unitAt,
   unitFromSeed,
 } from "./random";
 
@@ -41,4 +43,17 @@ test("rejects a nonfinite seed and truncates to 32 bits", () => {
   expect(assertSeed(-1)).toBe(4294967295);
   expect(assertSeed(3.9)).toBe(3);
   expect(Number.isSafeInteger(arbitrarySeed())).toBe(true);
+});
+
+test("unitAt gives the values of the stream after a seed, in any order", () => {
+  for (const seed of [0, 42, 0xffffffff]) {
+    const values = sequence(seed, 40);
+    for (const index of [39, 0, 1, 17]) expect(unitAt(seed, index)).toBe(values[index]);
+  }
+});
+
+test("seedFromUnit spreads a draw over every seed", () => {
+  expect(seedFromUnit(0)).toBe(0);
+  expect(seedFromUnit(0.5)).toBe(2 ** 31);
+  expect(seedFromUnit(1 - 2 ** -32)).toBe(2 ** 32 - 1);
 });

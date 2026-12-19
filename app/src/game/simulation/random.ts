@@ -36,8 +36,18 @@ export function unitFromSeed(seed: number): number {
   return ((value ^ (value >>> shift3)) >>> 0) / unitScale;
 }
 
+/** Value `index` (from 0) of the stream that starts after `seed`, so values can be read in any order. */
+export function unitAt(seed: number, index: number): number {
+  return unitFromSeed(seed + Math.imul(index + 1, seedIncrement));
+}
+
+/** A seed for a stream of its own, made from one value in [0, 1). */
+export function seedFromUnit(unit: number): number {
+  return assertSeed(unit * unitScale);
+}
+
 /** A seed derived from the host, for attempts that do not pin one. */
 export function arbitrarySeed(): number {
   // oxlint-disable-next-line determinism/no-ambient-entropy -- host seed for attempts that do not pin one (G13)
-  return assertSeed(Math.random() * unitScale);
+  return seedFromUnit(Math.random());
 }

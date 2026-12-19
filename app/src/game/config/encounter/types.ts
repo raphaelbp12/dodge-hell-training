@@ -122,6 +122,10 @@ export type BulletSpec = ProjectileCommonSpec &
     type: "bullet";
     speedTilesPerSecond: number;
     motion: ProjectileMotion;
+    /** The shot is a point: it hits while its position is at most this far from the player's position on each arena axis. Replaces body and player outline. */
+    hitSquareHalfTiles?: number;
+    /** The same, for a round area: at most this far from the player's position in a straight line. */
+    hitCircleRadiusTiles?: number;
   }>;
 
 /**
@@ -342,6 +346,8 @@ type AttackSpecBase = Readonly<{
   minimumOwnerDistanceTiles?: number;
   /** DC-V51-3: each volley fires from the next arena-relative origin, with seeded discrete jitter. */
   volleyOrigins?: AuthoredVolleyOrigins;
+  /** Gap E2: a shot leaves only while the player is this near its heading; a shot held back ends its burst. */
+  playerWithinDegrees?: number;
 }>;
 
 /** An attack timed by its cadence (Q11). */
@@ -415,6 +421,8 @@ export type PhaseSpec = Readonly<{
    * and a following phase.
    */
   exitWhenSpawnsDestroyed?: true;
+  /** Gap E19: the enemy rests this long between the end of this phase and the start of the next. Not a phase of its own. */
+  restSeconds?: number;
   telegraphSeconds: number;
   invulnerableOnEnterSeconds: number;
   telegraphColor: TelegraphColorName;
@@ -447,6 +455,8 @@ export type EnemyArchetype = Readonly<{
   id: string;
   spawnTiles: Vector2;
   verticesTiles: readonly Vector2[];
+  /** Gap E3: tiles from the position down (negative: up) to the middle of the hit area; see `bodyCenterOf`. */
+  bodyOffsetYTiles?: number;
   /** Ordered, strictly descending by `enterAtHpFraction`; the first is always 1 (K09). */
   phases: readonly PhaseSpec[];
   /** Absent entirely for an enemy with no sourced hit-point total, e.g. the Crystal Worm. */

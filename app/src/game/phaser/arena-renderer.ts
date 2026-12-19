@@ -1,12 +1,14 @@
 import Phaser from "phaser";
 import { uprightOrientation } from "./camera-upright";
 import { archetypeOf, bombOf, projectileOf, type EncounterConfig, type ProjectileAppearanceSpec } from "../config/encounter";
+import { bodyCenterOf } from "../simulation/enemies";
 import { transformBodyVertices } from "../simulation/geometry";
 import type { DetonationEvent, SimulationState } from "../simulation/simulation";
 import type { ShardState, Vector2 } from "../models";
 import { bombExplosionFrameIndex } from "./appearance-pixels";
 import { octagonStaircaseRows, staircaseRowBoundsPixels } from "./arena-staircase";
 import { drawGroundHazard } from "./ground-hazard";
+import { drawHitSquare } from "./hit-square";
 import { newParticleField, prefersReducedMotion } from "./survive-zone-particles";
 import { drawRectangleGround } from "./rectangle-ground";
 import { shardSpriteRotation, shardSpriteTint } from "./shard-sprite";
@@ -411,7 +413,7 @@ export class ArenaRenderer {
       draw(
         this.bodies,
         archetype.verticesTiles,
-        enemy.positionTiles,
+        bodyCenterOf(state.config, enemy),
         telegraph ? presentation.telegraphColors[telegraph] : presentation.enemy,
       );
     }
@@ -421,6 +423,7 @@ export class ArenaRenderer {
       player.positionTiles,
       presentation.player,
     );
+    drawHitSquare(this.bodies, state, zoom);
     this.projectiles.clear();
     this.shardImageUse.clear();
     this.fallbackShardDraws = 0;

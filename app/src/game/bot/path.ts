@@ -1,4 +1,4 @@
-import type { EncounterConfig } from "../config/encounter/types";
+import type { EncounterConfig, ProjectileSpec } from "../config/encounter/types";
 import type { ShardState, SimulationInput, Vector2 } from "../models";
 import { playerTravelTiles, tickConditions } from "../simulation/conditions";
 import {
@@ -109,7 +109,16 @@ export function boundingRadius(vertices: readonly Vector2[]): number {
 }
 
 const grownConfigs = new WeakMap<EncounterConfig, Map<number, EncounterConfig>>();
-/** The same encounter with every vertex of the player's body pushed `marginTiles` outward. */
+/** A point shot ignores the player's body, so its own area takes the margin. */
+function grownProjectile(projectile: ProjectileSpec, marginTiles: number): ProjectileSpec {
+  if (projectile.type === "bomb") return projectile;
+  const { hitSquareHalfTiles: half, hitCircleRadiusTiles: radius } = projectile;
+  if (half !== undefined) return { ...projectile, hitSquareHalfTiles: half + marginTiles };
+  if (radius !== undefined) return { ...projectile, hitCircleRadiusTiles: radius + marginTiles };
+  return projectile;
+}
+
+/** The same encounter with every vertex of the player's body, and every point shot's area, pushed `marginTiles` outward. */
 function grownPlayerConfig(config: EncounterConfig, marginTiles: number): EncounterConfig {
   if (marginTiles === 0) return config;
   let byMargin = grownConfigs.get(config);
@@ -125,6 +134,9 @@ function grownPlayerConfig(config: EncounterConfig, marginTiles: number): Encoun
           return { x: vertex.x * scale, y: vertex.y * scale };
         }),
       },
+      projectiles: Object.fromEntries(
+        Object.entries(config.projectiles).map(([id, projectile]) => [id, grownProjectile(projectile, marginTiles)]),
+      ),
     };
     byMargin.set(marginTiles, grown);
   }

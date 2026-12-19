@@ -20,6 +20,7 @@ import {
 import type { Vector2 } from "../../models";
 import { validatePermanentConditions } from "../validate/projectile";
 import { clockMultiplier } from "../validate/primitives";
+import { drawGroupProblem } from "../validate/attack";
 
 function assertBodyInsideArena(
   vertices: Parameters<typeof transformBodyVertices>[0],
@@ -371,8 +372,14 @@ function validateSpawnSpecs(
   for (const spawn of spawns) validateSpawnSpec(config, spawn);
 }
 
+function validateDrawGroups(...lists: Parameters<typeof drawGroupProblem>): void {
+  const problem = drawGroupProblem(...lists);
+  if (problem) throw new RangeError(`drawGroup ${problem.reason}`);
+}
+
 function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
   for (const attack of phase.attacks) validateAttackSpec(config, attack);
+  validateDrawGroups(phase.attacks);
   validateMovementSpec(phase.movement);
   if (phase.progression !== null) validateProgressionSpec(phase.progression);
   validateTelegraphSpec(phase);
@@ -385,6 +392,7 @@ function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
   }
   if (phase.strikeClockMultiplier !== undefined)
     clockMultiplier(phase.strikeClockMultiplier, "strikeClockMultiplier");
+  if (phase.restSeconds !== undefined) assertPositive(phase.restSeconds, "restSeconds");
   if (phase.playerConditions !== undefined)
     validatePermanentConditions(phase.playerConditions, "playerConditions");
   if (!TELEGRAPH_COLOR_NAMES.includes(phase.telegraphColor))
@@ -392,8 +400,10 @@ function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
   if (phase.subPhases !== null) {
     if (phase.subPhases.length === 0)
       throw new RangeError("subPhases must not be an empty array");
-    for (const subPhase of phase.subPhases)
+    for (const subPhase of phase.subPhases) {
       validateSubPhaseSpec(config, subPhase);
+      validateDrawGroups(subPhase.attacks, phase.attacks);
+    }
   }
   if (phase.exitWhenSpawnsDestroyed !== undefined) {
     if (phase.exitWhenSpawnsDestroyed !== true)
@@ -444,8 +454,9 @@ function validatePhases(
     previousPhase = phase;
     validatePhaseSpec(config, phase);
   }
-  if (phases[phases.length - 1].exitWhenSpawnsDestroyed !== undefined)
-    throw new RangeError("exitWhenSpawnsDestroyed must be absent on the last phase");
+  for (const field of ["exitWhenSpawnsDestroyed", "restSeconds"] as const)
+    if (phases[phases.length - 1][field] !== undefined)
+      throw new RangeError(`${field} must be absent on the last phase`);
 }
 
 /**
@@ -509,6 +520,8 @@ function validateArchetype(
   if (archetype.blocksPlayer !== false)
     throw new RangeError("Enemy body blocking is not approved");
 
+  if (archetype.bodyOffsetYTiles !== undefined && !Number.isFinite(archetype.bodyOffsetYTiles))
+    throw new RangeError("bodyOffsetYTiles must be finite");
   validatePoint(archetype.spawnTiles);
   assertBodyInsideArena(
     archetype.verticesTiles,

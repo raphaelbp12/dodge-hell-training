@@ -319,7 +319,7 @@
       }
     },
     "dancer-miko": {
-      "rulesVersion": "dancer-miko-paladin-v1",
+      "rulesVersion": "dancer-miko-paladin-v2",
       "displayName": "Dancer Miko",
       "primaryArchetype": "miko-dancer",
       "arenaId": "moonlight-courtyard",
