@@ -113,21 +113,21 @@ describe("existing encounter bounds", () => {
     // Plan V60 phase 169: the four Foundry projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Plan V61 phase 177: the eleven Switchyard projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Dancer Miko: the eight Miko projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    // Dancer Miko's phases 2 to 7 (lane C1): her new attacks raise the shared figures of every encounter; no other encounter's data or behaviour changed. Each phase raises them again.
-    loom: [110550, 6411900],
-    miasma: [287452, 16672216],
-    patience: [669000, 38802000],
-    "killer-bee-queen": [36474, 2115492],
-    celestial: [193980, 11250840],
-    orrery: [230422, 13364476],
-    "kitsune-umi": [10746, 623268],
-    leucoryx: [2503175, 145184150],
+    // Kitsune Umi takes the real fight's shots (rules version v7), which changed every figure below; no other encounter's data or behaviour changed.
+    loom: [108650, 6301700],
+    miasma: [282512, 16385696],
+    patience: [657600, 38140800],
+    "killer-bee-queen": [35334, 2049372],
+    celestial: [190560, 11052480],
+    orrery: [226242, 13122036],
+    "kitsune-umi": [10656, 618048],
+    leucoryx: [2460520, 142710160],
     // Plan V60 phase 169: Foundry's own figures. Its wheels fire every 0.25 s and its longest shot lives 2.75 s.
-    foundry: [16611, 963438],
+    foundry: [16326, 946908],
     // Plan V61 phase 177: Switchyard's own figures. Its fastest source is a rail every 0.1 s, and its longest shot lives 22 tiles at 6 tiles/s.
-    switchyard: [16529, 958682],
+    switchyard: [16244, 942152],
     // Dancer Miko's own figures. Its two petal fans fire five shots every 0.6 s.
-    "dancer-miko": [21385, 1240330],
+    "dancer-miko": [21005, 1218290],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

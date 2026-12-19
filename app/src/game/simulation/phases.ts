@@ -361,7 +361,14 @@ export function nextPhaseIndexOf(state: SimulationState, archetype: EnemyArchety
  */
 function startRest(state: SimulationState, enemy: EnemyState, restSeconds: number): void {
   fireDueMarkedVolleys(state, enemy);
-  despawnExitedMinions(state, enemy.id);
+  // Minions that leave with the phase stay through the rest, idle and untouchable; `enterPhase` removes them.
+  // An endless rest keeps them from advancing a phase of their own.
+  for (const minion of state.enemies)
+    if (minion.spawnedByEnemyId === enemy.id && minion.despawnOnExit && !isResting(minion)) {
+      minion.attackClocks = [];
+      minion.invulnerableUntilSeconds = Infinity;
+      minion.restUntilTick = Infinity;
+    }
   enemy.attackClocks = [];
   enemy.invulnerableUntilSeconds = Infinity;
   enemy.restUntilTick = state.ticksElapsed + Math.round(restSeconds / state.config.simulation.fixedStepSeconds);

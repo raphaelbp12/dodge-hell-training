@@ -21,9 +21,9 @@ const shape = {
 } as const;
 
 describe("appearanceOptions", () => {
-  test("lists exactly the 158 catalog appearances in catalog order", () => {
+  test("lists exactly the 164 catalog appearances in catalog order", () => {
     const options = appearanceOptions();
-    expect(options).toHaveLength(158);
+    expect(options).toHaveLength(164);
     expect(options.map((option) => option.id)).toEqual([
       "red-stinger-small",
       "red-stinger-large",
@@ -183,6 +183,12 @@ describe("appearanceOptions", () => {
       "genji-water-scythe-110",
       "genji-small-water-bolt-90",
       "genji-ice-shard-105",
+      "umi-foxfire-90",
+      "umi-foxfire-80",
+      "umi-wall-110",
+      "umi-cage-90",
+      "umi-star-125",
+      "umi-curse-180",
     ]);
     for (const option of options) expect(option.spec.id).toBe(option.id);
   });
@@ -197,7 +203,7 @@ describe("appearanceOptions", () => {
       "foundry-slag",
       "switchyard-crate",
     ]);
-    expect(options.filter((option) => !option.isBomb)).toHaveLength(152);
+    expect(options.filter((option) => !option.isBomb)).toHaveLength(158);
   });
 });
 

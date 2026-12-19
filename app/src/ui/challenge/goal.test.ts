@@ -37,9 +37,9 @@ test("a drilled entry asks for the health at which its last phase ends, and name
 });
 
 test("a drilled survive entry keeps its survive time and names the phase", () => {
-  const goal = challengeGoalOf({ encounterId: "kitsune-umi", difficulty: "easy", drillPhaseIndices: [1] });
+  const goal = challengeGoalOf({ encounterId: "kitsune-umi", difficulty: "easy", drillPhaseIndices: [2] });
   const seconds = difficultySpecOf("kitsune-umi", "easy").surviveSeconds;
-  expect(goal).toMatchObject({ title: `Survive ${seconds} s`, health: null, detail: "Phase 2 - Rage" });
+  expect(goal).toMatchObject({ title: `Survive ${seconds} s`, health: null, detail: "Phase 3 - Rage" });
 });
 
 test("drilling the final phase asks for the boss's death, from that phase's health", () => {

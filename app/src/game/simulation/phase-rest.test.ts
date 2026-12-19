@@ -151,7 +151,7 @@ test("surviveSeconds stays the sum of the phases: the fight lasts longer by its 
   expect(state.ticksElapsed).toBe(7.5 * 60);
 });
 
-test("marks due at the phase's end are fired, and minions that leave with the phase leave at the start of the rest", () => {
+test("marks due at the phase's end are fired, and a minion that leaves with the phase stays through the rest", () => {
   const spawn = (despawnOnExit: boolean) => ({ archetypeId: HELPER, count: 1, despawnOnExit, startPhaseIndex: 0, placement: { kind: "arena-ring" as const, ringRadiusFraction: 0.5 } });
   const marked = { ...attack("end"), cadence: undefined, marks: { bursts: [[2]] } };
   const config = configWith(
@@ -161,8 +161,74 @@ test("marks due at the phase's end are fired, and minions that leave with the ph
   const state = start(config);
   expect(run(state, 1.9)).toEqual([]);
   expect(state.enemies).toHaveLength(3);
-  expect(run(state, 4)).toEqual([2]);
+  expect(run(state, 2.5)).toEqual([2]);
+  expect(state.enemies).toHaveLength(3);
+  run(state, 4);
   expect(state.enemies).toHaveLength(2);
+});
+
+/** A boss whose phase a rests 1 s and spawns one helper that fires and walks; phase b spawns another. Only one helper may live. */
+const keptConfig = (restSeconds?: number) => {
+  const spawn = { archetypeId: HELPER, count: 1, despawnOnExit: true, startPhaseIndex: 0, placement: { kind: "arena-ring" as const, ringRadiusFraction: 0.5 } };
+  const helper = [phase("h", { exitAfterClockSeconds: undefined })];
+  return configWith(
+    [phase("a", { restSeconds, spawns: [spawn] }), phase("b", { spawns: [spawn] }), phase("c")],
+    { maxConcurrentMinions: 1 }, {}, helper,
+  );
+};
+const helperOf = (state: SimulationState) => state.enemies.find((enemy) => enemy.archetypeId === HELPER);
+
+test("a minion that leaves with the phase stays drawn, idle and untouchable through the rest, and goes when it ends", () => {
+  const state = start(keptConfig(1));
+  run(state, 1.9);
+  const helper = helperOf(state)!;
+  expect(isResting(helper)).toBe(false);
+  expect(state.shards.length).toBeGreaterThan(0);
+  run(state, 2);
+  expect(helperOf(state)).toBe(helper);
+  expect(isResting(helper)).toBe(true);
+  expect(activeAttacks(archetypeOf(state.config, HELPER), helper)).toEqual([]);
+  const at = { ...helper.positionTiles };
+  const shotsAt = state.nextShardId;
+  const hpAt = helper.healthHp;
+  const seen = new Set<number>();
+  run(state, 2.95, () => {
+    const live = helperOf(state);
+    if (!live) return;
+    seen.add(live.id);
+    expect(weaponTouchesEnemy(state, live, Math.PI)).toBe(false);
+  }, { ...idle, aimRadians: Math.PI });
+  expect(helper.positionTiles).toEqual(at);
+  expect(helper.healthHp).toBe(hpAt);
+  expect(state.nextShardId).toBe(shotsAt);
+  expect(seen).toEqual(new Set([helper.id]));
+  // Rest over at 3 s: the old helper goes, the next phase's own helper stands in its place, within a cap of one.
+  run(state, 3.1);
+  const next = helperOf(state)!;
+  expect(next.id).not.toBe(helper.id);
+  expect(state.enemies.filter((enemy) => enemy.archetypeId === HELPER)).toHaveLength(1);
+  expect(isResting(next)).toBe(false);
+  expect(bossOf(state).phaseIndex).toBe(1);
+});
+
+test("without restSeconds a phase's minion leaves with the phase, as before", () => {
+  const state = start(keptConfig());
+  run(state, 1.9);
+  const helper = helperOf(state)!;
+  run(state, 2.1);
+  expect(state.enemies).not.toContain(helper);
+  expect(helperOf(state)).toBeDefined();
+});
+
+test("a copy made while a minion rests goes on exactly like the original", () => {
+  const state = start(keptConfig(1));
+  run(state, 2.5);
+  const copies = [cloneSimulation(state), structuredClone(state)];
+  run(state, 5);
+  for (const copy of copies) {
+    run(copy, 5);
+    expect(copy).toEqual(state);
+  }
 });
 
 test("sub-phases do not turn in a rest, by time or by the debug action", () => {
