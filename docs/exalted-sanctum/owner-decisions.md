@@ -292,7 +292,7 @@ Default in this run: keep the shipped values.
 
 ## Decided
 
-- The extract's exact hit square, MV-16.
+- The extract's exact hit square, MV-16: best evidence, not proven for the current client. See [hitbox-evidence.md](hitbox-evidence.md).
 - Rests between phases are never shown as a phase (MV-15).
 - The order of sources: the extract first, the wiki complements it (MV-14).
 - Nothing is read as known; every value is challenged (MV-13).
