@@ -145,6 +145,15 @@ Sheet section 7 (damage, 46.4 s, 5.2 s of rest after it). She follows the circle
 
 The marker that circles at radius 5 never shoots and is not built.
 
+### Finale
+
+The extract's script repeats Beauty is Solitary for 60 s with the title "Finale" and, in that phase, the conditions of all three dancers: Sick, Drought, Pet Stasis and Silenced (`phase-8-finale`). The phase is a copy of phase 1 made by script (`dancer-miko-finale.test.ts` proves that its fifteen attacks equal phase 1's and that its first 20 s fire the same shots step for step), so every difference listed for Beauty Is Solitary above holds here too.
+
+| Ours | Source | Why |
+| ---- | ------ | --- |
+| She walks to the centre at 8 tiles/s at the start, and the lantern starts at the arena centre | She is where the previous phase left her, the lantern at her side | The attacks that leave from her place (the two petal spirals) must leave from the centre, as in phase 1 |
+| The wiki describes a fight of its own ("Petals carried by the Wind") | The extract repeats her first lantern phase | Owner decision 2026-12-19: the extract is followed |
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.
