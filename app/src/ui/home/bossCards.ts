@@ -56,6 +56,16 @@ export const BOSS_CARDS: readonly BossCard[] = [
     encounterIds: ["kitsune-umi"],
   },
   {
+    id: "dancer-miko",
+    displayName: "Dancer Miko",
+    group: "RotMG",
+    place: "Moonlight Village",
+    portal: "moonlight-village",
+    accent: "#F27FBE",
+    encounterIds: ["dancer-miko"],
+    unpolished: true,
+  },
+  {
     id: "patience",
     displayName: "Shatters: Patience",
     group: "RotMG",

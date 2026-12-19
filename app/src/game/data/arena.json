@@ -75,6 +75,13 @@
       "flatHalfWidthTiles": 11.5,
       "cornerSumTiles": 16,
       "hazards": []
+    },
+    "moonlight-courtyard": {
+      "kind": "rectangle",
+      "centerTiles": { "x": 0, "y": 0 },
+      "halfWidthTiles": 7.5,
+      "halfHeightTiles": 9,
+      "hazards": []
     }
   }
 }

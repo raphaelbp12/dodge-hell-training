@@ -38,7 +38,7 @@ import { emptyStudy } from "./studyMigrate";
 const MONSTER_IDS = Object.keys(AUTHORED_MONSTER_FILES);
 /** The files another encounter owns load under that encounter's own cap, so they stay out of this one's catalog. */
 const familyOf = (id: string) =>
-  ["miasma", "patience", "celestial", "orrery", "umi", "leucoryx", "foundry", "switchyard"].find((family) => id.startsWith(`${family}-`)) ?? "";
+  ["miasma", "patience", "celestial", "orrery", "umi", "leucoryx", "foundry", "switchyard", "miko"].find((family) => id.startsWith(`${family}-`)) ?? "";
 const catalogFor = (archetypeId: string) =>
   Object.fromEntries(
     Object.entries(AUTHORED_MONSTER_FILES).filter(([id]) => familyOf(id) === familyOf(archetypeId)),

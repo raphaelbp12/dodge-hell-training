@@ -147,6 +147,9 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
       "foundry-rivet": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "foundry-ember": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "foundry-slag": { frameOuterPixels: [3], borderPixels: 1 },
+      "miko-petal": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "miko-bolt": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "miko-leaf": { widthPixels: 1, heightPixels: 1, rows: ["."] },
     },
     appearances: Object.fromEntries(
       [

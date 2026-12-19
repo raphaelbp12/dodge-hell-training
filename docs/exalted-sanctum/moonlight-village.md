@@ -1,0 +1,120 @@
+# Moonlight Village: Source Record
+
+What the Exalted Sanctum extract says about the three dancers, and how each ported phase follows it. The method is in [the porting guide](porting-guide.md). [The mechanics study](../moonlight-village/mechanics-study.md) was written from the wiki alone, before the extract was read; where it says "unknown", this file or the extract has the answer.
+
+## Sources
+
+| Source | Used for |
+| ------ | -------- |
+| `extract/source-text/.../behaviors/MoonlightVillage.cs.txt` (1,651 lines) | the fight's controller `MvDance`, the shared helpers, Nature's Cycle, Vestiges of Bygone Seasons, Thunder Dome, Rhythm of an Empty Heart |
+| `extract/source-text/.../behaviors/MoonlightVillage.Festival.cs.txt` (1,952 lines) | the data-driven phase engine (`MvPaths`, `MvFire`, `MvPlan`) and every other phase |
+| `extract/source-text/.../worlds/MoonlightVillage.cs.txt` | arena centre, rectangle and rest places |
+| `extract/data/.../moonlightvillage.floor.txt.txt` | the floor during the fight (third column) |
+| `extract/dungeons/moonlight-village.md` | a prose specification of every phase |
+| `assets-tool/clone/server/db/data/exalt_moonlight_village_objects.xml` | all 355 shots |
+| `https://www.realmeye.com/wiki/dancer-miko` (read 2026-12-19) | the cross-check |
+
+Snapshot: `raymondbweaver/exalted-sanctum`, 2026-12-18, client build `4cacd81d3`.
+
+## What Pull Request #8 Has And Lacks
+
+It has the 69 shots of the three dancers, the map and the boss positions. It has no attack of this dungeon, because the whole fight is the custom class `MvDance`, and no helper shot. The complete XML has them:
+
+| Shooter | Shots |
+| ------- | ----: |
+| Miko, Kaguya, Genji | 33, 24, 12 |
+| Pattern Helpers 1, 2, 3, 4 | 49, 40, 42, 19 |
+| Pattern Helpers A, B, C, D | 51, 26, 12, 12 |
+| Kitsune Umi | 25 |
+
+Umi's 25 shots are client values that the wiki-based Kitsune Umi encounter could be checked against. The extract has no choreography for that fight.
+
+## The Dance
+
+- The dancers come in random order: 2 phases for the first, 4 for the second, 4 and a finale for the third. Phases alternate damage and lantern, drawn from each dancer's own pools without repeats.
+- A phase is a bar of 30 steps. A **lantern phase** adds to it every 0.2 s: 18,000 always, 20,000 with the player within 3.5 tiles of the lantern, 30,000 within 1.75; a step costs 180,000. Alone that is 60 s, near 54 s, close 36 s.
+- A **damage phase** gains 1/45 of the boss's health per second by itself and everything the player deals; a step costs 1/30. Alone that is 43.5 s.
+- Every 0.5 s a lantern phase renews, for 1 s: Sick and Drought (Miko), Pet Stasis and In Combat (Kaguya), Silenced and In Combat (Genji); a finale gives all of them. The lantern gives Healing, which Sick blocks, and ends Bleeding, both within 3.5 tiles.
+- During the damage phases of the second and third dancers, the previous dancer circles the arena and shoots too.
+- The lantern moves at 3 tiles/s at most, so at a phase's start it chases its path from the centre.
+
+## The Arena
+
+The fight centre is (122.5, 113.5) on the map. During the fight the floor outside x 115 to 130, y 104 to 122 becomes Ethereal Fog: 25 damage with Sick and Silenced. The free floor is therefore **15 x 18 tiles**, from 9.5 tiles north of the fight centre to 8.5 south, without its two northern corner tiles.
+
+`moonlight-courtyard` is that rectangle with two differences: it is centred on the fight centre, so its walls are half a tile further south, and its edge is a wall, not fog.
+
+## Phases And What They Need
+
+| Dancer | Phase | Kind | State or main obstacle |
+| ------ | ----- | ---- | ---------------------- |
+| Miko | Beauty is Solitary | lantern | **ported** |
+| Miko | Vestiges of Bygone Seasons | lantern | random firing intervals; emitters that slide along the top edge |
+| Miko | Life's Everlasting Bloom | lantern | random full circles from rings that turn; corner bursts with a warning |
+| Miko | Nature's Cycle | damage | random full circles; one of four side patterns drawn per phase |
+| Miko | Falling Petals | damage | columns of emitters that walk down; a wandering boss |
+| Miko | Floral Burst | damage | shots that circle their launch point; a wall of offset shots |
+| Miko | Youthful Spring | damage | corner bursts; a circling boss that fires outward and back |
+| Miko | Finale | lantern | the script repeats her first lantern phase; the wiki describes a fight of its own, "Petals carried by the Wind", which the extract does not have |
+| Kaguya | six phases and a finale | both | lightning strikes that run along lines (a warned `bomb` on ordered origins) |
+| Genji | seven phases and a finale | both | walls with random holes; long fixed angle sequences |
+
+The wiki also lists Wonderous Blossom, a damage phase of Miko that the extract does not have. Its two shots are in Miko's table (ids 0 and 2).
+
+## Dancer Miko: Encounter `dancer-miko`
+
+Miko is the primary enemy and stands at the arena centre. She spawns the hidden `miko-lantern`, which carries the survive zone. The player starts at the gather point, 4 tiles south. `surviveSeconds` is the sum of the ported phases' 60 s clocks.
+
+### Beauty Is Solitary
+
+`MvDances.BeautyIsSolitary` and `PetalColumns` in `MoonlightVillage.Festival.cs`. Offsets are from the fight centre; "in" is 180 degrees from the shooter's bearing.
+
+| Fire | Shooter and shot | Shots, gap | Every | From | Angle | Attack |
+| ---- | ---------------- | ---------- | ----: | ---: | ----- | ------ |
+| 1 | Miko 28 | 5, 72 | 0.6 s | 0 | 306, then -33 each | `petals-clockwise` |
+| 2 | Miko 29 | 5, 72 | 0.6 s | 0 | 342, then +39 each | `petals-counter-clockwise` |
+| 3 | Helper A 34, 4 on radius 12, -20.3 deg/s | 1 | 2.8 s | 8 | in | `bolts-4-5` |
+| 4 | the same four, A 33 | 1 | 2.8 s | 8 | in | `bolts-5` |
+| 5 | the same four, A 36 | 1 | 2.8 s | 9.5 | in | `bolts-3` |
+| 6 | the same four, A 32 | 1 | 4.2 s | 9.5 | in | `bolts-6` |
+| 7 | the same four, A 35 | 1 | 2.8 s | 10.9 | in | `bolts-3-5` |
+| 8 to 11 | Helper 2 16 at (4.8, -10), (-4.8, -10), (-4.8, 10), (4.8, 10) | 3, 15 | 0.8 s | 0 | 30, 120, 210, 300, each +-17.5 | `leaves-*-top`, `-bottom` |
+| 12 to 15 | Helper 3 5 at (8, -6.8), (-8, -6.8), (-8, 6.8), (8, 6.8) | 3, 15 | 1 s | 1 | 210, 300, 30, 120, each +-17.5 | `leaves-*-side` |
+
+Lantern: radius 4.8, from -37 degrees, 20.1 deg/s clockwise.
+
+The bolts are named by their launch speed. All shot values match the wiki's Beauty is Solitary table: damage, conditions, speeds, accelerations and ranges.
+
+### Differences From The Source
+
+| Ours | Source | Why |
+| ---- | ------ | --- |
+| The clock runs 2 times as fast in the zone, after 1 s in it and for up to 0.5 s after leaving | 1.67 times within 1.75 tiles and 1.11 times within 3.5, at once | `clockMultiplier` must be a whole number and the zone has one radius; staying close takes about 31 s here and 36 s there |
+| Bleeding is cured within 1.75 tiles | within 3.5 tiles | one zone radius |
+| A leaf fan takes one of five bearings, 8.75 degrees apart | any bearing within 17.5 degrees | a `scatter` would move each leaf of a fan alone |
+| The petals' curve is a chain of `path` legs | a bearing that swings 70 degrees over the petal's life | `path` bends by heading; the fit is within 0.05 tiles |
+| The lantern walks straight to its ring | it chases a point that already circles | `orbit` walks straight; the start angle is moved so that both agree from 1.6 s on |
+| Bodies are 0.45-tile octagons, smaller than the drawings | a hit is a shot's centre within 0.5 tiles of the player | with our 0.556-tile player, 0.45 gives the same distance from the side; the drawn petal is 0.75 tiles wide, so its rim does not hit |
+| The boss has no health, voice lines, flames or loot | 2,520,000 HP, shielded in this phase | outside the game's scope |
+
+### Sprites
+
+The owner asked on 2026-12-19 for the wiki's projectile sprites. Each was read from the Dancer Miko wiki page, where it is drawn 5 times as large and turned 45 degrees; after undoing the turn every cell equals the extract's sprite sheet (0 of 384 cells differ).
+
+| Sprite | Wiki image | Cells with art | Size | Drawing |
+| ------ | ---------- | -------------- | ---- | ------- |
+| MV Large Cherry Petal | `VN35q0D.png` | 11 x 11 | 140 | points where it flies |
+| MV Flower Bolt | `1cvkfdD.png` | 8 x 8 | 100, 90 or 80 | points where it flies |
+| MV Leaf Scythe | `7VWsCHB.png` | 8 x 8 | 90 | spins at 240 degrees per second |
+
+**Size.** Measured on 2026-12-19 in the owner's screenshot of the fight, as the square root of a sprite's area divided by its number of coloured cells:
+
+| In the screenshot | Pixels | Against the character | `pixelsPerTile` |
+| ----------------- | -----: | --------------------: | --------------: |
+| the character's height | 35 | 1 | - |
+| a petal cell, 16x16 sheet, size 140 (18 whole petals) | 3.03 | 0.087 | 14.85 |
+| a leaf cell, 8x8 sheet, size 90 (2 whole leaves) | 3.83 | 0.109 | 11.75 |
+
+The character is about 26 pixels wide without its sword, and ours is 0.556 tiles wide. Its 35 pixels of height are the 0.778 tiles our character had before its hitbox, and with it its drawing, was cut to 0.467. Both give about 45 screenshot pixels for one of our tiles, so a petal (34 pixels, 0.75 tiles) keeps its ratio to the character's width. It looks larger next to our character's height than in the original, because of that cut. The bolts are not in the screenshot; they take the leaf's scale, as both come from an 8x8 sheet. At equal size a cell of the 16x16 sheet is drawn half as large as a cell of an 8x8 sheet, within 2%.
+
+Miko herself is our own drawing, on the boss card and in the fight. In the screenshot one of her cells is 6.19 pixels, which is 7.27 cells for one of our tiles, so she stands 2.2 tiles tall; her shots leave from 86% of the way down, near her feet. Her 1.4-tile body is not drawn. It never matters in this phase: she deals no contact damage and cannot be hurt.

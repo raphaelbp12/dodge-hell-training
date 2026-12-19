@@ -187,6 +187,17 @@ test("Celestial's ground hazards are circles under every body, and its hidden sp
   expect(Math.max(...indexes("strokeCircle"))).toBeLessThan(Math.min(...indexes("fillPoints")));
 });
 
+test("Dancer Miko has no body polygon, because her sprite stands in for it", () => {
+  const state = createSimulation(encounterConfigOf("dancer-miko"), 1);
+  advanceSimulation(state, state.config.simulation.fixedStepSeconds, { north: false, south: false, east: false, west: false });
+  state.shards = [];
+  expect(state.enemies.map((enemy) => enemy.archetypeId)).toContain("miko-dancer");
+  const { scene, calls } = recordingScene();
+  new ArenaRenderer(scene as never, () => state).drawWorld(1);
+  // Only the player.
+  expect(calls.filter((call) => call.method === "fillPoints")).toHaveLength(1);
+});
+
 test("an octagon arena still draws the honeycomb", () => {
   const calls = groundCalls("killer-bee-queen");
   expect(calls.some((call) => call.method === "fillPoints")).toBe(true);

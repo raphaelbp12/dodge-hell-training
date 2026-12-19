@@ -317,6 +317,38 @@
         "retryCountdownSeconds": 0,
         "historyLimit": 100
       }
+    },
+    "dancer-miko": {
+      "rulesVersion": "dancer-miko-paladin-v1",
+      "displayName": "Dancer Miko",
+      "primaryArchetype": "miko-dancer",
+      "arenaId": "moonlight-courtyard",
+      "playerSpawnTiles": { "x": 0, "y": 4 },
+      "maxConcurrentMinions": 1,
+      "surviveSeconds": 60,
+      "surviveZone": {
+        "archetype": "miko-lantern",
+        "radiusTiles": 1.75,
+        "chargeSeconds": 1,
+        "maxChargeSeconds": 1.5,
+        "clockMultiplier": 2,
+        "curesBleeding": true
+      },
+      "spawns": {
+        "comment": "Exalted Sanctum extract, Moonlight Village (docs/exalted-sanctum/moonlight-village.md): Miko at the fight centre, which is the arena centre, at t=0 and never repeated; she spawns her lantern. The player starts at the source's gather point, 4 tiles south. One phase so far, 60 s of the survive clock, so the fight clears at 60 s; each phase added later adds its own length to surviveSeconds. The zone is the source's close range, 1.75 tiles, where its bar fills 1.67 times as fast; the clock multiplier must be a whole number, so it is 2. There is no healing because Sick and Drought stop it in the source, and the lantern still cures Bleeding. Training only.",
+        "archetype": "miko-dancer",
+        "firstSpawnSeconds": 0,
+        "everySeconds": null,
+        "maxConcurrent": 1,
+        "placement": {
+          "rule": "arena-center"
+        }
+      },
+      "session": {
+        "startCountdownSeconds": 3,
+        "retryCountdownSeconds": 0,
+        "historyLimit": 100
+      }
     }
   }
 }

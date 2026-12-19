@@ -42,5 +42,9 @@
   "switchyard": {
     "rulesVersion": "switchyard-paladin-v1",
     "sha256": "e106c9a09452c4f11635af6fd038ad8c1293cfaf8a315d48c28aaedbf5b9d974"
+  },
+  "dancer-miko": {
+    "rulesVersion": "dancer-miko-paladin-v1",
+    "sha256": "edad0b1c9f05d35341f8032a7c052aec67ea6cfe6b2ae70a2ed56c67395ea1c8"
   }
 }

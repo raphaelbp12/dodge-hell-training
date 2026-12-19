@@ -19,7 +19,9 @@ Decide this first. The user's word decides; without one, use the default and say
 
 With `keep-shape`, the outline beats these rules of the style: facing the viewer, the prop and the size. The rest still holds, the missing face included. An outline that looks harmful when it is not is a reason to propose `new-shape`.
 
-Examples from the first round, 2026-12-19 (proposals, not yet approved by the owner): Patience, Celestial and Leucoryx kept their shape; the Queen, Kitsune Umi, Miasma and the Crystal Worm got a new one.
+Examples, applied to the game at the owner's request on 2026-12-19: Patience, Celestial and Leucoryx kept their shape; the Queen, Kitsune Umi, Miasma and the Crystal Worm got a new one.
+
+Draw what the fight's enemy is, not everything in the wiki picture: the owner had the Crystal Worm redrawn as its head only, because the head is the monster.
 
 ## The Style
 
@@ -64,12 +66,14 @@ A warning that edge cells melt into the floor means the silhouette is lost there
 ## Wiring
 
 - **Card and menus:** add the grid to `app/src/ui/art/pixel-art.json` under the encounter id, and a line in [the art record](../../../docs/boss-art-source.md) that says it was drawn for this game.
-- **In the fight:** in `app/src/game/phaser/fx/decor/looks.ts`, give the enemy `kind: "sprite"` and a `sprite`:
+- **In the fight:** in `app/src/game/phaser/fx/decor/looks.ts`, give the enemy `boss(art, cellsPerTile, positionShare)`:
   - `art`: the grid's id.
-  - `pixelsPerTile`: cells for one tile; 7.27 for Miko, and a smaller number draws a larger boss. Measure it in a screenshot as `wiki-sprites` explains.
-  - `positionShare`: the height on the sprite from which its shots leave, 0 at the top and 1 at the bottom.
+  - `cellsPerTile`: a smaller number draws a larger boss. Most bosses use 7.5, and tall grids 10, so that cells look about the same size in every fight. To match a screenshot, measure it as `wiki-sprites` explains; that gave 7.27 for Miko.
+  - `positionShare`: where the boss's position, from which its shots leave, lies on the sprite: 0 at the top, 1 at the bottom, 0.5 when left out.
 
-  The sprite replaces the drawn body, so players no longer see the hitbox. Do this only for an enemy that deals no contact damage and cannot be hit, or ask first.
+  The sprite replaces the drawn hitbox. `looks.test.ts` checks that it covers the hitbox and is at most 35% larger, because a sword aimed at the sprite must hit. Only a boss that cannot be hit may use another `positionShare`, as Miko does. Ask first if the enemy deals contact damage.
+
+  The game adds the warning before a phase by itself: a glow round the sprite. Never recolour or blur the sprite for a warning (the owner's rule).
 - **Shots:** the template and the appearance go in `app/src/game/data/projectile-appearances.json`. Keep the original's size, direction and main colour, because players dodge by them, and never draw a shot smaller than its `body`. The owner chose the original art for Miko's shots, so restyle a shot only when asked.
 - **Tests:** `src/ui/art` and `src/game/phaser/fx/decor`, run from `app/`.
 

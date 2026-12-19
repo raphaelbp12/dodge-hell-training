@@ -2,6 +2,8 @@
 
 Use this procedure to turn room and object data into a project-owned, implementation-ready encounter value sheet. It is a documentation workflow, not a new runtime tool or a requirement to copy assets or source code into the repository.
 
+For a fight from the Exalted Sanctum extract (PR #8), follow [exalted-sanctum/porting-guide.md](exalted-sanctum/porting-guide.md) instead.
+
 ## 1. Roles And Boundary
 
 Use two read-only roles:

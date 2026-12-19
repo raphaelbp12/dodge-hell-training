@@ -21,9 +21,9 @@ const shape = {
 } as const;
 
 describe("appearanceOptions", () => {
-  test("lists exactly the sixty-nine catalog appearances in catalog order", () => {
+  test("lists exactly the seventy-four catalog appearances in catalog order", () => {
     const options = appearanceOptions();
-    expect(options).toHaveLength(69);
+    expect(options).toHaveLength(74);
     expect(options.map((option) => option.id)).toEqual([
       "red-stinger-small",
       "red-stinger-large",
@@ -94,6 +94,11 @@ describe("appearanceOptions", () => {
       "switchyard-peg",
       "switchyard-wagon-shot",
       "switchyard-crate",
+      "miko-petal",
+      "miko-bolt",
+      "miko-bolt-90",
+      "miko-bolt-80",
+      "miko-leaf",
     ]);
     for (const option of options) expect(option.spec.id).toBe(option.id);
   });
@@ -108,7 +113,7 @@ describe("appearanceOptions", () => {
       "foundry-slag",
       "switchyard-crate",
     ]);
-    expect(options.filter((option) => !option.isBomb)).toHaveLength(63);
+    expect(options.filter((option) => !option.isBomb)).toHaveLength(68);
   });
 });
 

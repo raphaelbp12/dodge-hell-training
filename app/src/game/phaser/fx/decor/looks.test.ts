@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import pixelArt from "../../../../ui/art/pixel-art.json";
 import { FALLBACK_LOOK, LOOKS, lookOf } from "./looks";
 
-const enemyFiles = import.meta.glob<{ drawAs?: string; body: { widthTiles: number; heightTiles: number } }>("../../../data/enemies/*.json", {
+const enemyFiles = import.meta.glob<{ drawAs?: string; health?: object; body: { widthTiles: number; heightTiles: number } }>("../../../data/enemies/*.json", {
   eager: true,
   import: "default",
 });
@@ -50,10 +50,16 @@ it("draws only the Umi boss; controller and lantern anchor are hidden", () => {
 const sprites = Object.entries(LOOKS).flatMap(([id, { sprite }]) => (sprite ? [{ id, ...sprite }] : []));
 
 it("draws the boss of every fight as a sprite", () => {
-  expect(new Set(sprites.map((sprite) => sprite.art)).size).toBe(11);
+  expect(new Set(sprites.map((sprite) => sprite.art)).size).toBe(12);
 });
 
-it.each(sprites)("the sprite of $id exists and is as large as its hitbox, or a little larger", ({ id, art, cellsPerTile }) => {
+it("draws Dancer Miko as the sprite of her boss card, off-centre because she cannot be hit, and hides her lantern anchor", () => {
+  expect(lookOf("miko-dancer").sprite).toMatchObject({ art: "dancer-miko", positionShare: 0.86 });
+  expect(enemyFiles["../../../data/enemies/miko-dancer.json"]!.health).toBeUndefined();
+  expect(lookOf("miko-lantern").kind).toBe("none");
+});
+
+it.each(sprites.filter((sprite) => sprite.positionShare === 0.5))("the sprite of $id exists and is as large as its hitbox, or a little larger", ({ id, art, cellsPerTile }) => {
   const { rows } = (pixelArt as Record<string, { rows: string[] }>)[art]!;
   const { body } = enemyFiles[`../../../data/enemies/${id}.json`]!;
   for (const [cells, tiles] of [[rows[0]!.length, body.widthTiles], [rows.length, body.heightTiles]]) {
