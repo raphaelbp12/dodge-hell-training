@@ -173,6 +173,8 @@ const firedFrom = (config: EncounterConfig, count: number, options?: Parameters<
 
 test("ordered origins keep their place when the phase moves to its next sub-phase, at the same times", () => {
   expect(firedFrom(stopsConfig(ORDERED), 4)).toEqual([0, 1, 2, 0]);
+  // "cycle" is the default selection written out.
+  expect(firedFrom(stopsConfig({ ...ORDERED, selection: "cycle" }), 4)).toEqual([0, 1, 2, 0]);
   const { state } = volleys(stopsConfig(ORDERED), 3);
   // The timing still restarts at the stop: the third volley is 2 steps after it, not 3 volleys after the entry.
   expect(state.enemies[0].subPhaseIndex).toBe(1);

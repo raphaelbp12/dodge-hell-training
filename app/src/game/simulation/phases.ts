@@ -254,7 +254,7 @@ export function enterSubPhase(
       // Ordered origins keep their place: the count carries over and the epoch count moves with it, so the
       // timing still restarts here while the next origin in the list is the one fired from (plan V61 review).
       const ordered =
-        cadence !== undefined && origins !== undefined && origins.selection === undefined && origins.randomSets === undefined;
+        cadence !== undefined && origins !== undefined && origins.selection !== "random" && origins.randomSets === undefined;
       return {
         ...clock,
         ...(clock.marks && previous.marks ? { marks: previous.marks } : {}),
