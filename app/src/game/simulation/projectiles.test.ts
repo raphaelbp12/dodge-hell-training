@@ -533,3 +533,30 @@ test("a staged shard hits through the point rule of its next stage only", () => 
     expect(steps).toEqual(hitSteps);
   }
 });
+
+test("a staged shard whose body truly overlaps the player does not hit during its first stage", () => {
+  const square = [at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)];
+  const next: BulletSpec = { ...POINT_SHOT, id: "test-body-next", speedTilesPerSecond: 0.6, motion: { kind: "linear", rangeTiles: 0.01 } };
+  const marker: BulletSpec = {
+    ...POINT_SHOT,
+    id: "test-body-marker",
+    speedTilesPerSecond: 0,
+    hitSquareHalfTiles: undefined,
+    verticesTiles: square,
+    collisionPartsTiles: [square],
+    motion: { kind: "staged", firstStageSeconds: 0.5, nextProjectileId: next.id },
+  };
+  const base = pointContext(marker);
+  const context = { ...base, config: { ...base.config, projectiles: { ...base.config.projectiles, [next.id]: next } } };
+  const shard = createShard(marker, 1, ORIGIN, 0);
+  expect(shardOverlapsPlayer(context, ORIGIN, ORIGIN, ORIGIN, ORIGIN, shard)).toBe(false);
+  expect(advanceShard(context, shard, stepSeconds, ORIGIN, ORIGIN).hitPlayer).toBe(false);
+});
+
+test("a circle point shot on a slanted path hits when its closest point, neither end, is just inside the radius", () => {
+  // The path (-2, 0) to (0, 2) passes the origin at sqrt 2 = 1.4142, midway along it; both ends are 2 tiles away.
+  const circle = (radius: number): BulletSpec => ({ ...POINT_SHOT, hitSquareHalfTiles: undefined, hitCircleRadiusTiles: radius });
+  expect(pointHits(at(-2, 0), at(0, 2), { shot: circle(1.43) })).toBe(true);
+  expect(pointHits(at(-2, 0), at(0, 2), { shot: circle(1.41) })).toBe(false);
+  expect(pointHits(at(0, 2), at(-2, 0), { shot: circle(1.43) })).toBe(true);
+});

@@ -121,6 +121,14 @@ describe("validateArchetypes", () => {
     );
   });
 
+  test("a phase spawn keeps staysThroughSubPhases when authored and has no such key otherwise", () => {
+    const spawns = (extra: Json) => one([phase({ spawns: [spawn(extra)] })]).phases[0].spawns![0];
+    expect(spawns({ staysThroughSubPhases: true }).staysThroughSubPhases).toBe(true);
+    expect(spawns({ staysThroughSubPhases: false }).staysThroughSubPhases).toBe(false);
+    expect(spawns({})).not.toHaveProperty("staysThroughSubPhases");
+    expectRejectedAt(() => spawns({ staysThroughSubPhases: "yes" }), `${ARCH}.phases[0].spawns[0].staysThroughSubPhases`);
+  });
+
   test("startPhaseIndex must be a safe integer inside the spawned archetype", () => {
     expectRejectedAt(
       () => one([phase({ spawns: [spawn({ startPhaseIndex: 1.5 })] })]),
