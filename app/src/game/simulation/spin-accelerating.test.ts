@@ -10,7 +10,9 @@ test("the scythe spins at 239 degrees a second whatever its heading while it slo
   const context = { config: umi, collisionBoundingRadiusTiles: 2 };
   const away = { x: 50, y: 50 };
   const radiansPerSecond = (239 * Math.PI) / 180;
-  const plain = createShard({ ...scythe, motion: { ...scythe.motion, spinDegreesPerSecond: undefined } as typeof scythe.motion }, 1, { x: 0, y: 0 }, 0.7);
+  if (scythe.motion.kind !== "accelerating") throw new Error("the scythe accelerates");
+  const { spinDegreesPerSecond: _spin, ...still } = scythe.motion;
+  const plain = createShard({ ...scythe, motion: still }, 1, { x: 0, y: 0 }, 0.7);
   const spinning = createShard(scythe, 1, { x: 0, y: 0 }, 0.7);
   expect(spinning.orientationRadians).toBe(0);
   for (let step = 1; step <= 60; step++) {
