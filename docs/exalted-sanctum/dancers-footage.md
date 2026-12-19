@@ -229,7 +229,116 @@ A: 882.2 to 911 s.
 | Rings from the centre | 4, 6, 8, 6 petals of one kind and 5, 7, 7, 5 of the other, each every 1.21 s, 0.6 s apart | the same | agrees |
 | Corner leaves | none in A; there in B | always | in the pool |
 
-### What The Extract Lacks
+### What The Extract Lacks For Miko
 
 - **Wonderous Blossom**, a damage phase of Miko, is in both videos (A 851 to 880 s, B 382 to 400 s).
 - **Her finale**, "Petals carried by the Wind", is a fight of its own in both videos and not a repeat of her first lantern phase.
+
+## Drummer Kaguya
+
+### Kaguya's Pool
+
+| Phase | Video A | Video B | Extract |
+| ----- | ------- | ------- | ------- |
+| Lightning Rod | drums | not told: orange triangles, which may be the turning lightnings | balls, turning lightnings or marks |
+| Sonic Projection | wisps | wisps | wisps, turning lightnings or marks |
+| Thunder Dome | marks | wisps | always marks |
+| Unfaltering Drums | balls | wisps | always drums |
+| Static Circuit (not in the extract) | not told | balls, then drums | - |
+
+So four members were seen, each in more than one phase or in a phase the extract does not give it to. The fifth, the turning lightnings, was not seen for certain.
+
+| Member | Real game | Extract | Verdict |
+| ------ | --------- | ------- | ------- |
+| Marks | on 6 tiles, the first at 270 degrees, each next one 100 degrees further, every 2.82 to 2.85 s; 12 booms, 30 degrees apart, at T 10.0, 12.84, 15.70, and 10 more 0.2 s earlier | the same; in Thunder Dome the first at 30 degrees | pattern agrees |
+| Wisps | red circles of 0.9 tiles, then lightning, 2 tiles further every 0.2 s; first at about **T 5.8**; the vertical lines come as a pair: from the top at x and from the bottom at -x; x within 7.2, y within 9.6 | first at 8.0; both ends at the same x; x within 7.8, y from -10 to 3.3 | one video: three small corrections |
+| Balls | a ball on a line through the arena leaves a small resting ball every 0.4 s, 1.5 tiles apart; the first from 12 tiles away at T 8.0, then one or two at random times | the same; first at 6.9 to 7.1 | pattern agrees, about 1 s later |
+| Drums | two opposite marks, then blocks of white booms crossing the floor; first mark at T 7.5, next at 10.5 | on 6.5 tiles, every 2.65 s from 8.0 | seen; here 3.7 to 4 tiles and 3 s, read by eye |
+
+### Lightning Rod
+
+A: 388.3 to 417 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| Four circling walls of balls | there, at the same radii | 8, 9, 10 and 11 tiles | agrees |
+| Spikes (4) | 3, 120 degrees apart, at T 3.16, 5.00, 6.38, 8.2, 9.6 | every 1.81 and 1.41 s from 3.25 | agrees |
+| Rods, first ring | 3 long lightnings toward the centre every 1.81 s from 7.5 tiles, -27.5 degrees a second | 7.4 tiles, -27.6 | agrees |
+| Rods, second ring | from 7.5, 8.5 and 9.5 tiles at T 6.56, 10.23, 13.84, 17.50, 21.12, 24.72; 27.5 degrees a second; angles from its bearing 146 and 216 | every 3.6 s from 6.67; 145 and 215 | agrees |
+| Where the second ring starts | at T 6.56 on 107, 227 and 347 degrees | 47 to 52 degrees less | another start; one video |
+
+### Sonic Projection
+
+A: 422.2 to 450 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| Rings of 5, 6 or 7 | every 1.415 s from **T 0** | every 1.4 s from 1.22 | starts 1.2 s earlier |
+| Kaguya's circle | 2.5 tiles, -31 degrees a second | 2.4 tiles | agrees |
+| Rows of booms | y -10, -8, 7, 9 and the rows between, every 0.4 s, 3.5 tiles a second | the same | agrees |
+| Hexagons of lightning | laid over the picture | - | agrees |
+
+### Thunder Dome
+
+A: 490 to 519 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| Spikes | every 0.81 s from T 0.18, turning 60 degrees and back 30 | the same | agrees |
+| Domes | at T 2.58, 4.40, 6.21, 7.96, 9.80, 11.63, 13.46, 16.32, 18.13; a second ring 0.2 s later, 7.5 degrees further, from 12 tiles | the same | agrees |
+| Kaguya's circle | 1.2 tiles, -35.8 degrees a second, bearing 30 to 38 at T 0 | 1.15 tiles, bearing 0 | another start |
+
+### Unfaltering Drums
+
+A: 524.5 to 553 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| Her rings | 4, 90 degrees apart, and 4 more 20 degrees further, every 1.635 s | every 1.62 s | agrees |
+| Emitters | 3 on 7.5 tiles, 45.8 degrees a second | the same | agrees |
+| Their volleys | 9 and 9, 15 degrees apart, and a pair 20 degrees apart, every 1.62 s | the same | agrees |
+| Aim of a volley | anywhere in a band of 12 degrees: the pair from 164 to 176, the fans from -126 to -114 | two fixed aims in turn, -123 and 167, then -116 and 174 | a random aim within 6 degrees of -120 and 170 |
+| Kaguya's circle | 0.8 tiles, -71.5 degrees a second | the same | agrees |
+
+### Chorus Of Thundering Drums
+
+A: 610 to 648 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| Booms | 4 pairs, 10 degrees apart, every 2.0 s | the same | agrees |
+| Columns of lightning | two kinds every 0.61 s, a third every 0.8 s in turn; a second set 60 degrees further after T 15.1 | the same | agrees |
+| Short lightnings | one or a pair in turn, every 2.03 s from 10 tiles | the same | agrees |
+| Gold rings | 18, 20 degrees apart, every 1.63 s from T 9.04, from 3 emitters on 8 tiles, 19.5 degrees a second | the same | agrees |
+| Which emitter fires | one or two, with no order seen in 15 volleys | in turn, and half the time a second one | draw it at random |
+| Lantern circle | **3.75 tiles**, 29.0 degrees a second, bearing 118 at T 0 | 3.6 tiles, bearing -74 | radius too small |
+| Kaguya's circle | 0.5 tiles, -45.7 degrees a second | the same | agrees |
+
+### Rhythm Of An Empty Heart
+
+A: 652 to 692 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| Her stations | on 7 tiles at 75, 348, 261 and 175 degrees | 86.3 degrees back each time, random start | agrees |
+| Double rings | five at each, at T 8.32, 8.70, 9.50, 9.90, 10.70, the next at 14.10, 19.92, 25.76 | 8.4, then 0.41, 1.21, 1.62 and 2.42 s later, every 5.83 s | agrees |
+| Walls of lightning | two directions at once, lines 2.80 tiles apart, 4 tiles a second, every 2.8 to 2.9 s | 2.8 tiles, 4 tiles a second, every 2.82 s | agrees |
+| Lantern circle | 3.0 tiles, 17.2 degrees a second, bearing 295 at T 0 | the same, bearing 180 | another start |
+| Running strikes | there: red circles in a line, then lightning | there | not measured |
+
+### Light Within The Storm
+
+A: 696.9 to 738 s. B: 1457 to 1490 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| Three drums | at (-2.2, -1.2), (2.2, -1.2) and (0, 2.6); she walks from one to the next | the same, (0, 2.5) | agrees |
+| Rings from the drums | 12, 30 degrees apart; starts at T 13.1, 15.1, 19.1, 23.2, 27.3, 31.2, 35.2 and 39.3; 2 bursts, later 3, 0.8 s apart | starts at 13.0, 15.3, 19.3, 23.3, 27.3, 31.3 and 35.3 | times agree |
+| Their order | left, right, bottom, and again | bottom, left, right, and again | begins one drum later; one video |
+| Crossing strikes | they close in on a point in steps of 4.3 tiles every 0.4 s: for example (-3.9, 1.9), then four around, then (2.15, -4.2) at T 4.2; as + or as x | the same | agrees |
+| **Lantern circle** | 5.5 tiles, **-12.1 degrees a second**, bearing 328 at T 0 (6 readings over 23 s, 1 degree a second) | 5.3 tiles, **-5.4 degrees a second**, bearing 90 | more than twice as fast |
+| Circling walls of balls | three, from about 9 to 11 tiles | 9, 10, 11 tiles | agrees; only the half near the player is drawn |
+
+### What The Extract Lacks For Kaguya
+
+**Static Circuit** (B 1282 to 1300 s) and the lantern phase **As the Sky Falls** (A 558 s on, B 1420 to 1450 s) are in both videos.
