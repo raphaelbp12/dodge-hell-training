@@ -63,3 +63,16 @@ test("in the rest after a lantern phase the lantern and the helpers stay, idle, 
   expect(resting).toBe(Math.round(5.4 / MIKO.simulation.fixedStepSeconds) - 2); // the step before and the one that ends it are not counted
   expect(state.enemies.map((enemy) => enemy.archetypeId)).not.toContain("miko-lantern");
 });
+
+test("the lantern's 20 HP a second heals nobody who is Sick, which is the player for the whole fight", { timeout: 60_000 }, () => {
+  expect(MIKO.surviveZone?.healHpPerSecond).toBe(20);
+  const state = createSimulation(MIKO, 20261219, { drill: { phaseIndices: [0], loop: false } });
+  state.debugSettings = { ...state.debugSettings, godMode: true };
+  state.player.healthHp = 300;
+  const lantern = state.enemies.find((enemy) => enemy.archetypeId === "miko-lantern")!;
+  for (let tick = 0; tick < 600; tick++) {
+    state.player.positionTiles = { ...lantern.positionTiles };
+    advanceSimulation(state, MIKO.simulation.fixedStepSeconds, IDLE_INPUT);
+  }
+  expect(state.player.healthHp).toBe(300);
+});

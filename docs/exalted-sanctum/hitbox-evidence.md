@@ -6,7 +6,34 @@
 
 Our best evidence says a shot is a point that hits within 0.5 tiles of the player on both axes: a 1.0 x 1.0 square.
 
-It is well supported. It is **not proven for the current game**. The real Exalt client's code decides the hit, and that code is in no source we have.
+The recreation's client code now confirms it (next section). It is still **not proven for the current Exalt game**: Exalt's own hit formula is not known.
+
+## The recreation's client (the strongest source)
+
+The owner's study of the recreation's client code (2026-12-19; build `512c0bba0`, 7.3.1.0.0) read the code that decides the hit. This is the recreation's client, written by its author, not Exalt's. Paths are under its `client/Assets/Scripts/`.
+
+| Point | What the code says | Place |
+| --- | --- | --- |
+| Square and size | `HitHalf = 0.5 x HitboxScale x CollisionMult`: a 1.0 x 1.0 tile square for a default shot, on the world axes, not turning with the camera | `Game/CombatSystem.cs` 1124-1126 |
+| Point rule | `HitMe` tests the shot's centre only (a laser is tested by its own line, `InLaser`): a miss when `\|dx\| >= half` or `\|dy\| >= half`. The shot's drawn size plays no part | `Game/CombatSystem.cs` 1230-1238 |
+| Edge | The edge is a miss (`>=`). Ours now follows: a shot that only touches the edge or a corner misses | same lines |
+| Centre | The player's world position, which is the feet of the sprite | `Game/CombatSystem.cs` 1230-1238, `WorldView.cs` 340 |
+| Shot drawn higher | `ShotZ = 0.5`: a shot is drawn 0.5 tiles above its collision point | `Game/CombatSystem.cs` 1300, 1349 |
+| Sprite unit | `SpriteUnit` 0.8 tiles for an 8-pixel sprite at Size 100, so a player or an 8x8 cell sheet shot is 0.8 x 0.8 tiles (one cell 0.1 tiles); a shot sprite taller than 8 pixels is scaled by 8 / height (a 16x16 cell is 0.05 tiles) | `WorldView.cs` 340, 1626; `Game/CombatSystem.cs` 939-943, 994 |
+| Area attacks | `FoesAOE`: a hit when the distance to the player's point is less than the radius (the edge misses) | `server/wServer/realm/Utils.cs` 297-310 |
+
+This turns the earlier inference (the point rule, the square, the player's own client deciding) into fact for the recreation. The client samples once per rendered frame; ours sweeps each fixed step, which is kept.
+
+What the study read from Exalt's own client: `scale` of `CustomHitbox` is a multiplier on a base of 1, and its training room's text says "hitbox size 1, 1.5 and 2". That fits the 1.0 square, but Exalt's formula itself was not read, and no decompiled Exalt code was checked.
+
+### Why our picture is equivalent
+
+| | The recreation's client | Ours |
+| --- | --- | --- |
+| Player | drawn standing on its position (feet) | drawn with its middle on its position |
+| Shot | drawn 0.5 tiles above its position | drawn on its position |
+| Shot against body | the shot meets the body at the same height | the same height, since both are shifted by the same amount |
+| Boss | feet on its position; its shots leave from 0.5 tiles above its feet | its shots leave from its position, so a boss is drawn with its feet **0.5 tiles below** its position |
 
 ## What each source is, and what it can prove
 
@@ -55,7 +82,7 @@ The XML holds only multipliers. The base 0.5 comes from code.
 
 **Important.** The direct loop is skipped when only players are in the list: line 222, `if (collisionMap.NotPlayers == 0) return true;`. `Collision.cs.txt` (in `EX/server/wServer/realm/`) lines 102-104 set `NotPlayer = !(obj is entities.Player)` and count it. So for ordinary players the server does not decide the hit. It has a check, `PathMiss`, which accepts up to 0.5 + 0.5 tiles.
 
-Inference, not fact: the player's own client decides and reports the hit. Neither the client's hit code nor the `Player` class is in the extract. The README (lines 76-77) lists the client as not extracted.
+That the player's own client decides and reports the hit was an inference from this extract, which has no client code. The recreation's client now shows it ("The recreation's client" above).
 
 ## Independent support
 

@@ -422,7 +422,7 @@ Commit: `fix(umi): remove the four outer cage rings and the two circling flames`
 
 ## Step 4. Draw each shot at its Size
 
-Review rows 3 and 37. Values are `1057 / Size`, and `2079 / Size` for the two curse pictures, rounded to four places. The marker is not in the extract; its 10 was measured. Add the six new appearances **at the end** of `appearances`, in this order; each is a copy of the one its `source` names with another `pixelsPerTile`.
+Review rows 3 and 37. Values are `1000 / Size`, and `2000 / Size` for the two curse pictures, rounded to four places. The marker is not in the extract; its 10 was measured. Add the six new appearances **at the end** of `appearances`, in this order; each is a copy of the one its `source` names with another `pixelsPerTile`.
 
 ### Data
 
