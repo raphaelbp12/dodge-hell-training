@@ -240,3 +240,42 @@ B1 to B3 belong to the second sub-phase, so their delay is `first - 0.6`. B4 and
 - Lantern: 5 s (-4.178, 2.925); 10 s (-4.417, -2.550).
 
 **Still different:** the order of the corners is the same in every attempt (gap G1); the corner warning flies at an even speed (gap G6); random circles take one of 12 starts, and the triple one of 19 angles; she walks to the circle's point instead of chasing it for 0.6 s, when she does not shoot; every corner leaf has one drawing where the source picks one of six.
+
+## 6. Floral Burst (damage, 46.4 s)
+
+**Boss.** She goes to the centre at 8 tiles/s and stays: `move-to-point {target: "arena-center", speedTilesPerSecond: 8}`. **Lantern:** none. **Ring variant:** 4.
+
+**The cycle.** Four cycles start at 0, 6.4, 12.8 and 19.2 s; none starts from 23 s on. Each draws two angles, the fan's `F` and the wall's `W`, each 0, 30 or 60. At + 0 and + 0.8 s the fan's warning, at + 2.0 the fan, at + 3.6 the wall's warning, at + 5.2 the wall, but only before 23 s. So there are fans at 2.0, 8.4, 14.8 and 21.2, walls at 5.2, 11.6 and 18.0, and a last warning at 22.8 that no wall follows. After that only the leaves and the ring are left.
+
+| # | Shooter, shot | Count x gap | When | Angle | Place | Engine (on the caster unless it says boss) |
+| - | ------------- | ----------- | ---- | ----- | ----- | ------ |
+| P1 | Miko:18, harmless | 4 x 90 | + 0, + 0.8 | F | Miko | `FRONT(0, 0)`, marks [[0.0166667], [0.8]], `miko-warning` |
+| P2 | Miko:10 | 4 x 90 | + 2.0 | F | Miko | `FRONT(0, 0)`, `miko-fan-10` |
+| P3 | Miko:9 | 4 x 90, twice | + 2.0 | F - 3, F + 3 | Miko | `FRONT(0, -3)` and `FRONT(0, 3)`, `miko-fan-9` |
+| P4 | Miko:8 | 4 x 90, twice | + 2.0 | F - 6, F + 6 | Miko | `FRONT(0, -6)` and `FRONT(0, 6)`, `miko-fan-8` |
+| P5 | Miko:7 | 4 x 90, twice | + 2.0 | F - 9, F + 9 | Miko | `FRONT(0, -9)` and `FRONT(0, 9)`, `miko-fan-6-5` |
+| P6 | Miko:18, harmless | 4 x 90 | + 3.6 | W | Miko | wall caster, `FRONT(0, 0)`; the one at 22.8 is a boss attack, `one-of` of three turned rings (as in `RANDOM-RING`, n = 4, p = 0, 30, 60), marks [[22.8]] |
+| P7 | Miko:17 | 4 x 90 | + 5.2 | W | centre | wall caster, `FRONT(0, 0)`, `miko-wall-7` |
+| P8 | Miko:16, 15, 14, 13, 12, 11 | 8 single of each | + 5.2 | W + 90 k | beside each arm, `d` to its left and right: 0.22, 0.36, 0.58, 0.81, 1.03, 1.17 in this order | wall caster, for each `d` two attacks: `FRONT(d, 90)` off -90 and `FRONT(d, -90)` off 90, `miko-wall-6` ... `miko-wall-1` |
+| P9 to P16 | [the eight leaf fires](#the-eight-leaf-fires) | | | | | boss, eight copies |
+| P17 | Helper A:24 (variant 4) | 5 x 72 | from 8.9, every 3.2 | first 24 | 2 helpers at radius 2, 180 i + 43.1 t | boss, two attacks `RING(5, 0, 24, 0)`, `FROM-LIST` of 12 places, `CAD(3.2, 8.9)`, `miko-ring-spike-70` |
+| P18 | Helper B:7 (variant 4) | 5 x 72 | from 10.5, every 3.2 | first 24 | 2 helpers at radius 7.5, 180 i - 26.8 t | boss, the same with `CAD(3.2, 10.5)`, `miko-ring-spike-80` |
+
+`FRONT(r, x)` is `{kind: "ring", arms: 4, emitterRadiusTiles: r, initialPhaseDegrees: 0, clockwiseDegreesPerSecond: 0, aim: "front", offsetDegrees: x}` with `FROM(0, 0)`. Eighteen fires, 35 attacks. What the shots do: a fan petal flies straight for 1 s and then circles the centre, 10, 9, 8 or 6.5 tiles out, 25 degrees/s counter-clockwise; a wall petal does the same 1 to 7 tiles from its own starting point, 35 degrees/s clockwise, so a wall becomes four arms that sweep 217 degrees.
+
+**Data only, with the random angles kept** (measured). All fires of one half-cycle must share one random angle, and attacks cannot share a draw. A random **birthplace** can:
+
+- `miko-burst-spawner`, hidden, spawned by the phase (`arena-ring` 0.001, `despawnOnExit`), `despawnAfterSeconds: 22.7`, two `spawnWaves` with `everySeconds: 6.4`, `patternSelection: "random"`, `maxConcurrent: 1` and three patterns of one point each, 0.5 tiles from the centre at bearing 0, 30 or 60: `miko-fan-caster` from 0.0166667 and `miko-wall-caster` from 3.6.
+- A caster is hidden, has a body of 0.1 tiles and walks to the centre at 0.1 tiles/s. Its heading is therefore its bearing + 180, and four arms 90 apart look the same turned by 180. Times on a caster count from its birth, so the wall's are 0.0166667 for P6 and 1.6 for P7 and P8. `despawnAfterSeconds`: 2.2 for the fan, 1.8 for the wall.
+- The phase lasts at least 23.2 s (46.4 at double speed), so no caster outlives it. `maxConcurrentMinions: 3`.
+
+**Check values**
+
+- P1: 0, 0.8, 6.4 -> F, F + 90, F + 180, F + 270, F in {0, 30, 60} and the same for both warnings and the fan of one cycle.
+- P2 to P5: 2.0, 8.4, 14.8: 28 shots from (0, 0) -> F + 90 k + {0, -3, 3, -6, 6, -9, 9}.
+- P6: 3.6, 10.0, 16.4, 22.8 -> W + 90 k. P7: 5.2, 11.6, 18.0.
+- P8, first wall, W = 0, arm heading 0: from (0, 0.22) and (0, -0.22) shot 16; 0.36: 15; 0.58: 14; 0.81: 13; 1.03: 12; 1.17: 11. The other arms are the same turned by 90. No wall at 24.4.
+- P17: 8.9: (1.833, 0.800), (-1.833, -0.800); 12.1: (-1.897, 0.634) and the opposite; 15.3: (0.983, -1.742) and the opposite -> 24, 96, 168, 240, 312.
+- P18: 10.5: (1.482, 7.352) and the opposite; 13.7: (7.442, -0.935) and the opposite; 16.9: (-0.382, -7.490) and the opposite -> the same headings.
+
+**Still different:** a cycle's first warning comes two steps late (one for the birth, one for the first heading); in the first 0.1 s the source's warning leaves from where she is, up to 0.78 tiles from the centre, ours from the centre. Nothing else that a player could see.
