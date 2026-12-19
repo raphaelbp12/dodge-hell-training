@@ -239,7 +239,7 @@ The orchestrator fills this in during the run.
 | Unit or phase | State | Commit | Decisions taken and notes |
 | ------------- | ----- | ------ | ------------------------- |
 | A1, first version | rejected by the owner | 59f4e18 | It compared Umi with our own notes, not with the sources. The owner reports many differences from the real fight: sprite and hitbox sizes, shot angles, cadence, and more cage rings in Rage than the real fight has |
-| A1, second version | running | - | Two Opus studies: the wiki and both fan games read first-hand, and recordings of the real fight (`umi-footage.md`). Nothing is read as known (MV-13) |
+| A1, second version | done | 529d4d8 | Two Opus studies: the wiki and both fan games read first-hand, and recordings of the real fight (`umi-footage.md`). Nothing is read as known (MV-13) |
 | A1, sources | done | 2e53d22 | 46 differences, all 41 shots and 60 attacks labelled. Where MV-14's order disagrees with the review's, MV-14 wins |
 | A2 Miko, Kaguya, Genji | done | afe5f42, a7be418, 84f938d | Opus derived every number again: 83, 82 and 69 fires. Damage phases are 46.4 s, so the clock totals above changed |
 | Engine gaps | done | - | [engine-gaps.md](engine-gaps.md): five engine changes (E1 shared random place, E2 player in front, E3 body offset, E19 rest between phases, E18 exact hit square), fifteen data-only ways. The hit area is the extract's exact square (MV-16). The rests do not add to the clock totals above, because the survive clock stands still during a rest; the real fight is longer by 39.1 s for Miko, 31.6 s for Kaguya and 37.0 s for Genji |
@@ -266,5 +266,5 @@ The orchestrator fills this in during the run.
 | Decision taken in the run | decided | - | Miko's Energized, the 3 s of Healing after a lantern phase (at most 60 HP), the fog outside and the previous dancer in damage phases are not built; they are recorded in `moonlight-village.md` and `owner-decisions.md` |
 | D, step 1 | done | fb65d8f, 3b847a2 | Part one joined: C4, then C1 |
 | D, step 4, first pull request | done | 2201773, ee62089, 828004a | Changelog, itch.io description and `docs/mechanics.md` for Miko and Umi. Nothing a player reads announces Genji or Kaguya |
-| D, step 3, screenshots | running | - | Another agent takes them into `app/moonlight-shots.local/` |
-| Step now | running | - | Documents of unit D, then the checks (`vitest` on `src/ui`, `src/research`, `src/game/config`, `tsc -b`, `oxlint`), then the critic and `npm run verify` of the first pull request
+| D, step 3, screenshots | done | - | Taken into `app/moonlight-shots.local/`, on the graphics card and in software; the spin change has two more pictures in `spin/` |
+| Step now | running | - | The critic approved at 529d4d8 and the spin change (16f281a, 2a2fc7e) is checked (`vitest` on `src/game`, `src/research`, `src/ui`, `tsc -b`, `oxlint`); the gates of the first pull request (`npm run verify`) are running |
