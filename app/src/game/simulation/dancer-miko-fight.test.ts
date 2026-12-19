@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { primaryArchetype } from "../config/encounter/lookup";
+import { hasCondition } from "./conditions";
 import { MIKO } from "./miko-test-support";
 import { isResting } from "./phase-queries";
 import { advanceSimulation, createSimulation } from "./simulation";
@@ -64,15 +65,30 @@ test("in the rest after a lantern phase the lantern and the helpers stay, idle, 
   expect(state.enemies.map((enemy) => enemy.archetypeId)).not.toContain("miko-lantern");
 });
 
-test("the lantern's 20 HP a second heals nobody who is Sick, which is the player for the whole fight", { timeout: 60_000 }, () => {
+// She gives Sick only in her lantern phases (her Auras run only there), so only there the lantern's Healing is blocked.
+test("in each of the four lantern phases the player is Sick and the lantern's 20 HP a second heals nobody", { timeout: 120_000 }, () => {
   expect(MIKO.surviveZone?.healHpPerSecond).toBe(20);
-  const state = createSimulation(MIKO, 20261219, { drill: { phaseIndices: [0], loop: false } });
+  const lanternPhases = TABLE.flatMap((row, index) => (row.lantern ? [index] : []));
+  expect(lanternPhases).toEqual([0, 2, 4, 7]);
+  for (const phaseIndex of lanternPhases) {
+    const state = createSimulation(MIKO, 20261219, { drill: { phaseIndices: [phaseIndex], loop: false } });
+    state.debugSettings = { ...state.debugSettings, godMode: true };
+    state.player.healthHp = 300;
+    const lantern = state.enemies.find((enemy) => enemy.archetypeId === "miko-lantern")!;
+    for (let tick = 0; tick < 300; tick++) {
+      state.player.positionTiles = { ...lantern.positionTiles };
+      advanceSimulation(state, MIKO.simulation.fixedStepSeconds, IDLE_INPUT);
+    }
+    expect(hasCondition(state.player, "sick"), TABLE[phaseIndex]!.id).toBe(true);
+    expect(state.player.healthHp, TABLE[phaseIndex]!.id).toBe(300);
+  }
+});
+
+test("in a damage phase the player is not Sick and regenerates", { timeout: 60_000 }, () => {
+  const state = createSimulation(MIKO, 20261219, { drill: { phaseIndices: [1], loop: false } });
   state.debugSettings = { ...state.debugSettings, godMode: true };
   state.player.healthHp = 300;
-  const lantern = state.enemies.find((enemy) => enemy.archetypeId === "miko-lantern")!;
-  for (let tick = 0; tick < 600; tick++) {
-    state.player.positionTiles = { ...lantern.positionTiles };
-    advanceSimulation(state, MIKO.simulation.fixedStepSeconds, IDLE_INPUT);
-  }
-  expect(state.player.healthHp).toBe(300);
+  for (let tick = 0; tick < 300; tick++) advanceSimulation(state, MIKO.simulation.fixedStepSeconds, IDLE_INPUT);
+  expect(hasCondition(state.player, "sick")).toBe(false);
+  expect(state.player.healthHp).toBeGreaterThan(300);
 });
