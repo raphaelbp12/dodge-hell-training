@@ -100,7 +100,7 @@ const ROWS: readonly Row[] = [
   ["kaguya-k-8", "MV Drummer Kaguya", 8, 50, [], true, 4, 2.748, 10.992, [7.7725, 7.7725], 0],
   ["kaguya-k-20", "MV Drummer Kaguya", 20, 70, [["exposed", 5]], true, 2, 10, 20, [-3.473, 19.6962], 0],
   ["kaguya-k-21", "MV Drummer Kaguya", 21, 70, [["exposed", 5]], true, 2, 10, 20, [-3.473, -19.6962], 0],
-  ["kaguya-k-29", "MV Drummer Kaguya", 29, 0, [], false, null, 1.2, null, null, 0],
+  ["kaguya-k-29", "MV Drummer Kaguya", 29, 0, [], false, 10, 1.2, null, null, 0],
   ["kaguya-k-30", "MV Drummer Kaguya", 30, 150, [], false, 2, 5, 10, [10, 0], 0],
   ["kaguya-h1-6", "MV Pattern Helper 1", 6, 70, [], true, 4, 5, 20, [20, 0], 0],
   ["kaguya-h1-7", "MV Pattern Helper 1", 7, 120, [], false, 6, 0.5, 3, [3, 0], 0],

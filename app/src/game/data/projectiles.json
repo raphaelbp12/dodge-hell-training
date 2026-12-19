@@ -3043,9 +3043,9 @@
       }
     },
     "kaguya-k-29": {
-      "source": "Exalted Sanctum extract, MV Drummer Kaguya 29 (the XML gives no Speed: 0 tiles/s by the sheet (rule 15 of the Kaguya sheet, Genji sheet \"Warnings\"))",
+      "source": "Exalted Sanctum extract, MV Drummer Kaguya 29 (the XML gives no Speed: the client reads a missing Speed as 100, so 10 tiles/s, and it flies north (the recreation's client, GameData.cs))",
       "damageHp": 0,
-      "speedTilesPerSecond": 0,
+      "speedTilesPerSecond": 10,
       "armorPiercing": false,
       "conditions": [],
       "appearance": "kaguya-warning-200",

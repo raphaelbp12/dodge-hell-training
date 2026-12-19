@@ -72,7 +72,7 @@ test("7.3 to 7.5: pinwheels of radius 9, 10 (backward) and 11, every 0.2 s from 
   }
 });
 
-test("7.7: her warning stands at her place for 1.2 s, pointing north, at 2.2 s and every 4 s (15 of them)", { timeout: SLOW }, () => {
+test("7.7: her warning flies north from her place for 1.2 s, at 2.2 s and every 4 s (15 of them)", { timeout: SLOW }, () => {
   for (const [time, x, y] of [[2.2, 1.98, -0.82], [6.2, -1.57, -1.2], [10.2, -0.37, 1.88]] as const) expectVolley(run(), "kaguya-k-29", time, [{ x, y, bearing: 270 }], { tiles: 0.1 });
   expect(times("kaguya-k-29")).toHaveLength(15);
 });

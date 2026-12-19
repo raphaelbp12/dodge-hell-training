@@ -57,7 +57,7 @@ Each was checked against the script, the client formula or our engine's code.
 | 12 | "`Loop` is `waypoint-loop`" (porting guide) | It counts from the enemy's spawn, not from the phase. Right for a helper, wrong for a boss in a later phase. Use `move-to-point` sub-phases |
 | 13 | "The lantern moves at 3 tiles/s at most and chases its path from the centre" (source record) | Not in Rhythm of an Empty Heart: there it is put on its circle every tick, at 3 tiles from the centre from the first tick |
 | 14 | The arena | The script uses two areas. The fog that hurts covers all but 15 x 18 tiles, from 9.5 north to 8.5 south of the fight centre. The check every 3 s (60 damage, Sick, Silenced) uses a larger one of 27 x 31. Ours is 9 each way: the north wall is 0.5 tiles nearer and the south wall 0.5 tiles farther |
-| 15 | The converter reads a missing `Speed` as 100 (10 tiles/s) | The client's reader does, the server's object reader gives 0. The only shot concerned is K-29, whose 1.2 s of life and Size 200 fit a standing marker |
+| 15 | The converter reads a missing `Speed` as 100 (10 tiles/s) | The client's reader does, the server's object reader gives 0. The recreation's client (GameData.cs) settles it: a missing `Speed` is 100. The only shot concerned is K-29, which flies north at 10 tiles/s for its 1.2 s |
 | 16 | `TurnRate` is a swing of the bearing seen from the launch point over the whole life | **Confirmed** in the client formula. `TurnClamp` alone changes nothing |
 
 ### Differences In Every Phase
@@ -485,7 +485,7 @@ Three H1 helpers circle at radius 7.5, at `b = 30 + 120 i + 45.8 T` (clockwise).
 | 7.4 | HD | HD-10 | 4 | 0.2 | 0 | pinwheel backward, radius 10 | end | C: `PINBACK(10)`, `EVERY(0.2, 0)`, shot `kaguya-h3-4` |
 | 7.5 | HD | HD-11 | 4 | 0.2 | 0 | pinwheel, radius 11 | end | C: `PIN(11)`, `EVERY(0.2, 0)`, shot `kaguya-h4-0` |
 | 7.6 | HD | HD-2, invisible | 60 | 13.7 | 0.2 | random circle | end | leave out |
-| 7.7 | K | K-29 (warning) | 1 | 4.0 | 2.2 | stands at her place for 1.2 s, pointing north | end | C: `LEAD(1.2, "kaguya-spent")` at speed 0, `RING(1, 0, 270, 0, 0)`, `EVERY(4, 2.2)`, `LIST` of 15 places |
+| 7.7 | K | K-29 (warning) | 1 | 4.0 | 2.2 | flies north from her place at 10 tiles/s for 1.2 s (no `Speed` in the XML; the client reads 100) | end | C: `LEAD(1.2, "kaguya-spent")` at speed 10, `RING(1, 0, 270, 0, 0)`, `EVERY(4, 2.2)`, `LIST` of 15 places |
 | 7.8 | HB | HB-11 | 12 x 30 | 12.0 | 15.3, 16.1 | random circle from (-2.2, -1.2) | after 16.1 | C: `RANDOM(12, 3)`, `AT(-2.2, -1.2)`, `TIMES(15.3, 16.1, 27.3, 28.1, 28.9, 39.3, 40.1, 40.9, 51.3, 52.1, 52.9)` |
 | 7.9 | HB | HB-11 | 12 x 30 | 12.0 | 27.3, 28.1, 28.9 | as 7.8 | end | in 7.8 |
 | 7.10 | HC | HC-2 | 12 x 30 | 12.0 | 19.3, 20.1 | random circle from (2.2, -1.2) | after 20.1 | C: `RANDOM(12, 3)`, `AT(2.2, -1.2)`, `TIMES(19.3, 20.1, 31.3, 32.1, 32.9, 43.3, 44.1, 44.9, 55.3, 56.1, 56.9)` |
@@ -588,7 +588,7 @@ AP means the shot ignores defence. `accelerating` fields are delay, acceleration
 | `kaguya-k-8` | K-8 | 50 AP | - | 4 | 2.748 s | path, 6 legs, below | Static Ball | 120 | 8.81 | 0.908 | 1.63 |
 | `kaguya-k-20` | K-20 | 70 AP | Exposed 5 | 2 | 10 s | path, 9 legs (100) | Electric Spike | 90 | 11.74 | 0.511 | 0.92 |
 | `kaguya-k-21` | K-21 | 70 AP | Exposed 5 | 2 | 10 s | the mirror of K-20 | Electric Spike | 90 | 11.74 | 0.511 | 0.92 |
-| `kaguya-k-29` | K-29 | 0 | - | 0 | 1.2 s | `LEAD` | Warning | 200 | 10.39 | 1.347 | 2.42 |
+| `kaguya-k-29` | K-29 | 0 | - | 10 (no `Speed`: the client reads 100) | 1.2 s | `LEAD` | Warning | 200 | 10.39 | 1.347 | 2.42 |
 | `kaguya-k-30` | K-30 | 150 | - | 2 | 10 | linear | White Sonic Boom | 150 | 13.86 | 0.794 | 1.43 |
 | `kaguya-h1-6` | H1-6 | 70 AP | - | 4 | 20 | linear | Electric Spike | 120 | 8.81 | 0.681 | 1.23 |
 | `kaguya-h1-7` | H1-7 | 120 | - | 6 | 3 | linear | Gold Sonic Boom | 140 | 14.85 | 0.741 | 1.33 |
