@@ -131,7 +131,7 @@ Every phase has `enterAtHpFraction` 1, `exitAfterSeconds` null, `exitAfterClockS
 
 "Platforms" is three sub-phases of 6 s, each with `telegraphSeconds` 0, `invulnerableOnEnterSeconds` 0, no attacks of its own and a `move-to-point` at 4 tiles/s: `platform-west` (-4.7631, -2.75), `platform-east` (4.7631, -2.75), `platform-south` (0, 5.5). Neighbouring platforms are 9.5263 tiles apart, so the Shunter arrives 2.4 s into a sub-phase and rests for 3.6 s.
 
-Attacks in phases 1 and 3 are authored once on the phase. A phase-level cadence restarts at every sub-phase change, which ties it to the stops without repeating the attack in each sub-phase. In a phase with sub-phases the attack clocks start from the sub-phase's own telegraph, which is 0, so the phase's 2 s telegraph does not delay them.
+Attacks in phases 1 and 3 are authored once on the phase. A phase-level cadence restarts at every sub-phase change, which ties it to the stops without repeating the attack in each sub-phase. One thing does not restart: a phase-level cadence attack with ordered `volleyOrigins` (no `selection`, no `randomSets`) keeps its place in the list across the stops, because a restart would fire every edge burst from the first corner (7, 7) and the sheet requires the four corners in order. Only the origin count carries over (`volleysFired`, with `volleysAtEpoch` set to the same number), so the times stay 4, 10, 16, 22 and 28 s; entering the phase afresh, looping a drill or any other attack starts as before. This mirrors how `marks` are carried at a sub-phase change. In a phase with sub-phases the attack clocks start from the sub-phase's own telegraph, which is 0, so the phase's 2 s telegraph does not delay them.
 
 ### Spawns
 

@@ -247,11 +247,19 @@ export function enterSubPhase(
       epochSeconds,
       enemy.phaseEnteredAtSeconds,
       derivedPeriodSeconds,
-    ).map((clock) => {
-      const previous = previousClocks.find((entry) => entry.attackId === clock.attackId)?.marks;
-      return phaseContinues && clock.marks && previous
-        ? { ...clock, marks: previous }
-        : clock;
+    ).map((clock, index) => {
+      if (!phaseContinues) return clock;
+      const previous = previousClocks.find((entry) => entry.attackId === clock.attackId)!;
+      const { cadence, volleyOrigins: origins } = phase.attacks[index];
+      // Ordered origins keep their place: the count carries over and the epoch count moves with it, so the
+      // timing still restarts here while the next origin in the list is the one fired from (plan V61 review).
+      const ordered =
+        cadence !== undefined && origins !== undefined && origins.selection === undefined && origins.randomSets === undefined;
+      return {
+        ...clock,
+        ...(clock.marks && previous.marks ? { marks: previous.marks } : {}),
+        ...(ordered ? { volleysFired: previous.volleysFired, volleysAtEpoch: previous.volleysFired } : {}),
+      };
     }),
     ...createAttackClocks(subPhase.attacks, epochSeconds, elapsedSeconds, derivedPeriodSeconds),
   ];

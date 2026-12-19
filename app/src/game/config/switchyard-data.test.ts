@@ -286,9 +286,16 @@ test("the lamp walks a circuit of four 6 s stops in phase 2 and shuttles between
     { id: "east", seconds: 7.5, movement: toPoint(6, 0, 2) },
     { id: "west", seconds: 7.5, movement: toPoint(-6, 0, 2) },
   ]);
-  // It arrives with time to rest: a side of the circuit is 8.4853 tiles, the shuttle 12.
-  expect(Math.hypot(6, 6) / 2).toBeCloseTo(4.2426, 3);
-  expect(12 / 2).toBeLessThan(7.5);
+  // It arrives with time to rest: the walk from the previous stop (a side of 8.4853 tiles, the shuttle 12) is shorter than the stop.
+  for (const phase of SIGNAL.phases.slice(0, 2)) {
+    const subs = phase.subPhases ?? [];
+    const stops = subs.map((sub) => sub.movement as { target: { x: number; y: number }; speedTilesPerSecond: number });
+    subs.forEach((sub, index) => {
+      const from = stops[(index + stops.length - 1) % stops.length].target;
+      const walkSeconds = Math.hypot(stops[index].target.x - from.x, stops[index].target.y - from.y) / stops[index].speedTilesPerSecond;
+      expect(walkSeconds).toBeLessThan(sub.durationSeconds);
+    });
+  }
 });
 
 test("the wagon orbits at radius 9, 15 degrees a second counter-clockwise", () => {

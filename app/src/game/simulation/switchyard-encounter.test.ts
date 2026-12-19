@@ -5,6 +5,7 @@ import { applyConditions, hasCondition } from "./conditions";
 import { advanceSimulation, createSimulation } from "./simulation";
 import { isSurviveZoneLit } from "./survive-zone";
 import { IDLE_INPUT as idle } from "./test-support";
+import { volleyWarningsOf } from "./volley-warnings";
 
 // Plan V61 Value Sheet (DC-V61-1 to DC-V61-18). Headings: 0 east, 90 south, y points south. The player moves and aims
 // through `advanceSimulation`, as the game does; no test edits `state.enemies`. A test that needs a quiet corner or a
@@ -210,6 +211,43 @@ test("a turntable ring starts at each stop, around that platform, and circles it
       expect(Math.abs(shot.circle! - 3)).toBeLessThan(0.05);
     }
     if (index > 0) expect(volley[0].tick - turntables[index - 1][0].tick).toBe(360);
+  });
+});
+
+test("the edge bursts of phase 1 take the four corners in order across the stops, each warned where it fires", { timeout: SLOW }, () => {
+  const state = parked();
+  const corners: readonly Vector2[] = [
+    { x: 7, y: 7 },
+    { x: -7, y: 7 },
+    { x: -7, y: -7 },
+    { x: 7, y: -7 },
+    { x: 7, y: 7 },
+  ];
+  const centre = CONFIG.arena.shape.centerTiles;
+  const seen = new Set<number>();
+  const bursts: { seconds: number; origin: Vector2; warned: Vector2 | undefined }[] = [];
+  while (state.elapsedSeconds < 33) {
+    // The warning shown on the step before the burst, which is the last one the player sees.
+    const warnings = volleyWarningsOf(state);
+    tick(state);
+    const fresh = state.shards.filter((shard) => shard.projectileId === "switchyard-peg" && !seen.has(shard.id));
+    for (const shard of fresh) seen.add(shard.id);
+    if (fresh.length === 0) continue;
+    expect(fresh).toHaveLength(8);
+    // An eight-arm ring is symmetric about its origin, so the mean of its first positions is the origin.
+    const origin = {
+      x: fresh.reduce((sum, shard) => sum + shard.positionTiles.x, 0) / fresh.length - centre.x,
+      y: fresh.reduce((sum, shard) => sum + shard.positionTiles.y, 0) / fresh.length - centre.y,
+    };
+    const warned = warnings[0] && { x: warnings[0].positionTiles.x - centre.x, y: warnings[0].positionTiles.y - centre.y };
+    bursts.push({ seconds: state.elapsedSeconds, origin, warned });
+  }
+  expect(shunter(state).phaseIndex).toBe(0);
+  expect(bursts.map((burst) => Math.round(burst.seconds))).toEqual([4, 10, 16, 22, 28]);
+  bursts.forEach((burst, index) => {
+    expect(distance(burst.origin, corners[index])).toBeLessThan(0.05);
+    expect(burst.warned).toBeDefined();
+    expect(distance(burst.warned!, corners[index])).toBeLessThan(1e-9);
   });
 });
 

@@ -145,7 +145,7 @@ describe("backdrop layout", () => {
     it("keeps every mark faint", () => {
       for (const prim of marks) expect(prim.alpha).toBeLessThanOrEqual(0.4);
     });
-    it("pulses only a few small teal lights, which hold one pose at clock 0 as under reduced motion", () => {
+    it("pulses only a few small teal lights", () => {
       expect(scenery.animated.length).toBeGreaterThanOrEqual(6);
       for (const prim of scenery.animated) {
         expect(prim.shape).toBe("circle");
@@ -153,7 +153,6 @@ describe("backdrop layout", () => {
         expect(prim.pts[2]!).toBeLessThanOrEqual(0.3);
         expect(prim.anim?.kind).toBe("pulse");
         expect(prim.anim!.periodSeconds).toBeGreaterThanOrEqual(4);
-        expect(animationAt(prim.anim!, 0)).toEqual(animationAt(prim.anim!, 0));
       }
     });
     it("follows the arena it is given: another floor gets its own rails, still outside it", () => {
