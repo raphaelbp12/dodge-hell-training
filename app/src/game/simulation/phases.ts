@@ -372,6 +372,14 @@ function startRest(state: SimulationState, enemy: EnemyState, restSeconds: numbe
   enemy.attackClocks = [];
   enemy.invulnerableUntilSeconds = Infinity;
   enemy.restUntilTick = state.ticksElapsed + Math.round(restSeconds / state.config.simulation.fixedStepSeconds);
+  if (enemy.archetypeId !== state.config.primaryArchetypeId) return;
+  // The survive clock stands still in the primary's rest, so a helper whose phase ends on that clock, born a step
+  // later, would never end: it rests with the primary instead, for the rest its own phase authors.
+  for (const other of state.enemies) {
+    const phase = currentPhaseOf(archetypeOf(state.config, other.archetypeId), other);
+    if (other !== enemy && !isResting(other) && phase.exitAfterClockSeconds !== undefined && phase.restSeconds !== undefined)
+      startRest(state, other, phase.restSeconds);
+  }
 }
 
 /** Whether the enemy's current phase ends on this step. */

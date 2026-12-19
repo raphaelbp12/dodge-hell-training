@@ -1,6 +1,9 @@
 import { expect, test } from "vitest";
 import { primaryArchetype } from "../config/encounter/lookup";
 import { MIKO } from "./miko-test-support";
+import { isResting } from "./phase-queries";
+import { advanceSimulation, createSimulation } from "./simulation";
+import { IDLE_INPUT } from "./test-support";
 
 // The whole fight against the plan's table (docs/exalted-sanctum/moonlight-village-plan.md, Miko's column). Numbers typed from it.
 const TABLE = [
@@ -35,4 +38,28 @@ test("5.4 s of rest after a lantern phase, 5.2 s after a damage phase, none afte
   expect(clock).toBeCloseTo(425.6, 9);
   expect(MIKO.surviveSeconds).toBe(425.6);
   expect(MIKO.maxConcurrentMinions).toBe(4);
+});
+
+test("in the rest after a lantern phase the lantern and the helpers stay, idle, and nothing new is fired; the next phase removes them", { timeout: 60_000 }, () => {
+  const state = createSimulation(MIKO, 20261219, { drill: { phaseIndices: [2, 3], loop: false } });
+  state.player.healthHp = 1e9;
+  const boss = state.enemies.find((enemy) => enemy.archetypeId === "miko-dancer")!;
+  const step = () => advanceSimulation(state, MIKO.simulation.fixedStepSeconds, IDLE_INPUT);
+  while (!isResting(boss)) step();
+  step(); // marks due at the phase's end are fired as it ends
+  const minions = state.enemies.filter((enemy) => enemy !== boss).map((enemy) => enemy.archetypeId);
+  expect(minions).toContain("miko-lantern");
+  const known = new Set(state.shards.map((shard) => shard.id));
+  let resting = 0;
+  while (isResting(boss)) {
+    step();
+    if (!isResting(boss)) break; // the step that ends the rest enters the next phase
+    resting++;
+    for (const shard of state.shards) if (!known.has(shard.id)) throw new Error(`a shot was fired in the rest (${shard.projectileId})`);
+    const live = state.enemies.filter((enemy) => enemy !== boss).map((enemy) => enemy.archetypeId);
+    expect(live).toContain("miko-lantern");
+    for (const id of live) expect(minions, "nothing is born in the rest").toContain(id); // the walkers' 61 s of life may run out in it
+  }
+  expect(resting).toBe(Math.round(5.4 / MIKO.simulation.fixedStepSeconds) - 2); // the step before and the one that ends it are not counted
+  expect(state.enemies.map((enemy) => enemy.archetypeId)).not.toContain("miko-lantern");
 });
