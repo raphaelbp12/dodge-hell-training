@@ -132,6 +132,19 @@ Sheet section 6 (damage, 46.4 s on the clock, `strikeClockMultiplier` 2, 5.2 s o
 
 Gap G6: the warning is a harmless moving shot; `staged` makes it harmless while it flies. The spin of the drawings (gap G7) and the hit area (the point rule of `projectiles.json`) are as in every phase.
 
+### Youthful Spring
+
+Sheet section 7 (damage, 46.4 s, 5.2 s of rest after it). She follows the circle of 4.9 tiles at 31.6 degrees/s; fourteen fires, 23 attacks, tested in `dancer-miko-youthful-spring.test.ts`.
+
+| Fire | How it is built | Difference from the script |
+| ---- | --------------- | -------------------------- |
+| Y1, Y2 | Rings of one arm that turn as fast as she does (no heading is read), `ARM(6, 18)` and a single mine | For the first 0.65 s she is up to 0.60 tiles off the source's place; she shoots first at 3.0 s |
+| Y3, Y4 | Five attacks of full circles on a wheel turning back 8.6 degrees/s, from the centre, marks on a period of 4.8 s | The path of the blossoms is within 0.027 tiles |
+| Y5, Y6 | Eight attacks, a warning and a triple for each corner, with `drawGroup`: one draw per 2.4 s picks the corner, so the warning and its four triples leave the same corner | The triple takes one of 19 angles 5 degrees apart instead of any within 45. A corner can come twice in a row (the engine's `neverRepeats` is not built yet); the warning flies at an even 2.66 tiles/s (gap G6) |
+| Y7 to Y14 | The eight leaf fires | As in Floral Burst |
+
+The marker that circles at radius 5 never shoots and is not built.
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.

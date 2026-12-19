@@ -1847,6 +1847,7 @@
       "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
       "exitAfterClockSeconds": 46.4,
+      "restSeconds": 5.2,
       "strikeClockMultiplier": 2,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
@@ -3384,6 +3385,2424 @@
               {
                 "x": 6.125567,
                 "y": 4.32752
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-7-youthful-spring",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 46.4,
+      "strikeClockMultiplier": 2,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 4.9,
+        "degreesPerSecond": 31.6,
+        "direction": "cw",
+        "approachSpeedTilesPerSecond": 8,
+        "initialPhaseDegrees": -63.513
+      },
+      "progression": null,
+      "subPhases": null,
+      "spawns": null,
+      "attacks": [
+        {
+          "id": "spikes",
+          "projectile": "miko-spike",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 122,
+            "clockwiseDegreesPerSecond": 31.6,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 6,
+              "arcDegrees": 90
+            }
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.8,
+            "initialDelaySeconds": 3
+          }
+        },
+        {
+          "id": "mines",
+          "projectile": "miko-mine-sick",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": -83,
+            "clockwiseDegreesPerSecond": 31.6
+          },
+          "marks": {
+            "bursts": [
+              [
+                3.6
+              ]
+            ],
+            "periodSeconds": 0.6,
+            "stopAfterSeconds": 22.4
+          }
+        },
+        {
+          "id": "blossoms-counter-clockwise-4",
+          "projectile": "miko-blossom-counter-clockwise",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 180.6,
+            "clockwiseDegreesPerSecond": -8.6
+          },
+          "marks": {
+            "bursts": [
+              [
+                0
+              ]
+            ],
+            "periodSeconds": 4.8
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "blossoms-counter-clockwise-6",
+          "projectile": "miko-blossom-counter-clockwise",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 6,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 165.6,
+            "clockwiseDegreesPerSecond": -8.6
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.2
+              ],
+              [
+                3.6
+              ]
+            ],
+            "periodSeconds": 4.8
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "blossoms-counter-clockwise-8",
+          "projectile": "miko-blossom-counter-clockwise",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 8,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 158.1,
+            "clockwiseDegreesPerSecond": -8.6
+          },
+          "marks": {
+            "bursts": [
+              [
+                2.4
+              ]
+            ],
+            "periodSeconds": 4.8
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "blossoms-clockwise-5",
+          "projectile": "miko-blossom-clockwise",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 135.6,
+            "clockwiseDegreesPerSecond": -8.6
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.6
+              ],
+              [
+                4.2
+              ]
+            ],
+            "periodSeconds": 4.8
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "blossoms-clockwise-7",
+          "projectile": "miko-blossom-clockwise",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 7,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 135.6,
+            "clockwiseDegreesPerSecond": -8.6
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.8
+              ],
+              [
+                3
+              ]
+            ],
+            "periodSeconds": 4.8
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "corner-a-warning",
+          "projectile": "miko-corner-warning",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 308.66,
+            "emitterRadiusTiles": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.8
+              ]
+            ],
+            "periodSeconds": 2.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -8,
+                "y": 10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": []
+              }
+            ],
+            "drawGroup": "youthful-corner"
+          }
+        },
+        {
+          "id": "corner-a-triples",
+          "projectile": "miko-corner-leaf-3",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 263.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 268.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 273.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 278.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 283.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 288.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 293.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 298.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 303.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 308.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 313.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 318.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 323.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 328.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 333.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 338.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 343.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 348.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 353.66,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                8,
+                8.2,
+                8.4,
+                8.6
+              ]
+            ],
+            "periodSeconds": 2.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -8,
+                "y": 10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": []
+              }
+            ],
+            "drawGroup": "youthful-corner"
+          }
+        },
+        {
+          "id": "corner-b-warning",
+          "projectile": "miko-corner-warning",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 231.34,
+            "emitterRadiusTiles": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.8
+              ]
+            ],
+            "periodSeconds": 2.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 8,
+                "y": 10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  0
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": []
+              }
+            ],
+            "drawGroup": "youthful-corner"
+          }
+        },
+        {
+          "id": "corner-b-triples",
+          "projectile": "miko-corner-leaf-1",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 186.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 191.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 196.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 201.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 206.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 211.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 216.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 221.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 226.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 231.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 236.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 241.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 246.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 251.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 256.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 261.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 266.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 271.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 276.34,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                8,
+                8.2,
+                8.4,
+                8.6
+              ]
+            ],
+            "periodSeconds": 2.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 8,
+                "y": 10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  0
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": []
+              }
+            ],
+            "drawGroup": "youthful-corner"
+          }
+        },
+        {
+          "id": "corner-c-warning",
+          "projectile": "miko-corner-warning",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 51.34,
+            "emitterRadiusTiles": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.8
+              ]
+            ],
+            "periodSeconds": 2.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -8,
+                "y": -10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  0
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": []
+              }
+            ],
+            "drawGroup": "youthful-corner"
+          }
+        },
+        {
+          "id": "corner-c-triples",
+          "projectile": "miko-corner-leaf-1",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 6.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 11.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 16.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 21.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 26.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 31.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 36.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 41.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 46.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 51.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 56.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 61.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 66.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 71.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 76.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 81.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 86.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 91.34,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 96.34,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                8,
+                8.2,
+                8.4,
+                8.6
+              ]
+            ],
+            "periodSeconds": 2.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -8,
+                "y": -10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  0
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": []
+              }
+            ],
+            "drawGroup": "youthful-corner"
+          }
+        },
+        {
+          "id": "corner-d-warning",
+          "projectile": "miko-corner-warning",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 128.66,
+            "emitterRadiusTiles": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.8
+              ]
+            ],
+            "periodSeconds": 2.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 8,
+                "y": -10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  0
+                ]
+              }
+            ],
+            "drawGroup": "youthful-corner"
+          }
+        },
+        {
+          "id": "corner-d-triples",
+          "projectile": "miko-corner-leaf-1",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 83.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 88.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 93.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 98.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 103.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 108.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 113.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 118.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 123.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 128.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 133.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 138.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 143.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 148.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 153.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 158.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 163.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 168.66,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 60,
+                "aim": "fixed",
+                "fixedBearingDegrees": 173.66,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                8,
+                8.2,
+                8.4,
+                8.6
+              ]
+            ],
+            "periodSeconds": 2.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 8,
+                "y": -10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": []
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  0
+                ]
+              }
+            ],
+            "drawGroup": "youthful-corner"
+          }
+        },
+        {
+          "id": "leaves-north-east-top",
+          "projectile": "miko-leaf",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 27.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 30,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 32.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 35,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 37.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 40,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 42.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 45,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 47.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 50,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 52.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 55,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 57.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 60,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 62.5,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.8,
+            "initialDelaySeconds": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 4.8,
+                "y": -10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "leaves-north-west-top",
+          "projectile": "miko-leaf",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 117.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 120,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 122.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 125,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 127.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 130,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 132.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 135,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 137.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 140,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 142.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 145,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 147.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 150,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 152.5,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.8,
+            "initialDelaySeconds": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -4.8,
+                "y": -10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "leaves-south-west-bottom",
+          "projectile": "miko-leaf",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 207.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 210,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 212.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 215,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 217.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 220,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 222.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 225,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 227.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 230,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 232.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 235,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 237.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 240,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 242.5,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.8,
+            "initialDelaySeconds": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -4.8,
+                "y": 10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "leaves-south-east-bottom",
+          "projectile": "miko-leaf",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 297.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 300,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 302.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 305,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 307.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 310,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 312.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 315,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 317.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 320,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 322.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 325,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 327.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 330,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 332.5,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 0.8,
+            "initialDelaySeconds": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 4.8,
+                "y": 10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "leaves-north-east-side",
+          "projectile": "miko-leaf",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 207.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 210,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 212.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 215,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 217.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 220,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 222.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 225,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 227.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 230,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 232.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 235,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 237.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 240,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 242.5,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1,
+            "initialDelaySeconds": 1
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 8,
+                "y": -6.8
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "leaves-north-west-side",
+          "projectile": "miko-leaf",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 297.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 300,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 302.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 305,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 307.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 310,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 312.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 315,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 317.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 320,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 322.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 325,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 327.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 330,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 332.5,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1,
+            "initialDelaySeconds": 1
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -8,
+                "y": -6.8
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "leaves-south-west-side",
+          "projectile": "miko-leaf",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 27.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 30,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 32.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 35,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 37.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 40,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 42.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 45,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 47.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 50,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 52.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 55,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 57.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 60,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 62.5,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1,
+            "initialDelaySeconds": 1
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -8,
+                "y": 6.8
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "leaves-south-east-side",
+          "projectile": "miko-leaf",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 117.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 120,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 122.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 125,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 127.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 130,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 132.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 135,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 137.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 140,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 142.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 145,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 147.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 150,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 152.5,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1,
+            "initialDelaySeconds": 1
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 8,
+                "y": 6.8
               }
             ],
             "jitterTiles": 0,
