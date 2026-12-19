@@ -664,7 +664,7 @@
         {
           "id": "cage-9",
           "projectile": "umi-cage-9",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 4,
@@ -676,14 +676,14 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0.4
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 0
           }
         },
         {
           "id": "cage-10",
           "projectile": "umi-cage-10",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 4,
@@ -695,14 +695,14 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0.2
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 0.204
           }
         },
         {
           "id": "cage-11",
           "projectile": "umi-cage-11",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 4,
@@ -714,19 +714,19 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0.4
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 0
           }
         },
         {
           "id": "orange-flame-scythes",
           "projectile": "umi-scythe",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 10,
             "emitterRadiusTiles": 0,
-            "initialPhaseDegrees": 29.6,
+            "initialPhaseDegrees": 122.6,
             "clockwiseDegreesPerSecond": 0,
             "perBurstAdvanceDegrees": 12
           },
@@ -734,129 +734,129 @@
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
             "cooldownAfterLastShotSeconds": 0.6,
-            "initialDelaySeconds": 0.45
+            "initialDelaySeconds": 8.1
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": -4.1704,
-                "y": -4.3954
+                "x": 3.5849,
+                "y": -3.4854
               },
               {
-                "x": -3.3842,
-                "y": -5.0843
+                "x": 4.2312,
+                "y": -2.6639
               },
               {
-                "x": -2.472,
-                "y": -5.5947
+                "x": 4.6926,
+                "y": -1.726
               },
               {
-                "x": -1.4736,
-                "y": -5.9043
+                "x": 4.949,
+                "y": -0.7126
               },
               {
-                "x": -0.4327,
-                "y": -5.9995
+                "x": 4.989,
+                "y": 0.3319
               },
               {
-                "x": 0.6053,
-                "y": -5.8763
+                "x": 4.8109,
+                "y": 1.3619
               },
               {
-                "x": 1.595,
-                "y": -5.5399
+                "x": 4.4227,
+                "y": 2.3324
               },
               {
-                "x": 2.4931,
-                "y": -5.0052
+                "x": 3.8411,
+                "y": 3.201
               },
               {
-                "x": 3.2604,
-                "y": -4.2953
+                "x": 3.0916,
+                "y": 3.9296
               },
               {
-                "x": 3.8634,
-                "y": -3.4415
+                "x": 2.2071,
+                "y": 4.4865
               },
               {
-                "x": 4.2757,
-                "y": -2.4809
+                "x": 1.226,
+                "y": 4.8474
               },
               {
-                "x": 4.4792,
-                "y": -1.4557
+                "x": 0.1914,
+                "y": 4.9963
               },
               {
-                "x": 4.4651,
-                "y": -0.4105
+                "x": -0.8516,
+                "y": 4.9269
               },
               {
-                "x": 4.2341,
-                "y": 0.609
+                "x": -1.8573,
+                "y": 4.6422
               },
               {
-                "x": 3.7961,
-                "y": 1.5581
+                "x": -2.7819,
+                "y": 4.1546
               },
               {
-                "x": 3.1704,
-                "y": 2.3954
+                "x": -3.5849,
+                "y": 3.4854
               },
               {
-                "x": 2.3842,
-                "y": 3.0843
+                "x": -4.2312,
+                "y": 2.6639
               },
               {
-                "x": 1.472,
-                "y": 3.5947
+                "x": -4.6926,
+                "y": 1.726
               },
               {
-                "x": 0.4736,
-                "y": 3.9043
+                "x": -4.949,
+                "y": 0.7126
               },
               {
-                "x": -0.5673,
-                "y": 3.9995
+                "x": -4.989,
+                "y": -0.3319
               },
               {
-                "x": -1.6053,
-                "y": 3.8763
+                "x": -4.8109,
+                "y": -1.3619
               },
               {
-                "x": -2.595,
-                "y": 3.5399
+                "x": -4.4227,
+                "y": -2.3324
               },
               {
-                "x": -3.4931,
-                "y": 3.0052
+                "x": -3.8411,
+                "y": -3.201
               },
               {
-                "x": -4.2604,
-                "y": 2.2953
+                "x": -3.0916,
+                "y": -3.9296
               },
               {
-                "x": -4.8634,
-                "y": 1.4415
+                "x": -2.2071,
+                "y": -4.4865
               },
               {
-                "x": -5.2757,
-                "y": 0.4809
+                "x": -1.226,
+                "y": -4.8474
               },
               {
-                "x": -5.4792,
-                "y": -0.5443
+                "x": -0.1914,
+                "y": -4.9963
               },
               {
-                "x": -5.4651,
-                "y": -1.5895
+                "x": 0.8516,
+                "y": -4.9269
               },
               {
-                "x": -5.2341,
-                "y": -2.609
+                "x": 1.8573,
+                "y": -4.6422
               },
               {
-                "x": -4.7961,
-                "y": -3.5581
+                "x": 2.7819,
+                "y": -4.1546
               }
             ],
             "jitterTiles": 0,
@@ -866,7 +866,7 @@
         {
           "id": "spirits-13",
           "projectile": "umi-spirit-13",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 1,
@@ -879,61 +879,61 @@
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
             "cooldownAfterLastShotSeconds": 0.8,
-            "initialDelaySeconds": 0.45
+            "initialDelaySeconds": 11
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": 12.1789,
-                "y": 2.9669
+                "x": 12.6789,
+                "y": 3.9669
               },
               {
-                "x": 12.5701,
-                "y": -3.3797
+                "x": 13.0701,
+                "y": -2.3797
               },
               {
-                "x": 9.9671,
-                "y": -9.1811
+                "x": 10.4671,
+                "y": -8.1811
               },
               {
-                "x": 4.9662,
-                "y": -13.1083
+                "x": 5.4662,
+                "y": -12.1083
               },
               {
-                "x": -1.2869,
-                "y": -14.2616
+                "x": -0.7869,
+                "y": -13.2616
               },
               {
-                "x": -7.3597,
-                "y": -12.3769
+                "x": -6.8597,
+                "y": -11.3769
               },
               {
-                "x": -11.8611,
-                "y": -7.8859
+                "x": -11.3611,
+                "y": -6.8859
               },
               {
-                "x": -13.7598,
-                "y": -1.8174
+                "x": -13.2598,
+                "y": -0.8174
               },
               {
-                "x": -12.6208,
-                "y": 4.4384
+                "x": -12.1208,
+                "y": 5.4384
               },
               {
-                "x": -8.7051,
-                "y": 9.4483
+                "x": -8.2051,
+                "y": 10.4483
               },
               {
-                "x": -2.9097,
-                "y": 12.0646
+                "x": -2.4097,
+                "y": 13.0646
               },
               {
-                "x": 3.4377,
-                "y": 11.688
+                "x": 3.9377,
+                "y": 12.688
               },
               {
-                "x": 8.8831,
-                "y": 8.4047
+                "x": 9.3831,
+                "y": 9.4047
               }
             ],
             "jitterTiles": 0,
@@ -943,7 +943,7 @@
         {
           "id": "spirits-12",
           "projectile": "umi-spirit-12",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 1,
@@ -956,61 +956,61 @@
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
             "cooldownAfterLastShotSeconds": 0.8,
-            "initialDelaySeconds": 0.45
+            "initialDelaySeconds": 11
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": 11.2839,
-                "y": 1.2672
+                "x": 11.7839,
+                "y": 2.2672
               },
               {
-                "x": 10.9877,
-                "y": -4.4688
+                "x": 11.4877,
+                "y": -3.4688
               },
               {
-                "x": 8.0599,
-                "y": -9.41
+                "x": 8.5599,
+                "y": -8.41
               },
               {
-                "x": 3.171,
-                "y": -12.4247
+                "x": 3.671,
+                "y": -11.4247
               },
               {
-                "x": -2.5588,
-                "y": -12.8221
+                "x": -2.0588,
+                "y": -11.8221
               },
               {
-                "x": -7.8169,
-                "y": -10.5112
+                "x": -7.3169,
+                "y": -9.5112
               },
               {
-                "x": -11.3989,
-                "y": -6.0214
+                "x": -10.8989,
+                "y": -5.0214
               },
               {
-                "x": -12.484,
-                "y": -0.3812
+                "x": -11.984,
+                "y": 0.6188
               },
               {
-                "x": -10.8238,
-                "y": 5.1172
+                "x": -10.3238,
+                "y": 6.1172
               },
               {
-                "x": -6.7985,
-                "y": 9.2142
+                "x": -6.2985,
+                "y": 10.2142
               },
               {
-                "x": -1.3303,
-                "y": 10.9712
+                "x": -0.8303,
+                "y": 11.9712
               },
               {
-                "x": 4.3282,
-                "y": 9.9858
+                "x": 4.8282,
+                "y": 10.9858
               },
               {
-                "x": 8.8805,
-                "y": 6.4837
+                "x": 9.3805,
+                "y": 7.4837
               }
             ],
             "jitterTiles": 0,
@@ -1020,7 +1020,7 @@
         {
           "id": "spirits-11",
           "projectile": "umi-spirit-11",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 1,
@@ -1033,61 +1033,61 @@
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
             "cooldownAfterLastShotSeconds": 0.8,
-            "initialDelaySeconds": 0.45
+            "initialDelaySeconds": 11
           },
           "volleyOrigins": {
             "positionsTiles": [
               {
-                "x": 10.3889,
-                "y": -0.4325
+                "x": 10.8889,
+                "y": 0.5675
               },
               {
-                "x": 9.4054,
-                "y": -5.5578
+                "x": 9.9054,
+                "y": -4.5578
               },
               {
-                "x": 6.1526,
-                "y": -9.639
+                "x": 6.6526,
+                "y": -8.639
               },
               {
-                "x": 1.3758,
-                "y": -11.7411
+                "x": 1.8758,
+                "y": -10.7411
               },
               {
-                "x": -3.8307,
-                "y": -11.3825
+                "x": -3.3307,
+                "y": -10.3825
               },
               {
-                "x": -8.2741,
-                "y": -8.6454
+                "x": -7.7741,
+                "y": -7.6454
               },
               {
-                "x": -10.9367,
-                "y": -4.1569
+                "x": -10.4367,
+                "y": -3.1569
               },
               {
-                "x": -11.2083,
-                "y": 1.0549
+                "x": -10.7083,
+                "y": 2.0549
               },
               {
-                "x": -9.0268,
-                "y": 5.7959
+                "x": -8.5268,
+                "y": 6.7959
               },
               {
-                "x": -4.8919,
-                "y": 8.9801
+                "x": -4.3919,
+                "y": 9.9801
               },
               {
-                "x": 0.2492,
-                "y": 9.8779
+                "x": 0.7492,
+                "y": 10.8779
               },
               {
-                "x": 5.2186,
-                "y": 8.2837
+                "x": 5.7186,
+                "y": 9.2837
               },
               {
-                "x": 8.8779,
-                "y": 4.5628
+                "x": 9.3779,
+                "y": 5.5628
               }
             ],
             "jitterTiles": 0,

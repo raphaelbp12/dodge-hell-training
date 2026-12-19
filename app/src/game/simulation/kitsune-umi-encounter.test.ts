@@ -200,3 +200,96 @@ test("the Procession lantern goes up and down the middle, 8 tiles each way, at 2
   expect(Math.min(...ys)).toBeCloseTo(-8, 1);
   expect(Math.max(...ys)).toBeCloseTo(8, 1);
 });
+
+const degreesOf = (at: Point) => ((Math.atan2(at.y, at.x) * 180) / Math.PI + 360) % 360;
+/** The turn from one bearing to another, -180 to 180 degrees, clockwise positive. */
+const turnBetween = (from: number, to: number) => ((((to - from + 180) % 360) + 360) % 360) - 180;
+
+/** The three rings of the cage: four shots each every 0.408 s from 9, 10 and 11 tiles, the middle ring the other way and half a beat later. */
+const expectCage = (phaseIndex: number) => {
+  const of = volleysOf(phaseIndex, 3, 8);
+  for (const [id, radius, first, side] of [["umi-cage-9", 9, 0, -90], ["umi-cage-10", 10, 0.204, 90], ["umi-cage-11", 11, 0, -90]] as const) {
+    const ring = of(id);
+    expectBeat(ring, first, 0.408, 19);
+    for (const { shots } of ring) {
+      expect(shots).toHaveLength(4);
+      for (const shard of shots) {
+        expect(Math.hypot(shard.spawnPositionTiles.x, shard.spawnPositionTiles.y)).toBeCloseTo(radius, 6);
+        expect(turnBetween(degreesOf(shard.spawnPositionTiles), bearingOf(shard))).toBeCloseTo(side, 6);
+      }
+    }
+  }
+  const cages = archetypeOf(config, "umi-controller").phases[phaseIndex]!.attacks.filter(({ id }) => id.startsWith("cage-"));
+  expect(cages.map(({ id }) => id)).toEqual(["cage-9", "cage-10", "cage-11"]);
+};
+
+test("Remembrance builds up: the cage at once, waves at 1.3 s, stars and scythes at 8.1 s, spirits at 11 s", () => {
+  expectCage(1);
+  const of = volleysOf(1, 37, 25);
+  expectBeat(of("umi-wave"), 1.3, 0.408, 50);
+  expectBeat(of("umi-wave-long-wait"), 1.3, 0.408, 50);
+  expectBeat(of("umi-wave-short-wait"), 1.504, 0.408, 50);
+  expectBeat(of("umi-star-spiral"), 8.1, 0.408, 40);
+  expectBeat(of("umi-scythe"), 8.1, 0.6, 28);
+  for (const id of ["umi-spirit-13", "umi-spirit-12", "umi-spirit-11"]) expectBeat(of(id), 11, 0.8, 17);
+});
+
+test("in Remembrance the lantern and the orange flame circle clockwise at 20 deg/s, 5 tiles out, on opposite sides", () => {
+  const state = drilled(1, 31);
+  const lantern = enemy(state, "umi-lantern");
+  const rings: { spawn: Point; bearings: number[]; lantern: number }[] = [];
+  let nextId = state.nextShardId;
+  let before = degreesOf(lantern.positionTiles);
+  for (let index = 0; index < 40 * 60; index++) {
+    advanceSimulation(state, step, idle);
+    expect(Math.abs(Math.hypot(lantern.positionTiles.x, lantern.positionTiles.y) - 5)).toBeLessThan(0.03);
+    const shots = state.shards.filter((shard) => shard.id >= nextId && shard.projectileId === "umi-scythe");
+    nextId = state.nextShardId;
+    if (shots.length > 0) rings.push({ spawn: shots[0]!.spawnPositionTiles, bearings: shots.map(bearingOf), lantern: degreesOf(lantern.positionTiles) });
+    if (index % 60 === 59) {
+      const now = degreesOf(lantern.positionTiles);
+      expect(Math.abs(turnBetween(before, now) - 20)).toBeLessThan(0.1);
+      before = now;
+    }
+  }
+  expect(rings.length).toBeGreaterThanOrEqual(50);
+  for (const ring of rings) {
+    expect(Math.hypot(ring.spawn.x, ring.spawn.y)).toBeCloseTo(5, 3);
+    expect(ring.bearings).toHaveLength(10);
+    expect(Math.abs(Math.abs(turnBetween(ring.lantern, degreesOf(ring.spawn))) - 177.1)).toBeLessThan(1);
+    expect(Math.abs(turnBetween(ring.lantern, ring.bearings[0]!) + 10.3)).toBeLessThan(1);
+  }
+});
+
+test("the Remembrance stars turn 18 degrees a volley and the waves leave 2 tiles from her, 28.95 degrees a beat", () => {
+  const of = volleysOf(1, 37, 14);
+  const stars = of("umi-star-spiral");
+  expect(stars.every(({ shots }) => shots.length === 3)).toBe(true);
+  stars.slice(1).forEach(({ shots }, index) => expect(turnBetween(bearingOf(stars[index]!.shots[0]!), bearingOf(shots[0]!))).toBeCloseTo(-18, 6));
+  for (const id of ["umi-wave", "umi-wave-long-wait", "umi-wave-short-wait"]) {
+    const waves = of(id);
+    waves.forEach(({ shots }, index) => {
+      expect(shots).toHaveLength(1);
+      const { spawnPositionTiles } = shots[0]!;
+      expect(Math.hypot(spawnPositionTiles.x, spawnPositionTiles.y)).toBeCloseTo(2, 6);
+      expect(turnBetween(degreesOf(spawnPositionTiles), bearingOf(shots[0]!))).toBeCloseTo(0, 6);
+      if (index > 0) expect(turnBetween(degreesOf(waves[index - 1]!.shots[0]!.spawnPositionTiles), degreesOf(spawnPositionTiles))).toBeCloseTo(28.95, 6);
+    });
+  }
+});
+
+test("Remembrance rows of three spirits enter from outside and cross the centre, a thirteenth of a turn apart", () => {
+  const of = volleysOf(1, 41, 35);
+  const [outer, middle, inner] = (["umi-spirit-13", "umi-spirit-12", "umi-spirit-11"] as const).map(of) as [Volleys, Volleys, Volleys];
+  expect(middle.length).toBeGreaterThan(26);
+  middle.forEach(({ shots }, index) => {
+    const shot = shots[0]!;
+    expect(Math.hypot(shot.spawnPositionTiles.x, shot.spawnPositionTiles.y)).toBeCloseTo(12, 3);
+    expect(Math.abs(Math.abs(turnBetween(degreesOf(shot.spawnPositionTiles), bearingOf(shot))) - 180)).toBeLessThan(0.1);
+    if (index > 0) expect(turnBetween(bearingOf(middle[index - 1]!.shots[0]!), bearingOf(shot))).toBeCloseTo(-360 / 13, 6);
+    for (const lane of [outer, inner]) {
+      const from = lane[index]!.shots[0]!.spawnPositionTiles;
+      expect(Math.hypot(from.x - shot.spawnPositionTiles.x, from.y - shot.spawnPositionTiles.y)).toBeCloseTo(Math.hypot(1.2, 1.5), 3);
+    }
+  });
+});

@@ -148,7 +148,7 @@
         {
           "id": "star-spiral",
           "projectile": "umi-star-spiral",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 3,
@@ -160,65 +160,65 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0.2
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 8.1
           }
         },
         {
           "id": "green-flame-wave",
           "projectile": "umi-wave",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 1,
             "emitterRadiusTiles": 2,
             "initialPhaseDegrees": 92.9,
             "clockwiseDegreesPerSecond": 0,
-            "perBurstAdvanceDegrees": 28.6
+            "perBurstAdvanceDegrees": 28.95
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 1.3
           }
         },
         {
           "id": "green-flame-long-wait",
           "projectile": "umi-wave-long-wait",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 1,
             "emitterRadiusTiles": 2,
             "initialPhaseDegrees": 92.9,
             "clockwiseDegreesPerSecond": 0,
-            "perBurstAdvanceDegrees": 28.6
+            "perBurstAdvanceDegrees": 28.95
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 1.3
           }
         },
         {
           "id": "green-flame-short-wait",
           "projectile": "umi-wave-short-wait",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 1,
             "emitterRadiusTiles": 2,
-            "initialPhaseDegrees": 107.2,
+            "initialPhaseDegrees": 107.4,
             "clockwiseDegreesPerSecond": 0,
-            "perBurstAdvanceDegrees": 28.6
+            "perBurstAdvanceDegrees": 28.95
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.4,
-            "initialDelaySeconds": 0.2
+            "cooldownAfterLastShotSeconds": 0.408,
+            "initialDelaySeconds": 1.504
           }
         }
       ],
