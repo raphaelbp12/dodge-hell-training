@@ -80,4 +80,48 @@ Rows P1-3A and P1-3B: event times are 0.4, 4.2, 8.0, 11.8, 15.6, 19.4, 23.2, 27.
 | P2-6 | H1, three moving twirls | H1:37 | 4, 90 per twirl | 3.02 (three twirls each period; the script starts at 0) | volleys at +0.6 and +2.0 s after each appears | base turn 0 or random (as P2-5; MV-5: 0) | the helper appears **at the boss's position** and moves at 3.5 tiles per second along 60 x (k mod 2) + 120 x j degrees (j = 0, 1, 2; k counts the periods) for 3 s | removed 3.0 s after it appears | **gap G3** (a helper at the boss's position, moving). Nearest data-only: the same two volleys from the boss itself (`ring {arms 4, emitterRadiusTiles 0, initialPhaseDegrees 0}`, `marks {bursts [[0.6]], periodSeconds 3.02}` and `[[2.0]]`), which loses the three moving origins (the pattern of 12 shots from three places becomes 4 from one) |
 | P2-7 | HA at (0, -10) (created at 6.4 s) | HA:0 | 1 shot from each of two origins, twice | 0.6 | 6.86 (the pair repeats 0.2 s later) | 90 (south) | origins (k, -10) and (k - 7, -10), with k a random whole number 0 to 7 per fire | end | `genji-ha-0`: `pattern spread {shots 1, arcDegrees 0, aim fixed, fixedBearingDegrees 90, emitterRadiusTiles 0}`, `volleyOrigins {"positionsTiles": (x, -10) for x = -7..7 (15 points), "randomSets": 8 sets of weight 1, set k = indices [k, k + 7]` (index i is x = i - 7, so the point k - 7 is index k and the point k is index k + 7), `marks {"bursts": [[6.86, 7.06]], "periodSeconds": 0.6}`. A deviation: the script repeats the same k 0.2 s later; here the repeat draws its own k (the nearest data-only; the same column twice is lost) |
 
+## Phase 3: Torrent Of Memories (lantern)
+
+**MV-5 variant: "turning base angle"** (the script draws the base angle of Genji's three-arm fan at random per fire, shared by his three shots; here the base angle advances 137.5 degrees per fire from 0 in all three attacks, so the three stay together and no angle repeats). The burst rings use the data-only random phase (one-of ring, 12 phases). The star sets alternate in the script's own order (set 0, set 1, set 0, ...), which is not random.
+
+**Boss**: `Still` is the centre point (0, 0) in the script, so Genji walks to the centre at 8 tiles per second and stays. Engine: `movement: {"kind": "move-to-point", "target": "arena-center", "speedTilesPerSecond": 8}`. The shots of Genji himself (P3-7 to P3-9) come from the centre.
+
+**Lantern**: a loop at 2.6 tiles per second through (4, 7), (-4, 7), (-4, -7), (4, -7) (legs 8, 14, 8, 14: 44 tiles, one lap 16.92 s). The lantern chases the loop's point from the centre at 3 tiles per second and joins the loop after 4.54 s at (-4, 3.21). Engine: the lantern spawned at the loop's start (4, 7) with `movement: {"kind": "waypoint-loop", "speedTilesPerSecond": 2.6, "offsetsTiles": [{"x": -8, "y": 0}, {"x": -8, "y": -14}, {"x": 0, "y": -14}]}` (a closed path from its spawn point; the lantern is spawned fresh by the phase, so its age counts from the phase). From 4.54 s on it is exactly where the script's lantern is; before that, the script's lantern rises from the centre and ours stands on the loop (recorded, accepted). The exact approach is data-only as 14 `move-to-point` sub-phases (not chosen).
+
+| # | Shooter | Shot | Count, gap | Period | First | Angle | Place | Stops | Engine |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P3-1 | H1 at the centre | H1:47 (warning, damage 0) | 1 | once | 0 (+0.001) | 270 | (0, 0) | | `genji-h1-47` stationary marker; `pattern spread {shots 1, arcDegrees 0, aim fixed, fixedBearingDegrees 270, emitterRadiusTiles 0}`, `marks {bursts [[0.0167]]}`, `volleyOrigins {positionsTiles [(0,0)]}` |
+| P3-2 | eight H4 (they arrive at 6.1 s) | H4:9 (warning, damage 0, speed 3) | 4, 90 (a ring of 4) | 1.2 | 6.1 | 180 | (-7,-9), (-7,-7.8), (-7,7.8), (-7,9), (7,-9), (7,-7.8), (7,7.8), (7,9) | fires at 6.1 and 7.3 only (until 7.4) | `ring {arms 4, emitterRadiusTiles 0, initialPhaseDegrees 180, clockwiseDegreesPerSecond 0}`, `volleyOrigins {positionsTiles the eight, randomSets [{weight 1, indices 0..7}]}`, `marks {bursts [[6.1, 7.3]]}` |
+| P3-3 | the same eight H4 | H4:2 | 4, 90 | 0.8 | 8.1 | 180 | the eight above | end | as P3-2, `marks {bursts [[8.1]], periodSeconds 0.8}` |
+| P3-4 | four H3 on a circle (they arrive at 8.1 s) | H3:6 | 1 | 3.2 | 8.1 | outward bearing - 167 | radius 12 from the centre, at 90 x i + 19.1 x T degrees (T is the phase time in seconds) | end | `ring {arms 4, emitterRadiusTiles 12, initialPhaseDegrees 0, clockwiseDegreesPerSecond 19.1, shotHeadingOffsetDegrees -167}`, `volleyOrigins {positionsTiles [(0,0)]}`, `marks {bursts [[8.1]], periodSeconds 3.2}`. The arms stand at 19.1 x T degrees when the volley fires: if the engine counts the spin from the first volley, `initialPhaseDegrees` is 154.71 (19.1 x 8.1) |
+| P3-5 | the same four | H3:7 | 1 | 3.2 | 9.3 | outward bearing - 154 | same circle | end | as P3-4 with `shotHeadingOffsetDegrees -154`, `bursts [[9.3]]`; `initialPhaseDegrees` 177.63 (19.1 x 9.3) if counted from the first volley |
+| P3-6 | the same four | H3:8 | 1 | 3.2 | 9.3 | outward bearing + 144 | same circle | end | as P3-5 with `shotHeadingOffsetDegrees 144` |
+| P3-7 | G (the boss) | G:3 (60, slows 2 s) | 2, 30 per arm, 3 arms (120 apart) | 1.8 | 1.2 | base angle b, b + 120, b + 240 | the boss, at the centre | end | `ring {arms 3, emitterRadiusTiles 0, initialPhaseDegrees 15 (the fan's middle is b + 15), clockwiseDegreesPerSecond 0, perVolleyAdvanceDegrees 137.5, armPattern {kind spread, shots 2, arcDegrees 30}}`, `marks {bursts [[1.2]], periodSeconds 1.8}` (MV-5 variant) |
+| P3-8 | G | G:5 (60, slows 2 s) | 2, 30 per arm, 3 arms | 1.8 | 1.2 | the same b | the boss | end | as P3-7 with `genji-g-5` |
+| P3-9 | G | G:4 (60, slows 2 s) | 1 per arm, 3 arms | 1.8 | 1.2 | b + 15 (the middle of the fan) | the boss | end | `ring {arms 3, ..., initialPhaseDegrees 15, perVolleyAdvanceDegrees 137.5, armPattern single}`, `genji-g-4` |
+| P3-10 | H1 at the centre | H1:19 | 2, 180 | 2.6 | 1.0 | random 0 to 360 (drawn per call) | (0, 0) | end | `pattern one-of` of 12 `ring {arms 2, emitterRadiusTiles 0, initialPhaseDegrees 15 i (i = 0..11)}`, `volleyOrigins {positionsTiles [(0,0)]}`, `marks {bursts [[1.0]], periodSeconds 2.6}` |
+| P3-11 | H1 | H1:20 (speed 6, size 160, **misfit G7**) | 2, 180 | 2.6 | 1.0 and 1.4 | random, one draw per call | (0, 0) | end | as P3-10, `bursts [[1.0, 1.4]]`, `genji-h1-20` |
+| P3-12 | H1 | H1:21 (speed 9, size 180, **misfit G7**) | 2, 180 | 2.6 | 1.0, 1.2 and 1.4 | random, one draw per call | (0, 0) | end | as P3-10, `bursts [[1.0, 1.2, 1.4]]`, `genji-h1-21` |
+| P3-13 | stars: 12 helpers, warning | H1:47 (kind 1) or H2:35 (kind 2) | 1 | 8.09 (a set per period, alternating set 0 and set 1) | at the spot's spawn (0 for the first three of a set, +1.0 for the last three), +0.001 | 270 | the spots in the table below | the spot is removed 2.63 s after it appears | per spot one attack `genji-p3-star-warn-<set>-<i>`: `spread {shots 1, arcDegrees 0, aim fixed, fixedBearingDegrees 270, emitterRadiusTiles 0}`, `volleyOrigins {positionsTiles [spot]}`, `marks {bursts [[s + 0.0167]], periodSeconds 16.18}` with `s` = the spawn offset in the table; or two attacks per set that share kind and spawn time (`randomSets` over the spots of one kind) |
+| P3-14 | stars: the same helpers | H1:21 (kind 1, damage 70) or H2:20 (kind 2, damage 80), both misfits (G7) | 2, 180 at each of three angles | 8.09 | 1.0 after the spot appears | a, a - 35, a + 35 (and each + 180), `a` = bearing from the spot to the centre | the spots in the table below | the spot is removed 2.63 s after it appears | per spot `ring {arms 2, emitterRadiusTiles 0, initialPhaseDegrees a, clockwiseDegreesPerSecond 0, armPattern {kind spread, shots 3, arcDegrees 70}}`, `volleyOrigins {positionsTiles [spot]}`, `marks {bursts [[f]], periodSeconds 16.18}` with `f` = fire offset (the set's offset is 0 for set 0 and +8.09 for set 1: set 1 spots use `bursts [[8.09 + f]]`) |
+
+The star spots (set 0 appears at 0, 16.18, 32.36, ...; set 1 at 8.09, 24.27, 40.45, ...; **a** in degrees, 0 east, 90 south; the first three spots of a set appear at once, the last three 1.0 s later; a spot fires 1.0 s after it appears):
+
+| Set | i | Kind | Place (x, y) | Appears | Fires | a |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | H2 | (0, -6.8) | +0 | +1.0 | 90 |
+| 0 | 1 | H1 | (4.5, 3.2) | +0 | +1.0 | -144.58 |
+| 0 | 2 | H1 | (-4.5, 3.2) | +0 | +1.0 | -35.42 |
+| 0 | 3 | H1 | (-4.5, -3.2) | +1.0 | +2.0 | 35.42 |
+| 0 | 4 | H2 | (4.5, -3.2) | +1.0 | +2.0 | 144.58 |
+| 0 | 5 | H1 | (0, 6.8) | +1.0 | +2.0 | -90 |
+| 1 | 0 | H1 | (-3.5, 6.2) | +0 | +1.0 | -60.55 |
+| 1 | 1 | H1 | (-3.5, -6.2) | +0 | +1.0 | 60.55 |
+| 1 | 2 | H2 | (4.5, 0) | +0 | +1.0 | 180 |
+| 1 | 3 | H1 | (-4.5, 0) | +1.0 | +2.0 | 0 |
+| 1 | 4 | H2 | (3.5, -6.2) | +1.0 | +2.0 | 119.45 |
+| 1 | 5 | H2 | (3.5, 6.2) | +1.0 | +2.0 | -119.45 |
+
+A fire's `a` is the direction from the spot to the centre, so "a" is also `aim: arena-center`; the shots of a spot are `a - 35`, `a`, `a + 35` and the same three turned by 180 degrees. The star's helpers (up to six at once, for 2.63 s) are not needed in the engine, because every spot is a `volleyOrigins` position.
+
 <!-- END -->
