@@ -41,7 +41,7 @@ Shorthand for engine fields:
 | A shot is a point and the player a square reaching 0.5 tiles | confirmed, and no shot of Genji changes it (`CollisionMult` is absent). Our 0.45-tile body agrees **only from the side** (G12) |
 | `AngleCorrection` 1 is 45 degrees | confirmed against the drawings: it counts eighths of a turn, so 2 is `rotationOffsetDegrees: 90` and 7 is -45 |
 | `Rotation` is degrees per second | **not settled.** The extract has no drawing code. The old Flash client, as we remember it, divides the age in milliseconds by `Rotation` and takes radians: 150 is then 382 degrees per second, 180 is 318, 240 is 239 and 360 is 159. Miko's leaf (240) cannot tell the two readings apart |
-| 1057 / Size and 2079 / Size | not checkable in the extract; they rest on one screenshot |
+| 1000 / Size and 2000 / Size | read from the recreation's client (one 8x8 cell is 0.1 tiles at Size 100); the pixelsPerTile columns below were first worked out with 1057 and 2079 and are 5.7% and 3.9% too high |
 | The extract's document: rain from 17 helpers; H3:14 "every 0.8 from 0.6"; H4:5 "every 0.8 from 1.0" | **wrong**: 18 helpers; pauses alternate 0.8, 0.6 and 0.8, 1.0, both from 0.6 |
 
 Times in the script fall on server ticks, and the extract does not state the tick. Two habits follow: list-driven fires run one tick early from their second volley on, and everything can be up to one tick late. At a 0.2 s tick that is up to 0.2 s. This sheet gives the ideal times, so **every row may differ from a live fight by up to one tick**.
@@ -53,7 +53,7 @@ A new encounter `sage-genji`.
 | Item | Value |
 | ---- | ----- |
 | Object | `MV Sage Genji`, type 0x4fe2, `Size` 140, 2,520,000 HP, no defence, custom hitbox scale 2.0, shadow 100 |
-| Sprite | `moonlightVillageObjects16x16`, cell 0x64, opaque 11 x 16 cells. At 1018 / 140 = 7.27 cells per tile he is **1.51 x 2.20 tiles**, 2.7 times our player's width |
+| Sprite | `moonlightVillageObjects16x16`, cell 0x64, opaque 11 x 16 cells. At 1000 / 140 = 7.14 cells per tile he is **1.54 x 2.24 tiles**, 2.8 times our player's width |
 | Rest place | (0, -3). He walks at up to 8 tiles/s to his path at the start of every phase |
 | Order | the plan's table. Lantern: Unyielding Water, Torrent, Downpour, Tears (finale). Damage: Fountain, Crashing Waves, Tides, Rapids |
 

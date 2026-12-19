@@ -3,15 +3,15 @@
 This file lists every open decision of the run, so you can decide later.
 The run goes on with the default of each point.
 Answer with the number and the letter, for example `2B`.
-No point must be answered for the run to go on. Numbers 1, 10, 13, 18, 19, 21, 22 and 23 are decided (MV-16, MV-17); the other numbers stay open.
+No point must be answered for the run to go on. Numbers 1, 4, 10, 13, 18, 19, 21, 22 and 23 are decided (MV-16, MV-17, MV-19); the other numbers stay open.
 
 ## Summary
 
 | # | Question | Default in the run | Recommended |
 | - | -------- | ------------------ | ----------- |
 | 2 | The player's hitbox | keep 0.556 x 0.467 | keep |
-| 3 | The player's drawing | unchanged | unchanged |
-| 4 | Scale of sprites | 1057, 2079, 1018 / Size | B: 1000, 2000, 1000 |
+| 3 | The player's drawing | unchanged | unchanged (the client draws it 0.8 x 0.8 tiles) |
+| 4 | Scale of sprites | decided: 1000, 2000, 1000 / Size | - |
 | 5 | Umi's five missing phases | not built | see point 5 |
 | 6 | Umi's phase order | fixed (D46 deferred) | keep fixed |
 | 7 | True Umi | not built | not built |
@@ -61,7 +61,7 @@ Default in this run: A.
 Draw the player at the real game's size?
 
 - Today: 0.556 tiles wide.
-- Real game: 0.7 to 0.83 wide with weapon, 0.8 tall (recordings).
+- Real game: 0.7 to 0.83 wide with weapon, 0.8 tall (recordings). The owner's study of the recreation's client gives the number: the real player is drawn 0.8 x 0.8 tiles (a sprite of 8 pixels is 0.8 tiles; `WorldView.cs` 340, 1626).
 - Drawing only, hitbox unchanged. Touches every fight.
 
 Options:
@@ -86,7 +86,7 @@ Options:
 - B. 1000, 2000 and 1000. Sprites are as big as the real game, so bigger beside our player.
 
 Recommended: B.
-Default in this run: A.
+Decided 2026-12-19 (MV-19): B. The recreation's client draws one 8x8 cell 0.1 tiles wide at Size 100 and one 16x16 cell 0.05 tiles; the data uses 1000, 2000 and 1000.
 
 ## Umi: what stays missing
 

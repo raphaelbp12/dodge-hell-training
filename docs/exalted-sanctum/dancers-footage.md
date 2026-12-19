@@ -15,7 +15,7 @@ Biggest first. Confidence: **two** = seen in both videos, **one** = measured in 
 | The extra pattern of a damage phase | A damage phase adds a pattern, from about 6 to 8 s (Genji's splashes from 2 s), drawn from a pool that all of that dancer's damage phases share. The same phase had different extras in the two videos, and one extra turned up in several phases | Ties most extras to one phase, gives some phases none, and lacks some | two | one draw per phase from the dancer's pool ([Miko's](#mikos-pool)) |
 | The lantern's close zone (BS) | radius **2.5 tiles** (2.25 to 2.9 in five phases, 142 bar steps) | 1.75 | one | 2.5 |
 | What the close zone is worth (BS) | a step every 1.2 s instead of 2.0 s, so 1.67 times as fast, with no delay seen | extract the same; ours 2 times, after 1 s | one | 36 s inside, 60 s outside |
-| Shot and character sizes (BS) | 1000, 2000, 1000 | 1057, 2079, 1018 | two | see [Sizes](#sizes) |
+| Shot and character sizes (BS) | 1000, 2000, 1000 | 1057, 2079, 1018 | two; adopted 2026-12-19 and confirmed by the recreation's client | see [Sizes](#sizes) |
 | The arena's height (BS) | 19 tiles | 18 | one, and the extract's own map | half height 9.5 |
 | Orbit radii (BS) | round numbers, a little wider: 5.0, 5.5, 3.75, 4.5 for lanterns, 5.0, 5.5, 2.5, 0.8 for bosses | 4.8, 5.1, 3.6, 4.3 and 4.9, 5.45, 2.4, 0.78 | one | the round number |
 | Where an orbit starts | a different bearing from the extract's in nine orbits; once the other way round | one fixed bearing | one | draw the start bearing, if the engine can |

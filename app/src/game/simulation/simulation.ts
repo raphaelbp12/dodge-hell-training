@@ -35,7 +35,7 @@ import { boundingRadiusTiles } from "./enemies";
 import { constrainBodyToArena } from "./geometry";
 import { roundingToleranceSeconds } from "./float-tolerance";
 import { updateMovement } from "./movement";
-import { createConditionSeconds, cureBleeding, tickConditions, type ConditionKey } from "./conditions";
+import { createConditionSeconds, cureBleeding, hasCondition, tickConditions, type ConditionKey } from "./conditions";
 import { drillRulesVersion, normalizeDrillSelection } from "../config/drill";
 import { healPlayer, regeneratePlayer } from "./health";
 import { restampLiveShards, shardOverlapsPlayer } from "./projectiles";
@@ -311,7 +311,7 @@ function applySurviveZoneRecovery(state: SimulationState): void {
   const { fixedStepSeconds } = state.config.simulation;
   if (zone === undefined) return;
   if (!isSurviveZoneLit(zone, state.surviveZoneChargeSteps, fixedStepSeconds) && !state.surviveZoneInOuter) return;
-  if (zone.healHpPerSecond !== undefined) healPlayer(state.player, zone.healHpPerSecond * fixedStepSeconds);
+  if (zone.healHpPerSecond !== undefined && !(zone.sickBlocksHealing && hasCondition(state.player, "sick"))) healPlayer(state.player, zone.healHpPerSecond * fixedStepSeconds);
   if (zone.curesBleeding) cureBleeding(state.player);
 }
 

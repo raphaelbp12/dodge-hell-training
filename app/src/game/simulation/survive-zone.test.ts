@@ -326,6 +326,18 @@ test("the zone heals a Sick player by exactly the authored amount, and natural h
   expect(healthAfter(HEALING, () => INSIDE, steps, sick)).toBeCloseTo(START_HP + HEAL_PER_SECOND, 6);
 });
 
+test("sickBlocksHealing stops the zone's healing while Sick, not otherwise, and does not stop curing Bleeding", () => {
+  const blocking = zoneWith({ healHpPerSecond: HEAL_PER_SECOND, sickBlocksHealing: true });
+  const sick = (state: State) => applyConditions(state.player, [{ key: "sick", seconds: 100 }]);
+  const steps = LIT_STEPS + SECOND_STEPS - 1;
+  expect(healthAfter(blocking, () => INSIDE, steps, sick)).toBe(START_HP);
+  expect(healthAfter(blocking, () => INSIDE, steps) - healthAfter(WITH_ZONE, () => INSIDE, steps)).toBeCloseTo(HEAL_PER_SECOND, 6);
+  const state = run(zoneWith({ healHpPerSecond: HEAL_PER_SECOND, sickBlocksHealing: true, curesBleeding: true }), () => INSIDE, LIT_STEPS);
+  applyConditions(state.player, [{ key: "bleeding", seconds: 3, tickDamageHp: 10 }]);
+  stepAt(state, INSIDE);
+  expect(state.player.conditionSeconds.bleeding).toBe(0);
+});
+
 test("the zone heals without a survive goal", () => {
   const training = (config: EncounterConfig): EncounterConfig => ({ ...config, surviveSeconds: undefined });
   const steps = LIT_STEPS + SECOND_STEPS - 1;
@@ -424,6 +436,8 @@ test.each([
   ["healHpPerSecond", { healHpPerSecond: 0 }],
   ["healHpPerSecond", { healHpPerSecond: -5 }],
   ["curesBleeding", { curesBleeding: false }],
+  ["sickBlocksHealing", { healHpPerSecond: 20, sickBlocksHealing: false }],
+  ["sickBlocksHealing", { sickBlocksHealing: true }],
 ])("an authored zone with a bad %s is rejected", (field, patch) => {
   expect(() => validateEncounterData(dataWithZone({ ...goodZone, ...patch }))).toThrow(field);
 });
@@ -438,8 +452,16 @@ test.each([
   ["healHpPerSecond", { healHpPerSecond: 0 }],
   ["healHpPerSecond", { healHpPerSecond: -5 }],
   ["curesBleeding", { curesBleeding: false }],
+  ["sickBlocksHealing", { healHpPerSecond: 20, sickBlocksHealing: false }],
+  ["sickBlocksHealing", { sickBlocksHealing: true }],
 ])("a hand-built zone with a bad %s is rejected", (field, patch) => {
   expect(() => validateEncounterConfig(defaultZoneWith(patch))).toThrow(field);
+});
+
+test("a zone that blocks healing while Sick is read and passes", () => {
+  const patch = { healHpPerSecond: 20, sickBlocksHealing: true };
+  expect(validateEncounterData(dataWithZone({ ...goodZone, ...patch })).encounters.loom.surviveZone).toEqual({ ...goodZone, ...patch });
+  expect(() => validateEncounterConfig(defaultZoneWith(patch))).not.toThrow();
 });
 
 test("a hand-built zone with valid healing and cure passes", () => {
