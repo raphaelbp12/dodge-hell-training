@@ -204,4 +204,46 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 - The lantern is up to 0.32 tiles off until 3.4 s, then exact.
 - Rows 2 to 6 wait one more tick in the script: a helper does not fire in the tick it arrives. The sheet keeps the ideal time.
 
+## Phase 4: Crashing Waves (damage, 46.4 s)
+
+**MV-5 variant: "west, north, east, south, west, north".** The script draws six sides once per phase: west or east, then north or south, in turn. The holes and the loose shots stay random per wave.
+
+**Boss**: walks to the side of each slot: (∓7.5, 0) or (0, ∓10.5), at distance / time left, held between 2.6 and 8 tiles/s. He leaves for slot 0 at 0 and for slot j at 4.7 + 6.8 (j - 1), and stands there when the wave starts. Our walls stop his 1.4-tile body at x ±6.8 and y ±8.3 (**G7**). Engine: six `move-to-point` sub-phases to (-6.8, 0), (0, -8.3), (6.8, 0), (0, 8.3), (-6.8, 0), (0, -8.3) at 2.6 tiles/s, the first 4.7 s long, the next four 6.8 s, the last 60 s. He fires nothing.
+
+**The waves.** Slot k starts at 2.9 + 6.8 k and has four waves, 1.4 s apart for west and east, 1.2 s for north and south. The last wave is at 40.5 s; after it only the ring fires. **The wall comes from the side opposite Genji and flies towards him; the loose shots start behind him and fly the other way.**
+
+| # | Shooter | Shot | Wave times | Wall places, 1 tile apart | Angle | Engine (all on the rig) |
+| - | ------- | ---- | ---------- | ------------------------- | ----: | ------ |
+| 1 | H3, west | H3:1 | 2.9, 4.3, 5.7, 7.1, 30.1, 31.5, 32.9, 34.3 | (7.5 + row, n), n -9 to 9 | 180 | `ONE(180)`, `SETS(38 points, 4 hole sets)`, `marks.bursts: [[2.9], [4.3], ..]`, period 120 |
+| 2 | H4, north | H4:1 | 9.7, 10.9, 12.1, 13.3, 36.9, 38.1, 39.3, 40.5 | (n, 10.5 + row), n -8 to 8 | 270 | `ONE(270)`, `SETS(34 points, 3 hole sets)`, as row 1 |
+| 3 | H1, east | H1:2 | 16.5, 17.9, 19.3, 20.7 | (-7.5 - row, n) | 0 | as row 1 |
+| 4 | H2, south | H2:2 | 23.3, 24.5, 25.7, 26.9 | (n, -10.5 - row) | 90 | as row 2 |
+| 5 | H3 | H3:17 | as row 1 | loose, set x 1 | 0 | `ONE(0)`, `SETS(24 points, 6 sets)`, marks of row 1 |
+| 6 | H4 | H4:6 | as row 2 | loose, set x 1 | 90 | `ONE(90)`, `SETS(18 points, 6 sets)`, marks of row 2 |
+| 7 | H1 | H1:31 | as row 3 | loose, set x -1 | 180 | as row 5 |
+| 8 | H2 | H2:30 | as row 4 | loose, set x -1 | 270 | as row 6 |
+| 9 | HA x 4 | HA:1 | bursts of 3, 0.4 apart, from 7.2; the next burst starts 2.4, 2.6 or 2.8 s after the last one | radius 11.5 at 90 i - 21.3 (T - 6.8) | to the centre | four attacks: `RING(1, 11.5, 90 i + 144.84, -21.3, 180)`, `cadence {shotsPerBurst: 3, shotIntervalSeconds: 0.4, cooldownChoicesSeconds: [1.6, 1.8, 2.0], initialDelaySeconds: 7.2}`. The player gate is missing: **G5** |
+
+- **A wall** has two rows, row = 0 and 1, with the same holes. It is 1 tile thick and fills the side but for its holes. It does not follow anybody.
+- **Every wave needs its own inner burst** in `marks`. Waves written in one burst all draw the same holes.
+- **Holes, west and east** (n left out, weight): -2 to 2 (2); -7 to -3 (1); 3 to 7 (1); -7 to -4 and 4 to 7 (1). A wave has 28 shots, or 22 with the last set.
+- **Holes, north and south**: -4 to -2 (4); 2 to 4 (4); both (1). A wave has 28 shots, or 22 with both.
+- **Loose sets, west and east**, multiplied by 1 or -1, equal chance: (-11.5, 4) (-10.5, 5) (-9.5, -7) (-7.5, 3) / (-11.5, -2) (-10.5, 3) (-9.5, -6) (-8.5, 1) / (-12.5, 0) (-11.5, -4) (-10.5, 1) (-9.5, -2) / (-11.5, 5) (-10.5, 0) (-8.5, -2) (-7.5, -5) / (-12.5, -6) (-11.5, -3) (-7.5, 2) (-7.5, 5) / (-11.5, -1) (-8.5, -3) (-8.5, 4) (-7.5, 6).
+- **Loose sets, north and south**: (-3, -16.5) (-1, -11.5) (2, -15.5) / (-5, -15.5) (-2, -14.5) (4, -11.5) / (-4, -10.5) (-1, -16.5) (0, -13.5) / (-4, -15.5) (0, -10.5) (5, -12.5) / (-1, -15.5) (1, -13.5) (3, -10.5) / (-6, -11.5) (-4, -13.5) (6, -12.5).
+
+**Check values**
+
+| Row | First three volleys |
+| --- | ------------------- |
+| 1 | 2.9, 4.3, 5.7: heading 180, x 7.5 and 8.5, 28 or 22 shots, both rows with the same holes |
+| 2 to 4 | 9.7, 10.9, 12.1 heading 270; 16.5, 17.9, 19.3 heading 0; 23.3, 24.5, 25.7 heading 90 |
+| 5 to 8 | the same times, 4 or 3 shots, the opposite heading |
+| 9 | helper 0: 7.2 (11.373, -1.704) 171.48; 7.6 (10.995, -3.370) 162.96; 8.0 (10.375, -4.962) 154.44 |
+
+**Remaining differences**
+
+- Row 9 fires at everybody. In the script a helper fires a shot only if the player is within 25 degrees of its line to the centre, and gives up the rest of the burst if not. Within 4.86 tiles of the centre that is always so. At 6 tiles from the centre 61% of the ring's places would fire, at 8 tiles 42%. Averaged over the whole floor it is 63%, so **ours fires about 1.6 times as many of these shots at a player who roams**, and all of them at one near the edge.
+- Genji stands 0.7 tiles nearer the centre at the west and east and **2.2 tiles nearer at the north and south**. He reaches his place up to 0.9 s early.
+- The sides come in a known order.
+
 <!-- NEXT -->
