@@ -93,8 +93,8 @@ test("5.7 and 5.8: lightning lines, each marker 0.2 s after its time and its hit
   for (const place of [{ x: -5.4, y: 9 }, { x: -5.4, y: -9 }]) expect(second.filter((shot) => distance(shot.position, place) < 0.05)).toHaveLength(1);
   const secondRow = volleyAt(run(), "kaguya-strike-s", 10.2);
   for (const place of [{ x: 7, y: -1.4 }, { x: -7, y: -1.4 }]) expect(secondRow.filter((shot) => distance(shot.position, place) < 0.05)).toHaveLength(1);
-  // 22 lines of x and 20 of y, the last drawn at 45.6 s (a strike whose hit would come after 46.4 s is left out).
-  expect(Math.max(...times("kaguya-strike-s"))).toBeCloseTo(45.6, 1);
+  // 22 lines of x and 20 of y, the last drawn at 46.2 s: the script marks the strikes whose hit would come after 46.4 s too, and the rest clears them (`moonlight-pending-border.test.ts`).
+  expect(Math.max(...times("kaguya-strike-s"))).toBeCloseTo(46.2, 1);
   expect(times("kaguya-strike-s").length).toBeGreaterThan(100);
 });
 

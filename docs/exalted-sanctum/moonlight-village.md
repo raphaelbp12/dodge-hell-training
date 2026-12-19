@@ -217,6 +217,7 @@ Damage phase, 46.4 s (the strike doubles the clock). Genji wanders along x = 2.8
 | A twirl's random turn is always 0 | a random turn | a shot's own turn is not random here |
 | The columns' x is one of 15 values, the same for both volleys of a burst | the same | one draw for each burst |
 | The wander is a chain of straight chords | a smooth curve | `move-to-point` only; the error stays under 0.4 tiles |
+| Genji is up to 3.3 tiles off the script's `Follow` from the same start in the first 2 s (chords of 0.4 s) | exact | a leg of 2 s to the script's point at 2 s; from 2.1 s within 0.2 tiles (`moonlight-paths.test.ts`). Nothing leaves his body then: this phase has no shot of his own, so only his sprite is off the path |
 
 ### Phase 3: Torrent Of Memories
 
@@ -250,6 +251,7 @@ Lantern phase, 60 s, Silenced. Genji walks from the centre to (7, 0) in 2.9 s an
 | The random circles start from 1 of 9 angles, 2.5 degrees apart | any angle | up to 1.25 degrees off |
 | A wall's four shots of a place are two attacks: the place and its place + n forward, the place and its place - n back | one shooter in four directions | `ONE` fires from every origin in a set |
 | The bot clears the phase with 3 to 5 hits (HP 550 to 577 of 775) | - | the dodge check |
+| Genji is up to 2.2 tiles off the script's `Follow` from the same start in the first 2 s | exact | a leg of 2 s to the script's point at 2 s; from 2.1 s within 0.2 tiles. The standing shot starts at 3.0 s, so nothing leaves his body then |
 
 ### Phase 6: Converging Tides
 
@@ -258,7 +260,6 @@ Damage phase, 46.4 s, nothing random. Genji is one `orbit` of radius 4 at 20.1 d
 | Difference | Source | Why |
 | ---------- | ------ | --- |
 | The mirrored wave leaves at 180 - 42.5 = 137.5 degrees from the volley's angle | 136.7812 (43.2188 less) | the shot's own note in `projectiles.json` says 42.5 and its path was fitted with that launch heading; the test allows 1 degree |
-| Genji is up to 2.2 tiles off the script's `Follow` from the same start in the first 2 s of phase 5 and up to 3.3 in the first 2 s of phase 2 (chords of 0.4 s). Nothing leaves his body then: phase 2 has no shot of his own and the standing shot of phase 5 starts at 3.0 s, so the player sees only his sprite off the path | exact | a leg of 2 s to the script's point at 2 s; from 2.1 s within 0.2 tiles (`moonlight-paths.test.ts`) |
 | A volley whose time is not a whole step leaves one step late | exact | 60 Hz steps |
 | The bot clears the phase with 0 hits | - | the dodge check |
 
@@ -333,7 +334,7 @@ The rest after Genji's phase 7 is 7.3 s, not 5.2 s: the script sets `WaitMs` 730
 
 ## Drummer Kaguya: Encounter `drummer-kaguya`
 
-All seven phases are ported. Each phase spawns its own helpers and lantern (`despawnOnExit`, `staysThroughSubPhases`): at the start of a phase only its own exist (the helpers of helpers, walls and drums, leave with them), in a whole fight and in a drill from any phase. In a rest the helpers and everything they spawned stand idle and spawn no wave, so nothing fires there; only the volley due on the step a phase ends still leaves, from the helpers too, as the script ticks a phase before it ends it (`moonlight-rests.test.ts`, `moonlight-last-volley.test.ts`). Nothing that can hurt is left to land in a rest: when the primary's rest starts, a staged shot still in its first stage whose next stage does damage (a strike, a drum shot) is removed, as the script's EndPhase clears its pending actions. The lantern's zone is the extract's: 1.75 tiles at x1.6667 (1 s of charge counts as 1/60 s), 3.5 tiles at x1.1111, 20 HP a second within 3.5 tiles unless the player is Sick, Bleeding cured. Her phases give Pet Stasis (In Combat does not exist here); only the finale gives Sick, Drought, Pet Stasis and Silenced. Follows `sheets/kaguya.md`.
+All seven phases are ported. Each phase spawns its own helpers and lantern (`despawnOnExit`, `staysThroughSubPhases`): at the start of a phase only its own exist (the helpers of helpers, walls and drums, leave with them), in a whole fight and in a drill from any phase. In a rest the helpers and everything they spawned stand idle and spawn no wave, so nothing fires there; only the volley due on the step a phase ends still leaves, from the helpers too, as the script ticks a phase before it ends it (`moonlight-rests.test.ts`, `moonlight-last-volley.test.ts`). Nothing that can hurt is left to land in a rest: when the primary's rest starts, a staged shot still in its first stage whose next stage does damage (a strike, a drum shot) is removed unless its stage ends on that very step (the script runs its pending actions before EndPhase clears the rest), as the script's EndPhase clears its pending actions. The lantern's zone is the extract's: 1.75 tiles at x1.6667 (1 s of charge counts as 1/60 s), 3.5 tiles at x1.1111, 20 HP a second within 3.5 tiles unless the player is Sick, Bleeding cured. Her phases give Pet Stasis (In Combat does not exist here); only the finale gives Sick, Drought, Pet Stasis and Silenced. Follows `sheets/kaguya.md`.
 
 ### Differences From The Source
 
@@ -373,7 +374,7 @@ Tested against the sheet by `drummer-kaguya-phase-5.test.ts`; fires 5.1 to 5.8 a
 
 - Her three rings of 5.3 are a written order, 11 volleys of each kind (a fixed shuffle), not a draw (gap G4). The start angle is random in steps of 12, 10 and 10 degrees from her own heading.
 - Stunned 1 s of the strike does not exist in this game: the strike deals 80 and nothing else.
-- Strikes: 760 are on the sheet's lines, all listed (the last 40 have their hit after 46.4 s: they are cleared when the phase ends, as the script does). The script fires 979 in this phase; the missing ones land outside the arena. A strike is a ring of radius 0.9 while it waits (0.8 s from 0.2 s after its time) and a disc on its hit; the disc stays 0.4 s, not 2.2 s (one still frame, G11). The hit is a circle of 0.9 around the player's point, the script's area.
+- Strikes: 760 are on the sheet's lines, all listed (the last 40 have their hit after 46.4 s: the ones due on the step the phase ends land, 4 of them, and the rest are cleared, as the script does). The script fires 979 in this phase; the missing ones land outside the arena. A strike is a ring of radius 0.9 while it waits (0.8 s from 0.2 s after its time) and a disc on its hit; the disc stays 0.4 s, not 2.2 s (one still frame, G11). The hit is a circle of 0.9 around the player's point, the script's area.
 - Her first seconds: she chases the circling point at 8 tiles/s (`chasesCirclingPoint`), so from the centre she is on the circle at (2.31, -0.64) at 0.5 s, and from anywhere else a little later.
 - The hex helper steps 0.003 tiles a second toward the centre so that its five attacks read one heading; it stands 0.05 tiles from the centre at 0, 20 or 40 degrees, as on the sheet.
 - The two other sets of lines of the sheet ("orbit", "marks") are not built; this is "own".

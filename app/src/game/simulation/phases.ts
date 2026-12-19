@@ -385,10 +385,13 @@ function startRest(state: SimulationState, enemy: EnemyState, restSeconds: numbe
   enemy.invulnerableUntilSeconds = Infinity;
   enemy.restUntilTick = state.ticksElapsed + Math.round(restSeconds / state.config.simulation.fixedStepSeconds);
   if (enemy.archetypeId !== state.config.primaryArchetypeId) return;
-  // The script's EndPhase clears every pending action: a staged shot still in its first stage whose next stage hurts was one.
+  // The script runs its pending actions before it ends a phase, then EndPhase clears the rest: a staged shot whose first stage
+  // ends on this step (`advanceProjectiles` runs after this) still lands; one that would change later was a cleared action.
+  const stepSeconds = state.config.simulation.fixedStepSeconds;
   state.shards = state.shards.filter((shard) => {
     const { motion } = bulletOf(state.config, shard.projectileId);
-    return !(motion.kind === "staged" && bulletOf(state.config, motion.nextProjectileId).damageHp > 0);
+    if (motion.kind !== "staged" || bulletOf(state.config, motion.nextProjectileId).damageHp <= 0) return true;
+    return shard.ageSeconds + stepSeconds >= shard.lifetimeSeconds * (1 - Number.EPSILON * 16);
   });
   // The survive clock stands still in the primary's rest, so a helper whose phase ends on that clock, born a step
   // later, would never end: it rests with the primary instead, for the rest its own phase authors.
