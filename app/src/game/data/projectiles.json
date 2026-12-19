@@ -4525,12 +4525,13 @@
       "motion": { "kind": "linear", "rangeTiles": 0.01 }
     },
     "kaguya-strike-r": {
-      "source": "Our own shot of the Kaguya sheet (\"Shots Of Our Own\"): the marker of a lightning strike R, harmless for 1.0 s. No drawing: the strike's circle effect is not a shot in the extract and its picture is left to the Kaguya unit",
+      "source": "Our own shot of the Kaguya sheet (\"Shots Of Our Own\"): the marker of a lightning strike R, harmless for 1.0 s. The strike's circle effect is not a shot in the extract, so it is drawn as our own ring of the same radius, kaguya-strike-ring-r",
       "damageHp": 0,
       "speedTilesPerSecond": 0,
       "armorPiercing": false,
       "conditions": [],
       "body": { "shape": "beveled-octagon", "widthTiles": 0.01, "heightTiles": 0.01 },
+      "appearance": "kaguya-strike-ring-r",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": {
@@ -4546,17 +4547,35 @@
       "armorPiercing": true,
       "conditions": [{ "key": "slowed", "seconds": 2 }],
       "hitCircleRadiusTiles": 0.8,
+      "appearance": "kaguya-strike-flash-r",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 0.01 }
     },
-    "kaguya-strike-s": {
-      "source": "Our own shot of the Kaguya sheet (\"Shots Of Our Own\"): the marker of a lightning strike S, harmless for 0.8 s. No drawing, as for strike R",
+    "kaguya-strike-r-flash": {
+      "source": "Our own shot of the Kaguya sheet: the flash that stays where strike R hit, harmless and 0.4 s long (the script keeps its lightning picture for 2 s; a longer one would read as a hazard). Radius 0.8 tiles",
       "damageHp": 0,
       "speedTilesPerSecond": 0,
       "armorPiercing": false,
       "conditions": [],
       "body": { "shape": "beveled-octagon", "widthTiles": 0.01, "heightTiles": 0.01 },
+      "appearance": "kaguya-strike-flash-r",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 0.4,
+        "nextProjectileId": "kaguya-spent"
+      }
+    },
+    "kaguya-strike-s": {
+      "source": "Our own shot of the Kaguya sheet (\"Shots Of Our Own\"): the marker of a lightning strike S, harmless for 0.8 s. Drawn as our own ring of the same radius, kaguya-strike-ring-s",
+      "damageHp": 0,
+      "speedTilesPerSecond": 0,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.01, "heightTiles": 0.01 },
+      "appearance": "kaguya-strike-ring-s",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": {
@@ -4572,9 +4591,26 @@
       "armorPiercing": true,
       "conditions": [],
       "hitCircleRadiusTiles": 0.9,
+      "appearance": "kaguya-strike-flash-s",
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 0.01 }
+    },
+    "kaguya-strike-s-flash": {
+      "source": "Our own shot of the Kaguya sheet: the flash that stays where strike S hit, harmless and 0.4 s long (the script keeps its lightning picture for 2 s; a longer one would read as a hazard). Radius 0.9 tiles",
+      "damageHp": 0,
+      "speedTilesPerSecond": 0,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "beveled-octagon", "widthTiles": 0.01, "heightTiles": 0.01 },
+      "appearance": "kaguya-strike-flash-s",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "staged",
+        "firstStageSeconds": 0.4,
+        "nextProjectileId": "kaguya-spent"
+      }
     },
     "kaguya-mark": {
       "source": "Our own shot of the Kaguya sheet (\"Shots Of Our Own\"): the mark that turns into kaguya-ha-12 after 1.3833 s, standing still. Drawn as the shot it becomes: the sheet's helper picture KaguyaHelper is a character sprite not in the appearances",

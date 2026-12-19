@@ -46,6 +46,13 @@ import miasmaPortalData from "../data/enemies/miasma-portal.json";
 import miasmaRedPortalData from "../data/enemies/miasma-red-portal.json";
 import mikoDancerData from "../data/enemies/miko-dancer.json";
 import mikoLanternData from "../data/enemies/miko-lantern.json";
+import kaguyaCentre1Data from "../data/enemies/kaguya-centre-1.json";
+import kaguyaDrummerData from "../data/enemies/kaguya-drummer.json";
+import kaguyaLanternData from "../data/enemies/kaguya-lantern.json";
+import kaguyaWallAData from "../data/enemies/kaguya-wall-a.json";
+import kaguyaWallBData from "../data/enemies/kaguya-wall-b.json";
+import kaguyaWallCData from "../data/enemies/kaguya-wall-c.json";
+import kaguyaWallDData from "../data/enemies/kaguya-wall-d.json";
 import patienceKingData from "../data/enemies/patience-king.json";
 import patienceShadeData from "../data/enemies/patience-shade.json";
 import patienceTurretData from "../data/enemies/patience-turret.json";
@@ -235,6 +242,13 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "switchyard-post": switchyardPostData,
   "miko-dancer": mikoDancerData,
   "miko-lantern": mikoLanternData,
+  "kaguya-drummer": kaguyaDrummerData,
+  "kaguya-lantern": kaguyaLanternData,
+  "kaguya-centre-1": kaguyaCentre1Data,
+  "kaguya-wall-a": kaguyaWallAData,
+  "kaguya-wall-b": kaguyaWallBData,
+  "kaguya-wall-c": kaguyaWallCData,
+  "kaguya-wall-d": kaguyaWallDData,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(

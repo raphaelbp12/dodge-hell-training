@@ -1,0 +1,37 @@
+{
+  "comment": "The lantern of Drummer Kaguya's lantern phases (Exalted Sanctum, MV Lantern System): unkillable, harmless and the carrier of the survive zone. Its path differs for each lantern phase, so it has one phase for each.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 1,
+    "heightTiles": 1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "phase-1-rhythm-of-an-empty-heart",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 3,
+        "degreesPerSecond": 17.1429,
+        "direction": "cw",
+        "approachSpeedTilesPerSecond": 3
+      },
+      "progression": null,
+      "attacks": []
+    }
+  ]
+}

@@ -50,7 +50,7 @@ it("draws only the Umi boss; controller and lantern anchor are hidden", () => {
 const sprites = Object.entries(LOOKS).flatMap(([id, { sprite }]) => (sprite ? [{ id, ...sprite }] : []));
 
 it("draws the boss of every fight as a sprite", () => {
-  expect(new Set(sprites.map((sprite) => sprite.art)).size).toBe(12);
+  expect(new Set(sprites.map((sprite) => sprite.art)).size).toBe(13);
 });
 
 it("draws Dancer Miko as the sprite of her boss card, off-centre because she cannot be hit, and hides her lantern anchor", () => {

@@ -349,6 +349,38 @@
         "retryCountdownSeconds": 0,
         "historyLimit": 100
       }
+    },
+    "drummer-kaguya": {
+      "rulesVersion": "drummer-kaguya-paladin-v1",
+      "displayName": "Drummer Kaguya",
+      "primaryArchetype": "kaguya-drummer",
+      "arenaId": "moonlight-courtyard",
+      "playerSpawnTiles": { "x": 0, "y": 4 },
+      "maxConcurrentMinions": 5,
+      "surviveSeconds": 60,
+      "surviveZone": {
+        "archetype": "kaguya-lantern",
+        "radiusTiles": 1.75,
+        "chargeSeconds": 1,
+        "maxChargeSeconds": 1.5,
+        "clockMultiplier": 2,
+        "curesBleeding": true
+      },
+      "spawns": {
+        "comment": "Exalted Sanctum extract, Moonlight Village (docs/exalted-sanctum/sheets/kaguya.md): Kaguya at the fight centre at t=0 and never repeated; each phase spawns its own hidden pattern helper and, in a lantern phase, the lantern. The player starts at the source's gather point, 4 tiles south. surviveSeconds is the sum of the phases' clocks (60 s for a lantern phase, 46.4 s for a damage phase), without the rests between them. The zone is the source's close range, 1.75 tiles; the clock multiplier must be a whole number, so it is 2. Training only.",
+        "archetype": "kaguya-drummer",
+        "firstSpawnSeconds": 0,
+        "everySeconds": null,
+        "maxConcurrent": 1,
+        "placement": {
+          "rule": "arena-center"
+        }
+      },
+      "session": {
+        "startCountdownSeconds": 3,
+        "retryCountdownSeconds": 0,
+        "historyLimit": 100
+      }
     }
   }
 }

@@ -103,6 +103,14 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   // Dancer Miko (docs/exalted-sanctum/moonlight-village.md): her shots leave from near her feet. The lantern is a hidden zone anchor, like Umi's.
   "miko-dancer": boss("dancer-miko", 7.27, 0.86),
   "miko-lantern": { kind: "none", accent: c.ink },
+  // Drummer Kaguya (docs/exalted-sanctum/sheets/kaguya.md): her shots leave from her feet, the bottom row of her sprite. Every helper is hidden.
+  "kaguya-drummer": boss("drummer-kaguya", 7.27, 0.97),
+  "kaguya-lantern": { kind: "none", accent: c.ink },
+  "kaguya-centre-1": { kind: "none", accent: c.ink },
+  "kaguya-wall-a": { kind: "none", accent: c.ink },
+  "kaguya-wall-b": { kind: "none", accent: c.ink },
+  "kaguya-wall-c": { kind: "none", accent: c.ink },
+  "kaguya-wall-d": { kind: "none", accent: c.ink },
 };
 
 /** A shadow only, so an archetype added later is still grounded. */
