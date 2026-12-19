@@ -1,5 +1,5 @@
 {
-  "comment": "The lantern of Dancer Miko's lantern phases (Exalted Sanctum, MV Lantern System): unkillable, harmless and the carrier of the survive zone. Beauty is Solitary: it leaves the fight centre at 3 tiles/s and then circles it clockwise at 20.1 deg/s and radius 4.8. The source's lantern chases a point that is already circling from -37 deg at t=0; ours walks straight to the ring, which takes 1.6 s, so its phase is 1.6 s x 20.1 deg/s later, -4.84 deg, and both stand at the same place from then on.",
+  "comment": "The lantern of Dancer Miko's lantern phases (Exalted Sanctum, MV Lantern System): unkillable, harmless and the carrier of the survive zone. Beauty is Solitary: the source's lantern leaves the fight centre at 3 tiles/s and chases a point that circles the centre clockwise at 20.1 deg/s and radius 4.8, starting at -37 deg; it catches the point at 1.95 s. Ours walks the same chase in five legs (at most 0.12 tiles off) and then circles from the bearing it stands on, so both stand at the same place from 1.95 s.",
   "drawAs": "hidden",
   "spawnTiles": {
     "x": 0,
@@ -24,14 +24,170 @@
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
       "movement": {
-        "kind": "orbit",
-        "radiusTiles": 4.8,
-        "degreesPerSecond": 20.1,
-        "direction": "cw",
-        "approachSpeedTilesPerSecond": 3,
-        "initialPhaseDegrees": -4.84
+        "kind": "stationary"
       },
       "progression": null,
+      "attacks": [],
+      "subPhases": [
+        {
+          "id": "chase-1",
+          "durationSeconds": 0.4,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 1.01,
+              "y": -0.646
+            },
+            "speedTilesPerSecond": 3
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "chase-2",
+          "durationSeconds": 0.4,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.123,
+              "y": -1.088
+            },
+            "speedTilesPerSecond": 3
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "chase-3",
+          "durationSeconds": 0.4,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 3.311,
+              "y": -1.203
+            },
+            "speedTilesPerSecond": 3
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "chase-4",
+          "durationSeconds": 0.4,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4.402,
+              "y": -0.757
+            },
+            "speedTilesPerSecond": 3
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "chase-5",
+          "durationSeconds": 0.35,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4.796,
+              "y": 0.184
+            },
+            "speedTilesPerSecond": 3
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "circle",
+          "durationSeconds": 600,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "orbit",
+            "radiusTiles": 4.8,
+            "degreesPerSecond": 20.1,
+            "direction": "cw",
+            "approachSpeedTilesPerSecond": 3
+          },
+          "attacks": [],
+          "spawns": null
+        }
+      ]
+    },
+    {
+      "id": "phase-3-vestiges-of-bygone-seasons",
+      "enterAtHpFraction": 0.75,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "move-to-point",
+        "target": "arena-center",
+        "speedTilesPerSecond": 3
+      },
+      "progression": null,
+      "subPhases": null,
+      "spawns": null,
+      "attacks": []
+    },
+    {
+      "id": "phase-5-lifes-everlasting-bloom",
+      "enterAtHpFraction": 0.5,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": [
+        {
+          "id": "chase-1",
+          "durationSeconds": 1.25,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.238,
+              "y": 4.947
+            },
+            "speedTilesPerSecond": 4.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "circle",
+          "durationSeconds": 600,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "orbit",
+            "radiusTiles": 5.1,
+            "degreesPerSecond": 13,
+            "direction": "cw",
+            "approachSpeedTilesPerSecond": 3
+          },
+          "attacks": [],
+          "spawns": null
+        }
+      ],
+      "spawns": null,
       "attacks": []
     }
   ]
