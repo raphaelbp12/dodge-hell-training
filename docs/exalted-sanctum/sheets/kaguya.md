@@ -73,8 +73,8 @@ These are not repeated below.
 | Damage bonus: ours is twice as fast while the sword touches her | the script counts damage dealt against 2,520,000 health |
 | Healing near the lantern (within 3.5 tiles, outside the finale) | missing here; curing Bleeding exists |
 | `Stasis` on pets, `In Combat` from a shot | dropped, no effect here |
-| A spin on a shot that curves | missing: `Static Ball` turns 360 degrees a second, and only `linear` can spin. `path` shots keep their heading |
-| The pause between phases | the script removes its helpers and waits (7.3 s before the finale), and gives Healing and Energized for 3 s after a lantern phase; ours starts the next phase at once |
+| A spin on a shot that curves | done: the spin belongs to the shot's drawing (`spinDegreesPerSecond` on the appearance, `Static Ball` 159 degrees a second), so `path` shots turn too |
+| The pause between phases | the script removes its helpers and waits (5.4 s after a lantern phase, 5.2 s after a damage phase, 7.3 s before the finale), and gives Healing and Energized for 3 s after a lantern phase; ours starts the next phase at once |
 | The other two dancers | one circles and shoots in the damage phases of the second and third dancer; left out by MV-4 |
 
 ## Phase 1: Rhythm Of An Empty Heart (lantern)

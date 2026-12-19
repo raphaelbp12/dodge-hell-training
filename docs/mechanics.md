@@ -1095,7 +1095,7 @@ Sage Genji (id `sage-genji`, rules version `sage-genji-paladin-v1`) is the secon
 
 - **Clock.** Eight phases and 425.6 s of survive clock: 1 Unyielding Water on Stone, 2 Bursting Fountain, 3 Torrent of Memories, 4 Crashing Waves, 5 Downpour on the Barren Fields, 6 Converging Tides, 7 Surging Rapids and 8 the finale, Tears in the Rain. Phases 1, 3, 5 and 8 are lantern phases of 60 s; 2, 4, 6 and 7 are damage phases of 46.4 s with `strikeClockMultiplier` 2. The rest is 5.4 s after a lantern phase, 5.2 s after a damage phase, 7.3 s before the finale (the script's `WaitMs` 7300) and none after it: 39.1 s of rests in all.
 - **Conditions.** Silenced in phases 1, 3 and 5; none in the damage phases; Sick, Drought, Pet Stasis and Silenced in the finale. Only Sick stops the lantern's 20 HP a second of Healing within 3.5 tiles, so the lantern heals in phases 1, 3 and 5 and not in the finale.
-- **Helpers and shots.** One rig helper for each phase (`genji-rig-1` to `-8`) and the lantern fire what Genji does not; the fight allows 4 minions at once. 71 `genji-` shots.
+- **Helpers and shots.** One rig helper for each phase (`genji-rig-1` to `-8`) and the lantern fire what Genji does not; the fight allows 4 minions at once. 71 `genji-` shots. A shot's spin is its drawing's (`spinDegreesPerSecond` from the extract's Rotation, whatever the motion): Twirl 382, Spinner 318, Bubble 159 and Scythe 239 degrees a second. Bubble's random pictures are drawn as one (looks only).
 
 ## The Drummer Kaguya Encounter (Exalted Sanctum Extract)
 
@@ -1103,7 +1103,7 @@ Drummer Kaguya (id `drummer-kaguya`, rules version `drummer-kaguya-paladin-v1`) 
 
 - **Clock.** Seven phases and 365.6 s of survive clock: 1 Rhythm of an Empty Heart, 2 Thunder Dome, 3 Chorus of Thundering Drums, 4 Lightning Rod, 5 Sonic Projection, 6 Unfaltering Drums and 7 the finale, Light within the Storm. Phases 1, 3 and 7 are lantern phases of 60 s; 2, 4, 5 and 6 are damage phases of 46.4 s with `strikeClockMultiplier` 2. The rest is 5.4 s after a lantern phase, 5.2 s after a damage phase, 7.3 s before the finale and none after it: 33.7 s of rests in all.
 - **Conditions.** Pet Stasis in phases 1 and 3, none in the damage phases, Sick, Drought, Pet Stasis and Silenced in the finale. The lantern heals 20 HP a second within 3.5 tiles in phases 1 and 3, and not in the finale (Sick).
-- **Helpers and shots.** Each phase has its own helpers (centres, walls, drums, domes), 19 files in all with the lantern; the fight allows 5 minions at once. 57 `kaguya-` shots.
+- **Helpers and shots.** Each phase has its own helpers (centres, walls, drums, domes), 19 files in all with the lantern; the fight allows 5 minions at once. 57 `kaguya-` shots. Static Ball spins 159 and Small Static Ball 239 degrees a second, on every motion. Long Lightning's second random picture is not drawn (looks only).
 
 ## The Patience Encounter (Plan V47)
 
