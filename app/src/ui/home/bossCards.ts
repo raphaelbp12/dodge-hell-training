@@ -76,6 +76,7 @@ export const BOSS_CARDS: readonly BossCard[] = [
   { ...ORIGINAL, id: "loom", displayName: "Loom", accent: "#C3A6F0", encounterIds: ["loom"] },
   { ...ORIGINAL, id: "orrery", displayName: "Orrery", accent: "#E8C97A", encounterIds: ["orrery"] },
   { ...ORIGINAL, id: "foundry", displayName: "Foundry", accent: "#E58B4A", encounterIds: ["foundry"] },
+  { ...ORIGINAL, id: "switchyard", displayName: "Switchyard", accent: "#6FE0C0", encounterIds: ["switchyard"] },
 ];
 
 export function cardOf(encounterId: string): BossCard {
@@ -84,7 +85,10 @@ export function cardOf(encounterId: string): BossCard {
   return card;
 }
 
-const SHORT_NAMES: Readonly<Record<string, string>> = {
+/** Whether the "Custom bosses" feature flag hides this encounter from Training. */
+export const isCustomBoss = (encounterId: string): boolean => cardOf(encounterId).group === "Custom";
+
+const SHORT_NAMES:Readonly<Record<string, string>> = {
   "killer-bee-queen": "Queen",
   "kitsune-umi": "Umi",
   miasma: "Miasma",

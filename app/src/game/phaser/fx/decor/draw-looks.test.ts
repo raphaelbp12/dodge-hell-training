@@ -24,7 +24,7 @@ function recordingPen() {
 }
 
 const KINDS: Exclude<LookKind, "none">[] = [
-  "queen", "bee", "nest", "crystal", "portal", "cube", "king", "shade", "loom", "turret", "generic", "sun", "planet", "lamp", "crucible", "furnace",
+  "queen", "bee", "nest", "crystal", "portal", "cube", "king", "shade", "loom", "turret", "generic", "sun", "planet", "lamp", "crucible", "furnace", "shunter", "signal", "wagon",
 ];
 const context = (t: number): DecorContext => ({ t, lookX: 0.6, lookY: -0.8, accent: 0x123456, seed: 3 });
 
@@ -95,6 +95,64 @@ it("the Furnace is an iron disc with a grate of three heat slots and no second c
 
 it("the Crucible and the Furnace stand still, whatever the time", () => {
   for (const kind of ["crucible", "furnace"] as const) {
+    const shapes = (t: number) => {
+      const { pen, seen } = recordingPen();
+      drawingOf(kind).over(pen, context(t));
+      return seen.coordinates;
+    };
+    expect(shapes(0)).toEqual(shapes(7.3));
+  }
+});
+
+/** Records every shape of the over layer with its colour, which is the last number of a circle, a quad or a line. */
+function overShapes(kind: Exclude<LookKind, "none">, t = 1) {
+  const quads: number[][] = [];
+  const circles: number[][] = [];
+  const lines: number[][] = [];
+  const pen = {
+    circle: (...p: number[]) => (circles.push(p), pen),
+    quad: (...p: number[]) => (quads.push(p), pen),
+    line: (...p: number[]) => (lines.push(p), pen),
+  };
+  drawingOf(kind).over(pen as unknown as Pen, context(t));
+  return { quads, circles, lines };
+}
+
+// Plan V61 "Look": no faces. The Shunter is a steel block with three pale bars, the wagon the same with one bar.
+it("the Shunter is a steel block with three pale horizontal bars and no circle", () => {
+  const { quads, circles } = overShapes("shunter");
+  expect(circles).toHaveLength(0);
+  expect(quads.map((p) => p[8])).toEqual([context(1).accent, c.paleSteel, c.paleSteel, c.paleSteel]);
+  for (const bar of quads.slice(1)) {
+    expect(bar[2]! - bar[0]!).toBeGreaterThan(bar[5]! - bar[1]!);
+    expect(bar[2]! - bar[0]!).toBeLessThan(quads[0]![2]! - quads[0]![0]!);
+  }
+});
+
+it("the wagon is a steel block with one pale bar and no circle", () => {
+  const { quads, circles } = overShapes("wagon");
+  expect(circles).toHaveLength(0);
+  expect(quads.map((p) => p[8])).toEqual([context(1).accent, c.paleSteel]);
+});
+
+// The lamp's ring is a loop of amber line segments with nothing filled at its centre but a bar across it,
+// so that it does not read as an eye.
+it("the signal lamp is an amber ring crossed by one horizontal bar, with no circle at its centre", () => {
+  const { quads, circles, lines } = overShapes("signal");
+  expect(circles).toHaveLength(0);
+  expect(lines.length).toBeGreaterThanOrEqual(12);
+  expect(lines.every((p) => p[5] === context(1).accent)).toBe(true);
+  expect(quads).toHaveLength(1);
+  const [u0, v0, u1, v1, , v2] = quads[0]!;
+  expect(quads[0]![8]).toBe(context(1).accent);
+  expect(v0).toBe(v1);
+  expect(u0).toBeLessThan(0);
+  expect(u1).toBeGreaterThan(0);
+  expect(v0! * v2!).toBeLessThan(0);
+});
+
+it("the Shunter, the lamp and the wagon stand still, whatever the time", () => {
+  for (const kind of ["shunter", "signal", "wagon"] as const) {
     const shapes = (t: number) => {
       const { pen, seen } = recordingPen();
       drawingOf(kind).over(pen, context(t));

@@ -53,9 +53,9 @@ test("the projectile catalog contains the shipped crystal worm shard", () => {
   ).toBe("crystal-worm-child-shard");
 });
 
-test("the appearance catalog covers 58 families with 35 templates at 9.0 pixels per tile", () => {
+test("the appearance catalog covers 69 families with 35 templates at 9.0 pixels per tile", () => {
   expect(AUTHORED_APPEARANCES.pixelsPerTile).toBe(9.0);
-  expect(Object.keys(AUTHORED_APPEARANCES.appearances)).toHaveLength(58);
+  expect(Object.keys(AUTHORED_APPEARANCES.appearances)).toHaveLength(69);
   expect(Object.keys(AUTHORED_APPEARANCES.templates)).toHaveLength(35);
 });
 
@@ -68,7 +68,7 @@ test("sourceUpscale defaults to 1 when absent and is set on the three hive appea
 
 test("every Killer Bee Queen projectile names an appearance, and the Crystal Worm keeps its body", () => {
   const queenIds = Object.keys(AUTHORED_PROJECTILES).filter(
-    (id) => id !== "crystal-worm-child-shard" && !id.startsWith("loom-") && !id.startsWith("miasma-") && !id.startsWith("patience-") && !id.startsWith("celestial-") && !id.startsWith("orrery-") && !id.startsWith("umi-") && !id.startsWith("leucoryx-") && !id.startsWith("foundry-"),
+    (id) => id !== "crystal-worm-child-shard" && !id.startsWith("loom-") && !id.startsWith("miasma-") && !id.startsWith("patience-") && !id.startsWith("celestial-") && !id.startsWith("orrery-") && !id.startsWith("umi-") && !id.startsWith("leucoryx-") && !id.startsWith("foundry-") && !id.startsWith("switchyard-"),
   );
   expect(queenIds).toHaveLength(45);
   for (const id of queenIds) {

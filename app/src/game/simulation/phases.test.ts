@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { cadenced } from "./test-support";
+import { ownerConfig, PRIMARY_ATTACK, STATIONARY_MOVEMENT, TEST_CONFIG, withWeaponDps } from "./test-support";
 import {
   archetypeOf,
   ENCOUNTER_CONFIG,
@@ -11,7 +11,6 @@ import {
   type HealthSpec,
   type PhaseSpec,
   type PhaseSpawnSpec,
-  type SubPhaseSpec,
 } from "../config/encounter";
 import type { EnemyState, SimulationInput } from "../models";
 import { unsafeFixture } from "../../test/fixture";
@@ -35,16 +34,6 @@ function withHealth(health: HealthSpec | undefined): EncounterConfig {
 function freshStateWith(health: HealthSpec | undefined) {
   return createSimulation(withHealth(health), TEST_SEED);
 }
-
-/** Test base config: the player's weapon deals 10 HP/s (D-31-19: damage comes through the weapon path). */
-const BASE_DPS = 10;
-function withWeaponDps(config: EncounterConfig, dps: number): EncounterConfig {
-  return {
-    ...config,
-    player: { ...config.player, weapon: { ...config.player.weapon, dpsHpPerSecond: dps } },
-  };
-}
-const TEST_CONFIG = withWeaponDps(ENCOUNTER_CONFIG, BASE_DPS);
 
 /** Puts the player in weapon reach of the primary enemy and returns the aim at it. */
 function aimAtPrimary(state: ReturnType<typeof createSimulation>): SimulationInput {
@@ -150,8 +139,6 @@ test("the drain is identical at 30, 60 and 120 Hz for the same elapsed time", ()
 
 // --- Step 22.3: the phase machine -----------------------------------------
 
-const PRIMARY_ATTACK = cadenced(PRIMARY.phases[0].attacks[0]);
-const STATIONARY_MOVEMENT = { kind: "stationary" as const };
 
 /** A fresh three-phase test archetype's config: p1 (1), p2 (0.5), p3 (0.2, scripted exit). */
 function threePhaseConfig(baseHpPerSecond = 10): EncounterConfig {
@@ -535,72 +522,6 @@ function minionArchetype(): EnemyArchetype {
       },
     ],
   };
-}
-
-/**
- * An owner archetype with one phase that cycles between two sub-phases
- * (step 22.4). `sub0`/`sub1` overrides let each test tailor duration,
- * invulnerability, movement override and spawns independently.
- */
-function ownerConfig(
-  sub0: Partial<SubPhaseSpec> = {},
-  sub1: Partial<SubPhaseSpec> = {},
-  extraArchetypes: Readonly<Record<string, EnemyArchetype>> = {},
-  maxConcurrentMinions = ENCOUNTER_CONFIG.maxConcurrentMinions,
-): EncounterConfig {
-  const subPhases: SubPhaseSpec[] = [
-    {
-      id: "sub0",
-      durationSeconds: 2 * stepSeconds,
-      telegraphSeconds: 0,
-      invulnerableOnEnterSeconds: 0,
-      movement: null,
-      attacks: [{ ...PRIMARY_ATTACK, id: "sub0-attack" }],
-      spawns: null,
-      ...sub0,
-    },
-    {
-      id: "sub1",
-      durationSeconds: 2 * stepSeconds,
-      telegraphSeconds: 0,
-      invulnerableOnEnterSeconds: 0,
-      movement: null,
-      attacks: [{ ...PRIMARY_ATTACK, id: "sub1-attack" }],
-      spawns: null,
-      ...sub1,
-    },
-  ];
-  const phases: PhaseSpec[] = [
-    {
-      id: "p1",
-      enterAtHpFraction: 1,
-      exitAfterSeconds: null,
-      telegraphSeconds: 0,
-      invulnerableOnEnterSeconds: 0,
-      telegraphColor: "amber",
-      movement: STATIONARY_MOVEMENT,
-      progression: { kind: "none" },
-      subPhases,
-      spawns: null,
-      attacks: [{ ...PRIMARY_ATTACK, id: "owner-attack" }],
-    },
-  ];
-  const archetype: EnemyArchetype = {
-    ...PRIMARY,
-    health: {
-      maxHealthHp: 100000,
-      progression: { kind: "none" },
-    },
-    phases,
-  };
-  return withWeaponDps(
-    {
-      ...TEST_CONFIG,
-      maxConcurrentMinions,
-      archetypes: { [PRIMARY.id]: archetype, ...extraArchetypes },
-    },
-    1000,
-  );
 }
 
 function minionsOf(enemies: readonly EnemyState[]): readonly EnemyState[] {

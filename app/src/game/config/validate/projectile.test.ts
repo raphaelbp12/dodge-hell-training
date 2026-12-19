@@ -268,3 +268,71 @@ test.each([
     ),
   ).toThrow(message);
 });
+
+const TURNTABLE_LEGS = [
+  { seconds: 0.5 },
+  { seconds: 6, turnDegrees: 90, speedTilesPerSecond: 2.0944, turnRateDegreesPerSecond: 40 },
+];
+const pathProjectile = (legs: unknown, speedTilesPerSecond = 6, motion: object = {}) => ({
+  ...VALID_PROJECTILE,
+  speedTilesPerSecond,
+  motion: { kind: "path", legs, ...motion },
+});
+const validatePath = (...args: Parameters<typeof pathProjectile>) =>
+  validateProjectile(pathProjectile(...args), "path", TEST_STEP_SECONDS);
+
+test.each([
+  ["the turntable legs", TURNTABLE_LEGS, 6],
+  ["one leg", [{ seconds: 1 }], 6],
+  ["a bullet speed of 0 with a moving second leg", [{ seconds: 1 }, { seconds: 1, speedTilesPerSecond: 2 }], 0],
+  ["a bullet speed of 0 that speeds up in its first leg", [{ seconds: 1, endSpeedTilesPerSecond: 2 }], 0],
+  ["a negative turn rate", [{ seconds: 1, turnRateDegreesPerSecond: -40 }], 6],
+  ["a turn just inside the deviation bound", [{ seconds: 1, turnRateDegreesPerSecond: 4000 }], 8],
+])("validateProjectile accepts a path with %s", (_name, legs, speed) => {
+  const projectile = validatePath(legs, speed);
+  expect(projectile.type === "bullet" && projectile.motion.kind).toBe("path");
+});
+
+test("validateProjectile keeps the legs as authored", () => {
+  const projectile = validatePath(TURNTABLE_LEGS);
+  expect(projectile.type === "bullet" && projectile.motion).toEqual({ kind: "path", legs: TURNTABLE_LEGS });
+});
+
+test.each([
+  ["no legs", undefined, 6, /motion\.legs must be an array/],
+  ["an object for legs", {}, 6, /motion\.legs must be an array/],
+  ["an empty list", [], 6, /motion\.legs must not be empty/],
+  ["a leg that is not an object", [{ seconds: 1 }, 3], 6, /motion\.legs\[1\] must be an object/],
+  ["no seconds", [{}], 6, /motion\.legs\[0\]\.seconds must be a finite number/],
+  ["zero seconds", [{ seconds: 0 }], 6, /motion\.legs\[0\]\.seconds must be positive/],
+  ["negative seconds", [{ seconds: 1 }, { seconds: -1 }], 6, /motion\.legs\[1\]\.seconds must be positive/],
+  ["a leg that is not a whole number of steps", [{ seconds: 0.025 }], 6, /motion\.legs\[0\]\.seconds must be a whole number of fixed steps/],
+  ["a negative leg speed", [{ seconds: 1 }, { seconds: 1, speedTilesPerSecond: -1 }], 6, /motion\.legs\[1\]\.speedTilesPerSecond must be nonnegative/],
+  ["a negative end speed", [{ seconds: 1, endSpeedTilesPerSecond: -1 }], 6, /motion\.legs\[0\]\.endSpeedTilesPerSecond must be nonnegative/],
+  ["an infinite instant turn", [{ seconds: 1 }, { seconds: 1, turnDegrees: Infinity }], 6, /motion\.legs\[1\]\.turnDegrees must be a finite number/],
+  ["a text turn rate", [{ seconds: 1, turnRateDegreesPerSecond: "fast" }], 6, /motion\.legs\[0\]\.turnRateDegreesPerSecond must be a finite number/],
+  ["an instant turn on the first leg", [{ seconds: 1, turnDegrees: 0 }], 6, /motion\.legs\[0\]\.turnDegrees is not allowed on the first leg/],
+  ["a speed on the first leg", [{ seconds: 1, speedTilesPerSecond: 0 }], 6, /motion\.legs\[0\]\.speedTilesPerSecond is not allowed on the first leg/],
+  ["no leg that moves", [{ seconds: 1 }, { seconds: 1, speedTilesPerSecond: 0 }], 0, /motion\.legs must include a leg that moves/],
+  ["a turn over the deviation bound", [{ seconds: 1 }, { seconds: 1, turnRateDegreesPerSecond: 5000 }], 8, /legs\[1\]\.turnRateDegreesPerSecond would deviate .* over the 0\.02-tile bound/],
+  ["a bound broken only by the end speed", [{ seconds: 1 }, { seconds: 1, speedTilesPerSecond: 0, endSpeedTilesPerSecond: 8, turnRateDegreesPerSecond: 5000 }], 8, /legs\[1\]\.turnRateDegreesPerSecond would deviate/],
+  ["a bound broken only by the start speed", [{ seconds: 1, endSpeedTilesPerSecond: 0, turnRateDegreesPerSecond: 5000 }], 8, /legs\[0\]\.turnRateDegreesPerSecond would deviate/],
+])("validateProjectile rejects a path with %s", (_name, legs, speed, message) => {
+  expect(() => validatePath(legs, speed)).toThrow(message);
+});
+
+test.each([
+  ["rangeTiles", 5, /motion\.rangeTiles must not be authored on a path projectile/],
+  ["reversalAgeSeconds", 1, /motion\.reversalAgeSeconds must not be authored on a path projectile/],
+  ["lifetimeSeconds", 3, /motion\.lifetimeSeconds must not be authored on a path projectile/],
+])("validateProjectile rejects %s on a path", (field, value, message) => {
+  expect(() => validatePath(TURNTABLE_LEGS, 6, { [field]: value })).toThrow(message);
+});
+
+test("validateProjectile rejects a negative bullet speed on a path", () => {
+  expect(() => validatePath(TURNTABLE_LEGS, -1)).toThrow(/speedTilesPerSecond must be nonnegative/);
+});
+
+test("validateProjectile names path among the kinds it accepts", () => {
+  expect(() => validateProjectile({ ...VALID_PROJECTILE, motion: { kind: "bent" } }, "x", TEST_STEP_SECONDS)).toThrow(/or "path"/);
+});

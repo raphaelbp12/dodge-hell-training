@@ -34,6 +34,13 @@ export function nonnegativeNumber(value: unknown, path: string): number {
   return number;
 }
 
+/** DC-V59-15, DC-V61-6: a survive-clock multiplier, shared by the zone and the strike field. */
+export function clockMultiplier(value: unknown, path: string): number {
+  const number = finiteNumber(value, path);
+  if (!Number.isInteger(number) || number < 2) reject(path, "must be an integer of at least 2");
+  return number;
+}
+
 export function safeCount(value: unknown, path: string): number {
   const number = positiveNumber(value, path);
   if (!Number.isSafeInteger(number)) reject(path, "must be a safe integer");

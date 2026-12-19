@@ -9,6 +9,7 @@ import { ladderPhasesOf } from "./ui/phaseLadderModel";
 import { AttemptHistory, type HistorySnapshot } from "./storage/attempts";
 import styles from "./App.module.css";
 import { ZoomPreference } from "./storage/zoom";
+import { readCustomBosses, saveCustomBosses } from "./storage/featureFlags";
 import { ChallengeBestStore } from "./storage/challenge";
 import { ChallengeScreen } from "./ui/ChallengeScreen";
 import { parseDrillFromLocation } from "./game/config/drill";
@@ -28,6 +29,7 @@ import {
   type AnyReplayFile,
   type ReplayFile,
 } from "./game/replay/replay";
+import { isCustomBoss } from "./ui/home/bossCards";
 import { HomeScreen } from "./ui/home/HomeScreen";
 import { TitleLogo } from "./ui/home/TitleLogo";
 import { MedalToast } from "./ui/achievements/MedalToast";
@@ -43,17 +45,18 @@ const PAGES: readonly { id: Page; label: string }[] = [
 ];
 
 /**
- * K14: `?encounter=<id>` links a specific encounter; an unknown id is ignored
- * and the default (the Queen) is kept, matching how `?seed=` already handles
- * bad input.
+ * K14: `?encounter=<id>` links a specific encounter; an unknown id, or a custom
+ * boss while its feature flag is off, is ignored and the default (the Queen) is
+ * kept, matching how `?seed=` already handles bad input.
  */
-function readEncounterIdFromLocation(): string | undefined {
+function readEncounterIdFromLocation(customBosses: boolean): string | undefined {
   const raw = new URLSearchParams(window.location.search).get("encounter");
-  if (raw === null) return undefined;
-  return ENCOUNTER_LIST.some((entry) => entry.id === raw) ? raw : undefined;
+  if (raw === null || !ENCOUNTER_LIST.some((entry) => entry.id === raw)) return undefined;
+  return customBosses || !isCustomBoss(raw) ? raw : undefined;
 }
 
 export default function App() {
+  const [customBosses, setCustomBosses] = useState(() => readCustomBosses(() => window.localStorage));
   const [history] = useState(
     () => new AttemptHistory(() => window.localStorage),
   );
@@ -89,9 +92,14 @@ export default function App() {
   const [library] = useState(() => new ReplayLibrary(() => window.indexedDB));
   /** Changes whenever a replay starts, so a fight already on screen is rebuilt for it. */
   const [replayKey, setReplayKey] = useState(0);
-  const [selectedEncounterId, setSelectedEncounterId] = useState(
-    () => readEncounterIdFromLocation() ?? DEFAULT_ENCOUNTER_ID,
+  const [chosenEncounterId, setChosenEncounterId] = useState(
+    () => readEncounterIdFromLocation(customBosses) ?? DEFAULT_ENCOUNTER_ID,
   );
+  // A replay plays whatever it recorded; Training never shows a boss its list hides.
+  const selectedEncounterId =
+    replay !== null || customBosses || !isCustomBoss(chosenEncounterId)
+      ? chosenEncounterId
+      : DEFAULT_ENCOUNTER_ID;
   const selectedEncounter =
     ENCOUNTER_LIST.find((entry) => entry.id === selectedEncounterId) ??
     ENCOUNTER_LIST[0];
@@ -104,7 +112,7 @@ export default function App() {
   );
   /** React state only, no URL (DC-V54-26): an encounter or drill link opens Training, anything else Challenge. */
   const [page, setPage] = useState<Page>(() =>
-    readEncounterIdFromLocation() !== undefined || drill !== null ? "training" : "challenge",
+    readEncounterIdFromLocation(customBosses) !== undefined || drill !== null ? "training" : "challenge",
   );
   const [previewPhase, setPreviewPhase] = useState<number | null>(null);
   const phases = ladderPhasesOf(selectedConfig);
@@ -154,7 +162,7 @@ export default function App() {
   );
   // The page stays as it is while the replay plays, so Stop returns to Replays or to Training.
   const play = (fights: readonly ReplayFile[], index: number) => {
-    setSelectedEncounterId(fights[index].encounterId);
+    setChosenEncounterId(fights[index].encounterId);
     setDrill(null);
     setPreviewPhase(null);
     setReplay({ fights, index });
@@ -259,9 +267,18 @@ export default function App() {
           ) : page === "replays" ? (
             <ReplaysScreen library={library} onWatch={watch} />
           ) : page === "help" ? (
-            <HelpScreen />
+            <HelpScreen
+              customBosses={customBosses}
+              onCustomBossesChange={(shown) => {
+                setCustomBosses(shown);
+                saveCustomBosses(() => window.localStorage, shown);
+                // The selected boss can change with the flag, and a drill belongs to one boss.
+                setDrill(null);
+              }}
+            />
           ) : (
             <HomeScreen
+              customBosses={customBosses}
               encounterId={selectedEncounterId}
               config={selectedConfig}
               phases={phases}
@@ -272,7 +289,7 @@ export default function App() {
               rulesVersion={rulesVersion}
               startButton={startButton}
               onSelectEncounter={(id) => {
-                setSelectedEncounterId(id);
+                setChosenEncounterId(id);
                 setDrill(null);
                 setPreviewPhase(null);
               }}

@@ -111,16 +111,19 @@ describe("existing encounter bounds", () => {
     // Kitsune Umi's shots take the RealmEye wiki's speeds and ranges, which lowered every figure below; no other encounter's data or behaviour changed.
     // Leucoryx: the four Leucoryx archetypes and two projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed. Its three sweeping 136-portal row patterns (live cap 408) set leucoryx's own figures.
     // Plan V60 phase 169: the four Foundry projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    loom: [96790, 5613820],
-    miasma: [251676, 14597208],
-    patience: [586440, 34013520],
-    "killer-bee-queen": [28218, 1636644],
-    celestial: [169212, 9814296],
-    orrery: [200150, 11608700],
-    "kitsune-umi": [9370, 543460],
-    leucoryx: [2194263, 127267254],
+    // Plan V61 phase 177: the eleven Switchyard projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
+    loom: [99610, 5777380],
+    miasma: [259008, 15022464],
+    patience: [603360, 34994880],
+    "killer-bee-queen": [29910, 1734780],
+    celestial: [174288, 10108704],
+    orrery: [206354, 11968532],
+    "kitsune-umi": [9652, 559816],
+    leucoryx: [2257572, 130939176],
     // Plan V60 phase 169: Foundry's own figures. Its wheels fire every 0.25 s and its longest shot lives 2.75 s.
-    foundry: [14547, 843726],
+    foundry: [14970, 868260],
+    // Plan V61 phase 177: Switchyard's own figures. Its fastest source is a rail every 0.1 s, and its longest shot lives 22 tiles at 6 tiles/s.
+    switchyard: [14888, 863504],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

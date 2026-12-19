@@ -1,0 +1,952 @@
+{
+  "comment": "Plan V61 Value Sheet (DC-V61-1 to DC-V61-18), trainer-authored: the Shunter, a boss with no health at the arena centre. Four phases, each lasting 60 s of the survive clock. Phases 1 and 3 cycle three stops of 6 s (platform-west, platform-east, platform-south) and are phase-level attacks that restart at each stop; striking the Shunter doubles the clock there. Phase 2 parks it at the centre, where touching it hurts, and spawns the lamp and two wagons. Phase 4 parks it at (0, -8) and spawns the lamp and two posts that draw the band. Headings: 0 is east, 90 south, y points south.",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 1.8,
+    "heightTiles": 1.8
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 1,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "phase-1-marshalling",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 60,
+      "strikeClockMultiplier": 2,
+      "telegraphSeconds": 2,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "turntable",
+          "projectile": "switchyard-turntable",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 24,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "gapSectorsDegrees": [
+              [
+                -37.5,
+                22.5
+              ]
+            ]
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 6,
+            "initialDelaySeconds": 2.5
+          }
+        },
+        {
+          "id": "marshal-fan",
+          "projectile": "switchyard-bolt",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "spread",
+            "shots": 3,
+            "arcDegrees": 40,
+            "aim": "player",
+            "emitterRadiusTiles": 0.9
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 2,
+            "initialDelaySeconds": 1
+          }
+        },
+        {
+          "id": "edge-burst",
+          "projectile": "switchyard-peg",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 8,
+            "emitterRadiusTiles": 0.4,
+            "initialPhaseDegrees": 22.5,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 6,
+            "initialDelaySeconds": 4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 7,
+                "y": 7
+              },
+              {
+                "x": -7,
+                "y": 7
+              },
+              {
+                "x": -7,
+                "y": -7
+              },
+              {
+                "x": 7,
+                "y": -7
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "warningSeconds": 1.5
+          }
+        }
+      ],
+      "subPhases": [
+        {
+          "id": "platform-west",
+          "durationSeconds": 6,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4.7631,
+              "y": -2.75
+            },
+            "speedTilesPerSecond": 4
+          },
+          "attacks": []
+        },
+        {
+          "id": "platform-east",
+          "durationSeconds": 6,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4.7631,
+              "y": -2.75
+            },
+            "speedTilesPerSecond": 4
+          },
+          "attacks": []
+        },
+        {
+          "id": "platform-south",
+          "durationSeconds": 6,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 5.5
+            },
+            "speedTilesPerSecond": 4
+          },
+          "attacks": []
+        }
+      ]
+    },
+    {
+      "id": "phase-2-signals",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 60,
+      "playerConditions": [
+        "sick"
+      ],
+      "telegraphSeconds": 2,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "cyan",
+      "contactDamageHp": 200,
+      "movement": {
+        "kind": "move-to-point",
+        "target": "arena-center",
+        "speedTilesPerSecond": 4
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "iris",
+          "projectile": "switchyard-iris",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 36,
+                "emitterRadiusTiles": 8,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "shotHeadingOffsetDegrees": 100.043,
+                "gapSectorsDegrees": [
+                  [
+                    -25,
+                    25
+                  ]
+                ]
+              },
+              {
+                "kind": "ring",
+                "arms": 36,
+                "emitterRadiusTiles": 8,
+                "initialPhaseDegrees": 120,
+                "clockwiseDegreesPerSecond": 0,
+                "shotHeadingOffsetDegrees": 100.043,
+                "gapSectorsDegrees": [
+                  [
+                    -25,
+                    25
+                  ]
+                ]
+              },
+              {
+                "kind": "ring",
+                "arms": 36,
+                "emitterRadiusTiles": 8,
+                "initialPhaseDegrees": 240,
+                "clockwiseDegreesPerSecond": 0,
+                "shotHeadingOffsetDegrees": 100.043,
+                "gapSectorsDegrees": [
+                  [
+                    -25,
+                    25
+                  ]
+                ]
+              }
+            ]
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 8,
+            "initialDelaySeconds": 1
+          }
+        },
+        {
+          "id": "spurs",
+          "projectile": "switchyard-spur",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 6,
+            "emitterRadiusTiles": 0.9,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "perBurstAdvanceDegrees": 25
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1,
+            "initialDelaySeconds": 2
+          }
+        },
+        {
+          "id": "wall",
+          "projectile": "switchyard-wagon-shot",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 8,
+            "initialDelaySeconds": 5
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -10.875,
+                "y": -11
+              },
+              {
+                "x": -10.125,
+                "y": -11
+              },
+              {
+                "x": -9.375,
+                "y": -11
+              },
+              {
+                "x": -8.625,
+                "y": -11
+              },
+              {
+                "x": -7.875,
+                "y": -11
+              },
+              {
+                "x": -7.125,
+                "y": -11
+              },
+              {
+                "x": -6.375,
+                "y": -11
+              },
+              {
+                "x": -5.625,
+                "y": -11
+              },
+              {
+                "x": -4.875,
+                "y": -11
+              },
+              {
+                "x": -4.125,
+                "y": -11
+              },
+              {
+                "x": -3.375,
+                "y": -11
+              },
+              {
+                "x": -2.625,
+                "y": -11
+              },
+              {
+                "x": -1.875,
+                "y": -11
+              },
+              {
+                "x": -1.125,
+                "y": -11
+              },
+              {
+                "x": -0.375,
+                "y": -11
+              },
+              {
+                "x": 0.375,
+                "y": -11
+              },
+              {
+                "x": 1.125,
+                "y": -11
+              },
+              {
+                "x": 1.875,
+                "y": -11
+              },
+              {
+                "x": 2.625,
+                "y": -11
+              },
+              {
+                "x": 3.375,
+                "y": -11
+              },
+              {
+                "x": 4.125,
+                "y": -11
+              },
+              {
+                "x": 4.875,
+                "y": -11
+              },
+              {
+                "x": 5.625,
+                "y": -11
+              },
+              {
+                "x": 6.375,
+                "y": -11
+              },
+              {
+                "x": 7.125,
+                "y": -11
+              },
+              {
+                "x": 7.875,
+                "y": -11
+              },
+              {
+                "x": 8.625,
+                "y": -11
+              },
+              {
+                "x": 9.375,
+                "y": -11
+              },
+              {
+                "x": 10.125,
+                "y": -11
+              },
+              {
+                "x": 10.875,
+                "y": -11
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  17,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "subPhases": null,
+      "spawns": [
+        {
+          "archetype": "switchyard-signal",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                },
+                "headingDegrees": 0
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "switchyard-wagon",
+          "count": 2,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                },
+                "headingDegrees": 0,
+                "orbitPhaseDegrees": 0
+              },
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                },
+                "headingDegrees": 0,
+                "orbitPhaseDegrees": 180
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-3-points",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 60,
+      "strikeClockMultiplier": 2,
+      "telegraphSeconds": 2,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "red",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "points-left",
+          "projectile": "switchyard-points-left",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "spread",
+            "shots": 3,
+            "arcDegrees": 30,
+            "aim": "player",
+            "emitterRadiusTiles": 0.9
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 2,
+            "initialDelaySeconds": 1
+          }
+        },
+        {
+          "id": "points-right",
+          "projectile": "switchyard-points-right",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "spread",
+            "shots": 3,
+            "arcDegrees": 30,
+            "aim": "player",
+            "emitterRadiusTiles": 0.9
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 2,
+            "initialDelaySeconds": 1
+          }
+        },
+        {
+          "id": "pegs",
+          "projectile": "switchyard-peg",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "player",
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 7,
+            "shotIntervalSeconds": 0.3,
+            "cooldownAfterLastShotSeconds": 6,
+            "initialDelaySeconds": 0.2
+          }
+        },
+        {
+          "id": "crates",
+          "projectile": "switchyard-crate",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 0,
+            "emitterRadiusTiles": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                2
+              ]
+            ],
+            "periodSeconds": 0.8
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -6,
+                "y": -6
+              },
+              {
+                "x": -6,
+                "y": -2
+              },
+              {
+                "x": -6,
+                "y": 2
+              },
+              {
+                "x": -6,
+                "y": 6
+              },
+              {
+                "x": -2,
+                "y": -6
+              },
+              {
+                "x": -2,
+                "y": -2
+              },
+              {
+                "x": -2,
+                "y": 2
+              },
+              {
+                "x": -2,
+                "y": 6
+              },
+              {
+                "x": 2,
+                "y": -6
+              },
+              {
+                "x": 2,
+                "y": -2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 6
+              },
+              {
+                "x": 6,
+                "y": -6
+              },
+              {
+                "x": 6,
+                "y": -2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 6
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "selection": "random"
+          }
+        }
+      ],
+      "subPhases": [
+        {
+          "id": "platform-west",
+          "durationSeconds": 6,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -4.7631,
+              "y": -2.75
+            },
+            "speedTilesPerSecond": 4
+          },
+          "attacks": []
+        },
+        {
+          "id": "platform-east",
+          "durationSeconds": 6,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 4.7631,
+              "y": -2.75
+            },
+            "speedTilesPerSecond": 4
+          },
+          "attacks": []
+        },
+        {
+          "id": "platform-south",
+          "durationSeconds": 6,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 5.5
+            },
+            "speedTilesPerSecond": 4
+          },
+          "attacks": []
+        }
+      ]
+    },
+    {
+      "id": "phase-4-night-freight",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 60,
+      "playerConditions": [
+        "sick"
+      ],
+      "telegraphSeconds": 3,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "white",
+      "movement": {
+        "kind": "move-to-point",
+        "target": {
+          "x": 0,
+          "y": -8
+        },
+        "speedTilesPerSecond": 4
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "freight-fan",
+          "projectile": "switchyard-flare",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "spread",
+            "shots": 3,
+            "arcDegrees": 36,
+            "aim": "player",
+            "emitterRadiusTiles": 0.9
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 2.4,
+            "initialDelaySeconds": 0,
+            "cooldownRamp": {
+              "startSeconds": 10,
+              "shortenSecondsPerSecond": 0.05,
+              "maxShortenSeconds": 1.2
+            }
+          }
+        },
+        {
+          "id": "freight-blast",
+          "projectile": "switchyard-crate",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 0,
+            "emitterRadiusTiles": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1.5,
+            "initialDelaySeconds": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -8,
+                "y": 0
+              },
+              {
+                "x": -4,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "freight-spray",
+          "projectile": "switchyard-bolt",
+          "tuningSource": "trainer-authored",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 45,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownAfterLastShotSeconds": 1.5,
+            "initialDelaySeconds": 1.2
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -8,
+                "y": 0
+              },
+              {
+                "x": -4,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        }
+      ],
+      "subPhases": null,
+      "spawns": [
+        {
+          "archetype": "switchyard-signal",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 1,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                },
+                "headingDegrees": 0
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "switchyard-post",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                },
+                "headingDegrees": 0
+              }
+            ]
+          }
+        },
+        {
+          "archetype": "switchyard-post",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 2,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                },
+                "headingDegrees": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

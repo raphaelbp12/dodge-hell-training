@@ -56,7 +56,26 @@ export type ProjectileMotion =
       /** Harmless first-stage travel time before the shard becomes `nextProjectileId`. */
       firstStageSeconds: number;
       nextProjectileId: string;
+    }>
+  | Readonly<{
+      kind: "path";
+      /** Flown in order; the bullet expires when the last one ends. */
+      legs: readonly PathLeg[];
     }>;
+
+/** One leg of a `path` bullet (plan V61 DC-V61-1 to DC-V61-3). */
+export type PathLeg = Readonly<{
+  /** A whole number of fixed steps. */
+  seconds: number;
+  /** Instant turn at the leg's start, clockwise. Not allowed on the first leg. */
+  turnDegrees?: number;
+  /** Constant turn during the leg, clockwise. Absent means 0. */
+  turnRateDegreesPerSecond?: number;
+  /** Speed at the leg's start. Absent means the speed the previous leg ended with. Not allowed on the first leg. */
+  speedTilesPerSecond?: number;
+  /** Speed at the leg's end, reached at a constant rate. Absent means no change. */
+  endSpeedTilesPerSecond?: number;
+}>;
 
 export type ProjectileBombSpec = Readonly<{
   frameOuterPixels: readonly number[];
@@ -228,7 +247,8 @@ export type MovementSpec =
   | Readonly<{ kind: "stationary" }>
   | Readonly<{
       kind: "move-to-point";
-      target: "arena-center";
+      /** The arena centre, or a point in tiles from it (DC-V61-5). */
+      target: "arena-center" | Vector2;
       speedTilesPerSecond: number;
     }>
   | Readonly<{
@@ -385,6 +405,10 @@ export type PhaseSpec = Readonly<{
    * together with `exitAfterSeconds`.
    */
   exitAfterClockSeconds?: number;
+  /** DC-V61-6 to DC-V61-8: while the sword touches the primary enemy in this phase, the survive clock runs this many times faster (an integer of at least 2). */
+  strikeClockMultiplier?: number;
+  /** DC-V61-11: conditions the player has while the primary enemy is in this phase. */
+  playerConditions?: readonly ConditionKey[];
   /**
    * DC-V60-2: the phase also ends on the step the last enemy of its own `spawns` is destroyed, ignoring
    * the minimum dwell time. Needs `exitAfterSeconds` as its fallback, health on every spawned archetype,
@@ -463,6 +487,10 @@ export type SurviveZone = Readonly<{
   maxChargeSeconds: number;
   /** An integer of at least 2. */
   clockMultiplier: number;
+  /** Plan V61 DC-V61-9/10: HP per second a lit zone heals, even while Sick. Positive. */
+  healHpPerSecond?: number;
+  /** Plan V61 DC-V61-9: a lit zone ends Bleeding on every step. Only `true` is authored. */
+  curesBleeding?: true;
 }>;
 
 export type EncounterConfig = Readonly<{

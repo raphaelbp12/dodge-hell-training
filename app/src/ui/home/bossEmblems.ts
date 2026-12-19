@@ -30,6 +30,11 @@ export const BOSS_EMBLEMS: Readonly<Record<string, readonly EmblemPath[]>> = {
     { d: circle(52.8, 20, 4), filled: true },
     { d: circle(11.2, 20, 4), filled: true },
   ],
+  // Plan V61: one line that forks into two, with a dot on one branch.
+  switchyard: [
+    { d: "M32 58 V34 L14 10 M32 34 L50 10", strokeWidth: 3 },
+    { d: circle(42.8, 19.6, 4), filled: true },
+  ],
 };
 
 export const FALLBACK_EMBLEM: readonly EmblemPath[] = [{ d: circle(32, 32, 20), filled: true }];

@@ -195,6 +195,10 @@ kbd {
   margin: 0 0 10px;
   font-size: 16px;
 }
+.flagNote {
+  margin: 4px 0 24px;
+  font-size: 14px;
+}
 .helpColumns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));

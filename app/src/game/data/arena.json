@@ -68,6 +68,13 @@
       "flatHalfWidthTiles": 12.5,
       "cornerSumTiles": 17,
       "hazards": []
+    },
+    "switchyard-octagon": {
+      "kind": "octagon",
+      "centerTiles": { "x": 0, "y": 0 },
+      "flatHalfWidthTiles": 11.5,
+      "cornerSumTiles": 16,
+      "hazards": []
     }
   }
 }

@@ -1627,6 +1627,166 @@
       "rangeTiles": 0,
       "travelSeconds": 1.2,
       "detonationRadiusTiles": 1.5
+    },
+    "switchyard-bolt": {
+      "source": "trainer-authored, plan V61",
+      "damageHp": 90,
+      "speedTilesPerSecond": 6,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "appearance": "switchyard-bolt",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 18 }
+    },
+    "switchyard-turntable": {
+      "source": "trainer-authored, plan V61",
+      "damageHp": 100,
+      "speedTilesPerSecond": 6,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "shard-hexagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "appearance": "switchyard-turntable",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "path",
+        "legs": [
+          { "seconds": 0.5 },
+          { "seconds": 6, "turnDegrees": 90, "speedTilesPerSecond": 2.0944, "turnRateDegreesPerSecond": 40 }
+        ]
+      }
+    },
+    "switchyard-iris": {
+      "source": "trainer-authored, plan V61",
+      "damageHp": 90,
+      "speedTilesPerSecond": 8.2492,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "shard-hexagon", "widthTiles": 0.5, "heightTiles": 0.5 },
+      "appearance": "switchyard-iris",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "path",
+        "legs": [{ "seconds": 5, "turnRateDegreesPerSecond": 60, "endSpeedTilesPerSecond": 0.6 }]
+      }
+    },
+    "switchyard-spur": {
+      "source": "trainer-authored, plan V61",
+      "damageHp": 60,
+      "speedTilesPerSecond": 4.5,
+      "armorPiercing": false,
+      "conditions": [{ "key": "bleeding", "seconds": 3, "tickDamageHp": 20 }],
+      "body": { "shape": "shard-hexagon", "widthTiles": 0.4, "heightTiles": 0.4 },
+      "appearance": "switchyard-spur",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "path",
+        "legs": [
+          { "seconds": 3, "turnRateDegreesPerSecond": 35, "endSpeedTilesPerSecond": 1.2 },
+          { "seconds": 3 }
+        ]
+      }
+    },
+    "switchyard-points-left": {
+      "source": "trainer-authored, plan V61",
+      "damageHp": 90,
+      "speedTilesPerSecond": 4,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "appearance": "switchyard-points-left",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "path",
+        "legs": [{ "seconds": 1.2 }, { "seconds": 3, "turnDegrees": -60 }]
+      }
+    },
+    "switchyard-points-right": {
+      "source": "trainer-authored, plan V61",
+      "damageHp": 90,
+      "speedTilesPerSecond": 4,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "appearance": "switchyard-points-right",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "path",
+        "legs": [{ "seconds": 1.2 }, { "seconds": 3, "turnDegrees": 60 }]
+      }
+    },
+    "switchyard-peg": {
+      "source": "trainer-authored, plan V61",
+      "damageHp": 80,
+      "speedTilesPerSecond": 0,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "shard-hexagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "appearance": "switchyard-peg",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": {
+        "kind": "accelerating",
+        "rangeTiles": 12.5,
+        "delaySeconds": 3,
+        "accelerationTilesPerSecondSquared": 5,
+        "finalSpeedTilesPerSecond": 5
+      }
+    },
+    "switchyard-wagon-shot": {
+      "source": "trainer-authored, plan V61",
+      "damageHp": 90,
+      "speedTilesPerSecond": 3.5,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "shard-hexagon", "widthTiles": 0.6, "heightTiles": 0.6 },
+      "appearance": "switchyard-wagon-shot",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 22 }
+    },
+    "switchyard-rail": {
+      "source": "trainer-authored, plan V61",
+      "damageHp": 100,
+      "speedTilesPerSecond": 6,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "rectangle", "widthTiles": 0.6, "heightTiles": 0.3 },
+      "appearance": "switchyard-rail",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "linear", "rangeTiles": 22 }
+    },
+    "switchyard-flare": {
+      "source": "trainer-authored, plan V61",
+      "damageHp": 80,
+      "speedTilesPerSecond": 5,
+      "armorPiercing": false,
+      "conditions": [],
+      "body": { "shape": "shard-hexagon", "widthTiles": 0.45, "heightTiles": 0.45 },
+      "appearance": "switchyard-flare",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "motion": { "kind": "wavy", "rangeTiles": 18, "amplitudeTiles": 0.6, "frequencyHz": 0.8 }
+    },
+    "switchyard-crate": {
+      "type": "bomb",
+      "source": "trainer-authored, plan V61",
+      "damageHp": 120,
+      "armorPiercing": false,
+      "conditions": [],
+      "appearance": "switchyard-crate",
+      "expiration": "lifetime-only",
+      "hitPolicy": "once-per-shard",
+      "rangeTiles": 0,
+      "travelSeconds": 1.2,
+      "detonationRadiusTiles": 1.3
     }
   }
 }

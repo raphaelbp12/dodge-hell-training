@@ -1,10 +1,12 @@
 import { validateBody } from "./body";
 import type { AuthoredBody } from "./body";
 import { CONDITION_KEYS } from "../../simulation/conditions";
+import type { PathLeg } from "../encounter/types";
 import type { ConditionApplication, ConditionKey } from "../../simulation/conditions";
 import {
   boolean,
   finiteNumber,
+  frozenList,
   nonnegativeNumber,
   optionalField,
   positiveNumber,
@@ -56,6 +58,11 @@ export type AuthoredProjectileMotion =
       kind: "staged";
       firstStageSeconds: number;
       nextProjectileId: string;
+    }>
+  | Readonly<{
+      kind: "path";
+      /** Flown in order; the bullet expires when the last one ends. */
+      legs: readonly PathLeg[];
     }>;
 
 /**
@@ -92,6 +99,72 @@ export function wavyDeviationTiles(
   const lateralAccelerationTilesPerSecondSquared =
     amplitudeTiles * angularFrequency * angularFrequency;
   return 0.5 * lateralAccelerationTilesPerSecondSquared * stepSeconds * stepSeconds;
+}
+
+const WHOLE_STEP_TOLERANCE = 1e-6;
+
+/**
+ * The first rule a `path` bullet's legs break, as the field (relative to the
+ * motion) and the reason, or undefined (DC-V61-2). Shared by the data validator
+ * and the runtime check of a hand-built configuration.
+ */
+export function pathLegsProblem(
+  legs: readonly PathLeg[],
+  bulletSpeedTilesPerSecond: number,
+  stepSeconds: number,
+): { field: string; reason: string } | undefined {
+  if (!Array.isArray(legs) || legs.length === 0)
+    return { field: "legs", reason: "must be a non-empty array" };
+  let speed = bulletSpeedTilesPerSecond;
+  let moves = false;
+  for (const [index, leg] of legs.entries()) {
+    const at = (name: string) => `legs[${index}].${name}`;
+    const steps = leg.seconds / stepSeconds;
+    if (!Number.isFinite(leg.seconds) || leg.seconds <= 0)
+      return { field: at("seconds"), reason: "must be positive" };
+    if (Math.abs(steps - Math.round(steps)) > WHOLE_STEP_TOLERANCE)
+      return { field: at("seconds"), reason: "must be a whole number of fixed steps" };
+    for (const name of ["speedTilesPerSecond", "endSpeedTilesPerSecond"] as const) {
+      const value = leg[name];
+      if (value !== undefined && !(Number.isFinite(value) && value >= 0))
+        return { field: at(name), reason: "must be nonnegative" };
+    }
+    for (const name of ["turnDegrees", "turnRateDegreesPerSecond"] as const) {
+      const value = leg[name];
+      if (value !== undefined && !Number.isFinite(value))
+        return { field: at(name), reason: "must be finite" };
+    }
+    if (index === 0)
+      for (const name of ["turnDegrees", "speedTilesPerSecond"] as const)
+        if (leg[name] !== undefined)
+          return { field: at(name), reason: "is not allowed on the first leg" };
+    const startSpeed = leg.speedTilesPerSecond ?? speed;
+    speed = leg.endSpeedTilesPerSecond ?? startSpeed;
+    const fastest = Math.max(startSpeed, speed);
+    moves = moves || fastest > 0;
+    const deviationTiles = turningDeviationTiles(
+      fastest,
+      leg.turnRateDegreesPerSecond ?? 0,
+      stepSeconds,
+    );
+    if (deviationTiles > MAXIMUM_PATH_DEVIATION_TILES)
+      return {
+        field: at("turnRateDegreesPerSecond"),
+        reason: `would deviate ${deviationTiles} tiles from its chord per step, over the ${MAXIMUM_PATH_DEVIATION_TILES}-tile bound`,
+      };
+  }
+  return moves ? undefined : { field: "legs", reason: "must include a leg that moves" };
+}
+
+function readPathLeg(value: unknown, path: string): PathLeg {
+  const leg = record(value, path);
+  return Object.freeze({
+    seconds: positiveNumber(leg.seconds, `${path}.seconds`),
+    ...optionalField(leg, "turnDegrees", path, finiteNumber),
+    ...optionalField(leg, "turnRateDegreesPerSecond", path, finiteNumber),
+    ...optionalField(leg, "speedTilesPerSecond", path, nonnegativeNumber),
+    ...optionalField(leg, "endSpeedTilesPerSecond", path, nonnegativeNumber),
+  });
 }
 
 export function validateConditions(
@@ -189,6 +262,24 @@ function validateProjectileMotion(
   path: string,
 ): AuthoredProjectileMotion {
   const motion = record(value, path);
+  if (motion.kind === "path") {
+    rejectAuthoredFields(
+      motion,
+      path,
+      ["rangeTiles", "reversalAgeSeconds", "lifetimeSeconds"],
+      "must not be authored on a path projectile",
+    );
+    return Object.freeze({
+      kind: "path" as const,
+      legs: frozenList(
+        motion.legs,
+        `${path}.legs`,
+        "must be an array",
+        "must not be empty",
+        readPathLeg,
+      ),
+    });
+  }
   if (motion.kind === "boomerang") {
     const reversalAgeSeconds = positiveNumber(
       motion.reversalAgeSeconds,
@@ -285,7 +376,7 @@ function validateProjectileMotion(
   }
   reject(
     `${path}.kind`,
-    'must be "boomerang", "linear", "turning", "wavy", "accelerating", "step" or "staged"',
+    'must be "boomerang", "linear", "turning", "wavy", "accelerating", "step", "staged" or "path"',
   );
 }
 
@@ -354,7 +445,7 @@ export function validateProjectile(
   );
   const motion = validateProjectileMotion(projectile.motion, `${path}.motion`);
   const speedTilesPerSecond =
-    motion.kind === "staged" || motion.kind === "accelerating"
+    motion.kind === "staged" || motion.kind === "accelerating" || motion.kind === "path"
       ? nonnegativeNumber(projectile.speedTilesPerSecond, `${path}.speedTilesPerSecond`)
       : positiveNumber(projectile.speedTilesPerSecond, `${path}.speedTilesPerSecond`);
   if (
@@ -365,6 +456,10 @@ export function validateProjectile(
       `${path}.motion.finalSpeedTilesPerSecond`,
       "must differ from speedTilesPerSecond",
     );
+  if (motion.kind === "path") {
+    const problem = pathLegsProblem(motion.legs, speedTilesPerSecond, stepSeconds);
+    if (problem) reject(`${path}.motion.${problem.field}`, problem.reason);
+  }
   if (motion.kind === "turning") {
     const deviationTiles = turningDeviationTiles(
       speedTilesPerSecond,

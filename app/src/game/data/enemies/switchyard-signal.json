@@ -1,0 +1,139 @@
+{
+  "comment": "Plan V61 Value Sheet: the signal lamp, centre of the survive zone. Unkillable, harmless, non-blocking, no attacks. It appears on the Shunter and walks to its first stop. `circuit` (phase 2 of the Shunter) walks a lap of four stops, 6 s each at 2 tiles/s: a side is 8.4853 tiles, so it walks 4.2 s and rests 1.8 s. `shuttle` (phase 4) is reached only through `startPhaseIndex`, since a minion without health never falls to 0.5: two stops 7.5 s each, 6 s walking and 1.5 s resting, on the line y 0 that always lies inside the band.",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 0.8,
+    "heightTiles": 0.8
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 1,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "circuit",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [],
+      "subPhases": [
+        {
+          "id": "south",
+          "durationSeconds": 6,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 6
+            },
+            "speedTilesPerSecond": 2
+          },
+          "attacks": []
+        },
+        {
+          "id": "west",
+          "durationSeconds": 6,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2
+          },
+          "attacks": []
+        },
+        {
+          "id": "north",
+          "durationSeconds": 6,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -6
+            },
+            "speedTilesPerSecond": 2
+          },
+          "attacks": []
+        },
+        {
+          "id": "east",
+          "durationSeconds": 6,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 6,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2
+          },
+          "attacks": []
+        }
+      ]
+    },
+    {
+      "id": "shuttle",
+      "enterAtHpFraction": 0.5,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": [],
+      "subPhases": [
+        {
+          "id": "east",
+          "durationSeconds": 7.5,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 6,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2
+          },
+          "attacks": []
+        },
+        {
+          "id": "west",
+          "durationSeconds": 7.5,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -6,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2
+          },
+          "attacks": []
+        }
+      ]
+    }
+  ]
+}

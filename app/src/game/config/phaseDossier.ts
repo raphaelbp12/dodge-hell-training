@@ -15,7 +15,7 @@ export type PhaseDossier = Readonly<{
   armorPiercing: boolean;
   /** One entry per condition key, holding its longest authored duration. */
   conditions: readonly ConditionApplication[];
-  /** "linear", "boomerang", "turning", "wavy" or "bomb", unique. */
+  /** "linear", "boomerang", "turning", "wavy", "path" or "bomb", unique. */
   motions: readonly string[];
   minions: readonly Readonly<{ archetypeId: string; count: number }>[];
   subPhaseIds: readonly string[];

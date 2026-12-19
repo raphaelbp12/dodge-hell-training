@@ -2,14 +2,17 @@ import { expect, test, type Page } from "@playwright/test";
 import arenaData from "../src/game/data/arena.json" with { type: "json" };
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
 import coreData from "../src/game/data/enemies/orrery-core.json" with { type: "json" };
-import { enableGodMode, finishCountdown, inspect, installControlledClock, seededUrl, setSurviveClock, startFromHome, stepUntil, trackGames } from "./helpers.ts";
+import { enableGodMode, finishCountdown, inspect, installControlledClock, seededUrl, setSurviveClock, showCustomBosses, startFromHome, stepUntil, trackGames } from "./helpers.ts";
 
 const orrery = encounterData.encounters.orrery;
 const zone = orrery.surviveZone;
 const goal = orrery.surviveSeconds;
 const phases = coreData.phases;
 
-test.beforeEach(async ({ page }) => installControlledClock(page));
+test.beforeEach(async ({ page }) => {
+  await installControlledClock(page);
+  await showCustomBosses(page);
+});
 
 /** Test seam on the running scene, as `enableGodMode` uses it: the live simulation state. */
 async function editSimulation(page: Page, position: { x: number; y: number }) {

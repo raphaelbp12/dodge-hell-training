@@ -7,6 +7,7 @@ import { hexToNumber, palette } from "../src/game/config/palette.ts";
 import { decorColours } from "../src/game/phaser/fx/decor/palette.ts";
 import type { EnemyState, PlayerState, SessionPhase, ShardState, Vector2 } from "../src/game/models.ts";
 import type { AttemptResult } from "../src/game/session/session.ts";
+import { CUSTOM_BOSSES_STORAGE_KEY } from "../src/storage/featureFlags.ts";
 
 /**
  * `T` whose fields may also hold a Playwright asymmetric matcher such as
@@ -303,6 +304,11 @@ const ORYX_3_FIGHTS: Readonly<Record<string, string>> = {
   [encounterData.encounters.leucoryx.displayName]: "Leucoryx",
   [encounterData.encounters.celestial.displayName]: "Celestial",
 };
+
+/** Turns the "Custom bosses" feature flag on for every page load of this test; call it before the first `goto`. */
+export async function showCustomBosses(page: Page) {
+  await page.addInitScript((key) => localStorage.setItem(key, "true"), CUSTOM_BOSSES_STORAGE_KEY);
+}
 
 /** Picks an encounter on the Training page by its display name. */
 export async function selectEncounter(page: Page, displayName: string) {

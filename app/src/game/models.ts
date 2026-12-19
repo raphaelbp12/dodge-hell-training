@@ -177,6 +177,8 @@ export type PlayerState = {
    * beside the timed seconds, never a huge duration: ticking cannot touch it.
    */
   permanentConditions: readonly ConditionKey[];
+  /** Plan V61 DC-V61-11: conditions of the primary enemy's current phase, set once a step after phase changes. */
+  phaseConditions: readonly ConditionKey[];
   /** Bleeding's tick phase and damage; its remaining time stays in `conditionSeconds.bleeding`. */
   bleeding: BleedingState | null;
   /** Seconds of unbroken honey contact; drives the W09 ramp, reset to 0 on leaving. */

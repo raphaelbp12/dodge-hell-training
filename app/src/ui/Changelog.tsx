@@ -9,6 +9,13 @@ type ChangelogEntry = Readonly<{
 
 const ENTRIES: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-19",
+    label: "19 Dec 2026",
+    items: [
+      "The Custom bosses on the Training page are now hidden until you turn them on: tick Custom bosses under Feature Flags on the Help page.",
+    ],
+  },
+  {
     date: "2026-12-18",
     label: "18 Dec 2026",
     items: [

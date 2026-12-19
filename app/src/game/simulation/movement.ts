@@ -383,7 +383,12 @@ function advanceEnemyMovement(
     case "move-to-point":
       return movePointToward(
         enemy.positionTiles,
-        config.arena.shape.centerTiles,
+        movement.target === "arena-center"
+          ? config.arena.shape.centerTiles
+          : {
+              x: config.arena.shape.centerTiles.x + movement.target.x,
+              y: config.arena.shape.centerTiles.y + movement.target.y,
+            },
         movement.speedTilesPerSecond * stepSeconds,
       );
     case "orbit":

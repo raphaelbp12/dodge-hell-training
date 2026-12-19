@@ -14,6 +14,7 @@ import { assertNonnegative } from "../stats";
 import { firstArmCollisionDegrees, sectorWidthDegrees, totalCoverageDegrees } from "../sectors";
 import { projectileOf } from "./lookup";
 import { shortestCooldownSeconds, shotsPerVolley } from "./bounds";
+import { pathLegsProblem } from "../validate/projectile";
 import { transformBodyVertices, validateConvexParts } from "../../simulation/geometry";
 
 export function assertPositive(value: number, name: string): void {
@@ -33,7 +34,7 @@ export function validatePoint(point: Vector2): void {
   }
 }
 
-function validateProjectileSpec(projectile: ProjectileSpec): void {
+function validateProjectileSpec(projectile: ProjectileSpec, stepSeconds: number): void {
   assertNonnegative(projectile.damageHp, "shardDamageHp");
   transformBodyVertices(projectile.verticesTiles, { x: 0, y: 0 });
   validateConvexParts(projectile.collisionPartsTiles);
@@ -42,7 +43,7 @@ function validateProjectileSpec(projectile: ProjectileSpec): void {
     assertPositive(projectile.travelSeconds, "travelSeconds");
     assertPositive(projectile.detonationRadiusTiles, "detonationRadiusTiles");
   } else {
-    validateBulletMotion(projectile);
+    validateBulletMotion(projectile, stepSeconds);
   }
   if (projectile.expiration !== "lifetime-only")
     throw new RangeError("Shards must expire by lifetime only");
@@ -50,11 +51,16 @@ function validateProjectileSpec(projectile: ProjectileSpec): void {
     throw new RangeError("Shards must hit the player at most once");
 }
 
-function validateBulletMotion(projectile: BulletSpec): void {
+function validateBulletMotion(projectile: BulletSpec, stepSeconds: number): void {
   const { motion } = projectile;
   assertNonnegative(projectile.speedTilesPerSecond, "shardSpeedTilesPerSecond");
   if (motion.kind === "staged") {
     assertPositive(motion.firstStageSeconds, "firstStageSeconds");
+    return;
+  }
+  if (motion.kind === "path") {
+    const problem = pathLegsProblem(motion.legs, projectile.speedTilesPerSecond, stepSeconds);
+    if (problem) throw new RangeError(`A path shard's ${problem.field} ${problem.reason}`);
     return;
   }
   if (motion.kind === "boomerang") {
@@ -184,14 +190,14 @@ export function validateAttackSpec(
   attack: AttackSpec,
 ): void {
   const attackProjectile = projectileOf(config, attack.projectileId);
-  validateProjectileSpec(attackProjectile);
+  validateProjectileSpec(attackProjectile, config.simulation.fixedStepSeconds);
   if (attackProjectile.type === "bullet" && attackProjectile.motion.kind === "staged") {
     const next = projectileOf(config, attackProjectile.motion.nextProjectileId);
     if (next.type !== "bullet")
       throw new RangeError("A staged shard's next projectile must be a bullet");
     if (next.motion.kind === "staged")
       throw new RangeError("A staged shard must not chain into another staged shard");
-    validateProjectileSpec(next);
+    validateProjectileSpec(next, config.simulation.fixedStepSeconds);
   }
   validateProjectileVariants(config, attack);
   const { pattern, cadence } = attack;
@@ -312,7 +318,7 @@ function validateProjectileVariants(config: EncounterConfig, attack: AttackSpec)
       throw new RangeError("projectileChoiceIds must not repeat a projectile id");
     if (choices[0] !== attack.projectileId)
       throw new RangeError("projectileId must be the first projectile choice");
-    for (const id of choices) validateProjectileSpec(projectileOf(config, id));
+    for (const id of choices) validateProjectileSpec(projectileOf(config, id), config.simulation.fixedStepSeconds);
   }
   if (speeds === undefined) return;
   if (speeds.length === 0) throw new RangeError("speedChoicesTilesPerSecond must not be empty");

@@ -5,6 +5,7 @@ import { validatePermanentConditions } from "./projectile";
 import type { SurviveZone } from "../encounter/types";
 import {
   finiteNumber,
+  clockMultiplier,
   nonnegativeNumber,
   optionalField,
   positiveNumber,
@@ -192,21 +193,25 @@ function validateSpawns(value: unknown, path: string): AuthoredSpawns {
   });
 }
 
+function onlyTrue(value: unknown, path: string): true {
+  if (value !== true) reject(path, "must be true when present");
+  return true;
+}
+
 function validateSurviveZone(value: unknown, path: string): SurviveZone {
   const zone = record(value, path);
   const chargeSeconds = positiveNumber(zone.chargeSeconds, `${path}.chargeSeconds`);
   const maxChargeSeconds = positiveNumber(zone.maxChargeSeconds, `${path}.maxChargeSeconds`);
   if (maxChargeSeconds < chargeSeconds)
     reject(`${path}.maxChargeSeconds`, "must be at least chargeSeconds");
-  const clockMultiplier = finiteNumber(zone.clockMultiplier, `${path}.clockMultiplier`);
-  if (!Number.isInteger(clockMultiplier) || clockMultiplier < 2)
-    reject(`${path}.clockMultiplier`, "must be an integer of at least 2");
   return Object.freeze({
     archetype: text(zone.archetype, `${path}.archetype`),
     radiusTiles: positiveNumber(zone.radiusTiles, `${path}.radiusTiles`),
     chargeSeconds,
     maxChargeSeconds,
-    clockMultiplier,
+    clockMultiplier: clockMultiplier(zone.clockMultiplier, `${path}.clockMultiplier`),
+    ...optionalField(zone, "healHpPerSecond", path, positiveNumber),
+    ...optionalField(zone, "curesBleeding", path, onlyTrue),
   });
 }
 

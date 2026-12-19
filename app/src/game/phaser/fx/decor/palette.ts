@@ -31,6 +31,10 @@ export const decorColours = {
   heat: 0xf0c04c,
   iron: 0x4a4541,
   soot: 0x16120e,
+  // Plan V61 Switchyard: steel #6C7785, pale steel #DCE6EE and lamp amber #FFD27A. Pale steel and amber equal shot colours, so each is nudged one step.
+  steel: 0x6c7785,
+  paleSteel: 0xdce6ef,
+  lampAmber: 0xffd27b,
   // DC-V59-24: the survive zone's disk, edge, particles and player glow.
   zoneGreen: 0x6fd08c,
   // A lighter tint of the zone green, so the icons and the player's glow stand out on the disk.

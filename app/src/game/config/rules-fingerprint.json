@@ -38,5 +38,9 @@
   "foundry": {
     "rulesVersion": "foundry-paladin-v1",
     "sha256": "31bc25022f1d6f3abba039e0041836f9201ff19fa9c9fbc91f201bae4cbe689a"
+  },
+  "switchyard": {
+    "rulesVersion": "switchyard-paladin-v1",
+    "sha256": "e106c9a09452c4f11635af6fd038ad8c1293cfaf8a315d48c28aaedbf5b9d974"
   }
 }

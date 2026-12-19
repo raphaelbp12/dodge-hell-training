@@ -2,7 +2,8 @@
 // kind and by the bomb type, for property-test generators.
 import { ENCOUNTER_CONFIGS } from "../config/encounter/authored";
 import { ENCOUNTER_CONFIG } from "../config/encounter/build";
-import { type AttackSpec, type CadencedAttackSpec, type BombSpec, type BulletSpec, type EncounterConfig } from "../config/encounter/types";
+import { type AttackSpec, type CadencedAttackSpec, type BombSpec, type BulletSpec, type EncounterConfig, type EnemyArchetype, type PhaseSpec, type SubPhaseSpec } from "../config/encounter/types";
+import { primaryArchetype } from "../config/encounter/lookup";
 import type { AttackMarks } from "../config/encounter/types";
 import type { SimulationInput } from "../models";
 import { derivedMarkPeriod } from "./marks";
@@ -25,7 +26,7 @@ for (const [encounterId, config] of Object.entries(ENCOUNTER_CONFIGS)) {
 }
 
 /**
- * No shipped projectile uses the `turning`, `wavy` or `accelerating` motion today, so a derived
+ * No shipped projectile uses the `turning`, `wavy`, `accelerating` or `path` motion today, so a derived
  * variant of the first shipped linear bullet stands in for each missing kind.
  * The values are the source rows already used by `projectiles.test.ts`: turning
  * at 70 degrees per second and wavy at 0.8 tiles and 1 Hz, both over 16 tiles.
@@ -71,6 +72,17 @@ function derivedCurvedEntries(): CatalogEntry<BulletSpec>[] {
           delaySeconds: 0.5,
           accelerationTilesPerSecondSquared: 4,
           finalSpeedTilesPerSecond: template.projectile.speedTilesPerSecond + 4,
+        },
+      }),
+    );
+  if (!present.has("path"))
+    derived.push(
+      withProjectile({
+        ...template.projectile,
+        id: `${template.projectile.id}-derived-path`,
+        motion: {
+          kind: "path",
+          legs: [{ seconds: 0.5 }, { seconds: 1, turnDegrees: 90, turnRateDegreesPerSecond: 40, endSpeedTilesPerSecond: 1 }],
         },
       }),
     );
@@ -176,3 +188,84 @@ export const LEUCORYX_PORTAL_PATTERNS = [0, 1, 2].map((phase) =>
     LEUCORYX_PORTAL_COLUMNS.map((x) => ({ x, y })),
   ),
 );
+
+const PRIMARY = primaryArchetype(ENCOUNTER_CONFIG);
+
+/** Test base config: the player's weapon deals 10 HP/s (D-31-19: damage comes through the weapon path). */
+const BASE_DPS = 10;
+export function withWeaponDps(config: EncounterConfig, dps: number): EncounterConfig {
+  return {
+    ...config,
+    player: { ...config.player, weapon: { ...config.player.weapon, dpsHpPerSecond: dps } },
+  };
+}
+export const TEST_CONFIG = withWeaponDps(ENCOUNTER_CONFIG, BASE_DPS);
+
+export const PRIMARY_ATTACK = cadenced(PRIMARY.phases[0].attacks[0]);
+export const STATIONARY_MOVEMENT = { kind: "stationary" as const };
+
+/**
+ * An owner archetype with one phase that cycles between two sub-phases
+ * (step 22.4). `sub0`/`sub1` overrides let each test tailor duration,
+ * invulnerability, movement override and spawns independently.
+ */
+export function ownerConfig(
+  sub0: Partial<SubPhaseSpec> = {},
+  sub1: Partial<SubPhaseSpec> = {},
+  extraArchetypes: Readonly<Record<string, EnemyArchetype>> = {},
+  maxConcurrentMinions = ENCOUNTER_CONFIG.maxConcurrentMinions,
+): EncounterConfig {
+  const subPhases: SubPhaseSpec[] = [
+    {
+      id: "sub0",
+      durationSeconds: 2 * STEP_SECONDS,
+      telegraphSeconds: 0,
+      invulnerableOnEnterSeconds: 0,
+      movement: null,
+      attacks: [{ ...PRIMARY_ATTACK, id: "sub0-attack" }],
+      spawns: null,
+      ...sub0,
+    },
+    {
+      id: "sub1",
+      durationSeconds: 2 * STEP_SECONDS,
+      telegraphSeconds: 0,
+      invulnerableOnEnterSeconds: 0,
+      movement: null,
+      attacks: [{ ...PRIMARY_ATTACK, id: "sub1-attack" }],
+      spawns: null,
+      ...sub1,
+    },
+  ];
+  const phases: PhaseSpec[] = [
+    {
+      id: "p1",
+      enterAtHpFraction: 1,
+      exitAfterSeconds: null,
+      telegraphSeconds: 0,
+      invulnerableOnEnterSeconds: 0,
+      telegraphColor: "amber",
+      movement: STATIONARY_MOVEMENT,
+      progression: { kind: "none" },
+      subPhases,
+      spawns: null,
+      attacks: [{ ...PRIMARY_ATTACK, id: "owner-attack" }],
+    },
+  ];
+  const archetype: EnemyArchetype = {
+    ...PRIMARY,
+    health: {
+      maxHealthHp: 100000,
+      progression: { kind: "none" },
+    },
+    phases,
+  };
+  return withWeaponDps(
+    {
+      ...TEST_CONFIG,
+      maxConcurrentMinions,
+      archetypes: { [PRIMARY.id]: archetype, ...extraArchetypes },
+    },
+    1000,
+  );
+}

@@ -4,6 +4,7 @@ import { beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
 import { encounterConfigOf } from "./game/config/encounter";
 import type { EncounterView } from "./game/phaser/encounter";
+import { CUSTOM_BOSSES_STORAGE_KEY } from "./storage/featureFlags";
 import { encounterView } from "./test/encounter-view";
 
 const adapter = vi.hoisted(() => ({
@@ -62,11 +63,57 @@ test("Challenge is the landing page: its tab is current and Start run has focus"
 });
 
 test("an encounter link opens Training with that boss selected and Start focused", () => {
-  window.history.pushState({}, "", "/?encounter=loom");
+  window.history.pushState({}, "", "/?encounter=crystal-worm");
+  render(<App />);
+  expect(tab("Training")).toHaveAttribute("aria-current", "page");
+  expect(screen.getByRole("radio", { name: "Crystal Worm" })).toBeChecked();
+  expect(screen.getByRole("button", { name: "Start" })).toHaveFocus();
+});
+
+test("the Custom section is hidden until Help's Custom bosses flag is ticked, and the choice is kept", async () => {
+  const user = userEvent.setup();
+  const { unmount } = render(<App />);
+  await user.click(tab("Training"));
+  expect(screen.getByRole("heading", { name: "RotMG" })).toBeVisible();
+  expect(screen.queryByRole("heading", { name: "Custom" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("radio", { name: "Loom" })).not.toBeInTheDocument();
+
+  await user.click(tab("Help"));
+  expect(screen.getByRole("checkbox", { name: "Custom bosses" })).not.toBeChecked();
+  await user.click(screen.getByRole("checkbox", { name: "Custom bosses" }));
+  unmount();
+
+  render(<App />);
+  await user.click(tab("Training"));
+  expect(screen.getByRole("heading", { name: "Custom" })).toBeVisible();
+  expect(screen.getByRole("radio", { name: "Loom" })).toBeEnabled();
+  await user.click(tab("Help"));
+  expect(screen.getByRole("checkbox", { name: "Custom bosses" })).toBeChecked();
+});
+
+test("a link to a custom boss works only with the flag on", () => {
+  window.history.pushState({}, "", "/?encounter=loom&phase=1");
+  const { unmount } = render(<App />);
+  expect(screen.queryByRole("heading", { name: "Loom" })).not.toBeInTheDocument();
+  unmount();
+  localStorage.setItem(CUSTOM_BOSSES_STORAGE_KEY, "true");
   render(<App />);
   expect(tab("Training")).toHaveAttribute("aria-current", "page");
   expect(screen.getByRole("radio", { name: "Loom" })).toBeChecked();
-  expect(screen.getByRole("button", { name: "Start" })).toHaveFocus();
+});
+
+test("hiding the custom bosses while one is selected goes back to the default boss and its full fight", async () => {
+  const user = userEvent.setup();
+  localStorage.setItem(CUSTOM_BOSSES_STORAGE_KEY, "true");
+  window.history.pushState({}, "", "/?encounter=loom&phase=1");
+  render(<App />);
+  await user.click(tab("Help"));
+  await user.click(screen.getByRole("checkbox", { name: "Custom bosses" }));
+  await user.click(tab("Training"));
+  expect(screen.getByRole("radio", { name: "Killer Bee Queen" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "Full fight" })).toBeChecked();
+  await user.click(screen.getByRole("button", { name: "Start" }));
+  expect(adapter.config).toBe(encounterConfigOf("killer-bee-queen"));
 });
 
 test("a link to one of Oryx 3's fights opens its card on that fight, and the picker changes the fight", async () => {
@@ -87,7 +134,7 @@ test("only the Queen's page says it is unpolished", async () => {
   window.history.pushState({}, "", "/?encounter=killer-bee-queen");
   render(<App />);
   expect(screen.getByText("This fight still needs tuning.")).toBeVisible();
-  await user.click(screen.getByRole("radio", { name: "Loom" }));
+  await user.click(screen.getByRole("radio", { name: "Crystal Worm" }));
   expect(screen.queryByText("This fight still needs tuning.")).not.toBeInTheDocument();
 });
 

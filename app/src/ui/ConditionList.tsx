@@ -1,5 +1,6 @@
 import {
   CONDITION_LABELS,
+  THIS_PHASE_LABEL,
   UNTIL_DEATH_LABEL,
   type ConditionKey,
   type VisibleCondition,
@@ -41,7 +42,9 @@ export function ConditionList({
           <span>
             {condition.permanent
               ? UNTIL_DEATH_LABEL
-              : formatSeconds(condition.remainingSeconds, 1)}
+              : condition.phase
+                ? THIS_PHASE_LABEL
+                : formatSeconds(condition.remainingSeconds, 1)}
           </span>
           {showHints && CONDITION_HINTS[condition.key] && (
             <small>{CONDITION_HINTS[condition.key]}</small>

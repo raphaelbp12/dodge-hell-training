@@ -91,6 +91,60 @@ test("move-to-point reaches the arena center, stops there, and travels zero at z
   expect(state.enemies[0].positionTiles).toEqual(settledPosition);
 });
 
+test("move-to-point at a point arrives in distance over speed seconds, stops exactly on it and stays", () => {
+  const state = freshStateWith({
+    kind: "move-to-point",
+    target: { x: 6, y: 0 },
+    speedTilesPerSecond: 3,
+  });
+  state.enemies[0].positionTiles = { x: 0, y: 0 };
+  const arrivalTicks = Math.round(6 / 3 / stepSeconds);
+  runTicks(state, arrivalTicks - 1);
+  expect(distance(state.enemies[0].positionTiles, { x: 6, y: 0 })).toBeGreaterThan(0.01);
+  runTicks(state, 1);
+  expect(state.enemies[0].positionTiles.x).toBeCloseTo(6, 9);
+  expect(state.enemies[0].positionTiles.y).toBeCloseTo(0, 9);
+  // Accumulated rounding leaves one more step to snap onto the point.
+  runTicks(state, 1);
+  expect(state.enemies[0].positionTiles).toEqual({ x: 6, y: 0 });
+  runTicks(state, 30);
+  expect(state.enemies[0].positionTiles).toEqual({ x: 6, y: 0 });
+});
+
+test("a move-to-point target is measured from an arena centre that is not (0, 0)", () => {
+  const config = withMovement({
+    kind: "move-to-point",
+    target: { x: 1, y: -2 },
+    speedTilesPerSecond: 12,
+  });
+  const state = createSimulation(
+    {
+      ...config,
+      arena: { ...config.arena, shape: { ...ARENA_SHAPE, centerTiles: { x: 2, y: 1 } } },
+    },
+    TEST_SEED,
+  );
+  state.enemies[0].positionTiles = { x: 2, y: 1 };
+  runTicks(state, 180);
+  expect(state.enemies[0].positionTiles.x).toBeCloseTo(3, 9);
+  expect(state.enemies[0].positionTiles.y).toBeCloseTo(-1, 9);
+});
+
+test("a move-to-point target outside the arena leaves the enemy at the wall", () => {
+  const state = freshStateWith({
+    kind: "move-to-point",
+    target: { x: 100, y: 0 },
+    speedTilesPerSecond: 20,
+  });
+  state.enemies[0].positionTiles = { x: 0, y: 0 };
+  runTicks(state, 180);
+  const stoppedAt = { ...state.enemies[0].positionTiles };
+  expect(stoppedAt.x).toBeGreaterThan(ARENA_SHAPE.radiusTiles - 6);
+  expect(stoppedAt.x).toBeLessThanOrEqual(ARENA_SHAPE.radiusTiles);
+  runTicks(state, 30);
+  expect(state.enemies[0].positionTiles).toEqual(stoppedAt);
+});
+
 test("orbit approaches the ring, then holds it and advances in the authored direction", () => {
   const radiusTiles = 10;
   const state = freshStateWith({

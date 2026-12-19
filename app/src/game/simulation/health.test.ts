@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { PALADIN_STATS } from "../config/stats";
 import type { PlayerState } from "../models";
-import { applyPlayerHit, regeneratePlayer } from "./health.ts";
+import { applyPlayerHit, healPlayer, regeneratePlayer } from "./health.ts";
 import { createConditionSeconds } from "./conditions";
 
 function player(): PlayerState {
@@ -13,6 +13,7 @@ function player(): PlayerState {
     honeyContactSeconds: 0,
     nextHoneyDamageAtSeconds: 0,
     permanentConditions: [],
+    phaseConditions: [],
     bleeding: null,
   };
 }
@@ -109,4 +110,17 @@ test("a sick player regenerates nothing while the combat timer still counts down
   regeneratePlayer(state, 1);
   expect(state.healthHp).toBe(500);
   expect(state.combatRemainingSeconds).toBe(0);
+});
+
+// Plan V61 DC-V61-9: one heal, shared by natural regeneration and the survive zone.
+test("healPlayer adds HP up to the maximum and never revives a dead player", () => {
+  const state = player();
+  state.healthHp = 500;
+  healPlayer(state, 25.5);
+  expect(state.healthHp).toBe(525.5);
+  healPlayer(state, 10_000);
+  expect(state.healthHp).toBe(PALADIN_STATS.healthHp);
+  state.healthHp = 0;
+  healPlayer(state, 10);
+  expect(state.healthHp).toBe(0);
 });

@@ -6,6 +6,7 @@ import {
 import { bulletOf, projectileOf } from "../config/encounter/lookup";
 import { type BulletSpec, type EncounterConfig } from "../config/encounter/types";
 import type { ShardState, Vector2 } from "../models";
+import { pathLifetimeSeconds, pathPoseAtAge } from "./path-motion";
 
 /** The two fields shard motion and collision need from SimulationState. */
 export type ShardCollisionContext = Readonly<{
@@ -150,6 +151,9 @@ export function resolveShardLifetime(
       lifetimeSeconds: motion.firstStageSeconds,
       reversalAgeSeconds: Infinity,
     };
+  }
+  if (motion.kind === "path") {
+    return { lifetimeSeconds: pathLifetimeSeconds(motion.legs), reversalAgeSeconds: Infinity };
   }
   return {
     lifetimeSeconds: motion.rangeTiles / speedTilesPerSecond,
@@ -411,6 +415,16 @@ function moveShard(
       shard.spawnOrientationRadians,
       shard.ageSeconds + elapsedSeconds,
     );
+  } else if (projectile.motion.kind === "path") {
+    const pose = pathPoseAtAge(
+      projectile.motion.legs,
+      projectile.speedTilesPerSecond,
+      shard.spawnPositionTiles,
+      shard.spawnOrientationRadians,
+      shard.ageSeconds + elapsedSeconds,
+    );
+    shard.positionTiles = pose.positionTiles;
+    shard.orientationRadians = pose.orientationRadians;
   } else if (projectile.motion.kind === "step") {
     shard.positionTiles = stepShardPositionAtAge(
       projectile.motion,

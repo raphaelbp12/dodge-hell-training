@@ -19,6 +19,7 @@ import {
 } from "./validate-attack";
 import type { Vector2 } from "../../models";
 import { validatePermanentConditions } from "../validate/projectile";
+import { clockMultiplier } from "../validate/primitives";
 
 function assertBodyInsideArena(
   vertices: Parameters<typeof transformBodyVertices>[0],
@@ -65,6 +66,10 @@ export function validateEncounterConfig(config: EncounterConfig): void {
     assertPositive(config.surviveSeconds, "surviveSeconds");
   if (config.surviveZone && !reachableArchetypeIds(config).has(config.surviveZone.archetype))
     throw new RangeError("surviveZone.archetype must name an archetype of the encounter");
+  if (config.surviveZone?.healHpPerSecond !== undefined)
+    assertPositive(config.surviveZone.healHpPerSecond, "surviveZone.healHpPerSecond");
+  if (config.surviveZone?.curesBleeding !== undefined && config.surviveZone.curesBleeding !== true)
+    throw new RangeError("surviveZone.curesBleeding must be true when present");
   const positiveValues = {
     fixedStepSeconds: config.simulation.fixedStepSeconds,
     maxStepsPerUpdate: config.simulation.maxStepsPerUpdate,
@@ -228,8 +233,12 @@ function validateMovementSpec(movement: MovementSpec): void {
     // slider spans down to 0 (G: F3), and only the shipped encounter's own
     // rule (validateShippedEncounter) holds a chase speed below the Paladin's.
     assertNonnegative(movement.speedTilesPerSecond, "speedTilesPerSecond");
-    if (movement.kind === "move-to-point" && movement.target !== "arena-center")
-      throw new RangeError('move-to-point target must be "arena-center"');
+    if (movement.kind === "move-to-point") {
+      if (movement.target === "arena-center") return;
+      if (typeof movement.target !== "object" || movement.target === null)
+        throw new RangeError('move-to-point target must be "arena-center" or a point');
+      validatePoint(movement.target);
+    }
   } else if (movement.kind === "orbit") {
     assertPositive(movement.radiusTiles, "orbitRadiusTiles");
     assertPositive(movement.degreesPerSecond, "orbitDegreesPerSecond");
@@ -374,6 +383,10 @@ function validatePhaseSpec(config: EncounterConfig, phase: PhaseSpec): void {
     if (phase.exitAfterSeconds !== null)
       throw new RangeError("exitAfterClockSeconds must be absent on a phase with exitAfterSeconds");
   }
+  if (phase.strikeClockMultiplier !== undefined)
+    clockMultiplier(phase.strikeClockMultiplier, "strikeClockMultiplier");
+  if (phase.playerConditions !== undefined)
+    validatePermanentConditions(phase.playerConditions, "playerConditions");
   if (!TELEGRAPH_COLOR_NAMES.includes(phase.telegraphColor))
     throw new RangeError(`Unknown telegraph colour: ${phase.telegraphColor}`);
   if (phase.subPhases !== null) {
