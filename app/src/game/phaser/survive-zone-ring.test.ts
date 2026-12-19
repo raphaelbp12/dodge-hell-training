@@ -133,6 +133,8 @@ test("an outer ring is one more thin circle, weaker than the inner edge; without
   expect(lines[1]!.args[2]).toBeGreaterThanOrEqual(0.2);
   expect(lines[1]!.args[0]).toBeGreaterThan(lines[0]!.args[0]!);
   expect(draw(ZONE, 0).calls.filter((c) => c.method === "strokeCircle")).toHaveLength(1);
+  // Without `outer` the edge is zoneLook's, as before the ring existed.
+  expect(draw(ZONE, 0).calls.filter((c) => c.method === "lineStyle")[0]!.args[2]).toBe(zoneLook(0, false).edgeAlpha);
 });
 
 test("surviveView reports the outer ring's multiplier while only it works", () => {

@@ -20,7 +20,12 @@ const MAX_FRAME_SECONDS = 0.25;
 /** The disk's and the edge's opacity: faint idle, growing with the charge, strongest lit. The lit fill stays under 0.25 so bullets read. */
 export function zoneLook(chargeFraction: number, lit: boolean): { fillAlpha: number; edgeAlpha: number } {
   if (lit) return { fillAlpha: 0.22, edgeAlpha: 0.8 };
-  return { fillAlpha: 0.04 + 0.1 * chargeFraction, edgeAlpha: 0.3 + 0.2 * chargeFraction };
+  return { fillAlpha: 0.04 + 0.1 * chargeFraction, edgeAlpha: 0.15 + 0.35 * chargeFraction };
+}
+
+/** A zone with an outer ring has its own, brighter inner edge, so the outer one reads on the dark floor and stays weaker. */
+function ringedEdgeAlpha(chargeFraction: number, lit: boolean): number {
+  return lit ? 0.8 : 0.3 + 0.2 * chargeFraction;
 }
 
 /** The player's soft glow: none unless the zone is lit; steady under reduced motion, a slow pulse otherwise. */
@@ -77,7 +82,8 @@ export function drawSurviveZone(
   const stepSeconds = config.simulation.fixedStepSeconds;
   const fraction = Math.min(1, (surviveZoneChargeSteps * stepSeconds) / zone.chargeSeconds);
   const lit = isSurviveZoneLit(zone, surviveZoneChargeSteps, stepSeconds);
-  const { fillAlpha, edgeAlpha } = zoneLook(fraction, lit);
+  const { fillAlpha, edgeAlpha: plainEdgeAlpha } = zoneLook(fraction, lit);
+  const edgeAlpha = zone.outer === undefined ? plainEdgeAlpha : ringedEdgeAlpha(fraction, lit);
   const green = decorColours.zoneGreen;
   const centres = enemies.filter((enemy) => enemy.archetypeId === zone.archetype).map((enemy) => enemy.positionTiles);
   for (const { x, y } of centres) {

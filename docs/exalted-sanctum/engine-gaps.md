@@ -51,6 +51,8 @@ The sheets' own lists of wrong rules hold the smaller ones. B corrects the porti
 
 ## Status After The First Pull Request
 
+E16 is built in part: `spinDegreesPerSecond` also on `accelerating` motion (Umi's scythe), and `tintChoices` on an appearance, one colour a shard keeps (Umi's stars); frames are a `tintCycle`. Transparency and spin on every motion are not built.
+
 Built and used: E18 and E19 by Umi and Miko; E1, E15, E17 and E21 by Miko alone. Built, used by no fight yet: E2 (Genji's Crashing Waves, second pull request) and E3, which MV-17 made unused. E4 to E14, E16 and E20 take the data-only way, as listed. Four fields came with the run that these tables do not number; each is in [mechanics.md](../mechanics.md):
 
 - `surviveZone.sickBlocksHealing`: the lantern heals nobody who is Sick, as the recreation's server does.
