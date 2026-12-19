@@ -1,6 +1,6 @@
 import type { EnemyArchetype, PhaseSpawnSpec, PhaseSpec } from "../config/encounter/types";
 import type { EnemyState, SimulationEvent } from "../models";
-import { applyOwnerDerivedInstance, createEnemy, liveMinionCount } from "./enemies";
+import { applyOwnerDerivedInstance, bodyCenterOf, createEnemy, liveMinionCount } from "./enemies";
 import { fireDueMarkedVolleys } from "./attacks";
 import { pushSimulationEvent } from "./state";
 import type { SimulationState } from "./state";
@@ -31,7 +31,7 @@ export function healthFraction(enemy: EnemyState): number {
 function setHealthToPhaseEntry(
   enemy: EnemyState,
   phase: PhaseSpec,
-  elapsedSeconds: number,
+  { config, elapsedSeconds }: SimulationState,
   events: SimulationEvent[] | undefined,
 ): void {
   if (enemy.healthHp === null || enemy.maxHealthHp === null) return;
@@ -41,7 +41,7 @@ function setHealthToPhaseEntry(
   const common = {
     enemyId: enemy.id,
     archetypeId: enemy.archetypeId,
-    positionTiles: { ...enemy.positionTiles },
+    positionTiles: { ...bodyCenterOf(config, enemy) },
     elapsedSeconds,
   };
   if (enemy.healthHp < beforeHp)
@@ -329,7 +329,7 @@ export function enterDrillPhase(
   events?: SimulationEvent[],
 ): void {
   despawnPhaseEntryMinions(state, enemy.id, archetype.phases[index]);
-  setHealthToPhaseEntry(enemy, archetype.phases[index], state.elapsedSeconds, events);
+  setHealthToPhaseEntry(enemy, archetype.phases[index], state, events);
   enterPhase(state, enemy, archetype, index);
 }
 

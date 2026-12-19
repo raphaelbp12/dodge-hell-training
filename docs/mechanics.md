@@ -997,6 +997,15 @@ An attack may set `playerWithinDegrees` (gap E2 of [the engine gaps](exalted-san
 
 The cadence does not change. The next burst starts when it would have started, random waits included, and the random numbers drawn are the same. The attack needs a `cadence` with bursts (not `marks`, not `probabilistic`), a pattern of one shot and no `volleyOrigins`; a ring of four shooters is four attacks, so that each one decides for itself.
 
+### A Hit Area Above The Enemy's Position (`body.offsetYTiles`)
+
+An enemy's `body` may set `offsetYTiles` (gap E3 of [the engine gaps](exalted-sanctum/engine-gaps.md), ruling MV-11): the middle of the hit area lies that many tiles south of the enemy's position, so a negative value moves it up over a sprite that stands on the position. It is for a boss whose shots leave from her feet and who must be struck on her sprite. Absent or 0 is the position itself.
+
+- **Moved:** where the sword strikes, contact damage, the drawn body, sprite, ground circle and health bar, the damage numbers, and what the practice bot aims at and avoids.
+- **Not moved:** the places shots leave from and aim from, movement and chasing, the arena walls and spawn checks, owner distances and the survive zone. These use the position, so a moved hit area can reach past a wall.
+
+The offset always points along the arena's north-south axis; it does not turn with a rotated camera. The sprite of such a boss keeps `positionShare` 0.5 in `looks.ts`, because the middle of the hit area, and not the position, is placed there: to keep her feet on the position, use minus the distance from the middle of the sprite to her feet.
+
 ## The Orrery Encounter (Plan V59)
 
 Plan V59 (phases 163-167) added Orrery; its rules version is `orrery-paladin-v5` since the Transit phase (DC-V59-30), which breaks comparison with v4 results. Every value below is trainer-authored (the plan's Value Sheet) and a first build awaiting its play test; nothing is a ROTMG fidelity claim.

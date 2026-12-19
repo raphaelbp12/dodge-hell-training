@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import pixelArt from "../../../../ui/art/pixel-art.json";
 import { FALLBACK_LOOK, LOOKS, lookOf } from "./looks";
 
-const enemyFiles = import.meta.glob<{ drawAs?: string; health?: object; body: { widthTiles: number; heightTiles: number } }>("../../../data/enemies/*.json", {
+const enemyFiles = import.meta.glob<{ drawAs?: string; health?: object; phases: { strikeClockMultiplier?: number }[]; body: { widthTiles: number; heightTiles: number } }>("../../../data/enemies/*.json", {
   eager: true,
   import: "default",
 });
@@ -65,6 +65,14 @@ it.each(sprites.filter((sprite) => sprite.positionShare === 0.5))("the sprite of
   for (const [cells, tiles] of [[rows[0]!.length, body.widthTiles], [rows.length, body.heightTiles]]) {
     expect(cells / cellsPerTile).toBeGreaterThan(tiles - 0.001);
     expect(cells / cellsPerTile).toBeLessThanOrEqual(tiles * 1.35);
+  }
+});
+
+it("centres the sprite of every boss that can be struck on its hit area, so the size check above covers it", () => {
+  for (const { id, positionShare } of sprites) {
+    const { health, phases } = enemyFiles[`../../../data/enemies/${id}.json`]!;
+    const struck = health !== undefined || phases.some((phase) => phase.strikeClockMultiplier !== undefined);
+    if (struck) expect(positionShare, `${id}: move the hit area with body.offsetYTiles, not the sprite with positionShare`).toBe(0.5);
   }
 });
 

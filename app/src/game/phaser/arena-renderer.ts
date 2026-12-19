@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { uprightOrientation } from "./camera-upright";
 import { archetypeOf, bombOf, projectileOf, type EncounterConfig, type ProjectileAppearanceSpec } from "../config/encounter";
+import { bodyCenterOf } from "../simulation/enemies";
 import { transformBodyVertices } from "../simulation/geometry";
 import type { DetonationEvent, SimulationState } from "../simulation/simulation";
 import type { ShardState, Vector2 } from "../models";
@@ -411,7 +412,7 @@ export class ArenaRenderer {
       draw(
         this.bodies,
         archetype.verticesTiles,
-        enemy.positionTiles,
+        bodyCenterOf(state.config, enemy),
         telegraph ? presentation.telegraphColors[telegraph] : presentation.enemy,
       );
     }

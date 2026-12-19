@@ -518,6 +518,8 @@ function validateArchetype(
   if (archetype.blocksPlayer !== false)
     throw new RangeError("Enemy body blocking is not approved");
 
+  if (archetype.bodyOffsetYTiles !== undefined && !Number.isFinite(archetype.bodyOffsetYTiles))
+    throw new RangeError("bodyOffsetYTiles must be finite");
   validatePoint(archetype.spawnTiles);
   assertBodyInsideArena(
     archetype.verticesTiles,

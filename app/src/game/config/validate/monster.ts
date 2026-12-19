@@ -1,7 +1,7 @@
 import { rejectDrawGroupProblems, validateAttack } from "./attack";
 import type { AuthoredAttack } from "./attack";
-import { validateBody } from "./body";
-import type { AuthoredBody } from "./body";
+import { validateEnemyBody } from "./body";
+import type { AuthoredEnemyBody } from "./body";
 import { validateMovement } from "./movement";
 import type { AuthoredMovement } from "./movement";
 import type { ConditionApplication, ConditionKey } from "../../simulation/conditions";
@@ -455,7 +455,7 @@ function validatePhases(
 export type AuthoredArchetype = Readonly<{
   id: string;
   spawnTiles: Vector2;
-  body: AuthoredBody;
+  body: AuthoredEnemyBody;
   /** Omitted entirely by an archetype with no sourced hit-point total, e.g. the Crystal Worm. */
   health?: AuthoredHealth;
   contactDamageHp: number;
@@ -492,7 +492,7 @@ function validateArchetype(
   return Object.freeze({
     id,
     spawnTiles: readPoint(archetype.spawnTiles, `${path}.spawnTiles`),
-    body: validateBody(archetype.body, `${path}.body`),
+    body: validateEnemyBody(archetype.body, `${path}.body`),
     ...optionalField(archetype, "health", path, validateHealth),
     contactDamageHp: nonnegativeNumber(
       archetype.contactDamageHp,

@@ -15,6 +15,7 @@ import { advanceBomb } from "./bombs";
 import { advanceShard } from "./projectiles";
 import { applyPlayerHit } from "./health";
 import { archetypeOf, bombOf, projectileOf } from "../config/encounter/lookup";
+import { bodyCenterOf } from "./enemies";
 import { spawnEnemy } from "./spawning";
 import { currentPhaseOf } from "./phase-queries";
 import type { EnemyArchetype } from "../config/encounter/types";
@@ -176,7 +177,7 @@ export function weaponTouchesEnemy(
   );
   return weaponHitZoneOverlapsBody(
     zone,
-    transformBodyVertices(archetypeOf(state.config, enemy.archetypeId).verticesTiles, enemy.positionTiles),
+    transformBodyVertices(archetypeOf(state.config, enemy.archetypeId).verticesTiles, bodyCenterOf(state.config, enemy)),
   );
 }
 
@@ -208,7 +209,7 @@ export function applyWeaponDamage(
       archetypeId: enemy.archetypeId,
       amountHp: healthBeforeHp - enemy.healthHp,
       source: "weapon",
-      positionTiles: { ...enemy.positionTiles },
+      positionTiles: { ...bodyCenterOf(state.config, enemy) },
       killed: enemy.healthHp === 0,
       elapsedSeconds: state.elapsedSeconds,
     });
@@ -269,7 +270,7 @@ export function resolveEnemyContact(
     const enemyStart = enemyStarts.get(enemy.id) ?? enemy.positionTiles;
     const enemyEnd = enemy.positionTiles;
     const overlaps = sweptConvexOverlap(
-      transformBodyVertices(archetype.verticesTiles, enemyStart),
+      transformBodyVertices(archetype.verticesTiles, bodyCenterOf(state.config, enemy, enemyStart)),
       offsetBetween(enemyStart, enemyEnd),
       transformBodyVertices(state.config.player.verticesTiles, playerStart),
       offsetBetween(playerStart, playerEnd),

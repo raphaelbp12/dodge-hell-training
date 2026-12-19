@@ -1,5 +1,6 @@
 import { archetypeOf, bombOf } from "../config/encounter/lookup";
 import type { Arena, SimulationInput, Vector2 } from "../models";
+import { bodyCenterOf } from "../simulation/enemies";
 import { advanceSimulation, type AdvanceResult, type SimulationState } from "../simulation/simulation";
 import { boundingRadius, findPaths, type Frame, type Move, type Plan, type Segment } from "./path";
 import { fieldStrategy, targetOf, type Strategy } from "./strategy";
@@ -164,10 +165,11 @@ function hitsFrom(frames: ReadonlyMap<number, Frame>, fromTick: number): number 
 function inputFor(state: SimulationState, move: Move): SimulationInput {
   const target = targetOf(state);
   const { x, y } = state.player.positionTiles;
+  const body = target && bodyCenterOf(state.config, target);
   return {
     ...NO_KEYS,
     ...(move && { moveVector: move }),
-    aimRadians: target ? Math.atan2(target.positionTiles.y - y, target.positionTiles.x - x) : null,
+    aimRadians: body ? Math.atan2(body.y - y, body.x - x) : null,
   };
 }
 
@@ -296,8 +298,7 @@ export class Bot {
         const damage = phase?.contactDamageHp ?? archetype.contactDamageHp;
         if (damage === 0 && archetype.contactConditions.length === 0) continue;
         contacts.push({
-          x: enemy.positionTiles.x,
-          y: enemy.positionTiles.y,
+          ...bodyCenterOf(state.config, enemy),
           radius: boundingRadius(archetype.verticesTiles),
         });
       }
