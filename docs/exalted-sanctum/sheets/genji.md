@@ -147,4 +147,61 @@ A new encounter `sage-genji`.
 - The boss is up to 0.35 tiles off his curve, and up to 1 s late at the start if the phase before ended far away. Row 6 does not follow him then: its points stay the script's.
 - A new twirl flashes blue for 0.6 s in the script. Ours appears with its first shots. A harmless marker shot at the same points would show it; the six spots of row 6 need it most.
 
+## Phase 3: Torrent Of Memories (lantern, 60 s)
+
+**MV-5 variant: "turning fan".** Genji's own fan has a random angle per volley in the script; here it advances by 45.8 degrees (rows 7 to 9). The star sets alternate in the script too.
+
+**Boss**: at the centre. Engine: `move-to-point {target: "arena-center", speedTilesPerSecond: 8}`.
+
+**Lantern**: the loop (4, 7), (-4, 7), (-4, -7), (4, -7) at 2.6 tiles/s (a lap is 16.923 s), chased at 3 tiles/s from the centre and caught at 4.51 s. Engine: a chain of 20 `move-to-point` sub-phases, first through the chase, at 1, 2, 3, 3.5, 4 and 4.6 s: (0.976, 2.814), (0.121, 5.591), (-2.564, 6.802), (-3.826, 6.275), (-3.999, 4.795), (-4, 3.04); then corner to corner at 2.6 tiles/s. A `waypoint-loop` cannot do it: its path must pass through the place where it spawns.
+
+| # | Shooter | Shot | Count x gap | Period | First | Angle | Place | Stops | Engine (on the rig, rows 7 to 9 on the boss) |
+| - | ------- | ---- | ----------- | -----: | ----: | ----- | ----- | ----- | ------ |
+| 1 | H1 | H1:47, warning | 1 | once | 0 | 270 | (0, 0) | - | `ONE(270)`, `AT((0, 0))`, `MARKS([0], 120)` |
+| 2 | H4 x 8 | H4:9, warning | 4 x 90 | 1.2 | 6.1 | 180 | (±7, ±7.8), (±7, ±9) | 7.4: two volleys | `RING(4, 0, 180, 0, 0)`, `ALL(8 points)`, `MARKS([6.1], 1.2, 7.4)` |
+| 3 | same | H4:2 | 4 x 90 | 0.8 | 8.1 | 180 | same | end | same with `MARKS([8.1], 0.8)` |
+| 4 | H3 x 4 | H3:6 | 1 | 3.2 | 8.1 | outward - 167 | radius 12 at 90 i + 19.1 T | end | `RING(4, 12, 0, 19.1, -167)`, `MARKS([8.1], 3.2)` |
+| 5 | same | H3:7 | 1 | 3.2 | 9.3 | outward - 154 | same | end | same with -154, `MARKS([9.3], 3.2)` |
+| 6 | same | H3:8 | 1 | 3.2 | 9.3 | outward + 144 | same | end | same with 144, `MARKS([9.3], 3.2)` |
+| 7 | G | G:3 | 2 x 30 in each of 3 arms 120 apart | 1.8 | 1.2 | random a | the boss | end | `RING(3, 0, 15, 0, 0)` with `FAN(2, 30)`, `perVolleyAdvanceDegrees: 45.8`, `MARKS([1.2], 1.8)` |
+| 8 | G | G:5 | as row 7 | 1.8 | 1.2 | the same a | the boss | end | as row 7 |
+| 9 | G | G:4 | 1 in each of 3 arms | 1.8 | 1.2 | a + 15 | the boss | end | as row 7 without the fan |
+| 10 | H1 | H1:19 | 2 x 180 | 2.6 | 1.0 | random | (0, 0) | end | `RANDOM(2, 0, 180, 12)`, `AT((0, 0))`, `MARKS([1.0], 2.6)` |
+| 11 | H1 | H1:20 | 2 x 180 | 2.6 | 1.0, 1.4 | random each | (0, 0) | end | same, `marks.bursts: [[1.0], [1.4]]` |
+| 12 | H1 | H1:21 | 2 x 180 | 2.6 | 1.0, 1.2, 1.4 | random each | (0, 0) | end | same, `marks.bursts: [[1.0], [1.2], [1.4]]` |
+| 13 | stars | H1:47 or H2:35, warning | 1 | 16.18 per spot | below | 270 | below | - | one attack per spot: `ONE(270)`, `AT(spot)`, `MARKS([t], 16.18)` |
+| 14 | stars | H1:21 or H2:20 | 2 x 180 at each of a - 35, a, a + 35 | 16.18 | t + 1.0 | a, the bearing to the centre | below | - | one attack per spot: `RING(2, 0, a, 0, 0)` with `FAN(3, 70)`, `AT(spot)`, `MARKS([t + 1], 16.18)` |
+
+**Star spots.** The script starts a set every 8.09 s, set 0 first.
+
+| Set 0: place | Shot | t | a | Set 1: place | Shot | t | a |
+| ------------ | ---- | -: | -: | ------------ | ---- | -: | -: |
+| (0, -6.8) | H2:20 | 0 | 90 | (-3.5, 6.2) | H1:21 | 8.09 | -60.55 |
+| (4.5, 3.2) | H1:21 | 0 | -144.58 | (-3.5, -6.2) | H1:21 | 8.09 | 60.55 |
+| (-4.5, 3.2) | H1:21 | 0 | -35.42 | (4.5, 0) | H2:20 | 8.09 | 180 |
+| (-4.5, -3.2) | H1:21 | 1 | 35.42 | (-4.5, 0) | H1:21 | 9.09 | 0 |
+| (4.5, -3.2) | H2:20 | 1 | 144.58 | (3.5, -6.2) | H2:20 | 9.09 | 119.45 |
+| (0, 6.8) | H1:21 | 1 | -90 | (3.5, 6.2) | H2:20 | 9.09 | -119.45 |
+
+A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
+
+**Check values**
+
+| Row | First three volleys |
+| --- | ------------------- |
+| 2, 3 | row 2 at 6.1 and 7.3 only; row 3 at 8.1, 8.9, 9.7; 32 shots each, headings 0, 90, 180, 270 |
+| 4 | helper 0: 8.1 (-10.850, 5.126) 347.71; 11.3 (-9.729, -7.025) 48.83; 14.5 (1.452, -11.912) 109.95 |
+| 5 | helper 0: 9.3 (-11.990, 0.496) 23.63; 12.5 (-6.225, -10.259) 84.75; 15.7 (5.976, -10.406) 145.87 |
+| 6 | the same places as row 5: 321.63; 22.75; 83.87 |
+| 7 to 9 | 1.2, 3.0, 4.8 from (0, 0). Row 9 is always in the middle of the 30 degrees of rows 7 and 8 |
+| 10 to 12 | 1.0, 3.6, 6.2; 1.0, 1.4, 3.6; 1.0, 1.2, 1.4: two opposite shots from (0, 0) |
+| 14 | 1.0 from the first three spots of set 0, 2.0 from the other three, 9.09 from set 1: six shots each |
+
+**Remaining differences**
+
+- Genji's fan turns by a fixed 45.8 degrees per volley, so its first angle is always 0 and a player can learn it. Three separate random draws would break the fan apart: **G3**.
+- Random pairs step by 15 degrees (up to 7.5 off); 24 entries halve that.
+- The lantern is up to 0.32 tiles off until 3.4 s, then exact.
+- Rows 2 to 6 wait one more tick in the script: a helper does not fire in the tick it arrives. The sheet keeps the ideal time.
+
 <!-- NEXT -->
