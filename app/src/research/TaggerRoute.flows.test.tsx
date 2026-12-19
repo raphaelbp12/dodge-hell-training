@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import { AUTHORED_MONSTER_FILES } from "../game/config/data";
-import { encounterConfigOf } from "../game/config/encounter";
+import { ENCOUNTER_LIST, encounterConfigOf } from "../game/config/encounter";
 import { STEP_GUIDES } from "./stepGuide";
 import { archetypeOf } from "../game/config/encounter";
 import { segmentsOfMonster, type StudyV6 } from "./study";
@@ -63,17 +63,24 @@ async function goToStep(user: ReturnType<typeof userEvent.setup>, step: keyof ty
   await user.click(within(nav).getByRole("button", { name: new RegExp(STEP_GUIDES[step].name) }));
 }
 
-test("every monster can be chosen under every encounter", async () => {
+const ENCOUNTER_IDS = ENCOUNTER_LIST.map((entry) => entry.id);
+const valuesOf = (select: HTMLElement) => Array.from((select as HTMLSelectElement).options, (option) => option.value);
+
+test("the Encounter select offers exactly the authored encounters", () => {
+  render(<TaggerRoute />);
+  expect(valuesOf(screen.getByRole("combobox", { name: "Encounter" }))).toEqual(ENCOUNTER_IDS);
+});
+
+test.each(ENCOUNTER_IDS)("every monster can be chosen under the encounter %s", async (id) => {
   const user = userEvent.setup();
   render(<TaggerRoute />);
-  const all = Object.keys(AUTHORED_MONSTER_FILES).toSorted();
-  const encounterSelect = screen.getByRole("combobox", { name: "Encounter" });
-  const valuesOf = (select: HTMLElement) => Array.from((select as HTMLSelectElement).options, (option) => option.value);
-  for (const option of valuesOf(encounterSelect)) {
-    await user.selectOptions(encounterSelect, option);
-    const monsters = valuesOf(screen.getByRole("combobox", { name: "Monster" }));
-    expect(monsters.toSorted()).toEqual(all);
-  }
+  await user.selectOptions(screen.getByRole("combobox", { name: "Encounter" }), id);
+  expect(valuesOf(screen.getByRole("combobox", { name: "Monster" })).toSorted()).toEqual(Object.keys(AUTHORED_MONSTER_FILES).toSorted());
+});
+
+test("a monster can be chosen", async () => {
+  const user = userEvent.setup();
+  render(<TaggerRoute />);
   await user.selectOptions(screen.getByRole("combobox", { name: "Monster" }), "crystal-worm-child-head");
   expect(screen.getByRole("combobox", { name: "Monster" })).toHaveValue("crystal-worm-child-head");
 });
