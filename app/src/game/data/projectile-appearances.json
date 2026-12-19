@@ -421,7 +421,7 @@
     "kaguya-long-lightning": {
       "widthPixels": 8,
       "heightPixels": 8,
-      "rows": [".......A", "......B.", "......B.", "....CBB.", ".BBC....", ".B......", ".B......", "A......."]
+      "rows": [".......A", "....BBB.", "....B...", "....C...", "...C....", "...B....", ".BBB....", "A......."]
     },
     "kaguya-warning-variant": {
       "widthPixels": 16,
@@ -1329,21 +1329,21 @@
       "pixelsPerTile": 11.74,
       "rotationOffsetDegrees": 45,
       "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFFFFF" },
-      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xEB (Long Lightning), Size 90, pixelsPerTile 1057 / 90; RealmEye drummer-kaguya page, Long Lightning (image NvcmIdK.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE5 (Long Lightning: a RandomTexture of 0xE5 and 0xEB, the first entry is drawn), Size 90, pixelsPerTile 1057 / 90; the RealmEye drummer-kaguya image NvcmIdK.png shows 0xEB, the other entry, and the extract wins; grid and colours equal the sheet cell for cell"
     },
     "kaguya-long-lightning-100": {
       "template": "kaguya-long-lightning",
       "pixelsPerTile": 10.57,
       "rotationOffsetDegrees": 45,
       "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFFFFF" },
-      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xEB (Long Lightning), Size 100, pixelsPerTile 1057 / 100; RealmEye drummer-kaguya page, Long Lightning (image NvcmIdK.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE5 (Long Lightning: a RandomTexture of 0xE5 and 0xEB, the first entry is drawn), Size 100, pixelsPerTile 1057 / 100; the RealmEye drummer-kaguya image NvcmIdK.png shows 0xEB, the other entry, and the extract wins; grid and colours equal the sheet cell for cell"
     },
     "kaguya-long-lightning-110": {
       "template": "kaguya-long-lightning",
       "pixelsPerTile": 9.61,
       "rotationOffsetDegrees": 45,
       "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFFFFF" },
-      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xEB (Long Lightning), Size 110, pixelsPerTile 1057 / 110; RealmEye drummer-kaguya page, Long Lightning (image NvcmIdK.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE5 (Long Lightning: a RandomTexture of 0xE5 and 0xEB, the first entry is drawn), Size 110, pixelsPerTile 1057 / 110; the RealmEye drummer-kaguya image NvcmIdK.png shows 0xEB, the other entry, and the extract wins; grid and colours equal the sheet cell for cell"
     },
     "kaguya-warning-variant-120": {
       "template": "kaguya-warning-variant",
