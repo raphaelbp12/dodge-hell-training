@@ -840,7 +840,6 @@
       "template": "umi-wall",
       "spinDegreesPerSecond": 239,
       "pixelsPerTile": 10,
-      "rotationOffsetDegrees": 45,
       "palette": { "A": "#FF7426", "B": "#FFBC38", "C": "#FFFF5E", "D": "#FFFFFF", "E": "#FF0000" },
       "source": "RealmEye Kitsune Umi page, MV Flame Twirl, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly, after undoing the page's 45 degree turn"
     },
@@ -879,7 +878,6 @@
       "template": "umi-scythe",
       "spinDegreesPerSecond": 239,
       "pixelsPerTile": 9.0909,
-      "rotationOffsetDegrees": 45,
       "palette": { "A": "#FF0000", "B": "#FF7426", "C": "#FFBC38", "D": "#FFFF5E", "E": "#FFFFFF" },
       "source": "RealmEye Kitsune Umi page, MV Flame Scythe, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly, after undoing the page's 45 degree turn"
     },
@@ -1608,7 +1606,7 @@
     },
     "umi-foxfire-90": {"template": "umi-foxfire", "pixelsPerTile": 11.1111, "rotationOffsetDegrees": 45, "palette": {"A": "#F7FF71", "B": "#FF0000", "C": "#FF7426", "D": "#FFBC38", "E": "#FFFFFF"}, "source": "umi-foxfire at Size 90"},
     "umi-foxfire-80": {"template": "umi-foxfire", "pixelsPerTile": 12.5, "rotationOffsetDegrees": 45, "palette": {"A": "#F7FF71", "B": "#FF0000", "C": "#FF7426", "D": "#FFBC38", "E": "#FFFFFF"}, "source": "umi-foxfire at Size 80"},
-    "umi-wall-110": {"template": "umi-wall", "spinDegreesPerSecond": 239, "pixelsPerTile": 9.0909, "rotationOffsetDegrees": 45, "palette": {"A": "#FF7426", "B": "#FFBC38", "C": "#FFFF5E", "D": "#FFFFFF", "E": "#FF0000"}, "source": "umi-wall at Size 110"},
+    "umi-wall-110": {"template": "umi-wall", "spinDegreesPerSecond": 239, "pixelsPerTile": 9.0909, "palette": {"A": "#FF7426", "B": "#FFBC38", "C": "#FFFF5E", "D": "#FFFFFF", "E": "#FF0000"}, "source": "umi-wall at Size 110"},
     "umi-cage-90": {"template": "umi-cage", "pixelsPerTile": 11.1111, "rotationOffsetDegrees": 45, "palette": {"A": "#F7FF71", "B": "#FF7426", "C": "#FFBC38"}, "source": "umi-cage at Size 90"},
     "umi-star-125": {"template": "umi-star", "spinDegreesPerSecond": 159, "pixelsPerTile": 8, "tintChoices": ["#5EC3FF", "#FFFF87", "#66FF69", "#FF7513"], "palette": {"A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF"}, "source": "umi-star at Size 125"},
     "umi-curse-180": {"template": "umi-curse", "pixelsPerTile": 11.1111, "rotationOffsetDegrees": 45, "tintCycle": {"secondsPerColor": 0.2, "colors": ["#FF7837", "#FFB923", "#FFE018", "#B5E446", "#6EE663", "#63CFDC", "#5EC3FF", "#B6BFE8", "#ECBDC5", "#FF916B"]}, "palette": {"A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF"}, "source": "umi-curse at Size 180"}

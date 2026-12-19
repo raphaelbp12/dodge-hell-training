@@ -45,7 +45,7 @@ The size of the drawing is not the hitbox. Keep the projectile's `body` as it is
 ## Direction And Edges
 
 - **Turned 45 degrees on the wiki:** the sprite is stored pointing north-east, and the page turns it to fly right. Set `rotationOffsetDegrees: 45`.
-- **It spins** (`Rotation` in the object XML): leave the offset out and set `spinDegreesPerSecond` on the shot's `linear` motion.
+- **It spins** (`Rotation` in the object XML): leave the offset out and set `spinDegreesPerSecond` on the appearance (57295.78 / `Rotation`, whatever the shot's motion).
 - **Thin ghost lines beside the sprite:** a texture whose sides are both powers of two (8x8, 4x4) repeats at its edges. `createTexture` in `app/src/game/phaser/projectile-textures.ts` stops that for the id prefixes it lists: add the new fight's prefix.
 
 ## Permission

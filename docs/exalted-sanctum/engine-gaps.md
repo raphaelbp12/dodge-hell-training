@@ -32,7 +32,7 @@ MV-10 of [the plan](moonlight-village-plan.md#decisions) decides: an engine chan
 | E12 | A harmless moving shot counts as a hit of 0 | Miko G6, Kaguya G2, Genji's rules | every moving warning | `staged`, whose last stage has an outline that touches nobody | the corner warning flies at an even speed | `harmless` on a bullet | no |
 | E13 | A fan from a helper away from the centre | Kaguya G6 | Lightning Rod, Unfaltering Drums, Light within the Storm | one attack for each heading | nothing | `armPattern` that starts at the arm's point | no |
 | E14 | Boss paths that are not a plain circle, a wander with an inner radius, an orbit that stops at a wall | Genji G6, Miko G4, Kaguya G15 | Bursting Fountain, Crashing Waves, Downpour on the Barren Fields, Converging Tides, Surging Rapids, Tears in the Rain, Falling Petals, Rhythm of an Empty Heart | chains of `move-to-point`; `wander` with radius 3.6; a body of at most 1.0 | at most 0.35 tiles; some short legs near the centre | `waypoint-loop` with arena places, `minimumRadiusTiles` | no |
-| E16 | Spin on shots that curve or change speed, frames, transparency, a random picture | Miko G7, Genji G8, Kaguya G11, G14 | most phases | no spin there, one still frame, one picture | looks only | spin on every motion; frames in an appearance | no |
+| E16 | Frames, transparency, a random picture (spin is built: it belongs to the drawing) | Miko G7, Genji G8, Kaguya G11 | most phases | one still frame, one picture | looks only | frames in an appearance | no |
 | E20 | In Combat | Genji G10 | lantern phases | left out | an icon | none | no |
 
 ## Facts The Sheets Corrected

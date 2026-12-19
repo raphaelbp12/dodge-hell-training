@@ -77,7 +77,6 @@ const SHEET = {
     conditions: [],
     motion: { kind: "linear", rangeTiles: 21 },
     appearance: "umi-wall-110",
-    rotationOffset: 45,
   },
   "umi-wall": {
     from: "Exalted Sanctum snapshot 2026-12-18, MV Pattern Helper 3 projectile 28",
@@ -86,7 +85,6 @@ const SHEET = {
     conditions: [],
     motion: { kind: "linear", rangeTiles: 20 },
     appearance: "umi-wall",
-    rotationOffset: 45,
   },
   "umi-rain-slow": {
     from: "RealmEye wiki, Kitsune Umi, Procession",
@@ -224,7 +222,6 @@ const SHEET = {
     conditions: [],
     motion: { kind: "accelerating", rangeTiles: 3.6, delaySeconds: 0, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 0.05 },
     appearance: "umi-scythe",
-    rotationOffset: 45,
   },
   "umi-spirit-13": {
     from: "RealmEye wiki, Kitsune Umi, Remembrance",

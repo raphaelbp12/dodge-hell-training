@@ -1,6 +1,6 @@
 # Kitsune Umi: The Corrections, Step By Step (C4)
 
-> **Note:** this spec's pixel scales 1057 (8x8 sheets) and 2079 (16x16 sheets) were replaced by 1000 and 2000 after the recreation's client settled the scale (MV-19, [the plan](moonlight-village-plan.md#decisions)). The built data uses `pixelsPerTile` 1000 / Size and 2000 / Size; read every 1057 and 2079 below as those.
+> **Note:** this spec's pixel scales 1057 (8x8 sheets) and 2079 (16x16 sheets) were replaced by 1000 and 2000 after the recreation's client settled the scale (MV-19, [the plan](moonlight-village-plan.md#decisions)). The built data uses `pixelsPerTile` 1000 / Size and 2000 / Size; read every 1057 and 2079 below as those. The spin has also moved: `spinDegreesPerSecond` is now on the appearance, not on the motion, so read each `motion: { ... spinDegreesPerSecond ...}` below as the appearance's.
 
 Written 2026-12-19 for unit C4 of [the Moonlight Village plan](moonlight-village-plan.md). It turns [the review](umi-review.md) into eleven steps. Every value is decided here; if a step leaves a choice open, stop and report it instead of choosing. The reasons are in the review rows that each step names.
 
