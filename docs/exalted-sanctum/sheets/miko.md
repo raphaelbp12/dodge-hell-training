@@ -210,3 +210,33 @@ All run to the end of the phase. Fourteen fires, 64 attacks. A column is a helpe
 - F14: 7.0: (0.544, 11.988) -> 267.4, (-0.544, -11.988) -> 87.4. 7.6: (-4.167, 11.253) -> 290.32, and the opposite. 8.2: (-8.221, 8.742) -> 313.24, and the opposite.
 
 **Still different:** she sometimes walks closer to the centre; the warning's triangle must be turned by 180 degrees in its appearance (`rotationOffsetDegrees: 270`), because the engine keeps one heading for both stages.
+
+## 5. Life's Everlasting Bloom (lantern, 60 s)
+
+**Boss.** She follows, at 8 tiles/s, a circle of 0.78 tiles from bearing 0 at 53.8 degrees/s **counter-clockwise**. Two sub-phases:
+
+1. 0.6 s, no cadenced attacks: `move-to-point {target: {x: 0.659, y: -0.417}, speedTilesPerSecond: 8}`, the source's point at 0.6 s (bearing -32.28). She arrives from anywhere in Falling Petals.
+2. 600 s: `orbit {radiusTiles: 0.78, degreesPerSecond: 53.8, direction: "ccw", approachSpeedTilesPerSecond: 8}`.
+
+**Lantern.** It starts at the centre and chases, at 3 tiles/s, a point on a circle of 5.1 tiles that starts at 80 degrees and turns 13 degrees/s clockwise; it catches it at 1.85 s. Sub-phases of its own archetype phase: `move-to-point` at 3 tiles/s to (0.166, 1.490) for 0.5 s, (0.085, 2.985) for 0.5 s, (-0.416, 4.387) for 0.5 s, (-1.238, 4.947) for 0.35 s, then 600 s of `orbit {radiusTiles: 5.1, degreesPerSecond: 13, direction: "cw", approachSpeedTilesPerSecond: 3}`. Calculated: never more than 0.13 tiles from the source, and equal from 1.85 s on. The simple form, one `orbit` with `initialPhaseDegrees: 102.1`, is up to 0.72 tiles off. Born with `arena-ring` 0.001 (the boss is not at the centre). **Helpers:** none. Conditions: Sick, Drought.
+
+| # | Shooter, shot | Count x gap | Every | First | Angle | Place | Engine |
+| - | ------------- | ----------- | ----: | ----: | ----- | ----- | ------ |
+| B1 | Helper 1:18 | 10 x 36 | 1.0 | 1.6 | random start for each helper | 3 helpers at radius 2.75, 120 i + 36.6 t | **three** attacks, one for each i: `RANDOM-RING(10)`, `FROM-LIST` of 59 places, `CAD(1.0, 1.0)`, `miko-burst-petal` |
+| B2 | Helper 2:17 | 10 x 36 | 1.0 | 1.6 | random start for each helper | 5 helpers at radius 9, 25.4 + 72 i - 18.2 t | **five** attacks, the same way, `miko-burst-petal` |
+| B3 | Miko:25 | 8 x 45 | 0.6 | 8.1 | first 180, 198, 180 ... | Miko | **two** attacks: `RING(8, 0, 180, 0)`, `CAD(1.2, 7.5)` and `RING(8, 0, 198, 0)`, `CAD(1.2, 8.1)`, `miko-scythe-3` |
+| B4 | the drawn corner's warning | 1 | 2.4 | 0 | toward the centre | the corner | [the corner attack](#the-corner-attack), f = 0: four attacks, `miko-corner-warning` |
+| B5 | the drawn corner's triple | 3 x 30 | 2 triples 0.4 apart, every 2.4 | 1.2 | middle toward the centre +-45 | the corner | four attacks, each warning's time + 1.2 and + 1.6, `miko-corner-leaf-3` from A, `miko-corner-leaf-1` from B, C and D |
+
+B1 to B3 belong to the second sub-phase, so their delay is `first - 0.6`. B4 and B5 are marks on the phase itself. The place of volley `v` of B1 is `2.75 (cos a, sin a)` with `a = 120 i + 36.6 (1.6 + v)`; of B2 `9 (cos a, sin a)` with `a = 25.4 + 72 i - 18.2 (1.6 + v)`; `v` = 0..58. Generate the lists with a script and paste them. Five fires, 18 attacks. The petals of B1 and B2 live 1 s and fly 2.5 tiles: each helper blooms once a second.
+
+**Check values**
+
+- B1: 1.6: (1.434, 2.346), (-2.749, 0.069), (1.315, -2.415). 2.6: (-0.247, 2.739), (-2.248, -1.584), (2.496, -1.155). 3.6: (-1.832, 2.051), (-0.861, -2.612), (2.692, 0.560). At each, ten headings exactly 36 apart.
+- B2: 1.6: (8.981, -0.584), (3.331, 8.361), (-6.923, 5.751), (-7.609, -4.807), (2.220, -8.722). 2.6: (8.349, -3.360), (5.775, 6.902), (-4.780, 7.626), (-8.730, -2.189), (-0.615, -8.979). 3.6: (6.882, -5.800), (7.642, 4.753), (-2.159, 8.737), (-8.977, 0.647), (-3.389, -8.338).
+- B3: 8.1 at (0.192, -0.756) -> 0, 45 ... 315. 8.7 at (-0.242, -0.742) -> 18, 63 ... 333. 9.3 at (-0.600, -0.498) -> 0, 45 ...
+- B4 with our order: 0 from (-8, 10) -> 308.66; 2.4 from (8, -10) -> 128.66; 4.8 from (8, 10) -> 231.34.
+- B5: 1.2 and 1.6 from (-8, 10), 3.6 from (8, -10): the middle within 45 of the warning's angle, the others exactly 30 from it.
+- Lantern: 5 s (-4.178, 2.925); 10 s (-4.417, -2.550).
+
+**Still different:** the order of the corners is the same in every attempt (gap G1); the corner warning flies at an even speed (gap G6); random circles take one of 12 starts, and the triple one of 19 angles; she walks to the circle's point instead of chasing it for 0.6 s, when she does not shoot; every corner leaf has one drawing where the source picks one of six.
