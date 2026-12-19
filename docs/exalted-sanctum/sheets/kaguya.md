@@ -178,6 +178,8 @@ Data-only way *: a hidden dome helper is spawned at her place one step before ea
 
 **Marks.** A helper is shown at `8.45 + 2.81 j` for 1.8 s with the picture "KaguyaHelper" (four 16x16 cells). It fires 1.38 and 1.58 s later. The mark stands on the circle of radius 6, **not where the boss is**, as the plan's table of suspected gaps says.
 
+The picture is a warning the player needs, and it can be kept in data: fire 2.4 at 8.45 instead of 9.83 with the shot `kaguya-mark`, a `LEAD(1.3833, "kaguya-ha-12")` at speed 0 drawn as the helper's picture with `rotatesWithHeading false`. Ten copies lie on one another and turn into the ten shots.
+
 ### Check Values
 
 | # | First three volleys |
@@ -195,7 +197,65 @@ Data-only way *: a hidden dome helper is spawned at her place one step before ea
 | The opening of a dome | any angle instead of one of 6 (30 degrees apart); the slots turn with it. The width is exact |
 | K-2 or K-3 | a fixed order instead of a draw |
 | Her first 1.1 s | she walks straight to her place at 1.1 s instead of chasing: at most about 1 tile |
-| The picture of a mark, 1.38 s of warning before 2.4 | missing unless it is drawn: a `LEAD(1.38, ...)` cannot end without a hit (G2). The place is predictable: 100 degrees on every time |
+| The picture of a mark | shown for 1.383 s, up to the pairs, instead of 1.8 s |
 | K-2, K-3 path | 4 legs, at most 0.05 tiles from the curve |
+
+## Phase 3: Chorus Of Thundering Drums (lantern)
+
+| Item | Value |
+| ---- | ----- |
+| Clock | 60 s |
+| Conditions kept | none that exist here |
+| MV-5 variant | none drawn for the phase. Drum angles, ring starts and the second ring of a beat are random |
+| Boss | on a circle of radius 0.49, from 0 degrees, 45.9 degrees/s counter-clockwise |
+| Boss, ours | `JOIN` at 0.5 s: (0.45, -0.19), then `orbit {radiusTiles 0.49, degreesPerSecond 45.9, direction "ccw"}` |
+| Lantern | chases, at 3 tiles/s from the centre, a point on a circle of radius 3.6 from -74 degrees, 29.1 degrees/s clockwise. It is on the circle from 1.54 s |
+| Lantern, ours | `orbit {radiusTiles 3.6, degreesPerSecond 29.1, direction "cw", approachSpeedTilesPerSecond 3, initialPhaseDegrees -39.08}`, spawned at the centre exactly. -39.08 is -74 plus the 34.92 degrees of the 1.2 s walk. `arena-ring` puts it 0.0075 tiles off the centre, and then it walks along **that** bearing and ignores the angle; `offsets-from-owner` depends on where she stands. Proposed: `offsets-from-owner` with the offset from her last known place in phase 2, and a check in the test |
+| Helpers | C, the lantern, one drum helper at a time (two in the step of a change): `maxConcurrentMinions` at least 4 |
+
+Drum sets come at 0.06, 15.16, 30.26 and 45.36; a new set removes the old one. Three drums stand on radius 10 at `b = angle + 120 i`. The angle is 20 x (0 to 5) at random, except that the second set is the first plus 60. Times in rows 3.3 to 3.12 are from the set. All their shots start on the line of the drum, at radius `10 + 1.5 k`, outside the arena.
+
+| # | Shooter | Shot | Shots | Period | First | Angle and place | Stops | Engine |
+| - | ------- | ---- | ----- | -----: | ----: | --------------- | ----- | ------ |
+| 3.1 | K | K-30 | 4 x 90 twice | 2.0 | 1.6 | a random full circle and the same 10 degrees back, from her | end | on her: `one-of` of 6 `ring {arms 4, emitterRadiusTiles 0, FRONT(15 i - 5)}` with `FAN(2, 10)`, `marks {bursts [[1.6]], periodSeconds 2}` |
+| 3.2 | HD | HD-2, invisible | 60 | 13.7 | 0.2 | random circle, centre | end | leave out |
+| 3.3 | HA | HA-31 (warning) | 3 x 2 | - | 0.06, 1.64 | `k` 1 and 7 (radius 11.5, 20.5), heading `b - 150` | once per set | drum helper: two attacks `ring {arms 3, emitterRadiusTiles 11.5 or 20.5, FRONT(180), shotHeadingOffsetDegrees -150}`, `AT(0, 0)`, `TIMES(0.06, 1.64)` |
+| 3.4 | HA | HA-31 | 3 x 2 | - | 0.83, 2.44 | `k` 4 and 10 (16, 25) | once per set | the same, `TIMES(0.83, 2.44)` |
+| 3.5 | HA | HA-28 | 3 | 0.6 | 3.0 | `k` 1 (11.5), `b - 150` | the set's end | the same with `EVERY(0.6, 3)` |
+| 3.6 | HA | HA-29 | 3 | 0.6 | 3.2 | `k` 2 (13) | the set's end | `EVERY(0.6, 3.2)` |
+| 3.7 | HA | HA-30 | 3 x 4 | 0.8 | 3.0 | `k` 3, 5, 7, 9 (14.5, 17.5, 20.5, 23.5) | the set's end | four attacks, `EVERY(0.8, 3)` |
+| 3.8 | HA | HA-30 | 3 x 4 | 0.8 | 3.4 | `k` 4, 6, 8, 10 (16, 19, 22, 25) | the set's end | four attacks, `EVERY(0.8, 3.4)` |
+| 3.9 | HA | HA-37, single | 3 x 1 | 4.0 | 0.2 | from the drum (radius 10), `b + 180` plus a random -30 to 30, drawn for each drum | the set's end | three attacks, one for each drum: `one-of` of 7 `ring {arms 1, emitterRadiusTiles 10, FRONT(180 + 120 i), shotHeadingOffsetDegrees 150, 160, ... 210}`, `AT(0, 0)`, `EVERY(4, 0.2)` |
+| 3.10 | HA | HA-37, pair | 3 x 2 | 4.0 | 2.2 | `b + 165` and `b + 195`, both plus one random -8 to 8 | the set's end | two attacks `ring {arms 3, emitterRadiusTiles 10, FRONT(180), shotHeadingOffsetDegrees 165 or 195}`, `EVERY(4, 2.2)`, without the random part |
+| 3.11 | HB | HB-10 | 18 x 20 | 1.6 | 9.3 (phase time) | from helper `v mod 3` on a circle of radius 8 that starts at 7.45 at the first set's angle and turns 19.3 degrees/s clockwise. First angle: the helper's bearing plus a random 6 to 11 | end | C: `one-of` of 6 `ring {arms 18, emitterRadiusTiles 0, FRONT(35.71 + 6 to 11), perVolleyAdvanceDegrees 150.88}`, `LIST` of the 32 places, `EVERY(1.6, 9.3)`, for a first angle of 0 |
+| 3.12 | HB | HB-10, second ring | 18 x 20 | 1.6 | 9.3 | with chance 1/3 (a half, and not the same helper) from one of the other two, with its own random 6 to 11 | end | C: a written choice of 11 of the 32 beats, `TIMES` and `LIST`, each an entry of one attack for "next helper" and one for "helper after next" |
+
+**The drum helper** *: C spawns it by a `spawnWaves` entry (`firstSpawnSeconds 0.0433`, `everySeconds 15.1`, `patternSelection "random"`, six patterns, each one point 0.05 tiles from the centre at 0, 20, ... 100 degrees) with `move-to-point "arena-center"` at 0.003 tiles/s and `despawnAfterSeconds 15.1`. It walks toward the centre for its whole life, so its heading is one of six angles and every attack with `FRONT(180)` agrees on it. `AT(0, 0)` puts the rings on the centre.
+
+`HB` helpers must not be real enemies: at radius 8 the wall would stop them (rule 7).
+
+### Check Values
+
+| # | First three volleys |
+| - | ------------------- |
+| 3.1 | 1.6 from (0.14, -0.47), 3.6 from (-0.47, -0.12), 5.6 from (-0.11, 0.48): `a`, `a - 10`, every 90 |
+| 3.3, 3.4 | angle 0: 0.12 from (11.5, 0) and (20.5, 0) at 210, and the same at 120 and 240 degrees; 0.89 from (16, 0) and (25, 0); 1.70 from (11.5, 0) and (20.5, 0) |
+| 3.5 to 3.8 | phase times 3.06, 3.66, 4.26 from (11.5, 0); 3.26, 3.86, 4.46 from (13, 0); 3.06, 3.86, 4.66 from (14.5, 0) to (23.5, 0); 3.46, 4.26, 5.06 from (16, 0) to (25, 0); all at 210 for the drum at 0 |
+| 3.9, 3.10 | 0.26, 4.26, 8.26 from (10, 0): 180 ± 30; 2.26, 6.26, 10.26: 165 and 195 |
+| 3.11 | first angle 0: 9.3 from (6.5, 4.67) first shot at 41.7 to 46.7; 10.9 from (-7.95, -0.92) 192.6 to 197.6; 12.5 from (7.39, -3.07) 343.5 to 348.5 |
+
+### Differences That Remain
+
+| What | Size |
+| ---- | ---- |
+| The second set's angle | drawn like the others instead of the first plus 60 |
+| The helpers' circle | starts at a fixed angle instead of the first set's |
+| Pair of 3.10 | without its random ±8 degrees: up to 1.4 tiles at the centre (G1) |
+| Single of 3.9 | 7 angles 10 degrees apart: up to 5 degrees, 0.9 tiles at the centre |
+| Start of 3.1 | 6 angles 15 degrees apart: up to 7.5 degrees |
+| Offset of 3.11 | whole degrees: up to 0.5 degrees |
+| Second ring of 3.12 | written instead of drawn |
+| Lantern | up to 0.80 tiles from the script's chase at 0.8 s, equal from 1.54 s |
+| Her first 0.5 s | under 1 tile |
 
 <!-- END -->
