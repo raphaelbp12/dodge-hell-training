@@ -379,7 +379,7 @@
         "curesBleeding": true
       },
       "spawns": {
-        "comment": "Exalted Sanctum extract, Moonlight Village (docs/exalted-sanctum/moonlight-village.md, sheets/genji.md): Sage Genji at the fight centre, which is the arena centre, at t=0 and never repeated; each of his phases spawns the hidden rig of that phase, and the lantern phases a lantern. The player starts at the source's gather point, 4 tiles south. surviveSeconds is the sum of the phases' clocks on the survive clock, without the rests between them (60 s for a lantern phase, 46.4 s for a damage phase); every phase added raises it. The zone is the source's close range, 1.75 tiles, at a clock multiplier of 2. Training only.",
+        "comment": "Exalted Sanctum extract, Moonlight Village (docs/exalted-sanctum/moonlight-village.md, sheets/genji.md): Sage Genji at the fight centre, which is the arena centre, at t=0 and never repeated; each of his phases spawns the hidden rig of that phase, and the lantern phases a lantern. The player starts at the source's gather point, 4 tiles south. surviveSeconds is the sum of the phases' clocks on the survive clock, without the rests between them (60 s for a lantern phase, 46.4 s for a damage phase); every phase added raises it. The zone is the source's: 1.75 tiles at a clock multiplier of 1.6667 (a charge of one step, the source's 1 s counted as 1/60 s) and 3.5 tiles at 1.1111. Training only.",
         "archetype": "genji-sage",
         "firstSpawnSeconds": 0,
         "everySeconds": null,
@@ -417,7 +417,7 @@
         "curesBleeding": true
       },
       "spawns": {
-        "comment": "Exalted Sanctum extract, Moonlight Village (docs/exalted-sanctum/sheets/kaguya.md): Kaguya at the fight centre at t=0 and never repeated; each phase spawns its own hidden pattern helper and, in a lantern phase, the lantern. The player starts at the source's gather point, 4 tiles south. surviveSeconds is the sum of the phases' clocks (60 s for a lantern phase, 46.4 s for a damage phase), without the rests between them. The zone is the source's close range, 1.75 tiles; the clock multiplier must be a whole number, so it is 2. Training only.",
+        "comment": "Exalted Sanctum extract, Moonlight Village (docs/exalted-sanctum/sheets/kaguya.md): Kaguya at the fight centre at t=0 and never repeated; each phase spawns its own hidden pattern helper and, in a lantern phase, the lantern. The player starts at the source's gather point, 4 tiles south. surviveSeconds is the sum of the phases' clocks (60 s for a lantern phase, 46.4 s for a damage phase), without the rests between them. The zone is the source's: 1.75 tiles at a clock multiplier of 1.6667 (a charge of one step, the source's 1 s counted as 1/60 s) and 3.5 tiles at 1.1111. Training only.",
         "archetype": "kaguya-drummer",
         "firstSpawnSeconds": 0,
         "everySeconds": null,

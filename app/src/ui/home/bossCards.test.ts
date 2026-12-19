@@ -13,7 +13,7 @@ test("every encounter is on exactly one card, and the default encounter's card l
   expect(BOSS_CARDS[0].encounterIds).toEqual([DEFAULT_ENCOUNTER_ID]);
 });
 
-test("Loom, Orrery, Foundry and Switchyard are Custom, Oryx 3 holds its three fights, and only the Queen, Dancer Miko and Drummer Kaguya are unpolished", () => {
+test("Loom, Orrery, Foundry and Switchyard are Custom, Oryx 3 holds its three fights, and only the Queen, Dancer Miko, Sage Genji and Drummer Kaguya are unpolished", () => {
   const ids = (cards: typeof BOSS_CARDS) => cards.map((card) => card.id);
   expect(ids(BOSS_CARDS.filter((card) => card.group === "Custom"))).toEqual(["loom", "orrery", "foundry", "switchyard"]);
   expect(cardOf("foundry")).toMatchObject({ displayName: "Foundry", accent: "#E58B4A", encounterIds: ["foundry"] });

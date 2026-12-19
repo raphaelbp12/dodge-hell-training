@@ -73,7 +73,7 @@ A new encounter `sage-genji`.
 
 **What the porting guide still needs:** the arena exists (`moonlight-courtyard`, 15 x 18 tiles). New are the projectiles and appearances of [Shots](#shots), three enemy files in `data.ts`, the encounter with its difficulties and fingerprints, a look in `looks.ts` (`none` for the two hidden ones), the boss card, and the tests and documents the guide lists.
 
-**Differences in every phase:** G8, G10, G11 and G12. In every lantern phase also G9. With the rests of G11 the whole fight would last 37.0 s longer, 462.6 s.
+**Differences in every phase:** G8, G10, G11 and G12. In every lantern phase also G9. With the rests of G11 the whole fight would last 39.1 s longer, 464.7 s.
 
 ## Phase 1: Unyielding Water On Stone (lantern, 60 s)
 

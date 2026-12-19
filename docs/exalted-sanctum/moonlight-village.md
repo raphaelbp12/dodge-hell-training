@@ -340,13 +340,14 @@ All seven phases are ported. Each phase spawns its own helpers and lantern (`des
 - Her nine slides are chains of eight `move-to-point` chords on the circle of radius 7 and not `orbit`: the config guard keeps orbit radius plus body circumradius inside the arena's 7.5, and her 2 x 2 body does not fit at radius 7. The chords leave her up to 0.04 tiles inside the circle.
 - A hold and slide window is 350 steps, 5.8333 s, against 5.83 s in the sheet: up to 0.03 s of drift by the ninth.
 - The lightning picture of a strike stays 0.4 s after its hit, not 2 s, so it does not read as a hazard. It is a harmless shot.
-- Strikes are drawn as a ring of the hit radius while they wait, and as a disc on the hit. The extract has no such marker.
-- The phase's 1,458 strikes are listed in full; the last ones fall after the 60 s clock and never fire.
+- Strikes are drawn as a ring of the hit radius while they wait, and as a disc on the hit. The script marks a strike too, with a `CircleTelegraph` effect of 0.8 x 0.4 sent 0.2 s after it spawns the marker (MoonlightVillage.cs.txt:838-842); ours is our own ring and disc, drawn at the hit radius.
+- The script fires 1,856 strikes in phase 1; ours lists 1,430. The missing ones land outside the arena, and the last ones listed fall after the 60 s clock and never fire.
+- Her first station in phase 1 is fixed, not drawn at random: it can be up to 180 degrees round the circle from the script's, and the steps after it are exact.
 - Her sprite is our own drawing (9 x 16 cells). It is drawn as Dancer Miko is: 1000 / 140 cells of the original per tile, feet 0.5 tiles below her position, because the recreation's client draws every shot 0.5 tiles above its point and we draw shots on their points. Her body is the extract's 2.0 x 2.0 tiles at her position, and she ignores walls.
 
 ### Phase 2: Thunder Dome
 
-- She has no sub-phases: one `orbit` of radius 1.15 with `initialPhaseDegrees 0` puts her on the script's circle from the start. The sheet's JOIN (a walk to her place at 1.1 s) would give her sub-phases, and a sub-phase change removes the helper; the first 1.1 s differ by at most about 1 tile.
+- Her circles (phases 2, 3, 5 and 6) are one `orbit` each with `chasesCirclingPoint`: she walks at 8 tiles/s toward the point of the circle that has already turned, as the script's `Follow` does, from wherever she stands, and is on the circle within 2 s. Her chains of legs (phases 1 and 7) start with a 2 s leg at 8 tiles/s to where the script has her. `moonlight-paths.test.ts` compares every phase with the script's formula, from the fight's own start and from seven starts, within 0.2 tiles from 2.1 s.
 - The opening of a dome is any angle (the width is exact), and K-2 or K-3 follow a fixed order (K-3, K-2, K-2, K-3, K-2, K-3, K-3), as the sheet proposes.
 - A mark is shown from 8.45 s, 1.38 s before its pairs, instead of 1.8 s.
 - Her bolts (2.1) leave from the list of her places, so a bolt starts up to 0.02 tiles from where she is drawn.
@@ -373,8 +374,8 @@ Tested against the sheet by `drummer-kaguya-phase-5.test.ts`; fires 5.1 to 5.8 a
 
 - Her three rings of 5.3 are a written order, 11 volleys of each kind (a fixed shuffle), not a draw (gap G4). The start angle is random in steps of 12, 10 and 10 degrees from her own heading.
 - Stunned 1 s of the strike does not exist in this game: the strike deals 80 and nothing else.
-- Strikes: 760 are on the sheet's lines; the 40 whose hit would come after 46.4 s are left out (720). A strike is a ring of radius 0.9 while it waits (0.8 s from 0.2 s after its time) and a disc on its hit; the disc stays 0.4 s, not 2.2 s (one still frame, G11). The hit is a circle of 0.9 around the player's point, the script's area.
-- Her first 0.5 s: she walks from where she stands to (2.31, -0.64) in 0.5 s at 4.8 tiles/s, which is exact only from the fight centre (the drill start); in a full fight she comes from the end of the phase before and is on the circle a little later.
+- Strikes: 760 are on the sheet's lines; the 40 whose hit would come after 46.4 s are left out (720). The script fires 979 in this phase; the missing ones land outside the arena. A strike is a ring of radius 0.9 while it waits (0.8 s from 0.2 s after its time) and a disc on its hit; the disc stays 0.4 s, not 2.2 s (one still frame, G11). The hit is a circle of 0.9 around the player's point, the script's area.
+- Her first seconds: she chases the circling point at 8 tiles/s (`chasesCirclingPoint`), so from the centre she is on the circle at (2.31, -0.64) at 0.5 s, and from anywhere else a little later.
 - The hex helper steps 0.003 tiles a second toward the centre so that its five attacks read one heading; it stands 0.05 tiles from the centre at 0, 20 or 40 degrees, as on the sheet.
 - The two other sets of lines of the sheet ("orbit", "marks") are not built; this is "own".
 
@@ -387,7 +388,7 @@ Tested by `drummer-kaguya-phase-6.test.ts`; fires 6.1 to 6.16 are all tested. Do
 - Her ring 6.14 starts at one of six angles 15 degrees apart from her own heading, which turns. Her first volley (0.37 s) falls inside her 0.5 s walk to the circle, up to 1.5 tiles from the script.
 - The drums' places (6 pairs) are drawn once for each burst, both volleys of a burst the same.
 - 6.1 may end with a 0-damage hit on the player if it stands on a warning when it ends (gap G2).
-- A drill that starts after phase 1 keeps phase 1's helper and lantern from the fight's start; `kaguya-b-test-support.ts` removes them. Real fights remove them at the phase's end.
+- A drill enters its first phase by removing that phase's entry helpers and spawning them afresh, so a drill from any phase starts with only that phase's own helpers; `kaguya-b-test-support.ts` removes nothing. Real fights remove a phase's helpers, and what they spawned, when the phase ends.
 
 ### Light within the Storm (phase 7, the finale)
 
