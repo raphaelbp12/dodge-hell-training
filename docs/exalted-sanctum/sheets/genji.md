@@ -34,6 +34,7 @@ Shorthand for engine fields:
 | A `ring` inside a `one-of` gives a random circle (porting guide) | **wrong.** Our engine ignores `initialPhaseDegrees` of a ring inside a `one-of`: every volley starts at 0. Use spreads (G2) |
 | A phase follows the one before at once | **wrong.** The script rests 5.4 s after a lantern phase and 5.2 s after a damage phase (G11) |
 | Waves (`Amplitude`) are `wavy` | **imprecise.** Each shooter's shots bend first to one side, then to the other, in turn. Ours always bend to the clockwise side (G4) |
+| A warning is a shot with `damageHp: 0` | **wrong in our engine**: such a shot still counts as a hit when it touches the player. A `staged` shot is harmless while it flies (see [Shots](#shots)) |
 | The converter refuses H1:20, H1:21, H2:19, H2:20 | **a fault of the converter**, not a gap: it samples the curve across the bend at 0.333 s. Two legs fit within 0.004 tiles (see [Shots](#shots)) |
 | 0 is east, positive is clockwise, `Volley` is not centred | confirmed |
 | `TurnRate` swings the bearing seen from the launch point | confirmed in the path formula. With `CircleTurnDelay` as well (H2:6) the swing goes on while it circles, and `CircleTurnAngle` is ignored |
@@ -72,11 +73,11 @@ A new encounter `sage-genji`.
 
 **What the porting guide still needs:** the arena exists (`moonlight-courtyard`, 15 x 18 tiles). New are the projectiles and appearances of [Shots](#shots), three enemy files in `data.ts`, the encounter with its difficulties and fingerprints, a look in `looks.ts` (`none` for the two hidden ones), the boss card, and the tests and documents the guide lists.
 
-**Differences in every phase:** G8, G11 and G12. In every lantern phase also G9.
+**Differences in every phase:** G8, G10, G11 and G12. In every lantern phase also G9. With the rests of G11 the whole fight would last 37.0 s longer, 462.6 s.
 
 ## Phase 1: Unyielding Water On Stone (lantern, 60 s)
 
-**MV-5 variant: none needed.** The script draws nothing for the phase as a whole; its three lines have random sides, fixed here as "east, north, south" (rows 6 and 7).
+**MV-5 variant: none needed.** The script draws nothing for the phase as a whole; three of its lines have a random side, fixed here as north, east, south (events 1, 2 and 3 of rows 6 and 7).
 
 **Boss**: straight north from the centre to radius 4.5 in 3.2 s, then clockwise at 19.1 degrees/s. Engine, exact: `orbit {radiusTiles: 4.5, degreesPerSecond: 19.1, direction: "cw", approachSpeedTilesPerSecond: 1.40625, initialPhaseDegrees: -90}`. It needs him to start exactly at the centre, so spawn him there.
 
@@ -111,6 +112,7 @@ A new encounter `sage-genji`.
 
 - The lantern is up to 0.74 tiles off during its first 1.5 s, then exact.
 - The sides of k = 1, 2 and 3 are always north, east and south; in the script each is a coin toss.
+- In the script Genji first runs from his rest place, (0, -3), to the path; he is on it after 0.3 s, before his first shot. Ours starts at the centre, up to 3 tiles off until then.
 - The warning: 1 ms late in the script, 0 here.
 
 ## Phase 2: Bursting Fountain (damage, 46.4 s)
@@ -145,7 +147,8 @@ A new encounter `sage-genji`.
 - Random circles step by 4.6 degrees, so an angle is up to 2.3 degrees off a true draw. More entries make the step smaller.
 - The twirl's turn is always 0 (up to 40 degrees off). A shared random turn for both volleys is **G3**. Closer in data only: split row 5 into one attack for each of eight events of a 14.48 s cycle, every other one with a fixed turn such as -30, -10, 10 and 25.
 - The boss is up to 0.35 tiles off his curve, and up to 1 s late at the start if the phase before ended far away. Row 6 does not follow him then: its points stay the script's.
-- A new twirl flashes blue for 0.6 s in the script. Ours appears with its first shots. A harmless marker shot at the same points would show it; the six spots of row 6 need it most.
+- **The twirls can be seen.** From 0.2 s to 3.0 s each one of rows 5 and 6 is drawn as a water bubble of 0.83 tiles (see "Twirl" in [Shots](#shots)), and it flashes blue for its first 0.6 s. It is the player's only warning of where row 6 fires. Two harmless shots on the rig draw it: `RING(3, 0, 0, 0, 0)` with `perVolleyAdvanceDegrees: 60`, `AT(W(3.02 k), k = 0 to 15)`, `MARKS([0], 3.02)` with `genji-twirl-moving`, and `ONE(0)`, `ALL(corners)`, `MARKS([0], 1.81)` with `genji-twirl`. Lost: the flash, and they show 0.2 s early.
+- The script moves a twirl of row 6 in the tick it appears, so it can be one tick further out than 3.5 t: up to 0.7 tiles if a tick is 0.2 s.
 
 ## Phase 3: Torrent Of Memories (lantern, 60 s)
 
@@ -420,4 +423,147 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 - Genji is up to 0.5 tiles off during his first 1.6 s, the lantern up to 0.16 tiles during its first second.
 - The sky turns almost black in the script (tint 0x0A0F14). That is the arena's drawing, not this sheet's.
 
-<!-- NEXT -->
+## Shots
+
+Sixty-six shots are fired (object and id). All pass through players and hit each once (`MultiHit`), and all are `lifetime-only`. Body: the beveled octagon, 0.45 tiles (G12). "no AP" is `armorPiercing: false`; every other shot that deals damage pierces armour. In Combat, which most of them apply as well, does not exist here (G10). `Speed` is the XML's, in tenths of a tile per second.
+
+Doubles, where one id would do: HA:2 = HB:0; HA:3 = HB:1 = HC:0 = HD:0; HA:40 = HB:13 = HC:3 = HD:3; H1:31 = H2:30 = H3:17 = H4:6; H1:2 = H3:1; H2:2 = H4:1; H1:19 = H2:18; H1:20 = H2:19; H1:47 = H2:35. The plan asks for one appearance for each pair of drawing and size: **31** pairs, and the twirl's bubble.
+
+Columns: damage; conditions and seconds; `Speed`; life in seconds; motion in our fields; drawing; `Size`; `pixelsPerTile`; drawn width x height in tiles; width as a multiple of our player's 0.556 tiles.
+
+| Id | HP | Conditions | Speed | Life | Motion | Drawing | Size | px/tile | Tiles | Ratio |
+| -- | -: | ---------- | ----: | ---: | ------ | ------- | ---: | ------: | ----- | ----: |
+| `genji-g-2` | 90 | silenced 3 | 30 | 4 | accelerating 1 after 0 s to 8, range 20 | Water Bolt | 110 | 9.61 | 0.83 x 0.83 | 1.50 |
+| `genji-g-3` | 60 | slowed 2 | 20 | 3.3 | accelerating 3 after 1 s to 5, range 12 | Water Bolt | 100 | 10.57 | 0.76 x 0.76 | 1.36 |
+| `genji-g-4` | 60 | slowed 2 | 30 | 2.95 | accelerating 3 after 1 s to 5, range 12.0833 | Water Bolt | 100 | 10.57 | 0.76 x 0.76 | 1.36 |
+| `genji-g-5` | 60 | slowed 2 | 40 | 2.65 | accelerating 3 after 1 s to 5, range 12.0833 | Water Bolt | 100 | 10.57 | 0.76 x 0.76 | 1.36 |
+| `genji-g-6` | 75 | exposed 3 | 35 | 8 | accelerating 1 after 0.5 s to 2.3, range 19.72 | Wave | 120 | 17.32 | 0.75 x 0.75 | 1.35 |
+| `genji-g-7` | 100 | - | 30 | 6 | linear, range 18 | Water Twirl | 110 | 9.61 | 0.83 x 0.83 | 1.50 |
+| `genji-g-8` | 70 | - | 0 | 11 | standing, see below | Water Spinner | 100 | 10.57 | 0.76 x 0.76 | 1.36 |
+| `genji-g-9` | 60 | exposed 3 | 35 | 8 | accelerating 1 after 0.5 s to 2.3, range 19.72 | Wave | 120 | 17.32 | 0.75 x 0.75 | 1.35 |
+| `genji-g-10` | 40 | - | 23 | 8 | linear, range 18.4 | Bubble | 80 | 13.21 | 0.61 x 0.61 | 1.09 |
+| `genji-h1-0` | 120, no AP | quiet 5 | 30 | 8 | wavy 3.5 tiles at 0.125 Hz, range 24, and mirrored | Water Twirl | 110 | 9.61 | 0.83 x 0.83 | 1.50 |
+| `genji-h1-2` | 80 | - | 33 | 6 | linear, range 19.8 | Water Twirl | 100 | 10.57 | 0.76 x 0.76 | 1.36 |
+| `genji-h1-5` | 80 | silenced 3 | 35 | 5 | linear, range 17.5 | Water Twirl | 110 | 9.61 | 0.83 x 0.83 | 1.50 |
+| `genji-h1-19` | 70 | - | 30 | 7 | circle, v2 1.0472 | Bolt Variant | 140 | 14.85 | 1.08 x 0.67 | 1.94 |
+| `genji-h1-20` | 70 | - | 60 | 7 | circle, v2 2.0944 | Bolt Variant | 160 | 12.99 | 1.23 x 0.77 | 2.21 |
+| `genji-h1-21` | 70 | - | 90 | 7 | circle, v2 3.1416 | Bolt Variant | 180 | 11.55 | 1.39 x 0.87 | 2.49 |
+| `genji-h1-28` | 50 | exposed 3 | 35 | 5 | wavy 1 tile at 0.6 Hz, range 17.5, and mirrored | Water Twirl | 105 | 10.07 | 0.79 x 0.79 | 1.43 |
+| `genji-h1-30` | 80 | silenced 3 | 0 | 5.1 | accelerating 100 after 0.1 s to 3.5, range 17.4387 | Water Twirl | 80 | 13.21 | 0.61 x 0.61 | 1.09 |
+| `genji-h1-31` | 100, no AP | slowed 1 | 25 | 10 | linear, range 25 | Bolt Variant | 160 | 12.99 | 1.23 x 0.77 | 2.21 |
+| `genji-h1-37` | 110, no AP | exposed 2 | 25 | 3.2 | accelerating 1 after 0.5 s to 0.5 (slows down), range 4.6 | Water Twirl | 95 | 11.13 | 0.72 x 0.72 | 1.29 |
+| `genji-h1-47` | 0 | - | none | 1 | warning, 10 tiles/s | Warning | 170 | 12.23 | 1.14 x 1.14 | 2.06 |
+| `genji-h2-0` | 60 | slowed 1.5 | 30 | 6.6 | linear, range 19.8 | Rain Drop | 90 | 11.74 | 0.60 x 0.60 | 1.07 |
+| `genji-h2-2` | 80 | - | 38 | 5.3 | linear, range 20.14 | Water Twirl | 100 | 10.57 | 0.76 x 0.76 | 1.36 |
+| `genji-h2-6` | 75 | silenced 2 | 30 | 10 | path, 9 legs | Bubble | 95 | 11.13 | 0.72 x 0.72 | 1.29 |
+| `genji-h2-7` | 75 | silenced 2 | 24 | 8 | path, 2 legs | Bubble | 95 | 11.13 | 0.72 x 0.72 | 1.29 |
+| `genji-h2-8` | 75 | silenced 2 | 18 | 8 | path, 2 legs | Bubble | 85 | 12.44 | 0.64 x 0.64 | 1.16 |
+| `genji-h2-9` | 75 | silenced 2 | 30 | 8 | path, 2 legs | Bubble | 85 | 12.44 | 0.64 x 0.64 | 1.16 |
+| `genji-h2-14` | 60 | slowed 1.5 | 20 | 9.9 | linear, range 19.8 | Rain Drop | 75 | 14.09 | 0.50 x 0.50 | 0.89 |
+| `genji-h2-15` | 60 | slowed 1.5 | 40 | 4.95 | linear, range 19.8 | Rain Drop | 105 | 10.07 | 0.70 x 0.70 | 1.25 |
+| `genji-h2-18` | 70 | - | 30 | 7 | circle, v2 1.0472 | Bolt Variant | 140 | 14.85 | 1.08 x 0.67 | 1.94 |
+| `genji-h2-19` | 70 | - | 60 | 7 | circle, v2 2.0944 | Bolt Variant | 160 | 12.99 | 1.23 x 0.77 | 2.21 |
+| `genji-h2-20` | 80 | - | 70 | 7 | circle, v2 2.4435 | Bolt Variant | 180 | 11.55 | 1.39 x 0.87 | 2.49 |
+| `genji-h2-27` | 30 | - | 40 | 4.95 | linear, range 19.8 | Rain Drop | 105 | 10.07 | 0.70 x 0.70 | 1.25 |
+| `genji-h2-28` | 30 | - | 20 | 9.9 | linear, range 19.8 | Rain Drop | 75 | 14.09 | 0.50 x 0.50 | 0.89 |
+| `genji-h2-29` | 30 | - | 30 | 6.6 | linear, range 19.8 | Rain Drop | 90 | 11.74 | 0.60 x 0.60 | 1.07 |
+| `genji-h2-30` | 100, no AP | slowed 1 | 25 | 10 | linear, range 25 | Bolt Variant | 160 | 12.99 | 1.23 x 0.77 | 2.21 |
+| `genji-h2-35` | 0 | - | none | 1 | warning, 10 tiles/s | Warning | 170 | 12.23 | 1.14 x 1.14 | 2.06 |
+| `genji-h3-1` | 80 | - | 33 | 6 | linear, range 19.8 | Water Twirl | 100 | 10.57 | 0.76 x 0.76 | 1.36 |
+| `genji-h3-2` | 50 | exposed 2 | 15 | 12 | path, 4 legs | Bubble | 80 | 13.21 | 0.61 x 0.61 | 1.09 |
+| `genji-h3-6` | 40 | exposed 5 | 35 | 7 | linear, range 24.5 | Bubble | 70 | 15.10 | 0.53 x 0.53 | 0.95 |
+| `genji-h3-7` | 40 | exposed 5 | 25 | 10 | linear, range 25 | Bubble | 70 | 15.10 | 0.53 x 0.53 | 0.95 |
+| `genji-h3-8` | 40 | exposed 5 | 45 | 5.5 | linear, range 24.75 | Bubble | 70 | 15.10 | 0.53 x 0.53 | 0.95 |
+| `genji-h3-14` | 40 | exposed 3 | 38 | 4.6 | linear, range 17.48 | Water Twirl | 90 | 11.74 | 0.68 x 0.68 | 1.23 |
+| `genji-h3-15` | 50 | exposed 2 | 20 | 5 | linear, range 10 | Bubble | 87 | 12.15 | 0.66 x 0.66 | 1.18 |
+| `genji-h3-16` | 50 | exposed 2 | 25 | 5 | linear, range 12.5 | Bubble | 94 | 11.24 | 0.71 x 0.71 | 1.28 |
+| `genji-h3-17` | 100, no AP | slowed 1 | 25 | 10 | linear, range 25 | Bolt Variant | 160 | 12.99 | 1.23 x 0.77 | 2.21 |
+| `genji-h3-33` | 100, no AP | - | 25 | 4.8 | linear, range 12 | Water Spinner | 110 | 9.61 | 0.83 x 0.83 | 1.50 |
+| `genji-h4-1` | 80 | - | 38 | 5.3 | linear, range 20.14 | Water Twirl | 100 | 10.57 | 0.76 x 0.76 | 1.36 |
+| `genji-h4-2` | 120 | - | 60 | 3.3 | linear, range 19.8 | Water Scythe | 110 | 9.61 | 0.73 x 0.83 | 1.31 |
+| `genji-h4-5` | 50 | slowed 1.5 | 22 | 7.8 | wavy 1 tile at 0.2564 Hz, range 17.16, and mirrored | Bolt Variant | 150 | 13.86 | 1.15 x 0.72 | 2.08 |
+| `genji-h4-6` | 100, no AP | slowed 1 | 25 | 10 | linear, range 25 | Bolt Variant | 160 | 12.99 | 1.23 x 0.77 | 2.21 |
+| `genji-h4-9` | 0 | - | 30 | 6.6 | warning, 3 tiles/s | Warning | 120 | 17.32 | 0.81 x 0.81 | 1.45 |
+| `genji-ha-0` | 90, no AP | exposed 3, slowed 0.4 | 40 | 5 | linear, range 20 | Small Water Bolt | 90 | 11.74 | 0.51 x 0.51 | 0.92 |
+| `genji-ha-1` | 60 | exposed 5 | 10 | 5.1 | accelerating 1.5 after 0 s to 6, range 22.2667 | Water Scythe | 110 | 9.61 | 0.73 x 0.83 | 1.31 |
+| `genji-ha-2` | 60 | silenced 3 | 30 | 5.5 | linear, range 16.5 | Water Scythe | 105 | 10.07 | 0.70 x 0.79 | 1.25 |
+| `genji-ha-3` | 70 | exposed 3 | 25 | 9 | linear, range 22.5 | Ice Shard | 105 | 10.07 | 0.79 x 0.79 | 1.43 |
+| `genji-ha-27` | 50 | slowed 4 | 40 | 4 | linear, range 16 | Bolt Variant | 150 | 13.86 | 1.15 x 0.72 | 2.08 |
+| `genji-ha-40` | 0 | - | 0 | 1 | warning, standing | Warning | 150 | 13.86 | 1.01 x 1.01 | 1.82 |
+| `genji-hb-0` | 60 | silenced 3 | 30 | 5.5 | linear, range 16.5 | Water Scythe | 105 | 10.07 | 0.70 x 0.79 | 1.25 |
+| `genji-hb-1` | 70 | exposed 3 | 25 | 9 | linear, range 22.5 | Ice Shard | 105 | 10.07 | 0.79 x 0.79 | 1.43 |
+| `genji-hb-8` | 50 | slowed 4 | 50 | 4 | linear, range 20 | Bolt Variant | 150 | 13.86 | 1.15 x 0.72 | 2.08 |
+| `genji-hb-13` | 0 | - | 0 | 1 | warning, standing | Warning | 150 | 13.86 | 1.01 x 1.01 | 1.82 |
+| `genji-hc-0` | 70 | exposed 3 | 25 | 9 | linear, range 22.5 | Ice Shard | 105 | 10.07 | 0.79 x 0.79 | 1.43 |
+| `genji-hc-3` | 0 | - | 0 | 1 | warning, standing | Warning | 150 | 13.86 | 1.01 x 1.01 | 1.82 |
+| `genji-hd-0` | 70 | exposed 3 | 25 | 9 | linear, range 22.5 | Ice Shard | 105 | 10.07 | 0.79 x 0.79 | 1.43 |
+| `genji-hd-2` | 0 | pet stasis 10, on pets | 100 | 5.1 | left out | Invisible | 0 | - | - | - |
+| `genji-hd-3` | 0 | - | 0 | 1 | warning, standing | Warning | 150 | 13.86 | 1.01 x 1.01 | 1.82 |
+
+### Motions The Converter Does Not Give
+
+- **Circle** (H1:19 to 21, H2:18 to 20): the shot flies straight for 0.333 s, then circles the point it left at 60.06 degrees/s counter-clockwise, at radius 1.0, 2.0, 2.33 or 3.0 tiles. `path` with `legs: [{seconds: 0.3333333333}, {seconds: 6.6666666667, turnDegrees: -90, turnRateDegreesPerSecond: -60.06, speedTilesPerSecond: v2}]`. Largest error 0.004 tiles. It ends after 400 degrees, so it goes round once and a little more.
+- **Standing** (G:8): the validator wants a positive speed, so `speedTilesPerSecond: 0.001`, `linear`, `rangeTiles: 0.011`, with `spinDegreesPerSecond` for its turn.
+- **Warnings** (0 damage): `motion {kind: "staged", firstStageSeconds: life, nextProjectileId: "genji-warning-end"}` at speed 0, 3 or 10. A staged shot cannot hit, and takes speed 0. The end stage is a shot of 0 damage, speed 0.001, `rangeTiles: 0.00001` and no visible sprite, which is gone after one step. Give it the smallest body allowed: for that one step it could count a hit. H4:9 ends outside the walls, where it cannot.
+- H1:47 and H2:35 have **no** `Speed`. The path formula then reads 100, so they fly 10 tiles north in their second. The other warnings say 0 and stand still. Whether the client really moves them cannot be settled in the extract; a recording can. They are harmless either way.
+- **Twirl**: the helper of phase 2, not a shot. `genji-twirl` is a warning at speed 0 and `genji-twirl-moving` one at 3.5 tiles/s, both 3.0 s.
+- **Mirrored** (H1:0, H1:28, H4:5): a `path`, launched with a fixed extra angle because a first leg may not turn.
+
+| Mirrored shot | Start speed | Added to the launch heading | Legs | Largest error |
+| ------------- | ----------: | --------------------------: | ---: | ------------: |
+| `genji-h1-0-mirror` | 3.9871 | -43.2188 | 12 of 0.6667 s | 0.048 |
+| `genji-h1-28-mirror` | 4.6938 | -51.3167 | 18 of 0.2833, 0.2667, 0.2833 s | 0.046 |
+| `genji-h4-5-mirror` | 2.556 | -39.9802 | 11 of 0.7167 and 0.7 s | 0.047 |
+
+Legs as (instant turn, turn rate, speed):
+
+- `h1-0-mirror`, legs 1 to 6: (none, 6.0985, start), (-0.3975, 20.7277, 3.5713), (0.2297, 36.9222, 3.1052), (1.7751, 36.9222, 3.1052), (0.2297, 20.7277, 3.5713), (-0.3975, 6.0985, 3.9871). Legs 7 to 12 repeat them with the signs of turns and rates changed, leg 7 with no instant turn.
+- `h1-28-mirror`, legs 1 to 3: (none, 69.5337, start), (4.1904, 205.6878, 3.6373), (4.1904, 69.5337, 4.6938). Legs 4 to 6 repeat them with the signs changed and 4.6938 as the first speed; legs 7 to 18 repeat legs 1 to 6 twice.
+- `h4-5-mirror`: (none, 27.5215, start), (5.0635, 60.0703, 2.2619), (2.0376, 13.1965, 2.645), (0.4641, -41.2352, 2.4412), (-7.0837, -52.8909, 2.3319), (0.2731, 0, 2.678), (-0.2731, 52.8909, 2.3319), (7.0837, 41.2352, 2.4412), (-0.4641, -13.1965, 2.645), (-2.0376, -60.0703, 2.2619), (-5.0635, -27.5215, 2.556).
+
+The converter's own output is used for the rest; H2:6 is within 0.029 tiles and H3:2 within 0.046, every other shot closer.
+
+### Drawings
+
+Cells and opaque sizes were read from the sheets' PNG files. "Turn" is `AngleCorrection` in our field `rotationOffsetDegrees`; "Spin" is the XML's `Rotation`, whose unit is not settled (see the rules above).
+
+| Drawing | Sheet | Cell | Opaque cells | Turn | Spin | Notes |
+| ------- | ----- | ---- | ------------ | ---: | ---: | ----- |
+| `MV Rain Drop` | 8x8 | 0xDA | 7 x 7 | -45 | - | |
+| `MV Water Spinner` | 8x8 | 0xDB | 8 x 8 | 0 | 180 | |
+| `MV Water Bolt` | 8x8 | 0xDC | 8 x 8 | 45 | - | |
+| `MV Water Scythe` | 8x8 | 0xDD | 7 x 8 | 0 | 240 | |
+| `MV Water Twirl` | 8x8 | 0xDE | 8 x 8 | 0 | 150 | |
+| `MV Bubble` | 8x8 | 0xDF, 0xE2, 0xE3 | 8 x 8, 7 x 7, 6 x 6 | 0 | 360 | one of three at random for each shot; sizes above are for the first, the others are 12% and 25% smaller; partly see-through |
+| `MV Ice Shard` | 8x8 | 0xE0 | 8 x 8 | 45 | - | |
+| `MV Small Water Bolt` | 8x8 | 0xE1 | 6 x 6 | 45 | - | |
+| `MV Wave` | 16x16 | 0x75 | 13 x 13 | 45 | - | |
+| `MV Water Bolt Variant` | 16x16 | 0x76, 0x154 | 16 x 8, 15 x 10 | 0 | - | two frames of 0.3 s; tiles above are 16 wide and 10 high, over both frames |
+| `MV Warning Projectile` | 16x16 | 0x72, 0x73, 0x74 | 14 x 14 | 90 | - | three frames of 0.25 s: #FFAF00, #FBE256, #FFECAE; partly see-through |
+| Twirl (helper, `Size` 70) | 16x16 | 0x70, then 0x7B to 0x7D | 12 x 12 | 0 | - | a character: 14.54 cells per tile, so 0.83 x 0.83 tiles, 1.48 times the player. 2 s still, then a shine of 3 x 0.16 s |
+| `Invisible` | - | - | - | - | - | HD:2 only |
+
+The 8x8 sheet is `moonlightVillageObjects8x8`, the 16x16 one `moonlightVillageObjects16x16`. **Wiki images:** no document here names one for Genji, so B fills them in.
+
+## Gaps
+
+"Listed" says whether the plan's "Suspected Gaps" has the row. Nothing is decided here.
+
+| Gap | Where | Data-only way, and what a player would notice is lost | Smallest engine change | Listed |
+| --- | ----- | ----------------------------------------------------- | ---------------------- | ------ |
+| G1 A long fixed list of angles | phase 1, row 1 | 68 attacks, each a ring with its own `initialPhaseDegrees` and one mark in a period of 40.8 s. **Nothing is lost**; the file is long | a list of phases on `ring`, one for each volley | yes |
+| G2 A random angle for a whole circle | phase 2 rows 1 to 4; 3 rows 10 to 12; 5 rows 3, 4, 7, 8; 7 rows 1 to 3; 8 rows 5, 6 | `one-of` with 9 to 13 `spread`s. Lost: nothing; angles come in steps of 2.5 to 15 degrees | use the drawn entry's own `initialPhaseDegrees` when a `one-of` draws a ring, which also makes the porting guide's recipe true | no |
+| G3 One random draw used by several attacks | phase 1 line sides; 2 rows 5, 6; 3 rows 7 to 9; 5 row 10; 8 row 4 | a fixed order or value (MV-5), named in each phase. Lost: a player can learn the order | a named draw that several attacks read | no |
+| G4 A wave that starts to the other side | phase 6 row 1; 8 rows 2, 3 | mirrored `path` shots and attacks on alternate volleys. Lost: nothing (0.048 tiles) | let `amplitudeTiles` be negative. It saves the three mirrored shots, not the second attack | no |
+| G5 A shot fired only with the player in front | phase 4 row 9 | fire always. Lost: the ring spares a player who is away from the centre in the script; ours fires about 1.6 times as many of these shots | a condition on an attack, for example `playerWithinDegrees: 25`, read at each shot and ending the burst when false | yes |
+| G6 A boss on a path that is not a plain circle | phases 2, 4, 5, 6 (start), 7, 8 | chains of `move-to-point` sub-phases: 59, 6, 16, 2, 46 and 30. Lost: at most 0.35 tiles in phase 2, less elsewhere; the files are long | `waypoint-loop` with arena places, counted from the start of the phase | no |
+| G7 A boss outside the arena | phase 4 walk; 7 circle; 5 two corners | stop him at the wall; his shots still leave from the right place through the rig. Lost: he stands up to 2.2 tiles nearer, inside the player's floor | a flag on an enemy that leaves out the clamp to the arena | no |
+| G8 Drawing: spin on a curved or accelerating shot, two or three frames, a random picture | H1:0, H1:28, H1:30, H1:37, HA:1, H2:6 to 9, H3:2; Bolt Variant, Warning; Bubble | no spin there, one frame, the first picture. Lost: looks only | let `spinDegreesPerSecond` apply to every motion; frames in an appearance | no |
+| G9 The lantern | phases 1, 3, 5, 8 | `surviveZone` with radius 1.75 and `clockMultiplier: 2`. The script runs 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5, and heals and cures Bleeding out to 3.5. Lost: the outer band, and the inner one is too fast (30 s instead of 36) | fractional multipliers and a second radius | no |
+| G10 In Combat | every damaging shot and lantern phase | left out. Lost: an icon | none | no |
+| G11 Rest between phases | all changes of phase: 5.4 s after a lantern phase, 5.2 s after a damage phase, 1.0 s before the first | a phase with no attacks and an `exitAfterSeconds` between two phases, on the boss and the rig. Lost: nothing in the fight; seven more entries in the phase lists, and the healing the player gets in the rest | none | no |
+| G12 The hit area is a square that does not turn | every shot | a body of 0.45 tiles is right from the side (0.503 tiles against 0.5), 0.04 short from above and 0.16 short on a diagonal; 85% of the area. A body of 0.50 gives 94%, and one of 0.53 gives 100% but reaches 0.04 too far sideways | a square player box for these shots. The plan fixes 0.45, so this is a question for the owner | no |
+
+**Suspected, and closed by data alone:** the walls with holes, moving boss included (phases 4 and 5: a wall does not follow him, and its places are fixed); the helpers that appear where the boss is (phase 2: his path does not depend on the player); the lists of pauses (phase 7). The bolt columns and the twirls at the corners need nothing new.
+
+**Not checked against a recording:** the tick, the unit of `Rotation`, the two size rules, and the movement of H1:47 and H2:35.
