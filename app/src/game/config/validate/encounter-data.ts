@@ -215,6 +215,8 @@ function validateSurviveZone(value: unknown, path: string): SurviveZone {
     reject(`${path}.maxChargeSeconds`, "must be at least chargeSeconds");
   const radiusTiles = positiveNumber(zone.radiusTiles, `${path}.radiusTiles`);
   const multiplier = zoneMultiplier(zone.clockMultiplier, `${path}.clockMultiplier`);
+  if (zone.sickBlocksHealing !== undefined && zone.healHpPerSecond === undefined)
+    reject(`${path}.sickBlocksHealing`, "needs healHpPerSecond");
   return Object.freeze({
     archetype: text(zone.archetype, `${path}.archetype`),
     radiusTiles,
@@ -223,6 +225,7 @@ function validateSurviveZone(value: unknown, path: string): SurviveZone {
     clockMultiplier: multiplier,
     ...optionalField(zone, "outer", path, (outer, outerPath) => validateOuter(outer, outerPath, radiusTiles, multiplier)),
     ...optionalField(zone, "healHpPerSecond", path, positiveNumber),
+    ...optionalField(zone, "sickBlocksHealing", path, onlyTrue),
     ...optionalField(zone, "curesBleeding", path, onlyTrue),
   });
 }
