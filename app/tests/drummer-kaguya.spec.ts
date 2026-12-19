@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import arenaData from "../src/game/data/arena.json" with { type: "json" };
 import encounterData from "../src/game/data/encounter.json" with { type: "json" };
 import kaguyaData from "../src/game/data/enemies/kaguya-drummer.json" with { type: "json" };
-import { finishCountdown, inspect, installControlledClock, seededUrl, startFromHome, stepUntil } from "./helpers.ts";
+import { NORTH_SEED, finishCountdown, inspect, installControlledClock, startFromHome, stepUntil } from "./helpers.ts";
 
 const kaguya = encounterData.encounters["drummer-kaguya"];
 
@@ -35,7 +35,7 @@ test("Drummer Kaguya starts from the Training list in the Moonlight courtyard, w
 test("a ?phase= link starts Thunder Dome, her first damage phase, at that phase", async ({ page }) => {
   test.setTimeout(120_000);
   const index = kaguyaData.phases.findIndex((phase) => phase.id === "phase-2-thunder-dome");
-  await page.goto(`${seededUrl()}&encounter=drummer-kaguya&phase=${index}`);
+  await page.goto(`./?seed=${NORTH_SEED}&encounter=drummer-kaguya&phase=${index}`);
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await finishCountdown(page, false);
   expect((await inspect(page)).enemyPhaseIds[0]).toBe("phase-2-thunder-dome");

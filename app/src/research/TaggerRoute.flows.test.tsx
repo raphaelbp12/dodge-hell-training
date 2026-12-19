@@ -68,11 +68,10 @@ test("every monster can be chosen under every encounter", async () => {
   render(<TaggerRoute />);
   const all = Object.keys(AUTHORED_MONSTER_FILES).toSorted();
   const encounterSelect = screen.getByRole("combobox", { name: "Encounter" });
-  for (const option of within(encounterSelect).getAllByRole("option").map((o) => (o as HTMLOptionElement).value)) {
+  const valuesOf = (select: HTMLElement) => Array.from((select as HTMLSelectElement).options, (option) => option.value);
+  for (const option of valuesOf(encounterSelect)) {
     await user.selectOptions(encounterSelect, option);
-    const monsters = within(screen.getByRole("combobox", { name: "Monster" }))
-      .getAllByRole("option")
-      .map((o) => (o as HTMLOptionElement).value);
+    const monsters = valuesOf(screen.getByRole("combobox", { name: "Monster" }));
     expect(monsters.toSorted()).toEqual(all);
   }
   await user.selectOptions(screen.getByRole("combobox", { name: "Monster" }), "crystal-worm-child-head");
