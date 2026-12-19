@@ -27,7 +27,7 @@ The run follows the orchestrated mode of the `implement-phase` skill. Where this
 - **The orchestrator coordinates.** It holds the order, the decisions and the agents' reports. It leaves implementation to agents and does the joining itself.
 - **One branch, one pull request.** The run's branch is `implement/moonlight-village`, made from the latest `main`. Nothing can be merged to `main` during the run, so the lanes branch from it and join it again locally.
 - **Lanes may run at the same time**, because each has a worktree of its own. Inside one worktree, only one agent implements at a time. Start a lane agent with `isolation: "worktree"`. Its first command is `git switch -c lane/<name> implement/moonlight-village`, because a new worktree may start from another commit; then `npm ci` in `app/`.
-- **Models.** `sonnet` for the sheets, the review and the lanes. `opus` for B's engine changes, for the critic, and for an item that failed twice. `haiku` for the `verifier`.
+- **Models.** `opus` at high effort for every analysis and study: the sheets, the Umi review and the footage studies, for all four bosses (the owner's instruction during the run, 2026-12-19, which replaced `sonnet`). `opus` also for B's engine changes, for the critic, and for an item that failed twice. `sonnet` for the lanes. `haiku` for the `verifier`.
 - **Every brief** names the worktree's root, the unit, the files it may change and the checks it may run, and says: run long commands in the foreground, commit locally after each phase, never push, and do not stop before the unit is finished. If an agent returns early, continue the same agent.
 - **Progress is written down.** After each unit and each phase, the orchestrator updates the table under "Progress" and commits, so that the run survives a full context.
 - **The run never asks and never waits for the owner.** An open choice is settled by the decisions below, then by the smaller option, and recorded under "Progress". It ends only when the critic has approved, the gates have run and CI has finished.
@@ -231,3 +231,7 @@ The orchestrator fills this in during the run.
 
 | Unit or phase | State | Commit | Decisions taken and notes |
 | ------------- | ----- | ------ | ------------------------- |
+| A1, first version | rejected by the owner | 59f4e18 | It compared Umi with our own notes, not with the sources. The owner reports many differences from the real fight: sprite and hitbox sizes, shot angles, cadence, and more cage rings in Rage than the real fight has |
+| A1, second version | running | - | Two Opus studies: the wiki and both fan games read first-hand, and recordings of the real fight (`umi-footage.md`). A document of ours excuses a difference only when it gives a real reason |
+| A2 sheets, first drafts | to be checked | 6b5f9b1 | Written on Sonnet and stopped before the end. An Opus agent for each dancer derives every number again from the script and finishes the sheet |
+| Dancers' footage study | running | - | Added after the owner's remark: recordings check the sizes, angles and cadences of Miko, Kaguya and Genji (`dancers-footage.md`). The sheets keep the extract's values; a measured disagreement is listed for the owner |
