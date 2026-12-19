@@ -40,9 +40,9 @@ Umi's 25 shots are client values that the wiki-based Kitsune Umi encounter could
 
 ## The Arena
 
-The fight centre is (122.5, 113.5) on the map. During the fight the floor outside x 115 to 130, y 104 to 122 becomes Ethereal Fog: 25 damage with Sick and Silenced. The free floor is therefore **15 x 18 tiles**, from 9.5 tiles north of the fight centre to 8.5 south, without its two northern corner tiles.
+The fight centre is (122.5, 113.5) on the map. During the fight the floor outside x 115 to 130, y 104 to 122 becomes Ethereal Fog: 25 damage with Sick and Silenced. The free floor is built as **15 x 19 tiles**, 9.5 tiles to the north and to the south of the fight centre, without its four corner tiles (dancers-footage.md, engine-gaps.md).
 
-`moonlight-courtyard` is that rectangle with two differences: it is centred on the fight centre, so its walls are half a tile further south, and its edge is a wall, not fog.
+`moonlight-courtyard` is that rectangle, centred on the fight centre, and its edge is a wall, not fog.
 
 ## Phases And What They Need
 
@@ -97,11 +97,12 @@ The bolts are named by their launch speed. All shot values match the wiki's Beau
 | No Healing and no Energized for 3 s after a lantern phase | the script gives both when a lantern phase ends; the Healing is worth at most 60 HP | the game has no Energized, and the 60 HP are left out (owner-decisions.md, point 12) |
 | The lantern itself is not drawn, only its circles | a lantern stands beside her | a hidden zone anchor, like Umi's (`miko-lantern` has the look `none`) |
 | The floor outside is a wall, and the four corner tiles are inside the free floor | Ethereal Fog outside the floor hurts (25 damage, Sick, Silenced) | a new kind of arena edge (owner-decisions.md, point 11) |
+| Autumn Leaves is always the picture 0xF2 | the extract picks one of six pictures (0xF2 to 0xF7) at random | looks only (E16); not built |
 | The eight phases come in the fixed order of the plan's table | the script draws the order of each dancer's phases at random, and the previous dancer circles the arena and shoots in damage phases | MV-2, MV-4 and MV-5 |
 
 ### Phases 2 To 5 (Lane C1)
 
-Sheet: [sheets/miko.md](sheets/miko.md), sections 2 to 5. Every fire of these phases is tested against its check values in `dancer-miko-natures-cycle.test.ts`, `dancer-miko-vestiges.test.ts`, `dancer-miko-falling-petals.test.ts` and `dancer-miko-everlasting-bloom.test.ts`. A phase rests 5.4 s (lantern phases) or 5.2 s (damage phases) before the next one. Her struck area is the extract's 2.0 x 2.0 tiles centred on her position, (`ignoresWalls`, no `offsetYTiles`); her sprite stands with its feet 0.5 tiles below that position (the client draws her shots 0.5 tiles above their points). The zone is the source's: 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5, at once, with the cure of Bleeding out to 3.5. Her lantern is born with the phase at the source's time and walks the source's path (`staysThroughSubPhases`), and the corner attack never repeats a corner (`neverRepeats`). The variants of MV-5: Nature's Cycle 1, Falling Petals 2.
+Sheet: [sheets/miko.md](sheets/miko.md), sections 2 to 5. Every fire of these phases is tested against its check values in `dancer-miko-natures-cycle.test.ts`, `dancer-miko-vestiges.test.ts`, `dancer-miko-falling-petals.test.ts` and `dancer-miko-everlasting-bloom.test.ts`. A phase rests 5.4 s (lantern phases) or 5.2 s (damage phases) before the next one, except phase 7, which rests 7.3 s before the finale (MoonlightVillage.cs.txt sets WaitMs 7300 when the last dancer's last phase comes next). Her struck area is the extract's 2.0 x 2.0 tiles centred on her position, (`ignoresWalls`, no `offsetYTiles`); her sprite stands with its feet 0.5 tiles below that position (the client draws her shots 0.5 tiles above their points). The zone is the source's: 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5, at once, with the cure of Bleeding out to 3.5. Her lantern is born with the phase at the source's time and walks the source's path (`staysThroughSubPhases`), and the corner attack never repeats a corner (`neverRepeats`). The variants of MV-5: Nature's Cycle 1, Falling Petals 2.
 
 Differences that these phases keep, besides those of Beauty is Solitary:
 
@@ -126,17 +127,21 @@ The owner asked on 2026-12-19 for the wiki's projectile sprites. Each was read f
 | ------ | ---------- | -------------- | ---- | ------- |
 | MV Large Cherry Petal | `VN35q0D.png` | 11 x 11 | 140 | points where it flies |
 | MV Flower Bolt | `1cvkfdD.png` | 8 x 8 | 100, 90 or 80 | points where it flies |
-| MV Leaf Scythe | `7VWsCHB.png` | 8 x 8 | 90 | spins at 240 degrees per second |
+| MV Leaf Scythe | `7VWsCHB.png` | 8 x 8 | 90 | spins 239 degrees a second (Rotation 240) |
 
-**Size.** Measured on 2026-12-19 in the owner's screenshot of the fight, as the square root of a sprite's area divided by its number of coloured cells:
+**Size.** The first reading from a screenshot (a petal 14.85, a leaf 11.75 cells a tile) is superseded by MV-19: `pixelsPerTile` is `1000 / Size` for an 8x8 sheet and `2000 / Size` for a 16x16 sheet, from the recreation's client. D measured what the game now draws (step D, 2026-12-19; `app/moonlight-shots.local/compare.mjs` draws each sprite at 60 pixels a tile and measures its coloured box; `comparison-miko.png` and `comparison-umi.png` hold the pictures). The difference row is the data's `pixelsPerTile` against the rule's value, as `compare.mjs` computes it: `(ppt - exp) / exp * 100`, a percentage.
 
-| In the screenshot | Pixels | Against the character | `pixelsPerTile` |
-| ----------------- | -----: | --------------------: | --------------: |
-| the character's height | 35 | 1 | - |
-| a petal cell, 16x16 sheet, size 140 (18 whole petals) | 3.03 | 0.087 | 14.85 |
-| a leaf cell, 8x8 sheet, size 90 (2 whole leaves) | 3.83 | 0.109 | 11.75 |
+| Measured | Miko (28 shots) | Umi (18 shots) |
+| -------- | --------------- | -------------- |
+| Our player's body | 0.567 x 0.467 tiles (config 0.556 x 0.467) | the same |
+| The boss, in the fight | 1.983 x 2.250 tiles | 2.333 x 2.083 tiles |
+| Width of a shot | 0.533 (petal-small-75) to 1.267 (warning-180) | 0.383 (rain-small) to 1.183 (curse-180) |
+| Difference from the rule (percentage of `pixelsPerTile`) | 0 on 8 shots, -0.01% on 8, -0.03% on 3, -0.04% on 4; the five shots petal, bolt, bolt-90, bolt-80 and leaf have a Size in the XML (140, 100, 90, 80, 90) and all five match | 0 on all 18 (the markers and rains are 0.4 to 0.67 tall, as their art is) |
+| Worst Miko shots | `miko-petal-scythe-85`, `miko-flower-star-120`, `miko-petal-bolt-120` and `miko-petal-spike-120`, each -0.04% | - |
 
-The character is about 26 pixels wide without its sword, and ours is 0.556 tiles wide. Its 35 pixels of height are the 0.778 tiles our character had before its hitbox, and with it its drawing, was cut to 0.467. Both give about 45 screenshot pixels for one of our tiles, so a petal (34 pixels, 0.75 tiles) keeps its ratio to the character's width. It looks larger next to our character's height than in the original, because of that cut. The bolts are not in the screenshot; they take the leaf's scale, as both come from an 8x8 sheet. At equal size a cell of the 16x16 sheet is drawn half as large as a cell of an 8x8 sheet, within 2%.
+The Miko differences are the rounded `pixelsPerTile` of the data against the exact `1000 / Size`: the largest is 0.04 percent, which is about 0.0004 tiles on a shot. They are not a rule of ours. The character's height is 0.467 tiles, 0.8 in the client; left at the run's default, open for the owner (owner-decisions 2 and 3), so every shot looks larger next to our character than in the original.
+
+**Screenshots.** `app/moonlight-shots.local/miko/` holds two pictures of each of the eight phases, `phase-N.png` at 9 to 12 s and `phase-N-b.png` 8 s later, and `rest.png`. They were taken on a graphics card (NVIDIA RTX 4080, Direct3D 11, through Chrome), all seventeen were looked at, and every shot is whole: the phase names read "Nature's Cycle" and "Life's Everlasting Bloom", the lantern's outer circle shows on the floor, and no shot is out of scale next to the character. Software rendering (SwiftShader, the Playwright default) draws pieces of turned sprites missing; the cause is not proven, and the same drawing path was there before this branch (deferred-work D81). The pictures of Umi (`app/moonlight-shots.local/umi/`, thirteen) were retaken the same way.
 
 Miko herself is our own drawing, on the boss card and in the fight. The client draws a character with its feet on its position and a shot 0.5 tiles above its point; we draw shots on their points, so her feet stand 0.5 tiles below her position, at 1000 / 140 = 7.143 cells a tile (16 rows, 2.24 tiles; `positionShare` 0.777). Her 2.0 x 2.0 struck area is centred on her position and she can pass the walls (`ignoresWalls`).
 
@@ -151,11 +156,11 @@ Sheet section 6 (damage, 46.4 s on the clock, `strikeClockMultiplier` 2, 5.2 s o
 | P9 to P16 | The eight leaf fires, copied from Beauty is Solitary | A fan takes one of 15 bearings 2.5 degrees apart instead of any within 17.5 |
 | P17, P18 | Two attacks each, `FROM-LIST` of the 12 places of the two helpers on a turning circle | None |
 
-Gap G6: the warning is a harmless moving shot; `staged` makes it harmless while it flies. The spin of the drawings (gap G7) and the hit area (the point rule of `projectiles.json`) are as in every phase.
+Gap G6: the warning is a harmless moving shot; `staged` makes it harmless while it flies. The Autumn Leaves picture (gap G7) and the hit area (the point rule of `projectiles.json`) are as in every phase.
 
 ### Youthful Spring
 
-Sheet section 7 (damage, 46.4 s, 5.2 s of rest after it). She follows the circle of 4.9 tiles at 31.6 degrees/s; fourteen fires, 23 attacks, tested in `dancer-miko-youthful-spring.test.ts`.
+Sheet section 7 (damage, 46.4 s, 7.3 s of rest after it, the script's WaitMs 7300 before the finale). She follows the circle of 4.9 tiles at 31.6 degrees/s; fourteen fires, 23 attacks, tested in `dancer-miko-youthful-spring.test.ts`.
 
 | Fire | How it is built | Difference from the script |
 | ---- | --------------- | -------------------------- |
@@ -168,11 +173,10 @@ The marker that circles at radius 5 never shoots and is not built: it has no sho
 
 ### Finale
 
-The extract's script repeats Beauty is Solitary for 60 s with the title "Finale" and, in that phase, the conditions of all three dancers: Sick, Drought, Pet Stasis and Silenced (`phase-8-finale`). The phase is a copy of phase 1 made by script (`dancer-miko-finale.test.ts` proves that its fifteen attacks equal phase 1's and that its first 20 s fire the same shots step for step), so every difference listed for Beauty Is Solitary above holds here too.
+The extract's script repeats Beauty is Solitary for 60 s with the title "Finale" and, in that phase, the conditions of all three dancers: Sick, Drought, Pet Stasis and Silenced (`phase-8-finale`). The phase is a copy of phase 1 made by script (`dancer-miko-finale.test.ts` proves that its fifteen attacks equal phase 1's and that its first 20 s fire the same shots step for step), so every difference listed for Beauty Is Solitary above holds here too. Like the script, the copy walks her to the centre at 8 tiles/s and creates the lantern at the centre, so this is no difference of ours.
 
 | Ours | Source | Why |
 | ---- | ------ | --- |
-| She walks to the centre at 8 tiles/s at the start, and the lantern starts at the arena centre | She is where the previous phase left her, the lantern at her side | The attacks that leave from her place (the two petal spirals) must leave from the centre, as in phase 1 |
 | The wiki describes a fight of its own ("Petals carried by the Wind") | The extract repeats her first lantern phase | Owner decision 2026-12-19: the extract is followed |
 
 ## Sage Genji: Encounter `sage-genji`

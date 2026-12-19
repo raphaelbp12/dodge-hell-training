@@ -31,7 +31,7 @@ const SHEET = {
     damage: 40,
     speed: 0.5,
     conditions: [{ key: "exposed", seconds: 5 }],
-    motion: { kind: "linear", rangeTiles: 2.5, spinDegreesPerSecond: 159 },
+    motion: { kind: "linear", rangeTiles: 2.5 },
     appearance: "umi-mine",
   },
   "umi-fourway": {
@@ -75,7 +75,7 @@ const SHEET = {
     damage: 80,
     speed: 3.5,
     conditions: [],
-    motion: { kind: "linear", rangeTiles: 21, spinDegreesPerSecond: 239 },
+    motion: { kind: "linear", rangeTiles: 21 },
     appearance: "umi-wall-110",
     rotationOffset: 45,
   },
@@ -84,7 +84,7 @@ const SHEET = {
     damage: 80,
     speed: 4,
     conditions: [],
-    motion: { kind: "linear", rangeTiles: 20, spinDegreesPerSecond: 239 },
+    motion: { kind: "linear", rangeTiles: 20 },
     appearance: "umi-wall",
     rotationOffset: 45,
   },
@@ -163,7 +163,7 @@ const SHEET = {
     damage: 30,
     speed: 2.3,
     conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 24, spinDegreesPerSecond: 159 },
+    motion: { kind: "linear", rangeTiles: 24 },
     appearance: "umi-star",
   },
   "umi-star-middle": {
@@ -171,7 +171,7 @@ const SHEET = {
     damage: 30,
     speed: 2,
     conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 24, spinDegreesPerSecond: 159 },
+    motion: { kind: "linear", rangeTiles: 24 },
     appearance: "umi-star",
   },
   "umi-star-slow": {
@@ -179,7 +179,7 @@ const SHEET = {
     damage: 30,
     speed: 1.7,
     conditions: [{ key: "exposed", seconds: 3 }],
-    motion: { kind: "linear", rangeTiles: 24.1, spinDegreesPerSecond: 159 },
+    motion: { kind: "linear", rangeTiles: 24.1 },
     appearance: "umi-star",
   },
   "umi-star-spiral": {
@@ -187,7 +187,7 @@ const SHEET = {
     damage: 40,
     speed: 2.7,
     conditions: [{ key: "exposed", seconds: 4 }],
-    motion: { kind: "linear", rangeTiles: 12, spinDegreesPerSecond: 159 },
+    motion: { kind: "linear", rangeTiles: 12 },
     appearance: "umi-star-125",
   },
   "umi-wave": {
@@ -363,4 +363,25 @@ test("the Umi projectile sheet keeps the Rage encounter's cost and timing data o
   const config = configOf("kitsune-umi");
   expect(config.projectiles["umi-marker-6"]).toBeDefined();
   expect(config.primaryArchetypeId).toBe("umi-controller");
+});
+
+// MV-14: the extract's sheets. Each shade of a picture is the grey of the template times the tint, so a tint is the
+// picture's middle shade divided by the grey's 214/255, per channel and at most 255.
+test("the stars keep one of the four colours of MV Firework Vortex (cells 270 to 273 of the 8x8 sheet)", () => {
+  for (const id of ["umi-star", "umi-star-125"])
+    expect(AUTHORED_APPEARANCES.appearances[id]!.tintChoices, id).toEqual(["#5EC3FF", "#FFFF87", "#66FF69", "#FF7513"]);
+  for (const id of ["umi-star", "umi-star-125"]) expect(AUTHORED_APPEARANCES.appearances[id]!.tintCycle, id).toBeUndefined();
+});
+
+test("the Firework Trail shots run through its ten pictures (cells 330 to 339 of the 16x16 sheet), 0.2 s each", () => {
+  const colors = ["#FF7837", "#FFB923", "#FFE018", "#B5E446", "#6EE663", "#63CFDC", "#5EC3FF", "#B6BFE8", "#ECBDC5", "#FF916B"];
+  for (const id of ["umi-curse", "umi-curse-180"])
+    expect(AUTHORED_APPEARANCES.appearances[id]!.tintCycle, id).toEqual({ secondsPerColor: 0.2, colors });
+});
+
+// MV Spirit Projectile (cells 366 to 375 of the 8x8 sheet, 0.2 s each): the middle shade of each cell times 255/214.
+test("the rain shots run through the ten pictures of MV Spirit Projectile, 0.2 s each", () => {
+  const colors = ["#FF7837", "#FFB923", "#FFE018", "#B5E446", "#6EE663", "#63CFDC", "#5EC3FF", "#B6BFE8", "#ECBDC5", "#FF916B"];
+  for (const id of ["umi-rain", "umi-rain-small"])
+    expect(AUTHORED_APPEARANCES.appearances[id]!.tintCycle, id).toEqual({ secondsPerColor: 0.2, colors });
 });

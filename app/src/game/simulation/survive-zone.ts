@@ -14,7 +14,7 @@ export function surviveClockStepTicks(
   config: EncounterConfig,
   chargeSteps: number,
   strikeMultiplier: number,
-  inOuter = false,
+  inOuter: boolean,
 ): number {
   if (config.surviveSeconds === undefined) return 1;
   const zone = config.surviveZone;

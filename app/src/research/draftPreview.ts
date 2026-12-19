@@ -130,7 +130,7 @@ export function projectilesOfVolley(input: {
       targetTiles,
     );
     if (pose) {
-      projectiles.push({ tagIndex, appearance, ...pose });
+      projectiles.push({ tagIndex, appearance, ageSeconds, ...pose });
       continue;
     }
     if (projectile.type !== "bomb" || !appearance.bomb) continue;

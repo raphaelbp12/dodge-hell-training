@@ -237,15 +237,6 @@ export function curvedShardOrientationAtAge(
   );
 }
 
-/** Body angle of a spinning `linear` shard at age `t`, whatever its heading; undefined for every other shard. */
-export function spinOrientationAtAge(
-  motion: BulletSpec["motion"],
-  ageSeconds: number,
-): number | undefined {
-  if (motion.kind !== "linear" || motion.spinDegreesPerSecond === undefined) return undefined;
-  return ((motion.spinDegreesPerSecond * Math.PI) / 180) * ageSeconds;
-}
-
 function isCurvedMotion(
   motion: BulletSpec["motion"],
 ): motion is Extract<BulletSpec["motion"], { kind: "turning" | "wavy" }> {
@@ -273,7 +264,7 @@ export function createShard(
   return {
     id,
     projectileId: projectile.id,
-    orientationRadians: spinOrientationAtAge(projectile.motion, 0) ?? orientationRadians,
+    orientationRadians,
     positionTiles: { ...positionTiles },
     velocityTilesPerSecond,
     ageSeconds: 0,
@@ -479,8 +470,6 @@ function moveShard(
       x: shard.positionTiles.x + shard.velocityTilesPerSecond.x * elapsedSeconds,
       y: shard.positionTiles.y + shard.velocityTilesPerSecond.y * elapsedSeconds,
     };
-    const spin = spinOrientationAtAge(projectile.motion, shard.ageSeconds + elapsedSeconds);
-    if (spin !== undefined) shard.orientationRadians = spin;
   }
   return (
     !shard.hasHitPlayer &&

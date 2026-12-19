@@ -41,6 +41,7 @@ export const MUTATE_GLOBS = [
   "!**/*.soak.test.ts",
   "!**/*.bench.ts",
   "!**/test-support.ts",
+  "!**/*-test-support.ts",
   "!src/research/previewDraw.ts",
   // Static user-facing copy: mutating text proves nothing.
   "!src/research/glossary.ts",

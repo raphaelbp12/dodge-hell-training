@@ -284,7 +284,7 @@ describe("point shot area", () => {
   });
 });
 
-test("neverRepeats is true, needs a drawGroup, and a hand-built group needs two sets (gap E16)", () => {
+test("neverRepeats is true, needs a drawGroup, and a hand-built group needs two sets (gap E21)", () => {
   const sets = (extra: object) => ({
     ...ring({}),
     volleyOrigins: { positionsTiles: [{ x: 1, y: 2 }, { x: 3, y: 4 }], jitterTiles: 0, jitterSteps: 1, randomSets: [{ weight: 1, indices: [0] }, { weight: 1, indices: [1] }], ...extra },

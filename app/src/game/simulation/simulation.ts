@@ -281,7 +281,7 @@ function advanceSurviveClock(state: SimulationState, aimRadians: number | null |
   state.strikeClockMultiplier = strikeMultiplierOf(state, aimRadians);
   const zone = state.config.surviveZone;
   if (zone === undefined) {
-    state.surviveClockTicks += surviveClockStepTicks(state.config, 0, state.strikeClockMultiplier);
+    state.surviveClockTicks += surviveClockStepTicks(state.config, 0, state.strikeClockMultiplier, false);
     return;
   }
   const { fixedStepSeconds } = state.config.simulation;

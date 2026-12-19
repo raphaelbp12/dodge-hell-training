@@ -25,8 +25,6 @@ export type AuthoredProjectileMotion =
   | Readonly<{
       kind: "linear";
       rangeTiles: number;
-      /** Clockwise spin of the body from world angle 0; without it the body keeps its heading. */
-      spinDegreesPerSecond?: number;
     }>
   | Readonly<{
       kind: "turning";
@@ -329,7 +327,6 @@ function validateProjectileMotion(
       return Object.freeze({
         kind: "linear",
         rangeTiles,
-        ...optionalField(motion, "spinDegreesPerSecond", path, finiteNumber),
       });
     if (kindLabel === "turning") {
       const turnRateDegreesPerSecond = finiteNumber(

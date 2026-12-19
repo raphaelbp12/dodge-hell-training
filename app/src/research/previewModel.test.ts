@@ -145,10 +145,10 @@ test.each([[0.5, 2], [1.5, 2], [1.75, 1]])("poseAtAge brings a boomerang back af
   expect(pose.positionTiles).toEqual({ x: 1 + tiles, y: 2 });
 });
 
-test("poseAtAge spins a spinning bullet from world angle 0 and leaves its path alone", () => {
+test("poseAtAge keeps a spinning bullet on its heading: the spin is the drawing's, not the pose's", () => {
   const mine = bulletOf(encounterConfigOf("kitsune-umi"), "umi-mine");
   const pose = poseAtAge(mine, { x: 1, y: 2 }, Math.PI / 2, 1)!;
-  expect(pose.orientationRadians).toBeCloseTo((159 * Math.PI) / 180, 9);
+  expect(pose.orientationRadians).toBe(Math.PI / 2);
   expect(pose.positionTiles.x).toBeCloseTo(1, 9);
   expect(pose.positionTiles.y).toBeCloseTo(2.5, 9);
 });

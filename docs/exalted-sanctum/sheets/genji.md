@@ -40,7 +40,7 @@ Shorthand for engine fields:
 | `TurnRate` swings the bearing seen from the launch point | confirmed in the path formula. With `CircleTurnDelay` as well (H2:6) the swing goes on while it circles, and `CircleTurnAngle` is ignored |
 | A shot is a point and the player a square reaching 0.5 tiles | confirmed, and no shot of Genji changes it (`CollisionMult` is absent). Our 0.45-tile body agrees **only from the side** (G12) |
 | `AngleCorrection` 1 is 45 degrees | confirmed against the drawings: it counts eighths of a turn, so 2 is `rotationOffsetDegrees: 90` and 7 is -45 |
-| `Rotation` is degrees per second | **not settled.** The extract has no drawing code. The old Flash client, as we remember it, divides the age in milliseconds by `Rotation` and takes radians: 150 is then 382 degrees per second, 180 is 318, 240 is 239 and 360 is 159. Miko's leaf (240) cannot tell the two readings apart |
+| `Rotation` is degrees per second | **settled: no.** It is milliseconds a radian, `57295.78 / Rotation` degrees a second clockwise, on the drawing object, so every shot with that object spins whatever its motion (the recreation's client, CombatSystem.cs, ShotTurn: `spin = t * 1000 / Rotation * Rad2Deg`). 150 is 382 degrees a second, 180 is 318, 240 is 239 and 360 is 159. The appearances carry it (`spinDegreesPerSecond`), the shots no longer do |
 | 1000 / Size and 2000 / Size | read from the recreation's client (one 8x8 cell is 0.1 tiles at Size 100); the pixelsPerTile columns below were first worked out with 1057 and 2079 and are 5.7% and 3.9% too high |
 | The extract's document: rain from 17 helpers; H3:14 "every 0.8 from 0.6"; H4:5 "every 0.8 from 1.0" | **wrong**: 18 helpers; pauses alternate 0.8, 0.6 and 0.8, 1.0, both from 0.6 |
 
@@ -503,7 +503,7 @@ Columns: damage; conditions and seconds; `Speed`; life in seconds; motion in our
 ### Motions The Converter Does Not Give
 
 - **Circle** (H1:19 to 21, H2:18 to 20): the shot flies straight for 0.333 s, then circles the point it left at 60.06 degrees/s counter-clockwise, at radius 1.0, 2.0, 2.33 or 3.0 tiles. `path` with `legs: [{seconds: 0.3333333333}, {seconds: 6.6666666667, turnDegrees: -90, turnRateDegreesPerSecond: -60.06, speedTilesPerSecond: v2}]`. Largest error 0.004 tiles. It ends after 400 degrees, so it goes round once and a little more.
-- **Standing** (G:8): the validator wants a positive speed, so `speedTilesPerSecond: 0.001`, `linear`, `rangeTiles: 0.011`, with `spinDegreesPerSecond` for its turn.
+- **Standing** (G:8): the validator wants a positive speed, so `speedTilesPerSecond: 0.001`, `linear`, `rangeTiles: 0.011`, with the turn drawn from its appearance's `spinDegreesPerSecond`.
 - **Warnings** (0 damage): `motion {kind: "staged", firstStageSeconds: life, nextProjectileId: "genji-warning-end"}` at speed 0, 3 or 10. A staged shot cannot hit, and takes speed 0. The end stage is a shot of 0 damage, speed 0.001, `rangeTiles: 0.00001` and no visible sprite, which is gone after one step. Give it the smallest body allowed: for that one step it could count a hit. H4:9 ends outside the walls, where it cannot.
 - H1:47 and H2:35 have **no** `Speed`. The path formula then reads 100, so they fly 10 tiles north in their second. The other warnings say 0 and stand still. Whether the client really moves them cannot be settled in the extract; a recording can. They are harmless either way.
 - **Twirl**: the helper of phase 2, not a shot. `genji-twirl` is a warning at speed 0 and `genji-twirl-moving` one at 3.5 tiles/s, both 3.0 s.
@@ -525,7 +525,7 @@ The converter's own output is used for the rest; H2:6 is within 0.029 tiles and 
 
 ### Drawings
 
-Cells and opaque sizes were read from the sheets' PNG files. "Turn" is `AngleCorrection` in our field `rotationOffsetDegrees`; "Spin" is the XML's `Rotation`, whose unit is not settled (see the rules above).
+Cells and opaque sizes were read from the sheets' PNG files. "Turn" is `AngleCorrection` in our field `rotationOffsetDegrees`; "Spin" is the XML's `Rotation`, in milliseconds a radian (see the rules above).
 
 | Drawing | Sheet | Cell | Opaque cells | Turn | Spin | Notes |
 | ------- | ----- | ---- | ------------ | ---: | ---: | ----- |
@@ -558,7 +558,7 @@ The 8x8 sheet is `moonlightVillageObjects8x8`, the 16x16 one `moonlightVillageOb
 | G5 A shot fired only with the player in front | phase 4 row 9 | fire always. Lost: the ring spares a player who is away from the centre in the script; ours fires about 1.6 times as many of these shots | a condition on an attack, for example `playerWithinDegrees: 25`, read at each shot and ending the burst when false | yes |
 | G6 A boss on a path that is not a plain circle | phases 2, 4, 5, 6 (start), 7, 8 | chains of `move-to-point` sub-phases: 59, 6, 16, 2, 46 and 30. Lost: at most 0.35 tiles in phase 2, less elsewhere; the files are long | `waypoint-loop` with arena places, counted from the start of the phase | no |
 | G7 A boss outside the arena | phase 4 walk; 7 circle; 5 two corners | stop him at the wall; his shots still leave from the right place through the rig. Lost: he stands up to 2.2 tiles nearer, inside the player's floor | a flag on an enemy that leaves out the clamp to the arena | no |
-| G8 Drawing: spin on a curved or accelerating shot, two or three frames, a random picture | H1:0, H1:28, H1:30, H1:37, HA:1, H2:6 to 9, H3:2; Bolt Variant, Warning; Bubble | no spin there, one frame, the first picture. Lost: looks only | let `spinDegreesPerSecond` apply to every motion; frames in an appearance | no |
+| G8 Drawing: two or three frames, a random picture | Bolt Variant, Warning; Bubble | one frame, the first picture. Lost: looks only (the spin now follows the drawing, on every motion) | frames in an appearance | no |
 | G9 The lantern | phases 1, 3, 5, 8 | `surviveZone` with radius 1.75 and `clockMultiplier: 2`. The script runs 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5, and heals and cures Bleeding out to 3.5. Lost: the outer band, and the inner one is too fast (30 s instead of 36) | fractional multipliers and a second radius | no |
 | G10 In Combat | every damaging shot and lantern phase | left out. Lost: an icon | none | no |
 | G11 Rest between phases | all changes of phase: 5.4 s after a lantern phase, 5.2 s after a damage phase, 1.0 s before the first | a phase with no attacks and an `exitAfterSeconds` between two phases, on the boss and the rig. Lost: nothing in the fight; seven more entries in the phase lists, and the healing the player gets in the rest | none | no |
@@ -566,4 +566,4 @@ The 8x8 sheet is `moonlightVillageObjects8x8`, the 16x16 one `moonlightVillageOb
 
 **Suspected, and closed by data alone:** the walls with holes, moving boss included (phases 4 and 5: a wall does not follow him, and its places are fixed); the helpers that appear where the boss is (phase 2: his path does not depend on the player); the lists of pauses (phase 7). The bolt columns and the twirls at the corners need nothing new.
 
-**Not checked against a recording:** the tick, the unit of `Rotation`, the two size rules, and the movement of H1:47 and H2:35.
+**Not checked against a recording:** the tick, the two size rules, and the movement of H1:47 and H2:35.

@@ -52,7 +52,7 @@ test("a drill of Vestiges of Bygone Seasons has her lantern and the two edge wal
   // About 2.5 s of fight in 250 ms frames with a page round trip each; CPU-starved runners are far slower.
   test.setTimeout(120_000);
   await drill(page, "phase-3-vestiges-of-bygone-seasons");
-  // The walkers spawn on the first steps and her second sub-phase spawns the lantern at 1.8 s: 20 frames is the floor, about 10 are needed.
+  // The walkers and the lantern are born with the phase (the lantern only appears on screen after a few frames): 20 frames is the floor, about 10 are needed.
   const view = await stepUntil(
     page,
     () => inspect(page),
@@ -76,7 +76,7 @@ test("a drill of Falling Petals is a damage phase with no lantern and no conditi
 test("a drill of Life's Everlasting Bloom has her lantern and Sick", async ({ page }) => {
   test.setTimeout(120_000);
   await drill(page, "phase-5-lifes-everlasting-bloom");
-  // Her second sub-phase spawns the lantern at 0.6 s: 20 frames is the floor, about 3 are needed.
+  // The lantern is born with the phase: 20 frames is the floor, about 3 are needed.
   const view = await stepUntil(page, () => inspect(page), (state) => enemyCount(state, "miko-lantern") === 1, 20);
   expect(view.enemyPhaseIds[0]).toBe("phase-5-lifes-everlasting-bloom");
   const conditions = page.getByRole("list", { name: "Active conditions" }).getByRole("listitem");

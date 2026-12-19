@@ -38,6 +38,14 @@ test("a tint cycle takes its colours in turn and starts again; without one the s
   expect(shardSpriteTint({}, 3)).toBe(0xffffff);
 });
 
+test("a shard with tint choices keeps the one colour its id picks, whatever its age, and the choices all occur", () => {
+  const tintChoices = ["#5EC3FF", "#FFFF87", "#66FF69", "#FF7513"];
+  const colourOf = (id: number, age: number) => shardSpriteTint({ tintChoices }, age, id);
+  for (let id = 0; id < 50; id++) expect(colourOf(id, 7)).toBe(colourOf(id, 0));
+  const seen = new Set(Array.from({ length: 50 }, (_, id) => colourOf(id, 0)));
+  expect([...seen].sort()).toEqual(tintChoices.map((c) => Number.parseInt(c.slice(1), 16)).sort());
+});
+
 // The engine's rule for a shot without a hit square: its drawn pixels are its hit. The Umi shots now carry a hit square
 // of their own (the extract's), so this builds them without it, and the other fights that rely on the rule stay covered.
 test.each([
@@ -104,4 +112,12 @@ test.each([
       }),
     );
   }
+});
+
+// The extract's Rotation is on the drawing object: the sprite turns clockwise from its heading, drawing only.
+test("a spinning sprite turns by its spin times the shard's age on top of heading and offset", () => {
+  const appearance = { rotationOffsetDegrees: 45, spinDegreesPerSecond: 90 };
+  expect(shardSpriteRotation(appearance, 1.1, 0, 2)).toBeCloseTo(1.1 + Math.PI / 4 + Math.PI, 12);
+  expect(shardSpriteRotation(appearance, 1.1, 0)).toBeCloseTo(1.1 + Math.PI / 4, 12);
+  expect(shardSpriteRotation({ rotationOffsetDegrees: 45 }, 1.1, 0, 2)).toBeCloseTo(1.1 + Math.PI / 4, 12);
 });

@@ -6,7 +6,7 @@
 
 Our best evidence says a shot is a point that hits within 0.5 tiles of the player on both axes: a 1.0 x 1.0 square.
 
-The recreation's client code now confirms it (next section). It is still **not proven for the current Exalt game**: Exalt's own hit formula is not known.
+The recreation's client code confirms it (next section), and the owner considers the hitbox settled (2026-12-19), after a study of the recreation's client. It is no longer an open point. One factual note remains: Exalt's own run-time formula was not read, while its data fits the same square.
 
 ## The recreation's client (the strongest source)
 

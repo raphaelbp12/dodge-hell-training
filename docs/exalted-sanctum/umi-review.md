@@ -61,7 +61,7 @@ The rows have new numbers. Documents written before this version use the old one
 | 6 | The Finale lacks its top and bottom walls | nothing | eight rows of flames (80 damage, 3.5 t/s, X) at 7, 8, 9 and 10 tiles north and south, neighbours in opposite directions, one each every 0.408 s, all phase long (R; W lists the shot) | **wrong** | 9 |
 | 7 | The Finale's fence has another shape | 45 degrees; 34 shots every 0.5 s | 38 degrees; six lanes a side that cross the middle at 6.9, 8.0, 9.2, 10.4, 11.5 and 12.7; each lane every 0.6 s, neighbours half a beat apart; 40 shots a second (R) | **wrong** | 9 |
 | 8 | A player who follows the lantern never sees the Finale's later stages | beside the lantern the phase ends at 31.5 s; explosions start at 12 s of firing and the rainbow ring never comes | the phase lasts 38 to 41.5 s; explosions from 11.9 s, coloured from about 33 s (R) | **wrong** | 2, 9 |
-| 9 | No Climax | the fourth stage does not exist | "The fire rate of all attacks significantly increases" (W). R saw the name, and the explosions kept their 3.6 s beat until 37 s | **wrong**, value open | stays |
+| 9 | No Climax | the fourth stage does not exist | "The fire rate of all attacks significantly increases" (W). R saw the name, and the explosions kept their 3.6 s beat until 37 s | **wrong**, value open | left out: the Climax needs a fire-rate number that no source gives (owner-decisions 8) |
 
 ### B. Cadence, Angles And Movement
 
@@ -85,48 +85,51 @@ The rows have new numbers. Documents written before this version use the old one
 | 25 | Her Procession path | right first | left first; the same speed and lap (R) | **wrong** | 6 |
 | 26 | Remembrance starts all at once | every attack within 0.5 s | a build-up over 11 s (R) | **wrong** | 7 |
 | 27 | Remembrance's beat | 0.4 s | 0.408 s (R) | **wrong**, small | 7 |
-| 28 | The lantern's way out in Remembrance | always the same direction | another direction each time (R) | **wrong**, small | stays |
-| 29 | Walls and rows before the phase | start with the phase | about 1 s before the phase bar (R) | **wrong**, small | stays |
+| 28 | The lantern's way out in Remembrance | always the same direction | another direction each time (R) | **wrong**, small | left out: the engine draws a random bearing (`drift-rest-orbit-cycle`, which Umi's Finale lantern uses); what is missing is sharing that bearing with the orange flame opposite. Not in "Suspected Gaps", and its source is a recording, not the extract (MV-10) |
+| 29 | Walls and rows before the phase | start with the phase | about 1 s before the phase bar (R) | **wrong**, small | left out: starting a wall before its phase needs an engine feature not in "Suspected Gaps", and its source is a recording, about 1 s (MV-10) |
 
 ### C. Pictures
 
 | # | Difference | Ours | Deciding source's value | Label | Step |
 | - | ---------- | ---- | ----------------------- | ----- | ---- |
 | 30 | Her size | 2.53 x 2.27 tiles | idle 2.04 tiles tall (X); 2.2 x 1.95 (R) | **wrong** | 1 |
-| 31 | Her poses | one still drawing | a side view while she walks; 2.45 x 2.75 tiles with ribbons in the Finale; a cauldron beside her in Remembrance (R) | **wrong** | stays |
+| 31 | Her poses | one still drawing | a side view while she walks; 2.45 x 2.75 tiles with ribbons in the Finale; a cauldron beside her in Remembrance (R) | **wrong** | left out: a drawing, the owner's open choice (owner-decisions 9) |
 | 32 | Her shots leave her middle | the sprite is centred on the shots' origin | they leave her feet (R, UP) | **wrong** | 1 |
-| 33 | Spinning shots | wall, mine and stars 60 deg/s counter-clockwise | clockwise: wall 239 deg/s, mine and stars 159 (X `Rotation` 240 and 360, in milliseconds a radian) | **wrong** | 5 |
-| 34 | The scythe does not spin | 0 | 239 deg/s clockwise (X); about 240 (R, which confirms the reading of `Rotation`) | **wrong** | stays |
-| 35 | The two flames of Remembrance are invisible | not drawn | a green one 2 tiles out, an orange one 5 tiles out (W, R) | **wrong** | stays |
-| 36 | The lantern is invisible | a disc on the floor | a lantern, grey when off and yellow when lit (R) | **wrong** | stays |
+| 33 | Spinning shots | wall, mine and stars 60 deg/s counter-clockwise | clockwise: wall 239 deg/s, mine and stars 159 (X `Rotation` 240 and 360, in milliseconds a radian; the turn is the drawing's, so it applies to every shot with that object) | **wrong** | built in D (MV-14) |
+| 34 | The scythe does not spin | 0 | 239 deg/s clockwise (X); about 240 (R, which fits both readings of `Rotation`: it proves nothing about the unit) | **wrong** | built in D (MV-14, the scythe `Rotation` 240, on the drawing) |
+| 35 | The two flames of Remembrance are invisible | not drawn | a green one 2 tiles out, an orange one 5 tiles out (W, R) | **wrong** | left out: a drawing, the owner's open choice (owner-decisions 9) |
+| 36 | The lantern is invisible | a disc on the floor | a lantern, grey when off and yellow when lit (R) | **wrong** | left out: a drawing, the owner's open choice (owner-decisions 9) |
 | 37 | The nova's harmless flames | 0.5 x 0.75 tiles | about 0.4 tiles wide (R) | **wrong** | 4 |
-| 38 | The stars' colours | each star changes tint every 0.5 s | each star keeps one of four colours (X) | **wrong** | stays |
-| 39 | The rainbow shots' colours | five tints, 0.5 s each | ten pictures, 0.2 s each (X) | **wrong**, small | stays |
-| 40 | The explosion's warning | a circle | a triangle that points at the centre (R) | **wrong**, small | stays |
-| 41 | The fence is not announced | nothing | moving triangles on the floor for about 2 s (R) | **wrong**, small | stays |
-| 42 | The player is too small next to everything | 0.556 x 0.467 tiles | 8 cells of 0.1 tile: 0.8 tall, 0.7 to 0.83 wide with the weapon (R) | **wrong**, whole game | stays |
+| 38 | The stars' colours | each star changes tint every 0.5 s | each star keeps one of four colours (X) | **wrong** | built in D (MV-14, `RandomTexture` of four, `tintChoices`) |
+| 39 | The rainbow shots' colours | five tints, 0.5 s each | ten pictures, 0.2 s each (X) | **wrong**, small | built in D (MV-14, the Firework Trail's ten frames, `tintCycle`) |
+| 40 | The explosion's warning | a circle | a triangle that points at the centre (R) | **wrong**, small | left out: a drawing, the owner's open choice (owner-decisions 9) |
+| 41 | The fence is not announced | nothing | moving triangles on the floor for about 2 s (R) | **wrong**, small | left out: a drawing, the owner's open choice (owner-decisions 9) |
+| 42 | The player is too small next to everything | 0.556 x 0.467 tiles | 8 cells of 0.1 tile: 0.8 tall, 0.7 to 0.83 wide with the weapon (R) | **wrong**, whole game | left out: left at the run's default, open for the owner (owner-decisions 2 and 3) |
 | 43 | Every shot is 5.7% smaller in tiles than in the recordings once step 4 is done | `1057 / Size` | `1000 / Size` (R) | **owner's choice**: the plan's fixed rule | stays |
 
 ### D. Rules Around The Fight
 
 | # | Difference | Ours | Deciding source's value | Label | Step |
 | - | ---------- | ---- | ----------------------- | ----- | ---- |
-| 44 | Missing phases | 4 phases | 7 a fight: five from a pool, then Rage, then the Finale. Ours lacks Spirited Away, Playful Chase, Light Show, Fireworks Display and Bright Flares (R); W adds the True form | **wrong**, new content | stays |
+| 44 | Missing phases | 4 phases | 7 a fight: five from a pool, then Rage, then the Finale. Ours lacks Spirited Away, Playful Chase, Light Show, Fireworks Display and Bright Flares (R); W adds the True form | **wrong**, new content | left out: five phases of new content, the owner's open choice (owner-decisions 5) |
 | 45 | Place of Rage | second | second to last (R) | **wrong** | 2 |
-| 46 | Order of the other phases | fixed | random (W, R) | **wrong** | stays (MV-2) |
+| 46 | Order of the other phases | fixed | random (W, R) | **wrong** | left out: random order is deferred item D46 (MV-2, owner-decisions 6) |
 | 47 | Conditions | Sick only | Pet Stasis, Silenced, Sick and Drought (W) | **wrong** | 1 |
-| 48 | In Combat, and Stunned in the Last Word | none | W | **wrong**, no effect on dodging | stays |
-| 49 | Healing between phases | none | 3 s of Healing and Energized after each phase (W) | **wrong** | stays |
-| 50 | The edge of the arena | a wall | fog that hurts: 25 damage, Sick and Silenced (X) | **wrong** | stays |
+| 48 | In Combat, and Stunned in the Last Word | none | W | **wrong**, no effect on dodging | left out: the conditions In Combat and Stunned do not exist in this game and need an engine feature not in "Suspected Gaps" (MV-10) |
+| 49 | Healing between phases | none | 3 s of Healing and Energized after each phase (W) | **wrong** | left out: healing between phases, the owner's open choice (owner-decisions 12) |
+| 50 | The edge of the arena | a wall | fog that hurts: 25 damage, Sick and Silenced (X) | **wrong** | left out, and this is an unbuilt feature listed for the owner: the extract is the source (X), the fog is not built, the edge stays a wall (owner-decisions 11) |
 | 51 | Reach of the lantern | radius 3 | 2.4 (UP; X, W and R do not say) | **wrong** | 1 |
-| 52 | How the lantern speeds up the clock | nothing for 3 s, then twice as fast | gradually over 2.5 s, fading over 1.25 s (UP) | **wrong** | stays |
+| 52 | How the lantern speeds up the clock | nothing for 3 s, then twice as fast | gradually over 2.5 s, fading over 1.25 s (UP) | **wrong** | left out: a gradual speed-up needs an engine feature not in "Suspected Gaps", and its source is another fan game, not the extract (MV-10) |
 | 53 | Length of a phase | 60 s of the clock, 31.5 s beside the lantern | 38 to 45.7 s beside the lantern (R) | **wrong** | 2 |
 | 54 | Wall, rain and fence fly too far | 22.5, 22 and 15 tiles | 20, 20 and 12 (X, W) | **wrong** | 5 |
 | 55 | Between two phases | 3 s of pause inside three of the phases | 4 to 5 s of rest between phases, and no pause inside: shots begin with the phase (R) | **wrong** | 2 |
-| 56 | What she does in a rest | nothing | she walks to the centre and speaks; old shots fly on (R) | **wrong**, small | stays |
-| 57 | Stage names of the Finale | none | Gentle, Moderate, Intense, Climax (R) | **wrong**, small | stays |
+| 56 | What she does in a rest | nothing | she walks to the centre and speaks; old shots fly on (R) | **wrong**, small | left out: a boss that walks and speaks in a rest needs an engine feature not in "Suspected Gaps", and its source is a recording (MV-10) |
+| 57 | Stage names of the Finale | none | Gentle, Moderate, Intense, Climax (R) | **wrong**, small | left out: stage names need an engine feature not in "Suspected Gaps", and their source is a recording (MV-10) |
 | 58 | The player's start | (0, 3) | (0, 2) in UP; X, W and R are silent | **owner's choice** | stays |
 | 59 | The player's health and speed | 775 HP, 7.06 t/s | no source fixes them | **owner's choice** | stays |
+| 60 | The rain shots' colours | five tints, 0.5 s each (`umi-rain`, `umi-rain-small`) | ten pictures, 0.2 s each: MV Spirit Projectile animates cells 366 to 375 of `moonlightVillageObjects8x8` (X: `exalt_encounters_b24.xml`); their middle shades x 255/214 are the same ten colours as row 39 | **wrong**, small | built in D (`tintCycle`) |
+
+**Differences left out of the run, with their reasons.** Rows 34, 38, 39 and 60 are built (MV-14: the extract gives their values). Seventeen rows labelled **wrong** are not built, and none is called right: 9 (the Climax has no number, owner-decisions 8); 28, 29, 52, 56 and 57 (each needs an engine feature that is not in "Suspected Gaps" and whose source is a recording or another fan game, not the extract, so MV-10 forbids it); 31, 35, 36, 40 and 41 (drawings, owner-decisions 9); 42 (owner-decisions 2 and 3); 44 (owner-decisions 5); 46 (MV-2, deferred item D46); 48 (conditions that do not exist in this game, MV-10); 49 (owner-decisions 12); and 50, the fog at the edge: an unbuilt feature listed for the owner (owner-decisions 11), whose source is the extract.
 
 ## Sizes
 
@@ -165,7 +168,7 @@ Rule for the hit (MV-16): a point within 0.5 tiles of the player on both axes, f
 | Body | Ours | Source | Label |
 | ---- | ---- | ------ | ----- |
 | Umi at rest | 7.5 cells a tile, 2.53 x 2.27 tiles | `Size` 130 gives 7.83 cells a tile. X's idle picture is 15 x 16 cells: 1.92 x 2.04 tiles. Our drawing has 17 rows for the same height, so it takes **8.32** cells a tile: 2.28 x 2.04 | **wrong** |
-| Umi in the Finale | the same still | 2.45 x 2.75 (R) | **wrong**, stays |
+| Umi in the Finale | the same still | 2.45 x 2.75 (R) | **wrong**, left out (row 31) |
 | Where she is struck | 2.375 x 2, unused: she cannot be struck and hurts nobody by touch | `CustomHitbox` scale 2.0 (X): 1.0 tile each way around her position | **wrong**, recorded only: no phase of ours lets the player strike her |
 | Lantern zone | radius 3 | 2.4 (UP). X's dancers use 3.5, with full effect inside 1.75 | **wrong** |
 
@@ -272,7 +275,7 @@ The lantern, 5 tiles out at 20 deg/s clockwise, **matches** (R).
 
 ## Not Checked
 
-- The hit rule is the best evidence, not proof, for the current client: see [hitbox-evidence.md](hitbox-evidence.md).
+- The hit rule is settled (the owner, 2026-12-19; Exalt's own run-time formula was not read, while its data fits the same square): see [hitbox-evidence.md](hitbox-evidence.md).
 - The lantern's reach and the way it speeds up the clock rest on Umi Practice alone. No recording shows them.
 - The stars of the Finale, the half beat between the cage rings and the aim of her flame ring rest on Umi Practice. R is silent or does not contradict them.
 - R saw the start of the spirits in Remembrance only roughly (about 11 s).

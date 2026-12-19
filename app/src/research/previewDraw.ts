@@ -181,7 +181,7 @@ export function drawPreviewFrame(
     } else {
       context.save();
       context.translate(centre.x, centre.y);
-      context.rotate(shardSpriteRotation(appearance, projectile.orientationRadians, 0));
+      context.rotate(shardSpriteRotation(appearance, projectile.orientationRadians, 0, projectile.ageSeconds));
       context.drawImage(spriteOf(appearance), -width / 2, -height / 2, width, height);
       context.restore();
     }

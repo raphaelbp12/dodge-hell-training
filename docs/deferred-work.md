@@ -812,6 +812,16 @@ The tool, with a 5-sprite list the user confirmed, scores 10% found and 20% fals
 
 **Fidelity gap this leaves.** None for gameplay; the home screen keeps today's look and its Training / Challenge switch.
 
+### D81 - Turned Sprites Drawn With Pieces Missing Under Software Rendering
+
+**What.** Find and fix why a browser without a graphics card (software rendering, seen with SwiftShader) draws some turned projectile sprites with pieces missing. On a graphics card (NVIDIA RTX 4080, Direct3D 11) the same paused moments are whole. The cause is not proven. The same drawing path existed before the Moonlight Village branch.
+
+**Why deferred.** It was found while reviewing the Moonlight Village screenshots; it is outside that branch, and the owner has not approved a fix.
+
+**Blocked on.** A user decision that players without a graphics card matter, and a cause found by comparing the two renderers (the same paused moment drawn by SwiftShader shows pieces of turned sprites missing; drawn by the NVIDIA card through Direct3D 11 it is whole).
+
+**Fidelity gap this leaves.** Players whose browser has no graphics card may see turned sprites with pieces missing; the hit areas are unchanged.
+
 ## Out Of Scope - Not Planned
 
 These are standing non-goals from the original draft and the confirmed design. They are listed so a step never proposes them as an improvement.

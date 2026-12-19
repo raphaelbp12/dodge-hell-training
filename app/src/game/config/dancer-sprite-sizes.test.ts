@@ -4,6 +4,11 @@ import appearances from "../data/projectile-appearances.json";
 // "Sprite Sizes" rule 6 of docs/exalted-sanctum/moonlight-village-plan.md. Each row: appearance, sheet (8 for 8x8, 16 for 16x16), the `Size` of a shot that uses it, the drawing's object (its `File` is the sheet), and that shot's object and projectile id, all in the object XML, so a reader can check a row there: `<Object id=shooter><Projectile id=n>` has `ObjectId` and `Size`.
 const SHEET_NUMERATOR = { 8: 1000, 16: 2000 } as const;
 const SIZES: readonly (readonly [string, 8 | 16, number, string, string, number])[] = [
+  ["miko-petal", 16, 140, "MV Large Cherry Petal", "MV Dancer Miko", 28],
+  ["miko-bolt", 8, 100, "MV Flower Bolt", "MV Pattern Helper A", 32],
+  ["miko-bolt-90", 8, 90, "MV Flower Bolt", "MV Pattern Helper A", 34],
+  ["miko-bolt-80", 8, 80, "MV Flower Bolt", "MV Pattern Helper A", 36],
+  ["miko-leaf", 8, 90, "MV Leaf Scythe", "MV Pattern Helper 2", 16],
   ["miko-petal-small-100", 8, 100, "MV Small Petal", "MV Dancer Miko", 7],
   ["miko-petal-small-90", 8, 90, "MV Small Petal", "MV Dancer Miko", 11],
   ["miko-petal-small-75", 8, 75, "MV Small Petal", "MV Pattern Helper 1", 15],
@@ -98,7 +103,7 @@ test.each(SIZES)("%s draws %i-sheet Size %i at 1000 or 2000 divided by Size, wit
 
 test("every added dancer appearance is in the table", () => {
   const listed = new Set(SIZES.map(([id]) => id));
-  const added = Object.keys(appearances.appearances).filter((id) => /^(miko|kaguya|genji)-.*-\d+$/.test(id) && !/^miko-bolt-(80|90)$/.test(id));
+  const added = Object.keys(appearances.appearances).filter((id) => /^(miko|kaguya|genji)-.*-\d+$/.test(id));
   expect(added.filter((id) => !listed.has(id))).toEqual([]);
-  expect(listed.size).toBe(83);
+  expect(listed.size).toBe(88);
 });

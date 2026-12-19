@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { primaryArchetype } from "../config/encounter/lookup";
 import type { ConditionKey } from "./conditions";
 import { hasCondition } from "./conditions";
-import { phaseIndexOf, recordPhase } from "./miko-b-support";
+import { phaseIndexOf, recordPhase } from "./miko-b-test-support";
 import { MIKO, SLOW, STEP } from "./miko-test-support";
 import { IDLE_INPUT } from "./test-support";
 import { advanceSimulation, createSimulation } from "./simulation";

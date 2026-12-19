@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { byTime, expectLeafFires, recordPhase } from "./miko-b-support";
+import { byTime, expectLeafFires, recordPhase } from "./miko-b-test-support";
 import { SLOW, TIME_SLACK, apart, distance, expectBearings, polar, wrap, type Shot } from "./miko-test-support";
 
 // Floral Burst (damage phase) against docs/exalted-sanctum/sheets/miko.md, section 6. Numbers typed from the sheet.

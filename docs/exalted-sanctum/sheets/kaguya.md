@@ -662,7 +662,7 @@ None is decided here. "Table" says whether the plan's "Suspected Gaps" lists it.
 | G11 | Animated and half-transparent pictures, random picture | warnings, strikes, Long Lightning | one still frame in full colour, or `tintCycle`. Lost: the flicker. Warnings look heavier than in the game | frames and alpha in an appearance | no |
 | G12 | Hit areas: the 0.5 square and round areas | every shot and strike | body 0.45 and the octagon. Lost: up to 0.19 tiles on a diagonal | a point test against a square of 0.5 (closed by E18 (`hitSquareHalfTiles`)) | no |
 | G13 | Clock bonus: 60, 54 and 36 s, two zones | lantern phases | multiplier 2 in one zone. Lost: the outer zone; the best case is 5.5 s shorter | a multiplier of 5/3 and a second radius | no |
-| G14 | Spin on a curved shot | K-2, K-3, K-8 | none: the ball does not turn. A small loss | `spinDegreesPerSecond` on `path` | no |
+| G14 | Spin on a curved shot | K-2, K-3, K-8 | built: the spin is the drawing's (`spinDegreesPerSecond` on the appearance), whatever the motion | - | yes |
 | G15 | An orbit stops for good at a wall | 1.7, 1.8 | body of at most 1.0 | move on along the circle when the wall stops the body | no |
 
 **Recommended for an engine change**: G5 first, because it makes a wrong fight without any error, then G2. Both are small, but neither is in the plan's table, so MV-10 does not allow them in this run.

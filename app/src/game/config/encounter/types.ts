@@ -21,8 +21,6 @@ export type ProjectileMotion =
   | Readonly<{
       kind: "linear";
       rangeTiles: number;
-      /** Clockwise spin of the body from world angle 0; without it the body keeps its heading. */
-      spinDegreesPerSecond?: number;
     }>
   | Readonly<{
       kind: "turning";
@@ -102,6 +100,10 @@ export type ProjectileAppearanceSpec = Readonly<{
   rotatesWithHeading?: boolean;
   /** Colours the drawn sprite is multiplied by in turn, from the shard's birth. Drawing only. */
   tintCycle?: Readonly<{ secondsPerColor: number; colors: readonly string[] }>;
+  /** Colours the drawn sprite may be multiplied by; each shard keeps the one its id picks. Drawing only. */
+  tintChoices?: readonly string[];
+  /** Clockwise turn of the drawing from its heading, degrees a second of the shard's age: the extract object's `Rotation` (ms a radian). Drawing only. */
+  spinDegreesPerSecond?: number;
   bomb?: ProjectileBombSpec;
 }>;
 

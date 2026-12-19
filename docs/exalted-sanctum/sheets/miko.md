@@ -54,11 +54,11 @@ Angles: 0 east, 90 south, positive clockwise. Places: tiles from the fight centr
 
 **Differences that every phase keeps**, beyond its own list:
 
-1. The source waits 5.4 s after a lantern phase and 5.2 s after a damage phase with no attacks; we wait 0 (gap G10).
+1. The source waits 5.4 s after a lantern phase and 5.2 s after a damage phase with no attacks, and 7.3 s after Youthful Spring before the finale; we wait the same (the rests are built).
 2. Any volley due at 0 s fires one step (0.017 s) later.
 3. Hit area: see the table above (gap G9).
 4. The clock's speed inside the lantern's zones (gap G8). In a damage phase her health also follows the player's damage, which we replace by the factor 2.
-5. Warning triangles are 30% see-through in the source and solid here; drawings that spin do so only on a `linear` shot (gap G7).
+5. Warning triangles are 30% see-through in the source and solid here; every drawing with a `Rotation` spins, whatever its shot's motion (the spin is the drawing's, `spinDegreesPerSecond` on the appearance); Autumn Leaves draws one of its six pictures (gap G7).
 6. When Miko is not the first dancer, the previous dancer circles and shoots in her damage phases. The plan leaves that out (MV-4).
 
 ### The Eight Leaf Fires
@@ -119,7 +119,7 @@ All run to the end of the phase. Six fires, seven attacks. What the shots do: Mi
 - N5: 0: (6.973, 0.610) -> 5, (1.575, 6.821) -> 77, (-6.000, 3.605) -> 149, (-5.283, -4.592) -> 221, (2.735, -6.444) -> 293. 0.2: every angle + 5. 0.4: + 10.
 - N6: 7: (0.715, -9.974) -> 120.1, 140.1; (9.974, 0.715) -> 210.1, 230.1; (-0.715, 9.974) -> 300.1, 320.1; (-9.974, -0.715) -> 30.1, 50.1. 9: every angle - 37.4. 11: - 74.8.
 
-**Still different:** for the first 0.83 s she is up to 0.82 tiles off, which moves one pair of N1 by 0.76; the random circles take one of 12 starts 3 degrees apart; Miko:23 and 24 also give In Combat, which does not exist here, and their path is within 0.048 tiles; the spin of five drawings. The variant is fixed where the source draws one of four.
+**Still different:** for the first 0.83 s she is up to 0.82 tiles off, which moves one pair of N1 by 0.76; the random circles take one of 12 starts 3 degrees apart; Miko:23 and 24 also give In Combat, which does not exist here, and their path is within 0.048 tiles; the Autumn Leaves picture (gap G7). The variant is fixed where the source draws one of four.
 
 ## 3. Vestiges Of Bygone Seasons (lantern, 60 s)
 
@@ -352,21 +352,21 @@ The mirrored copy has every turn rate negated and the heading 17.7 **counter**-c
 
 ### Drawings
 
-Sheets: `moonlightVillageObjects8x8Embed_.png` and `moonlightVillageObjects16x16Embed_.png`. Opaque sizes are read from the PNG. None is named Invisible or has Size 0. `rotationOffsetDegrees` is 45 for `AngleCorrection` 1 and 90 for 2; a drawing without one spins at the given degrees per second. Ratio is the drawn width to our player's 0.556 tiles.
+Sheets: `moonlightVillageObjects8x8Embed_.png` and `moonlightVillageObjects16x16Embed_.png`. Opaque sizes are read from the PNG. None is named Invisible or has Size 0. `rotationOffsetDegrees` is 45 for `AngleCorrection` 1 and 90 for 2; the spin is `57295.78 / Rotation` degrees a second, clockwise, on the appearance (the drawing's, whatever the motion). Ratio is the drawn width to our player's 0.556 tiles.
 
 Note: the `pixelsPerTile` and width figures in this table were worked out with 1057 and 2079; the data now uses 1000 and 2000 (see [the plan](../moonlight-village-plan.md#sprite-sizes)).
 
 | Drawing | Sheet, cell | Opaque | Turn | Shots at Size -> `pixelsPerTile`, width in tiles, ratio | Wiki image |
 | ------- | ----------- | ------ | ---- | ------------------------------------------------------- | ---------- |
-| MV Small Petal | 8x8, 0xF0 | 7 x 7 | 45, and spins at 720 | 100 (fans) -> 10.57, 0.662, 1.19. 90 (walls, edge petals) -> 11.74, 0.596, 1.07. 75 (still petal) -> 14.09, 0.497, 0.89 | B fills in |
-| MV Petal Scythe | 8x8, 0xEC | 7 x 8 | spins at 240 | 80 (`-slow`, `-stop`) -> 13.21, 0.530, 0.95. 85 (`-3`) -> 12.44, 0.563, 1.01. 90 (`-wait`) -> 11.74, 0.596, 1.07. 100 (edge) -> 10.57, 0.662, 1.19 | B fills in |
-| MV Flower Star | 8x8, 0xED | 8 x 8 | spins at 360 | 110 (ring star) -> 9.61, 0.833, 1.50. 120 (edge) -> 8.81, 0.908, 1.63 | B fills in |
-| MV Flower Star Variant | 8x8, 0xF9 | 8 x 8 | spins at 360 | 90 (the two turning stars) -> 11.74, 0.681, 1.23. 100 (`miko-star`) -> 10.57, 0.757, 1.36 | B fills in |
+| MV Small Petal | 8x8, 0xF0 | 7 x 7 | 45, and spins 80 degrees a second (Rotation 720) | 100 (fans) -> 10.57, 0.662, 1.19. 90 (walls, edge petals) -> 11.74, 0.596, 1.07. 75 (still petal) -> 14.09, 0.497, 0.89 | B fills in |
+| MV Petal Scythe | 8x8, 0xEC | 7 x 8 | spins 239 degrees a second (Rotation 240) | 80 (`-slow`, `-stop`) -> 13.21, 0.530, 0.95. 85 (`-3`) -> 12.44, 0.563, 1.01. 90 (`-wait`) -> 11.74, 0.596, 1.07. 100 (edge) -> 10.57, 0.662, 1.19 | B fills in |
+| MV Flower Star | 8x8, 0xED | 8 x 8 | spins 159 degrees a second (Rotation 360) | 110 (ring star) -> 9.61, 0.833, 1.50. 120 (edge) -> 8.81, 0.908, 1.63 | B fills in |
+| MV Flower Star Variant | 8x8, 0xF9 | 8 x 8 | spins 159 degrees a second (Rotation 360) | 90 (the two turning stars) -> 11.74, 0.681, 1.23. 100 (`miko-star`) -> 10.57, 0.757, 1.36 | B fills in |
 | MV Petal Bolt | 8x8, 0xEE | 6 x 6 | 45 | 110 (`-curse`) -> 9.61, 0.624, 1.12. 120 (`-sick`) -> 8.81, 0.681, 1.23 | B fills in |
 | MV Petal Spike | 8x8, 0xEF | 8 x 8 | 45 | 100 (`miko-spike`) -> 10.57, 0.757, 1.36. 120 (ring spikes) -> 8.81, 0.908, 1.63 | B fills in |
 | MV Large Cherry Petal | 16x16, 0x80 | 11 x 11 | 45 | 100 (ring petal) -> 20.79, 0.529, 0.95. 110 (burst petal) -> 18.90, 0.582, 1.05. 130 (blossoms) -> 15.99, 0.688, 1.24 | `VN35q0D.png`, template `miko-petal` exists |
-| MV Autumn Leaves | 8x8, one of 0xF2 to 0xF7 at random | 8 x 8 (0xF7: 8 x 7) | 45, and spins at 1080 | 100 (corner) -> 10.57, 0.757, 1.36. 110 (edge) -> 9.61, 0.833, 1.50 | B fills in |
-| MV Leaf Scythe | 8x8, 0xF8 | 8 x 8 | spins at 240 | 90 -> 11.74, 0.681, 1.23 | `7VWsCHB.png`, exists |
+| MV Autumn Leaves | 8x8, one of 0xF2 to 0xF7 at random | 8 x 8 (0xF7: 8 x 7) | 45, and spins 53 degrees a second (Rotation 1080) | 100 (corner) -> 10.57, 0.757, 1.36. 110 (edge) -> 9.61, 0.833, 1.50 | B fills in |
+| MV Leaf Scythe | 8x8, 0xF8 | 8 x 8 | spins 239 degrees a second (Rotation 240) | 90 -> 11.74, 0.681, 1.23 | `7VWsCHB.png`, exists |
 | MV Warning Projectile | 16x16, 0x72, 0x73, 0x74, 0.25 s each | 14 x 14 | 90 | 100 (star) -> 20.79, 0.673, 1.21. 150 (line) -> 13.86, 1.010, 1.82. 180 (corner) -> 11.55, 1.212, 2.18 | B fills in |
 | MV Autumn Leaves Alternate (not fired) | as Autumn Leaves | 8 x 8 | 45, no spin | 110, 130 -> 9.61, 8.13 | - |
 
@@ -384,10 +384,10 @@ The warning's three cells have one shape and differ only in colour, so one white
 | G4 | `wander` has no inner radius | boss of Falling Petals | `wander` with radius 3.6. Lost: some of her points lie within 1.8 tiles of the centre, so she sometimes takes very short legs | `minimumRadiusTiles` on `wander` | no |
 | G5 | Random waits between volleys | V7 to V26 | `cooldownChoicesSeconds` with nine values. **Nothing noticeable: closed by data** | none | yes |
 | G6 | A harmless moving shot | P1, P6, B4, Y5 (F2 is exact) | A 0-damage bullet still counts as a hit. `staged` is harmless while it flies: exact for the line warning, which ends outside the walls. The corner warning flies at an even 2.66 tiles/s instead of slowing from 4, and its end stage (0 damage, body 0.01 tiles, one step long) could count one hit in a rare case | `harmless: true` on a bullet, which skips its collision test | no |
-| G7 | Spin on shots that are not `linear`; random drawings; see-through pixels | every Small Petal, Scythe, Star and Autumn Leaf with a speed change or curve | They point where they fly. Autumn Leaves: one drawing each, different between the corner and edge shots. Only the looks change; the hit area is nearly round | Let `spinDegreesPerSecond` apply to `accelerating`, `path` and `staged` | no |
+| G7 | Random drawings; see-through pixels | Autumn Leaves | The extract draws one of six pictures (0xF2 to 0xF7) at random per shot; we draw 0xF2 for all. Only the looks change; the hit area is nearly round | Pictures chosen at random per shot (E16) | no |
 | G8 | The lantern clock: 1.67 times as fast within 1.75 tiles and 1.11 within 3.5, at once, with healing and the cure of Bleeding out to 3.5 | phases 1, 3, 5 | As phase 1: 2 times within 1.75 after 1 s. Staying close takes about 31 s instead of 36, staying at 3 tiles 60 instead of 54 | `clockMultiplier` as a fraction (30000 / 18000) and a second, outer radius with its own multiplier and the cure | no |
 | G9 | The hit area is a square that does not turn | every shot | A body of **0.50** instead of 0.45: reach 0.528 sideways, 0.484 up and down, 94% of the source's area instead of 85%. Needs a decision, because the plan fixes 0.45 | A shot's hit test as a point against a square of +-0.5 (closed by E18 (`hitSquareHalfTiles`)) | no |
-| G10 | 5.4 s of rest after a lantern phase, 5.2 s after a damage phase | every change of phase | A phase without attacks and with `exitAfterSeconds` between two phases. Costs six extra entries in the phase list | `restSeconds` on a phase | no |
+| G10 | 5.4 s of rest after a lantern phase, 5.2 s after a damage phase, 7.3 s after Youthful Spring before the finale | every change of phase | A phase without attacks and with `exitAfterSeconds` between two phases. Costs six extra entries in the phase list | `restSeconds` on a phase | no |
 
 Closed without a gap, although the plan suspected them: Miko's long lists (F1, as four attacks), the petal columns (F4, F5: 50 timed places, exact), helpers on a turning circle that fire full circles (B1, B2, P17, P18: lists of places, exact), the shared random angles of Floral Burst (hidden casters, exact).
 

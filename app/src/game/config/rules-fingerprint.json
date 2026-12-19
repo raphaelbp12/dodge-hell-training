@@ -29,7 +29,7 @@
   },
   "kitsune-umi": {
     "rulesVersion": "kitsune-umi-paladin-v7",
-    "sha256": "fc17eb960e08eea8b2f99e690dd022b71614c0e53cc7bd30e95e318c2134e0ce"
+    "sha256": "9a8a86fc7a8b1fa6a0a8923f4c3260e825bb2f6a6dd21866a096b44443fa8cf2"
   },
   "orrery": {
     "rulesVersion": "orrery-paladin-v5",
@@ -45,14 +45,14 @@
   },
   "dancer-miko": {
     "rulesVersion": "dancer-miko-paladin-v2",
-    "sha256": "9e757c16b178397b19b4e29b007ce002750d3dcdd32bd125d7ffd5ba4eae832d"
+    "sha256": "279463beced105e219deed3e966e3f66fa36adc70cfc1fdc7748de7f6695f8d5"
   },
   "sage-genji": {
     "rulesVersion": "sage-genji-paladin-v1",
-    "sha256": "d526b5f54f54dc60e8fefc8302a717770a5d40cfaf5321ca275745689cbb840e"
-   },
+    "sha256": "5b78cbdf4636a19de951b1f56ffee379316cdc7691a32ea758f7a965c4828e8f"
+  },
   "drummer-kaguya": {
     "rulesVersion": "drummer-kaguya-paladin-v1",
-    "sha256": "b377b61072117516b9342d5fa6ea2b35c8361cb4105feb29a12ed583cd6764d0"
+    "sha256": "959311b16a26a77253b7e45da3ddcd3eca548ed85108e32509c84b23db7fb588"
   }
 }
