@@ -255,16 +255,16 @@ test("isSurviveZoneLit is true from the threshold step on", () => {
 
 // Plan V61 DC-V61-7, DC-V61-8: a strike multiplier and the zone's never multiply; the larger applies.
 test("surviveClockStepTicks returns the larger of the strike multiplier and a lit zone's, and 1 without a goal", () => {
-  expect(surviveClockStepTicks(NO_ZONE, 0, 1)).toBe(1);
-  expect(surviveClockStepTicks(NO_ZONE, 0, 3)).toBe(3);
-  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS - 1, 1)).toBe(1);
-  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS - 1, 3)).toBe(3);
-  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS, 1)).toBe(2);
-  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS, 3)).toBe(3);
-  expect(surviveClockStepTicks({ ...WITH_ZONE, surviveZone: { ...ZONE, clockMultiplier: 4 } }, LIT_STEPS, 3)).toBe(4);
+  expect(surviveClockStepTicks(NO_ZONE, 0, 1, false)).toBe(1);
+  expect(surviveClockStepTicks(NO_ZONE, 0, 3, false)).toBe(3);
+  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS - 1, 1, false)).toBe(1);
+  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS - 1, 3, false)).toBe(3);
+  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS, 1, false)).toBe(2);
+  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS, 3, false)).toBe(3);
+  expect(surviveClockStepTicks({ ...WITH_ZONE, surviveZone: { ...ZONE, clockMultiplier: 4 } }, LIT_STEPS, 3, false)).toBe(4);
   const training: EncounterConfig = { ...BASE, surviveZone: ZONE };
-  expect(surviveClockStepTicks(training, LIT_STEPS, 3)).toBe(1);
-  expect(surviveClockStepTicks(BASE, 0, 3)).toBe(1);
+  expect(surviveClockStepTicks(training, LIT_STEPS, 3, false)).toBe(1);
+  expect(surviveClockStepTicks(BASE, 0, 3, false)).toBe(1);
 });
 
 // Plan V61 DC-V61-9, DC-V61-10: a lit zone heals and cures, with or without a survive goal.

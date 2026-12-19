@@ -98,7 +98,7 @@ export function phaseViewOf(state: SimulationState): PhaseView {
       !nextPhase && state.drill === null && state.config.surviveSeconds === undefined
         ? null
         : (phase.exitAfterClockSeconds ?? null),
-    surviveClockMultiplier: surviveClockStepTicks(state.config, state.surviveZoneChargeSteps, state.strikeClockMultiplier),
+    surviveClockMultiplier: surviveClockStepTicks(state.config, state.surviveZoneChargeSteps, state.strikeClockMultiplier, state.surviveZoneInOuter),
     subPhaseId: primary && !resting
       ? (phase.subPhases?.[primary.subPhaseIndex]?.id ?? null)
       : null,
