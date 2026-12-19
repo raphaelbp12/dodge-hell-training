@@ -71,6 +71,17 @@ export function validateEncounterConfig(config: EncounterConfig): void {
     assertPositive(config.surviveZone.healHpPerSecond, "surviveZone.healHpPerSecond");
   if (config.surviveZone?.curesBleeding !== undefined && config.surviveZone.curesBleeding !== true)
     throw new RangeError("surviveZone.curesBleeding must be true when present");
+  const outer = config.surviveZone?.outer;
+  if (outer !== undefined) {
+    const { radiusTiles, clockMultiplier: multiplier } = config.surviveZone!;
+    assertPositive(outer.radiusTiles, "surviveZone.outer.radiusTiles");
+    if (outer.radiusTiles <= radiusTiles)
+      throw new RangeError("surviveZone.outer.radiusTiles must exceed the zone's radiusTiles");
+    if (!Number.isFinite(outer.clockMultiplier) || outer.clockMultiplier <= 1)
+      throw new RangeError("surviveZone.outer.clockMultiplier must be above 1");
+    if (outer.clockMultiplier >= multiplier)
+      throw new RangeError("surviveZone.outer.clockMultiplier must be below the zone's clockMultiplier");
+  }
   const positiveValues = {
     fixedStepSeconds: config.simulation.fixedStepSeconds,
     maxStepsPerUpdate: config.simulation.maxStepsPerUpdate,
