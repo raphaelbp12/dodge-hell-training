@@ -2705,6 +2705,7 @@
       "playerConditions": [
         "silenced"
       ],
+      "restSeconds": 5.4,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
@@ -2805,6 +2806,126 @@
           }
         }
       ]
+    },
+    {
+      "id": "phase-4-crashing-waves",
+      "comment": "Phase 4, Crashing Waves (damage, 46.4 s; sheets/genji.md). Genji walks to the west, north, east, south, west and north in turn, at 2.6 tiles/s; the walls with random holes and their loose shots leave the rig, and four helpers on radius 11.5 fire at the player's side of the centre.",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 46.4,
+      "strikeClockMultiplier": 2,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": [
+        {
+          "id": "walk-1",
+          "durationSeconds": 4.6995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -7.5,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2.6
+          },
+          "attacks": []
+        },
+        {
+          "id": "walk-2",
+          "durationSeconds": 6.7995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -10.5
+            },
+            "speedTilesPerSecond": 2.6
+          },
+          "attacks": []
+        },
+        {
+          "id": "walk-3",
+          "durationSeconds": 6.7995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 7.5,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2.6
+          },
+          "attacks": []
+        },
+        {
+          "id": "walk-4",
+          "durationSeconds": 6.7995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 10.5
+            },
+            "speedTilesPerSecond": 2.6
+          },
+          "attacks": []
+        },
+        {
+          "id": "walk-5",
+          "durationSeconds": 6.7995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -7.5,
+              "y": 0
+            },
+            "speedTilesPerSecond": 2.6
+          },
+          "attacks": []
+        },
+        {
+          "id": "walk-6",
+          "durationSeconds": 59.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": -10.5
+            },
+            "speedTilesPerSecond": 2.6
+          },
+          "attacks": []
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "genji-rig-4",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.0001
+          }
+        }
+      ],
+      "attacks": []
     }
   ]
 }

@@ -168,6 +168,17 @@ Lantern phase, 60 s, Silenced. Genji stands at the centre; his three fans (rows 
 | The lantern is up to 0.32 tiles off until 3.4 s | exact | its legs are straight |
 | The rig of phase 1 is removed when a drill enters a later phase, and so is the lantern of phase 1, which belongs to Genji | one rig that persists | a drill of a later phase would otherwise carry the first phase's shots; phases 2 on need no such removal, as only phase 1 is entered by the fight itself |
 
+### Phase 4: Crashing Waves
+
+Damage phase, 46.4 s. Genji walks to the west, north, east, south, west and north in turn at 2.6 tiles/s (six `move-to-point` sub-phases of 4.7, 6.8 x 4 and 60 s) to the script's real points (-7.5, 0), (0, -10.5), (7.5, 0), (0, 10.5). The rig fires the walls (rows 1 to 4), their loose shots (rows 5 to 8) and four helpers on radius 11.5 (row 9, `playerWithinDegrees` 25, bursts of 3).
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| His body stops at x +-6.75 and y +-8.5, and he reaches the north and south places about 0.5 s late | he walks through the arena wall to (+-7.5, 0) and (0, +-10.5) | the arena wall stops an enemy; the 0.05 in x is the 1.5-wide body against the sheet's 6.8. The script's own points are in the data, so only the wall limits them |
+| The sides come in the order west, north, east, south, west, north | the same | MV-5 |
+| Row 9 uses the player gate of the engine, 25 degrees, for each of its four helpers | the same | the sheet's G5 is closed |
+| The bot (`runBot`) does not survive this phase: it dies at 21 to 25 s with 11 to 12 hits | - | recorded in the dodge check; the walls are as the sheet has them |
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.
