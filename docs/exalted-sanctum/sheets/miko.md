@@ -64,4 +64,60 @@ Notes:
 - N6: the helper ring turns by -18.7 degrees per second whatever the volley, so it is a ring with a spin, not a per-volley advance.
 - MikoRing's first fire is 7.0 s here (Floral Burst: 8.0 s).
 
+## 3. Vestiges Of Bygone Seasons (lantern, 60 s)
+
+MV-5: this phase has no `MikoRing` (the script gives it none), so no variant is drawn.
+
+Conditions on the player: `playerConditions: ["sick", "drought"]`.
+
+**Boss movement.** The script walks her toward (0, -5.4) at 3 tiles per second for the first 1.8 s, then she follows a point on a circle of radius 5.45 starting at bearing -90, clockwise, 31.2 degrees per second, at 8 tiles per second. Engine, smaller option: `movement {kind: "orbit", radiusTiles: 5.45, degreesPerSecond: 31.2, direction: "cw", approachSpeedTilesPerSecond: 8}`. She enters from phase 2 at radius 6.1, so she is on the ring within 0.1 s and goes round from her own bearing; the script's point is at bearing `-90 + 31.2 (t - 1.8)`, so she is a constant angle off the script's place (the fires below aim relative to her, so the shapes are unchanged). Exact version, if wanted: `subPhases` of 1.8 s with `movement {kind: "move-to-point", target: {x: 0, y: -5.4}, speedTilesPerSecond: 3}`, then the orbit; the engine still starts the orbit from her own bearing (`initialPhaseDegrees` only applies at distance 0), so this changes only the first 1.8 s.
+
+**Lantern movement.** The script does not move the lantern: it stays at the centre. Engine: the lantern's phase for Vestiges has `movement {kind: "move-to-point", target: "arena-center", speedTilesPerSecond: 100}`; it is spawned at the dancer (`offsets-from-owner`, offset 0, 0, `startPhaseIndex` of that lantern phase) and is at the centre a few frames later. Hold the lantern phase with `exitAfterSeconds: null`.
+
+**Hosts needed:** none. Droppers and walkers fire from the boss's attacks with `volleyOrigins` (arena-relative points, as phase 1's petal columns do). Minions: 1 (the lantern), so `maxConcurrentMinions` stays 1.
+
+Shorthand for this phase (every row is a boss attack):
+
+- `DROP(id, first, x)`: `projectile miko-h3-<id>`, `pattern {kind: "scatter", shots: 1, coneDegrees: 14, aim: "fixed", fixedBearingDegrees: 90, emitterRadiusTiles: 0}`, `volleyOrigins {positionsTiles: [{x, y: -10}], jitterTiles: 0, jitterSteps: 1}`, `cadence {shotsPerBurst: 1, shotIntervalSeconds: 0.1, cooldownChoicesSeconds: [1, 1.5, 2, 2.5, 3], initialDelaySeconds: first}`. The script draws the angle once per shooter in 83..97 and keeps it; the scatter draws a new one each shot (G2).
+- `WALK1(id, first, lo, hi)`: a single shot per volley at a fixed random angle in 79..101: `projectile miko-<h1|h2>-<id>`, `pattern {kind: "scatter", shots: 1, coneDegrees: 22, aim: "fixed", fixedBearingDegrees: 90, emitterRadiusTiles: 0}`, `volleyOrigins WALKX`, cadence with `cooldownChoicesSeconds` five evenly spaced values from `lo` to `hi`, `initialDelaySeconds: first`.
+- `WALK2(id, first, lo, hi)`: two shots 30 degrees apart, first shot at a random angle in 50..70 (the fan centre is 65..85): `pattern {kind: "one-of", patterns: [FAN(2, 30, 65), FAN(2, 30, 70), FAN(2, 30, 75), FAN(2, 30, 80), FAN(2, 30, 85)]}`, the rest as `WALK1`.
+- `WALKX`: `volleyOrigins {positionsTiles: [{x: -6.5, y: -10}, {x: -5.5, y: -10}, ... {x: 6.5, y: -10}] (14 points, one tile apart), selection: "random", jitterTiles: 0, jitterSteps: 1}`. The script's walker slides along y = -10 as a triangle wave between x = -6.5 and 6.5 at 2.5 tiles per second (G4).
+
+| # | Shooter | Shot | Count x gap | Period | First | Angle | Place | Stops | Engine |
+| - | ------- | ---- | ----------- | -----: | ----: | ----- | ----- | ----- | ------ |
+| V1 | dancer | Miko 22 `miko-d22` | 2 x 20 | 0.6 | 1.8 | first shot at `b - 10` (the fan is centred on her bearing `b` from the centre, outward) | the dancer | no new volley at 9.4 s or later (last at 9.0) | `pattern {kind: "spread", shots: 2, arcDegrees: 20, aim: "front", offsetDegrees: -90, emitterRadiusTiles: 0}` (heading is the tangent, bearing + 90, once she is on the ring), `MARKS(1.8, 0.6, 9.4)` |
+| V2 | dancer | Miko 26 `miko-d26` | 2 x 20 | 0.4 | 9.4 | first shot at `b - 10`, centred on `b` | the dancer | end of phase | as V1 with `miko-d26`, `CAD(0.4, 9.4)` |
+| V3 | dancer | Miko 27 `miko-d27` | 3 x 25 | 0.4 | 9.4 | first shot at `b - 25`, centred on `b` | the dancer | end of phase | `pattern {kind: "spread", shots: 3, arcDegrees: 50, aim: "front", offsetDegrees: -90, emitterRadiusTiles: 0}`, `CAD(0.4, 9.4)` |
+| V4 | dancer | Miko 27 | 3 x 35 | 2.6 | 1.8 | first shot at `b + 145`: centred on the centre of the arena (`b + 180`) | the dancer | end of phase | `pattern {kind: "spread", shots: 3, arcDegrees: 70, aim: "arena-center", emitterRadiusTiles: 0}`, `CAD(2.6, 1.8)`. Exact: `arena-center` is the bearing from the dancer at the moment of firing, the same as the script's |
+| V5 | dancer | Miko 27 | 2 x 35 | 2.6 | 2.2 (0.4 after V4) | first shot at the bearing read when it fires, plus 162.5: centred on the arena centre | the dancer | end of phase | `pattern {kind: "spread", shots: 2, arcDegrees: 35, aim: "arena-center", emitterRadiusTiles: 0}`, `CAD(2.6, 2.2)` |
+| V6 | dancer | Miko 27 | 3 x 35 | 2.6 | 10.4 (0.8 after V4's volley at 9.6) | as V4, bearing read when it fires | the dancer | end of phase | as V4 with `CAD(2.6, 10.4)`. The script adds this volley only to V4's volleys at 9.4 s or later (9.6, 12.2, ...), so the first is at 10.4 |
+| V7 | Helper 3 at (-6.5, -10) | Helper 3:12 `miko-h3-12` | 1 | random 1 to 3 | 0.2 | fixed random in 83..97 (down) | (-6.5, -10) | end of phase | `DROP(12, 0.2, -6.5)` (shot is G3: wave plus slow-down) |
+| V8 | Helper 3 at (-6.5, -10) | Helper 3:9 `miko-h3-9` | 1 | random 1 to 3 | 0.4 | as V7 | (-6.5, -10) | end of phase | `DROP(9, 0.4, -6.5)` |
+| V9 | Helper 3 at (-6.5, -10) | Helper 3:10 `miko-h3-10` | 1 | random 1 to 3 | 0.6 | as V7 | (-6.5, -10) | end of phase | `DROP(10, 0.6, -6.5)` (damage 0, bleeding 2) |
+| V10 | Helper 3 at (-6.5, -10) | Helper 3:11 `miko-h3-11` | 1 | random 1 to 3 | 0.8 | as V7 | (-6.5, -10) | end of phase | `DROP(11, 0.8, -6.5)` |
+| V11 | Helper 3 at (6.5, -10) | Helper 3:12 | 1 | random 1 to 3 | 0.2 | as V7 | (6.5, -10) | end of phase | `DROP(12, 0.2, 6.5)` |
+| V12 | Helper 3 at (6.5, -10) | Helper 3:9 | 1 | random 1 to 3 | 0.4 | as V7 | (6.5, -10) | end of phase | `DROP(9, 0.4, 6.5)` |
+| V13 | Helper 3 at (6.5, -10) | Helper 3:10 | 1 | random 1 to 3 | 0.6 | as V7 | (6.5, -10) | end of phase | `DROP(10, 0.6, 6.5)` |
+| V14 | Helper 3 at (6.5, -10) | Helper 3:11 | 1 | random 1 to 3 | 0.8 | as V7 | (6.5, -10) | end of phase | `DROP(11, 0.8, 6.5)` |
+| V15 | Helper 1 (walker 1) | Helper 1:23 `miko-h1-23` | 1 | random 1.0 to 3.2 | 0.47 | fixed random 79..101 | the walker at fire time | end of phase | `WALK1(h1-23, 0.47, 1.0, 3.2)`, choices `[1, 1.55, 2.1, 2.65, 3.2]` |
+| V16 | Helper 1 (walker 1) | Helper 1:23 | 2 x 30 | random 1.0 to 3.2 | 1.07 | first shot random 50..70 | the walker | end of phase | `WALK2(h1-23, 1.07, 1.0, 3.2)` |
+| V17 | Helper 1 (walker 1) | Helper 1:24 `miko-h1-24` | 1 | random 1.0 to 3.2 | 0.66 | fixed random 79..101 | the walker | end of phase | `WALK1(h1-24, 0.66, 1.0, 3.2)` |
+| V18 | Helper 1 (walker 1) | Helper 1:24 | 2 x 30 | random 1.0 to 3.2 | 0.66 | first shot random 50..70 | the walker (same moment and place as V17) | end of phase | `WALK2(h1-24, 0.66, 1.0, 3.2)` |
+| V19 | Helper 1 (walker 1) | Helper 1:25 `miko-h1-25` | 1 | random 1.0 to 3.2 | 0.87 | fixed random 79..101 | the walker | end of phase | `WALK1(h1-25, 0.87, 1.0, 3.2)` |
+| V20 | Helper 1 (walker 1) | Helper 1:26 `miko-h1-26` | 2 x 30 | random 1.0 to 3.2 | 0.47 | first shot random 50..70 | the walker | end of phase | `WALK2(h1-26, 0.47, 1.0, 3.2)` (shot is G3) |
+| V21 | Helper 2 (walker 2) | Helper 2:22 (= Helper 1:23) `miko-h1-23` | 1 | random 1.4 to 4.2 | 8.4 + random 0..1.4 | fixed random 79..101 | walker 2 at fire time: the triangle wave 1.6 s behind walker 1 | end of phase | `WALK1(h1-23, 9.1, 1.4, 4.2)`, choices `[1.4, 2.1, 2.8, 3.5, 4.2]`; random first replaced by its mean 9.1 (G1) |
+| V22 | Helper 2 (walker 2) | Helper 2:22 | 2 x 30 | random 1.4 to 4.2 | 8.4 + random 0..1.4 | first shot random 50..70 | walker 2 | end of phase | `WALK2(h1-23, 9.1, 1.4, 4.2)` |
+| V23 | Helper 2 (walker 2) | Helper 2:23 (= Helper 1:24) `miko-h1-24` | 1 | random 1.4 to 4.2 | 8.4 + random 0..1.4 | fixed random 79..101 | walker 2 | end of phase | `WALK1(h1-24, 9.1, 1.4, 4.2)` |
+| V24 | Helper 2 (walker 2) | Helper 2:23 | 2 x 30 | random 1.4 to 4.2 | 8.4 + random 0..1.4 | first shot random 50..70 | walker 2 | end of phase | `WALK2(h1-24, 9.1, 1.4, 4.2)` |
+| V25 | Helper 2 (walker 2) | Helper 2:24 (= Helper 1:25) `miko-h1-25` | 1 | random 1.4 to 4.2 | 8.4 + random 0..1.4 | fixed random 79..101 | walker 2 | end of phase | `WALK1(h1-25, 9.1, 1.4, 4.2)` |
+| V26 | Helper 2 (walker 2) | Helper 2:25 (= Helper 1:26) `miko-h1-26` | 2 x 30 | random 1.4 to 4.2 | 8.4 + random 0..1.4 | first shot random 50..70 | walker 2 | end of phase | `WALK2(h1-26, 9.1, 1.4, 4.2)` (shot is G3) |
+
+Script fires: 26 (6 dancer, 8 droppers, 12 walker shooters). Engine attacks: 26 (V1 to V26, one each).
+
+Notes:
+- The script draws each dropper shooter's angle separately (the draw is inside the loop over its four shooters), so eight angles, not two. The document `moonlight-village.md` says "per helper"; the script says per shooter.
+- V15 to V26: each walker has six shooters; the odd ones (second, fourth, sixth) fire two shots 30 degrees apart. V17 and V18 are the same moment (first 0.66 for both).
+- Walkers stand at y = -10, one tile above the wall (arena half-height 9); the origins above are arena-relative points, so the shots start there as in the script.
+- V1 stops by `MARKS`; no sub-phase is needed, so no clock restarts on the dancer's other attacks.
+
 <!-- NEXT -->
