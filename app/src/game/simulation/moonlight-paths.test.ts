@@ -97,7 +97,7 @@ function worstFrom(encounter: string, bossId: string, paths: Path[], start: Vect
   });
 }
 const CORNERS: Vector2[] = [{ x: -7, y: 0 }, { x: 7, y: 0 }, { x: 0, y: 7 }, { x: 0, y: -7 }, { x: 0, y: 0 }, { x: 9, y: 0 }, { x: -6, y: -6 }];
-test.concurrent.each(["drummer-kaguya", "sage-genji"])("%s: from any start she stands on the path from 2.5 s of a phase", { timeout: SLOW }, (encounter) => {
+test.concurrent.each(["drummer-kaguya", "sage-genji"])("%s: from any start she stands on the path from 2.1 s of a phase", { timeout: SLOW }, (encounter) => {
   const boss = encounter === "sage-genji" ? "genji-sage" : "kaguya-drummer";
   const paths = encounter === "sage-genji" ? GENJI : KAGUYA;
   CORNERS.forEach((start) => {
@@ -113,4 +113,30 @@ test.concurrent.each([false, true])("Kaguya stands on the script's path from 2 s
 test.concurrent.each([false, true])("Genji stands on the script's path from 2 s of each phase (player follows the lantern: %s)", { timeout: SLOW }, (follow) => {
   const w = worst("sage-genji", "genji-sage", GENJI, follow);
   w.forEach((distance, index) => expect(distance, `phase ${index + 1}`).toBeLessThanOrEqual(0.2));
+});
+
+// A looped drill enters the same phase again with the dancer already on the circle: she walks to the point that has turned meanwhile
+// (at 8 tiles/s, the script's `Follow`) and never jumps to the start angle.
+test.concurrent.each([
+  ["sage-genji", "genji-sage", 5],
+  ["drummer-kaguya", "kaguya-drummer", 1],
+  ["drummer-kaguya", "kaguya-drummer", 2],
+  ["drummer-kaguya", "kaguya-drummer", 4],
+  ["drummer-kaguya", "kaguya-drummer", 5],
+] as const)("%s %s phase index %s of a looped drill: no step moves the dancer farther than 8 tiles/s", { timeout: SLOW }, (encounter, bossId, phase) => {
+  const config = encounterConfigOf(encounter);
+  const step = config.simulation.fixedStepSeconds;
+  const state = createSimulation(config, 20261219, { drill: { phaseIndices: [phase], loop: true } });
+  let previous = { ...state.enemies.find((enemy) => enemy.archetypeId === bossId)!.positionTiles };
+  let farthest = 0;
+  while (state.phase === "playing" && state.elapsedSeconds < 140) {
+    state.player.healthHp = 1e9;
+    state.player.positionTiles = { x: -6.5, y: 8 };
+    advanceSimulation(state, step, IDLE_INPUT);
+    const at = state.enemies.find((enemy) => enemy.archetypeId === bossId)!.positionTiles;
+    farthest = Math.max(farthest, Math.hypot(at.x - previous.x, at.y - previous.y));
+    previous = { ...at };
+  }
+  expect(state.elapsedSeconds).toBeGreaterThan(100);
+  expect(farthest).toBeLessThanOrEqual(8 * step + 1e-6);
 });

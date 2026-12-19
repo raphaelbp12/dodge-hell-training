@@ -51,7 +51,7 @@ function advanceOrbitMovement(
     distanceTiles === 0 || (onRing && phaseAuthored)
       ? enemy.movementPhaseRadians
       : Math.atan2(offsetY, offsetX);
-  if (!onRing && movement.chasesCirclingPoint === true && phaseAuthored) {
+  if (movement.chasesCirclingPoint === true && phaseAuthored) {
     // The point the dancer chases already circles: its bearing advances while she walks, and she holds it on landing.
     const turn = degreesToRadians(movement.direction === "cw" ? movement.degreesPerSecond : -movement.degreesPerSecond);
     enemy.movementPhaseRadians += turn * stepSeconds;
