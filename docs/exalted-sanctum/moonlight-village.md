@@ -285,6 +285,8 @@ Finale, lantern phase, 60 s. The player holds all three dancers' conditions in i
 ### The Circling Shots
 
 `genji-h1-19/20/21` and `genji-h2-18/19/20` fly straight for 0.333 s at their own speed and then circle the point they left (radius 1.0, 2.0, 3.0, 1.0, 2.0 and 2.33 tiles). `sage-genji-circles.test.ts` follows one shot of each in the fight at four ages (0.2, 1.0, 2.5, 5.0 s). The straight leg matches the formula to 1e-6 tiles. On the circle the engine's path wanders from the ideal one by up to 4 percent of the radius and 3.6 degrees round it (the largest seen is 0.07 tiles at radius 1.0 and 0.19 tiles at radius 3.0), because the engine turns once a step; the test accepts 6 percent and 4 degrees.
+The rest after Genji's phase 7 is 7.3 s, not 5.2 s: the script sets `WaitMs` 7300 before the last dancer's last phase (`MoonlightVillage.cs.txt`). The same holds for Kaguya's phase 6.
+
 ## Drummer Kaguya: Encounter `drummer-kaguya`
 
 All seven phases are ported. Each phase spawns its own helpers and lantern (`despawnOnExit`, `staysThroughSubPhases`): at the start of a phase only its own exist, in a whole fight and in a drill from any phase. The lantern's zone is the extract's: 1.75 tiles at x1.6667 (1 s of charge counts as 1/60 s), 3.5 tiles at x1.1111, 20 HP a second within 3.5 tiles unless the player is Sick, Bleeding cured. Her phases give Pet Stasis (In Combat does not exist here); only the finale gives Sick, Drought, Pet Stasis and Silenced. Follows `sheets/kaguya.md`.
