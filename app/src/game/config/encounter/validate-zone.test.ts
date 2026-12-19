@@ -101,6 +101,14 @@ test("an unreachable zone archetype is rejected", () => {
   expect(zoneError(plain)).toMatch(ZONE_ERROR);
 });
 
+test("a hand-built outer ring with no positive radius is rejected as such, not as too narrow", () => {
+  const zone = { archetype: SWARM_CONFIG.primaryArchetypeId, radiusTiles: 2, chargeSeconds: 1, maxChargeSeconds: 2, clockMultiplier: 1.5 };
+  const check = (radiusTiles: number) =>
+    validateEncounterConfig({ ...SWARM_CONFIG, surviveSeconds: 60, surviveZone: { ...zone, outer: { radiusTiles, clockMultiplier: 1.25 } } });
+  expect(() => check(0)).toThrow("surviveZone.outer.radiusTiles must be positive");
+  expect(() => check(Number.NaN)).toThrow("surviveZone.outer.radiusTiles");
+});
+
 test("a hand-built outer ring is wider than the zone, above 1 and below the zone's multiplier (gap E17)", () => {
   const zone = { archetype: SWARM_CONFIG.primaryArchetypeId, radiusTiles: 2, chargeSeconds: 1, maxChargeSeconds: 2, clockMultiplier: 1.5 };
   const check = (outer: { radiusTiles: number; clockMultiplier: number }) =>

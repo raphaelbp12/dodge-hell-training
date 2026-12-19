@@ -326,3 +326,45 @@ test("a rest needs a positive length and a phase after it", () => {
     expect(() => configWith([phase("a", { restSeconds }), phase("b")])).toThrow("restSeconds");
   expect(() => configWith([phase("a"), phase("b", { restSeconds: 1 })])).toThrow("restSeconds must be absent on the last phase");
 });
+
+/** Runs a boss whose first phase rests after 2 s of the clock, with one helper of `helperPhase`; reads the helper at the first step the boss rests, and its rest end just before it. */
+function helperAtBossRest(helperPhase: PhaseSpec, despawnOnExit = false) {
+  const spawns = [{ archetypeId: HELPER, count: 1, despawnOnExit, startPhaseIndex: 0, placement: { kind: "arena-ring" as const, ringRadiusFraction: 0.5 } }];
+  const state = start(configWith([phase("a", { restSeconds: 1, spawns }), phase("b"), phase("c")], {}, {}, [helperPhase, phase("i"), phase("j")]));
+  let before: number | undefined;
+  let atRest: { helperResting: boolean; helperUntil: number | undefined; bossUntil: number | undefined } | undefined;
+  run(state, 4, () => {
+    const helper = helperOf(state)!;
+    if (atRest !== undefined) return;
+    if (!isResting(bossOf(state))) before = isResting(helper) ? helper.restUntilTick : undefined;
+    else atRest = { helperResting: isResting(helper), helperUntil: helper.restUntilTick, bossUntil: bossOf(state).restUntilTick };
+  });
+  return { before, atRest: atRest! };
+}
+const stepOf = (seconds: number) => Math.round(seconds / STEP);
+
+const { exitAfterClockSeconds: _clock, ...timedHelper } = phase("h", { exitAfterSeconds: 50, restSeconds: 3 });
+
+test("a helper rests with the primary only if it does not rest already and its phase ends on the clock and has a rest", () => {
+  // The control: a clock exit and a rest of 3 s; it rests for those 3 s from the step the boss's rest begins.
+  const control = helperAtBossRest(phase("h", { exitAfterClockSeconds: 5, restSeconds: 3 })).atRest;
+  expect(control.helperResting).toBe(true);
+  expect(control.helperUntil).toBe(control.bossUntil! - stepOf(1) + stepOf(3));
+  // No restSeconds on its phase: it goes on.
+  expect(helperAtBossRest(phase("h", { exitAfterClockSeconds: 5 })).atRest.helperResting).toBe(false);
+  // No clock exit on its phase: it goes on, whatever its rest.
+  expect(helperAtBossRest(timedHelper).atRest.helperResting).toBe(false);
+});
+
+test("a helper that already rests keeps its own rest when the primary's begins", () => {
+  // Its phase ends at 1 s of the clock and rests for 5 s; the boss's rest of 1 s begins at 2 s.
+  const { before, atRest } = helperAtBossRest(phase("h", { exitAfterClockSeconds: 1, restSeconds: 5 }));
+  expect(before).toBeDefined();
+  expect(atRest.helperUntil).toBe(before);
+});
+
+test("a helper that leaves with the phase and already rests keeps its own rest when the primary's begins", () => {
+  const { before, atRest } = helperAtBossRest(phase("h", { exitAfterClockSeconds: 1, restSeconds: 5 }), true);
+  expect(before).toBeDefined();
+  expect(atRest.helperUntil).toBe(before);
+});

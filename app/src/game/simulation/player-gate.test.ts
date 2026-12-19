@@ -88,3 +88,11 @@ test("the gate changes neither the random numbers nor the times of a cadence wit
   const firstStart = starts.find((time) => time >= 10)!;
   expect(gated.times).toEqual(free.times.slice(free.times.indexOf(firstStart)));
 });
+
+test("a shooter away from the centre on both axes, with a heading that is not 0, judges the player from where it stands", () => {
+  // The ring's first arm is 30 degrees round, at (8.66, 5), aimed back at the centre (heading 210 degrees).
+  const slanted: RingPattern = { ...INWARD, initialPhaseRadians: Math.PI / 6 };
+  expect(shotTimes(configWith(3, BURSTS, slanted), 2, () => inFront).times).toHaveLength(3);
+  for (const place of [{ x: 0, y: 2 }, { x: 0, y: -2 }, { x: 2, y: 0 }, { x: -2, y: 0 }])
+    expect(shotTimes(configWith(3, BURSTS, slanted), 2, () => place).times, JSON.stringify(place)).toHaveLength(0);
+});

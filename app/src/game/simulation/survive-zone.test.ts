@@ -248,6 +248,11 @@ test("an authored zone is read onto the entry", () => {
   expect(validateEncounterData(dataWithZone(goodZone)).encounters.loom.surviveZone).toEqual(goodZone);
 });
 
+test("an authored outer ring is read onto the zone with both its fields", () => {
+  const outer = { radiusTiles: 3.5, clockMultiplier: 1.5 };
+  expect(validateEncounterData(dataWithZone({ ...goodZone, outer })).encounters.loom.surviveZone).toEqual({ ...goodZone, outer });
+});
+
 test.each([
   ["radiusTiles", { radiusTiles: 0 }],
   ["chargeSeconds", { chargeSeconds: 0 }],
@@ -538,4 +543,19 @@ test("zone multipliers accept fractions and an outer ring is checked against the
   expect(() => validateEncounterData(dataWithZone({ ...zone, outer }))).not.toThrow();
   expect(() => validateEncounterData(dataWithZone({ ...zone, outer: { ...outer, radiusTiles: zone.radiusTiles } }))).toThrow("must exceed");
   expect(() => validateEncounterData(dataWithZone({ ...zone, outer: { ...outer, clockMultiplier: 1.5 } }))).toThrow("must be below");
+});
+
+test("outside both rings the clock runs at 1 and the outer flag is false, also right after leaving the outer ring", () => {
+  const fresh = startGodMode(lantern(60), SEED);
+  stepAt(fresh, OUTSIDE);
+  expect([fresh.surviveClockTicks, fresh.surviveZoneInOuter, fresh.surviveZoneChargeSteps]).toEqual([1, false, 0]);
+  const left = startGodMode(lantern(60), SEED);
+  stepAt(left, 3);
+  const inOuter = left.surviveClockTicks;
+  stepAt(left, OUTSIDE);
+  expect(left.surviveClockTicks - inOuter).toBe(1);
+  expect(left.surviveZoneInOuter).toBe(false);
+  // The zone's own ring is not the outer one: inside it the lit multiplier applies and the outer flag is set too.
+  stepAt(left, 1);
+  expect(left.surviveZoneInOuter).toBe(true);
 });

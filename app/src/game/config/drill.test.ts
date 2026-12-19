@@ -124,6 +124,11 @@ test("the old single-loop identity is unchanged", () => {
   ).toBe("base-v1-drill-p4");
 });
 
+test("the two possessive words of Miko's phase ids read with their apostrophe", () => {
+  expect(phaseLabel("phase-2-natures-cycle", 1)).toBe("Phase 2 - Nature's Cycle");
+  expect(phaseLabel("phase-4-lifes-everlasting-bloom", 3)).toBe("Phase 4 - Life's Everlasting Bloom");
+});
+
 test("phase labels derive from the authored id", () => {
   expect(phaseLabel("phase-3-pond-barrage", 2)).toBe("Phase 3 - Pond Barrage");
   expect(phaseLabel("phase-2-color-chase", 1)).toBe("Phase 2 - Color Chase");
