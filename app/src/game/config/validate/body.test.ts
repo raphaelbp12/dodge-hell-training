@@ -36,3 +36,13 @@ describe("validateEnemyBody", () => {
     for (const offsetYTiles of ["1", Number.POSITIVE_INFINITY]) expectRejectedAt(() => validateEnemyBody({ ...body, offsetYTiles }, "b"), "b.offsetYTiles");
   });
 });
+
+describe("ignoresWalls", () => {
+  const body = { shape: "beveled-octagon", widthTiles: 1.5, heightTiles: 2.5 };
+
+  test("only true is authored and false is rejected", () => {
+    expect(validateEnemyBody({ ...body, ignoresWalls: true }, "b")).toEqual({ ...body, ignoresWalls: true });
+    expect(validateEnemyBody(body, "b")).not.toHaveProperty("ignoresWalls");
+    expectRejectedAt(() => validateEnemyBody({ ...body, ignoresWalls: false }, "b"), "b.ignoresWalls");
+  });
+});

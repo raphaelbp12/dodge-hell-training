@@ -457,6 +457,8 @@ export type EnemyArchetype = Readonly<{
   verticesTiles: readonly Vector2[];
   /** Gap E3: tiles from the position down (negative: up) to the middle of the hit area; see `bodyCenterOf`. */
   bodyOffsetYTiles?: number;
+  /** Gap E15: the enemy is not held by the arena walls (the player always is); only `true` is authored. */
+  ignoresWalls?: true;
   /** Ordered, strictly descending by `enterAtHpFraction`; the first is always 1 (K09). */
   phases: readonly PhaseSpec[];
   /** Absent entirely for an enemy with no sourced hit-point total, e.g. the Crystal Worm. */
