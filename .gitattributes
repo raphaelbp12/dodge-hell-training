@@ -7,3 +7,4 @@ graphify-out/graph.json merge=graphify
 # LF. Checked out with CRLF (Windows, core.autocrlf) that test fails, and with
 # it the unmutated run that every mutation run starts with.
 app/src/game/data/**/*.json text eol=lf
+exalted-sanctum-data/** text eol=lf
