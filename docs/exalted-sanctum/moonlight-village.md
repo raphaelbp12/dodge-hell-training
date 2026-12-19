@@ -290,41 +290,41 @@ Finale, lantern phase, 60 s. The player holds all three dancers' conditions in i
 
 ### Sizes Of Genji's Shots
 
-The Size of a shot's extract entry sets how large it is drawn: cells per tile is `1000 / Size` for the 8x8 sheet and `2000 / Size` for the 16x16 sheet (MV-19). The deviation is the data's rounded `pixelsPerTile` against that exact value, computed from `projectile-appearances.json` (`dancer-sprite-sizes.test.ts` holds it under 1 percent); the drawn width in the running game was not measured again for these two bosses.
+The Size of a shot's extract entry sets how large it is drawn: cells per tile is `1000 / Size` for the 8x8 sheet and `2000 / Size` for the 16x16 sheet (MV-19). The deviation is MEASURED: each drawing was rendered from the data's pixel grid at its `pixelsPerTile`, at 3000 pixels per tile, and the width of its opaque pixels was measured and compared with the cropped cell count divided by the exact 1000 / Size or 2000 / Size (images and complete tables in `app/moonlight-shots.local/comparison-<boss>.png/.md`, not committed; the render is of the unturned drawing, resolution about 0.03 percent). The running game was not measured.
 
-| Appearance | Drawing object | Size | Sheet | Cells per tile | Deviation from 1000 / Size (8x8) or 2000 / Size (16x16) | Shots (extract numbering) |
+| Appearance | Drawing object | Size | Sheet | Cells per tile | Measured width against its expected width (cropped cells / (1000 or 2000 divided by Size)) | Shots (extract numbering) |
 | --- | --- | --- | --- | --- | --- | --- |
 | `genji-water-bolt-100` | MV Water Bolt | 100 | 8x8 | 10 | +0.00% | g-3, g-4, g-5 |
-| `genji-water-bolt-110` | MV Water Bolt | 110 | 8x8 | 9.09 | -0.01% | g-2 |
-| `genji-wave-120` | MV Wave | 120 | 16x16 | 16.67 | +0.02% | g-6, g-9 |
+| `genji-water-bolt-110` | MV Water Bolt | 110 | 8x8 | 9.09 | +0.00% | g-2 |
+| `genji-wave-120` | MV Wave | 120 | 16x16 | 16.67 | +0.00% | g-6, g-9 |
 | `genji-water-twirl-80` | MV Water Twirl | 80 | 8x8 | 12.5 | +0.00% | h1-30 |
-| `genji-water-twirl-90` | MV Water Twirl | 90 | 8x8 | 11.11 | -0.01% | h3-14 |
-| `genji-water-twirl-95` | MV Water Twirl | 95 | 8x8 | 10.53 | +0.03% | h1-37 |
+| `genji-water-twirl-90` | MV Water Twirl | 90 | 8x8 | 11.11 | +0.00% | h3-14 |
+| `genji-water-twirl-95` | MV Water Twirl | 95 | 8x8 | 10.53 | -0.04% | h1-37 |
 | `genji-water-twirl-100` | MV Water Twirl | 100 | 8x8 | 10 | +0.00% | h1-2, h2-2, h3-1, h4-1 |
-| `genji-water-twirl-105` | MV Water Twirl | 105 | 8x8 | 9.52 | -0.04% | h1-28, h1-28-mirror |
-| `genji-water-twirl-110` | MV Water Twirl | 110 | 8x8 | 9.09 | -0.01% | g-7, h1-0, h1-0-mirror, h1-5; and our own shots |
+| `genji-water-twirl-105` | MV Water Twirl | 105 | 8x8 | 9.52 | +0.04% | h1-28, h1-28-mirror |
+| `genji-water-twirl-110` | MV Water Twirl | 110 | 8x8 | 9.09 | +0.00% | g-7, h1-0, h1-0-mirror, h1-5; and our own shots |
 | `genji-water-spinner-100` | MV Water Spinner | 100 | 8x8 | 10 | +0.00% | g-8 |
-| `genji-water-spinner-110` | MV Water Spinner | 110 | 8x8 | 9.09 | -0.01% | h3-33 |
-| `genji-bubble-70` | MV Bubble | 70 | 8x8 | 14.29 | +0.03% | h3-6, h3-7, h3-8 |
+| `genji-water-spinner-110` | MV Water Spinner | 110 | 8x8 | 9.09 | +0.00% | h3-33 |
+| `genji-bubble-70` | MV Bubble | 70 | 8x8 | 14.29 | -0.06% | h3-6, h3-7, h3-8 |
 | `genji-bubble-80` | MV Bubble | 80 | 8x8 | 12.5 | +0.00% | g-10, h3-2 |
-| `genji-bubble-85` | MV Bubble | 85 | 8x8 | 11.76 | -0.04% | h2-8, h2-9 |
-| `genji-bubble-87` | MV Bubble | 87 | 8x8 | 11.49 | -0.04% | h3-15 |
-| `genji-bubble-94` | MV Bubble | 94 | 8x8 | 10.64 | +0.02% | h3-16 |
-| `genji-bubble-95` | MV Bubble | 95 | 8x8 | 10.53 | +0.03% | h2-6, h2-7 |
-| `genji-bolt-variant-140` | MV Water Bolt Variant | 140 | 16x16 | 14.29 | +0.03% | h1-19, h2-18 |
-| `genji-bolt-variant-150` | MV Water Bolt Variant | 150 | 16x16 | 13.33 | -0.03% | h4-5, h4-5-mirror, ha-27, hb-8 |
+| `genji-bubble-85` | MV Bubble | 85 | 8x8 | 11.76 | +0.05% | h2-8, h2-9 |
+| `genji-bubble-87` | MV Bubble | 87 | 8x8 | 11.49 | +0.05% | h3-15 |
+| `genji-bubble-94` | MV Bubble | 94 | 8x8 | 10.64 | +0.00% | h3-16 |
+| `genji-bubble-95` | MV Bubble | 95 | 8x8 | 10.53 | -0.04% | h2-6, h2-7 |
+| `genji-bolt-variant-140` | MV Water Bolt Variant | 140 | 16x16 | 14.29 | -0.03% | h1-19, h2-18 |
+| `genji-bolt-variant-150` | MV Water Bolt Variant | 150 | 16x16 | 13.33 | +0.03% | h4-5, h4-5-mirror, ha-27, hb-8 |
 | `genji-bolt-variant-160` | MV Water Bolt Variant | 160 | 16x16 | 12.5 | +0.00% | h1-20, h1-31, h2-19, h2-30, h3-17, h4-6 |
-| `genji-bolt-variant-180` | MV Water Bolt Variant | 180 | 16x16 | 11.11 | -0.01% | h1-21, h2-20 |
-| `genji-warning-120` | MV Warning Projectile | 120 | 16x16 | 16.67 | +0.02% | h4-9 |
-| `genji-warning-150` | MV Warning Projectile | 150 | 16x16 | 13.33 | -0.03% | ha-40, hb-13, hc-3, hd-3 |
-| `genji-warning-170` | MV Warning Projectile | 170 | 16x16 | 11.76 | -0.04% | h1-47, h2-35 |
-| `genji-rain-drop-75` | MV Rain Drop | 75 | 8x8 | 13.33 | -0.03% | h2-14, h2-28 |
-| `genji-rain-drop-90` | MV Rain Drop | 90 | 8x8 | 11.11 | -0.01% | h2-0, h2-29 |
-| `genji-rain-drop-105` | MV Rain Drop | 105 | 8x8 | 9.52 | -0.04% | h2-15, h2-27 |
-| `genji-water-scythe-105` | MV Water Scythe | 105 | 8x8 | 9.52 | -0.04% | ha-2, hb-0 |
-| `genji-water-scythe-110` | MV Water Scythe | 110 | 8x8 | 9.09 | -0.01% | h4-2, ha-1 |
-| `genji-small-water-bolt-90` | MV Small Water Bolt | 90 | 8x8 | 11.11 | -0.01% | ha-0 |
-| `genji-ice-shard-105` | MV Ice Shard | 105 | 8x8 | 9.52 | -0.04% | ha-3, hb-1, hc-0, hd-0 |
+| `genji-bolt-variant-180` | MV Water Bolt Variant | 180 | 16x16 | 11.11 | +0.00% | h1-21, h2-20 |
+| `genji-warning-120` | MV Warning Projectile | 120 | 16x16 | 16.67 | -0.04% | h4-9 |
+| `genji-warning-150` | MV Warning Projectile | 150 | 16x16 | 13.33 | +0.03% | ha-40, hb-13, hc-3, hd-3 |
+| `genji-warning-170` | MV Warning Projectile | 170 | 16x16 | 11.76 | +0.03% | h1-47, h2-35 |
+| `genji-rain-drop-75` | MV Rain Drop | 75 | 8x8 | 13.33 | +0.00% | h2-14, h2-28 |
+| `genji-rain-drop-90` | MV Rain Drop | 90 | 8x8 | 11.11 | +0.00% | h2-0, h2-29 |
+| `genji-rain-drop-105` | MV Rain Drop | 105 | 8x8 | 9.52 | +0.05% | h2-15, h2-27 |
+| `genji-water-scythe-105` | MV Water Scythe | 105 | 8x8 | 9.52 | +0.05% | ha-2, hb-0 |
+| `genji-water-scythe-110` | MV Water Scythe | 110 | 8x8 | 9.09 | +0.00% | h4-2, ha-1 |
+| `genji-small-water-bolt-90` | MV Small Water Bolt | 90 | 8x8 | 11.11 | +0.00% | ha-0 |
+| `genji-ice-shard-105` | MV Ice Shard | 105 | 8x8 | 9.52 | +0.04% | ha-3, hb-1, hc-0, hd-0 |
 
 ### The Circling Shots
 
@@ -403,37 +403,37 @@ Tested by `drummer-kaguya-phase-7.test.ts`; fires 7.1 to 7.15 are tested (7.6 is
 
 ### Sizes Of Kaguya's Shots
 
-The Size of a shot's extract entry sets how large it is drawn: cells per tile is `1000 / Size` for the 8x8 sheet and `2000 / Size` for the 16x16 sheet (MV-19). The deviation is the data's rounded `pixelsPerTile` against that exact value, computed from `projectile-appearances.json` (`dancer-sprite-sizes.test.ts` holds it under 1 percent); the drawn width in the running game was not measured again for these two bosses.
+The Size of a shot's extract entry sets how large it is drawn: cells per tile is `1000 / Size` for the 8x8 sheet and `2000 / Size` for the 16x16 sheet (MV-19). The deviation is MEASURED: each drawing was rendered from the data's pixel grid at its `pixelsPerTile`, at 3000 pixels per tile, and the width of its opaque pixels was measured and compared with the cropped cell count divided by the exact 1000 / Size or 2000 / Size (images and complete tables in `app/moonlight-shots.local/comparison-<boss>.png/.md`, not committed; the render is of the unturned drawing, resolution about 0.03 percent). The running game was not measured.
 
-| Appearance | Drawing object | Size | Sheet | Cells per tile | Deviation from 1000 / Size (8x8) or 2000 / Size (16x16) | Shots (extract numbering) |
+| Appearance | Drawing object | Size | Sheet | Cells per tile | Measured width against its expected width (cropped cells / (1000 or 2000 divided by Size)) | Shots (extract numbering) |
 | --- | --- | --- | --- | --- | --- | --- |
-| `kaguya-white-sonic-boom-120` | MV White Sonic Boom | 120 | 16x16 | 16.67 | +0.02% | hb-2 |
-| `kaguya-white-sonic-boom-140` | MV White Sonic Boom | 140 | 16x16 | 14.29 | +0.03% | ha-39 |
-| `kaguya-white-sonic-boom-150` | MV White Sonic Boom | 150 | 16x16 | 13.33 | -0.03% | k-30 |
-| `kaguya-white-sonic-boom-180` | MV White Sonic Boom | 180 | 16x16 | 11.11 | -0.01% | k-0 |
-| `kaguya-static-ball-85` | MV Static Ball | 85 | 8x8 | 11.76 | -0.04% | h4-8 |
-| `kaguya-static-ball-90` | MV Static Ball | 90 | 8x8 | 11.11 | -0.01% | ha-29, ha-30 |
+| `kaguya-white-sonic-boom-120` | MV White Sonic Boom | 120 | 16x16 | 16.67 | +0.00% | hb-2 |
+| `kaguya-white-sonic-boom-140` | MV White Sonic Boom | 140 | 16x16 | 14.29 | -0.04% | ha-39 |
+| `kaguya-white-sonic-boom-150` | MV White Sonic Boom | 150 | 16x16 | 13.33 | +0.04% | k-30 |
+| `kaguya-white-sonic-boom-180` | MV White Sonic Boom | 180 | 16x16 | 11.11 | +0.00% | k-0 |
+| `kaguya-static-ball-85` | MV Static Ball | 85 | 8x8 | 11.76 | +0.05% | h4-8 |
+| `kaguya-static-ball-90` | MV Static Ball | 90 | 8x8 | 11.11 | +0.00% | ha-29, ha-30 |
 | `kaguya-static-ball-100` | MV Static Ball | 100 | 8x8 | 10 | +0.00% | h2-12, k-2, k-3 |
-| `kaguya-static-ball-110` | MV Static Ball | 110 | 8x8 | 9.09 | -0.01% | h2-13, h3-3, h3-4, h4-0 |
-| `kaguya-static-ball-120` | MV Static Ball | 120 | 8x8 | 8.33 | -0.04% | k-8 |
+| `kaguya-static-ball-110` | MV Static Ball | 110 | 8x8 | 9.09 | +0.00% | h2-13, h3-3, h3-4, h4-0 |
+| `kaguya-static-ball-120` | MV Static Ball | 120 | 8x8 | 8.33 | +0.03% | k-8 |
 | `kaguya-lightning-spike-80` | MV Lightning Spike | 80 | 8x8 | 12.5 | +0.00% | h1-12 |
-| `kaguya-lightning-spike-90` | MV Lightning Spike | 90 | 8x8 | 11.11 | -0.01% | h1-11 |
+| `kaguya-lightning-spike-90` | MV Lightning Spike | 90 | 8x8 | 11.11 | +0.00% | h1-11 |
 | `kaguya-lightning-spike-100` | MV Lightning Spike | 100 | 8x8 | 10 | +0.00% | h1-10 |
-| `kaguya-lightning-spike-120` | MV Lightning Spike | 120 | 8x8 | 8.33 | -0.04% | k-4 |
-| `kaguya-gold-sonic-boom-110` | MV Gold Sonic Boom | 110 | 16x16 | 18.18 | -0.01% | ha-12; and our own shots |
-| `kaguya-gold-sonic-boom-115` | MV Gold Sonic Boom | 115 | 16x16 | 17.39 | -0.01% | hb-10 |
-| `kaguya-gold-sonic-boom-120` | MV Gold Sonic Boom | 120 | 16x16 | 16.67 | +0.02% | k-5, k-6, k-7 |
-| `kaguya-gold-sonic-boom-140` | MV Gold Sonic Boom | 140 | 16x16 | 14.29 | +0.03% | h1-7 |
-| `kaguya-electric-spike-90` | MV Electric Spike | 90 | 8x8 | 11.11 | -0.01% | k-20, k-21 |
-| `kaguya-electric-spike-120` | MV Electric Spike | 120 | 8x8 | 8.33 | -0.04% | h1-6 |
-| `kaguya-warning-150` | MV Warning Projectile | 150 | 16x16 | 13.33 | -0.03% | ha-17, ha-20; and our own shots |
+| `kaguya-lightning-spike-120` | MV Lightning Spike | 120 | 8x8 | 8.33 | +0.04% | k-4 |
+| `kaguya-gold-sonic-boom-110` | MV Gold Sonic Boom | 110 | 16x16 | 18.18 | +0.00% | ha-12; and our own shots |
+| `kaguya-gold-sonic-boom-115` | MV Gold Sonic Boom | 115 | 16x16 | 17.39 | +0.03% | hb-10 |
+| `kaguya-gold-sonic-boom-120` | MV Gold Sonic Boom | 120 | 16x16 | 16.67 | +0.00% | k-5, k-6, k-7 |
+| `kaguya-gold-sonic-boom-140` | MV Gold Sonic Boom | 140 | 16x16 | 14.29 | -0.04% | h1-7 |
+| `kaguya-electric-spike-90` | MV Electric Spike | 90 | 8x8 | 11.11 | +0.00% | k-20, k-21 |
+| `kaguya-electric-spike-120` | MV Electric Spike | 120 | 8x8 | 8.33 | +0.05% | h1-6 |
+| `kaguya-warning-150` | MV Warning Projectile | 150 | 16x16 | 13.33 | +0.03% | ha-17, ha-20; and our own shots |
 | `kaguya-warning-160` | MV Warning Projectile | 160 | 16x16 | 12.5 | +0.00% | h1-38 |
-| `kaguya-warning-180` | MV Warning Projectile | 180 | 16x16 | 11.11 | -0.01% | ha-31 |
+| `kaguya-warning-180` | MV Warning Projectile | 180 | 16x16 | 11.11 | +0.00% | ha-31 |
 | `kaguya-warning-200` | MV Warning Projectile | 200 | 16x16 | 10 | +0.00% | k-29 |
-| `kaguya-long-lightning-90` | MV Long Lightning | 90 | 8x8 | 11.11 | -0.01% | h2-31 |
+| `kaguya-long-lightning-90` | MV Long Lightning | 90 | 8x8 | 11.11 | +0.00% | h2-31 |
 | `kaguya-long-lightning-100` | MV Long Lightning | 100 | 8x8 | 10 | +0.00% | h3-19, ha-10, ha-11, ha-4, ha-5, ha-6, ha-7, ha-8, ha-9 |
-| `kaguya-long-lightning-110` | MV Long Lightning | 110 | 8x8 | 9.09 | -0.01% | h1-13 |
-| `kaguya-warning-variant-120` | MV Warning Projectile Variant | 120 | 16x16 | 16.67 | +0.02% | h3-20 |
+| `kaguya-long-lightning-110` | MV Long Lightning | 110 | 8x8 | 9.09 | +0.00% | h1-13 |
+| `kaguya-warning-variant-120` | MV Warning Projectile Variant | 120 | 16x16 | 16.67 | -0.03% | h3-20 |
 | `kaguya-short-lightning-100` | MV Short Lightning | 100 | 8x8 | 10 | +0.00% | ha-13, ha-37 |
 | `kaguya-small-static-ball-100` | MV Small Static Ball | 100 | 8x8 | 10 | +0.00% | ha-28 |
 
