@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import type { Vector2 } from "../models";
-import { phaseIndexOf, repeated, watchById } from "./sage-genji-b-support";
-import { apart, atTime, CONFIG, distance, expectBearings, expectRandomCircle, expectTimes, polar, SLOW, volleysOf, wrap, type Run } from "./sage-genji-support";
+import { phaseIndexOf, repeated, watchById } from "./sage-genji-b-test-support";
+import { apart, atTime, CONFIG, distance, expectBearings, expectRandomCircle, expectTimes, polar, SLOW, volleysOf, wrap, type Run } from "./sage-genji-test-support";
 
 // Phase 7, Surging Rapids, against sheets/genji.md. The numbers are the sheet's, typed here and not read from our data.
 const ID = "phase-7-surging-rapids";

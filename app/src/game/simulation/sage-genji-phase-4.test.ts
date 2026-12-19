@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { apart, atTime, distance, expectTimes, SLOW, volleysOf, watch, type Run, type Shot } from "./sage-genji-support";
+import { apart, atTime, distance, expectTimes, SLOW, volleysOf, watch, type Run, type Shot } from "./sage-genji-test-support";
 
 // Phase 4, Crashing Waves, against sheets/genji.md. The numbers are the sheet's, typed here and not read from our data.
 let memo: Run | undefined;

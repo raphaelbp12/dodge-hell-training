@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { CONFIG } from "./sage-genji-support";
+import { CONFIG } from "./sage-genji-test-support";
 
 // The whole fight in one row each, from sheets/genji.md: ids in the plan's order, the clock of each phase and the rest after it.
 // A lantern phase lasts 60 s and rests 5.4 s; a damage phase lasts 46.4 s and rests 5.2 s, but the one before the finale rests 7.3 s (the script's WaitMs = 7300); the finale has no rest.

@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { Vector2 } from "../models";
-import { apart, atTime, distance, expectBearings, expectTimes, polar, SLOW, volleysOf, watch, wrap, type Run } from "./sage-genji-support";
+import { apart, atTime, distance, expectBearings, expectTimes, polar, SLOW, volleysOf, watch, wrap, type Run } from "./sage-genji-test-support";
 
 // Phase 3, Torrent of Memories, against sheets/genji.md. The numbers are the sheet's, typed here and not read from our data.
 let memo: Run | undefined;

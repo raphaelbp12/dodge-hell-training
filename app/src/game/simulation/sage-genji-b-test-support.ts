@@ -1,6 +1,6 @@
 // Phases of Sage Genji are found by their id, never by their number, so that the tests hold when other phases are put between them.
 import type { Vector2 } from "../models";
-import { CONFIG, watch, type Run } from "./sage-genji-support";
+import { CONFIG, watch, type Run } from "./sage-genji-test-support";
 import type { createSimulation } from "./simulation";
 import type { SimulationInput } from "../models";
 

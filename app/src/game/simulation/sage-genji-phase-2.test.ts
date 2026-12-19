@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { Vector2 } from "../models";
-import { CONFIG, distance, expectBearings, expectRandomCircle, expectTimes, polar, SLOW, volleysOf, watch, atTime, type Run } from "./sage-genji-support";
+import { CONFIG, distance, expectBearings, expectRandomCircle, expectTimes, polar, SLOW, volleysOf, watch, atTime, type Run } from "./sage-genji-test-support";
 
 // Phase 2, Bursting Fountain, against sheets/genji.md. The numbers are the sheet's, typed here and not read from our data.
 let memo: Run | undefined;

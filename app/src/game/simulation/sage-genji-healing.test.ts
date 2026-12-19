@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import { phaseIndexOf } from "./sage-genji-b-support";
-import { CONFIG, STEP } from "./sage-genji-support";
+import { phaseIndexOf } from "./sage-genji-b-test-support";
+import { CONFIG, STEP } from "./sage-genji-test-support";
 import { IDLE_INPUT } from "./test-support";
 import { advanceSimulation, createSimulation } from "./simulation";
 

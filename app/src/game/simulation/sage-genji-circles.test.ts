@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { Vector2 } from "../models";
-import { CONFIG, distance, SLOW, STEP } from "./sage-genji-support";
+import { CONFIG, distance, SLOW, STEP } from "./sage-genji-test-support";
 import { advanceSimulation, createSimulation } from "./simulation";
 import { IDLE_INPUT as idle } from "./test-support";
 

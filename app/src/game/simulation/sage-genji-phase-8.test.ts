@@ -1,8 +1,8 @@
 import { expect, test } from "vitest";
 import type { Vector2 } from "../models";
 import { hasCondition } from "./conditions";
-import { phaseIndexOf, repeated, watchById } from "./sage-genji-b-support";
-import { apart, atTime, CONFIG, distance, expectBearings, expectRandomCircle, expectTimes, SLOW, STEP, volleysOf, type Run } from "./sage-genji-support";
+import { phaseIndexOf, repeated, watchById } from "./sage-genji-b-test-support";
+import { apart, atTime, CONFIG, distance, expectBearings, expectRandomCircle, expectTimes, SLOW, STEP, volleysOf, type Run } from "./sage-genji-test-support";
 import { IDLE_INPUT } from "./test-support";
 import { advanceSimulation, createSimulation } from "./simulation";
 
