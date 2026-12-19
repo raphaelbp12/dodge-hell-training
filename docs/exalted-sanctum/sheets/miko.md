@@ -390,3 +390,43 @@ The warning's three cells have one shape and differ only in colour, so one white
 Closed without a gap, although the plan suspected them: Miko's long lists (F1, as four attacks), the petal columns (F4, F5: 50 timed places, exact), helpers on a turning circle that fire full circles (B1, B2, P17, P18: lists of places, exact), the shared random angles of Floral Burst (hidden casters, exact).
 
 **The converter** needs three fixes before B uses it: write `path` for a shot that stops, accept speed 0, and fit a wave with a speed change. **The arena** should be 9.5 tiles to each side, not 9 (`halfHeightTiles` of `moonlight-courtyard`); the four missing corner tiles need a shape the arena does not have.
+
+## Beauty Is Solitary, Checked Again
+
+The script's fifteen fires, derived again, against `miko-dancer.json`, `miko-lantern.json`, `projectiles.json` and a measured 60 s run with an idle player.
+
+| Fire | Script | Data | Measured |
+| ---- | ------ | ---- | -------- |
+| Miko:28 | 5 x 72, every 0.6 from 0, first 306, turn -33 | same | 101 volleys, time off by at most one step, angle by 0 |
+| Miko:29 | 5 x 72, every 0.6 from 0, first 342, turn +39 | same | 101 volleys, the same |
+| Helper A:34, 33, 36, 32, 35 | 4 helpers at radius 12, 90 i - 20.3 t, inward; every 2.8, 2.8, 2.8, 4.2, 2.8 from 8.0, 8.0, 9.5, 9.5, 10.9 | same | 19, 19, 19, 13, 18 volleys; time, place and angle exact |
+| L1 to L8 | [the eight leaf fires](#the-eight-leaf-fires) | same times and places | 76 volleys from each of L1 to L4, 60 from each of L5 to L8; only five bearings each |
+
+Shot values: damage, conditions, armor-piercing, speeds, accelerations, lives and ranges of all eight shots equal the XML. Sizes: 14.85, 10.57, 11.75, 13.22 and 11.75 `pixelsPerTile` agree with the rule for Size 140, 100, 90, 80 and 90. Turn and spin of the three drawings agree. **No angle, cadence, count or damage is wrong.** The differences are these, the largest first:
+
+| # | Difference | Change |
+| - | ---------- | ------ |
+| 1 | **The arena is one tile too short.** Free floor is 9.5 tiles north and south, ours 9. In the source a player at the wall stands 0.5 tiles from the line of the leaf emitters at y = +-10; ours can only come within 1 | `halfHeightTiles: 9.5`. Check the arena's drawing and the other encounters that use it |
+| 2 | The clock beside the lantern: 2 times after 1 s of charging, held for 0.5 s after leaving, against 1.67 times at once and 1.11 out to 3.5 tiles. 31 s against 36 s | gap G8. The data can drop the charging (`chargeSeconds` and `maxChargeSeconds` 0.0166667), but that makes the phase shorter still |
+| 3 | The hit area covers 85% of the source's: up and down 0.459 instead of 0.5, on the diagonal 0.547 instead of 0.707 | body 0.50 (94%) on the eight shots; exact only with gap G9 |
+| 4 | The lantern is up to **0.98 tiles** off in the first 1.95 s (0.68 at 0.5 s, 0.98 at 1.0, 0.51 at 1.6). The claim of 1.6 s in our comment and record is wrong | data only: five sub-phases of `move-to-point` at 3 tiles/s to (1.010, -0.646), (2.123, -1.088), (3.311, -1.203), (4.402, -0.757) for 0.4 s each and (4.796, 0.184) for 0.35 s, then the `orbit` for 600 s. At most 0.12 tiles off, equal from 1.95 s |
+| 5 | A leaf fan has 5 bearings, 8.75 apart; the source any within +-17.5 | data only: 15 entries 2.5 apart in each `one-of` (middle - 17.5 ... + 17.5) |
+| 6 | Bleeding is cured, every step, within 1.75 tiles while the zone is lit; the source cures once a second within 3.5 tiles, and gives Healing there, which Sick blocks | gap G8 |
+| 7 | No 5.4 s of rest before the next phase, and no Healing and Energized for 3 s after a lantern phase | gap G10; the two effects need the game to have them |
+| 8 | The petals' paths are up to 0.044 and 0.039 tiles off | data only: convert again with a smaller tolerance, which adds legs. Not visible |
+| 9 | The floor outside is fog that hurts (25 damage, Sick, Silenced) and can be walked on; ours is a wall, and our four corners are open floor | a new kind of arena edge |
+| 10 | First volleys at 0.017 s instead of 0 | none needed |
+
+**The seven rows of "Differences From The Source", again**
+
+| Row there | Is it still needed? |
+| --------- | ------------------- |
+| The clock runs 2 times as fast | Yes, while `clockMultiplier` must be a whole number of at least 2 (checked in the validator). A fraction is a small engine change |
+| Bleeding cured within 1.75 tiles | Yes: the zone has one radius |
+| Five leaf bearings | **No.** The `one-of` takes any number of entries |
+| The petal's curve is a chain of legs | Yes, but the error can be as small as we like |
+| The lantern walks straight to its ring | **No.** Sub-phases follow the chase |
+| Bodies of 0.45 | Partly: 0.50 is closer. The reason given ("the same distance from the side") is right only for hits from the left and right |
+| No health, voice, flames or loot | Scope, not engine |
+
+Not checked: how the client draws a shot (that code is not in the extract), and the original fight itself. The extract is a recreation, so agreement with it is not proof of agreement with the game.
