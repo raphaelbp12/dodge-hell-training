@@ -115,24 +115,24 @@ describe("existing encounter bounds", () => {
     // Dancer Miko: the eight Miko projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Kitsune Umi takes the real fight's shots (rules version v7), which changed every figure below; no other encounter's data or behaviour changed.
     // Sage Genji (phases 1 to 8) and Drummer Kaguya (phases 1 to 7): its helpers and the shots of the dome join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    loom: [656270, 38063660],
-    miasma: [1706324, 98966792],
-    patience: [3943320, 228712560],
-    "killer-bee-queen": [363906, 21106548],
-    celestial: [1176276, 68224008],
-    orrery: [1431006, 82998348],
-    "kitsune-umi": [65418, 3794244],
-    leucoryx: [14754589, 855766162],
+    loom: [661070, 38342060],
+    miasma: [1718804, 99690632],
+    patience: [3972120, 230382960],
+    "killer-bee-queen": [366786, 21273588],
+    celestial: [1184916, 68725128],
+    orrery: [1441566, 83610828],
+    "kitsune-umi": [65898, 3822084],
+    leucoryx: [14862349, 862016242],
     // Plan V60 phase 169: Foundry's own figures. Its wheels fire every 0.25 s and its longest shot lives 2.75 s.
-    foundry: [98469, 5711202],
+    foundry: [99189, 5752962],
     // Plan V61 phase 177: Switchyard's own figures. Its fastest source is a rail every 0.1 s, and its longest shot lives 22 tiles at 6 tiles/s.
-    switchyard: [98387, 5706446],
+    switchyard: [99107, 5748206],
     // Dancer Miko's own figures. Its two petal fans fire five shots every 0.6 s.
-    "dancer-miko": [130115, 7546670],
+    "dancer-miko": [131075, 7602350],
     // Drummer Kaguya's own figures: the strike lists of Rhythm of an Empty Heart and its walls.
-    "drummer-kaguya": [157105, 9112090],
+    "drummer-kaguya": [158305, 9181690],
     // Sage Genji's own figures; each phase of his raises them.
-    "sage-genji": [123284, 7150472],
+    "sage-genji": [124244, 7206152],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

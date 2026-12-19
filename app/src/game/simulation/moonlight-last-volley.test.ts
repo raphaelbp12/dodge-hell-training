@@ -32,6 +32,6 @@ test.concurrent("Sage Genji: the volleys due on the step a phase ends still leav
   expect(lastVolleys("sage-genji", "genji-sage")).toEqual([20, 0, 0, 0, 32, 4, 9]);
 });
 test.concurrent("Drummer Kaguya: the volleys due on the step a phase ends still leave", { timeout: SLOW }, () => {
-  // Phase 1: seven strike markers left (before the strikes that would hit after the phase were left out: 14); phase 5: a volley of 4 shots of the helpers that a rest used to cancel.
+  // Phase 1: seven shots of the last volley that the rest does not clear (the strike markers fired on that step are cleared with their hits); phase 5: a volley of 4 shots of the helpers that a rest used to cancel.
   expect(lastVolleys("drummer-kaguya", "kaguya-drummer")).toEqual([7, 0, 0, 0, 4, 0]);
 });

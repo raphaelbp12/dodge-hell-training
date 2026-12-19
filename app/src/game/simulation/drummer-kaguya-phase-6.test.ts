@@ -129,8 +129,8 @@ test("6.15 and 6.16: two drums on radius 6.5, 180 degrees apart, from 8.2 s ever
     expect(shots, `hb-2 at ${time}`).toHaveLength(32);
     for (const shot of shots) expect(from.some((one) => distance(one.position, shot.position) < 0.01 && apart(one.bearing, shot.bearing) < 0.6)).toBe(true);
   }
-  // 14 bursts: 8.2 + 2.65 n up to 42.65 s. The script's 15th, at 45.3 s, would turn into shots at 47.0 s, after the phase's 46.4 s: EndPhase clears it, so it is left out.
-  expect(times("kaguya-drum-shot")).toHaveLength(28);
+  // 15 bursts: 8.2 + 2.65 n up to 45.3 s.
+  expect(times("kaguya-drum-shot")).toHaveLength(30);
 });
 
 test("the hit rule is on every shot of the phase", () => {

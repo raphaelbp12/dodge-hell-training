@@ -920,6 +920,12 @@
             "initialPhaseDegrees": 0,
             "clockwiseDegreesPerSecond": 0
           },
+          "cadence": {
+            "shotsPerBurst": 2,
+            "shotIntervalSeconds": 0.2,
+            "cooldownAfterLastShotSeconds": 2.45,
+            "initialDelaySeconds": 8.2
+          },
           "volleyOrigins": {
             "positionsTiles": [
               {
@@ -1197,16 +1203,6 @@
                 ]
               }
             ]
-          },
-          "marks": {
-            "bursts": [
-              [
-                8.2,
-                8.4
-              ]
-            ],
-            "periodSeconds": 2.65,
-            "stopAfterSeconds": 43
           }
         }
       ]

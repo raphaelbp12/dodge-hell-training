@@ -111,14 +111,14 @@ test("1.10 and 1.11: the lines of strikes at 0 s (x of +8 and -8) and the crosse
   }
   // The sheet's 1,458 strikes: 4 lines of 13 at 0 s, 16 beats of 3 lines of 13 from 3.6 s, 17 crosses of 2 x 13 and 2 x 10.
   expect(4 * 13 + 16 * 3 * 13 + 17 * (2 * 13 + 2 * 10)).toBe(1458);
-  // Ours fires every one whose hit falls inside the 60 s clock, that is whose marker is at 59.0 s or sooner: the script's EndPhase clears the pending strikes, and a marker that turned into a hit in the rest would hit a player who has already won the phase (the line at 3.6 k starts at 3.6 k, the cross at 1 + 3.6 k, 0.2 s between strikes and 0.2 s to the marker).
+  // Ours fires every one whose time falls inside the 60 s clock (the line at 3.6 k starts at 3.6 k, the cross at 1 + 3.6 k, 0.2 s between strikes and 0.2 s to the marker).
   const times: number[] = [];
   const push = (start: number, count: number) => times.push(...Array.from({ length: count }, (_, k) => start + 0.2 * k + 0.2));
   for (const _ of [0, 1, 2, 3]) push(0, 13);
   for (let k = 1; k <= 16; k++) for (const _ of [0, 1, 2]) push(3.6 * k, 13);
   for (let k = 0; k <= 16; k++) for (const count of [13, 13, 10, 10]) push(1 + 3.6 * k, count);
   expect(times).toHaveLength(1458);
-  const inClock = times.filter((time) => time <= 59.0 + 1e-6).length;
+  const inClock = times.filter((time) => time < 59.9).length;
   expect(run().shots.filter((shot) => shot.projectile === "kaguya-strike-r" && shot.time < 59.9)).toHaveLength(inClock);
   // Strikes keep coming to the end of the phase (the last of the sheet's 1,458 fall after its 60 s clock).
   expect(run().shots.filter((shot) => shot.projectile === "kaguya-strike-r" && shot.time > 55).length).toBeGreaterThan(0);

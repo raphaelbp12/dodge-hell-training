@@ -4,7 +4,7 @@ import { applyOwnerDerivedInstance, bodyCenterOf, createEnemy, liveMinionCount }
 import { fireDueMarkedVolleys } from "./attacks";
 import { pushSimulationEvent } from "./state";
 import type { SimulationState } from "./state";
-import { archetypeOf } from "../config/encounter/lookup";
+import { archetypeOf, bulletOf } from "../config/encounter/lookup";
 import { arenaInradiusTiles, pointOnRing } from "./geometry";
 import { createAttackClocks, currentPhaseOf, isResting } from "./phase-queries";
 import { degreesToRadians } from "../config/encounter/build";
@@ -385,6 +385,11 @@ function startRest(state: SimulationState, enemy: EnemyState, restSeconds: numbe
   enemy.invulnerableUntilSeconds = Infinity;
   enemy.restUntilTick = state.ticksElapsed + Math.round(restSeconds / state.config.simulation.fixedStepSeconds);
   if (enemy.archetypeId !== state.config.primaryArchetypeId) return;
+  // The script's EndPhase clears every pending action: a staged shot still in its first stage whose next stage hurts was one.
+  state.shards = state.shards.filter((shard) => {
+    const { motion } = bulletOf(state.config, shard.projectileId);
+    return !(motion.kind === "staged" && bulletOf(state.config, motion.nextProjectileId).damageHp > 0);
+  });
   // The survive clock stands still in the primary's rest, so a helper whose phase ends on that clock, born a step
   // later, would never end: it rests with the primary instead, for the rest its own phase authors.
   for (const other of state.enemies) {
