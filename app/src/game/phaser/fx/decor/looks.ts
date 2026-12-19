@@ -112,6 +112,8 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "genji-rig-4": { kind: "none", accent: c.ink },
   "genji-rig-5": { kind: "none", accent: c.ink },
   "genji-rig-6": { kind: "none", accent: c.ink },
+  "genji-rig-7": { kind: "none", accent: c.ink },
+  "genji-rig-8": { kind: "none", accent: c.ink },
 };
 
 /** A shadow only, so an archetype added later is still grounded. */

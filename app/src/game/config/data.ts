@@ -54,6 +54,8 @@ import genjiRig3Data from "../data/enemies/genji-rig-3.json";
 import genjiRig4Data from "../data/enemies/genji-rig-4.json";
 import genjiRig5Data from "../data/enemies/genji-rig-5.json";
 import genjiRig6Data from "../data/enemies/genji-rig-6.json";
+import genjiRig7Data from "../data/enemies/genji-rig-7.json";
+import genjiRig8Data from "../data/enemies/genji-rig-8.json";
 import patienceKingData from "../data/enemies/patience-king.json";
 import patienceShadeData from "../data/enemies/patience-shade.json";
 import patienceTurretData from "../data/enemies/patience-turret.json";
@@ -251,6 +253,8 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "genji-rig-4": genjiRig4Data,
   "genji-rig-5": genjiRig5Data,
   "genji-rig-6": genjiRig6Data,
+  "genji-rig-7": genjiRig7Data,
+  "genji-rig-8": genjiRig8Data,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(

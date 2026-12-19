@@ -202,6 +202,32 @@ Damage phase, 46.4 s, nothing random. Genji runs to (3.459, 2.009) in 1.5 s and 
 | A volley whose time is not a whole step leaves one step late | exact | 60 Hz steps |
 | The bot clears the phase with 0 hits | - | the dodge check |
 
+### Phase 7: Surging Rapids
+
+Damage phase, 46.4 s, no conditions. Genji's path is authored with the script's real points: 46 chords of the circle of radius 9 at -73 - 16.25 T degrees (the first of 1.5 s at 8 tiles/s, the others of 1 s), and his own shots (row 6, `rapids-<arm>-<j>`, nine attacks) leave the rig from that circle. The rig also fires three random circles from the centre on three lists of times (rows 1 to 3), two turning spirals of three arms (rows 4 and 5, 5 degrees a volley, never reset) and the two columns of bolts (row 7, `columns`).
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| Genji stays inside x ±6.75 and y ±8.5, up to 2.9 tiles from the circle, and slides along the wall | he circles outside the arena | G7: until `ignoresWalls` is added to every phase. The chords are the script's real points; `sage-genji-phase-7.test.ts` has one constant (`WALLS`) to switch at the merge |
+| The random circles start from 12 angles, 10 degrees apart in rows 1 and 3 and 7.5 apart in row 2 | any angle | a `one-of` of fixed bearings (G2); up to 5 and 3.75 degrees off |
+| The volleys due at exactly 46.4 s still leave | the phase ends at 46.4 s | marks due at a phase's end fire |
+| Genji is not on the circle at the start, up to 1.1 s late | exact | the first chord is 1.5 s long, from where he stood |
+
+### Phase 8: Tears In The Rain
+
+Finale, lantern phase, 60 s. The player holds all three dancers' conditions in it, as the script's `AllAuras` gives them: Sick, Drought, Pet Stasis and Silenced (`playerConditions`; a test checks that they hold from the start to the end of the phase and that the phase before sets none). Genji walks (0, -3.5), (1.6, -3.5), (-1.6, -3.5) and back, a lap of 6.4 s, as 30 sub-phases, and fires rows 5 to 7 (`circle-8`, `circle-9`, `fan-<gap>`) from his place. The rig fires the two west streams (rows 1 and 2), the wall of 18 shots on 30 beats (row 3, `rain-h1-28-<k>`) and the 52 drops (row 4, `drop-<set>-h2-<shot>`, 14 attacks). The lantern is chased for 1.8 s and then runs its loop at 2 tiles/s; its phase is the last entry of `genji-lantern`, and the rig of phase 8 enters it through `startPhaseIndex`.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The drops fall in the fixed order of sets 0, 1, 2, 3, 4, 0, ... | one of five sets drawn for each drop | MV-5, G3: three shots of one drop must come from one set, and the draws cannot be shared |
+| Each stream of row 2 changes its side by volley (two to one side, two to the other) | each of the seven rows changes on its own | G4: mirrored shots and attacks on alternate volleys |
+| The mirrored waves are within 0.048 tiles of the script's | exact | G4: mirrored shots |
+| The volley due at exactly 60.0 s still leaves | the phase ends at 60 s | marks due at a phase's end fire |
+| The random circles start from 12 angles, 3.75 degrees (row 5) and 3.33 degrees (row 6) apart | any angle | a `one-of` of fixed bearings (G2); under 1.9 degrees off |
+| Row 8 (HD:2, 60 invisible shots of 0 damage, which only stops pets for 10 s) is left out | fired | no damage, and its only effect stops pets (Pet Stasis does nothing here) |
+| Genji is up to 0.5 tiles off during his first 1.6 s, the lantern up to 0.16 tiles during its first second | exact | the first chord and legs are straight |
+| The sky does not turn almost black | tint 0x0A0F14 | the arena's drawing, not this phase's |
+
 ### The Circling Shots
 
 `genji-h1-19/20/21` and `genji-h2-18/19/20` fly straight for 0.333 s at their own speed and then circle the point they left (radius 1.0, 2.0, 3.0, 1.0, 2.0 and 2.33 tiles). `sage-genji-circles.test.ts` follows one shot of each in the fight at four ages (0.2, 1.0, 2.5, 5.0 s). The straight leg matches the formula to 1e-6 tiles. On the circle the engine's path wanders from the ideal one by up to 4 percent of the radius and 3.6 degrees round it (the largest seen is 0.07 tiles at radius 1.0 and 0.19 tiles at radius 3.0), because the engine turns once a step; the test accepts 6 percent and 4 degrees.

@@ -22,6 +22,7 @@
       "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
       "exitAfterClockSeconds": 46.4,
+      "restSeconds": 5.2,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
