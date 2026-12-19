@@ -78,6 +78,7 @@ The critic's approval does not replace the independent `/code-review high <numbe
 | MV-11 | A boss that can be struck has a hit area that covers her sprite. B adds an optional vertical offset to an enemy's body for this | Miko's shots leave from near her feet, so a centred body misses her head |
 | MV-12 | Sizes follow "Sprite Sizes" and are never chosen by eye | the owner asked for fixed ratios |
 | MV-13 | In a study nothing is read as known. Every value of ours, every rule of these documents and every earlier explanation is challenged against the sources and recordings, and every difference is listed, however small | the owner's instruction during the run, 2026-12-19 |
+| MV-14 | The extract is the main source of truth and the wiki complements it. Where the extract gives a value, it wins. Only where both are silent does a recording of the real fight decide, then Umi Practice, then Umi Simulator, and the row says so | the owner's instruction during the run, 2026-12-19. The extract has Umi's shots but no script of her fight |
 
 ## Sprite Sizes
 
