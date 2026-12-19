@@ -94,3 +94,5 @@ Checks cost time and tokens. Three rules bound every gate named below:
 | `.claude/skills/brainstorm/SKILL.md`      | `/brainstorm <topic>` workflow: produces a new `docs/plan-v<N>.md` and its `docs/plan/phase-*.md` files |
 | `.claude/skills/verify/SKILL.md`          | `/verify` workflow; mirrors `.github/workflows/pages.yml`     |
 | `.claude/skills/study-phase/SKILL.md`     | `/study-phase <encounter> <phase>` workflow: study one phase of any recorded encounter with the video tool in `tools/video/` |
+| `.claude/skills/wiki-sprites/SKILL.md`    | `/wiki-sprites <wiki page>` workflow: copy projectile sprites from a RealmEye page as exact pixel grids, at the right size |
+| `.claude/skills/house-sprite/SKILL.md`    | `/house-sprite <character>` workflow: redraw a boss, enemy or shot in this game's own pixel style |
