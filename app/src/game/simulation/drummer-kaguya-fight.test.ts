@@ -23,10 +23,10 @@ test("seven phases in the plan's order; a lantern phase lasts 60 s of the clock,
   });
 });
 
-test("5.4 s of rest after a lantern phase, 5.2 s after a damage phase, none after the finale; the clock adds up to 365.6 s", () => {
+test("5.4 s of rest after a lantern phase, 5.2 s after a damage phase, 7.3 s before the finale, none after it; the clock adds up to 365.6 s", () => {
   phases.forEach((phase, index) => {
     const last = index === phases.length - 1;
-    expect(phase.restSeconds, phase.id).toBe(last ? undefined : TABLE[index]!.lantern ? 5.4 : 5.2);
+    expect(phase.restSeconds, phase.id).toBe(last ? undefined : index === phases.length - 2 ? 7.3 : TABLE[index]!.lantern ? 5.4 : 5.2);
   });
   expect(phases.reduce((sum, phase) => sum + (phase.exitAfterClockSeconds ?? 0), 0)).toBeCloseTo(365.6, 9);
   expect(CONFIG.surviveSeconds).toBe(365.6);

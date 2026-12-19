@@ -49,10 +49,10 @@
   },
   "sage-genji": {
     "rulesVersion": "sage-genji-paladin-v1",
-    "sha256": "f3723e5be7f49396c744cc1418ddbe815e3fe236fe2f544485a91913780a09b6"
+    "sha256": "d526b5f54f54dc60e8fefc8302a717770a5d40cfaf5321ca275745689cbb840e"
    },
   "drummer-kaguya": {
     "rulesVersion": "drummer-kaguya-paladin-v1",
-    "sha256": "496cb702ebe0f7931db3626fde2c306c2703a81a68efacf1afe4af3b88262fec"
+    "sha256": "b377b61072117516b9342d5fa6ea2b35c8361cb4105feb29a12ed583cd6764d0"
   }
 }

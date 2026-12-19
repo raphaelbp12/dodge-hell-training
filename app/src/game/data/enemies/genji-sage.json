@@ -3291,7 +3291,7 @@
       "exitAfterSeconds": null,
       "exitAfterClockSeconds": 46.4,
       "strikeClockMultiplier": 2,
-      "restSeconds": 5.2,
+      "restSeconds": 7.3,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",

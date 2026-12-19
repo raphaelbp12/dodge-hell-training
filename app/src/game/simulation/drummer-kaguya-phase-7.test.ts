@@ -27,8 +27,8 @@ test("Sick, Drought, Pet Stasis and Silenced hold in the finale and not in the p
   const keys = (time: number) => both.conditions.find((entry) => entry.time === time)!.keys.sort();
   expect(keys(30)).toEqual([]); // Unfaltering Drums
   expect(keys(46)).toEqual([]);
-  expect(keys(49)).toEqual([]); // the rest of 5.2 s
-  expect(keys(56)).toEqual(["drought", "petStasis", "sick", "silenced"]); // Light within the Storm, started at 51.6 s
+  expect(keys(49)).toEqual([]); // the rest of 7.3 s
+  expect(keys(56)).toEqual(["drought", "petStasis", "sick", "silenced"]); // Light within the Storm, started at 53.8 s
 });
 
 test("she walks the triangle (2.2, -1.2), (0, 2.5), (-2.2, -1.2) at 2.2 tiles a second, and the lantern circles radius 5.3 counter-clockwise at 5.4 degrees a second from 90", { timeout: SLOW }, () => {

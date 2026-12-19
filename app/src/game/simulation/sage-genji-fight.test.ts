@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { CONFIG } from "./sage-genji-support";
 
 // The whole fight in one row each, from sheets/genji.md: ids in the plan's order, the clock of each phase and the rest after it.
-// A lantern phase lasts 60 s and rests 5.4 s; a damage phase lasts 46.4 s and rests 5.2 s; the finale has no rest.
+// A lantern phase lasts 60 s and rests 5.4 s; a damage phase lasts 46.4 s and rests 5.2 s, but the one before the finale rests 7.3 s (the script's WaitMs = 7300); the finale has no rest.
 const ROWS: [id: string, clock: number, rest: number | undefined][] = [
   ["phase-1-unyielding-water-on-stone", 60, 5.4],
   ["phase-2-bursting-fountain", 46.4, 5.2],
@@ -10,7 +10,7 @@ const ROWS: [id: string, clock: number, rest: number | undefined][] = [
   ["phase-4-crashing-waves", 46.4, 5.2],
   ["phase-5-downpour-on-the-barren-fields", 60, 5.4],
   ["phase-6-converging-tides", 46.4, 5.2],
-  ["phase-7-surging-rapids", 46.4, 5.2],
+  ["phase-7-surging-rapids", 46.4, 7.3],
   ["phase-8-tears-in-the-rain", 60, undefined],
 ];
 

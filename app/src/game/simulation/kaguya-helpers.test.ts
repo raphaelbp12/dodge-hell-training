@@ -51,5 +51,5 @@ test("a whole fight: at the start of each phase only its helpers and lantern exi
     }
   }
   expect([phaseSeen, state.phase]).toEqual([6, "cleared"]);
-  expect(state.elapsedSeconds).toBeCloseTo(365.6 + 2 * 5.4 + 4 * 5.2, 0);
+  expect(state.elapsedSeconds).toBeCloseTo(365.6 + 2 * 5.4 + 3 * 5.2 + 7.3, 0);
 });

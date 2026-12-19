@@ -4400,21 +4400,6 @@
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 16 }
     },
-    "kaguya-ha-40": {
-      "source": "Exalted Sanctum extract, MV Pattern Helper A 40",
-      "damageHp": 0,
-      "speedTilesPerSecond": 0,
-      "armorPiercing": false,
-      "conditions": [],
-      "appearance": "kaguya-warning-150",
-      "expiration": "lifetime-only",
-      "hitPolicy": "once-per-shard",
-      "motion": {
-        "kind": "staged",
-        "firstStageSeconds": 1,
-        "nextProjectileId": "kaguya-spent"
-      }
-    },
     "kaguya-drum-shot": {
       "source": "Our own shot of the Kaguya sheet (row 6.16 of Unfaltering Drums): the warning and the shot of a drum in one. It stands still as the drum's warning for 1.72 s, the time from the volley to the shot of HB-2 in the script, and then becomes kaguya-hb-2 in place",
       "damageHp": 0,
@@ -4441,30 +4426,6 @@
       "expiration": "lifetime-only",
       "hitPolicy": "once-per-shard",
       "motion": { "kind": "linear", "rangeTiles": 18 }
-    },
-    "kaguya-hb-3": {
-      "source": "Exalted Sanctum extract, MV Pattern Helper B 3",
-      "damageHp": 80,
-      "speedTilesPerSecond": 4.1,
-      "armorPiercing": true,
-      "conditions": [{ "key": "paralyzed", "seconds": 0.4 }],
-      "hitSquareHalfTiles": 0.5,
-      "appearance": "kaguya-static-ball-140",
-      "expiration": "lifetime-only",
-      "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 24.19, "spinDegreesPerSecond": 360 }
-    },
-    "kaguya-hb-4": {
-      "source": "Exalted Sanctum extract, MV Pattern Helper B 4 (stands still: 0.001 tiles/s so that it can spin)",
-      "damageHp": 60,
-      "speedTilesPerSecond": 0.001,
-      "armorPiercing": true,
-      "conditions": [],
-      "hitSquareHalfTiles": 0.5,
-      "appearance": "kaguya-small-static-ball-100",
-      "expiration": "lifetime-only",
-      "hitPolicy": "once-per-shard",
-      "motion": { "kind": "linear", "rangeTiles": 0.002, "spinDegreesPerSecond": 240 }
     },
     "kaguya-hb-10": {
       "source": "Exalted Sanctum extract, MV Pattern Helper B 10",
