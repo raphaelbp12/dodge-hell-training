@@ -1006,6 +1006,12 @@ An enemy's `body` may set `offsetYTiles` (gap E3 of [the engine gaps](exalted-sa
 
 The offset always points along the arena's north-south axis; it does not turn with a rotated camera. The sprite of such a boss keeps `positionShare` 0.5 in `looks.ts`, because the middle of the hit area, and not the position, is placed there: to keep her feet on the position, use minus the distance from the middle of the sprite to her feet.
 
+### A Shot That Is A Point (`hitSquareHalfTiles`, `hitCircleRadiusTiles`)
+
+A bullet of any motion kind except `staged` may set one of two fields, above 0 and at most 2 tiles, and never with `body` or on a bomb. The shot is then a point: it hits while its position is at most `hitSquareHalfTiles` from the player's position on each arena axis (edge included, no turning with the shot's heading), or at most `hitCircleRadiusTiles` away in a straight line. The player's outline and the shot's own body play no part. The test is swept over each step, with the shot and the player both moving, so a fast shot cannot skip the area. Bombs, contact damage, terrain and walls are unchanged, and the practice bot grows the area by its margin.
+
+The Moonlight Village fights use 0.5, the rule of the Exalted Sanctum extract; its evidence and limits are in [exalted-sanctum/hitbox-evidence.md](exalted-sanctum/hitbox-evidence.md). While such a fight runs, a thin square on the arena's axes shows the area around the player; it turns with the camera, like the arena.
+
 ### A Rest Between Two Phases (`restSeconds`)
 
 A phase may set `restSeconds` (gap E19 of [the engine gaps](exalted-sanctum/engine-gaps.md)), above 0 and not on the last phase: when the phase ends, by any of its exits, the enemy rests that long, rounded to whole steps, before its next phase starts. A rest is not a phase. It has no name, entry, count, drill, ladder row or replay mark, and the durations shown for a phase do not include it.

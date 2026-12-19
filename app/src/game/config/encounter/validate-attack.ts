@@ -14,7 +14,7 @@ import { assertNonnegative } from "../stats";
 import { firstArmCollisionDegrees, sectorWidthDegrees, totalCoverageDegrees } from "../sectors";
 import { projectileOf } from "./lookup";
 import { shortestCooldownSeconds, shotsPerVolley } from "./bounds";
-import { pathLegsProblem } from "../validate/projectile";
+import { MAXIMUM_POINT_HIT_TILES, POINT_HIT_FIELDS, pathLegsProblem } from "../validate/projectile";
 import { playerGateProblem } from "../validate/attack";
 import { transformBodyVertices, validateConvexParts } from "../../simulation/geometry";
 
@@ -55,6 +55,15 @@ function validateProjectileSpec(projectile: ProjectileSpec, stepSeconds: number)
 function validateBulletMotion(projectile: BulletSpec, stepSeconds: number): void {
   const { motion } = projectile;
   assertNonnegative(projectile.speedTilesPerSecond, "shardSpeedTilesPerSecond");
+  for (const field of POINT_HIT_FIELDS) {
+    const tiles = projectile[field];
+    if (tiles === undefined) continue;
+    assertPositive(tiles, field);
+    if (tiles > MAXIMUM_POINT_HIT_TILES) throw new RangeError(`${field} must be at most ${MAXIMUM_POINT_HIT_TILES}`);
+    if (motion.kind === "staged") throw new RangeError(`A staged shard must not set ${field}`);
+  }
+  if (projectile.hitSquareHalfTiles !== undefined && projectile.hitCircleRadiusTiles !== undefined)
+    throw new RangeError("A shard must not set both hitSquareHalfTiles and hitCircleRadiusTiles");
   if (motion.kind === "staged") {
     assertPositive(motion.firstStageSeconds, "firstStageSeconds");
     return;

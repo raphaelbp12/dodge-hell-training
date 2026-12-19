@@ -8,6 +8,7 @@ import type { ShardState, Vector2 } from "../models";
 import { bombExplosionFrameIndex } from "./appearance-pixels";
 import { octagonStaircaseRows, staircaseRowBoundsPixels } from "./arena-staircase";
 import { drawGroundHazard } from "./ground-hazard";
+import { drawHitSquare } from "./hit-square";
 import { newParticleField, prefersReducedMotion } from "./survive-zone-particles";
 import { drawRectangleGround } from "./rectangle-ground";
 import { shardSpriteRotation, shardSpriteTint } from "./shard-sprite";
@@ -422,6 +423,7 @@ export class ArenaRenderer {
       player.positionTiles,
       presentation.player,
     );
+    drawHitSquare(this.bodies, state, zoom);
     this.projectiles.clear();
     this.shardImageUse.clear();
     this.fallbackShardDraws = 0;

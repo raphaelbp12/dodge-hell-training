@@ -9,7 +9,7 @@ import {
   validateEncounterConfig,
 } from "../encounter";
 import { validateSpawnWaveCaps } from "./validate";
-import type { AttackSpec, EncounterConfig } from "../encounter";
+import type { AttackSpec, BulletSpec, EncounterConfig } from "../encounter";
 
 const queen = encounterConfigOf("killer-bee-queen");
 const base: EncounterConfig = {
@@ -255,4 +255,31 @@ test("a player gate needs an angle below half a turn, a cadence with bursts and 
   rejects(gate({ playerWithinDegrees: 180 }), "playerWithinDegrees must be below 180");
   rejects(gate({ cadence: undefined, marks: { bursts: [[0]] } }), "playerWithinDegrees needs a cadence with bursts");
   rejects(gate({ pattern: ring({}).pattern }), "playerWithinDegrees needs a pattern of one shot");
+});
+
+describe("point shot area", () => {
+  const plain = base.projectiles[bulletId] as BulletSpec;
+  const checkShot = (extra: object, message?: string) => {
+    const shot = unsafeFixture<BulletSpec>({ ...plain, id: "t-point", ...extra });
+    const config = { ...base, projectiles: { ...base.projectiles, "t-point": shot } };
+    const run = () => validateAttackSpec(config, { ...ring({}), projectileId: "t-point" });
+    if (message) expect(run).toThrow(message);
+    else expect(run).not.toThrow();
+  };
+
+  test("a square or a circle between 0 and 2 tiles is accepted", () => {
+    checkShot({ hitSquareHalfTiles: 0.5 });
+    checkShot({ hitSquareHalfTiles: 2 });
+    checkShot({ hitCircleRadiusTiles: 0.8 });
+  });
+
+  test("an area must be positive, at most 2, alone and on a moving shot", () => {
+    checkShot({ hitSquareHalfTiles: 0 }, "hitSquareHalfTiles must be positive");
+    checkShot({ hitCircleRadiusTiles: 2.1 }, "hitCircleRadiusTiles must be at most 2");
+    checkShot({ hitSquareHalfTiles: 0.5, hitCircleRadiusTiles: 0.8 }, "must not set both hitSquareHalfTiles and hitCircleRadiusTiles");
+    checkShot(
+      { hitSquareHalfTiles: 0.5, motion: { kind: "staged", firstStageSeconds: 1, nextProjectileId: bulletId } },
+      "A staged shard must not set hitSquareHalfTiles",
+    );
+  });
 });

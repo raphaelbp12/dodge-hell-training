@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import type { BulletSpec } from "../config/encounter";
 import { resolveChallengeEntry } from "../config/challenge-entry";
 import type { SimulationInput, Vector2 } from "../models";
 import { advanceSimulation, createSimulation, type SimulationState } from "../simulation/simulation";
@@ -118,6 +119,40 @@ describe("findPaths", () => {
     const path = findPaths(search).next().value!;
     expect(path.clean).toBe(true);
     expect([...path.plan.values()].some((move) => move !== null)).toBe(true);
+  });
+
+  test("keeps clear of a point shot only once the margin grows its area", () => {
+    const state = start();
+    const bullet = Object.values(state.config.projectiles).find(
+      (projectile): projectile is BulletSpec => projectile.type === "bullet" && projectile.motion.kind !== "staged",
+    )!;
+    const projectileId = bullet.id;
+    state.config = {
+      ...state.config,
+      projectiles: { ...state.config.projectiles, [projectileId]: { ...bullet, hitSquareHalfTiles: 0.5 } },
+    };
+    const standing = (marginTiles: number) => {
+      const search = searchOf(state, (step, here) =>
+        step === 30
+          ? {
+              hits: 1,
+              segments: [
+                {
+                  id: 1,
+                  projectileId,
+                  orientationRadians: 0,
+                  start: { x: here.x + 0.55, y: here.y },
+                  end: { x: here.x + 0.55, y: here.y },
+                },
+              ],
+            }
+          : {},
+      );
+      const path = findPaths({ ...search, marginTiles }).next().value!;
+      return [...path.plan.values()].every((move) => move === null);
+    };
+    expect(standing(0)).toBe(true);
+    expect(standing(0.1)).toBe(false);
   });
 
   test("finds nothing in an empty window", () => {

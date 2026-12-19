@@ -6,6 +6,7 @@ import {
 import { bulletOf, projectileOf } from "../config/encounter/lookup";
 import { type BulletSpec, type EncounterConfig } from "../config/encounter/types";
 import type { ShardState, Vector2 } from "../models";
+import { clampUnit } from "../math";
 import { pathLifetimeSeconds, pathPoseAtAge } from "./path-motion";
 
 /** The two fields shard motion and collision need from SimulationState. */
@@ -316,6 +317,34 @@ export function restampLiveShards(
   });
 }
 
+/** Whether the segment touches the square |x|, |y| <= `half` around the origin; its edge counts. */
+function segmentTouchesSquare(start: Vector2, end: Vector2, half: number): boolean {
+  let entry = 0;
+  let exit = 1;
+  for (const axis of ["x", "y"] as const) {
+    const from = start[axis];
+    const travel = end[axis] - from;
+    if (travel === 0) {
+      if (Math.abs(from) > half) return false;
+      continue;
+    }
+    const a = (-half - from) / travel;
+    const b = (half - from) / travel;
+    entry = Math.max(entry, Math.min(a, b));
+    exit = Math.min(exit, Math.max(a, b));
+  }
+  return entry <= exit;
+}
+
+/** Whether the segment touches the disk of `radius` around the origin; its edge counts. */
+function segmentTouchesCircle(start: Vector2, end: Vector2, radius: number): boolean {
+  const x = end.x - start.x;
+  const y = end.y - start.y;
+  const lengthSquared = x * x + y * y;
+  const along = lengthSquared === 0 ? 0 : clampUnit(-(start.x * x + start.y * y) / lengthSquared);
+  return Math.hypot(start.x + along * x, start.y + along * y) <= radius;
+}
+
 export function shardOverlapsPlayer(
   context: ShardCollisionContext,
   shardStart: Vector2,
@@ -352,7 +381,14 @@ export function shardOverlapsPlayer(
     return false;
   const projectile = projectileOf(context.config, shard.projectileId);
   // A staged shard's first stage is harmless; it only starts colliding after transforming.
-  if (projectile.type === "bullet" && projectile.motion.kind === "staged") return false;
+  if (projectile.type === "bullet") {
+    if (projectile.motion.kind === "staged") return false;
+    // The shot is a point, as in the source: its body, its heading and the player's outline play no part.
+    if (projectile.hitSquareHalfTiles !== undefined)
+      return segmentTouchesSquare(relativeStart, relativeEnd, projectile.hitSquareHalfTiles);
+    if (projectile.hitCircleRadiusTiles !== undefined)
+      return segmentTouchesCircle(relativeStart, relativeEnd, projectile.hitCircleRadiusTiles);
+  }
   return sweptConvexPartsOverlap(
     transformBodyParts(
       projectile.collisionPartsTiles,

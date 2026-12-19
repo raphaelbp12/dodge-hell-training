@@ -122,6 +122,10 @@ export type BulletSpec = ProjectileCommonSpec &
     type: "bullet";
     speedTilesPerSecond: number;
     motion: ProjectileMotion;
+    /** The shot is a point: it hits while its position is at most this far from the player's position on each arena axis. Replaces body and player outline. */
+    hitSquareHalfTiles?: number;
+    /** The same, for a round area: at most this far from the player's position in a straight line. */
+    hitCircleRadiusTiles?: number;
   }>;
 
 /**
