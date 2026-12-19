@@ -279,3 +279,29 @@ B1 to B3 belong to the second sub-phase, so their delay is `first - 0.6`. B4 and
 - P18: 10.5: (1.482, 7.352) and the opposite; 13.7: (7.442, -0.935) and the opposite; 16.9: (-0.382, -7.490) and the opposite -> the same headings.
 
 **Still different:** a cycle's first warning comes two steps late (one for the birth, one for the first heading); in the first 0.1 s the source's warning leaves from where she is, up to 0.78 tiles from the centre, ours from the centre. Nothing else that a player could see.
+
+## 7. Youthful Spring (damage, 46.4 s)
+
+**Boss.** She follows, at 8 tiles/s, a point on a circle of 4.9 tiles at `b = -83 + 31.6 t`, clockwise, and catches it at 0.65 s. After Floral Burst she stands at the centre: `movement {kind: "orbit", radiusTiles: 4.9, degreesPerSecond: 31.6, direction: "cw", approachSpeedTilesPerSecond: 8, initialPhaseDegrees: -63.513}`. **Lantern, helpers:** none. **Ring variant:** the script gives this phase none. A second marker circles at radius 5 at `m = 135.6 - 8.6 t`; it never shoots, and its bearing turns Y3 and Y4.
+
+| # | Shooter, shot | Count x gap | Every | First | Angle | Place | Stops | Engine |
+| - | ------------- | ----------- | ----: | ----: | ----- | ----- | ----- | ------ |
+| Y1 | Miko:27 | 6 x 18 | 0.8 | 3.0 | first b + 160 (middle b + 205) | Miko | end | `RING(1, 0, 122, 31.6)`, `ARM(6, 18)`, `CAD(0.8, 3.0)`, `miko-spike` |
+| Y2 | Miko:22 | 1 | 0.6 | 3.6 | b, outward | Miko | after 22.4 (last at 22.2) | `RING(1, 0, -83, 31.6)`, `MARKS([[3.6]], 0.6, 22.4)`, `miko-mine-sick` |
+| Y3 | Helper 1:36 | full circles of 4, 6, 8, 6, repeating | 1.2 | 0 | first m - 180 (n - 1) / n | centre | end | `FROM(0, 0)`, spin -8.6, period 4.8: `RING(4, 0, 180.6, -8.6)` marks [[0]]; `RING(6, 0, 165.6, -8.6)` marks [[1.2], [3.6]]; `RING(8, 0, 158.1, -8.6)` marks [[2.4]]; `miko-blossom-counter-clockwise` |
+| Y4 | Helper 1:14 | full circles of 5, 7, 7, 5, repeating | 1.2 | 0.6 | the same formula | centre | end | `RING(5, 0, 135.6, -8.6)` marks [[0.6], [4.2]]; `RING(7, 0, 135.6, -8.6)` marks [[1.8], [3.0]]; `miko-blossom-clockwise` |
+| Y5 | the drawn corner's warning | 1 | 2.4 | 6.8 | toward the centre | the corner | end | [the corner attack](#the-corner-attack), f = 6.8 |
+| Y6 | the drawn corner's triple | 3 x 30 | 4 triples 0.2 apart, every 2.4 | 8.0 | middle toward the centre +-45 | the corner | end | four attacks, each warning's time + 1.2, 1.4, 1.6, 1.8 |
+| Y7 to Y14 | [the eight leaf fires](#the-eight-leaf-fires) | | | | | | | eight copies |
+
+Fourteen fires, 23 attacks. The circles alternate every 0.6 s between petals that bend right and left; a ring's turn is counted from the start of the phase, so five attacks give the source's angles exactly.
+
+**Check values**
+
+- Y1: 3.0: (4.796, 1.002) -> 171.8, 189.8, 207.8, 225.8, 243.8, 261.8. 3.8: (3.909, 2.954) -> 197.08 ... 287.08. 4.6: (2.273, 4.341) -> 222.36 ... 312.36.
+- Y2: 3.6: (4.211, 2.506) -> 30.76. 4.2: (3.168, 3.738) -> 49.72. 4.8: (1.782, 4.565) -> 68.68. Thirty-two shots, none after 22.2.
+- Y3, Y4: 0: four from 0.6, gap 90. 0.6: five from 346.44, gap 72. 1.2: six from 335.28, gap 60. 1.8: seven from 325.83, gap 51.43. 2.4: eight from 317.46, gap 45. 3.0: seven from 315.51. 3.6: six from 314.64. 4.2: five from 315.48. 4.8: four, 41.28 degrees before those of 0.
+- Y5 with our order: 6.8 from (-8, 10) -> 308.66; 9.2 from (8, -10) -> 128.66; 11.6 from (8, 10) -> 231.34.
+- Y6: 8.0, 8.2, 8.4, 8.6 from (-8, 10); 10.4 from (8, -10).
+
+**Still different:** the corner order is the same in every attempt and the warning flies at an even speed (gaps G1, G6); she is up to 0.60 tiles off for the first 0.65 s, before she shoots; the triple takes one of 19 angles; the path of Y3 and Y4 is within 0.027 tiles.
