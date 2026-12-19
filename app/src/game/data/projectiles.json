@@ -4626,7 +4626,7 @@
       "motion": { "kind": "linear", "rangeTiles": 18 }
     },
     "genji-g-8": {
-      "source": "Exalted Sanctum extract, MV Sage Genji 8 (stands still: 0.001 tiles/s so that it can spin)",
+      "source": "Exalted Sanctum extract, MV Sage Genji 8 (Speed 0 in the extract: stands still; 0.001 tiles/s stands for it because a shot's speed must be above zero)",
       "damageHp": 70,
       "speedTilesPerSecond": 0.001,
       "armorPiercing": true,
