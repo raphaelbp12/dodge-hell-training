@@ -1,5 +1,5 @@
 {
-  "comment": "Dancer Miko, from the Exalted Sanctum extract (docs/exalted-sanctum/moonlight-village.md). She is the primary enemy and stands at the fight centre, which is the arena centre. One phase so far: the lantern phase Beauty is Solitary (MoonlightVillage.Festival.cs, BeautyIsSolitary and PetalColumns). Angles: 0 is east, 90 south, positive clockwise. Two spirals of five petals every 0.6 s curve against each other. Five rings of four bolts come in from 12 tiles out, all on one wheel that turns 20.3 deg/s counter-clockwise from the start of the phase. Eight leaf emitters outside the walls seal the four corners with fans of three leaves 15 deg apart; each fan's bearing swings at random by up to 17.5 deg in the source, and here takes one of five evenly spaced bearings. The phase ends at 60 s of the survive clock: the source's 30 steps at 2 s each. The player is Sick and has Drought throughout.",
+  "comment": "Dancer Miko, from the Exalted Sanctum extract (docs/exalted-sanctum/moonlight-village.md). She is the primary enemy and stands at the fight centre, which is the arena centre. One phase so far: the lantern phase Beauty is Solitary (MoonlightVillage.Festival.cs, BeautyIsSolitary and PetalColumns). Angles: 0 is east, 90 south, positive clockwise. Two spirals of five petals every 0.6 s curve against each other. Five rings of four bolts come in from 12 tiles out, all on one wheel that turns 20.3 deg/s counter-clockwise from the start of the phase. Eight leaf emitters outside the walls seal the four corners with fans of three leaves 15 deg apart; each fan's bearing swings at random by up to 17.5 deg in the source, and here takes one of 15 bearings 2.5 deg apart. The phase ends at 60 s of the survive clock: the source's 30 steps at 2 s each. The player is Sick and has Drought throughout.",
   "spawnTiles": {
     "x": 0,
     "y": 0
@@ -206,7 +206,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 36.25,
+                "fixedBearingDegrees": 30,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 32.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 35,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 37.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 40,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 42.5,
                 "emitterRadiusTiles": 0
               },
               {
@@ -222,7 +262,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 53.75,
+                "fixedBearingDegrees": 47.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 50,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 52.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 55,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 57.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 60,
                 "emitterRadiusTiles": 0
               },
               {
@@ -272,7 +352,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 126.25,
+                "fixedBearingDegrees": 120,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 122.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 125,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 127.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 130,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 132.5,
                 "emitterRadiusTiles": 0
               },
               {
@@ -288,7 +408,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 143.75,
+                "fixedBearingDegrees": 137.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 140,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 142.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 145,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 147.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 150,
                 "emitterRadiusTiles": 0
               },
               {
@@ -338,7 +498,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 216.25,
+                "fixedBearingDegrees": 210,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 212.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 215,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 217.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 220,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 222.5,
                 "emitterRadiusTiles": 0
               },
               {
@@ -354,7 +554,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 233.75,
+                "fixedBearingDegrees": 227.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 230,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 232.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 235,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 237.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 240,
                 "emitterRadiusTiles": 0
               },
               {
@@ -404,7 +644,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 306.25,
+                "fixedBearingDegrees": 300,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 302.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 305,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 307.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 310,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 312.5,
                 "emitterRadiusTiles": 0
               },
               {
@@ -420,7 +700,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 323.75,
+                "fixedBearingDegrees": 317.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 320,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 322.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 325,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 327.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 330,
                 "emitterRadiusTiles": 0
               },
               {
@@ -470,7 +790,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 216.25,
+                "fixedBearingDegrees": 210,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 212.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 215,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 217.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 220,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 222.5,
                 "emitterRadiusTiles": 0
               },
               {
@@ -486,7 +846,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 233.75,
+                "fixedBearingDegrees": 227.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 230,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 232.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 235,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 237.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 240,
                 "emitterRadiusTiles": 0
               },
               {
@@ -536,7 +936,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 306.25,
+                "fixedBearingDegrees": 300,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 302.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 305,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 307.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 310,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 312.5,
                 "emitterRadiusTiles": 0
               },
               {
@@ -552,7 +992,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 323.75,
+                "fixedBearingDegrees": 317.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 320,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 322.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 325,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 327.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 330,
                 "emitterRadiusTiles": 0
               },
               {
@@ -602,7 +1082,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 36.25,
+                "fixedBearingDegrees": 30,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 32.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 35,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 37.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 40,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 42.5,
                 "emitterRadiusTiles": 0
               },
               {
@@ -618,7 +1138,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 53.75,
+                "fixedBearingDegrees": 47.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 50,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 52.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 55,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 57.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 60,
                 "emitterRadiusTiles": 0
               },
               {
@@ -668,7 +1228,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 126.25,
+                "fixedBearingDegrees": 120,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 122.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 125,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 127.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 130,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 132.5,
                 "emitterRadiusTiles": 0
               },
               {
@@ -684,7 +1284,47 @@
                 "shots": 3,
                 "arcDegrees": 30,
                 "aim": "fixed",
-                "fixedBearingDegrees": 143.75,
+                "fixedBearingDegrees": 137.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 140,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 142.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 145,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 147.5,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 30,
+                "aim": "fixed",
+                "fixedBearingDegrees": 150,
                 "emitterRadiusTiles": 0
               },
               {
