@@ -305,3 +305,88 @@ Fourteen fires, 23 attacks. The circles alternate every 0.6 s between petals tha
 - Y6: 8.0, 8.2, 8.4, 8.6 from (-8, 10); 10.4 from (8, -10).
 
 **Still different:** the corner order is the same in every attempt and the warning flies at an even speed (gaps G1, G6); she is up to 0.60 tiles off for the first 0.65 s, before she shoots; the triple takes one of 19 angles; the path of Y3 and Y4 is within 0.027 tiles.
+
+## Shots
+
+Fifty-four shots are fired (object + id), fifty-two of them new to our data; after removing doubles they are **42 new entries**, plus a mirrored copy of each waving leaf (2) and one harmless end stage. Every entry below was converted, accepted by our validator and flown in our simulation to its end. All pass through and hit once (`MultiHit`), all are `lifetime-only`. AP is armor-piercing. Bleeding uses our 20 HP per second. `acc a, d -> s` means: from age `d` the speed changes by `a` tiles/s each second until it is `s`.
+
+| Id | Source | Damage, conditions | Speed, motion | Life, range | Engine motion |
+| -- | ------ | ------------------ | ------------- | ----------- | ------------- |
+| `miko-fan-6-5`, `-8`, `-9`, `-10` | Miko:7, 8, 9, 10 | 60, Bleeding 2, AP | 6.5, 8, 9, 10; from 1 s circles its start at -25 deg/s | 7.2 s | `path`, 2 legs |
+| `miko-wall-1` ... `-7` | Miko:11 ... 17 | 80, Bleeding 3, AP | 1 ... 7; from 1 s circles its start at +35 deg/s | 7.2 s | `path`, 2 legs |
+| `miko-warning` | Miko:18 | 0, harmless | 6, straight | 2 s, 12 | `staged`, firstStageSeconds 2 (ends outside the walls) |
+| `miko-star-warning` | Miko:19 | 0, harmless | 0 | 0.6 s | `staged`, firstStageSeconds 0.6, next `miko-star`. The converter refuses speed 0 |
+| `miko-star` | Miko:20 | 80, Cursed 3, Sick 3, **not AP** | 2, acc 20, 0.3 -> 6 | 4 s, 22.4 | `accelerating` |
+| `miko-scythe-slow` | Miko:21 | 60, AP | 0.3 | 5 s, 1.5 | `linear` |
+| `miko-mine-sick` | Miko:22 | 90, Sick 3, AP | 0, acc 8, **8.0** -> 6 | 12 s, 21.75 | `accelerating` |
+| `miko-star-clockwise`, `-counter-clockwise` | Miko:23, 24 | 100, Cursed 3 (In Combat dropped), **not AP** | 3.5, swings +65, -65 over its life | 5 s, 17.5 | `path`, 6 legs, fit 0.048 |
+| `miko-scythe-3` | Miko:25 | 30, Cursed 5, Bleeding 2, AP | 3 | 5 s, 15 | `linear` |
+| `miko-mine-curse` | Miko:26 | 60, Cursed 5, AP | 0, acc 8, **8.0** -> 6 | 14 s, 33.75 | `accelerating` |
+| `miko-spike` | Miko:27 | 50, Cursed 5, AP | 5 | 3.5 s, 17.5 | `linear` |
+| `miko-blossom-clockwise`, `-counter-clockwise` | Helper 1:14, 1:36 | 50, Bleeding 2.5, AP | 1.5, acc 1, 0 -> 3.5, swings +30, -30 | 5 s, 15.5 | `path`, 4 legs, fit 0.027 |
+| `miko-still-petal` | Helper 1:15 | 70, Bleeding 3, AP | 0 | 1.2 s | `path`, speed 0, legs `[{seconds: 1.2, endSpeedTilesPerSecond: 0.001}]`: `path` needs one moving leg. The converter refuses it |
+| `miko-scythe-stop` | Helper 1:16 | 100, Sick 2, AP | 4, acc -4, 0 -> 0 | 4 s, 2 | `path`, speed 4, legs `[{seconds: 1, endSpeedTilesPerSecond: 0}, {seconds: 3}]`. **The converter's entry is wrong**: gone after 0.98 s |
+| `miko-scythe-wait` | Helper 1:17 | 120, Sick 3, Bleeding 3, AP | 0, acc 8, 1.8 -> 3 | 3.5 s, 4.5375 | `accelerating` |
+| `miko-burst-petal` | Helper 1:18 = Helper 2:17 | 50, AP | 2.5 | 1 s, 2.5 | `linear` |
+| `miko-edge-scythe`; `-30` | Helper 1:23 = 2:22; Helper 3:9 | 45; 30, Bleeding 0.5, AP | 3, acc -8, 5.5 -> 1 | 10 s, 21.25 | `accelerating` |
+| `miko-edge-petal`; `-0` | Helper 1:24 = 2:23; Helper 3:10 | 30, Bleeding 1.5, AP; **0, Bleeding 2, not AP** (a real hit) | 4, acc -8, 3.8 -> 1 | 9 s, 20.9625 | `accelerating` |
+| `miko-edge-star`; `-20` | Helper 1:25 = 2:24; Helper 3:11 | 50, AP, no condition; 20, Bleeding 1, AP | 2.5, acc -8, 4.7 -> 1 | 14 s, 21.1906 | `accelerating` |
+| `miko-edge-leaf`; `-10` (each also `-mirrored`) | Helper 1:26 = 2:25; Helper 3:12 | 40, Bleeding 1; 10, Bleeding 1.5; AP | 3.5, acc -8, 4.5 -> 1, waves 0.8 tiles to each side twice in its life | 9 s, 20.64 forward | `path`, see below |
+| `miko-leaf` | Helper 2:16 = Helper 3:5 | 120, Sick 2, Bleeding 2, AP | 5 | 1.2 s, 6 | **exists** |
+| `miko-corner-leaf-3`; `-1` | Helper A:21; B:5 = C:1 = D:1 | 60, Sick 3; Sick 1; AP | 3.5, acc 8, 2.4 -> 5 | 5.55 s, 24.0094 | `accelerating` |
+| `miko-corner-warning` | Helper A:41 = B:14 = C:4 = D:4 | 0, harmless | 4, acc -4, 0.18 -> 0 | 1 s, 2.6552 | `staged`, speed 2.6552, firstStageSeconds 1, next the end stage (gap G6) |
+| `miko-ring-petal` | Helper A:22 | 60, Slowed 2, AP | 2.5, acc -0.7, 0 -> 1.5 | 7.525 s, 12.0018 | `accelerating` |
+| `miko-ring-star` | Helper A:38 | 30, Bleeding 2, Cursed 2, AP | 3.5, acc -0.5, 1 -> 0 | 8 s, 15.75 | `path`, speed 3.5, legs `[{seconds: 1}, {seconds: 7, endSpeedTilesPerSecond: 0}]`; the converter's `accelerating` ends 0.05 s early |
+| `miko-ring-spike-70`, `-80` | Helper A:24, B:7 | 70, 80, Bleeding 3, AP | 1, acc 8, 2 -> 8 | 5.5 s, 26.9375; 4 s, 14.9375 | `accelerating` |
+| not fired (variant 3) | Helper A:25, B:6 | 70, Cursed 5; 60, Bleeding 5; AP | 5, acc 8, 2 -> 7.5; 8; turns sharply at 1.9 s | 5.5 s; 4 s | `path`, 5 and 10 legs, fit 0.003 and 0.027 |
+
+Two shots still worth a warning: Miko:22 and 26 lie on the floor for **8 seconds** before they fly, so a trail of them stays behind her, also into the next phase. In the source shots in flight also survive a phase's end.
+
+### Waving Shots
+
+`wavy` has no speed change, and the converter refuses the mix. A `path` follows the true curve within 0.0494 tiles: launch speed 3.6739, launch heading **17.7 degrees clockwise** of the volley's angle (add 17.7 to the attack's heading), 30 legs of `[seconds in steps of 1/60, turnRateDegreesPerSecond, endSpeedTilesPerSecond]`:
+
+`[22, -5.8699, 3.6329] [23, -16.9084, 3.5443] [23, -24.2066, 3.5] [22, -24.1463, 3.5443] [22, -17.1379, 3.6295] [23, -6.1303, 3.6739] [23, 6.1303, 3.6295] [22, 17.1379, 3.5443] [22, 24.1463, 3.5] [23, 24.2066, 3.5443] [23, 16.9084, 3.6329] [22, 5.8699, 3.6739] [10, 53.6413, 2.424] [9, 124.2262, 1.421] [16, -29.2606, 1.26] [15, -54.4231, 1.0935] [16, -81.1252, 1.0008] [16, -84.4758, 1.0662] [15, -60.0156, 1.2253] [16, -33.5285, 1.3958] [16, -13.6715, 1.4912] [16, 1.8769, 1.4769] [15, 17.4481, 1.3678] [16, 38.0996, 1.1905] [16, 66.5279, 1.0359] [15, 87.1259, 1.0068] [16, 76.8501, 1.1239] [16, 48.131, 1.3052] [15, 24.5935, 1.4431] [16, 7.6023, 1.4992]`
+
+The mirrored copy has every turn rate negated and the heading 17.7 **counter**-clockwise. The source gives every second shot the mirrored wave.
+
+### Drawings
+
+Sheets: `moonlightVillageObjects8x8Embed_.png` and `moonlightVillageObjects16x16Embed_.png`. Opaque sizes are read from the PNG. None is named Invisible or has Size 0. `rotationOffsetDegrees` is 45 for `AngleCorrection` 1 and 90 for 2; a drawing without one spins at the given degrees per second. Ratio is the drawn width to our player's 0.556 tiles.
+
+| Drawing | Sheet, cell | Opaque | Turn | Shots at Size -> `pixelsPerTile`, width in tiles, ratio | Wiki image |
+| ------- | ----------- | ------ | ---- | ------------------------------------------------------- | ---------- |
+| MV Small Petal | 8x8, 0xF0 | 7 x 7 | 45, and spins at 720 | 100 (fans) -> 10.57, 0.662, 1.19. 90 (walls, edge petals) -> 11.74, 0.596, 1.07. 75 (still petal) -> 14.09, 0.497, 0.89 | B fills in |
+| MV Petal Scythe | 8x8, 0xEC | 7 x 8 | spins at 240 | 80 (`-slow`, `-stop`) -> 13.21, 0.530, 0.95. 85 (`-3`) -> 12.44, 0.563, 1.01. 90 (`-wait`) -> 11.74, 0.596, 1.07. 100 (edge) -> 10.57, 0.662, 1.19 | B fills in |
+| MV Flower Star | 8x8, 0xED | 8 x 8 | spins at 360 | 110 (ring star) -> 9.61, 0.833, 1.50. 120 (edge) -> 8.81, 0.908, 1.63 | B fills in |
+| MV Flower Star Variant | 8x8, 0xF9 | 8 x 8 | spins at 360 | 90 (the two turning stars) -> 11.74, 0.681, 1.23. 100 (`miko-star`) -> 10.57, 0.757, 1.36 | B fills in |
+| MV Petal Bolt | 8x8, 0xEE | 6 x 6 | 45 | 110 (`-curse`) -> 9.61, 0.624, 1.12. 120 (`-sick`) -> 8.81, 0.681, 1.23 | B fills in |
+| MV Petal Spike | 8x8, 0xEF | 8 x 8 | 45 | 100 (`miko-spike`) -> 10.57, 0.757, 1.36. 120 (ring spikes) -> 8.81, 0.908, 1.63 | B fills in |
+| MV Large Cherry Petal | 16x16, 0x80 | 11 x 11 | 45 | 100 (ring petal) -> 20.79, 0.529, 0.95. 110 (burst petal) -> 18.90, 0.582, 1.05. 130 (blossoms) -> 15.99, 0.688, 1.24 | `VN35q0D.png`, template `miko-petal` exists |
+| MV Autumn Leaves | 8x8, one of 0xF2 to 0xF7 at random | 8 x 8 (0xF7: 8 x 7) | 45, and spins at 1080 | 100 (corner) -> 10.57, 0.757, 1.36. 110 (edge) -> 9.61, 0.833, 1.50 | B fills in |
+| MV Leaf Scythe | 8x8, 0xF8 | 8 x 8 | spins at 240 | 90 -> 11.74, 0.681, 1.23 | `7VWsCHB.png`, exists |
+| MV Warning Projectile | 16x16, 0x72, 0x73, 0x74, 0.25 s each | 14 x 14 | 90 | 100 (star) -> 20.79, 0.673, 1.21. 150 (line) -> 13.86, 1.010, 1.82. 180 (corner) -> 11.55, 1.212, 2.18 | B fills in |
+| MV Autumn Leaves Alternate (not fired) | as Autumn Leaves | 8 x 8 | 45, no spin | 110, 130 -> 9.61, 8.13 | - |
+
+The warning's three cells have one shape and differ only in colour, so one white drawing with `tintCycle {secondsPerColor: 0.25, colors: ["#FFAF00", "#FBE256", "#FFECAE"]}` reproduces the animation.
+
+## Gaps
+
+"Listed" says whether the plan's "Suspected Gaps" table has it.
+
+| # | Gap | Fires | Nearest data-only way, and what a player would notice | Smallest engine change | Listed |
+| - | --- | ----- | ----------------------------------------------------- | ---------------------- | ------ |
+| G1 | A random corner shared by a warning and its later triples | B4, B5, Y5, Y6 | A fixed order of 12 beats (see [The Corner Attack](#the-corner-attack)). Places, times and angles are exact. **Lost: after a few attempts the order can be learned.** Alternative: random hidden casters from `spawnWaves`; random, but the fan then opens 1.3 tiles nearer and a triple can outlive the phase | An optional `drawGroup: "name"` on `volleyOrigins.randomSets`: attacks of one enemy with the same name reuse the set drawn by the group's first volley of the beat | yes |
+| G2 | An angle drawn once for the whole phase | V7 to V26 | A fixed angle for each shooter. Lost: the same twenty lanes in every attempt | `one-of` with `drawOnce: "phase"` | no |
+| G3 | A wave on a shot that also changes speed, mirrored on every second shot | V7, V11, V20, V26 | The `path` above, exact to 0.05 tiles. Both leaves of a pair wave the same way. Give V7 one side and V11 the other. An exact mirror needs two attacks on the same written-out `marks`, which fixes the random waits | Let `wavy` take the acceleration fields and flip by shot parity. Not worth it | no |
+| G4 | `wander` has no inner radius | boss of Falling Petals | `wander` with radius 3.6. Lost: some of her points lie within 1.8 tiles of the centre, so she sometimes takes very short legs | `minimumRadiusTiles` on `wander` | no |
+| G5 | Random waits between volleys | V7 to V26 | `cooldownChoicesSeconds` with nine values. **Nothing noticeable: closed by data** | none | yes |
+| G6 | A harmless moving shot | P1, P6, B4, Y5 (F2 is exact) | A 0-damage bullet still counts as a hit. `staged` is harmless while it flies: exact for the line warning, which ends outside the walls. The corner warning flies at an even 2.66 tiles/s instead of slowing from 4, and its end stage (0 damage, body 0.01 tiles, one step long) could count one hit in a rare case | `harmless: true` on a bullet, which skips its collision test | no |
+| G7 | Spin on shots that are not `linear`; random drawings; see-through pixels | every Small Petal, Scythe, Star and Autumn Leaf with a speed change or curve | They point where they fly. Autumn Leaves: one drawing each, different between the corner and edge shots. Only the looks change; the hit area is nearly round | Let `spinDegreesPerSecond` apply to `accelerating`, `path` and `staged` | no |
+| G8 | The lantern clock: 1.67 times as fast within 1.75 tiles and 1.11 within 3.5, at once, with healing and the cure of Bleeding out to 3.5 | phases 1, 3, 5 | As phase 1: 2 times within 1.75 after 1 s. Staying close takes about 31 s instead of 36, staying at 3 tiles 60 instead of 54 | `clockMultiplier` as a fraction (30000 / 18000) and a second, outer radius with its own multiplier and the cure | no |
+| G9 | The hit area is a square that does not turn | every shot | A body of **0.50** instead of 0.45: reach 0.528 sideways, 0.484 up and down, 94% of the source's area instead of 85%. Needs a decision, because the plan fixes 0.45 | A shot's hit test as a point against a square of +-0.5 | no |
+| G10 | 5.4 s of rest after a lantern phase, 5.2 s after a damage phase | every change of phase | A phase without attacks and with `exitAfterSeconds` between two phases. Costs six extra entries in the phase list | `restSeconds` on a phase | no |
+
+Closed without a gap, although the plan suspected them: Miko's long lists (F1, as four attacks), the petal columns (F4, F5: 50 timed places, exact), helpers on a turning circle that fire full circles (B1, B2, P17, P18: lists of places, exact), the shared random angles of Floral Burst (hidden casters, exact).
+
+**The converter** needs three fixes before B uses it: write `path` for a shot that stops, accept speed 0, and fit a wave with a speed change. **The arena** should be 9.5 tiles to each side, not 9 (`halfHeightTiles` of `moonlight-courtyard`); the four missing corner tiles need a shape the arena does not have.
