@@ -121,7 +121,7 @@ Miko herself is our own drawing, on the boss card and in the fight. In the scree
 
 ## Drummer Kaguya: Encounter `drummer-kaguya`
 
-Ported in phases; phases 1 and 2 (Rhythm of an Empty Heart, Thunder Dome) are done so far. Follows `sheets/kaguya.md`.
+Ported in phases; phases 1 to 3 (Rhythm of an Empty Heart, Thunder Dome, Chorus of Thundering Drums) are done so far. Follows `sheets/kaguya.md`.
 
 ### Differences From The Source
 
@@ -140,6 +140,16 @@ Ported in phases; phases 1 and 2 (Rhythm of an Empty Heart, Thunder Dome) are do
 - The opening of a dome is any angle (the width is exact), and K-2 or K-3 follow a fixed order (K-3, K-2, K-2, K-3, K-2, K-3, K-3), as the sheet proposes.
 - A mark is shown from 8.45 s, 1.38 s before its pairs, instead of 1.8 s.
 - Her bolts (2.1) leave from the list of her places, so a bolt starts up to 0.02 tiles from where she is drawn.
+
+### Phase 3: Chorus Of Thundering Drums
+
+- She circles at radius 0.49 with one `orbit` and `initialPhaseDegrees 0`, as in phase 2 (her first 0.5 s differ by under 1 tile).
+- The drum helper is born one step before the script's tick, so its rows come up to 0.011 s earlier than the sheet's times.
+- Drum angles, the start of 3.1 and the singles of 3.9 are drawn from 6, 6 and 7 values instead of continuously, and the second set's angle is drawn like the others (not the first plus 60). The pair of 3.10 has no random 8 degrees.
+- The helper circle of 3.11 starts at bearing 0, not at the first set's angle; its random 6 to 11 degrees are six whole degrees. The second rings of 3.12 are written: 11 beats (2, 4, 7, 9, 12, 14, 17, 19, 22, 26, 29) alternately from the next helper and the one after.
+- 3.2 is left out (no damage, no picture). The lantern joins its circle at 1.2 s with two sub-phases, as the sheet proposes; it is up to 0.8 tiles from the script's chase before 1.54 s.
+- The dodge check (a greedy search of nine moves, 0.6 to 1.0 s ahead, every 0.1 s) is hit 16 times and lost 953 HP in 60 s, mostly by the 18-shot rings of the helper circle (HB-10, 40 damage). The values are the script's; the lantern's healing is missing here.
+- Her first helper rows are tested for the first set only; the later sets use the same attacks.
 
 ## Shots Against The Wiki
 

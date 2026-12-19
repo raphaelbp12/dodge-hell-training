@@ -38,7 +38,72 @@
     {
       "id": "phase-1-rhythm-of-an-empty-heart-parked",
       "enterAtHpFraction": 1,
+      "exitAfterSeconds": 1000,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "move-to-point",
+        "target": {
+          "x": 0,
+          "y": -60
+        },
+        "speedTilesPerSecond": 100
+      },
+      "progression": null,
+      "attacks": []
+    },
+    {
+      "id": "phase-3-chorus-of-thundering-drums",
+      "enterAtHpFraction": 1,
       "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 60,
+      "subPhases": [
+        {
+          "id": "join",
+          "durationSeconds": 1.2,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.794559,
+              "y": -2.269458
+            },
+            "speedTilesPerSecond": 3
+          },
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "circle",
+          "durationSeconds": 100,
+          "movement": {
+            "kind": "orbit",
+            "radiusTiles": 3.6,
+            "degreesPerSecond": 29.1,
+            "direction": "cw",
+            "approachSpeedTilesPerSecond": 3
+          },
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "attacks": [],
+          "spawns": null
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "id": "phase-3-chorus-of-thundering-drums-parked",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": 1000,
       "telegraphSeconds": 0,
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",

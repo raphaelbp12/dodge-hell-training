@@ -56,6 +56,8 @@ import kaguyaWallDData from "../data/enemies/kaguya-wall-d.json";
 import kaguyaCentre2Data from "../data/enemies/kaguya-centre-2.json";
 import kaguyaDomeK2Data from "../data/enemies/kaguya-dome-k2.json";
 import kaguyaDomeK3Data from "../data/enemies/kaguya-dome-k3.json";
+import kaguyaCentre3Data from "../data/enemies/kaguya-centre-3.json";
+import kaguyaDrumData from "../data/enemies/kaguya-drum.json";
 import patienceKingData from "../data/enemies/patience-king.json";
 import patienceShadeData from "../data/enemies/patience-shade.json";
 import patienceTurretData from "../data/enemies/patience-turret.json";
@@ -252,6 +254,8 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "kaguya-wall-b": kaguyaWallBData,
   "kaguya-wall-c": kaguyaWallCData,
   "kaguya-wall-d": kaguyaWallDData,
+  "kaguya-drum": kaguyaDrumData,
+  "kaguya-centre-3": kaguyaCentre3Data,
   "kaguya-dome-k3": kaguyaDomeK3Data,
   "kaguya-dome-k2": kaguyaDomeK2Data,
   "kaguya-centre-2": kaguyaCentre2Data,

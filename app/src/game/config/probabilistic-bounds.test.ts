@@ -114,22 +114,22 @@ describe("existing encounter bounds", () => {
     // Plan V61 phase 177: the eleven Switchyard projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Dancer Miko: the eight Miko projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Drummer Kaguya, Thunder Dome: its helpers and the shots of the dome join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    loom: [281750, 16341500],
-    miasma: [732572, 42489176],
-    patience: [1696200, 98379600],
-    "killer-bee-queen": [139194, 8073252],
-    celestial: [502140, 29124120],
-    orrery: [607062, 35209596],
-    "kitsune-umi": [27866, 1616228],
-    leucoryx: [6346615, 368103670],
+    loom: [297770, 17270660],
+    miasma: [774224, 44904992],
+    patience: [1792320, 103954560],
+    "killer-bee-queen": [148806, 8630748],
+    celestial: [530976, 30796608],
+    orrery: [642306, 37253748],
+    "kitsune-umi": [29468, 1709144],
+    leucoryx: [6706264, 388963312],
     // Plan V60 phase 169: Foundry's own figures. Its wheels fire every 0.25 s and its longest shot lives 2.75 s.
-    foundry: [42291, 2452878],
+    foundry: [44694, 2592252],
     // Plan V61 phase 177: Switchyard's own figures. Its fastest source is a rail every 0.1 s, and its longest shot lives 22 tiles at 6 tiles/s.
-    switchyard: [42209, 2448122],
+    switchyard: [44612, 2587496],
     // Dancer Miko's own figures. Its two petal fans fire five shots every 0.6 s.
-    "dancer-miko": [14135, 819830],
+    "dancer-miko": [14936, 866288],
     // Drummer Kaguya's own figures: the strike lists of Rhythm of an Empty Heart and its walls.
-    "drummer-kaguya": [63475, 3681550],
+    "drummer-kaguya": [67480, 3913840],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

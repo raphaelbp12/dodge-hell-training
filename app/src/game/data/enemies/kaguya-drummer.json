@@ -1443,6 +1443,151 @@
             "ringRadiusFraction": 0.001
           }
         }
+      ],
+      "restSeconds": 5.2
+    },
+    {
+      "id": "phase-3-chorus-of-thundering-drums",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 0.49,
+        "degreesPerSecond": 45.9,
+        "direction": "ccw",
+        "approachSpeedTilesPerSecond": 8,
+        "initialPhaseDegrees": 0
+      },
+      "progression": null,
+      "exitAfterClockSeconds": 60,
+      "attacks": [
+        {
+          "id": "rings-k-30",
+          "projectile": "kaguya-k-30",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": -5,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 10
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 10,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 10
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 25,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 10
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 40,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 10
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 55,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 10
+                }
+              },
+              {
+                "kind": "ring",
+                "arms": 4,
+                "emitterRadiusTiles": 0,
+                "initialPhaseDegrees": 0,
+                "clockwiseDegreesPerSecond": 0,
+                "aim": "front",
+                "offsetDegrees": 70,
+                "armPattern": {
+                  "kind": "spread",
+                  "shots": 2,
+                  "arcDegrees": 10
+                }
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 2
+          }
+        }
+      ],
+      "spawns": [
+        {
+          "archetype": "kaguya-centre-3",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          }
+        },
+        {
+          "archetype": "kaguya-lantern",
+          "count": 1,
+          "despawnOnExit": true,
+          "startPhaseIndex": 2,
+          "placement": {
+            "kind": "arena-ring",
+            "ringRadiusFraction": 0.001
+          }
+        }
       ]
     }
   ]

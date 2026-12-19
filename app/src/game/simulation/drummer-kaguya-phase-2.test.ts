@@ -8,7 +8,7 @@ const PHASE = CONFIG.archetypes["kaguya-drummer"]!.phases.findIndex((phase) => p
 let memo: Run | undefined;
 /** A drill still opens with phase 1's helpers (they outlive the sub-phases that would remove them); this phase is checked without them. */
 const withoutPhaseOne = (state: State) => {
-  state.enemies = state.enemies.filter((enemy) => !/^kaguya-(centre-1|wall-.|lantern)$/.test(enemy.archetypeId));
+  state.enemies = state.enemies.filter((enemy) => !/^kaguya-(centre-1|wall-.)$/.test(enemy.archetypeId) && !(enemy.archetypeId === "kaguya-lantern" && enemy.phaseIndex < 2));
   return IDLE_INPUT;
 };
 const run = (): Run => (memo ??= fight({ phase: PHASE, seconds: 47, input: withoutPhaseOne }));
