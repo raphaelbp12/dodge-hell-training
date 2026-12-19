@@ -25,15 +25,15 @@
       "telegraphColor": "amber",
       "movement": {
         "kind": "waypoint-loop",
-        "speedTilesPerSecond": 1.875,
+        "speedTilesPerSecond": 2.48,
         "offsetsTiles": [
           {
             "x": 0,
-            "y": -7
+            "y": -7.2
           },
           {
             "x": 0,
-            "y": 9
+            "y": 8.8
           }
         ]
       },

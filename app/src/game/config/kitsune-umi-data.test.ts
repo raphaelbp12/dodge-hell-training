@@ -318,14 +318,9 @@ test("only the harmless marker flame stays upright whatever its heading", () => 
     expect(AUTHORED_APPEARANCES.appearances[id]!.rotatesWithHeading).toBe(id === "umi-marker" ? false : undefined);
 });
 
-test("the lanes that close a safe place in Procession and Finale are labelled as ours", () => {
-  const ours = [umiController.phases[0]!, umiController.phases[3]!].map((phase) =>
-    phase.attacks.filter((attack) => attack.tuningSource !== "fan-game-extracted").map((attack) => [attack.id, attack.tuningSource]),
-  );
-  expect(ours).toEqual([
-    [["wall-b-edge", "trainer-authored"]],
-    [["fence-south-corners", "trainer-authored"], ["fence-north-corners", "trainer-authored"]],
-  ]);
+test("only the corner lanes of the Finale are still labelled as ours", () => {
+  const ours = umiController.phases.flatMap((phase) => phase.attacks.filter((attack) => attack.tuningSource === "trainer-authored").map((attack) => attack.id));
+  expect(ours).toEqual(["fence-south-corners", "fence-north-corners"]);
 });
 
 test("staged projectiles must point at an existing non-staged bullet", () => {
