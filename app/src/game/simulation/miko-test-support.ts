@@ -81,7 +81,8 @@ export function volleysOf(rec: Recording, projectile: string, where: (shot: Shot
 /** Where an archetype stood at `time`, to the nearest step. */
 export function placeAt(rec: Recording, archetype: string, time: number): Vector2 {
   const list = rec.tracks.get(archetype)!;
-  return list[Math.min(list.length - 1, Math.max(0, Math.round(time / STEP) - 1))]!.position;
+  expect(list.at(-1)!.time, `${archetype} is still there at ${time}`).toBeGreaterThanOrEqual(time - 2 * STEP);
+  return list.reduce((best, sample) => (Math.abs(sample.time - time) < Math.abs(best.time - time) ? sample : best)).position;
 }
 
 /** Every expected bearing has exactly one shot within `slack` degrees of it, and no other shot is in the volley. */

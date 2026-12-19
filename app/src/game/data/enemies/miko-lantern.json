@@ -142,6 +142,53 @@
       "subPhases": null,
       "spawns": null,
       "attacks": []
+    },
+    {
+      "id": "phase-5-lifes-everlasting-bloom",
+      "enterAtHpFraction": 0.5,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": [
+        {
+          "id": "chase-1",
+          "durationSeconds": 1.25,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -1.238,
+              "y": 4.947
+            },
+            "speedTilesPerSecond": 4.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "circle",
+          "durationSeconds": 600,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "orbit",
+            "radiusTiles": 5.1,
+            "degreesPerSecond": 13,
+            "direction": "cw",
+            "approachSpeedTilesPerSecond": 3
+          },
+          "attacks": [],
+          "spawns": null
+        }
+      ],
+      "spawns": null,
+      "attacks": []
     }
   ]
 }
