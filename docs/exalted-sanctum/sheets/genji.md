@@ -124,4 +124,38 @@ The star spots (set 0 appears at 0, 16.18, 32.36, ...; set 1 at 8.09, 24.27, 40.
 
 A fire's `a` is the direction from the spot to the centre, so "a" is also `aim: arena-center`; the shots of a spot are `a - 35`, `a`, `a + 35` and the same three turned by 180 degrees. The star's helpers (up to six at once, for 2.63 s) are not needed in the engine, because every spot is a `volleyOrigins` position.
 
+## Phase 4: Crashing Waves (damage)
+
+**MV-5 variant: "sides in turn, ring every 2.6 s"** (the script draws the side of each of six slots at random, alternating an X side and a Y side; here the order is fixed to west, north, east, south, west, north, and the ring's burst gap, 2.4 s plus 0 to 0.4 s in steps of 0.2 s, is fixed at 2.6 s). The hole sets and the mate sets stay random draws (`randomSets`).
+
+**Boss** (the script's `Lead` is none; the dancer walks to the active side): in slot k the dancer walks to the standing place of that slot's side helper and arrives at the slot's start time (speed = distance / time left, clamped to 2.6 to 8 tiles per second), then stays 1.8 s into the slot, then leaves for the next side. The standing places are the helpers' places: west (-7.5, 0), east (7.5, 0), north (0, -10.5), south (0, 10.5). Our boss body is clamped to the arena, so the north and south targets are (0, -9) and (0, 9). Every distance between two neighbouring sides is at most 12.9 tiles, so the speed is 2.6 in every slot (12.9 / 5 s is under 2.6). Engine: `subPhases` of `movement: move-to-point`, speed 2.6: durations 4.7 s (to the west), then 6.8 s each to the north (0, -9), east (7.5, 0), south (0, 9), west (-7.5, 0) and north (0, -9); the last lasts 99 s. Marked attacks keep counting across sub-phases; a cadence attack would restart in each, so every attack of this phase uses `marks`. No lantern.
+
+**Slot times** (slot k, side, wave w = 0..3 at `2.9 + 6.8 k + w x gap`; gap 1.4 s on an X side, 1.2 s on a Y side):
+
+| Slot k | Side (helper) | Place of the helper | Wave times (s) |
+| --- | --- | --- | --- |
+| 0 | west (H3, X) | (-7.5, 0) | 2.9, 4.3, 5.7, 7.1 |
+| 1 | north (H4, Y) | (0, -10.5) | 9.7, 10.9, 12.1, 13.3 |
+| 2 | east (H1, X) | (7.5, 0) | 16.5, 17.9, 19.3, 20.7 |
+| 3 | south (H2, Y) | (0, 10.5) | 23.3, 24.5, 25.7, 26.9 |
+| 4 | west (H3, X) | (-7.5, 0) | 30.1, 31.5, 32.9, 34.3 |
+| 5 | north (H4, Y) | (0, -10.5) | 36.9, 38.1, 39.3, 40.5 |
+
+A wave of an X side: two rows of single shots, `d = sign x (7.5 + row)` for row 0 and 1 and `k` = -9..9 (19 places each), skipping the hole set; and the "mate" shots from outside the other side. A wave of a Y side: `d = sign x (10.5 + row)` and `k` = -8..8 (17 places), the same skipping. `sign` is +1 for H3 and H4 and -1 for H1 and H2. The wall shots stand at (CX + d, CY + k) on an X side and (CX + k, CY + d) on a Y side (note: the **wall comes from the side opposite the helper**: the west helper's wall stands on the east at x = +7.5 and +8.5 and heads west, because `sign` is +1 but the helper stands at x = -7.5; the mates come from the helper's own side). Walls are not at the helper's place; the helper only supplies the shooter and the table.
+
+| # | Shooter | Shot | Count, gap | Period | First | Angle | Place | Stops | Engine |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P4-1 | H3 (west side) | wall H3:1, mate H3:17 | 1 per place | slots 0 and 4, 4 waves 1.4 s apart | 2.9 and 30.1 | wall 180 (west), mate 0 (east) | wall (7.5 + row, k) for row 0, 1 and k -9..9 minus the holes; mate set (offset x, y) listed with `sign` +1 below | the fourth wave | wall: `genji-p4-west-wall`: `spread {shots 1, arcDegrees 0, aim fixed, fixedBearingDegrees 180, emitterRadiusTiles 0}`, `volleyOrigins {positionsTiles the 38 places (row 0 then row 1, k ascending: index = 19 x row + k + 9), randomSets 4: holes -2..2 (weight 2: the script lists it twice), -7..-3, 3..7, and -7..-4 with 4..7 (weight 1 each), each set the indices of the places whose k is not a hole}`, `marks {bursts [[2.9, 4.3, 5.7, 7.1, 30.1, 31.5, 32.9, 34.3]]}`. mate: `genji-p4-west-mate`: `spread ... fixedBearingDegrees 0`, `volleyOrigins {positionsTiles the union of the six mate sets, randomSets 6 of 4 places}`, same marks. **G2** is closed data-only (hole sets by `randomSets`, like Switchyard's `wall`); the wall's place count is 38 origins, each its own shard |
+| P4-2 | H1 (east side) | wall H1:2, mate H1:31 | 1 per place | slot 2, 1.4 s apart | 16.5 | wall 0 (east), mate 180 | wall (-7.5 - row, k); mate sets with `sign` -1 (x and y negated) | the fourth wave | as P4-1 with x negated, `fixedBearingDegrees` 0 (wall) and 180 (mate), `bursts [[16.5, 17.9, 19.3, 20.7]]` |
+| P4-3 | H4 (north side) | wall H4:1, mate H4:6 | 1 per place | slots 1 and 5, 1.2 s apart | 9.7 and 36.9 | wall 270 (north), mate 90 (south) | wall (k, 10.5 + row) for row 0, 1 and k -8..8 minus the holes; mate set `sign` +1 | the fourth wave | `genji-p4-north-wall`: 34 places, `randomSets` 3: holes -4..-2 (weight 4), 2..4 (weight 4), -4..-2 with 2..4 (weight 1); `bursts [[9.7, 10.9, 12.1, 13.3, 36.9, 38.1, 39.3, 40.5]]`; mate `genji-p4-north-mate` `fixedBearingDegrees 90`, 6 sets of 3 places |
+| P4-4 | H2 (south side) | wall H2:2, mate H2:30 | 1 per place | slot 3, 1.2 s apart | 23.3 | wall 90 (south), mate 270 (north) | wall (k, -10.5 - row); mate sets with `sign` -1 | the fourth wave | as P4-3 with y negated, `fixedBearingDegrees` 90 (wall) and 270 (mate), `bursts [[23.3, 24.5, 25.7, 26.9]]` |
+| P4-5 | four HA on a circle | HA:1 (60, exposed 5 s, accelerates) | 1 per shot, 3 shots 0.4 s apart | burst every 2400 + 200 x (0 to 2) ms; 2.6 s (MV-5) | 7.2 (the helpers appear at 6.8 s, 0.4 s before the first burst) | at the centre | each helper at radius 11.5 and angle 90 i - 21.3 x (T - 6.8) degrees (starts at radius 12, angle 90 i, at 6.8 s) | end; a burst is cancelled if no player stands within 25 degrees of the line to the centre | four attacks `genji-p4-ring-<i>`: `ring {arms 1, emitterRadiusTiles 11.5, initialPhaseDegrees 90 i + 144.84, clockwiseDegreesPerSecond -21.3, shotHeadingOffsetDegrees 180}` (144.84 = 21.3 x 6.8: the helper's angle at phase time T is 90 i - 21.3 x (T - 6.8); if the engine counts the spin from the first volley at 7.2 s, `initialPhaseDegrees` is 90 i - 8.52), `volleyOrigins {positionsTiles [(0,0)]}`, `marks {bursts [[7.2, 7.6, 8.0]], periodSeconds 2.6}`. The player gate is **G4** (suspected): without it the ring fires always |
+
+Mate sets (offsets from the centre in tiles, **before** `sign`; the shot's place is `sign x (x, y)`; one set is drawn per wave):
+
+- X sides, 6 sets: (-11.5, 4), (-10.5, 5), (-9.5, -7), (-7.5, 3) | (-11.5, -2), (-10.5, 3), (-9.5, -6), (-8.5, 1) | (-12.5, 0), (-11.5, -4), (-10.5, 1), (-9.5, -2) | (-11.5, 5), (-10.5, 0), (-8.5, -2), (-7.5, -5) | (-12.5, -6), (-11.5, -3), (-7.5, 2), (-7.5, 5) | (-11.5, -1), (-8.5, -3), (-8.5, 4), (-7.5, 6).
+- Y sides, 6 sets: (-3, -16.5), (-1, -11.5), (2, -15.5) | (-5, -15.5), (-2, -14.5), (4, -11.5) | (-4, -10.5), (-1, -16.5), (0, -13.5) | (-4, -15.5), (0, -10.5), (5, -12.5) | (-1, -15.5), (1, -13.5), (3, -10.5) | (-6, -11.5), (-4, -13.5), (6, -12.5).
+
+Per wave: an X wave is 38 places minus 2 x (5 or 5 or 5 or 5 or 8) holes, and 4 mates; a Y wave is 34 places minus 2 x (3 or 3 or 6), and 3 mates. The plan's "How Many Shots Fit" counts: an X wave is at most 38 + 4 = 42 shards live; the wave lasts 19.8 / 3.3 = 6.0 s, so up to 4 waves (the 4th wave's 6 s overlaps the next slot's first) is 168 shards. The implementer checks that against the shard bound.
+
 <!-- END -->
