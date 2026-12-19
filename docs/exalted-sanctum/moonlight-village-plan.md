@@ -242,7 +242,9 @@ The orchestrator fills this in during the run.
 | Engine gaps | done | - | [engine-gaps.md](engine-gaps.md): five engine changes (E1 shared random place, E2 player in front, E3 body offset, E19 rest between phases, E18 exact hit square), fifteen data-only ways. The hit area is the extract's exact square (MV-16). The rests do not add to the clock totals above, because the survive clock stands still during a rest; the real fight is longer by 31.8 s for Miko, 31.6 s for Kaguya and 37.0 s for Genji |
 | A1, recordings | done | c170754 | Two 1080p60 recordings; nearly every row on which the fan games disagreed is settled |
 | B, engine (E1, E2, E3, E19) | done | 799c30f on lane/foundation | Miko's corner can come twice in a row, which her script avoids: a difference |
-| B, shot drawings | running | - | - |
+| B, shot drawings | done | 2cdf24e on lane/foundation | - |
+| B, shots | done | 813d591 on lane/foundation | 173 entries, checked against the object XML |
+| B, exact hit square, arena height, Miko v2 | running | - | - |
 | C4 build specification | running | - | umi-build-spec.md |
 | Arena height | decided | - | `moonlight-courtyard` becomes 19 tiles tall, as the extract's floor. It changes Miko's fingerprint, so it is made right after B, before the lanes start, together with C1's bump to `dancer-miko-paladin-v2`. C1 also corrects what its sheet found in Beauty is Solitary |
-| Dancers' footage study | running | - | Added after the owner's remark: recordings check the sizes, angles and cadences of Miko, Kaguya and Genji (`dancers-footage.md`). The sheets keep the extract's values; a measured disagreement is listed for the owner |
+| Dancers' footage study | done | 03e1842 | All 21 phases seen. It disagrees with the extract's choreography in about 20 places and measures the size constants as 1000, 2000 and 1000. MV-14 keeps the extract; decisions 4, 22 and 23 of owner-decisions.md |

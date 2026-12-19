@@ -4,14 +4,17 @@ This file lists every open decision of the run, so you can decide later.
 The run goes on with the default of each point.
 Answer with the number and the letter, for example `2B`.
 Number 1 is decided (MV-16); the other numbers stay as they were.
+**Read 22 first.** It is the biggest one: the recordings disagree with the extract in about 20 places.
 
 ## Summary
 
 | # | Question | Default in the run | Recommended |
 | - | -------- | ------------------ | ----------- |
+| 22 | Extract against recordings | A: the extract everywhere | B for fixed patterns |
+| 23 | Patterns the extract lacks | A: leave out | A |
 | 2 | The player's hitbox | keep 0.556 x 0.467 | keep |
 | 3 | The player's drawing | unchanged | unchanged |
-| 4 | Scale of shot sprites | 1057 / Size | 1057 until you say otherwise |
+| 4 | Scale of sprites | 1057, 2079, 1018 / Size | B: 1000, 2000, 1000 |
 | 5 | Umi's five missing phases | not built | see point 5 |
 | 6 | Umi's phase order | fixed (D46 deferred) | keep fixed |
 | 7 | True Umi | not built | not built |
@@ -29,6 +32,69 @@ Number 1 is decided (MV-16); the other numbers stay as they were.
 | 19 | Never the same corner twice | can repeat | data-only |
 | 20 | Umi rows with no source | see list | your call |
 | 21 | Where a boss can be struck | A: moved up | A |
+
+## Extract against recordings (most important)
+
+### 22. Where the recordings disagree with the extract
+
+Where the real game's recordings disagree with the extract's script, which one do the dancers follow?
+
+- The extract's shot values are the real client's. Its choreography is one author's recreation.
+- The recordings are the real game. But most numbers come from one video (A), and some may be random choices seen once.
+
+Options:
+
+- A. The extract everywhere (default, from MV-14).
+- B. The recordings wherever they measured something.
+- C. The recordings only where both videos show it, the extract elsewhere.
+
+Recommended: B for what is a fixed pattern, because the aim is the real fight.
+Default in this run: A.
+
+Miko (real value against the extract's):
+
+- Beauty is Solitary, bolts (already wrong in the shipped fight): 2.8 a second against our 6.7.
+- Youthful Spring, spikes: two opposite fans of 3 (-18, 0, 18 and 162, 180, 198) against one fan of 6.
+- Falling Petals, her walk: up to 5.5 tiles from the centre against 1.8 to 3.6.
+- Nature's Cycle: counter-clockwise in A against always clockwise; inner spiral starts at 324 degrees against 359.
+- Floral Burst: a 4th wall at 24.6 s; the extract stops at 23 s.
+
+Genji:
+
+- Downpour: red splashes, about 23 a second over the whole floor; the extract has none.
+- Converging Tides, rain: 4 drops straight down every 1.2 s against three circling streams.
+- Unyielding Water, columns from top and bottom: five sets of their own against the rows' list.
+- Surging Rapids, aim of his fans: 131 to 180 degrees against always 139.
+- Crashing Waves, first wall: T 3.8 from any side against T 2.9 from left or right.
+
+Kaguya:
+
+- Light within the Storm, lantern: -12.1 degrees a second on 5.5 tiles against -5.4 on 5.3.
+- Sonic Projection, her rings: from T 0 against 1.22 s.
+- Unfaltering Drums, aim: random within 6 degrees of -120 and 170 against two fixed aims.
+- Wisps: from T 5.8 with mirrored lines against from 8.0.
+- Chorus, gold rings: a random emitter against in turn.
+
+Every dancer:
+
+- Extra patterns of a damage phase are drawn from a pool shared by all that dancer's damage phases; the extract ties them to one phase.
+- The lantern's close zone is 2.5 tiles against 1.75 (already wrong in the shipped Beauty is Solitary).
+- The clock is 1.67 times as fast in the zone against our 2 times, with no delay (already wrong in the shipped Beauty is Solitary).
+- Orbit radii are round numbers a little wider than the extract's (already wrong in the shipped Beauty is Solitary).
+
+Full tables, with confidence and what to use: [dancers-footage.md](dancers-footage.md).
+
+### 23. Patterns and phases the extract lacks
+
+Build what the real game has and the extract does not? Wonderous Blossom, Static Circuit, As the Sky Falls, Foaming Pools, Miko's own finale, Genji's ice shards and red splashes.
+
+Options:
+
+- A. Leave out (default).
+- B. A later plan, built from the recordings.
+
+Recommended: A.
+Default in this run: A.
 
 ## Hitboxes and sizes
 
@@ -67,16 +133,16 @@ Default in this run: A.
 
 Which scale should sprites use?
 
-- Today: the plan uses 1057 / Size (2079 / Size for 16x16 sheets), scaled to our player's width.
-- Real game: recordings of Umi fit 1000 / Size in real tiles. Our sprites are drawn 5.7% smaller than in the real game, measured in tiles.
+- Today: the plan uses 1057 / Size for 8x8 sheets, 2079 / Size for 16x16 sheets and 1018 / Size for characters, scaled to our player's width.
+- Real game: the recordings of the dancers and of Umi, four videos, measure 1000 / Size for 8x8 sheets, 2000 / Size for 16x16 and 1000 / Size for characters, within 0.5%. Our sprites are drawn 1.8% to 5.4% smaller than in the real game, measured in tiles.
 - Drawing only.
 
 Options:
 
-- A. 1057 (default). Shots look slightly smaller than the real game.
-- B. 1000. Shots look as big as the real game, so bigger beside our player.
+- A. The plan's 1057, 2079 and 1018 (default). Sprites look slightly smaller than the real game.
+- B. 1000, 2000 and 1000. Sprites are as big as the real game, so bigger beside our player.
 
-Recommended: A.
+Recommended: B.
 Default in this run: A.
 
 ### 21. Where a boss can be struck
@@ -85,11 +151,13 @@ Where should the area that the player's weapon hits sit?
 
 - Real game: in the extract the area is 2.0 x 2.0 tiles centred on her position, near her feet.
 - MV-11: the area is moved up to cover her sprite.
+- Size: the extract's 2.0 x 2.0 fits Miko. Genji gets 1.5 x 2.0, because the plan does not let the area be wider than his sprite. Kaguya gets 1.0 x 2.0, because a wider body is stopped by the arena's wall in her phase 1.
 
 Options:
 
 - A. Moved up (default).
 - B. The extract's place, near her feet.
+- C. The full 2.0 x 2.0 for all three. It needs an enemy that ignores the walls (E15) and an exception to the 35% rule.
 
 Recommended: A.
 Default in this run: A.
@@ -297,6 +365,3 @@ Default in this run: keep the shipped values.
 - The order of sources: the extract first, the wiki complements it (MV-14).
 - Nothing is read as known; every value is challenged (MV-13).
 
-## To be added
-
-The disagreements between the extract and the recordings for Miko, Kaguya and Genji, once `dancers-footage.md` is finished.
