@@ -158,6 +158,8 @@ Checked as missing: no existing field or combination produces these.
 | C4 | The lantern heals and cures Bleeding | 3 of 3 | two optional fields on `surviveZone` | `encounter/types.ts`, `validate/encounter-data.ts`, `encounter/validate.ts`, `simulation/health.ts`, `conditions.ts`, `simulation.ts` | yes, `simulation.ts` |
 | C5 | Lasting conditions in some phases only | 3 of 3 | a phase field, `playerConditions`, beside the encounter's `permanentConditions` | `encounter/types.ts`, `authored.ts`, both validators, `models.ts`, `simulation/conditions.ts`, `simulation.ts`, `ui/ConditionList.tsx` | yes, `simulation.ts` |
 
+State: C1 to C5 are available, built in plan V61 (phases 172 to 178) and in use by Switchyard; the three encounters that follow need data only. [The mechanics reference](../mechanics.md) lists the shipped fields.
+
 Two alternatives were rejected for size. A separate motion kind for each curved shot would need five kinds where C1 needs one. A rest time on `waypoint-loop` would not work for C2 either: that path counts from the enemy's spawn, so a phase that ends early would leave the attacks out of step with the stops.
 
 ### Group D: Conflicts With A Rule Or The Deferred Register
@@ -178,7 +180,7 @@ The owner asked for one boss that contains every new mechanic. That boss comes f
 
 | Rank | Encounter | Skill | From | Engine work | State |
 | ---- | --------- | ----- | ---- | ----------- | ----- |
-| 1 | Switchyard | all of the below, at a moderate level | all three and the warm-ups | C1 to C5 | [plan V61](../plan-v61.md) |
+| 1 | Switchyard | all of the below, at a moderate level | all three and the warm-ups | C1 to C5 | built, [plan V61](../plan-v61.md) |
 | 2 | Centrifuge | tracking curved, slowing shots | Miko | none after V61 | roadmap |
 | 3 | Relay | reading a rhythm of warnings | Kaguya | none after V61 | roadmap |
 | 4 | Quarry | choosing a gap early on alternating axes | Genji | none after V61 | roadmap |
