@@ -119,6 +119,34 @@ The character is about 26 pixels wide without its sword, and ours is 0.556 tiles
 
 Miko herself is our own drawing, on the boss card and in the fight. In the screenshot one of her cells is 6.19 pixels, which is 7.27 cells for one of our tiles, so she stands 2.2 tiles tall; her shots leave from 86% of the way down, near her feet. Her 1.4-tile body is not drawn. It never matters in this phase: she deals no contact damage and cannot be hurt.
 
+## Sage Genji: Encounter `sage-genji`
+
+Built from [the sheet](sheets/genji.md), in the plan's order. Training only and marked Unpolished (MV-8). Genji is the primary enemy and the only one drawn. His shots that leave from his own place are his; every other shot of the script leaves a hidden **rig**, `genji-rig-N`, one for each phase, which stands at the arena centre and is spawned when the phase starts. A lantern phase's rig also spawns the lantern, `genji-lantern`, which carries the survive zone and leaves when the rig's phase ends. `surviveSeconds` is the sum of the phases' clocks, without the rests (60 s for a lantern phase, 46.4 s for a damage phase). The player starts 4 tiles south, as in the script.
+
+### Differences From The Sheet's Design And The Source
+
+| Ours | Source or the sheet | Why |
+| ---- | ------------------- | --- |
+| One rig for each phase, spawned by the boss when the phase starts, quiet after the phase's clock exit and removed a second later | one rig for the whole fight, with eight phases | a drill of a later phase has its rig, and no rest has to be kept in step. A rig stands 0.00075 tiles from the centre (`arena-ring`, the smallest fraction that is allowed) except in phase 1, where the boss is at the centre and the rig is spawned on him |
+| `maxConcurrentMinions` 4 | 2 | the previous phase's rig stays up to a second after its phase, and a short phase can end before the one before it is removed |
+| The boss's body is 1.5 x 2.0 tiles, with `offsetYTiles` -0.79 | 2.0 x 2.0 hit area (extract) | the plan does not let a body be wider than the drawing: the drawing is 13 cells wide, 1.79 tiles. The offset puts the 1.5 x 2.0 body on the drawing: his shots leave from 86% of the way down his 16 rows, so the middle of the drawing is (0.86 - 0.5) x 16 / 7.27 = 0.79 tiles above his place |
+| The warning flies as a harmless `staged` shot | a shot of 0 damage | our engine counts a 0-damage shot as a hit |
+| The player is Silenced in the lantern phases; In Combat is left out | Silenced and In Combat every 0.5 s | In Combat does not exist here |
+| Shots are points that hit within 0.5 tiles of the player on both axes | the same | `hitSquareHalfTiles: 0.5` on every shot |
+| The 1.0 s wait before the first phase is left out | the script waits 1.0 s | the fight starts at once; the 3 s countdown is ours |
+| A drill loop of phase 1 starts him where he stands, not at the centre | he starts at the centre | his path and his rig are laid out from the centre |
+
+### Phase 1: Unyielding Water On Stone
+
+Lantern phase, 60 s, Silenced. Rows of the sheet, each its own attack: row 1 (68 rings, one for each angle of the list, `rain-<j>` on Genji), row 2 (`warning`), rows 3 to 5 (`bolt-18/19/20-<spot>`), rows 6 and 7 (`line-west/east/north/south`). Genji walks north at 1.40625 tiles/s to 4.5 tiles and then clockwise at 19.1 deg/s; the lantern is on radius 4.3 from 1.7 s.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The sides of events 1, 2 and 3 of rows 6 and 7 are north, east, and west, east and south | each is a coin toss | MV-5: a fixed side for each, as the sheet says; the triples of places stay random |
+| The lantern is up to 0.74 tiles off in its first 1.5 s | exact | `orbit` walks straight |
+| Genji starts at the centre | first runs from (0, -3) | he is spawned at the centre |
+| The volley due at 60.0 s still leaves, as the phase ends | the phase ends at 60 s | marks due at a phase's end fire |
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.

@@ -1,0 +1,1765 @@
+{
+  "comment": "Sage Genji, from the Exalted Sanctum extract (docs/exalted-sanctum/moonlight-village.md, sheets/genji.md). He is the primary enemy and walks the paths of the script; his own shots are the ones the script fires from his place. Everything else leaves a hidden rig that stands at the fight centre (genji-rig-N, one for each phase, spawned when the phase starts). Angles: 0 is east, 90 south, positive clockwise. Training only.",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 1.5,
+    "heightTiles": 2,
+    "offsetYTiles": -0.79
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "phase-1-unyielding-water-on-stone",
+      "comment": "Phase 1, Unyielding Water on Stone (lantern, 60 s; sheets/genji.md). Genji walks north to 4.5 tiles and then clockwise at 19.1 deg/s, firing 20 waves every 0.6 s from the 68-entry list of angles. Six warnings and bolts, and four lines of bolts from the walls, leave the rig.",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 60,
+      "playerConditions": [
+        "silenced"
+      ],
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 4.5,
+        "degreesPerSecond": 19.1,
+        "direction": "cw",
+        "approachSpeedTilesPerSecond": 1.40625,
+        "initialPhaseDegrees": -90
+      },
+      "progression": null,
+      "subPhases": null,
+      "spawns": [
+        {
+          "archetype": "genji-rig-1",
+          "count": 1,
+          "despawnOnExit": false,
+          "startPhaseIndex": 0,
+          "placement": {
+            "kind": "offsets-from-owner",
+            "instances": [
+              {
+                "offsetTiles": {
+                  "x": 0,
+                  "y": 0
+                },
+                "headingDegrees": 0
+              }
+            ]
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "id": "rain-0",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 80.65,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-1",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 35.95,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                2.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-2",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 59.65,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                3
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-3",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 88.65,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                3.6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-4",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 44.65,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                4.2
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-5",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 72.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                4.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-6",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 23.55,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                5.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-7",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 49.35,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-8",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 77.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-9",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 36.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                7.2
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-10",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 43.35,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                7.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-11",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 72.25,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                8.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-12",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 33.25,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                9
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-13",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 71.95,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                9.6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-14",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 60.35,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                10.2
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-15",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 23.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                10.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-16",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 63.65,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                11.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-17",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 35.95,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                12
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-18",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 82.25,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                12.6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-19",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 55.25,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                13.2
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-20",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 30.45,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                13.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-21",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 72.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                14.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-22",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 58.35,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                15
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-23",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 38.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                15.6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-24",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 76.55,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                16.2
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-25",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 36.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                16.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-26",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 61.95,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                17.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-27",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 89.55,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                18
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-28",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 44.65,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                18.6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-29",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 72.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                19.2
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-30",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 93.15,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                19.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-31",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 47.35,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                20.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-32",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 75.75,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                21
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-33",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 36.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                21.6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-34",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 39.85,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                22.2
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-35",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 69.65,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                22.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-36",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 31.85,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                23.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-37",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 72.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                24
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-38",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 57.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                24.6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-39",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 93.35,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                25.2
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-40",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 63.35,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                25.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-41",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 36.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                26.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-42",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 81.35,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                27
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-43",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 56.65,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                27.6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-44",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 32.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                28.2
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-45",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 72.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                28.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-46",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 66.65,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                29.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-47",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 42.65,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                30
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-48",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 78.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                30.6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-49",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 36.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                31.2
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-50",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 62.55,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                31.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-51",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 89.45,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                32.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-52",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 44.25,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                33
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-53",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 72.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                33.6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-54",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 90.35,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                34.2
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-55",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 44.95,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                34.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-56",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 74.25,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                35.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-57",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 36.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                36
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-58",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 36.15,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                36.6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-59",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 66.95,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                37.2
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-60",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 30.55,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                37.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-61",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 72.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                38.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-62",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 53.85,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                39
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-63",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 91.85,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                39.6
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-64",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 63.45,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                40.2
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-65",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 36.05,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                40.8
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-66",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 81.15,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                41.4
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        },
+        {
+          "id": "rain-67",
+          "projectile": "genji-g-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 5,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 59.35,
+            "clockwiseDegreesPerSecond": 0,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 4,
+              "arcDegrees": 42.9
+            }
+          },
+          "marks": {
+            "bursts": [
+              [
+                42
+              ]
+            ],
+            "periodSeconds": 40.8
+          }
+        }
+      ]
+    }
+  ]
+}

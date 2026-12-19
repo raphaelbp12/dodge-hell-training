@@ -46,6 +46,9 @@ import miasmaPortalData from "../data/enemies/miasma-portal.json";
 import miasmaRedPortalData from "../data/enemies/miasma-red-portal.json";
 import mikoDancerData from "../data/enemies/miko-dancer.json";
 import mikoLanternData from "../data/enemies/miko-lantern.json";
+import genjiLanternData from "../data/enemies/genji-lantern.json";
+import genjiSageData from "../data/enemies/genji-sage.json";
+import genjiRig1Data from "../data/enemies/genji-rig-1.json";
 import patienceKingData from "../data/enemies/patience-king.json";
 import patienceShadeData from "../data/enemies/patience-shade.json";
 import patienceTurretData from "../data/enemies/patience-turret.json";
@@ -235,6 +238,9 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "switchyard-post": switchyardPostData,
   "miko-dancer": mikoDancerData,
   "miko-lantern": mikoLanternData,
+  "genji-lantern": genjiLanternData,
+  "genji-sage": genjiSageData,
+  "genji-rig-1": genjiRig1Data,
 });
 
 export const AUTHORED_ARCHETYPES = validateArchetypes(

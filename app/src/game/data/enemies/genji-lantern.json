@@ -1,0 +1,39 @@
+{
+  "comment": "The lantern of Sage Genji's lantern phases (Exalted Sanctum, MV Lantern System): unkillable, harmless and the carrier of the survive zone. One phase for each lantern phase, entered through startPhaseIndex by the rig that spawns it; it leaves with the rig's phase.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 1,
+    "heightTiles": 1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "lantern-1",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "orbit",
+        "radiusTiles": 4.3,
+        "degreesPerSecond": 19.1,
+        "direction": "cw",
+        "approachSpeedTilesPerSecond": 3,
+        "initialPhaseDegrees": 56.2
+      },
+      "progression": null,
+      "subPhases": null,
+      "attacks": []
+    }
+  ]
+}
