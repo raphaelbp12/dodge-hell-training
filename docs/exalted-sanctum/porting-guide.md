@@ -76,7 +76,7 @@ Our `path` motion (plan V61) bends by heading, so the tool fits a chain of legs 
 ### Size And Hitbox
 
 - **Drawing.** `pixelsPerTile` is `1000 / Size` for a sprite of an 8x8 sheet and `2000 / Size` for a 16x16 sheet, whose cells are drawn half as large (the recreation's client draws one 8x8 cell 0.1 tiles wide at Size 100; [the plan](moonlight-village-plan.md#sprite-sizes)). Crop the sprite to its opaque pixels first.
-- **Hitbox.** In the source a shot is a point and the player a square that reaches 0.5 tiles on each axis (0.71 on the diagonal), whatever the sprite's size. Give every ported shot `hitSquareHalfTiles: 0.5` (gap E18, [mechanics](../mechanics.md)) and no `body`: the player's outline and the drawing play no part, and the sprite is only drawn. A round area (the strikes) takes `hitCircleRadiusTiles`.
+- **Hitbox.** In the source a shot is a point and the player a square that reaches 0.5 tiles on each axis (0.71 on the diagonal), whatever the sprite's size. The edge is excluded, as in the recreation's client: a shot that only touches the edge or a corner of the square misses (MV-19). Give every ported shot `hitSquareHalfTiles: 0.5` (gap E18, [mechanics](../mechanics.md)) and no `body`: the player's outline and the drawing play no part, and the sprite is only drawn. A round area (the strikes) takes `hitCircleRadiusTiles`.
 - **Turning.** In the object XML, `AngleCorrection` 1 means the sprite is drawn pointing north-east: `rotationOffsetDegrees: 45`. `Rotation` is read as a spin in degrees per second (`spinDegreesPerSecond` on a `linear` motion); its unit is not settled in the extract. `AngleCorrection` 2 is 90 degrees.
 - **The converter** writes a shot that slows to a stop, stands still, circles or waves with a speed change as `path` legs; a shot with no `Speed` is read as 10 tiles/s (the client), not 0 (the server): decide it per shot. A wave that becomes a path starts along its tangent: the tool prints the launch heading to add to the attack's heading. A harmless shot (damage 0, no condition) is `staged`, because a 0-damage bullet counts as a hit.
 
@@ -111,7 +111,10 @@ Directions agree: 0 degrees is east, 90 is south, and positive turns are clockwi
 | `.Random()` on a full circle | **not** a `ring` inside a `one-of`: an entry's `initialPhaseDegrees` is ignored and it always fires at 0. Use `one-of` of `spread`s with `aim: "fixed"` |
 | a random place shared by several attacks | `volleyOrigins.drawGroup` |
 | a shot only while the player is in front | `playerWithinDegrees` on the attack |
-| a hit area over the boss's sprite | `body.offsetYTiles` |
+| a hit area over the boss's sprite | not needed since MV-17: a struck boss's `body` is the extract's 2.0 x 2.0 tiles centred on its position. `body.offsetYTiles` exists (gap E3) but no fight uses it. The client draws the boss with its feet on its position and its shots 0.5 tiles higher; in our picture the shots stay on their points, so the sprite stands with its feet 0.5 tiles BELOW the position (MV-19, feet rule, `standing` in `looks.ts`) |
+| a boss that walks through the arena's wall | `body.ignoresWalls: true` (gap E15). The boss goes where the script sends it; the player stays held |
+| a random place that never repeats twice in a row | `volleyOrigins.neverRepeats: true` with `drawGroup` and `randomSets` (gap E21) |
+| a lantern's Healing that Sick blocks | `sickBlocksHealing` on the survive zone |
 | `.Till(ms)`, `.Comes(ms)` | `marks` with `periodSeconds` and `stopAfterSeconds` (no sub-phase needed), or a helper that is spawned and removed |
 | a fan from a helper on a circle | **not** a ring with `armPattern`: each shot then leaves at its own bearing. One attack for each heading, or a `LIST` with radius 0 |
 | a pattern that must leave from the centre of a moving boss | `volleyOrigins` with the single point (0, 0); no hidden enemy is needed |
@@ -126,10 +129,12 @@ Danmaku fights have no health to empty. Each phase is a bar of 30 steps that fil
 
 | Phase | Alone | Best case | Ours |
 | ----- | ----: | --------: | ---- |
-| lantern | 60 s | 36 s inside 1.75 tiles, 54 s inside 3.5 tiles (ours: 2 times within 1.75 only) | `exitAfterClockSeconds: 60` and a `surviveZone` of 1.75 tiles with `clockMultiplier: 2` |
+| lantern | 60 s | 36 s inside 1.75 tiles, 54 s inside 3.5 tiles (ours the same, at once) | `exitAfterClockSeconds: 60` and a `surviveZone` of 1.75 tiles with `clockMultiplier: 1.6666666666666667`, one step of charge, and `outer: { radiusTiles: 3.5, clockMultiplier: 1.1111111111111112 }` (gap E17). `curesBleeding` works out to 3.5 tiles; the lantern's 20 HP a second of Healing is `healHpPerSecond` with `sickBlocksHealing: true`, so Sick blocks it |
 | damage | **46.4 s** (29 steps of 1.6 s; the first step is free) | depends on the damage dealt | `exitAfterClockSeconds: 46.4` and `strikeClockMultiplier: 2` |
 
-The script rests 5.4 s after a lantern phase and 5.2 s after a damage phase: set `restSeconds` on the phase. A rest is not a phase and is not shown as one. The clock totals are 365.6 s for Miko and Kaguya and 425.6 s for Genji.
+The script rests 5.4 s after a lantern phase and 5.2 s after a damage phase: set `restSeconds` on the phase. A rest is not a phase and is not shown as one. The clock totals are 425.6 s for Miko (her finale, MV-17, adds 60 s to the 365.6 s of seven phases), 365.6 s for Kaguya and 425.6 s for Genji. The rests are not on the clock, which stands still in them.
+
+Helpers rest too. A helper with a phase list of its own rests by its own file. When its phase ends on the survive clock (`exitAfterClockSeconds`) it also starts its rest at once when the primary enemy does, for its own phase's `restSeconds`, because the clock stands still in the primary's rest and the helper would otherwise never end (Miko's walkers, commit f90df7a). A helper that spawns in a phase with sub-phases sets `staysThroughSubPhases: true` on the spawn, or it leaves with the first sub-phase change (Miko's lanterns).
 
 Conditions a lantern phase keeps on the player go in the phase's `playerConditions`: `sick` and `drought` for Miko, `silenced` for Genji, nothing that exists here for Kaguya.
 

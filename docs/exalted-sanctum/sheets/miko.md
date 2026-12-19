@@ -11,7 +11,7 @@ Unit A2 of [the plan](../moonlight-village-plan.md). Every number below was deri
 | 6 | Floral Burst | damage | 46.4 s | 4 | `phase-6-floral-burst` |
 | 7 | Youthful Spring | damage | 46.4 s | none | `phase-7-youthful-spring` |
 
-With phase 1 (60 s) the clock total is **365.6 s**; with the plan's 43.5 s it would be 354 s.
+With phase 1 (60 s) the clock total is **365.6 s**; with the plan's 43.5 s it would be 354 s. MV-17's finale (a copy of phase 1, 60 s) makes the built fight **425.6 s**.
 
 ## Rules Of Our Documents That Are Wrong Or Imprecise
 

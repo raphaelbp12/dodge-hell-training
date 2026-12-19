@@ -33,7 +33,7 @@ Umi's 25 shots are client values that the wiki-based Kitsune Umi encounter could
 
 - The dancers come in random order: 2 phases for the first, 4 for the second, 4 and a finale for the third. Phases alternate damage and lantern, drawn from each dancer's own pools without repeats.
 - A phase is a bar of 30 steps. A **lantern phase** adds to it every 0.2 s: 18,000 always, 20,000 with the player within 3.5 tiles of the lantern, 30,000 within 1.75; a step costs 180,000. Alone that is 60 s, near 54 s, close 36 s.
-- A **damage phase** gains 1/45 of the boss's health per second by itself and everything the player deals; a step costs 1/30. Alone that is 43.5 s.
+- A **damage phase** gains 1/45 of the boss's health per second by itself and everything the player deals; a step costs 1/30. Alone that is **46.4 s**: the first of 30 steps is free, and a step costs 1/30 while the bar gains 1/225 of her health every 0.2 s (sheets/miko.md, rule 1). 43.5 s was an early estimate.
 - Every 0.5 s a lantern phase renews, for 1 s: Sick and Drought (Miko), Pet Stasis and In Combat (Kaguya), Silenced and In Combat (Genji); a finale gives all of them. The lantern gives Healing, which Sick blocks, and ends Bleeding, both within 3.5 tiles.
 - During the damage phases of the second and third dancers, the previous dancer circles the arena and shoots too.
 - The lantern moves at 3 tiles/s at most, so at a phase's start it chases its path from the centre.
@@ -49,13 +49,13 @@ The fight centre is (122.5, 113.5) on the map. During the fight the floor outsid
 | Dancer | Phase | Kind | State or main obstacle |
 | ------ | ----- | ---- | ---------------------- |
 | Miko | Beauty is Solitary | lantern | **ported** |
-| Miko | Vestiges of Bygone Seasons | lantern | random firing intervals; emitters that slide along the top edge |
-| Miko | Life's Everlasting Bloom | lantern | random full circles from rings that turn; corner bursts with a warning |
-| Miko | Nature's Cycle | damage | random full circles; one of four side patterns drawn per phase |
-| Miko | Falling Petals | damage | columns of emitters that walk down; a wandering boss |
-| Miko | Floral Burst | damage | shots that circle their launch point; a wall of offset shots |
-| Miko | Youthful Spring | damage | corner bursts; a circling boss that fires outward and back |
-| Miko | Finale | lantern | the script repeats her first lantern phase; the wiki describes a fight of its own, "Petals carried by the Wind", which the extract does not have |
+| Miko | Vestiges of Bygone Seasons | lantern | **ported** |
+| Miko | Life's Everlasting Bloom | lantern | **ported** |
+| Miko | Nature's Cycle | damage | **ported** |
+| Miko | Falling Petals | damage | **ported** |
+| Miko | Floral Burst | damage | **ported** |
+| Miko | Youthful Spring | damage | **ported** |
+| Miko | Finale | lantern | **ported** (MV-17): the script repeats her first lantern phase; the wiki describes a fight of its own, "Petals carried by the Wind", which the extract does not have |
 | Kaguya | six phases and a finale | both | lightning strikes that run along lines (a warned `bomb` on ordered origins) |
 | Genji | seven phases and a finale | both | walls with random holes; long fixed angle sequences |
 
@@ -63,7 +63,7 @@ The wiki also lists Wonderous Blossom, a damage phase of Miko that the extract d
 
 ## Dancer Miko: Encounter `dancer-miko`
 
-Miko is the primary enemy and stands at the arena centre. She spawns the hidden `miko-lantern`, which carries the survive zone. The player starts at the gather point, 4 tiles south. `surviveSeconds` is the sum of the ported phases' 60 s clocks.
+Miko is the primary enemy and stands at the arena centre. She spawns the hidden `miko-lantern`, which carries the survive zone. The player starts at the gather point, 4 tiles south. `surviveSeconds` is the sum of the eight phases' clocks, 4 x 60 s and 4 x 46.4 s: 425.6 s, with the finale of MV-17.
 
 ### Beauty Is Solitary
 
@@ -94,10 +94,14 @@ The bolts are named by their launch speed. All shot values match the wiki's Beau
 | The lantern chases that point in five legs of `move-to-point` (at most 0.12 tiles off) and then circles from where it stands | it chases a point that already circles | `orbit` walks straight; the legs follow the chase and both agree from 1.95 s on |
 | Shots are points, the drawings are larger | a hit is a shot's centre within 0.5 tiles of the player on each axis | `hitSquareHalfTiles: 0.5`, with no body: the same rule, whatever the player's outline; the drawn petal is 0.75 tiles wide, so its rim does not hit |
 | The boss has no health, voice lines, flames or loot | 2,520,000 HP, shielded in this phase | outside the game's scope |
+| No Healing and no Energized for 3 s after a lantern phase | the script gives both when a lantern phase ends; the Healing is worth at most 60 HP | the game has no Energized, and the 60 HP are left out (owner-decisions.md, point 12) |
+| The lantern itself is not drawn, only its circles | a lantern stands beside her | a hidden zone anchor, like Umi's (`miko-lantern` has the look `none`) |
+| The floor outside is a wall, and the four corner tiles are inside the free floor | Ethereal Fog outside the floor hurts (25 damage, Sick, Silenced) | a new kind of arena edge (owner-decisions.md, point 11) |
+| The eight phases come in the fixed order of the plan's table | the script draws the order of each dancer's phases at random, and the previous dancer circles the arena and shoots in damage phases | MV-2, MV-4 and MV-5 |
 
 ### Phases 2 To 5 (Lane C1)
 
-Sheet: [sheets/miko.md](sheets/miko.md), sections 2 to 5. Every fire of these phases is tested against its check values in `dancer-miko-natures-cycle.test.ts`, `dancer-miko-vestiges.test.ts`, `dancer-miko-falling-petals.test.ts` and `dancer-miko-everlasting-bloom.test.ts`. A phase rests 5.4 s (lantern phases) or 5.2 s (damage phases) before the next one. Her struck area is the extract's 2.0 x 2.0 tiles centred on her position, which is near her feet (`ignoresWalls`, no `offsetYTiles`); her sprite stands with its feet on that position. The zone is the source's: 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5, at once, with the cure of Bleeding out to 3.5. Her lantern is born with the phase at the source's time and walks the source's path (`staysThroughSubPhases`), and the corner attack never repeats a corner (`neverRepeats`). The variants of MV-5: Nature's Cycle 1, Falling Petals 2.
+Sheet: [sheets/miko.md](sheets/miko.md), sections 2 to 5. Every fire of these phases is tested against its check values in `dancer-miko-natures-cycle.test.ts`, `dancer-miko-vestiges.test.ts`, `dancer-miko-falling-petals.test.ts` and `dancer-miko-everlasting-bloom.test.ts`. A phase rests 5.4 s (lantern phases) or 5.2 s (damage phases) before the next one. Her struck area is the extract's 2.0 x 2.0 tiles centred on her position, (`ignoresWalls`, no `offsetYTiles`); her sprite stands with its feet 0.5 tiles below that position (the client draws her shots 0.5 tiles above their points). The zone is the source's: 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5, at once, with the cure of Bleeding out to 3.5. Her lantern is born with the phase at the source's time and walks the source's path (`staysThroughSubPhases`), and the corner attack never repeats a corner (`neverRepeats`). The variants of MV-5: Nature's Cycle 1, Falling Petals 2.
 
 Differences that these phases keep, besides those of Beauty is Solitary:
 
