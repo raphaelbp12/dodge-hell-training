@@ -125,4 +125,55 @@ Differences to record: (1) the dome's random choice is shared by two rings in th
 
 The dungeon document says each drum "fires rings outward or inward": in the script the drums fire single slanted shots (30 degrees off the inward line), and the rings are the three helpers of C9 and C10. **The script wins.** Every drum shot starts outside the arena (radius 11.5 to 25).
 
+## 4. Lightning Rod (damage)
+
+| Item | Value |
+| ---- | ----- |
+| Kind, clock | damage, `exitAfterClockSeconds: 43.5`, `strikeClockMultiplier: 2` |
+| Conditions kept on the player | none |
+| MV-5 variant | the script draws one of three helper sets at random per phase: **own** (rods), **orbit**, **marks**. **Pick: orbit** (exact in data, no engine change; Sonic Projection takes "marks", so the boss's phases differ). Rows for the other two follow, so a different pick can be made without reading the script again. The dungeon document describes all three; the script agrees with it. |
+| Boss | stands still at the centre for the whole phase (`stationary` at the centre; she is the shooter of every ring below that needs no helper) |
+| Lantern | none in a damage phase |
+
+### Fires common to every variant
+
+| # | Shooter | Shot | Shots, gap | Every | First | Angle | Place | Engine field |
+| - | ------- | ---- | ---------- | ----- | ----- | ----- | ----- | ------------ |
+| L1 | H4 at centre | H4-0 | 4 single shots (a pinwheel, no turn) | 0.2 | 0.03 | headings 0, 90, 180, 270 | from (0, 11), (-11, 0), (0, -11), (11, 0) | `ring {arms 4, emitterRadiusTiles 11, initialPhaseDegrees 90, shotHeadingOffsetDegrees -90}`, `cooldownAfterLastShotSeconds 0.2`, `initialDelaySeconds 0.03` |
+| L2 | H3 at centre | H3-4 | 4 single shots, "back" | 0.2 | 1.03 | the headings of L1 but each shot leaves from the other side of its line: point at angle `a - 90`, heading `a` | radius 10: (0, -10) heading 0, (10, 0) heading 90, (0, 10) heading 180, (-10, 0) heading 270 | `ring {arms 4, emitterRadiusTiles 10, initialPhaseDegrees -90, shotHeadingOffsetDegrees 90}`, `initialDelaySeconds 1.03` |
+| L3 | H2 at centre | H2-13 | 4 single shots | 0.2 | 2.04 | as L1 | radius 9 | as L1 with `emitterRadiusTiles 9`, `initialDelaySeconds 2.04` |
+| L4 | K | K-8 | 4 single shots, "back" | 0.2 | 3.25 | as L2 | radius 8 | as L2 with `emitterRadiusTiles 8`, `initialDelaySeconds 3.25`, fired by the boss at the centre |
+| L5 | K | K-4 | 3 shots, gap 120 (a ring of 3) | alternately 1.81 and 1.41 after each volley (3.22 for two volleys) | 3.25 | `270`, then +60 and -30 alternately: 270 at 3.25, 330 at 5.06, 300 at 6.47, 360 at 8.28, 330 at 9.69 ... | the boss | two attacks: `ring {arms 3, emitterRadiusTiles 0, initialPhaseDegrees 270 / 330, perVolleyAdvanceDegrees 30}`, `cooldownAfterLastShotSeconds 3.22`, `initialDelaySeconds 3.25 / 5.06` |
+| L6 | H1 x 3 on ring 1 | H1-13 (boomerang) | 1 shot each, heading toward the centre | 1.81 | 4.86 | bearing of the helper + 180 | helpers at radius 7.4, angles 0, 120, 240, turning -27.6 degrees per second (counter-clockwise) from 4.0 s | no helper: `ring {arms 3, emitterRadiusTiles 7.4, initialPhaseDegrees 110.4, clockwiseDegreesPerSecond -27.6, shotHeadingOffsetDegrees 180}` on the boss (the arms equal the helpers' bearings from 4.0 s, and the first fire is at 4.86), `cooldownAfterLastShotSeconds 1.81`, `initialDelaySeconds 4.86` |
+| L7 | H1 x 3 on ring 2 | H1-6 | 2 shots, gap 70, from each of three points | 3.6 | 6.67 | bearing of the helper + 145 and + 215 | helpers at radius 7.7, angles -80, 40, 160 (made at 1.64, standing until 6.0), then turning +27.6 (clockwise); the shots leave from the points at radius 7.5, 8.5 and 9.5 along the helper's bearing | three attacks, one for each radius: `ring {arms 3, emitterRadiusTiles 7.5 / 8.5 / 9.5, initialPhaseDegrees -245.6 (= -80 - 27.6 x 6.0), clockwiseDegreesPerSecond 27.6, shotHeadingOffsetDegrees 180, armPattern spread {shots 2, arcDegrees 70}}`, `cooldownAfterLastShotSeconds 3.6`, `initialDelaySeconds 6.67` |
+
+L6 and L7 need no helper enemy: their helpers only carry the position, and the ring turns by the same rate. The helpers of ring 1 stand at x = 7.4, 0.1 tile inside the wall, and are drawn nowhere.
+
+### Variant "orbit" (pick)
+
+| # | Shooter | Shot | Shots, gap | Every | First | Angle | Place | Engine field |
+| - | ------- | ---- | ---------- | ----- | ----- | ----- | ----- | ------------ |
+| L8 | three HA helpers | HA-4, HA-5, HA-6, HA-7 and HA-20 | 1 shot each | 2.017 | 6.65 (the three helpers are made at 6.65 and fire 1 ms later) | bearing of the helper + 155 | helpers on a circle of radius 12 (outside the arena) at angles 0, 120, 240 plus 28.65 degrees per second (clockwise) from 6.65 | five attacks `ring {arms 3, emitterRadiusTiles 12, initialPhaseDegrees -190.52 (= -28.65 x 6.65), clockwiseDegreesPerSecond 28.65, shotHeadingOffsetDegrees 155}`, `cooldownAfterLastShotSeconds 2.017`, `initialDelaySeconds 6.65`. HA-20 is a harmless warning that the converter refuses (gap G4): leave it out or write its path by hand |
+| L9 | the same helpers | HA-8, HA-9, HA-10, HA-11 and HA-17 | 1 shot each | 2.017 | 6.65 | bearing + 205 | the same | five attacks as L8 with `shotHeadingOffsetDegrees 205`. HA-17 is refused too (G4) |
+
+### Variant "marks"
+
+| # | Shooter | Shot | Shots, gap | Every | First | Angle | Place | Engine field |
+| - | ------- | ---- | ---------- | ----- | ----- | ----- | ----- | ------------ |
+| L10 | an HA helper | HA-12 | 5 pairs of 2 shots, gap 15, pair `p` at `-15 + 72 p` | 2.825 | 9.48 + 1.42 = 10.9 | as the Thunder Dome mark D5 | the helper at radius 6 and angle `270 + 100 j` (`j` = 0, 1, 2 ... one for each mark), 18 distinct points | the same fields as D5 with `volleyOrigins` from angle 270 and `cooldownAfterLastShotSeconds 2.825`, `initialDelaySeconds 10.9` |
+| L11 | the same helper | HA-13 | 12 shots, gap 30, from 180 | 2.825 | 9.48 + 1.62 = 11.1 | 180 | same point | the same fields as D6 with `initialDelaySeconds 11.1` |
+
+The helper is removed 2.02 s after its mark. Its picture, as in Thunder Dome, is a visible "KaguyaHelper" style in the script (the Sonic Projection and Thunder Dome marks use the same).
+
+### Variant "own" (not picked)
+
+| # | Shooter | Shot | What | Time | Engine field |
+| - | ------- | ---- | ---- | ---- | ------------ |
+| L12 | none (three HA helpers at radius 12, angles 0, 120, 240, made at 6.87; they fire nothing) | | a marker only | 6.87 | omit |
+| L13 | a rod: an HB helper at radius 12, angle `b` | HB-3 | 1 shot toward the centre, heading `bolt = b + 180 + 10 n`, `n` an integer -3..3 | rod time + 0.2 | `volleyOrigins` (the rod's point) with a fixed `bolt`; the random `b` and `n` are **gap G1** |
+| L14 | the same rod | HB-4 (stationary, 2.0 s) | 16 single shots, shot `k` (k = 1..16) at the point `rod + 1.49 k` along `bolt`, heading `b + 180` (it does not move) | rod time + 0.2 + 0.4 (k - 1): 0.2, 0.6 ... 6.2 | a stationary shot (G4: speed 0 is refused; `linear` with `speedTilesPerSecond 0.05`, `rangeTiles 0.1` lasts 2.0 s and is the nearest data-only way); positions in a `volleyOrigins` list walked by `cycle` and `marks`; random lines are **gap G1** |
+| L15 | the arena | | rods: three at once at 6.87 (b = 0, 120, 240), then a delay of a random 0.2 to 3.0 s, then one rod (25%: two) at a random `b` in 0..360, until the phase ends; each rod's helper is removed 6.3 s after it appears | 6.87 and later | `marks`/`cooldownChoicesSeconds` can set the pauses; the random line is **gap G1**: smallest change, `volleyOrigins.lines` |
+
+If "own" is picked, G1 applies in this phase (it is in the plan's list). The nearest data-only way is a fixed list of 12 to 24 rods (angles 30 degrees apart), each its own attack with its 16 trail points and its pauses taken from `cooldownChoicesSeconds`, which loses the random line.
+
 <!-- END -->
