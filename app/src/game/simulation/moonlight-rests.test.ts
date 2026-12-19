@@ -6,7 +6,7 @@ import { IDLE_INPUT } from "./test-support";
 // The script's EndPhase removes every helper of a phase, and the script waits: in a rest nothing fires, and the next phase
 // starts with its own helpers only (no helper, helper of a helper or shot-maker of the phase before is left).
 const SLOW = 180_000;
-test.each([
+test.concurrent.each([
   ["sage-genji", "genji-sage"],
   ["drummer-kaguya", "kaguya-drummer"],
 ] as const)("%s: a whole fight fires nothing in any rest and leaves none of the old helpers at the next phase start", { timeout: SLOW }, (encounter, bossId) => {

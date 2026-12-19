@@ -1431,7 +1431,8 @@
         "degreesPerSecond": 35.8,
         "direction": "ccw",
         "approachSpeedTilesPerSecond": 8,
-        "initialPhaseDegrees": 0
+        "initialPhaseDegrees": 0,
+        "chasesCirclingPoint": true
       },
       "progression": null,
       "exitAfterClockSeconds": 46.4,
@@ -1450,7 +1451,8 @@
           "staysThroughSubPhases": true
         }
       ],
-      "restSeconds": 5.2
+      "restSeconds": 5.2,
+      "subPhases": null
     },
     {
       "id": "phase-3-chorus-of-thundering-drums",
@@ -1465,7 +1467,8 @@
         "degreesPerSecond": 45.9,
         "direction": "ccw",
         "approachSpeedTilesPerSecond": 8,
-        "initialPhaseDegrees": 0
+        "initialPhaseDegrees": 0,
+        "chasesCirclingPoint": true
       },
       "progression": null,
       "exitAfterClockSeconds": 60,
@@ -1600,7 +1603,8 @@
       "restSeconds": 5.4,
       "playerConditions": [
         "petStasis"
-      ]
+      ],
+      "subPhases": null
     },
     {
       "id": "phase-4-lightning-rod",
@@ -1641,7 +1645,13 @@
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
       "movement": {
-        "kind": "stationary"
+        "kind": "orbit",
+        "radiusTiles": 2.4,
+        "degreesPerSecond": 31,
+        "direction": "ccw",
+        "approachSpeedTilesPerSecond": 8,
+        "initialPhaseDegrees": 0,
+        "chasesCirclingPoint": true
       },
       "progression": null,
       "exitAfterClockSeconds": 46.4,
@@ -1822,39 +1832,6 @@
           }
         }
       ],
-      "subPhases": [
-        {
-          "id": "join",
-          "durationSeconds": 0.5,
-          "telegraphSeconds": 0,
-          "invulnerableOnEnterSeconds": 0,
-          "movement": {
-            "kind": "move-to-point",
-            "target": {
-              "x": 2.312713,
-              "y": -0.641372
-            },
-            "speedTilesPerSecond": 4.8
-          },
-          "attacks": [],
-          "spawns": null
-        },
-        {
-          "id": "orbit",
-          "durationSeconds": 100,
-          "telegraphSeconds": 0,
-          "invulnerableOnEnterSeconds": 0,
-          "movement": {
-            "kind": "orbit",
-            "radiusTiles": 2.4,
-            "degreesPerSecond": 31,
-            "direction": "ccw",
-            "approachSpeedTilesPerSecond": 3
-          },
-          "attacks": [],
-          "spawns": null
-        }
-      ],
       "spawns": [
         {
           "archetype": "kaguya-centre-5",
@@ -1868,7 +1845,8 @@
           "staysThroughSubPhases": true
         }
       ],
-      "restSeconds": 5.2
+      "restSeconds": 5.2,
+      "subPhases": null
     },
     {
       "id": "phase-6-unfaltering-drums",
@@ -1878,7 +1856,13 @@
       "invulnerableOnEnterSeconds": 0,
       "telegraphColor": "amber",
       "movement": {
-        "kind": "stationary"
+        "kind": "orbit",
+        "radiusTiles": 0.78,
+        "degreesPerSecond": 71.5,
+        "direction": "ccw",
+        "approachSpeedTilesPerSecond": 8,
+        "initialPhaseDegrees": 0,
+        "chasesCirclingPoint": true
       },
       "progression": null,
       "exitAfterClockSeconds": 46.4,
@@ -1987,39 +1971,6 @@
           }
         }
       ],
-      "subPhases": [
-        {
-          "id": "join",
-          "durationSeconds": 0.5,
-          "telegraphSeconds": 0,
-          "invulnerableOnEnterSeconds": 0,
-          "movement": {
-            "kind": "move-to-point",
-            "target": {
-              "x": 0.633028,
-              "y": -0.455715
-            },
-            "speedTilesPerSecond": 1.56
-          },
-          "attacks": [],
-          "spawns": null
-        },
-        {
-          "id": "orbit",
-          "durationSeconds": 100,
-          "telegraphSeconds": 0,
-          "invulnerableOnEnterSeconds": 0,
-          "movement": {
-            "kind": "orbit",
-            "radiusTiles": 0.78,
-            "degreesPerSecond": 71.5,
-            "direction": "ccw",
-            "approachSpeedTilesPerSecond": 3
-          },
-          "attacks": [],
-          "spawns": null
-        }
-      ],
       "spawns": [
         {
           "archetype": "kaguya-centre-6",
@@ -2033,7 +1984,8 @@
           "staysThroughSubPhases": true
         }
       ],
-      "restSeconds": 7.3
+      "restSeconds": 7.3,
+      "subPhases": null
     },
     {
       "id": "phase-7-light-within-the-storm",
@@ -2055,6 +2007,486 @@
       ],
       "attacks": [],
       "subPhases": [
+        {
+          "id": "catch",
+          "durationSeconds": 1.9995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 8
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.9395,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2189
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-east",
+          "durationSeconds": 1.995,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-south",
+          "durationSeconds": 1.945,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": 0,
+              "y": 2.5
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
+        {
+          "id": "leg-west",
+          "durationSeconds": 1.962,
+          "telegraphSeconds": 0,
+          "invulnerableOnEnterSeconds": 0,
+          "movement": {
+            "kind": "move-to-point",
+            "target": {
+              "x": -2.2,
+              "y": -1.2
+            },
+            "speedTilesPerSecond": 2.2
+          },
+          "attacks": [],
+          "spawns": null
+        },
         {
           "id": "leg-east",
           "durationSeconds": 1.995,

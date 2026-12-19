@@ -1,5 +1,6 @@
 import type { Vector2 } from "../../models";
 import {
+  boolean,
   finiteNumber,
   frozenList,
   isRecord,
@@ -29,6 +30,12 @@ export type AuthoredMovement =
       startAfterSeconds?: number;
       /** The bearing the orbit starts from; a per-instance placement phase replaces it. */
       initialPhaseDegrees?: number;
+      /**
+       * While the enemy is off the ring it walks at the approach speed toward the ring point at the bearing the orbit
+       * would have reached by now, which turns at the authored rate from `initialPhaseDegrees`: it chases a point that
+       * already circles, as the Moonlight Village script's dancers do, from wherever it starts.
+       */
+      chasesCirclingPoint?: boolean;
     }>
   | Readonly<{
       kind: "wander";
@@ -79,6 +86,8 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
       reject(`${path}.startAfterSeconds`, 'must only be present when kind is "orbit"');
     if (movement.initialPhaseDegrees !== undefined)
       reject(`${path}.initialPhaseDegrees`, 'must only be present when kind is "orbit"');
+    if (movement.chasesCirclingPoint !== undefined)
+      reject(`${path}.chasesCirclingPoint`, 'must only be present when kind is "orbit"');
   }
   if (movement.kind === "chase") {
     return Object.freeze({
@@ -125,6 +134,7 @@ export function validateMovement(value: unknown, path: string): AuthoredMovement
       approachSpeedTilesPerSecond,
       ...optionalField(movement, "startAfterSeconds", path, nonnegativeNumber),
       ...optionalField(movement, "initialPhaseDegrees", path, finiteNumber),
+      ...optionalField(movement, "chasesCirclingPoint", path, boolean),
     });
   }
   if (movement.kind === "square-orbit") {

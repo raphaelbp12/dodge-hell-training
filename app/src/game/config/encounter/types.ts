@@ -267,6 +267,12 @@ export type MovementSpec =
       startAfterSeconds?: number;
       /** The bearing the orbit starts from; a per-instance placement phase replaces it. */
       initialPhaseDegrees?: number;
+      /**
+       * While the enemy is off the ring it walks at the approach speed toward the ring point at the bearing the orbit
+       * would have reached by now, which turns at the authored rate from `initialPhaseDegrees`: it chases a point that
+       * already circles, as the Moonlight Village script's dancers do, from wherever it starts.
+       */
+      chasesCirclingPoint?: boolean;
     }>
   | Readonly<{
       kind: "wander";

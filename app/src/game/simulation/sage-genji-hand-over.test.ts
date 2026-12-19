@@ -1,7 +1,9 @@
 import { expect, test } from "vitest";
 import { advanceSimulation, createSimulation } from "./simulation";
 import { IDLE_INPUT } from "./test-support";
-import { CONFIG, SEED, SLOW, STEP, distance } from "./sage-genji-test-support";
+import { CONFIG, SLOW, STEP } from "./sage-genji-test-support";
+
+const SEED = 20261219;
 
 // Each phase of Sage Genji owns its rig and, in the lantern phases (1, 3, 5, 8), its lantern: the script's EndPhase removes them at once.
 const BOSS = "genji-sage";
