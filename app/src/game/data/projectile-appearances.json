@@ -1137,7 +1137,7 @@
     "miko-warning-100": {
       "template": "mv-warning",
       "pixelsPerTile": 20.79,
-      "rotationOffsetDegrees": 90,
+      "rotationOffsetDegrees": 270,
       "palette": { "A": "#FFFFFF" },
       "tintCycle": { "secondsPerColor": 0.25, "colors": ["#FFAF00", "#FBE256", "#FFECAE"] },
       "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x72 (MV Warning Projectile), Size 100, pixelsPerTile 2079 / 100; wiki image missing: wiki comparison not done"
