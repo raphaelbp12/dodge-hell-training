@@ -87,14 +87,15 @@ function despawnPhaseEntryMinions(state: SimulationState, ownerId: number, phase
  * keeps the minions of a phase-level spawn that sets `staysThroughSubPhases`.
  */
 function despawnExitedMinions(state: SimulationState, ownerId: number, subPhaseOnly = false): void {
-  state.enemies = state.enemies.filter(
-    (enemy) =>
-      !(
-        enemy.spawnedByEnemyId === ownerId &&
-        enemy.despawnOnExit &&
-        !(subPhaseOnly && enemy.staysThroughSubPhases)
-      ),
-  );
+  const removed = new Set<number>();
+  for (const enemy of state.enemies)
+    if (enemy.spawnedByEnemyId === ownerId && enemy.despawnOnExit && !(subPhaseOnly && enemy.staysThroughSubPhases))
+      removed.add(enemy.id);
+  if (removed.size === 0) return;
+  // What a leaving minion spawned leaves with it. Spawners precede what they spawn in the list, so one pass reaches every descendant.
+  for (const enemy of state.enemies)
+    if (enemy.spawnedByEnemyId !== null && removed.has(enemy.spawnedByEnemyId)) removed.add(enemy.id);
+  state.enemies = state.enemies.filter((enemy) => !removed.has(enemy.id));
 }
 
 /** Normalizes an angle into [0, 2 pi), the application's clockwise heading range. */

@@ -56,7 +56,8 @@
                 "headingDegrees": 0
               }
             ]
-          }
+          },
+          "staysThroughSubPhases": true
         },
         {
           "archetype": "genji-lantern",
@@ -2686,12 +2687,13 @@
         {
           "archetype": "genji-rig-2",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.0001
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "attacks": []
@@ -2723,12 +2725,13 @@
         {
           "archetype": "genji-rig-3",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.0001
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "attacks": [
@@ -2918,12 +2921,13 @@
         {
           "archetype": "genji-rig-4",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.0001
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "attacks": []
@@ -3191,12 +3195,13 @@
         {
           "archetype": "genji-rig-5",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.0001
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "attacks": [
@@ -3273,12 +3278,13 @@
         {
           "archetype": "genji-rig-6",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.0001
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "attacks": [],
@@ -3995,12 +4001,13 @@
         {
           "archetype": "genji-rig-7",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.0001
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "attacks": []
@@ -4480,12 +4487,13 @@
         {
           "archetype": "genji-rig-8",
           "count": 1,
-          "despawnOnExit": false,
+          "despawnOnExit": true,
           "startPhaseIndex": 0,
           "placement": {
             "kind": "arena-ring",
             "ringRadiusFraction": 0.0001
-          }
+          },
+          "staysThroughSubPhases": true
         }
       ],
       "attacks": [

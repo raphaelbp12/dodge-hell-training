@@ -1,7 +1,6 @@
 {
   "comment": "The hidden helpers of Sage Genji's phase 1, Unyielding Water on Stone (docs/exalted-sanctum/sheets/genji.md): one enemy at the fight centre that fires what the script's pattern helpers fire, from their own places, and goes quiet when the phase ends on the survive clock. Spawned by the boss when the phase starts, so a drill of the phase has it too.",
   "drawAs": "hidden",
-  "despawnAfterSeconds": 61,
   "spawnTiles": {
     "x": 0,
     "y": 0
