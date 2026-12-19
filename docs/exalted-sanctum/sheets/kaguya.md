@@ -210,7 +210,7 @@ The picture is a warning the player needs, and it can be kept in data: fire 2.4 
 | Boss | on a circle of radius 0.49, from 0 degrees, 45.9 degrees/s counter-clockwise |
 | Boss, ours | `JOIN` at 0.5 s: (0.45, -0.19), then `orbit {radiusTiles 0.49, degreesPerSecond 45.9, direction "ccw"}` |
 | Lantern | chases, at 3 tiles/s from the centre, a point on a circle of radius 3.6 from -74 degrees, 29.1 degrees/s clockwise. It is on the circle from 1.54 s |
-| Lantern, ours | `orbit {radiusTiles 3.6, degreesPerSecond 29.1, direction "cw", approachSpeedTilesPerSecond 3, initialPhaseDegrees -39.08}`, spawned at the centre exactly. -39.08 is -74 plus the 34.92 degrees of the 1.2 s walk. `arena-ring` puts it 0.0075 tiles off the centre, and then it walks along **that** bearing and ignores the angle; `offsets-from-owner` depends on where she stands. Proposed: `offsets-from-owner` with the offset from her last known place in phase 2, and a check in the test |
+| Lantern, ours | spawned like C (`arena-ring`, fraction 0.001), with two sub-phases: `move-to-point (2.79, -2.27)` at 3 tiles/s for 1.2 s, then `orbit {radiusTiles 3.6, degreesPerSecond 29.1, direction "cw"}` without `initialPhaseDegrees` for 100 s. The point is radius 3.6 at -74 + 29.1 x 1.2 = -39.08 degrees. One `orbit` with `initialPhaseDegrees` is not safe: the engine ignores the angle unless the lantern is born exactly on the centre |
 | Helpers | C, the lantern, one drum helper at a time (two in the step of a change): `maxConcurrentMinions` at least 4 |
 
 Drum sets come at 0.06, 15.16, 30.26 and 45.36; a new set removes the old one. Three drums stand on radius 10 at `b = angle + 120 i`. The angle is 20 x (0 to 5) at random, except that the second set is the first plus 60. Times in rows 3.3 to 3.12 are from the set. All their shots start on the line of the drum, at radius `10 + 1.5 k`, outside the arena.
@@ -257,5 +257,83 @@ Drum sets come at 0.06, 15.16, 30.26 and 45.36; a new set removes the old one. T
 | Second ring of 3.12 | written instead of drawn |
 | Lantern | up to 0.80 tiles from the script's chase at 0.8 s, equal from 1.54 s |
 | Her first 0.5 s | under 1 tile |
+
+## Phase 4: Lightning Rod (damage)
+
+| Item | Value |
+| ---- | ----- |
+| Clock | 46.4 s |
+| Conditions kept | none |
+| MV-5 variant | one of three sets of extra attacks, drawn per run: "own" (the rods), "orbit" and "marks". **Proposed: orbit.** It is exact in data; "own" is random in three ways, and Thunder Dome already shows the marks |
+| Boss | at the centre; she walks there at 8 tiles/s. Ours: `move-to-point "arena-center"`, 8 tiles/s: exact |
+| Lantern | none |
+| Helpers | C: `maxConcurrentMinions` at least 2 |
+
+### Fires Of Every Variant
+
+| # | Shooter | Shot | Shots | Period | First | Angle and place | Stops | Engine |
+| - | ------- | ---- | ----- | -----: | ----: | --------------- | ----- | ------ |
+| 4.1 | H4 | H4-0 | 4 | 0.2 | 0.03 | pinwheel, radius 11 | end | C: `PIN(11)`, `EVERY(0.2, 0.03)` |
+| 4.2 | H3 | H3-4 | 4 | 0.2 | 1.03 | pinwheel backward, radius 10: from (0, -10) east, (10, 0) south, (0, 10) west, (-10, 0) north | end | C: `PINBACK(10)`, `EVERY(0.2, 1.03)` |
+| 4.3 | H2 | H2-13 | 4 | 0.2 | 2.04 | pinwheel, radius 9 | end | C: `PIN(9)`, `EVERY(0.2, 2.04)` |
+| 4.4 | K | K-8 | 4 | 0.2 | 3.25 | pinwheel backward, radius 8 | end | C: `PINBACK(8)`, `EVERY(0.2, 3.25)` |
+| 4.5 | K | K-4 | 3 x 120 | 1.81 and 1.41 by turns | 3.25 | from 270, then +60 and -30 by turns, from the centre | end | C, two attacks: `RING(3, 0, 270, 0, 0)` with `EVERY(3.22, 3.25)` and from 330 with `EVERY(3.22, 5.06)`, both `perVolleyAdvanceDegrees 30` |
+| 4.6 | H1 x 3 | H1-13 | 3 | 1.81 | 4.86 | helpers on radius 7.4 at `b = 120 i - 27.6 (T - 4)`, still until 4; heading `b + 180` | end | C: `RING(3, 7.4, 110.4, -27.6, 180)`, `EVERY(1.81, 4.86)` |
+| 4.7 | H1 x 3 | H1-6 | 3 x 3 x 2 | 3.6 | 6.67 | at `b = -80 + 120 i + 27.6 (T - 6)`, still until 6; from radius 7.5, 8.5 and 9.5; headings `b + 145` and `b + 215` | end | C, six attacks: `RING(3, 7.5 or 8.5 or 9.5, -245.6, 27.6, 145 or 215)`, `EVERY(3.6, 6.67)` |
+
+### Variant "Orbit" (Proposed)
+
+Three HA helpers appear at 6.65 on radius 12 at `b = 120 i + 28.65 (T - 6.65)`.
+
+| # | Shot | Shots | Period | First | Angle | Engine |
+| - | ---- | ----- | -----: | ----: | ----- | ------ |
+| 4.8 | HA-4, HA-5, HA-6, HA-7 | 3 each | 2.017 | 6.65 plus one tick | `b + 155`; each stands 0.2 s, then bends by about 43 degrees | C, four attacks: `RING(3, 12, -190.52, 28.65, 155)`, `EVERY(2.017, 6.65)` |
+| 4.9 | HA-20 (warning) | 3 | 2.017 | 6.65 plus one tick | `b + 155`, bends by 51.8 after 6.0 tiles | below |
+| 4.10 | HA-8, HA-9, HA-10, HA-11 | 3 each | 2.017 | as 4.8 | `b + 205`, bends the other way | C, four attacks, the same with 205 |
+| 4.11 | HA-17 (warning) | 3 | 2.017 | as 4.8 | `b + 205` | below |
+
+A `LEAD` cannot bend, so each warning is two straight ones at 17 tiles/s. The first is `LEAD(0.35, "kaguya-spent")` with the fields of 4.8 or 4.10. The second leaves the bend 0.35 s later, `EVERY(2.017, 7.0)`: `RING(3, 7.04, -179.42, 28.65, 185.71)` for 4.9 and `RING(3, 7.04, -221.68, 28.65, 174.29)` for 4.11 (the 10.03 degrees the ring turns in 0.35 s are taken off). Both parts end inside the arena, which costs G2.
+
+### Variant "Own"
+
+| # | Shooter | Shot | Shots | When | Angle and place | Engine |
+| - | ------- | ---- | ----- | ---- | --------------- | ------ |
+| 4.12 | HB rod | HB-3 | 1 | rod + 0.2 | from radius 12 at `b`, heading `h = b + 180 + 10 n`, `n` a whole number from -3 to 3 | gap G3 |
+| 4.13 | HB rod | HB-4, stands 2 s | 16 | rod + 0.2 + 0.4 (k - 1) | at `1.49 k` along `h` from the rod, k = 1 to 16 | gap G3; the shot is `linear` at 0.01 tiles/s |
+
+Three rods at 6.87 at 0, 120 and 240 degrees; then, after a random 0.2 to 3.0 s each time, one rod, or two with chance 1/4, at a random angle. The balls run along the line at 3.7 tiles/s behind the HB-3 ball at 4.1.
+
+### Variant "Marks"
+
+| # | Shooter | Shot | Shots | Period | First | Angle and place | Engine |
+| - | ------- | ---- | ----- | -----: | ----: | --------------- | ------ |
+| 4.14 | HA | HA-12 | 10 | 2.825 | 10.90 | pairs as 2.4, at radius 6, `270 + 100 j`, shown from 9.48 | as 2.4: `EVERY(2.825, 9.48)` with `LEAD(1.4167, "kaguya-ha-12")` |
+| 4.15 | HA | HA-13 | 12 x 30 | 2.825 | 11.10 | from 180, same places | as 2.5: `EVERY(2.825, 11.1)` |
+
+### Check Values
+
+| # | First three volleys |
+| - | ------------------- |
+| 4.1 | 0.03, 0.23, 0.43: as 1.1 |
+| 4.2 | 1.03, 1.23, 1.43: (0, -10) 0, (10, 0) 90, (0, 10) 180, (-10, 0) 270 |
+| 4.3 | 2.04, 2.24, 2.44: as 1.2 |
+| 4.4 | 3.25, 3.45, 3.65: (0, -8) 0, (8, 0) 90, (0, 8) 180, (-8, 0) 270 |
+| 4.5 | 3.25: 270, 30, 150. 5.06: 330, 90, 210. 6.47: 300, 60, 180 |
+| 4.6 | 4.86: (6.77, -2.98) 156.3, (-0.81, 7.36) 276.3, (-5.97, -4.38) 36.3. 6.67: (2.08, -7.10) 106.3 and 120 on. 8.48: (-4.10, -6.16) 56.3 and 120 on |
+| 4.7 | 6.67: `b` = 298.5, 58.5, 178.5; the first from (3.58, -6.59), (4.05, -7.47), (4.53, -8.35) at 83.5 and 153.5. 10.27: `b` = 37.9 and 120 on. 13.87: `b` = 137.2 and 120 on |
+| 4.8, 4.10 | 6.65: (12, 0) at 155 and 205, (-6, 10.39) at 275 and 325, (-6, -10.39) at 35 and 85. 8.667: `b` = 57.8, from (6.40, 10.15). 10.684: `b` = 115.6, from (-5.18, 10.82) |
+| 4.9, 4.11 | for `b` = 0: first part from (12, 0) at 155 or 205 to (6.6, 2.5) or (6.6, -2.5) |
+| 4.12, 4.13 | 6.87 + 0.2: HB-3 from (12, 0) and the two others; with `n` = 0 the balls at (10.51, 0) 7.07, (9.02, 0) 7.47, (7.53, 0) 7.87 |
+| 4.14, 4.15 | 10.90, 13.725, 16.55 and 11.10, 13.925, 16.75 at (0, -6), (5.91, 1.04), (-2.05, 5.64) |
+
+### Differences That Remain
+
+| What | Size |
+| ---- | ---- |
+| The extra set is always "orbit" | two of three sets are never seen |
+| HA-4 to HA-11 | five clean legs stay within 0.04 tiles of the curve |
+| 4.9 and 4.11 | within 0.05 tiles; may count as a hit at their ends (G2) |
+| First volley of 4.8 to 4.11 | one server tick early |
+| K-8, H3-4, H2-13, H4-0 | lives of 2.733, 3.533, 3.133, 3.917 s: 0.015, 0.001, 0.007, 0.010 s short |
 
 <!-- END -->
