@@ -1068,13 +1068,13 @@ Plan V61 (phases 172-179) added Switchyard (id `switchyard`, rules version `swit
 
 ## The Dancer Miko Encounter (Exalted Sanctum Extract)
 
-Dancer Miko (id `dancer-miko`, rules version `dancer-miko-paladin-v1`) is the first fight ported from the Exalted Sanctum extract; its source record, with every table, is [exalted-sanctum/moonlight-village.md](exalted-sanctum/moonlight-village.md). Training only, marked unpolished, in no Challenge playlist. Every value comes from that record or is trainer-authored; nothing here is a claim of ROTMG fidelity.
+Dancer Miko (id `dancer-miko`, rules version `dancer-miko-paladin-v2`) is the first fight ported from the Exalted Sanctum extract; its source record, with every table, is [exalted-sanctum/moonlight-village.md](exalted-sanctum/moonlight-village.md). Training only, marked unpolished, in no Challenge playlist. Every value comes from that record or is trainer-authored; nothing here is a claim of ROTMG fidelity.
 
-- **Encounter.** A survive encounter: Miko (`miko-dancer`, no health to cut down) stands at the centre of the `moonlight-courtyard` (rectangle, half width 7.5 tiles, half height 9) from t=0 and is never repeated; the player starts 4 tiles south of her. The attempt clears at 60 s, the length of the one phase so far. Each phase added later adds its own length to `surviveSeconds`.
+- **Encounter.** A survive encounter: Miko (`miko-dancer`, no health to cut down) stands at the centre of the `moonlight-courtyard` (rectangle, half width 7.5 tiles, half height 9.5: the extract's 15 x 19 floor) from t=0 and is never repeated; the player starts 4 tiles south of her. The attempt clears at 60 s, the length of the one phase so far. Each phase added later adds its own length to `surviveSeconds`.
 - **Phase.** `phase-1-beauty-is-solitary`: two spirals of five petals every 0.6 s that curve against each other, rings of four bolts that close in from 12 tiles out on one slowly turning wheel, and leaf fans from eight emitters outside the walls.
 - **Zone.** The hidden `miko-lantern` carries the survive zone: radius 1.75 tiles, 1 s of charge up to 1.5 s, `clockMultiplier` 2, `curesBleeding` true and no healing. The source speeds the clock by 1.67 times at close range and 1.11 times at 3.5 tiles; ours is one radius and a whole number.
 - **Projectiles.** Eight `miko-` shots: two petals (`miko-petal-clockwise`, `miko-petal-counter-clockwise`, bent by `path` legs), five bolts named by launch speed (`miko-bolt-3`, `-3-5`, `-4-5`, `-5`, `-6`) and `miko-leaf`.
-- **What is ours.** Her portrait, the 0.45-tile bodies, the lantern walking straight to its ring and the leaf fans on five fixed bearings are trainer-authored approximations; the record's "Differences From The Source" table lists each one and why. Wonderous Blossom, her damage phase, and the later phases are not ported yet.
+- **What is ours.** Her portrait, the lantern walking straight to its ring and the leaf fans on five fixed bearings are trainer-authored approximations; the record's "Differences From The Source" table lists each one and why. Wonderous Blossom, her damage phase, and the later phases are not ported yet.
 
 ## The Patience Encounter (Plan V47)
 

@@ -91,7 +91,7 @@ function expectBearings(volley: Shot[], expected: number[], slack: number): void
 
 test("Dancer Miko stands still at the centre with one lantern, and the player starts 4 tiles south, Sick and in Drought", { timeout: SLOW }, () => {
   const state = createSimulation(CONFIG, SEED);
-  expect(CONFIG.rulesVersion).toBe("dancer-miko-paladin-v1");
+  expect(CONFIG.rulesVersion).toBe("dancer-miko-paladin-v2");
   expect(state.player.positionTiles).toEqual({ x: 0, y: 4 });
   for (let step = 0; step < 120; step++) advanceSimulation(state, STEP, idle);
   expect(state.enemies.map((enemy) => enemy.archetypeId)).toEqual(["miko-dancer", "miko-lantern"]);

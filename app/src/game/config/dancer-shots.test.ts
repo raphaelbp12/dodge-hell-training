@@ -253,3 +253,22 @@ describe("a dancer's shot equals its row of the object XML", () => {
     expect(Math.abs(rotated.y - end[1])).toBeLessThanOrEqual(tolerance);
   });
 });
+
+// The Exalted Sanctum extract's rule (docs/exalted-sanctum/hitbox-evidence.md): a shot is a point that hits within 0.5 tiles
+// of the player on each axis. The two strikes are our own areas, round, and the end stages are harmless.
+test("every damaging shot of the three dancers hits within half a tile on each axis, except the two strikes", () => {
+  const { projectiles } = encounterConfigOf("dancer-miko");
+  const strikes: Readonly<Record<string, number>> = { "kaguya-strike-r-hit": 0.8, "kaguya-strike-s-hit": 0.9 };
+  const damaging = Object.values(projectiles).filter(
+    (shot): shot is BulletSpec => /^(miko|kaguya|genji)-/.test(shot.id) && shot.type === "bullet" && shot.damageHp > 0 && shot.motion.kind !== "staged",
+  );
+  expect(damaging.length).toBeGreaterThan(150);
+  for (const shot of damaging)
+    if (shot.id in strikes) {
+      expect(shot.hitCircleRadiusTiles, shot.id).toBe(strikes[shot.id]);
+      expect(shot.hitSquareHalfTiles, shot.id).toBeUndefined();
+    } else {
+      expect(shot.hitSquareHalfTiles, shot.id).toBe(0.5);
+      expect(shot.hitCircleRadiusTiles, shot.id).toBeUndefined();
+    }
+});
