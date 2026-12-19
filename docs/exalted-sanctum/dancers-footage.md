@@ -10,7 +10,7 @@ Biggest first. Confidence: **two** = seen in both videos, **one** = measured in 
 
 | What | Real game | Extract or ours | Confidence | Use |
 | ---- | --------- | --------------- | ---------- | --- |
-| The extra pattern of a damage phase | Each damage phase adds one pattern, from about 6 to 8 s, drawn from a pool that all of that dancer's damage phases share. The same phase had different extras in the two videos, and one extra turned up in several phases | Ties most extras to one phase, gives some phases none, and lacks some | two | one draw per phase from the dancer's pool ([Miko's](#mikos-pool)) |
+| The extra pattern of a damage phase | A damage phase adds a pattern, from about 6 to 8 s (Genji's splashes from 2 s), drawn from a pool that all of that dancer's damage phases share. The same phase had different extras in the two videos, and one extra turned up in several phases | Ties most extras to one phase, gives some phases none, and lacks some | two | one draw per phase from the dancer's pool ([Miko's](#mikos-pool)) |
 | The lantern's close zone (BS) | radius **2.5 tiles** (2.25 to 2.9 in five phases, 142 bar steps) | 1.75 | one | 2.5 |
 | What the close zone is worth (BS) | a step every 1.2 s instead of 2.0 s, so 1.67 times as fast, with no delay seen | extract the same; ours 2 times, after 1 s | one | 36 s inside, 60 s outside |
 | Shot and character sizes (BS) | 1000, 2000, 1000 | 1057, 2079, 1018 | two | see [Sizes](#sizes) |
@@ -33,6 +33,32 @@ Biggest first. Confidence: **two** = seen in both videos, **one** = measured in 
 | Falling Petals: how far she walks | up to 5.5 tiles from the centre | 1.8 to 3.6 | one | 5.5 at most |
 | Nature's Cycle: the inner spiral's start | 35 degrees behind the extract's, same speed | 359 degrees at 0 s | one | 324 degrees |
 
+### Genji
+
+| What | Real game | Extract | Confidence | Use |
+| ---- | --------- | ------- | ---------- | --- |
+| Downpour: the red splashes | about 23 a second, 0.57 tiles, over the whole floor | not there | one, 230 counted | add them |
+| Converging Tides: the rain | 4 drops straight down every 1.2 s, in fixed sets of columns | three circling streams | one, 10 volleys | the sets of Tears in the Rain |
+| Converging Tides: the twirls | short bursts with pauses | without a pause | bursts in two, times in one and rough | about 1.2 s of fire every 3.7 s |
+| The pool: ice shards and red splashes | both there | neither | shards one, splashes two | add them |
+| Unyielding Water: the columns from top and bottom | five sets of their own | the list of the rows | one, 8 lines | {-6, -1, 4}, {-5, -2, 3}, {-4, -1, 2}, {-4, 1, 6}, {-1, 4, 7} |
+| Surging Rapids: the aim of his fans | changes from 131 to 180 degrees | always 139 | one, 8 volleys | a random aim in that band |
+| Crashing Waves: the first wall | T 3.8, from any side | T 2.9, from left or right | one | 3.8 |
+
+### Kaguya
+
+| What | Real game | Extract | Confidence | Use |
+| ---- | --------- | ------- | ---------- | --- |
+| Light within the Storm: the lantern | -12.1 degrees a second on 5.5 tiles | -5.4 on 5.3 | one, 6 readings | -12.1 and 5.5 |
+| Sonic Projection: her rings | from T 0 | from 1.22 | one | 0 |
+| Unfaltering Drums: the aim | random in a band of 12 degrees | two fixed aims | one | random within 6 degrees of -120 and 170 |
+| Wisps | from T 5.8, crossing lines mirrored | from 8.0, lines at the same x | one | as measured |
+| Chorus: who fires the gold rings | no order | in turn | one, 15 volleys | random |
+
+### What Is Equal
+
+The shots' sizes against each other, their speeds and paths, and most counts, gaps and periods: 74 rows below say "agrees". The extract is a good base; its choice of extras, its orbits and Converging Tides are not.
+
 ## Videos
 
 | Name | Video | Picture |
@@ -40,7 +66,7 @@ Biggest first. Confidence: **two** = seen in both videos, **one** = measured in 
 | A | [RotMG - All Moonlight Village phases No Hit](https://www.youtube.com/watch?v=0B3Z28PFib8), Lucas Gomes, 2023-04-18 | 1920 x 1080, 60 fps; the camera never turns; few players; every phase, cut together |
 | B | [Moonlight Village Flame Guide](https://www.youtube.com/watch?v=sNPP47ITGOE), ity, 2026-02-20 | 1920 x 1080, 60 fps; the camera turns in many phases; every phase |
 
-Both show the real client: its interface, its voice lines and Exalt's later phases. Times such as "T 7.1" count from the phase's first shot. Nearly all numbers come from A, because its camera is still; B was used to see whether a thing happens again. The right side of A is partly under the interface, and a fight 15 tiles wide does not fit its picture, so a shot missing there proves nothing.
+Both show the real client: its interface, its voice lines and Exalt's later phases. Times such as "T 7.1" count from the phase's first shot. Nearly all numbers come from A, because its camera is still; B was used to see whether a thing happens again. A shot missing far from the player proves nothing: part of the floor is under the interface, and shots more than about 10 tiles away from the player do not appear in the picture.
 
 **How a volley was measured.** Every shot drawing was found in the frames, joined into tracks and put on the arena's floor. Then the shot's own movement (from the object XML) was fitted backwards, which gives the moment, the place and the angle of its launch. Uncertainty: 0.03 s, 0.1 tiles, 1.5 degrees. A drawn shot floats 0.5 tiles above its place on the floor, and that is corrected.
 
@@ -342,3 +368,127 @@ A: 696.9 to 738 s. B: 1457 to 1490 s.
 ### What The Extract Lacks For Kaguya
 
 **Static Circuit** (B 1282 to 1300 s) and the lantern phase **As the Sky Falls** (A 558 s on, B 1420 to 1450 s) are in both videos.
+
+## Sage Genji
+
+### Genji's Pool
+
+| Phase | Video A | Video B | Extract |
+| ----- | ------- | ------- | ------- |
+| Bursting Fountain | red splashes | ring of scythes | always small bolts |
+| Crashing Waves | ice shards | ring of scythes | always the ring of scythes |
+| Converging Tides | small bolts | red splashes | none |
+| Surging Rapids | small bolts | ice shards (probably) | always small bolts |
+| Foaming Pools (not in the extract) | ring of scythes | ice shards | - |
+
+| Member | Real game | Extract | Verdict |
+| ------ | --------- | ------- | ------- |
+| Small bolts | from the top edge, two columns 7 tiles apart, fired twice 0.2 to 0.25 s apart, every 0.605 s; a random column each time; first at T 6.9 and 7.1; 4 tiles a second (more than 70 volleys) | the same; first at 6.9 (Fountain) and 8.1 (Rapids) | agrees; first at 7.0 |
+| Ice shards | fans with 20 degrees between shards from (0, -10.5), (8.5, 0), (0, 10.5) and (-8.5, 0) in turn, 1.0 s apart, every 8 s: T 7.72, 8.72, 9.70, then 14.66, 15.66, 17.70. 6 to 10 shards of a fan were visible; its full width was not | not there | **missing** |
+| Red splashes | filled red circles of 0.57 tiles that turn into a ring, in chains of 4 or 5, over the whole floor, from T 2 | not there | **missing** |
+| Ring of scythes | four emitters on a circle | there, in Crashing Waves only | seen, not measured |
+
+### Bursting Fountain
+
+A: 20 to 50 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| Twirls that leave Genji in threes and fire | 4 shots, 90 degrees apart, at T 0.56, 1.98, 3.60, 5.02, 6.64, 8.04, 9.6, 11.02, 12.62, 14.04, 15.64 | every 3.02 s, at 0.6 and 2.0 s | agrees |
+| Twirls in the corners | from (8, 10) and its mirror images | the same | agrees |
+| Bubbles from the centre | there | four rings at 2.2 to 4 s | not measured |
+
+### Crashing Waves
+
+A: 166.9 to 196 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| First wall | at **T 3.81**, then 10.72, 17.53, 24.31: every 6.85 s | at 2.9, every 6.8 s | 0.9 s later |
+| Waves of one side | 4, two rows 1 tile apart; every 1.24 s from top and bottom (3.8 tiles a second), every 1.4 s from the sides (3.3) | the same | agrees |
+| Holes | the same sets | - | agrees |
+| Order of the sides | top, right, bottom, right | always begins left or right | begin with any side; one video |
+
+### Converging Tides
+
+A: 56.5 to 86 s. B: 907 to 925 s. **The phase the extract has most wrong.**
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| Rain | 4 drops fall straight from the top edge every **1.205 s** from T 1.18 (10 volleys). Their columns are one of five sets: {-6, 0, 1, 4}, {-4, -3, 1, 6}, {-7, -5, 3, 5}, {-2, -1, 3, 6}, {-5, -2, 2, 7}, with speeds of 4, 3 and 2 tiles a second | three streams from a point that circles at 6 tiles, every 1.2 s, aimed across | **wrong**: use the `Drops` of Tears in the Rain, every 1.2 s |
+| Twirls | bursts of 4 or 5 close shots from the same 12-tile circle, with pauses: at about T 0.9 to 2.0, 4.0 to 5.1, 7.8 to 9.1, 11.6 to 12.9 and 19.3 to 19.7 | four streams without a pause, one shot every 0.2 s | **wrong**: far fewer shots. Bursts of about 1.2 s every 3.7 s; rough |
+| Circle of spinners that closes in on Genji | about every 8 s, about 10 spinners | 10, every 8.1 s | agrees |
+| Two circling streams of scythes and twirls (A 2, B 0) | in neither video | every 0.4 s from 6.6 s | leave them out |
+| Extra | small bolts in A, splashes in B | none | draw from the pool |
+
+### Surging Rapids
+
+A: 131.8 to 160 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| Twirl spirals | 3 arms, 120 degrees apart, from 287 degrees, 45 degrees further each 3.0 s | the same | agrees |
+| Genji's fans | 3 arcs of 3, 20 degrees apart, every 2.02 s from T 3.9 | every 2.0 s from 3.85 | agrees |
+| Their aim, from his bearing | 180, 180, 168, 162, 153, 131, 149, 173: it changes | always 139 | not fixed; whether random or aimed at the player could not be told |
+| Genji's circle | 9 tiles, -16.1 degrees a second, bearing 46 at T 0 | the same, bearing -73 | another start |
+
+### Unyielding Water On Stone
+
+A: 296.3 to 334 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| Waves from Genji | 5 fans of 4, 14.3 degrees apart, every 0.605 s from T 1.8; the first angles 59, 15, 39, 67, 23 degrees (modulo 72) | 59.2, 14.5, 38.2, 67.2, 23.2 | agrees, even the sequence |
+| Genji's circle | 4.5 tiles, 19.1 degrees a second | the same | agrees; he is 14 degrees ahead |
+| Lines of bolts | from a side: 3 bursts, 4 tiles a second; from top or bottom: 4 bursts, 5 tiles a second; bursts 0.4 s apart, every 3.83 s | the same | agrees |
+| Rows of the lines from the sides | {-3, 1, 5}, {-5, 0, 7}, {-5, -1, 3}, {-6, 0, 4}, {-4, 2, 6} | these are in its list | agrees |
+| Columns of the lines from top and bottom | **{-6, -1, 4}, {-5, -2, 3}, {-4, -1, 2}, {-4, 1, 6}, {-1, 4, 7}** (8 lines) | the rows' list | none of the five is in it: give them their own list |
+| Lantern circle | **4.5 tiles**, 19.1 degrees a second, bearing 39 at T 0 | 4.3 tiles, bearing 29 | radius too small |
+
+### Torrent Of Memories
+
+A: 245.5 to 291 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| Genji's bolts | 3 groups, 120 degrees apart, each a pair 30 degrees apart and one between, every 1.82 s from T 1.2 | 1.8 s | agrees |
+| Scythes at the walls | warnings at T 7, then 4 shots, 90 degrees apart, every 0.81 s from 8.04, from (7, 7.8), (7, 9) and their mirror images | 0.8 s from 8.1 | agrees |
+| Star splashes | three at T 1 at (0, -6.8), (4.5, 3.2), (-4.5, 3.2); three mirrored at T 2 | the same | agrees |
+| Circling bolts | curved chains at 1 to 3.3 tiles a second | fits the client's values | agrees as far as seen; their angles were not measured |
+| Bubbles, the lantern's path | not measured | - | open |
+
+### Downpour On The Barren Fields
+
+A: 201.5 to 239 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| **Red splashes** | circles of 0.57 tiles in chains of 4 or 5 over the whole floor, from T 0 to the end; 230 counted in the first 10 s, so about **23 a second** | **not there** | **missing**: without it the phase is far too easy |
+| Ice shards | 16, 22.5 degrees apart, at T 2.84, 5.94, 9.02, 12.00 and so on, in turn from (0, -7) and (0, 7), then (-7, 0) and (7, 0); warnings 1 s before | 3.0, 6.0 and so on | agrees |
+| Diamond of spinners | Genji walks along it through (7, 0), (0, 7), (-7, 0), (0, -7) and leaves one spinner every 0.4 s | the same | agrees |
+| Walls of twirls | at T 16.74, 20.86, 24.86, 28.7 and 32.7, in turn along 130 and 40 degrees | every 4.0 s from 16.6 | agrees |
+| Lantern | stays at the centre | the same | agrees |
+
+### Tears In The Rain
+
+A: 338.7 to 378 s. B: 1082 to 1125 s.
+
+| What | Real game | Extract | Verdict |
+| ---- | --------- | ------- | ------- |
+| Drops | every 1.41 s from T 0, in sets of four with speeds of 4, 3 and 2 | the same | agrees |
+| Their columns | in A the mirror image of the extract's sets: {-6, -3, 1, 2}... with x and -x exchanged | the five sets above | small; draw the mirror as well |
+| Wall of twirls from the left | rows 1 tile apart, 3.5 tiles a second, with a gap that waves up and down | the same | agrees |
+| Waves from Genji | at T 14.34, 17.26, 20.22, 25.6, 28.6, 31.4, 34.2 and 37.1 | 14.3, 17.3, 20.3, 25.7, 28.5, 31.4, 34.1 and 37.0 | agrees |
+| Bubbles | at T 24.4 and 27.1 | 24.3 and 27.1 | agrees |
+
+### What The Extract Lacks For Genji
+
+**Foaming Pools**, a damage phase, is in both videos (A 92 s on, B 832 to 860 s).
+
+## What Was Not Measured
+
+- **The hit body** of 0.45 tiles and the 0.5-tile hit square: neither can be read from these videos. See [the hitbox evidence](hitbox-evidence.md).
+- **How long a damage phase lasts alone**: in every one the players hurt the dancer.
+- The lantern's middle zone, its cure of bleeding, and its path in Vestiges, Torrent and Tears in the Rain.
+- The damage and conditions of the red splashes.
+- Whether one video's start bearings, orders and directions are random. Only a second recording with a still camera can tell.
