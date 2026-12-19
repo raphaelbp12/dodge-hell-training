@@ -262,7 +262,7 @@ The orchestrator fills this in during the run.
 | Decision taken in the run | decided | 812b5d7 | The lantern's Healing does not reach a Sick player (`sickBlocksHealing`), as the recreation's server does. Miko is Sick in every lantern phase, so nothing heals there |
 | Decision taken in the run | decided | f90df7a | A helper whose phase ends on the survive clock rests together with the primary, for its own `restSeconds` (Miko's walkers) |
 | Decision taken in the run | decided | - | Miko's Energized, the 3 s of Healing after a lantern phase (at most 60 HP), the fog outside and the previous dancer in damage phases are not built; they are recorded in `moonlight-village.md` and `owner-decisions.md` |
-| D, step 1 | done | d06c650 | Part one joined: C4, then C1 |
+| D, step 1 | done | fb65d8f, 3b847a2 | Part one joined: C4, then C1 |
 | D, step 4, first pull request | done | 2201773, ee62089, 828004a | Changelog, itch.io description and `docs/mechanics.md` for Miko and Umi. Nothing a player reads announces Genji or Kaguya |
 | D, step 3, screenshots | running | - | Another agent takes them into `app/moonlight-shots.local/` |
 | Step now | running | - | Documents of unit D, then the checks (`vitest` on `src/ui`, `src/research`, `src/game/config`, `tsc -b`, `oxlint`), then the critic and `npm run verify` of the first pull request
