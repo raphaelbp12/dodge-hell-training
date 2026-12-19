@@ -15,6 +15,7 @@ const ENTRIES: readonly ChangelogEntry[] = [
       "The Custom bosses on the Training page are now hidden until you turn them on: tick Custom bosses under Feature Flags on the Help page.",
       "A new Training boss, Dancer Miko, with her first phase, Beauty is Solitary. Stay close to her lantern to make the clock run twice as fast. More phases will follow.",
       "Every boss has new art, drawn for this game, on its card and in its fight. Before a new phase, the boss glows in the warning colour.",
+      "In Dancer Miko a shot now hits within half a tile of you on each axis, shown by a square around your character.",
     ],
   },
   {

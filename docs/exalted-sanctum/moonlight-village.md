@@ -94,7 +94,7 @@ The bolts are named by their launch speed. All shot values match the wiki's Beau
 | A leaf fan takes one of five bearings, 8.75 degrees apart | any bearing within 17.5 degrees | a `scatter` would move each leaf of a fan alone |
 | The petals' curve is a chain of `path` legs | a bearing that swings 70 degrees over the petal's life | `path` bends by heading; the fit is within 0.05 tiles |
 | The lantern walks straight to its ring | it chases a point that already circles | `orbit` walks straight; the start angle is moved so that both agree from 1.6 s on |
-| Bodies are 0.45-tile octagons, smaller than the drawings | a hit is a shot's centre within 0.5 tiles of the player | with our 0.556-tile player, 0.45 gives the same distance from the side; the drawn petal is 0.75 tiles wide, so its rim does not hit |
+| Shots are points, the drawings are larger | a hit is a shot's centre within 0.5 tiles of the player on each axis | `hitSquareHalfTiles: 0.5`, with no body: the same rule, whatever the player's outline; the drawn petal is 0.75 tiles wide, so its rim does not hit |
 | The boss has no health, voice lines, flames or loot | 2,520,000 HP, shielded in this phase | outside the game's scope |
 
 ### Sprites
