@@ -233,58 +233,40 @@
       "telegraphColor": "amber",
       "movement": {
         "kind": "drift-rest-orbit-cycle",
-        "holdSeconds": 3,
-        "driftSpeedTilesPerSecond": 1.5,
-        "driftSeconds": 3,
-        "restSeconds": 2,
-        "orbitSeconds": 4,
-        "orbitDegreesPerSecond": 27,
+        "holdSeconds": 1.1,
+        "driftSpeedTilesPerSecond": 3.2,
+        "driftSeconds": 1.5625,
+        "restSeconds": 2.1,
+        "orbitSeconds": 3.97,
+        "orbitDegreesPerSecond": 28.3,
         "direction": "ccw",
-        "orbitRadiusTiles": 4.5
+        "orbitRadiusTiles": 5
       },
       "progression": null,
       "attacks": [
         {
-          "id": "opening-ring",
-          "projectile": "umi-foxfire",
-          "tuningSource": "fan-game-extracted",
-          "pattern": {
-            "kind": "ring",
-            "arms": 12,
-            "emitterRadiusTiles": 0,
-            "initialPhaseDegrees": -12,
-            "clockwiseDegreesPerSecond": 0
-          },
-          "marks": {
-            "bursts": [
-              [
-                3
-              ]
-            ]
-          }
-        },
-        {
           "id": "periodic-ring",
           "projectile": "umi-foxfire",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
-            "arms": 12,
+            "arms": 15,
             "emitterRadiusTiles": 0,
-            "initialPhaseDegrees": -12,
+            "aim": "player",
+            "initialPhaseDegrees": 0,
             "clockwiseDegreesPerSecond": 0
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 2.5,
-            "initialDelaySeconds": 2.5
+            "cooldownAfterLastShotSeconds": 2.02,
+            "initialDelaySeconds": 0
           }
         },
         {
           "id": "mine-ring-6",
           "projectile": "umi-marker-6",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 6,
@@ -295,14 +277,14 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 6,
-            "initialDelaySeconds": 3
+            "cooldownAfterLastShotSeconds": 6.07,
+            "initialDelaySeconds": 2.4
           }
         },
         {
           "id": "mine-ring-8",
           "projectile": "umi-marker-8",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 8,
@@ -313,14 +295,14 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 6,
-            "initialDelaySeconds": 3
+            "cooldownAfterLastShotSeconds": 6.07,
+            "initialDelaySeconds": 2.4
           }
         },
         {
           "id": "mine-ring-12",
           "projectile": "umi-marker-12",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 12,
@@ -331,14 +313,14 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 6,
-            "initialDelaySeconds": 3
+            "cooldownAfterLastShotSeconds": 6.07,
+            "initialDelaySeconds": 2.4
           }
         },
         {
           "id": "mine-ring-16",
           "projectile": "umi-marker-16",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 16,
@@ -349,14 +331,14 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 6,
-            "initialDelaySeconds": 3
+            "cooldownAfterLastShotSeconds": 6.07,
+            "initialDelaySeconds": 2.4
           }
         },
         {
           "id": "mine-ring-32",
           "projectile": "umi-marker-32",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 32,
@@ -367,14 +349,14 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 6,
-            "initialDelaySeconds": 3
+            "cooldownAfterLastShotSeconds": 6.07,
+            "initialDelaySeconds": 2.4
           }
         },
         {
           "id": "mine-ring-48",
           "projectile": "umi-marker-48",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 48,
@@ -385,46 +367,46 @@
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 6,
-            "initialDelaySeconds": 3
+            "cooldownAfterLastShotSeconds": 6.07,
+            "initialDelaySeconds": 2.4
           }
         },
         {
           "id": "four-way-a",
           "projectile": "umi-fourway",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 4,
             "emitterRadiusTiles": 0,
-            "initialPhaseDegrees": 20,
+            "initialPhaseDegrees": 57.5,
             "clockwiseDegreesPerSecond": 0,
-            "perBurstAdvanceDegrees": -20
+            "perBurstAdvanceDegrees": -15
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.7,
-            "initialDelaySeconds": 3
+            "cooldownAfterLastShotSeconds": 0.61,
+            "initialDelaySeconds": 2.3
           }
         },
         {
           "id": "four-way-b",
           "projectile": "umi-fourway",
-          "tuningSource": "fan-game-extracted",
+          "tuningSource": "footage-measured",
           "pattern": {
             "kind": "ring",
             "arms": 4,
             "emitterRadiusTiles": 0,
-            "initialPhaseDegrees": 40,
+            "initialPhaseDegrees": 72.5,
             "clockwiseDegreesPerSecond": 0,
-            "perBurstAdvanceDegrees": -20
+            "perBurstAdvanceDegrees": -15
           },
           "cadence": {
             "shotsPerBurst": 1,
             "shotIntervalSeconds": 0.1,
-            "cooldownAfterLastShotSeconds": 0.7,
-            "initialDelaySeconds": 3
+            "cooldownAfterLastShotSeconds": 0.61,
+            "initialDelaySeconds": 2.3
           }
         }
       ],

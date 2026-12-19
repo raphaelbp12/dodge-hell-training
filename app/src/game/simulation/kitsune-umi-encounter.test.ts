@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { archetypeOf, encounterConfigOf, type BulletSpec } from "../config/encounter";
+import { enterPhase } from "./phases";
 import { advanceShard, createShard, shardOverlapsPlayer } from "./projectiles";
 import { advanceSimulation, createSimulation } from "./simulation";
 
@@ -292,4 +293,97 @@ test("Remembrance rows of three spirits enter from outside and cross the centre,
       expect(Math.hypot(from.x - shot.spawnPositionTiles.x, from.y - shot.spawnPositionTiles.y)).toBeCloseTo(Math.hypot(1.2, 1.5), 3);
     }
   });
+});
+
+test("Rage has the three cage rings and the lantern in the middle", () => {
+  expectCage(2);
+  expect(enemy(drilled(2, 5, 10), "umi-lantern").positionTiles).toEqual({ x: 0, y: 0 });
+});
+
+test("the Rage boss waits 1.1 s, goes 5 tiles out at 3.2 tiles/s, rests 2.1 s, then circles at 28.3 deg/s counter-clockwise", () => {
+  const state = drilled(2, 7);
+  const at = () => enemy(state, "umi-boss").positionTiles;
+  run(state, 1.1);
+  expect(Math.hypot(at().x, at().y)).toBeLessThan(0.01);
+  run(state, 1);
+  expect(Math.hypot(at().x, at().y)).toBeCloseTo(3.2, 1);
+  run(state, 0.6);
+  const rest = { ...at() };
+  expect(Math.hypot(rest.x, rest.y)).toBeCloseTo(5, 6);
+  run(state, 2);
+  expect(at()).toEqual(rest);
+  // The rest ends at 1.1 + 1.5625 + 2.1 = 4.7625 s; 4.7 s have passed.
+  run(state, 1.0625);
+  expect(Math.hypot(at().x, at().y)).toBeCloseTo(5, 6);
+  expect(Math.abs(turnBetween(degreesOf(rest), degreesOf(at())) + 28.3)).toBeLessThan(0.5);
+});
+
+test("Rage's foxfire ring has 15 shots, the first at the player, every 2.02 s from the start", () => {
+  const player = { x: 3, y: 6 };
+  const rings = volleysOf(2, 5, 20, player)("umi-foxfire");
+  expectBeat(rings, 0, 2.02, 10);
+  for (const { shots } of rings.slice(1)) {
+    expect(shots).toHaveLength(15);
+    const from = shots[0]!.spawnPositionTiles;
+    const toPlayer = degreesOf({ x: player.x - from.x, y: player.y - from.y });
+    expect(Math.abs(turnBetween(toPlayer, bearingOf(shots[0]!)))).toBeLessThan(0.01);
+    expect(turnBetween(bearingOf(shots[0]!), bearingOf(shots[1]!))).toBeCloseTo(24, 6);
+  }
+});
+
+test("Rage's four-way pairs are 15 degrees apart and turn 15 degrees counter-clockwise every 0.61 s from 2.3 s", () => {
+  const volleys = volleysOf(2, 13, 10)("umi-fourway");
+  expectBeat(volleys, 2.3, 0.61, 12);
+  const bearings = volleys.map(({ shots }) => shots.map((shard) => Math.round(bearingOf(shard) * 10) / 10).sort((a, b) => a - b));
+  expect(bearings[0]).toEqual([57.5, 72.5, 147.5, 162.5, 237.5, 252.5, 327.5, 342.5]);
+  expect(bearings[1]).toEqual([42.5, 57.5, 132.5, 147.5, 222.5, 237.5, 312.5, 327.5]);
+});
+
+test("Rage's nova releases 122 harmless markers at 2.4 s and every 6.07 s, which become mines 2 s later, 2.25 tiles a ring", () => {
+  const of = volleysOf(2, 11, 16);
+  for (const count of [6, 8, 12, 16, 32, 48]) {
+    const ring = of(`umi-marker-${count}`);
+    expectBeat(ring, 2.4, 6.07, 3);
+    for (const { shots } of ring) expect(shots).toHaveLength(count);
+  }
+  const state = drilled(2, 11, 2.4);
+  run(state, 2 * step);
+  const release = state.shards.find((shard) => shard.projectileId === "umi-marker-6")!.spawnPositionTiles;
+  expect(state.shards.some((shard) => shard.projectileId === "umi-mine")).toBe(false);
+  run(state, 2);
+  const radii = state.shards
+    .filter((shard) => shard.projectileId === "umi-mine")
+    .map((mine) => Math.round(Math.hypot(mine.positionTiles.x - release.x, mine.positionTiles.y - release.y) / 2.25));
+  expect([0, 1, 2, 3, 4, 5].map((ring) => radii.filter((radius) => radius === ring).length)).toEqual([6, 8, 12, 16, 32, 48]);
+});
+
+test("Rage's curse rings have 15 shots and leave from random points 9.6 tiles out every 3.45 s, the second ring 0.78 s later and half a gap on", () => {
+  const places = new Set<string>();
+  for (const seed of [17, 18, 19, 20]) {
+    const rings = volleysOf(2, seed, 25)("umi-curse");
+    expectBeat(rings.filter((_, index) => index % 2 === 0), 7.7, 3.45, 5);
+    expectBeat(rings.filter((_, index) => index % 2 === 1), 8.48, 3.45, 5);
+    rings.forEach(({ shots }, index) => {
+      const from = new Set(shots.map(({ spawnPositionTiles: { x, y } }) => `${x},${y}`));
+      expect(shots).toHaveLength(15 * from.size);
+      expect(from.size).toBeLessThanOrEqual(2);
+      for (const { spawnPositionTiles } of shots) expect(Math.hypot(spawnPositionTiles.x, spawnPositionTiles.y)).toBeCloseTo(9.6, 3);
+      for (const place of from) places.add(place);
+      if (index % 2 === 1) {
+        expect(from).toEqual(new Set(rings[index - 1]!.shots.map(({ spawnPositionTiles: { x, y } }) => `${x},${y}`)));
+        const offset = (((bearingOf(shots[0]!) - bearingOf(rings[index - 1]!.shots[0]!)) % 24) + 24) % 24;
+        expect(offset).toBeCloseTo(12, 6);
+      }
+    });
+  }
+  expect(places.size).toBeGreaterThan(15);
+});
+
+test("re-entering Rage does not make the boss jump to another path", () => {
+  const state = drilled(2, 7, 6.7);
+  const boss = enemy(state, "umi-boss");
+  const before = { ...boss.positionTiles };
+  enterPhase(state, boss, archetypeOf(config, "umi-boss"), 2);
+  run(state, step);
+  expect(Math.hypot(boss.positionTiles.x - before.x, boss.positionTiles.y - before.y)).toBeLessThan(0.06);
 });
