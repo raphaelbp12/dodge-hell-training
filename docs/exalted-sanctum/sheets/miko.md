@@ -120,3 +120,66 @@ All run to the end of the phase. Six fires, seven attacks. What the shots do: Mi
 - N6: 7: (0.715, -9.974) -> 120.1, 140.1; (9.974, 0.715) -> 210.1, 230.1; (-0.715, 9.974) -> 300.1, 320.1; (-9.974, -0.715) -> 30.1, 50.1. 9: every angle - 37.4. 11: - 74.8.
 
 **Still different:** for the first 0.83 s she is up to 0.82 tiles off, which moves one pair of N1 by 0.76; the random circles take one of 12 starts 3 degrees apart; Miko:23 and 24 also give In Combat, which does not exist here, and their path is within 0.048 tiles; the spin of five drawings. The variant is fixed where the source draws one of four.
+
+## 3. Vestiges Of Bygone Seasons (lantern, 60 s)
+
+**Boss.** Until 1.8 s she walks toward (0, -5.4) at 3 tiles/s. Then she follows, at 8 tiles/s, a point on a circle of 5.45 tiles at bearing `b = -90 + 31.2 (t - 1.8)`, clockwise. Two sub-phases:
+
+1. 1.8 s, no boss attacks: `move-to-point {target: {x: 0, y: -5.45}, speedTilesPerSecond: 6.5}`. The speed is ours: after Nature's Cycle she can be 11.6 tiles away, and at 3 tiles/s she would not arrive.
+2. 600 s: `orbit {radiusTiles: 5.45, degreesPerSecond: 31.2, direction: "cw", approachSpeedTilesPerSecond: 8}`, which starts from the bearing she stands on, -90. Measured: the source's place to within 1e-9 tiles.
+
+**Lantern.** The script gives it no path: it stands at the **centre**. Its own phase with `move-to-point {target: "arena-center", speedTilesPerSecond: 3}`, born with `placement {kind: "arena-ring", ringRadiusFraction: 0.001}` (0.008 tiles away), because the boss is not at the centre. Conditions: Sick, Drought.
+
+**Edge helpers.** Two droppers stand at (-6.5, -10) and (6.5, -10), each with four shooters. Two walkers slide along y = -10 between x = -6.5 and 6.5 at 2.5 tiles/s: with `u = (8.5 + 2.5 s) mod 26`, `x = u - 6.5` for u up to 13, else `19.5 - u`. Walker 1 uses `s = t` (from x = 2, moving right), walker 2 `s = t - 1.6` (from x = -2, moving right). Each has six shooters. A shooter draws its angle **once**, at the start of the phase (the dungeon document says one angle for each helper; the script draws one for each shooter), and waits a new random time after every volley.
+
+Boss rows are attacks of the second sub-phase, so their delay is `first - 1.8`.
+
+| # | Shooter, shot | Count x gap | Every | First | Angle | Place | Stops | Engine |
+| - | ------------- | ----------- | ----: | ----: | ----- | ----- | ----- | ------ |
+| V1 | Miko:22 | 2 x 20 | 0.6 | 1.8 | first b - 10 | Miko | before 9.4 (last at 9.0) | `RING(1, 0, -90, 31.2)`, `ARM(2, 20)`, `MARKS([[0]], 0.6, 7.3)`, `miko-mine-sick` |
+| V2 | Miko:26 | 2 x 20 | 0.4 | 9.4 | first b - 10 | Miko | end | the same ring, `CAD(0.4, 7.6)`, `miko-mine-curse` |
+| V3 | Miko:27 | 3 x 25 | 0.4 | 9.4 | first b - 25 | Miko | end | the same ring, `ARM(3, 25)`, `CAD(0.4, 7.6)`, `miko-spike` |
+| V4 | Miko:27 | 3 x 35 | 2.6 | 1.8 | first b + 145 | Miko | end | `RING(1, 0, 90, 31.2)`, `ARM(3, 35)`, `CAD(2.6, 0)`, `miko-spike` |
+| V5 | Miko:27 | 2 x 35 | 2.6 | 2.2 | first b + 162.5, b read at this moment | Miko | end | `RING(1, 0, 90, 31.2)`, `ARM(2, 35)`, `CAD(2.6, 0.4)`, `miko-spike` |
+| V6 | Miko:27 | 3 x 35 | 2.6 | 10.4 | first b + 145, b read at this moment | Miko | end | as V4, `CAD(2.6, 8.6)`. Only after V4 volleys at 9.4 s or later, so the first follows 9.6 |
+| V7 | Helper 3:12, left | 1 | random 1 to 3 | 0.2 | one draw in 83..97 | (-6.5, -10) | end | dropper, `miko-edge-leaf-10`, 85 |
+| V8 | Helper 3:9, left | 1 | same | 0.4 | same | same | end | dropper, `miko-edge-scythe-30`, 92 |
+| V9 | Helper 3:10, left | 1 | same | 0.6 | same | same | end | dropper, `miko-edge-petal-0`, 88 |
+| V10 | Helper 3:11, left | 1 | same | 0.8 | same | same | end | dropper, `miko-edge-star-20`, 95 |
+| V11 to V14 | the same four, right | 1 | same | 0.2, 0.4, 0.6, 0.8 | same | (6.5, -10) | end | droppers, 95, 88, 92, 85 |
+| V15 | Helper 1:23, walker 1 | 1 | random 1 to 3.2 | 0.47 | one draw in 79..101 | the walker | end | single, `miko-edge-scythe`, 84 |
+| V16 | Helper 1:23, walker 1 | 2 x 30 | same | 1.07 | first one draw in 50..70 | the walker | end | pair, `miko-edge-scythe`, middle 70 |
+| V17 | Helper 1:24, walker 1 | 1 | same | 0.66 | 79..101 | the walker | end | single, `miko-edge-petal`, 97 |
+| V18 | Helper 1:24, walker 1 | 2 x 30 | same | 0.66 | 50..70 | the walker | end | pair, `miko-edge-petal`, middle 81 |
+| V19 | Helper 1:25, walker 1 | 1 | same | 0.87 | 79..101 | the walker | end | single, `miko-edge-star`, 90 |
+| V20 | Helper 1:26, walker 1 | 2 x 30 | same | 0.47 | 50..70 | the walker | end | pair, `miko-edge-leaf`, middle 75 |
+| V21 | Helper 2:22, walker 2 | 1 | random 1.4 to 4.2 | 8.4 + one draw in 0..1.4 | 79..101 | the walker | end | single, `miko-edge-scythe`, 94, first 8.6 |
+| V22 | Helper 2:22, walker 2 | 2 x 30 | same | same | 50..70 | the walker | end | pair, `miko-edge-scythe`, middle 78, first 9.4 |
+| V23 | Helper 2:23, walker 2 | 1 | same | same | 79..101 | the walker | end | single, `miko-edge-petal`, 82, first 8.9 |
+| V24 | Helper 2:23, walker 2 | 2 x 30 | same | same | 50..70 | the walker | end | pair, `miko-edge-petal`, middle 67, first 9.7 |
+| V25 | Helper 2:24, walker 2 | 1 | same | same | 79..101 | the walker | end | single, `miko-edge-star`, 99, first 9.1 |
+| V26 | Helper 2:25, walker 2 | 2 x 30 | same | same | 50..70 | the walker | end | pair, `miko-edge-leaf`, middle 84, first 8.5 |
+
+Twenty-six fires, 26 attacks. The angles in the last column are our single draw (gap G2).
+
+**How the edge is built** (all measured):
+
+- A hidden enemy `miko-edge-spawner`, spawned by the phase (`arena-ring` 0.001, `despawnOnExit`), has two `spawnWaves`, `firstSpawnSeconds: 0.0166667`, `everySeconds: 600`, `maxConcurrent: 1`: `miko-walker-1` at (2, -8.9) and `miko-walker-2` at (-2, -8.9). Every enemy is held inside the walls, so they cannot stand at y = -10.
+- Walkers are hidden, with a body of 0.1 tiles, and `waypoint-loop {speedTilesPerSecond: 2.5}`, offsets (4.5, 0), (-8.5, 0) for walker 1 and (8.5, 0), (-4.5, 0) for walker 2. The loop is 26 tiles long, like the source's.
+- **Single** at angle c: `RING(1, 1.1, 270, 0)`, off `c - 270`: the shot starts at y = -10. **Pair** with middle c: the same ring with `ARM(2, 30)`, off `c - 270`.
+- **Droppers** are attacks of walker 1 with `FAN(1, 0, c)` and `FROM(-6.5, -10)` or `FROM(6.5, -10)`.
+- Random waits: `cooldownChoicesSeconds` with nine even steps: 1, 1.25 ... 3 for droppers; 1, 1.275 ... 3.2 for walker 1; 1.4, 1.75 ... 4.2 for walker 2.
+- Wave-born enemies stay when the phase ends, so each walker has a first phase with `exitAfterClockSeconds: 60` and an empty second one, and `despawnAfterSeconds: 61`.
+- `maxConcurrentMinions: 4` (lantern, spawner, two walkers).
+
+**Check values**
+
+- V1: 1.8: (0, -5.45) -> 260, 280. 2.4: (1.749, -5.162) -> 278.72, 298.72. 3.0: (3.313, -4.327) -> 297.44, 317.44. Thirteen volleys.
+- V2: 9.4: (-4.577, 2.959) -> 137.12, 157.12. 9.8: (-5.108, 1.900) -> 149.6, 169.6. 10.2: (-5.398, 0.751) -> 162.08, 182.08.
+- V3: the same times and places -> 122.12, 147.12, 172.12; 134.6, 159.6, 184.6; 147.08, 172.08, 197.08.
+- V4: 1.8: (0, -5.45) -> 55, 90, 125. 4.4: (5.385, -0.841) -> 136.12, 171.12, 206.12. 7.0: (1.662, 5.190) -> 217.24, 252.24, 287.24.
+- V5: 2.2: (1.178, -5.321) -> 84.98, 119.98. 4.8: (5.439, 0.342) -> 166.1, 201.1. 7.4: (0.502, 5.427) -> 247.22, 282.22.
+- V6: 10.4: (-5.448, 0.160) -> 323.32, 358.32, 33.32. 13.0: (-0.999, -5.358) -> 44.44, 79.44, 114.44. 15.6: (5.139, -1.814) -> 125.56, 160.56, 195.56.
+- Walker 1 is at x = 3.175 at 0.47 s, 3.65 at 0.66, 4.175 at 0.87, 4.675 at 1.07, 6.5 at 1.8, -1.5 at 5, -6.5 at 7. Walker 2 at x = -6.0 at 8.4, -6.5 at 8.6, -3.5 at 9.8. For V7 to V26 check the first time, the place, the angle, and that every wait lies in its range.
+
+**Still different:** she walks faster in the first 1.8 s, when she does not shoot; the 20 angles and walker 2's six first times are the same in every attempt; a wait takes one of nine values; a pair's two shots start 0.28 tiles to each side and cross 1.1 tiles later instead of starting at one point; walkers and droppers are one step late; the two leaves of V20 and V26 wave the same way, while the source mirrors every second shot (gap G3).
