@@ -1,5 +1,7 @@
 import { expect, test } from "vitest";
+import { AUTHORED_PROJECTILES } from "../config/data";
 import { bulletOf, encounterConfigOf } from "../config/encounter";
+import { projectileFromAuthored } from "../config/encounter/authored";
 import { advanceShard, createShard, shardOverlapsPlayer } from "../simulation/projectiles";
 import { shardSpriteRotation, shardSpriteTint } from "./shard-sprite";
 
@@ -36,13 +38,22 @@ test("a tint cycle takes its colours in turn and starts again; without one the s
   expect(shardSpriteTint({}, 3)).toBe(0xffffff);
 });
 
-// The fan game's art is drawn turned from its heading, and the mine spins: what hits must be what is drawn.
+test("a shard with tint choices keeps the one colour its id picks, whatever its age, and the choices all occur", () => {
+  const tintChoices = ["#5EC3FF", "#FFFF87", "#66FF69", "#FF7513"];
+  const colourOf = (id: number, age: number) => shardSpriteTint({ tintChoices }, age, id);
+  for (let id = 0; id < 50; id++) expect(colourOf(id, 7)).toBe(colourOf(id, 0));
+  const seen = new Set(Array.from({ length: 50 }, (_, id) => colourOf(id, 0)));
+  expect([...seen].sort()).toEqual(tintChoices.map((c) => Number.parseInt(c.slice(1), 16)).sort());
+});
+
+// The engine's rule for a shot without a hit square: its drawn pixels are its hit. The Umi shots now carry a hit square
+// of their own (the extract's), so this builds them without it, and the other fights that rely on the rule stay covered.
 test.each([
   "umi-foxfire-slow",
   "umi-foxfire",
   "umi-cage-9",
   "umi-cage-10",
-  "umi-cage-14-5",
+  "umi-cage-11",
   "umi-mine",
   "umi-fourway",
   "umi-curse",
@@ -56,21 +67,24 @@ test.each([
   "umi-explosion-slow",
   "umi-explosion-fast",
   "umi-explosion-rainbow",
-  "umi-flame-12",
-  "umi-flame-10",
   "umi-star-fast",
   "umi-star-spiral",
   "umi-wave",
   "umi-wave-long-wait",
   "umi-scythe",
   "umi-spirit-12",
-])("%s hits exactly where its pixels are drawn", (id) => {
+  "umi-row",
+])("%s without a hit square hits exactly where its pixels are drawn", (id) => {
   const umi = encounterConfigOf("kitsune-umi");
-  const projectile = bulletOf(umi, id);
+  // The shot is built from a copy of its authored data without the hit square, so its collision parts are its pixels.
+  const projectile = projectileFromAuthored(
+    Object.fromEntries(Object.entries(AUTHORED_PROJECTILES[id]!).filter(([key]) => key !== "hitSquareHalfTiles")) as (typeof AUTHORED_PROJECTILES)[string],
+  ) as ReturnType<typeof bulletOf>;
   const appearance = projectile.appearance!;
   const dot = 0.01;
   const config = {
     ...umi,
+    projectiles: { ...umi.projectiles, [id]: projectile },
     player: {
       ...umi.player,
       verticesTiles: [{ x: -dot, y: -dot }, { x: dot, y: -dot }, { x: dot, y: dot }, { x: -dot, y: dot }],
@@ -98,4 +112,12 @@ test.each([
       }),
     );
   }
+});
+
+// The extract's Rotation is on the drawing object: the sprite turns clockwise from its heading, drawing only.
+test("a spinning sprite turns by its spin times the shard's age on top of heading and offset", () => {
+  const appearance = { rotationOffsetDegrees: 45, spinDegreesPerSecond: 90 };
+  expect(shardSpriteRotation(appearance, 1.1, 0, 2)).toBeCloseTo(1.1 + Math.PI / 4 + Math.PI, 12);
+  expect(shardSpriteRotation(appearance, 1.1, 0)).toBeCloseTo(1.1 + Math.PI / 4, 12);
+  expect(shardSpriteRotation({ rotationOffsetDegrees: 45 }, 1.1, 0, 2)).toBeCloseTo(1.1 + Math.PI / 4, 12);
 });

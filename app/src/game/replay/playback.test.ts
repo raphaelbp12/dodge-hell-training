@@ -1,5 +1,7 @@
 import { expect, test } from "vitest";
-import { DEFAULT_ENCOUNTER_ID, ENCOUNTER_CONFIGS } from "../config/encounter";
+import { DEFAULT_ENCOUNTER_ID, ENCOUNTER_CONFIGS, primaryArchetype, type EncounterConfig, type PhaseSpec } from "../config/encounter";
+import { validateEncounterConfig } from "../config/encounter/validate";
+import { SWARM_CONFIG } from "../../test/swarm-config";
 import type { SimulationInput } from "../models";
 import {
   advanceSimulation,
@@ -293,4 +295,36 @@ test("inputNow holds the last recorded input and reads the step about to run", (
 test("an empty-duration file is complete at once", () => {
   const playback = new ReplayPlayback({ ...LONG, durationSteps: 0, hitsTaken: 0, inputs: [] });
   expect(playback.view()).toMatchObject({ totalSteps: 0, atEnd: true, verified: true });
+});
+
+test("a rest leaves no mark: the next phase is marked at its real start", () => {
+  const primary = primaryArchetype(SWARM_CONFIG);
+  const phase = (id: string, extra: Partial<PhaseSpec>): PhaseSpec => ({
+    ...primary.phases[0],
+    id,
+    attacks: [],
+    spawns: null,
+    movement: { kind: "stationary" },
+    exitAfterClockSeconds: 2,
+    ...extra,
+  });
+  const restConfig: EncounterConfig = {
+    ...SWARM_CONFIG,
+    spawns: { ...SWARM_CONFIG.spawns, everySeconds: null, placement: { rule: "arena-center" } },
+    archetypes: {
+      [primary.id]: {
+        ...primary,
+        contactDamageHp: 0,
+        contactConditions: [],
+        phases: [phase("a", { restSeconds: 1 }), phase("b", {})],
+      },
+    },
+  };
+  validateEncounterConfig(restConfig);
+  const recorder = new ReplayRecorder();
+  recorder.observe(0, idle);
+  const file: ReplayFile = { ...IDLE_DEATH, durationSteps: 240, hitsTaken: 0, inputs: recorder.inputs.slice() };
+  const playback = new ReplayPlayback(file, { config: restConfig, drill: null });
+  playback.scan(() => true);
+  expect(playback.view().marks).toEqual([{ kind: "phase", step: 179, phaseIndex: 1 }]);
 });

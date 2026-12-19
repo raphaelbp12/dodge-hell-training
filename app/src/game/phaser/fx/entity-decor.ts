@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import pixelArt from "../../../ui/art/pixel-art.json";
 import { archetypeOf } from "../../config/encounter/lookup";
 import type { Vector2 } from "../../models";
+import { bodyCenterOf } from "../../simulation/enemies";
 import type { SimulationState } from "../../simulation/simulation";
 import { uprightOrientation } from "../camera-upright";
 import { pixelsPerTile, presentation } from "../presentation";
@@ -94,11 +95,12 @@ export class EntityDecor {
       const archetype = archetypeOf(state.config, enemy.archetypeId);
       const look = lookOf(enemy.archetypeId);
       if (archetype.drawAs || look.kind === "none") continue;
+      const center = bodyCenterOf(state.config, enemy);
       const body = this.extentsOf(archetype.verticesTiles);
       if (body.halfWidthTiles < MIN_DECORATED_HALF_EXTENT_TILES) continue;
       localDirection(
-        player.positionTiles.x - enemy.positionTiles.x,
-        player.positionTiles.y - enemy.positionTiles.y,
+        player.positionTiles.x - center.x,
+        player.positionTiles.y - center.y,
         orientation,
         this.direction,
       );
@@ -111,18 +113,18 @@ export class EntityDecor {
       if (look.sprite) {
         const telegraph = telegraphColourOf(state, enemy);
         const colour = telegraph && presentation.telegraphColors[telegraph];
-        const { body: image, halo } = this.placeSprite(sprites++, look.sprite, enemy.positionTiles, orientation, colour);
+        const { body: image, halo } = this.placeSprite(sprites++, look.sprite, center, orientation, colour);
         // Its shadow lies at the sprite's feet, which can be below the hitbox.
         const toSide = image.displayWidth / 2 / pixelsPerTile;
         const toFeet = (image.displayHeight * (1 - look.sprite.positionShare)) / pixelsPerTile;
-        const pen = this.pen.frame(this.under, enemy.positionTiles, orientation, toSide, toFeet);
+        const pen = this.pen.frame(this.under, center, orientation, toSide, toFeet);
         drawing.under(pen, ctx);
         // The canvas renderer has no filters, so the warning is a disc behind the sprite there.
         if (colour !== null && !halo.filters) pen.circle(0, 0, 1.2, colour);
         continue;
       }
-      drawing.under(this.framed(this.under, enemy.positionTiles, orientation, body, false), ctx);
-      drawing.over(this.framed(this.over, enemy.positionTiles, orientation, body, true), ctx);
+      drawing.under(this.framed(this.under, center, orientation, body, false), ctx);
+      drawing.over(this.framed(this.over, center, orientation, body, true), ctx);
     }
     for (const spare of this.sprites.slice(sprites)) {
       spare.body.setVisible(false);

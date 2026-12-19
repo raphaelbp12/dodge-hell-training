@@ -134,6 +134,14 @@ test("the live view's clock multiplier follows the clock, which a lit zone speed
   expect(phaseViewOf(challenge).surviveClockMultiplier).toBe(1);
 });
 
+test("the live view's clock multiplier shows the outer ring's speed-up while the player stands only in it", () => {
+  const outer = { radiusTiles: ZONE.radiusTiles + 2, clockMultiplier: 1.25 };
+  const state = startGodMode(configWith([100, undefined], { surviveSeconds: 1000, surviveZone: { ...ZONE, outer } }), SEED);
+  expect(phaseViewOf(state).surviveClockMultiplier).toBe(1);
+  state.surviveZoneInOuter = true;
+  expect(phaseViewOf(state).surviveClockMultiplier).toBe(1.25);
+});
+
 test("the runtime validator rejects a clock exit that is not positive or that joins a timed exit", () => {
   // The debug-tunable config validates as a whole; a shipped one shares every archetype and stops earlier.
   const primary = ENCOUNTER_CONFIG.archetypes[ENCOUNTER_CONFIG.primaryArchetypeId];

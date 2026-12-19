@@ -1,0 +1,254 @@
+{
+  "comment": "Edge walker 2 of Dancer Miko's Vestiges of Bygone Seasons: a hidden shooter that slides along the north wall on the source's 26-tile loop at 2.5 tiles/s (docs/exalted-sanctum/sheets/miko.md section 3). Its first phase ends with the phase's 60 s of clock; the second is empty because wave-born enemies outlive the phase that spawned them.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "rectangle",
+    "widthTiles": 0.1,
+    "heightTiles": 0.1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "despawnAfterSeconds": 61,
+  "phases": [
+    {
+      "id": "edge",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 60,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "waypoint-loop",
+        "speedTilesPerSecond": 2.5,
+        "offsetsTiles": [
+          {
+            "x": 8.5,
+            "y": 0
+          },
+          {
+            "x": -4.5,
+            "y": 0
+          }
+        ]
+      },
+      "progression": null,
+      "subPhases": null,
+      "spawns": null,
+      "attacks": [
+        {
+          "id": "scythe-single",
+          "projectile": "miko-edge-scythe",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 1.1,
+            "initialPhaseDegrees": 270,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": -176
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownChoicesSeconds": [
+              1.4,
+              1.75,
+              2.1,
+              2.45,
+              2.8,
+              3.15,
+              3.5,
+              3.85,
+              4.2
+            ],
+            "initialDelaySeconds": 8.6
+          }
+        },
+        {
+          "id": "scythe-pair",
+          "projectile": "miko-edge-scythe",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 1.1,
+            "initialPhaseDegrees": 270,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": -192,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 2,
+              "arcDegrees": 30
+            }
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownChoicesSeconds": [
+              1.4,
+              1.75,
+              2.1,
+              2.45,
+              2.8,
+              3.15,
+              3.5,
+              3.85,
+              4.2
+            ],
+            "initialDelaySeconds": 9.4
+          }
+        },
+        {
+          "id": "petal-single",
+          "projectile": "miko-edge-petal",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 1.1,
+            "initialPhaseDegrees": 270,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": -188
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownChoicesSeconds": [
+              1.4,
+              1.75,
+              2.1,
+              2.45,
+              2.8,
+              3.15,
+              3.5,
+              3.85,
+              4.2
+            ],
+            "initialDelaySeconds": 8.9
+          }
+        },
+        {
+          "id": "petal-pair",
+          "projectile": "miko-edge-petal",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 1.1,
+            "initialPhaseDegrees": 270,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": -203,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 2,
+              "arcDegrees": 30
+            }
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownChoicesSeconds": [
+              1.4,
+              1.75,
+              2.1,
+              2.45,
+              2.8,
+              3.15,
+              3.5,
+              3.85,
+              4.2
+            ],
+            "initialDelaySeconds": 9.7
+          }
+        },
+        {
+          "id": "star-single",
+          "projectile": "miko-edge-star",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 1.1,
+            "initialPhaseDegrees": 270,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": -171
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownChoicesSeconds": [
+              1.4,
+              1.75,
+              2.1,
+              2.45,
+              2.8,
+              3.15,
+              3.5,
+              3.85,
+              4.2
+            ],
+            "initialDelaySeconds": 9.1
+          }
+        },
+        {
+          "id": "leaf-pair",
+          "projectile": "miko-edge-leaf",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 1,
+            "emitterRadiusTiles": 1.1,
+            "initialPhaseDegrees": 270,
+            "clockwiseDegreesPerSecond": 0,
+            "shotHeadingOffsetDegrees": -168.3,
+            "armPattern": {
+              "kind": "spread",
+              "shots": 2,
+              "arcDegrees": 30
+            }
+          },
+          "cadence": {
+            "shotsPerBurst": 1,
+            "shotIntervalSeconds": 0.1,
+            "cooldownChoicesSeconds": [
+              1.4,
+              1.75,
+              2.1,
+              2.45,
+              2.8,
+              3.15,
+              3.5,
+              3.85,
+              4.2
+            ],
+            "initialDelaySeconds": 8.5
+          }
+        }
+      ],
+      "restSeconds": 5.4
+    },
+    {
+      "id": "done",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": null,
+      "spawns": null,
+      "attacks": []
+    }
+  ]
+}

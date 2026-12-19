@@ -198,6 +198,19 @@ test("Dancer Miko has no body polygon, because her sprite stands in for it", () 
   expect(calls.filter((call) => call.method === "fillPoints")).toHaveLength(1);
 });
 
+test("a body polygon is drawn at the enemy's hit area, below or above its position", () => {
+  const config = encounterConfigOf("celestial");
+  const gunner = config.archetypes["celestial-gunner"];
+  const topOf = (bodyOffsetYTiles?: number) => {
+    const state = createSimulation({ ...config, archetypes: { ...config.archetypes, [gunner.id]: { ...gunner, bodyOffsetYTiles } } }, 1);
+    state.enemies = [{ ...state.enemies[0], archetypeId: gunner.id, positionTiles: { x: 1, y: 2 } }];
+    const { scene, calls } = recordingScene();
+    new ArenaRenderer(scene as never, () => state).drawWorld(1);
+    return Math.min(...calls.find((call) => call.method === "fillPoints")!.points!.map((point) => point.y));
+  };
+  expect(topOf(-1.5)).toBeCloseTo(topOf() - 1.5 * pixelsPerTile, 6);
+});
+
 test("an octagon arena still draws the honeycomb", () => {
   const calls = groundCalls("killer-bee-queen");
   expect(calls.some((call) => call.method === "fillPoints")).toBe(true);

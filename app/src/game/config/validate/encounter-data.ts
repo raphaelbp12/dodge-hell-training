@@ -5,7 +5,7 @@ import { validatePermanentConditions } from "./projectile";
 import type { SurviveZone } from "../encounter/types";
 import {
   finiteNumber,
-  clockMultiplier,
+  zoneMultiplier,
   nonnegativeNumber,
   optionalField,
   positiveNumber,
@@ -198,19 +198,34 @@ function onlyTrue(value: unknown, path: string): true {
   return true;
 }
 
+function validateOuter(value: unknown, path: string, innerRadius: number, innerMultiplier: number): NonNullable<SurviveZone["outer"]> {
+  const outer = record(value, path);
+  const radiusTiles = positiveNumber(outer.radiusTiles, `${path}.radiusTiles`);
+  if (radiusTiles <= innerRadius) reject(`${path}.radiusTiles`, "must exceed the zone's radiusTiles");
+  const multiplier = zoneMultiplier(outer.clockMultiplier, `${path}.clockMultiplier`);
+  if (multiplier >= innerMultiplier) reject(`${path}.clockMultiplier`, "must be below the zone's clockMultiplier");
+  return Object.freeze({ radiusTiles, clockMultiplier: multiplier });
+}
+
 function validateSurviveZone(value: unknown, path: string): SurviveZone {
   const zone = record(value, path);
   const chargeSeconds = positiveNumber(zone.chargeSeconds, `${path}.chargeSeconds`);
   const maxChargeSeconds = positiveNumber(zone.maxChargeSeconds, `${path}.maxChargeSeconds`);
   if (maxChargeSeconds < chargeSeconds)
     reject(`${path}.maxChargeSeconds`, "must be at least chargeSeconds");
+  const radiusTiles = positiveNumber(zone.radiusTiles, `${path}.radiusTiles`);
+  const multiplier = zoneMultiplier(zone.clockMultiplier, `${path}.clockMultiplier`);
+  if (zone.sickBlocksHealing !== undefined && zone.healHpPerSecond === undefined)
+    reject(`${path}.sickBlocksHealing`, "needs healHpPerSecond");
   return Object.freeze({
     archetype: text(zone.archetype, `${path}.archetype`),
-    radiusTiles: positiveNumber(zone.radiusTiles, `${path}.radiusTiles`),
+    radiusTiles,
     chargeSeconds,
     maxChargeSeconds,
-    clockMultiplier: clockMultiplier(zone.clockMultiplier, `${path}.clockMultiplier`),
+    clockMultiplier: multiplier,
+    ...optionalField(zone, "outer", path, (outer, outerPath) => validateOuter(outer, outerPath, radiusTiles, multiplier)),
     ...optionalField(zone, "healHpPerSecond", path, positiveNumber),
+    ...optionalField(zone, "sickBlocksHealing", path, onlyTrue),
     ...optionalField(zone, "curesBleeding", path, onlyTrue),
   });
 }

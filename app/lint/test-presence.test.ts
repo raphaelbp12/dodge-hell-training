@@ -12,7 +12,7 @@ import { describe, expect, test } from "vitest";
  */
 
 const TEST_SUFFIXES = [".test.ts", ".test.tsx", ".property.test.ts"] as const;
-const NOT_A_MODULE = /\.(?:test|property\.test|soak\.test|bench)\.tsx?$|\.d\.ts$/;
+const NOT_A_MODULE = /\.(?:test|property\.test|soak\.test|bench)\.tsx?$|\.d\.ts$|-test-support\.tsx?$/;
 
 function modulesUnder(directory: string, appRoot: string): string[] {
   return readdirSync(directory).flatMap((name) => {
@@ -71,6 +71,7 @@ describe("the presence check", () => {
     "src/a/types.d.ts": "",
     "src/a/__fixtures__/data.ts": "",
     "src/a/helper.bench.ts": "",
+    "src/a/kaguya-b-test-support.ts": "",
   });
 
   test("a module with a test, a property test or a listed reason passes", () => {
@@ -97,9 +98,15 @@ describe("the presence check", () => {
     expect(presenceProblems(root, { "src/a/listed.ts": " " })).toContain("src/a/listed.ts has an empty allowlist reason");
   });
 
+  test("a helper named *-test-support.ts is exempt and an ordinary module is not", () => {
+    const problems = presenceProblems(root, {});
+    expect(problems.join("\n")).not.toContain("kaguya-b-test-support.ts");
+    expect(problems).toContain("src/a/bare.ts has no sibling test and no allowlist entry");
+  });
+
   test("declaration files, fixtures, and test, property and bench files are not modules", () => {
     const problems = presenceProblems(root, {}).join("\n");
-    for (const ignored of ["types.d.ts", "__fixtures__", "helper.bench.ts", "tested.test.ts", "prop.property.test.ts"])
+    for (const ignored of ["types.d.ts", "__fixtures__", "helper.bench.ts", "kaguya-b-test-support.ts", "tested.test.ts", "prop.property.test.ts"])
       expect(problems).not.toContain(ignored);
   });
 });

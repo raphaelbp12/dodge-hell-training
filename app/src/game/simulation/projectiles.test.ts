@@ -13,7 +13,8 @@ import {
   type CurvedProjectileMotion,
   type ShardCollisionContext,
 } from "./projectiles";
-import { ENCOUNTER_CONFIG, type BulletSpec } from "../config/encounter";
+import { ENCOUNTER_CONFIG, type BulletSpec, type EncounterConfig } from "../config/encounter";
+import type { Vector2 } from "../models";
 
 const stepSeconds = 1 / 60;
 
@@ -386,4 +387,176 @@ test("a step shard's lifetime covers its range, whether that ends before or afte
   const motion = { kind: "step", stepAfterSeconds: 2, speedAfterTilesPerSecond: 3 } as const;
   expect(stepLifetimeSeconds({ ...motion, rangeTiles: 3 }, 2)).toBeCloseTo(1.5, 9);
   expect(stepLifetimeSeconds({ ...motion, rangeTiles: 10 }, 2)).toBeCloseTo(4, 9);
+});
+
+const FAR_VERTICES = [{ x: 9, y: 9 }, { x: 10, y: 9 }, { x: 10, y: 10 }];
+const POINT_SHOT: BulletSpec = {
+  type: "bullet",
+  id: "test-point",
+  damageHp: 1,
+  speedTilesPerSecond: 120,
+  armorPiercing: false,
+  conditions: [],
+  verticesTiles: FAR_VERTICES,
+  collisionPartsTiles: [FAR_VERTICES],
+  appearance: null,
+  expiration: "lifetime-only",
+  hitPolicy: "once-per-shard",
+  motion: { kind: "linear", rangeTiles: 1000 },
+  hitSquareHalfTiles: 0.5,
+};
+const ORIGIN: Vector2 = { x: 0, y: 0 };
+const at = (x: number, y: number): Vector2 => ({ x, y });
+
+function pointContext(shot: BulletSpec, playerScale = 1): ShardCollisionContext {
+  const config: EncounterConfig = {
+    ...ENCOUNTER_CONFIG,
+    player: {
+      ...ENCOUNTER_CONFIG.player,
+      verticesTiles: ENCOUNTER_CONFIG.player.verticesTiles.map(({ x, y }) => ({ x: x * playerScale, y: y * playerScale })),
+    },
+    projectiles: { ...ENCOUNTER_CONFIG.projectiles, [shot.id]: shot },
+  };
+  return { config, collisionBoundingRadiusTiles: 2 };
+}
+
+/** Whether a shot moving `from` to `to` hits a player moving from the origin to `playerTo` in one step. */
+function pointHits(
+  from: Vector2,
+  to: Vector2 = from,
+  { heading = 0, playerTo = ORIGIN, shot = POINT_SHOT, playerScale = 1 }: { heading?: number; playerTo?: Vector2; shot?: BulletSpec; playerScale?: number } = {},
+): boolean {
+  return shardOverlapsPlayer(pointContext(shot, playerScale), from, to, ORIGIN, playerTo, createShard(shot, 1, from, heading));
+}
+
+test.each([0, 0.4, Math.PI / 4, 2.5])("a point shot hits within its square on each axis, the edge excluded, at heading %f and for any player outline", (heading) => {
+  for (const playerScale of [1, 2]) {
+    const hit = (x: number, y: number) => pointHits(at(x, y), at(x, y), { heading, playerScale });
+    for (const [x, y] of [[0.499, 0], [-0.499, 0], [0, 0.499], [0, -0.499], [0.49, 0.49], [-0.49, 0.49]])
+      expect(hit(x, y)).toBe(true);
+    for (const [x, y] of [[0.5, 0], [-0.5, 0], [0, 0.5], [0.5, 0.5], [0.501, 0], [-0.501, 0], [0, 0.501], [0, -0.501], [0.51, 0.49], [0.49, 0.51]])
+      expect(hit(x, y)).toBe(false);
+  }
+});
+
+test("a point shot that only touches the edge or a corner misses; one that goes inside hits, also from the edge in the next step", () => {
+  expect(pointHits(at(0.5, 0))).toBe(false); // standing on the edge
+  expect(pointHits(at(0.5, -3), at(0.5, 3))).toBe(false); // along the edge
+  expect(pointHits(at(0.5, 0), at(0.5, 0.2))).toBe(false);
+  expect(pointHits(at(-1, 0), at(0.5, 0))).toBe(true); // ends on the edge it went through the inside to reach
+  expect(pointHits(at(-1, 0.5), at(0.5, 0.5))).toBe(false); // along the top edge
+  expect(pointHits(at(1, 1), at(0.5, 0.5))).toBe(false); // ends on a corner
+  expect(pointHits(at(0.5, 0.5), at(-1, -1))).toBe(true); // leaves a corner inwards
+  expect(pointHits(at(1, 0), at(0.5, 0))).toBe(false); // ends on the edge from outside
+  expect(pointHits(at(0.5, 0), at(0, 0))).toBe(true); // next step goes inwards
+  expect(pointHits(at(1, 0), at(0, 1))).toBe(false); // the diagonal meets only the corner
+  expect(pointHits(at(1, 0), at(0, 0.9))).toBe(true);
+  const circle: BulletSpec = { ...POINT_SHOT, hitSquareHalfTiles: undefined, hitCircleRadiusTiles: 0.8 };
+  expect(pointHits(at(0.8, 0), at(0.8, 0), { shot: circle })).toBe(false);
+  expect(pointHits(at(0.8, -3), at(0.8, 3), { shot: circle })).toBe(false); // grazes the circle
+  expect(pointHits(at(0.8, 0), at(0, 0), { shot: circle })).toBe(true);
+});
+
+test("a point shot is swept over the step, with the player moving too", () => {
+  expect(pointHits(at(-3, 0), at(3, 0))).toBe(true);
+  expect(pointHits(at(-3, 0.501), at(3, 0.501))).toBe(false);
+  expect(pointHits(at(0, -0.9), at(0.9, 0))).toBe(true);
+  expect(pointHits(at(0, -1.1), at(1.1, 0))).toBe(false);
+  // The player walks from 0 to 1 while the shot goes from 0.6 to 1.6: it is never within half a tile.
+  expect(pointHits(at(0.6, 0), at(1.6, 0), { playerTo: at(1, 0) })).toBe(false);
+  expect(pointHits(at(1.4, 0), at(1.4, 0), { playerTo: at(1, 0) })).toBe(true);
+});
+
+test("a fast point shot crossing two tiles in one step still hits", () => {
+  const crossing = (y: number) =>
+    advanceShard(pointContext(POINT_SHOT), createShard(POINT_SHOT, 1, at(-1, y), 0), stepSeconds, ORIGIN, ORIGIN).hitPlayer;
+  expect(crossing(0)).toBe(true);
+  expect(crossing(0.499)).toBe(true);
+  expect(crossing(0.501)).toBe(false);
+});
+
+test.each<[string, number, BulletSpec["motion"]]>([
+  ["linear", 6, { kind: "linear", rangeTiles: 9 }],
+  ["boomerang", 6, { kind: "boomerang", reversalAgeSeconds: 0.5, lifetimeSeconds: 1 }],
+  ["turning", 6, { kind: "turning", rangeTiles: 9, turnRateDegreesPerSecond: 70 }],
+  ["wavy", 6, { kind: "wavy", rangeTiles: 9, amplitudeTiles: 0.8, frequencyHz: 1 }],
+  ["accelerating", 6, { kind: "accelerating", rangeTiles: 9, delaySeconds: 0, accelerationTilesPerSecondSquared: 2, finalSpeedTilesPerSecond: 0.5 }],
+  ["step", 6, { kind: "step", rangeTiles: 9, stepAfterSeconds: 0.2, speedAfterTilesPerSecond: 2 }],
+  ["path", 4, { kind: "path", legs: [{ seconds: 1, turnRateDegreesPerSecond: 30, endSpeedTilesPerSecond: 3 }] }],
+])("a %s point shot hits a player held 0.49 tiles from it and misses one held 0.51", (_kind, speedTilesPerSecond, motion) => {
+  const shot: BulletSpec = { ...POINT_SHOT, speedTilesPerSecond, motion };
+  const context = pointContext(shot);
+  for (const [distance, hits] of [[0.49, true], [0.51, false]] as const) {
+    const probe = createShard(shot, 1, ORIGIN, 0.3);
+    for (let i = 0; i < 20; i++) advanceShard(context, probe, stepSeconds, at(50, 50), at(50, 50));
+    const start = { ...probe.positionTiles };
+    const next = structuredClone(probe);
+    advanceShard(context, next, stepSeconds, at(50, 50), at(50, 50));
+    const end = next.positionTiles;
+    // The player keeps the same offset from the shot through the step.
+    expect(advanceShard(context, probe, stepSeconds, at(start.x, start.y + distance), at(end.x, end.y + distance)).hitPlayer).toBe(hits);
+  }
+});
+
+test("a point shot with a circle hits within its radius in a straight line", () => {
+  const shot: BulletSpec = { ...POINT_SHOT, hitSquareHalfTiles: undefined, hitCircleRadiusTiles: 0.8 };
+  const hit = (from: Vector2, to = from) => pointHits(from, to, { shot, heading: 0.7 });
+  expect(hit(at(0.799, 0))).toBe(true);
+  expect(hit(at(0, -0.799))).toBe(true);
+  expect(hit(at(0.565, 0.565))).toBe(true);
+  expect(hit(at(0.801, 0))).toBe(false);
+  expect(hit(at(0.567, 0.567))).toBe(false);
+  expect(hit(at(-3, 0.799), at(3, 0.799))).toBe(true);
+  expect(hit(at(-3, 0.801), at(3, 0.801))).toBe(false);
+  expect(hit(ORIGIN)).toBe(true);
+});
+
+test("a staged shard hits through the point rule of its next stage only", () => {
+  const next: BulletSpec = { ...POINT_SHOT, id: "test-point-next", speedTilesPerSecond: 0.6, motion: { kind: "linear", rangeTiles: 0.01 } };
+  const marker: BulletSpec = {
+    ...POINT_SHOT,
+    id: "test-point-marker",
+    speedTilesPerSecond: 0,
+    hitSquareHalfTiles: undefined,
+    motion: { kind: "staged", firstStageSeconds: 0.5, nextProjectileId: next.id },
+  };
+  const base = pointContext(marker);
+  const context = { ...base, config: { ...base.config, projectiles: { ...base.config.projectiles, [next.id]: next } } };
+  for (const [x, hitSteps] of [[0.48, [31]], [0.52, []]] as const) {
+    const shard = createShard(marker, 1, at(x, 0), 0);
+    const steps: number[] = [];
+    for (let step = 1; step <= 60; step++) {
+      const result = advanceShard(context, shard, stepSeconds, ORIGIN, ORIGIN);
+      if (result.hitPlayer) steps.push(step);
+      if (!result.alive) break;
+    }
+    expect(steps).toEqual(hitSteps);
+  }
+});
+
+test("a staged shard whose body truly overlaps the player does not hit during its first stage", () => {
+  const square = [at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)];
+  const next: BulletSpec = { ...POINT_SHOT, id: "test-body-next", speedTilesPerSecond: 0.6, motion: { kind: "linear", rangeTiles: 0.01 } };
+  const marker: BulletSpec = {
+    ...POINT_SHOT,
+    id: "test-body-marker",
+    speedTilesPerSecond: 0,
+    hitSquareHalfTiles: undefined,
+    verticesTiles: square,
+    collisionPartsTiles: [square],
+    motion: { kind: "staged", firstStageSeconds: 0.5, nextProjectileId: next.id },
+  };
+  const base = pointContext(marker);
+  const context = { ...base, config: { ...base.config, projectiles: { ...base.config.projectiles, [next.id]: next } } };
+  const shard = createShard(marker, 1, ORIGIN, 0);
+  expect(shardOverlapsPlayer(context, ORIGIN, ORIGIN, ORIGIN, ORIGIN, shard)).toBe(false);
+  expect(advanceShard(context, shard, stepSeconds, ORIGIN, ORIGIN).hitPlayer).toBe(false);
+});
+
+test("a circle point shot on a slanted path hits when its closest point, neither end, is just inside the radius", () => {
+  // The path (-2, 0) to (0, 2) passes the origin at sqrt 2 = 1.4142, midway along it; both ends are 2 tiles away.
+  const circle = (radius: number): BulletSpec => ({ ...POINT_SHOT, hitSquareHalfTiles: undefined, hitCircleRadiusTiles: radius });
+  expect(pointHits(at(-2, 0), at(0, 2), { shot: circle(1.43) })).toBe(true);
+  expect(pointHits(at(-2, 0), at(0, 2), { shot: circle(1.41) })).toBe(false);
+  expect(pointHits(at(0, 2), at(-2, 0), { shot: circle(1.43) })).toBe(true);
 });

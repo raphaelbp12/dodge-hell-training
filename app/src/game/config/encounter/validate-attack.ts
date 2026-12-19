@@ -14,7 +14,8 @@ import { assertNonnegative } from "../stats";
 import { firstArmCollisionDegrees, sectorWidthDegrees, totalCoverageDegrees } from "../sectors";
 import { projectileOf } from "./lookup";
 import { shortestCooldownSeconds, shotsPerVolley } from "./bounds";
-import { pathLegsProblem } from "../validate/projectile";
+import { MAXIMUM_POINT_HIT_TILES, POINT_HIT_FIELDS, pathLegsProblem } from "../validate/projectile";
+import { playerGateProblem } from "../validate/attack";
 import { transformBodyVertices, validateConvexParts } from "../../simulation/geometry";
 
 export function assertPositive(value: number, name: string): void {
@@ -54,6 +55,15 @@ function validateProjectileSpec(projectile: ProjectileSpec, stepSeconds: number)
 function validateBulletMotion(projectile: BulletSpec, stepSeconds: number): void {
   const { motion } = projectile;
   assertNonnegative(projectile.speedTilesPerSecond, "shardSpeedTilesPerSecond");
+  for (const field of POINT_HIT_FIELDS) {
+    const tiles = projectile[field];
+    if (tiles === undefined) continue;
+    assertPositive(tiles, field);
+    if (tiles > MAXIMUM_POINT_HIT_TILES) throw new RangeError(`${field} must be at most ${MAXIMUM_POINT_HIT_TILES}`);
+    if (motion.kind === "staged") throw new RangeError(`A staged shard must not set ${field}`);
+  }
+  if (projectile.hitSquareHalfTiles !== undefined && projectile.hitCircleRadiusTiles !== undefined)
+    throw new RangeError("A shard must not set both hitSquareHalfTiles and hitCircleRadiusTiles");
   if (motion.kind === "staged") {
     assertPositive(motion.firstStageSeconds, "firstStageSeconds");
     return;
@@ -237,11 +247,23 @@ export function validateAttackSpec(
     throw new RangeError("An attack must have exactly one of marks and cadence");
   }
   validatePatternShape(pattern);
+  if (attack.playerWithinDegrees !== undefined) {
+    assertPositive(attack.playerWithinDegrees, "playerWithinDegrees");
+    const problem =
+      playerGateProblem(attack) ??
+      (shotsPerVolley(pattern) === 1 ? undefined : "needs a pattern of one shot: author one attack for each shooter");
+    if (problem) throw new RangeError(`playerWithinDegrees ${problem}`);
+  }
   if (attack.volleyOrigins !== undefined) {
-    const { positionsTiles, jitterTiles, jitterSteps, selection, companion, randomSets } =
+    const { positionsTiles, jitterTiles, jitterSteps, selection, companion, randomSets, drawGroup } =
       attack.volleyOrigins;
     if (positionsTiles.length === 0)
       throw new RangeError("volleyOrigins must list at least one position");
+    const { neverRepeats } = attack.volleyOrigins;
+    if (neverRepeats !== undefined && neverRepeats !== true)
+      throw new RangeError("volleyOrigins neverRepeats must be true when present");
+    if (neverRepeats === true && drawGroup === undefined)
+      throw new RangeError("volleyOrigins neverRepeats needs a drawGroup");
     for (const point of positionsTiles) validatePoint(point);
     assertNonnegative(jitterTiles, "jitterTiles");
     assertPositiveSafeInteger(jitterSteps, "jitterSteps");
@@ -283,7 +305,7 @@ export function validateAttackSpec(
         throw new RangeError("volleyOrigins randomSets must not be empty");
       for (const { weight, indices } of randomSets) {
         assertPositive(weight, "volleyOrigins randomSets weight");
-        if (indices.length === 0 || indices.some((index) => positionsTiles[index] === undefined))
+        if ((indices.length === 0 && drawGroup === undefined) || indices.some((index) => positionsTiles[index] === undefined))
           throw new RangeError("volleyOrigins randomSets indices must index positionsTiles");
       }
     }

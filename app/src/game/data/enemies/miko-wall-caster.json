@@ -1,0 +1,497 @@
+{
+  "comment": "Dancer Miko's Floral Burst, the wall's caster (sheet section 6): as the fan's caster, with its own random angle. A wall is a petal from the centre and six pairs of petals beside each of its four arms.",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 0.1,
+    "heightTiles": 0.1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "despawnAfterSeconds": 1.8,
+  "phases": [
+    {
+      "id": "walk",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "move-to-point",
+        "target": "arena-center",
+        "speedTilesPerSecond": 0.1
+      },
+      "progression": null,
+      "attacks": [
+        {
+          "id": "warning",
+          "projectile": "miko-warning",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.016667
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "wall-7",
+          "projectile": "miko-wall-7",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 0
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "wall-6-left",
+          "projectile": "miko-wall-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0.22,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 90,
+            "shotHeadingOffsetDegrees": -90
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "wall-6-right",
+          "projectile": "miko-wall-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0.22,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": -90,
+            "shotHeadingOffsetDegrees": 90
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "wall-5-left",
+          "projectile": "miko-wall-5",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0.36,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 90,
+            "shotHeadingOffsetDegrees": -90
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "wall-5-right",
+          "projectile": "miko-wall-5",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0.36,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": -90,
+            "shotHeadingOffsetDegrees": 90
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "wall-4-left",
+          "projectile": "miko-wall-4",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0.58,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 90,
+            "shotHeadingOffsetDegrees": -90
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "wall-4-right",
+          "projectile": "miko-wall-4",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0.58,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": -90,
+            "shotHeadingOffsetDegrees": 90
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "wall-3-left",
+          "projectile": "miko-wall-3",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0.81,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 90,
+            "shotHeadingOffsetDegrees": -90
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "wall-3-right",
+          "projectile": "miko-wall-3",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0.81,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": -90,
+            "shotHeadingOffsetDegrees": 90
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "wall-2-left",
+          "projectile": "miko-wall-2",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 1.03,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 90,
+            "shotHeadingOffsetDegrees": -90
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "wall-2-right",
+          "projectile": "miko-wall-2",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 1.03,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": -90,
+            "shotHeadingOffsetDegrees": 90
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "wall-1-left",
+          "projectile": "miko-wall-1",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 1.17,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": 90,
+            "shotHeadingOffsetDegrees": -90
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        },
+        {
+          "id": "wall-1-right",
+          "projectile": "miko-wall-1",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 1.17,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "aim": "front",
+            "offsetDegrees": -90,
+            "shotHeadingOffsetDegrees": 90
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 6.4
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          }
+        }
+      ]
+    }
+  ]
+}

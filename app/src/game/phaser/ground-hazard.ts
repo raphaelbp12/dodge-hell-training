@@ -1,7 +1,8 @@
 import type Phaser from "phaser";
 import { archetypeOf } from "../config/encounter";
 import type { EnemyState, Vector2 } from "../models";
-import { currentPhaseOf } from "../simulation/phases";
+import { bodyCenterOf } from "../simulation/enemies";
+import { currentPhaseOf, isResting } from "../simulation/phases";
 import type { SimulationState } from "../simulation/simulation";
 import { pixelsPerTile, presentation } from "./presentation";
 
@@ -32,11 +33,12 @@ export function drawGroundHazard(
     : 0;
   const { lineWidthCssPixels, warningAlpha, strikeAlpha, fadingAlpha } = presentation.groundHazard;
   const color = presentation.telegraphColors[phase.telegraphColor];
-  const x = enemy.positionTiles.x * pixelsPerTile;
-  const y = enemy.positionTiles.y * pixelsPerTile;
+  const center = bodyCenterOf(config, enemy);
+  const x = center.x * pixelsPerTile;
+  const y = center.y * pixelsPerTile;
   const radius = equalAreaRadiusTiles(archetype.verticesTiles) * pixelsPerTile;
   const damages = ({ contactDamageHp = archetype.contactDamageHp }: typeof phase) => contactDamageHp > 0;
-  const striking = damages(phase);
+  const striking = damages(phase) && !isResting(enemy);
   const warning = !striking && archetype.phases.slice(enemy.phaseIndex).some(damages);
   if (striking) graphics.fillStyle(color, strikeAlpha).fillCircle(x, y, radius);
   if (warning) graphics.fillStyle(color, warningAlpha).fillCircle(x, y, radius * (1 - progress));

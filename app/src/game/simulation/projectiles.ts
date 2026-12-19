@@ -6,6 +6,7 @@ import {
 import { bulletOf, projectileOf } from "../config/encounter/lookup";
 import { type BulletSpec, type EncounterConfig } from "../config/encounter/types";
 import type { ShardState, Vector2 } from "../models";
+import { clampUnit } from "../math";
 import { pathLifetimeSeconds, pathPoseAtAge } from "./path-motion";
 
 /** The two fields shard motion and collision need from SimulationState. */
@@ -236,15 +237,6 @@ export function curvedShardOrientationAtAge(
   );
 }
 
-/** Body angle of a spinning `linear` shard at age `t`, whatever its heading; undefined for every other shard. */
-export function spinOrientationAtAge(
-  motion: BulletSpec["motion"],
-  ageSeconds: number,
-): number | undefined {
-  if (motion.kind !== "linear" || motion.spinDegreesPerSecond === undefined) return undefined;
-  return ((motion.spinDegreesPerSecond * Math.PI) / 180) * ageSeconds;
-}
-
 function isCurvedMotion(
   motion: BulletSpec["motion"],
 ): motion is Extract<BulletSpec["motion"], { kind: "turning" | "wavy" }> {
@@ -272,7 +264,7 @@ export function createShard(
   return {
     id,
     projectileId: projectile.id,
-    orientationRadians: spinOrientationAtAge(projectile.motion, 0) ?? orientationRadians,
+    orientationRadians,
     positionTiles: { ...positionTiles },
     velocityTilesPerSecond,
     ageSeconds: 0,
@@ -316,6 +308,39 @@ export function restampLiveShards(
   });
 }
 
+/**
+ * Whether the segment passes through the open square |x|, |y| < `half` around the origin. As in the recreation's client
+ * (a miss when |dx| >= half or |dy| >= half), the edge and the corners miss. The client samples once a frame; the sweep
+ * over our fixed step stays.
+ */
+function segmentTouchesSquare(start: Vector2, end: Vector2, half: number): boolean {
+  let entry = -Infinity;
+  let exit = Infinity;
+  for (const axis of ["x", "y"] as const) {
+    const from = start[axis];
+    const travel = end[axis] - from;
+    if (travel === 0) {
+      if (Math.abs(from) >= half) return false;
+      continue;
+    }
+    const a = (-half - from) / travel;
+    const b = (half - from) / travel;
+    entry = Math.max(entry, Math.min(a, b));
+    exit = Math.min(exit, Math.max(a, b));
+  }
+  // The open interval (entry, exit) must meet [0, 1].
+  return entry < exit && exit > 0 && entry < 1;
+}
+
+/** Whether the segment passes through the open disk of `radius` around the origin; its edge misses. */
+function segmentTouchesCircle(start: Vector2, end: Vector2, radius: number): boolean {
+  const x = end.x - start.x;
+  const y = end.y - start.y;
+  const lengthSquared = x * x + y * y;
+  const along = lengthSquared === 0 ? 0 : clampUnit(-(start.x * x + start.y * y) / lengthSquared);
+  return Math.hypot(start.x + along * x, start.y + along * y) < radius;
+}
+
 export function shardOverlapsPlayer(
   context: ShardCollisionContext,
   shardStart: Vector2,
@@ -352,7 +377,14 @@ export function shardOverlapsPlayer(
     return false;
   const projectile = projectileOf(context.config, shard.projectileId);
   // A staged shard's first stage is harmless; it only starts colliding after transforming.
-  if (projectile.type === "bullet" && projectile.motion.kind === "staged") return false;
+  if (projectile.type === "bullet") {
+    if (projectile.motion.kind === "staged") return false;
+    // The shot is a point, as in the source: its body, its heading and the player's outline play no part.
+    if (projectile.hitSquareHalfTiles !== undefined)
+      return segmentTouchesSquare(relativeStart, relativeEnd, projectile.hitSquareHalfTiles);
+    if (projectile.hitCircleRadiusTiles !== undefined)
+      return segmentTouchesCircle(relativeStart, relativeEnd, projectile.hitCircleRadiusTiles);
+  }
   return sweptConvexPartsOverlap(
     transformBodyParts(
       projectile.collisionPartsTiles,
@@ -438,8 +470,6 @@ function moveShard(
       x: shard.positionTiles.x + shard.velocityTilesPerSecond.x * elapsedSeconds,
       y: shard.positionTiles.y + shard.velocityTilesPerSecond.y * elapsedSeconds,
     };
-    const spin = spinOrientationAtAge(projectile.motion, shard.ageSeconds + elapsedSeconds);
-    if (spin !== undefined) shard.orientationRadians = spin;
   }
   return (
     !shard.hasHitPlayer &&

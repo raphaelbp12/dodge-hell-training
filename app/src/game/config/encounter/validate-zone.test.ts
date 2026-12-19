@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { SWARM_CONFIG } from "../../../test/swarm-config";
 import { encounterConfigOf } from "./authored";
 import type { EncounterConfig, EnemyArchetype, PhaseSpawnSpec, PhaseSpec, SubPhaseSpec } from "./types";
 import { validateEncounterConfig } from "./validate";
@@ -98,4 +99,24 @@ test("a spawn naming an unknown archetype does not crash the walk", () => {
 
 test("an unreachable zone archetype is rejected", () => {
   expect(zoneError(plain)).toMatch(ZONE_ERROR);
+});
+
+test("a hand-built outer ring with no positive radius is rejected as such, not as too narrow", () => {
+  const zone = { archetype: SWARM_CONFIG.primaryArchetypeId, radiusTiles: 2, chargeSeconds: 1, maxChargeSeconds: 2, clockMultiplier: 1.5 };
+  const check = (radiusTiles: number) =>
+    validateEncounterConfig({ ...SWARM_CONFIG, surviveSeconds: 60, surviveZone: { ...zone, outer: { radiusTiles, clockMultiplier: 1.25 } } });
+  expect(() => check(0)).toThrow("surviveZone.outer.radiusTiles must be positive");
+  expect(() => check(Number.NaN)).toThrow("surviveZone.outer.radiusTiles");
+});
+
+test("a hand-built outer ring is wider than the zone, above 1 and below the zone's multiplier (gap E17)", () => {
+  const zone = { archetype: SWARM_CONFIG.primaryArchetypeId, radiusTiles: 2, chargeSeconds: 1, maxChargeSeconds: 2, clockMultiplier: 1.5 };
+  const check = (outer: { radiusTiles: number; clockMultiplier: number }) =>
+    validateEncounterConfig({ ...SWARM_CONFIG, surviveSeconds: 60, surviveZone: { ...zone, outer } });
+  expect(() => check({ radiusTiles: 3, clockMultiplier: 1.25 })).not.toThrow();
+  expect(() => check({ radiusTiles: 0, clockMultiplier: 1.25 })).toThrow("surviveZone.outer.radiusTiles");
+  expect(() => check({ radiusTiles: 2, clockMultiplier: 1.25 })).toThrow("must exceed the zone's radiusTiles");
+  expect(() => check({ radiusTiles: 3, clockMultiplier: 1 })).toThrow("outer.clockMultiplier must be above 1");
+  expect(() => check({ radiusTiles: 3, clockMultiplier: Number.NaN })).toThrow("outer.clockMultiplier must be above 1");
+  expect(() => check({ radiusTiles: 3, clockMultiplier: 1.5 })).toThrow("must be below the zone's clockMultiplier");
 });

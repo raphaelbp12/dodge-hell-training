@@ -30,7 +30,7 @@ const polar = (radius: number, degrees: number): Vector2 => ({
 });
 
 function fight(input: (state: State) => SimulationInput, start?: Vector2): Run {
-  const state = createSimulation(CONFIG, SEED);
+  const state = createSimulation(CONFIG, SEED, { drill: { phaseIndices: [0], loop: false } });
   if (start) state.player.positionTiles = { ...start };
   const run: Run = { shots: [], lantern: [], tracks: new Map(), conditions: true, end: "", seconds: 0 };
   const seen = new Set<number>();
@@ -91,7 +91,7 @@ function expectBearings(volley: Shot[], expected: number[], slack: number): void
 
 test("Dancer Miko stands still at the centre with one lantern, and the player starts 4 tiles south, Sick and in Drought", { timeout: SLOW }, () => {
   const state = createSimulation(CONFIG, SEED);
-  expect(CONFIG.rulesVersion).toBe("dancer-miko-paladin-v1");
+  expect(CONFIG.rulesVersion).toBe("dancer-miko-paladin-v2");
   expect(state.player.positionTiles).toEqual({ x: 0, y: 4 });
   for (let step = 0; step < 120; step++) advanceSimulation(state, STEP, idle);
   expect(state.enemies.map((enemy) => enemy.archetypeId)).toEqual(["miko-dancer", "miko-lantern"]);
@@ -99,7 +99,7 @@ test("Dancer Miko stands still at the centre with one lantern, and the player st
   expect(idleRun().conditions).toBe(true);
 });
 
-test("the fight clears after 60 s alone, and in about half of that beside the lantern", { timeout: SLOW }, () => {
+test("the fight clears after 60 s alone, and in 36 s beside the lantern (the source's 5/3 times as fast within 1.75 tiles)", { timeout: SLOW }, () => {
   expect(idleRun().end).toBe("cleared");
   expect(idleRun().seconds).toBeCloseTo(60, 1);
   const near = fight((state) => {
@@ -108,12 +108,28 @@ test("the fight clears after 60 s alone, and in about half of that beside the la
     return Math.hypot(move.x, move.y) > 0.5 ? { ...idle, moveVector: move } : idle;
   });
   expect(near.end).toBe("cleared");
-  expect(near.seconds).toBeGreaterThan(30);
-  expect(near.seconds).toBeLessThan(33);
+  // 60 s / (5/3) = 36 s; walking up to the lantern from 4 tiles away adds the rest.
+  expect(near.seconds).toBeGreaterThanOrEqual(36);
+  expect(near.seconds).toBeLessThan(37);
 });
 
-test("the lantern is on the source's circle from 1.6 s on", { timeout: SLOW }, () => {
-  const onRing = idleRun().lantern.filter((row) => row.time > 1.7);
+test("the lantern chases the source's circling point at 3 tiles/s and is on its circle from 1.95 s on", { timeout: SLOW }, () => {
+  const rows = idleRun().lantern;
+  // The source's chase: a walker from the centre that steps toward the point on the circle at -37 + 20.1 t degrees.
+  let walker = { x: 0, y: 0 };
+  const chase = new Map<number, Vector2>();
+  for (let tick = 1; tick <= 240; tick++) {
+    const target = polar(4.8, -37 + 20.1 * tick * STEP);
+    const step = Math.min(3 * STEP, distance(walker, target));
+    const heading = Math.atan2(target.y - walker.y, target.x - walker.x);
+    walker = { x: walker.x + step * Math.cos(heading), y: walker.y + step * Math.sin(heading) };
+    chase.set(tick, walker);
+  }
+  for (const row of rows.filter((entry) => entry.time > 0.2 && entry.time < 3.9)) {
+    const tick = Math.round(row.time / STEP);
+    expect(distance(row.position, chase.get(tick)!)).toBeLessThan(0.15);
+  }
+  const onRing = rows.filter((row) => row.time > 2);
   expect(onRing.length).toBeGreaterThan(3000);
   for (const row of onRing) expect(distance(row.position, polar(4.8, -37 + 20.1 * row.time))).toBeLessThan(0.1);
 });
@@ -195,8 +211,9 @@ test("eight emitters outside the walls seal the corners with fans of three leave
       middles.add(Math.round(turns[1] * 100));
     }
     expect(own.length / 3).toBeGreaterThanOrEqual(Math.floor((60 - 2 * STEP - from) / every));
-    // The bearing swings: every one of the five steps is drawn in a minute.
-    expect(middles.size).toBe(5);
+    // The bearing swings by any multiple of 2.5 degrees within 17.5: nearly all 15 steps are drawn in a minute.
+    expect(middles.size).toBeGreaterThanOrEqual(13);
+    for (const middle of middles) expect(Math.abs(middle % 250)).toBe(0);
   }
   expect(counted).toBe(leaves.length);
 });

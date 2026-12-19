@@ -63,7 +63,7 @@ test("only Orrery, Kitsune Umi, Switchyard and Dancer Miko ship zones, and they 
   });
   expect(ENCOUNTER_CONFIGS["kitsune-umi"].surviveZone).toEqual({
     archetype: "umi-lantern",
-    radiusTiles: 3,
+    radiusTiles: 2.4,
     chargeSeconds: 3,
     maxChargeSeconds: 4.5,
     clockMultiplier: 2,
@@ -80,9 +80,12 @@ test("only Orrery, Kitsune Umi, Switchyard and Dancer Miko ship zones, and they 
   expect(ENCOUNTER_CONFIGS["dancer-miko"].surviveZone).toEqual({
     archetype: "miko-lantern",
     radiusTiles: 1.75,
-    chargeSeconds: 1,
-    maxChargeSeconds: 1.5,
-    clockMultiplier: 2,
+    chargeSeconds: 0.016666666666666666,
+    maxChargeSeconds: 0.016666666666666666,
+    clockMultiplier: 1.6666666666666667,
+    outer: { radiusTiles: 3.5, clockMultiplier: 1.1111111111111112 },
+    healHpPerSecond: 20,
+    sickBlocksHealing: true,
     curesBleeding: true,
   });
 });
@@ -90,7 +93,7 @@ test("only Orrery, Kitsune Umi, Switchyard and Dancer Miko ship zones, and they 
 test("only Orrery, Kitsune Umi, Leucoryx, Switchyard and Dancer Miko carry their own normal-fight survive goals", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
     expect(config.surviveSeconds, id).toBe(
-      id === "orrery" ? 210 : id === "kitsune-umi" || id === "switchyard" ? 240 : id === "leucoryx" || id === "dancer-miko" ? 60 : undefined,
+      id === "orrery" ? 210 : id === "kitsune-umi" ? 288 : id === "switchyard" ? 240 : id === "leucoryx" ? 60 : id === "dancer-miko" ? 425.6 : undefined, // Miko: the sum of her eight phases
     );
 });
 
@@ -223,12 +226,16 @@ test("an authored zone is read onto the entry", () => {
   expect(validateEncounterData(dataWithZone(goodZone)).encounters.loom.surviveZone).toEqual(goodZone);
 });
 
+test("an authored outer ring is read onto the zone with both its fields", () => {
+  const outer = { radiusTiles: 3.5, clockMultiplier: 1.5 };
+  expect(validateEncounterData(dataWithZone({ ...goodZone, outer })).encounters.loom.surviveZone).toEqual({ ...goodZone, outer });
+});
+
 test.each([
   ["radiusTiles", { radiusTiles: 0 }],
   ["chargeSeconds", { chargeSeconds: 0 }],
   ["maxChargeSeconds", { maxChargeSeconds: 1 }],
   ["clockMultiplier", { clockMultiplier: 1 }],
-  ["clockMultiplier", { clockMultiplier: 2.5 }],
 ])("an authored zone with a bad %s is rejected", (field, patch) => {
   expect(() => validateEncounterData(dataWithZone({ ...goodZone, ...patch }))).toThrow(field);
 });
@@ -253,16 +260,16 @@ test("isSurviveZoneLit is true from the threshold step on", () => {
 
 // Plan V61 DC-V61-7, DC-V61-8: a strike multiplier and the zone's never multiply; the larger applies.
 test("surviveClockStepTicks returns the larger of the strike multiplier and a lit zone's, and 1 without a goal", () => {
-  expect(surviveClockStepTicks(NO_ZONE, 0, 1)).toBe(1);
-  expect(surviveClockStepTicks(NO_ZONE, 0, 3)).toBe(3);
-  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS - 1, 1)).toBe(1);
-  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS - 1, 3)).toBe(3);
-  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS, 1)).toBe(2);
-  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS, 3)).toBe(3);
-  expect(surviveClockStepTicks({ ...WITH_ZONE, surviveZone: { ...ZONE, clockMultiplier: 4 } }, LIT_STEPS, 3)).toBe(4);
+  expect(surviveClockStepTicks(NO_ZONE, 0, 1, false)).toBe(1);
+  expect(surviveClockStepTicks(NO_ZONE, 0, 3, false)).toBe(3);
+  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS - 1, 1, false)).toBe(1);
+  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS - 1, 3, false)).toBe(3);
+  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS, 1, false)).toBe(2);
+  expect(surviveClockStepTicks(WITH_ZONE, LIT_STEPS, 3, false)).toBe(3);
+  expect(surviveClockStepTicks({ ...WITH_ZONE, surviveZone: { ...ZONE, clockMultiplier: 4 } }, LIT_STEPS, 3, false)).toBe(4);
   const training: EncounterConfig = { ...BASE, surviveZone: ZONE };
-  expect(surviveClockStepTicks(training, LIT_STEPS, 3)).toBe(1);
-  expect(surviveClockStepTicks(BASE, 0, 3)).toBe(1);
+  expect(surviveClockStepTicks(training, LIT_STEPS, 3, false)).toBe(1);
+  expect(surviveClockStepTicks(BASE, 0, 3, false)).toBe(1);
 });
 
 // Plan V61 DC-V61-9, DC-V61-10: a lit zone heals and cures, with or without a survive goal.
@@ -315,6 +322,18 @@ test("the zone heals a Sick player by exactly the authored amount, and natural h
   const steps = LIT_STEPS + SECOND_STEPS - 1;
   expect(healthAfter(WITH_ZONE, () => INSIDE, steps, sick)).toBe(START_HP);
   expect(healthAfter(HEALING, () => INSIDE, steps, sick)).toBeCloseTo(START_HP + HEAL_PER_SECOND, 6);
+});
+
+test("sickBlocksHealing stops the zone's healing while Sick, not otherwise, and does not stop curing Bleeding", () => {
+  const blocking = zoneWith({ healHpPerSecond: HEAL_PER_SECOND, sickBlocksHealing: true });
+  const sick = (state: State) => applyConditions(state.player, [{ key: "sick", seconds: 100 }]);
+  const steps = LIT_STEPS + SECOND_STEPS - 1;
+  expect(healthAfter(blocking, () => INSIDE, steps, sick)).toBe(START_HP);
+  expect(healthAfter(blocking, () => INSIDE, steps) - healthAfter(WITH_ZONE, () => INSIDE, steps)).toBeCloseTo(HEAL_PER_SECOND, 6);
+  const state = run(zoneWith({ healHpPerSecond: HEAL_PER_SECOND, sickBlocksHealing: true, curesBleeding: true }), () => INSIDE, LIT_STEPS);
+  applyConditions(state.player, [{ key: "bleeding", seconds: 3, tickDamageHp: 10 }]);
+  stepAt(state, INSIDE);
+  expect(state.player.conditionSeconds.bleeding).toBe(0);
 });
 
 test("the zone heals without a survive goal", () => {
@@ -415,6 +434,8 @@ test.each([
   ["healHpPerSecond", { healHpPerSecond: 0 }],
   ["healHpPerSecond", { healHpPerSecond: -5 }],
   ["curesBleeding", { curesBleeding: false }],
+  ["sickBlocksHealing", { healHpPerSecond: 20, sickBlocksHealing: false }],
+  ["sickBlocksHealing", { sickBlocksHealing: true }],
 ])("an authored zone with a bad %s is rejected", (field, patch) => {
   expect(() => validateEncounterData(dataWithZone({ ...goodZone, ...patch }))).toThrow(field);
 });
@@ -429,10 +450,90 @@ test.each([
   ["healHpPerSecond", { healHpPerSecond: 0 }],
   ["healHpPerSecond", { healHpPerSecond: -5 }],
   ["curesBleeding", { curesBleeding: false }],
+  ["sickBlocksHealing", { healHpPerSecond: 20, sickBlocksHealing: false }],
+  ["sickBlocksHealing", { sickBlocksHealing: true }],
 ])("a hand-built zone with a bad %s is rejected", (field, patch) => {
   expect(() => validateEncounterConfig(defaultZoneWith(patch))).toThrow(field);
 });
 
+test("a zone that blocks healing while Sick is read and passes", () => {
+  const patch = { healHpPerSecond: 20, sickBlocksHealing: true };
+  expect(validateEncounterData(dataWithZone({ ...goodZone, ...patch })).encounters.loom.surviveZone).toEqual({ ...goodZone, ...patch });
+  expect(() => validateEncounterConfig(defaultZoneWith(patch))).not.toThrow();
+});
+
 test("a hand-built zone with valid healing and cure passes", () => {
   expect(() => validateEncounterConfig(defaultZoneWith({ healHpPerSecond: 30, curesBleeding: true }))).not.toThrow();
+});
+
+// Gap E17: the lantern's clock, fractions and an outer ring.
+const LANTERN_INNER = 5 / 3;
+const LANTERN_OUTER = 10 / 9;
+const lantern = (seconds: number): EncounterConfig => ({
+  ...BASE,
+  surviveSeconds: seconds,
+  surviveZone: { ...ZONE, radiusTiles: 1.75, chargeSeconds: STEP, maxChargeSeconds: STEP, clockMultiplier: LANTERN_INNER, outer: { radiusTiles: 3.5, clockMultiplier: LANTERN_OUTER }, healHpPerSecond: 24, curesBleeding: true },
+});
+
+function stepsToClear(config: EncounterConfig, dx: number): number {
+  const state = startGodMode(config, SEED);
+  let steps = 0;
+  while (state.phase === "playing" && steps < 10_000) {
+    stepAt(state, dx);
+    steps++;
+  }
+  return steps;
+}
+
+test("60 s at 5/3 ends after exactly 36.0 s, and 54.0 s at 10/9 after exactly 48.6 s", () => {
+  expect(stepsToClear(lantern(60), 1)).toBe(2160);
+  expect(stepsToClear(lantern(54), 3)).toBe(Math.round(48.6 / STEP));
+  expect(stepsToClear(lantern(60), OUTSIDE)).toBe(3600);
+});
+
+test("the outer ring runs the clock without charging, and heals and cures Bleeding there", () => {
+  const state = startGodMode(lantern(60), SEED);
+  state.player.healthHp = START_HP;
+  applyConditions(state.player, [BLEED]);
+  stepAt(state, 3);
+  expect(state.surviveZoneChargeSteps).toBe(0);
+  expect(state.surviveZoneInOuter).toBe(true);
+  expect(state.surviveClockTicks).toBeCloseTo(LANTERN_OUTER, 12);
+  expect(state.player.bleeding).toBeNull();
+  expect(state.player.healthHp).toBeGreaterThan(START_HP - 1);
+  stepAt(state, OUTSIDE);
+  expect(state.surviveZoneInOuter).toBe(false);
+});
+
+test("without an outer ring nothing works outside the lit zone", () => {
+  const plain = { ...lantern(60), surviveZone: { ...lantern(60).surviveZone!, outer: undefined } };
+  const state = startGodMode(plain, SEED);
+  stepAt(state, 3);
+  expect(state.surviveClockTicks).toBe(1);
+  expect(state.surviveZoneInOuter).toBe(false);
+});
+
+test("zone multipliers accept fractions and an outer ring is checked against the zone", () => {
+  const zone = { ...goodZone, clockMultiplier: 1.5 };
+  expect(() => validateEncounterData(dataWithZone(zone))).not.toThrow();
+  expect(() => validateEncounterData(dataWithZone({ ...zone, clockMultiplier: 1 }))).toThrow("must be above 1");
+  const outer = { radiusTiles: zone.radiusTiles + 1, clockMultiplier: 1.2 };
+  expect(() => validateEncounterData(dataWithZone({ ...zone, outer }))).not.toThrow();
+  expect(() => validateEncounterData(dataWithZone({ ...zone, outer: { ...outer, radiusTiles: zone.radiusTiles } }))).toThrow("must exceed");
+  expect(() => validateEncounterData(dataWithZone({ ...zone, outer: { ...outer, clockMultiplier: 1.5 } }))).toThrow("must be below");
+});
+
+test("outside both rings the clock runs at 1 and the outer flag is false, also right after leaving the outer ring", () => {
+  const fresh = startGodMode(lantern(60), SEED);
+  stepAt(fresh, OUTSIDE);
+  expect([fresh.surviveClockTicks, fresh.surviveZoneInOuter, fresh.surviveZoneChargeSteps]).toEqual([1, false, 0]);
+  const left = startGodMode(lantern(60), SEED);
+  stepAt(left, 3);
+  const inOuter = left.surviveClockTicks;
+  stepAt(left, OUTSIDE);
+  expect(left.surviveClockTicks - inOuter).toBe(1);
+  expect(left.surviveZoneInOuter).toBe(false);
+  // The zone's own ring is not the outer one: inside it the lit multiplier applies and the outer flag is set too.
+  stepAt(left, 1);
+  expect(left.surviveZoneInOuter).toBe(true);
 });

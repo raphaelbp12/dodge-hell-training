@@ -248,3 +248,28 @@ test("validateArchetypes still rejects a duplicated threshold with no exitAfterS
     ]),
   ).toThrow(RangeError);
 });
+
+const GROUPED_ATTACK = (id: string) => ({
+  ...VALID_ATTACK,
+  id,
+  cadence: undefined,
+  marks: { bursts: [[0]], periodSeconds: 2.4 },
+  volleyOrigins: { positionsTiles: [{ x: 1, y: 2 }], jitterTiles: 0, jitterSteps: 1, randomSets: [{ weight: 1, indices: [0] }], drawGroup: "corner" },
+});
+const SUB_PHASE = { id: "sub", durationSeconds: 1, telegraphSeconds: 0, invulnerableOnEnterSeconds: 0, attacks: [] };
+const withPhase = (phase: object) =>
+  validateArchetypes({ archetypes: { boss: { ...VALID_ARCHETYPE_SANS_HEALTH, phases: [{ ...VALID_PHASE, ...phase }] } } }, CATALOG_IDS, 8);
+
+test("validateArchetypes checks the draw groups of a phase and of each sub-phase", () => {
+  const pair = [GROUPED_ATTACK("a"), GROUPED_ATTACK("b")];
+  const path = "enemies.archetypes.boss.phases[0]";
+  expect(withPhase({ attacks: pair }).boss.phases[0].attacks).toHaveLength(2);
+  expect(() => withPhase({ subPhases: [SUB_PHASE, { ...SUB_PHASE, attacks: pair }] })).not.toThrow();
+  expect(() => withPhase({ attacks: [VALID_ATTACK, pair[0]] })).toThrow(`${path}.attacks[1].volleyOrigins.drawGroup "corner" is used by one attack only`);
+  expect(() => withPhase({ subPhases: [SUB_PHASE, { ...SUB_PHASE, attacks: [pair[0]] }] })).toThrow(
+    `${path}.subPhases[1].attacks[0].volleyOrigins.drawGroup "corner" is used by one attack only`,
+  );
+  expect(() => withPhase({ attacks: pair, subPhases: [{ ...SUB_PHASE, attacks: [GROUPED_ATTACK("c"), GROUPED_ATTACK("d")] }] })).toThrow(
+    `${path}.subPhases[0].attacks[0].volleyOrigins.drawGroup "corner" is already used by the phase's own attacks`,
+  );
+});

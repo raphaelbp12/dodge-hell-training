@@ -1,5 +1,6 @@
 import { archetypeOf } from "../config/encounter/lookup";
 import type { Arena, EnemyState, Vector2 } from "../models";
+import { bodyCenterOf } from "../simulation/enemies";
 import { constrainBodyToArena } from "../simulation/geometry";
 import type { SimulationState } from "../simulation/simulation";
 import { honeyAt } from "../simulation/terrain";
@@ -59,7 +60,8 @@ export function targetOf(state: SimulationState): EnemyState | null {
   for (const enemy of state.enemies) {
     if (enemy.healthHp === null || enemy.healthHp === 0) continue;
     if (state.elapsedSeconds < enemy.invulnerableUntilSeconds) continue;
-    const distance = Math.hypot(enemy.positionTiles.x - x, enemy.positionTiles.y - y);
+    const body = bodyCenterOf(state.config, enemy);
+    const distance = Math.hypot(body.x - x, body.y - y);
     if (distance < bestDistance) {
       best = enemy;
       bestDistance = distance;
@@ -106,12 +108,14 @@ export function fitsArena(state: SimulationState, point: Vector2): boolean {
 export function fieldStrategy(options: FieldOptions = DEFAULT_FIELD_OPTIONS): Strategy {
   return (state) => {
     const defeat = isDefeatRun(state);
-    const target = defeat ? targetOf(state) : null;
+    const targetEnemy = defeat ? targetOf(state) : null;
+    const target = targetEnemy && bodyCenterOf(state.config, targetEnemy);
+    const bodies = state.enemies.map((enemy) => bodyCenterOf(state.config, enemy));
     const reach = state.config.player.weapon.lengthTiles * options.reachFraction;
     const cost = (point: Vector2): number => {
       let total = 0;
-      for (const enemy of state.enemies) {
-        const distance = Math.hypot(enemy.positionTiles.x - point.x, enemy.positionTiles.y - point.y);
+      for (const body of bodies) {
+        const distance = Math.hypot(body.x - point.x, body.y - point.y);
         const closeness = Math.max(0, 1 - distance / options.safeDistanceTiles);
         total += options.enemyWeight * closeness * closeness;
       }
@@ -131,7 +135,7 @@ export function fieldStrategy(options: FieldOptions = DEFAULT_FIELD_OPTIONS): St
           options.targetWeight *
           Math.max(
             0,
-            Math.hypot(target.positionTiles.x - point.x, target.positionTiles.y - point.y) - reach,
+            Math.hypot(target.x - point.x, target.y - point.y) - reach,
           );
       return total;
     };

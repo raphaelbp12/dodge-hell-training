@@ -352,6 +352,141 @@
       "widthPixels": 8,
       "heightPixels": 8,
       "rows": ["...AAB..", "..A.BCB.", "C....BCB", "A....BCB", "AB..BCBA", "AABCCBBA", ".AABBBA.", "..AAAA.."]
+    },
+    "miko-petal-small": {
+      "widthPixels": 7,
+      "heightPixels": 7,
+      "rows": ["....AA.", "...AABA", "...AABA", "..AAABA", ".AAABA.", ".ACAAA.", "CCAAA.."]
+    },
+    "miko-petal-scythe": {
+      "widthPixels": 7,
+      "heightPixels": 8,
+      "rows": ["..ABBA.", ".ABBBBA", "AABBBAA", "AAA...A", "AA.....", "AA.....", ".CA....", "..CCC.."]
+    },
+    "miko-flower-star": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": [".AAA....", "..BAA..A", "...BA.CA", ".AADECAA", "AACEEAA.", "AC.AB...", "A..AAB..", "....AAA."]
+    },
+    "miko-flower-star-variant": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": ["..AA....", ".AABBBA.", ".BCBBCAA", ".BBDEBBA", "ABBEEBB.", "AACBBCB.", ".ABBBAA.", "....AA.."]
+    },
+    "miko-petal-bolt": {
+      "widthPixels": 6,
+      "heightPixels": 6,
+      "rows": ["...ABB", ".AABCB", "ABBCBB", "BBCBB.", "..BBB.", "..BB.."]
+    },
+    "miko-petal-spike": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": ["......AA", "....AAAA", "..BAAAA.", ".CBABAA.", "CBBCAA..", "CBCBBB..", "CCBBC...", "CCCC...."]
+    },
+    "miko-autumn-leaves": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": [".....AAA", "..B.AAAA", ".BBAABAB", ".BAABAB.", ".BABAA..", "..CAABB.", ".C.BBB..", "C......."]
+    },
+    "mv-warning": {
+      "widthPixels": 14,
+      "heightPixels": 14,
+      "rows": ["......AA......", "......AA......", ".....AAAA.....", ".....AAAA.....", "....AA..AA....", "....AA..AA....", "...AAA..AAA...", "...AAA..AAA...", "..AAAA..AAAA..", "..AAAAAAAAAA..", ".AAAAAAAAAAAA.", ".AAAAA..AAAAA.", "AAAAAA..AAAAAA", "AAAAAAAAAAAAAA"]
+    },
+    "kaguya-white-sonic-boom": {
+      "widthPixels": 11,
+      "heightPixels": 11,
+      "rows": ["..AAAA.....", ".BBBAAAA...", ".BC..BAAA..", ".CC...BAAA.", "..CC...BAA.", ".AAA....BAA", "B.BAA....AA", "C..BAAC..BA", "CC..BACCCBA", ".CC..A.CBB.", "..CCB......"]
+    },
+    "kaguya-static-ball": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": ["..AABB..", ".ACC..A.", "B..CA.DA", "B.BDCDDA", "ADDCDB.B", "AD.AC..B", ".A..CCA.", "..BBAA.."]
+    },
+    "kaguya-lightning-spike": {
+      "widthPixels": 7,
+      "heightPixels": 7,
+      "rows": [".....AB", "...ACBA", ".ADCBC.", "AACECA.", "..ECD..", "...AA..", "...A..."]
+    },
+    "kaguya-gold-sonic-boom": {
+      "widthPixels": 11,
+      "heightPixels": 11,
+      "rows": ["..AAAA.....", ".BBBAAAA...", ".BC..BAAA..", ".CC...BAAA.", "..CC...BAA.", ".AAA....BAA", "B.BAA....AA", "C..BAAC..BA", "CC..BACCCBA", ".CC..A.CBB.", "..CCB......"]
+    },
+    "kaguya-electric-spike": {
+      "widthPixels": 6,
+      "heightPixels": 6,
+      "rows": ["..AABB", ".ACCBB", "C.CBCA", "..CCCA", ".D..A.", "D..C.."]
+    },
+    "kaguya-long-lightning": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": [".......A", "....BBB.", "....B...", "....C...", "...C....", "...B....", ".BBB....", "A......."]
+    },
+    "kaguya-warning-variant": {
+      "widthPixels": 16,
+      "heightPixels": 12,
+      "rows": ["..........A.....", "..........AA....", "AAAAAAAAAAAAA...", "AAAAAAAAAAAAAA..", "AAAAAAAAAAAAAAA.", "AAA..AA......AAA", "AAA..AA......AAA", "AAAAAAAAAAAAAAA.", "AAAAAAAAAAAAAA..", "AAAAAAAAAAAAA...", "..........AA....", "..........A....."]
+    },
+    "kaguya-short-lightning": {
+      "widthPixels": 6,
+      "heightPixels": 6,
+      "rows": [".....A", "..ABA.", ".ABB..", "..BBA.", ".ABA..", "A....."]
+    },
+    "kaguya-small-static-ball": {
+      "widthPixels": 6,
+      "heightPixels": 6,
+      "rows": ["..AA..", ".AABA.", "CCBBBA", "CCCBAA", ".CCCA.", "..CC.."]
+    },
+    "genji-water-bolt": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": ["....ABB.", "...BCCCB", "...CCCCB", "..ACCCCA", "..BCCCB.", ".ABBA...", ".BA.....", "A......."]
+    },
+    "genji-wave": {
+      "widthPixels": 13,
+      "heightPixels": 13,
+      "rows": ["AABBBCC......", "..DAEFFFF....", ".....AEECC...", "...DBFFEECC..", "......ECFECF.", ".....AEECEEF.", ".....AAEEFEFC", ".....AAA.FAFC", ".........B.EB", ".........D.AB", "...........DB", "............A", "............A"]
+    },
+    "genji-water-twirl": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": ["..ABCCB.", ".BBCCCCB", "ABCCCCCC", "BBCCBCCB", "BBCACCB.", "ABBA....", ".BCBAA..", "..AAA..."]
+    },
+    "genji-water-spinner": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": ["......A.", "ABBA.AB.", ".ABCABB.", "..ACCCA.", ".ACCCA..", ".BBACBA.", ".BA.ABBA", ".A......"]
+    },
+    "genji-bubble": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": ["..ABBC..", ".ABBABC.", "ABBBBABC", "BCBBBBBC", "CDCBBBCB", "CDDCCCCA", ".CDDDDA.", "..CBAA.."]
+    },
+    "genji-bolt-variant": {
+      "widthPixels": 16,
+      "heightPixels": 8,
+      "rows": [".........AABCD..", ".....ACC..AABCC.", ".AC...ABC..ACCD.", "ABBB..BDD..BBDDD", "ABBB..BDD..BBDDD", ".AC...ABC..ACCD.", ".....ACC..AABCC.", ".........AABCD.."]
+    },
+    "genji-rain-drop": {
+      "widthPixels": 7,
+      "heightPixels": 7,
+      "rows": ["A......", ".......", "..AA...", "..ABCA.", "...BBDA", "...ADDA", "....AA."]
+    },
+    "genji-water-scythe": {
+      "widthPixels": 7,
+      "heightPixels": 8,
+      "rows": ["..ABBA.", ".CBBBBC", "CABBBBA", "AAA..CA", "AA.....", "CA.....", ".CC....", "..CCC.."]
+    },
+    "genji-small-water-bolt": {
+      "widthPixels": 6,
+      "heightPixels": 6,
+      "rows": ["...AA.", "..BCCA", "..ACCA", ".BAAB.", ".AB...", "B....."]
+    },
+    "genji-ice-shard": {
+      "widthPixels": 8,
+      "heightPixels": 8,
+      "rows": [".......A", ".....AA.", "...ABBC.", ".AABBC..", "AAAACC..", "AAACC...", "CACCC...", "CCCC...."]
     }
   },
   "appearances": {
@@ -660,87 +795,89 @@
     },
     "umi-foxfire": {
       "template": "umi-foxfire",
-      "pixelsPerTile": 8,
+      "pixelsPerTile": 10,
       "rotationOffsetDegrees": 45,
       "palette": { "A": "#F7FF71", "B": "#FF0000", "C": "#FF7426", "D": "#FFBC38", "E": "#FFFFFF" },
       "source": "RealmEye Kitsune Umi page, MV Flame Spear, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly"
     },
     "umi-cage": {
       "template": "umi-cage",
-      "pixelsPerTile": 8,
+      "pixelsPerTile": 8.3333,
       "rotationOffsetDegrees": 45,
       "palette": { "A": "#F7FF71", "B": "#FF7426", "C": "#FFBC38" },
       "source": "RealmEye Kitsune Umi page, MV Flame Wave, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly"
     },
     "umi-marker": {
       "template": "umi-marker",
-      "pixelsPerTile": 8,
+      "pixelsPerTile": 10,
       "rotatesWithHeading": false,
       "palette": { "A": "#BB1F34", "B": "#C35125", "C": "#CC9610" },
       "source": "RealmEye Kitsune Umi page, MV Spirit Projectile, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours at 0.8 brightness because the marker is harmless; silhouette from Umi Simulator sprite shot5"
     },
     "umi-mine": {
       "template": "umi-mine",
-      "pixelsPerTile": 11.428571428571429,
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 11.7647,
       "palette": { "A": "#FF0000", "B": "#FF7426", "C": "#FFBC38", "D": "#FFFF5E", "E": "#FFFFFF" },
       "source": "RealmEye Kitsune Umi page, MV Flame Vortex, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly"
     },
     "umi-fourway": {
       "template": "umi-fourway",
-      "pixelsPerTile": 8,
+      "pixelsPerTile": 9.0909,
       "rotationOffsetDegrees": 45,
       "palette": { "A": "#FF0000", "B": "#FF7426", "C": "#FFBC38", "D": "#FFFF5E", "E": "#FFFFFF" },
       "source": "RealmEye Kitsune Umi page, MV Flame Bolt, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly"
     },
     "umi-curse": {
       "template": "umi-curse",
-      "pixelsPerTile": 11.428571428571429,
+      "pixelsPerTile": 11.7647,
       "rotationOffsetDegrees": 45,
-      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
+      "tintCycle": { "secondsPerColor": 0.2, "colors": ["#FF7837", "#FFB923", "#FFE018", "#B5E446", "#6EE663", "#63CFDC", "#5EC3FF", "#B6BFE8", "#ECBDC5", "#FF916B"] },
       "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
       "source": "RealmEye Kitsune Umi page, MV Firework Trail, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; its three shades in grey so that tintCycle colours them; silhouette from Umi Simulator sprite shot8"
     },
     "umi-wall": {
       "template": "umi-wall",
-      "pixelsPerTile": 8,
-      "rotationOffsetDegrees": 45,
+      "spinDegreesPerSecond": 239,
+      "pixelsPerTile": 10,
       "palette": { "A": "#FF7426", "B": "#FFBC38", "C": "#FFFF5E", "D": "#FFFFFF", "E": "#FF0000" },
       "source": "RealmEye Kitsune Umi page, MV Flame Twirl, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly, after undoing the page's 45 degree turn"
     },
     "umi-rain": {
       "template": "umi-rain",
-      "pixelsPerTile": 8,
+      "pixelsPerTile": 9.0909,
       "rotationOffsetDegrees": -90,
-      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
+      "tintCycle": { "secondsPerColor": 0.2, "colors": ["#FF7837", "#FFB923", "#FFE018", "#B5E446", "#6EE663", "#63CFDC", "#5EC3FF", "#B6BFE8", "#ECBDC5", "#FF916B"] },
       "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
-      "source": "RealmEye Kitsune Umi page, MV Spirit Projectile, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; pixel grid copied exactly; its three shades in grey so that tintCycle colours them, as the page calls these rainbow shots"
+      "source": "RealmEye Kitsune Umi page, MV Spirit Projectile, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; pixel grid copied exactly; its three shades in grey so that tintCycle colours them, as the page calls these rainbow shots; the ten colours are the middle shades of the object's own ten frames (cells 366 to 375 of the 8x8 extract sheet) x 255/214, 0.2 s each"
     },
     "umi-rain-small": {
       "template": "umi-rain",
-      "pixelsPerTile": 11.428571428571429,
+      "pixelsPerTile": 10.5263,
       "rotationOffsetDegrees": -90,
-      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
+      "tintCycle": { "secondsPerColor": 0.2, "colors": ["#FF7837", "#FFB923", "#FFE018", "#B5E446", "#6EE663", "#63CFDC", "#5EC3FF", "#B6BFE8", "#ECBDC5", "#FF916B"] },
       "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
-      "source": "umi-rain at the Umi Simulator's image scale 0.7"
+      "source": "umi-rain at Size 95"
     },
     "umi-cage-small": {
       "template": "umi-cage",
-      "pixelsPerTile": 10,
+      "pixelsPerTile": 12.5,
       "rotationOffsetDegrees": 45,
       "palette": { "A": "#F7FF71", "B": "#FF7426", "C": "#FFBC38" },
-      "source": "umi-cage at the Umi Simulator's image scale 0.8"
+      "source": "umi-cage at Size 80"
     },
     "umi-star": {
       "template": "umi-star",
-      "pixelsPerTile": 8.88888888888889,
-      "tintCycle": { "secondsPerColor": 0.5, "colors": ["#E8FF7F", "#FF7F8E", "#D97FFF", "#7FBBFF", "#7FFFAC"] },
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 9.0909,
+      "tintChoices": ["#5EC3FF", "#FFFF87", "#66FF69", "#FF7513"],
       "palette": { "A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF" },
-      "source": "RealmEye Kitsune Umi page, MV Firework Vortex, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; pixel grid copied exactly; its three shades in grey so that tintCycle colours them, as the page calls these colourful stars; at the Umi Simulator's image scale 0.9"
+      "source": "RealmEye Kitsune Umi page, MV Firework Vortex, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; pixel grid copied exactly; its three shades in grey so that tintCycle colours them, as the page calls these colourful stars"
     },
     "umi-scythe": {
       "template": "umi-scythe",
-      "pixelsPerTile": 8,
-      "rotationOffsetDegrees": 45,
+      "spinDegreesPerSecond": 239,
+      "pixelsPerTile": 9.0909,
       "palette": { "A": "#FF0000", "B": "#FF7426", "C": "#FFBC38", "D": "#FFFF5E", "E": "#FFFFFF" },
       "source": "RealmEye Kitsune Umi page, MV Flame Scythe, https://www.realmeye.com/wiki/kitsune-umi, read 2026-12-16; colours and pixel grid copied exactly, after undoing the page's 45 degree turn"
     },
@@ -835,37 +972,643 @@
     },
     "miko-petal": {
       "template": "miko-petal",
-      "pixelsPerTile": 14.85,
+      "pixelsPerTile": 14.29,
       "rotationOffsetDegrees": 45,
       "palette": { "A": "#CE77C1", "B": "#E793BB", "C": "#FFAEB6", "D": "#FFD6D6" },
       "source": "RealmEye Dancer Miko page, MV Large Cherry Petal, https://www.realmeye.com/wiki/dancer-miko, read 2026-12-19; colours and pixel grid copied exactly, after undoing the page's 45 degree turn; size measured against the character in the owner's screenshot (docs/exalted-sanctum/moonlight-village.md)"
     },
     "miko-bolt": {
       "template": "miko-bolt",
-      "pixelsPerTile": 10.57,
+      "pixelsPerTile": 10,
       "rotationOffsetDegrees": 45,
       "palette": { "A": "#CE77C1", "B": "#966BAD", "C": "#63478C", "D": "#A05B53", "E": "#7A444A" },
       "source": "RealmEye Dancer Miko page, MV Flower Bolt, https://www.realmeye.com/wiki/dancer-miko, read 2026-12-19; colours and pixel grid copied exactly, after undoing the page's 45 degree turn; size measured against the character in the owner's screenshot (docs/exalted-sanctum/moonlight-village.md)"
     },
     "miko-bolt-90": {
       "template": "miko-bolt",
-      "pixelsPerTile": 11.75,
+      "pixelsPerTile": 11.11,
       "rotationOffsetDegrees": 45,
       "palette": { "A": "#CE77C1", "B": "#966BAD", "C": "#63478C", "D": "#A05B53", "E": "#7A444A" },
       "source": "miko-bolt at the original's size 90"
     },
     "miko-bolt-80": {
       "template": "miko-bolt",
-      "pixelsPerTile": 13.22,
+      "pixelsPerTile": 12.5,
       "rotationOffsetDegrees": 45,
       "palette": { "A": "#CE77C1", "B": "#966BAD", "C": "#63478C", "D": "#A05B53", "E": "#7A444A" },
       "source": "miko-bolt at the original's size 80"
     },
     "miko-leaf": {
       "template": "miko-leaf",
-      "pixelsPerTile": 11.75,
+      "spinDegreesPerSecond": 239,
+      "pixelsPerTile": 11.11,
       "palette": { "A": "#486A31", "B": "#72A54B", "C": "#487C34" },
       "source": "RealmEye Dancer Miko page, MV Leaf Scythe, https://www.realmeye.com/wiki/dancer-miko, read 2026-12-19; colours and pixel grid copied exactly, after undoing the page's 45 degree turn; size measured against the character in the owner's screenshot (docs/exalted-sanctum/moonlight-village.md)"
-    }
+    },
+    "miko-petal-small-100": {
+      "template": "miko-petal-small",
+      "spinDegreesPerSecond": 80,
+      "pixelsPerTile": 10,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFAEB6", "B": "#FFFFFF", "C": "#CD6093" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xF0 (MV Small Petal), Size 100, pixelsPerTile 1000 / 100; RealmEye dancer-miko page, MV Small Petal (image 5R3dU2d.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-petal-small-90": {
+      "template": "miko-petal-small",
+      "spinDegreesPerSecond": 80,
+      "pixelsPerTile": 11.11,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFAEB6", "B": "#FFFFFF", "C": "#CD6093" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xF0 (MV Small Petal), Size 90, pixelsPerTile 1000 / 90; RealmEye dancer-miko page, MV Small Petal (image 5R3dU2d.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-petal-small-75": {
+      "template": "miko-petal-small",
+      "spinDegreesPerSecond": 80,
+      "pixelsPerTile": 13.33,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFAEB6", "B": "#FFFFFF", "C": "#CD6093" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xF0 (MV Small Petal), Size 75, pixelsPerTile 1000 / 75; RealmEye dancer-miko page, MV Small Petal (image 5R3dU2d.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-petal-scythe-80": {
+      "template": "miko-petal-scythe",
+      "spinDegreesPerSecond": 239,
+      "pixelsPerTile": 12.5,
+      "palette": { "A": "#FFAEB6", "B": "#FFD6D6", "C": "#CD6093" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xEC (MV Petal Scythe), Size 80, pixelsPerTile 1000 / 80; RealmEye dancer-miko page, MV Petal Scythe (image OeZvVws.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-petal-scythe-85": {
+      "template": "miko-petal-scythe",
+      "spinDegreesPerSecond": 239,
+      "pixelsPerTile": 11.76,
+      "palette": { "A": "#FFAEB6", "B": "#FFD6D6", "C": "#CD6093" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xEC (MV Petal Scythe), Size 85, pixelsPerTile 1000 / 85; RealmEye dancer-miko page, MV Petal Scythe (image OeZvVws.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-petal-scythe-90": {
+      "template": "miko-petal-scythe",
+      "spinDegreesPerSecond": 239,
+      "pixelsPerTile": 11.11,
+      "palette": { "A": "#FFAEB6", "B": "#FFD6D6", "C": "#CD6093" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xEC (MV Petal Scythe), Size 90, pixelsPerTile 1000 / 90; RealmEye dancer-miko page, MV Petal Scythe (image OeZvVws.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-petal-scythe-100": {
+      "template": "miko-petal-scythe",
+      "spinDegreesPerSecond": 239,
+      "pixelsPerTile": 10,
+      "palette": { "A": "#FFAEB6", "B": "#FFD6D6", "C": "#CD6093" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xEC (MV Petal Scythe), Size 100, pixelsPerTile 1000 / 100; RealmEye dancer-miko page, MV Petal Scythe (image OeZvVws.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-flower-star-110": {
+      "template": "miko-flower-star",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 9.09,
+      "palette": { "A": "#FFF7FF", "B": "#FFBED5", "C": "#FF9BD5", "D": "#FFEF60", "E": "#FFC338" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xED (MV Flower Star), Size 110, pixelsPerTile 1000 / 110; RealmEye dancer-miko page, MV Flower Star (image Nrt6xB4.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-flower-star-120": {
+      "template": "miko-flower-star",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 8.33,
+      "palette": { "A": "#FFF7FF", "B": "#FFBED5", "C": "#FF9BD5", "D": "#FFEF60", "E": "#FFC338" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xED (MV Flower Star), Size 120, pixelsPerTile 1000 / 120; RealmEye dancer-miko page, MV Flower Star (image Nrt6xB4.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-flower-star-variant-90": {
+      "template": "miko-flower-star-variant",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 11.11,
+      "palette": { "A": "#EFBFC5", "B": "#FFF7FF", "C": "#FF9BA7", "D": "#FFEF60", "E": "#FFC338" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xF9 (MV Flower Star Variant), Size 90, pixelsPerTile 1000 / 90; RealmEye dancer-miko page, MV Flower Star Variant (image 31hbpi1.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-flower-star-variant-100": {
+      "template": "miko-flower-star-variant",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 10,
+      "palette": { "A": "#EFBFC5", "B": "#FFF7FF", "C": "#FF9BA7", "D": "#FFEF60", "E": "#FFC338" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xF9 (MV Flower Star Variant), Size 100, pixelsPerTile 1000 / 100; RealmEye dancer-miko page, MV Flower Star Variant (image 31hbpi1.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-petal-bolt-110": {
+      "template": "miko-petal-bolt",
+      "pixelsPerTile": 9.09,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFD6D6", "B": "#FFAEB6", "C": "#CD6093" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xEE (MV Petal Bolt), Size 110, pixelsPerTile 1000 / 110; RealmEye dancer-miko page, MV Petal Bolt (image t0p2NP5.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-petal-bolt-120": {
+      "template": "miko-petal-bolt",
+      "pixelsPerTile": 8.33,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFD6D6", "B": "#FFAEB6", "C": "#CD6093" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xEE (MV Petal Bolt), Size 120, pixelsPerTile 1000 / 120; RealmEye dancer-miko page, MV Petal Bolt (image t0p2NP5.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-petal-spike-100": {
+      "template": "miko-petal-spike",
+      "pixelsPerTile": 10,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#CE77C1", "B": "#966BAD", "C": "#63478C" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xEF (MV Petal Spike), Size 100, pixelsPerTile 1000 / 100; RealmEye dancer-miko page, MV Petal Spike (image HK82DyW.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-petal-spike-120": {
+      "template": "miko-petal-spike",
+      "pixelsPerTile": 8.33,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#CE77C1", "B": "#966BAD", "C": "#63478C" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xEF (MV Petal Spike), Size 120, pixelsPerTile 1000 / 120; RealmEye dancer-miko page, MV Petal Spike (image HK82DyW.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-cherry-petal-100": {
+      "template": "miko-petal",
+      "pixelsPerTile": 20,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#CE77C1", "B": "#E793BB", "C": "#FFAEB6", "D": "#FFD6D6" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x80 (MV Large Cherry Petal), Size 100, pixelsPerTile 2000 / 100; RealmEye dancer-miko page, MV Large Cherry Petal (image VN35q0D.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-cherry-petal-110": {
+      "template": "miko-petal",
+      "pixelsPerTile": 18.18,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#CE77C1", "B": "#E793BB", "C": "#FFAEB6", "D": "#FFD6D6" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x80 (MV Large Cherry Petal), Size 110, pixelsPerTile 2000 / 110; RealmEye dancer-miko page, MV Large Cherry Petal (image VN35q0D.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-cherry-petal-130": {
+      "template": "miko-petal",
+      "pixelsPerTile": 15.38,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#CE77C1", "B": "#E793BB", "C": "#FFAEB6", "D": "#FFD6D6" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x80 (MV Large Cherry Petal), Size 130, pixelsPerTile 2000 / 130; RealmEye dancer-miko page, MV Large Cherry Petal (image VN35q0D.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-autumn-leaves-100": {
+      "template": "miko-autumn-leaves",
+      "spinDegreesPerSecond": 53,
+      "pixelsPerTile": 10,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#E6652E", "B": "#A93B3B", "C": "#892939" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xF2 (MV Autumn Leaves), Size 100, pixelsPerTile 1000 / 100; RealmEye dancer-miko page, MV Autumn Leaves (image XSpGXkw.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-autumn-leaves-110": {
+      "template": "miko-autumn-leaves",
+      "spinDegreesPerSecond": 53,
+      "pixelsPerTile": 9.09,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#E6652E", "B": "#A93B3B", "C": "#892939" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xF2 (MV Autumn Leaves), Size 110, pixelsPerTile 1000 / 110; RealmEye dancer-miko page, MV Autumn Leaves (image XSpGXkw.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "miko-warning-100": {
+      "template": "mv-warning",
+      "pixelsPerTile": 20,
+      "rotationOffsetDegrees": 270,
+      "palette": { "A": "#FFFFFF" },
+      "tintCycle": { "secondsPerColor": 0.25, "colors": ["#FFAF00", "#FBE256", "#FFECAE"] },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x72 (MV Warning Projectile), Size 100, pixelsPerTile 2000 / 100; wiki image missing: wiki comparison not done"
+    },
+    "miko-warning-150": {
+      "template": "mv-warning",
+      "pixelsPerTile": 13.33,
+      "rotationOffsetDegrees": 90,
+      "palette": { "A": "#FFFFFF" },
+      "tintCycle": { "secondsPerColor": 0.25, "colors": ["#FFAF00", "#FBE256", "#FFECAE"] },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x72 (MV Warning Projectile), Size 150, pixelsPerTile 2000 / 150; wiki image missing: wiki comparison not done"
+    },
+    "miko-warning-180": {
+      "template": "mv-warning",
+      "pixelsPerTile": 11.11,
+      "rotationOffsetDegrees": 90,
+      "palette": { "A": "#FFFFFF" },
+      "tintCycle": { "secondsPerColor": 0.25, "colors": ["#FFAF00", "#FBE256", "#FFECAE"] },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x72 (MV Warning Projectile), Size 180, pixelsPerTile 2000 / 180; wiki image missing: wiki comparison not done"
+    },
+    "kaguya-white-sonic-boom-120": {
+      "template": "kaguya-white-sonic-boom",
+      "pixelsPerTile": 16.67,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFFFFF", "B": "#9E9E9E", "C": "#494949" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x7E (White Sonic Boom), Size 120, pixelsPerTile 2000 / 120; RealmEye drummer-kaguya page, White Sonic Boom (image pb6aMMq.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "kaguya-white-sonic-boom-140": {
+      "template": "kaguya-white-sonic-boom",
+      "pixelsPerTile": 14.29,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFFFFF", "B": "#9E9E9E", "C": "#494949" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x7E (White Sonic Boom), Size 140, pixelsPerTile 2000 / 140; RealmEye drummer-kaguya page, White Sonic Boom (image pb6aMMq.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "kaguya-white-sonic-boom-150": {
+      "template": "kaguya-white-sonic-boom",
+      "pixelsPerTile": 13.33,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFFFFF", "B": "#9E9E9E", "C": "#494949" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x7E (White Sonic Boom), Size 150, pixelsPerTile 2000 / 150; RealmEye drummer-kaguya page, White Sonic Boom (image pb6aMMq.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "kaguya-white-sonic-boom-180": {
+      "template": "kaguya-white-sonic-boom",
+      "pixelsPerTile": 11.11,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFFFFF", "B": "#9E9E9E", "C": "#494949" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x7E (White Sonic Boom), Size 180, pixelsPerTile 2000 / 180; RealmEye drummer-kaguya page, White Sonic Boom (image pb6aMMq.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "kaguya-static-ball-85": {
+      "template": "kaguya-static-ball",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 11.76,
+      "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFD900", "D": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE4 (Static Ball), Size 85, pixelsPerTile 1000 / 85; RealmEye drummer-kaguya page, Static Ball (image lpDU7QZ.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "kaguya-static-ball-90": {
+      "template": "kaguya-static-ball",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 11.11,
+      "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFD900", "D": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE4 (Static Ball), Size 90, pixelsPerTile 1000 / 90; RealmEye drummer-kaguya page, Static Ball (image lpDU7QZ.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "kaguya-static-ball-100": {
+      "template": "kaguya-static-ball",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 10,
+      "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFD900", "D": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE4 (Static Ball), Size 100, pixelsPerTile 1000 / 100; RealmEye drummer-kaguya page, Static Ball (image lpDU7QZ.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "kaguya-static-ball-110": {
+      "template": "kaguya-static-ball",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 9.09,
+      "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFD900", "D": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE4 (Static Ball), Size 110, pixelsPerTile 1000 / 110; RealmEye drummer-kaguya page, Static Ball (image lpDU7QZ.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "kaguya-static-ball-120": {
+      "template": "kaguya-static-ball",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 8.33,
+      "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFD900", "D": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE4 (Static Ball), Size 120, pixelsPerTile 1000 / 120; RealmEye drummer-kaguya page, Static Ball (image lpDU7QZ.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "kaguya-static-ball-140": {
+      "template": "kaguya-static-ball",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 7.14,
+      "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFD900", "D": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE4 (Static Ball), Size 140, pixelsPerTile 1000 / 140; RealmEye drummer-kaguya page, Static Ball (image lpDU7QZ.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "kaguya-lightning-spike-80": {
+      "template": "kaguya-lightning-spike",
+      "pixelsPerTile": 12.5,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFAF00", "B": "#FFFFFF", "C": "#F7FF71", "D": "#FFD900", "E": "#664823" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE6 (Lightning Spike), Size 80, pixelsPerTile 1000 / 80; wiki image missing: wiki comparison not done"
+    },
+    "kaguya-lightning-spike-90": {
+      "template": "kaguya-lightning-spike",
+      "pixelsPerTile": 11.11,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFAF00", "B": "#FFFFFF", "C": "#F7FF71", "D": "#FFD900", "E": "#664823" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE6 (Lightning Spike), Size 90, pixelsPerTile 1000 / 90; wiki image missing: wiki comparison not done"
+    },
+    "kaguya-lightning-spike-100": {
+      "template": "kaguya-lightning-spike",
+      "pixelsPerTile": 10,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFAF00", "B": "#FFFFFF", "C": "#F7FF71", "D": "#FFD900", "E": "#664823" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE6 (Lightning Spike), Size 100, pixelsPerTile 1000 / 100; wiki image missing: wiki comparison not done"
+    },
+    "kaguya-lightning-spike-120": {
+      "template": "kaguya-lightning-spike",
+      "pixelsPerTile": 8.33,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFAF00", "B": "#FFFFFF", "C": "#F7FF71", "D": "#FFD900", "E": "#664823" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE6 (Lightning Spike), Size 120, pixelsPerTile 1000 / 120; wiki image missing: wiki comparison not done"
+    },
+    "kaguya-gold-sonic-boom-110": {
+      "template": "kaguya-gold-sonic-boom",
+      "pixelsPerTile": 18.18,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFFFFF", "B": "#F7FF71", "C": "#FFC700" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x7F (Gold Sonic Boom), Size 110, pixelsPerTile 2000 / 110; RealmEye drummer-kaguya page, Gold Sonic Boom (image 71rK5To.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "kaguya-gold-sonic-boom-115": {
+      "template": "kaguya-gold-sonic-boom",
+      "pixelsPerTile": 17.39,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFFFFF", "B": "#F7FF71", "C": "#FFC700" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x7F (Gold Sonic Boom), Size 115, pixelsPerTile 2000 / 115; RealmEye drummer-kaguya page, Gold Sonic Boom (image 71rK5To.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "kaguya-gold-sonic-boom-120": {
+      "template": "kaguya-gold-sonic-boom",
+      "pixelsPerTile": 16.67,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFFFFF", "B": "#F7FF71", "C": "#FFC700" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x7F (Gold Sonic Boom), Size 120, pixelsPerTile 2000 / 120; RealmEye drummer-kaguya page, Gold Sonic Boom (image 71rK5To.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "kaguya-gold-sonic-boom-140": {
+      "template": "kaguya-gold-sonic-boom",
+      "pixelsPerTile": 14.29,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFFFFF", "B": "#F7FF71", "C": "#FFC700" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x7F (Gold Sonic Boom), Size 140, pixelsPerTile 2000 / 140; RealmEye drummer-kaguya page, Gold Sonic Boom (image 71rK5To.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "kaguya-electric-spike-90": {
+      "template": "kaguya-electric-spike",
+      "pixelsPerTile": 11.11,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#F7FF71", "B": "#FFFFFF", "C": "#FFC700", "D": "#FFAF00" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE7 (Electric Spike), Size 90, pixelsPerTile 1000 / 90; RealmEye drummer-kaguya page, Electric Spike (image tmEauGR.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "kaguya-electric-spike-120": {
+      "template": "kaguya-electric-spike",
+      "pixelsPerTile": 8.33,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#F7FF71", "B": "#FFFFFF", "C": "#FFC700", "D": "#FFAF00" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE7 (Electric Spike), Size 120, pixelsPerTile 1000 / 120; RealmEye drummer-kaguya page, Electric Spike (image tmEauGR.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "kaguya-warning-150": {
+      "template": "mv-warning",
+      "pixelsPerTile": 13.33,
+      "rotationOffsetDegrees": 90,
+      "palette": { "A": "#FFFFFF" },
+      "tintCycle": { "secondsPerColor": 0.25, "colors": ["#FFAF00", "#FBE256", "#FFECAE"] },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x72 (Warning), Size 150, pixelsPerTile 2000 / 150; wiki image missing: wiki comparison not done"
+    },
+    "kaguya-warning-160": {
+      "template": "mv-warning",
+      "pixelsPerTile": 12.5,
+      "rotationOffsetDegrees": 90,
+      "palette": { "A": "#FFFFFF" },
+      "tintCycle": { "secondsPerColor": 0.25, "colors": ["#FFAF00", "#FBE256", "#FFECAE"] },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x72 (Warning), Size 160, pixelsPerTile 2000 / 160; wiki image missing: wiki comparison not done"
+    },
+    "kaguya-warning-180": {
+      "template": "mv-warning",
+      "pixelsPerTile": 11.11,
+      "rotationOffsetDegrees": 90,
+      "palette": { "A": "#FFFFFF" },
+      "tintCycle": { "secondsPerColor": 0.25, "colors": ["#FFAF00", "#FBE256", "#FFECAE"] },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x72 (Warning), Size 180, pixelsPerTile 2000 / 180; wiki image missing: wiki comparison not done"
+    },
+    "kaguya-warning-200": {
+      "template": "mv-warning",
+      "pixelsPerTile": 10,
+      "rotationOffsetDegrees": 90,
+      "palette": { "A": "#FFFFFF" },
+      "tintCycle": { "secondsPerColor": 0.25, "colors": ["#FFAF00", "#FBE256", "#FFECAE"] },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x72 (Warning), Size 200, pixelsPerTile 2000 / 200; wiki image missing: wiki comparison not done"
+    },
+    "kaguya-long-lightning-90": {
+      "template": "kaguya-long-lightning",
+      "pixelsPerTile": 11.11,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE5 (Long Lightning: a RandomTexture of 0xE5 and 0xEB, the first entry is drawn), Size 90, pixelsPerTile 1000 / 90; the RealmEye drummer-kaguya image NvcmIdK.png shows 0xEB, the other entry, and the extract wins; grid and colours equal the sheet cell for cell"
+    },
+    "kaguya-long-lightning-100": {
+      "template": "kaguya-long-lightning",
+      "pixelsPerTile": 10,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE5 (Long Lightning: a RandomTexture of 0xE5 and 0xEB, the first entry is drawn), Size 100, pixelsPerTile 1000 / 100; the RealmEye drummer-kaguya image NvcmIdK.png shows 0xEB, the other entry, and the extract wins; grid and colours equal the sheet cell for cell"
+    },
+    "kaguya-long-lightning-110": {
+      "template": "kaguya-long-lightning",
+      "pixelsPerTile": 9.09,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#FFAF00", "B": "#F7FF71", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE5 (Long Lightning: a RandomTexture of 0xE5 and 0xEB, the first entry is drawn), Size 110, pixelsPerTile 1000 / 110; the RealmEye drummer-kaguya image NvcmIdK.png shows 0xEB, the other entry, and the extract wins; grid and colours equal the sheet cell for cell"
+    },
+    "kaguya-warning-variant-120": {
+      "template": "kaguya-warning-variant",
+      "pixelsPerTile": 16.67,
+      "palette": { "A": "#FFFFFF" },
+      "tintCycle": { "secondsPerColor": 0.25, "colors": ["#FF2C00", "#FF6F00", "#FFB200"] },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x81 (Warning Variant), Size 120, pixelsPerTile 2000 / 120; wiki image missing: wiki comparison not done"
+    },
+    "kaguya-short-lightning-100": {
+      "template": "kaguya-short-lightning",
+      "pixelsPerTile": 10,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#F7FF71", "B": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE8 (Short Lightning), Size 100, pixelsPerTile 1000 / 100; RealmEye drummer-kaguya page, Short Lightning (image FqRp6xn.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "kaguya-small-static-ball-100": {
+      "template": "kaguya-small-static-ball",
+      "spinDegreesPerSecond": 239,
+      "pixelsPerTile": 10,
+      "palette": { "A": "#F7FF71", "B": "#FFFFFF", "C": "#FFC700" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE9 (Small Static Ball), Size 100, pixelsPerTile 1000 / 100; RealmEye drummer-kaguya page, Small Static Ball (image Zjqy259.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-water-bolt-100": {
+      "template": "genji-water-bolt",
+      "pixelsPerTile": 10,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#00B5F3", "B": "#70EBFF", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDC (Water Bolt), Size 100, pixelsPerTile 1000 / 100; RealmEye sage-genji page, Water Bolt (image a0G8epk.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-water-bolt-110": {
+      "template": "genji-water-bolt",
+      "pixelsPerTile": 9.09,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#00B5F3", "B": "#70EBFF", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDC (Water Bolt), Size 110, pixelsPerTile 1000 / 110; RealmEye sage-genji page, Water Bolt (image a0G8epk.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-wave-120": {
+      "template": "genji-wave",
+      "pixelsPerTile": 16.67,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#3590E9", "B": "#50D2F6", "C": "#FFFFFF", "D": "#2450A3", "E": "#3690EA", "F": "#50D3F7" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x75 (Wave), Size 120, pixelsPerTile 2000 / 120; RealmEye sage-genji page, Wave (image t3jM33L.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "genji-water-twirl-80": {
+      "template": "genji-water-twirl",
+      "spinDegreesPerSecond": 382,
+      "pixelsPerTile": 12.5,
+      "palette": { "A": "#00B5F3", "B": "#70EBFF", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDE (Water Twirl), Size 80, pixelsPerTile 1000 / 80; RealmEye sage-genji page, Water Twirl (image z0pxf5C.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-water-twirl-90": {
+      "template": "genji-water-twirl",
+      "spinDegreesPerSecond": 382,
+      "pixelsPerTile": 11.11,
+      "palette": { "A": "#00B5F3", "B": "#70EBFF", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDE (Water Twirl), Size 90, pixelsPerTile 1000 / 90; RealmEye sage-genji page, Water Twirl (image z0pxf5C.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-water-twirl-95": {
+      "template": "genji-water-twirl",
+      "spinDegreesPerSecond": 382,
+      "pixelsPerTile": 10.53,
+      "palette": { "A": "#00B5F3", "B": "#70EBFF", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDE (Water Twirl), Size 95, pixelsPerTile 1000 / 95; RealmEye sage-genji page, Water Twirl (image z0pxf5C.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-water-twirl-100": {
+      "template": "genji-water-twirl",
+      "spinDegreesPerSecond": 382,
+      "pixelsPerTile": 10,
+      "palette": { "A": "#00B5F3", "B": "#70EBFF", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDE (Water Twirl), Size 100, pixelsPerTile 1000 / 100; RealmEye sage-genji page, Water Twirl (image z0pxf5C.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-water-twirl-105": {
+      "template": "genji-water-twirl",
+      "spinDegreesPerSecond": 382,
+      "pixelsPerTile": 9.52,
+      "palette": { "A": "#00B5F3", "B": "#70EBFF", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDE (Water Twirl), Size 105, pixelsPerTile 1000 / 105; RealmEye sage-genji page, Water Twirl (image z0pxf5C.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-water-twirl-110": {
+      "template": "genji-water-twirl",
+      "spinDegreesPerSecond": 382,
+      "pixelsPerTile": 9.09,
+      "palette": { "A": "#00B5F3", "B": "#70EBFF", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDE (Water Twirl), Size 110, pixelsPerTile 1000 / 110; RealmEye sage-genji page, Water Twirl (image z0pxf5C.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-water-spinner-100": {
+      "template": "genji-water-spinner",
+      "spinDegreesPerSecond": 318,
+      "pixelsPerTile": 10,
+      "palette": { "A": "#00B5F3", "B": "#70EBFF", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDB (Water Spinner), Size 100, pixelsPerTile 1000 / 100; RealmEye sage-genji page, Water Spinner (image lBo8zHy.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-water-spinner-110": {
+      "template": "genji-water-spinner",
+      "spinDegreesPerSecond": 318,
+      "pixelsPerTile": 9.09,
+      "palette": { "A": "#00B5F3", "B": "#70EBFF", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDB (Water Spinner), Size 110, pixelsPerTile 1000 / 110; RealmEye sage-genji page, Water Spinner (image lBo8zHy.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-bubble-70": {
+      "template": "genji-bubble",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 14.29,
+      "palette": { "A": "#FFFFFF", "B": "#DCF2F4", "C": "#B7E0E6", "D": "#75B0C5" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDF (Bubble), Size 70, pixelsPerTile 1000 / 70; RealmEye sage-genji page, Bubble (image J45GoKb.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "genji-bubble-80": {
+      "template": "genji-bubble",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 12.5,
+      "palette": { "A": "#FFFFFF", "B": "#DCF2F4", "C": "#B7E0E6", "D": "#75B0C5" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDF (Bubble), Size 80, pixelsPerTile 1000 / 80; RealmEye sage-genji page, Bubble (image J45GoKb.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "genji-bubble-85": {
+      "template": "genji-bubble",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 11.76,
+      "palette": { "A": "#FFFFFF", "B": "#DCF2F4", "C": "#B7E0E6", "D": "#75B0C5" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDF (Bubble), Size 85, pixelsPerTile 1000 / 85; RealmEye sage-genji page, Bubble (image J45GoKb.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "genji-bubble-87": {
+      "template": "genji-bubble",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 11.49,
+      "palette": { "A": "#FFFFFF", "B": "#DCF2F4", "C": "#B7E0E6", "D": "#75B0C5" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDF (Bubble), Size 87, pixelsPerTile 1000 / 87; RealmEye sage-genji page, Bubble (image J45GoKb.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "genji-bubble-94": {
+      "template": "genji-bubble",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 10.64,
+      "palette": { "A": "#FFFFFF", "B": "#DCF2F4", "C": "#B7E0E6", "D": "#75B0C5" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDF (Bubble), Size 94, pixelsPerTile 1000 / 94; RealmEye sage-genji page, Bubble (image J45GoKb.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "genji-bubble-95": {
+      "template": "genji-bubble",
+      "spinDegreesPerSecond": 159,
+      "pixelsPerTile": 10.53,
+      "palette": { "A": "#FFFFFF", "B": "#DCF2F4", "C": "#B7E0E6", "D": "#75B0C5" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDF (Bubble), Size 95, pixelsPerTile 1000 / 95; RealmEye sage-genji page, Bubble (image J45GoKb.png), read 2026-12-19; the wiki image differs from the sheet (drawn blended on grey, or another variant): the sheet's cell and colours are used"
+    },
+    "genji-bolt-variant-140": {
+      "template": "genji-bolt-variant",
+      "pixelsPerTile": 14.29,
+      "palette": { "A": "#3690EA", "B": "#70EBFF", "C": "#C6F0FF", "D": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x76 (Bolt Variant), Size 140, pixelsPerTile 2000 / 140; RealmEye sage-genji page, Bolt Variant (image T6J9Gc5.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-bolt-variant-150": {
+      "template": "genji-bolt-variant",
+      "pixelsPerTile": 13.33,
+      "palette": { "A": "#3690EA", "B": "#70EBFF", "C": "#C6F0FF", "D": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x76 (Bolt Variant), Size 150, pixelsPerTile 2000 / 150; RealmEye sage-genji page, Bolt Variant (image T6J9Gc5.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-bolt-variant-160": {
+      "template": "genji-bolt-variant",
+      "pixelsPerTile": 12.5,
+      "palette": { "A": "#3690EA", "B": "#70EBFF", "C": "#C6F0FF", "D": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x76 (Bolt Variant), Size 160, pixelsPerTile 2000 / 160; RealmEye sage-genji page, Bolt Variant (image T6J9Gc5.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-bolt-variant-180": {
+      "template": "genji-bolt-variant",
+      "pixelsPerTile": 11.11,
+      "palette": { "A": "#3690EA", "B": "#70EBFF", "C": "#C6F0FF", "D": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x76 (Bolt Variant), Size 180, pixelsPerTile 2000 / 180; RealmEye sage-genji page, Bolt Variant (image T6J9Gc5.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-warning-120": {
+      "template": "mv-warning",
+      "pixelsPerTile": 16.67,
+      "rotationOffsetDegrees": 90,
+      "palette": { "A": "#FFFFFF" },
+      "tintCycle": { "secondsPerColor": 0.25, "colors": ["#FFAF00", "#FBE256", "#FFECAE"] },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x72 (Warning), Size 120, pixelsPerTile 2000 / 120; wiki image missing: wiki comparison not done"
+    },
+    "genji-warning-150": {
+      "template": "mv-warning",
+      "pixelsPerTile": 13.33,
+      "rotationOffsetDegrees": 90,
+      "palette": { "A": "#FFFFFF" },
+      "tintCycle": { "secondsPerColor": 0.25, "colors": ["#FFAF00", "#FBE256", "#FFECAE"] },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x72 (Warning), Size 150, pixelsPerTile 2000 / 150; wiki image missing: wiki comparison not done"
+    },
+    "genji-warning-170": {
+      "template": "mv-warning",
+      "pixelsPerTile": 11.76,
+      "rotationOffsetDegrees": 90,
+      "palette": { "A": "#FFFFFF" },
+      "tintCycle": { "secondsPerColor": 0.25, "colors": ["#FFAF00", "#FBE256", "#FFECAE"] },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects16x16Embed_.png cell 0x72 (Warning), Size 170, pixelsPerTile 2000 / 170; wiki image missing: wiki comparison not done"
+    },
+    "genji-rain-drop-75": {
+      "template": "genji-rain-drop",
+      "pixelsPerTile": 13.33,
+      "rotationOffsetDegrees": -45,
+      "palette": { "A": "#00B5F3", "B": "#4BE9F4", "C": "#FFFFFF", "D": "#2450A4" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDA (Rain Drop), Size 75, pixelsPerTile 1000 / 75; RealmEye sage-genji page, Rain Drop (image cZl0QuW.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-rain-drop-90": {
+      "template": "genji-rain-drop",
+      "pixelsPerTile": 11.11,
+      "rotationOffsetDegrees": -45,
+      "palette": { "A": "#00B5F3", "B": "#4BE9F4", "C": "#FFFFFF", "D": "#2450A4" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDA (Rain Drop), Size 90, pixelsPerTile 1000 / 90; RealmEye sage-genji page, Rain Drop (image cZl0QuW.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-rain-drop-105": {
+      "template": "genji-rain-drop",
+      "pixelsPerTile": 9.52,
+      "rotationOffsetDegrees": -45,
+      "palette": { "A": "#00B5F3", "B": "#4BE9F4", "C": "#FFFFFF", "D": "#2450A4" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDA (Rain Drop), Size 105, pixelsPerTile 1000 / 105; RealmEye sage-genji page, Rain Drop (image cZl0QuW.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-water-scythe-105": {
+      "template": "genji-water-scythe",
+      "spinDegreesPerSecond": 239,
+      "pixelsPerTile": 9.52,
+      "palette": { "A": "#70EBFF", "B": "#FFFFFF", "C": "#00B5F3" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDD (Water Scythe), Size 105, pixelsPerTile 1000 / 105; RealmEye sage-genji page, Water Scythe (image FekewEU.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-water-scythe-110": {
+      "template": "genji-water-scythe",
+      "spinDegreesPerSecond": 239,
+      "pixelsPerTile": 9.09,
+      "palette": { "A": "#70EBFF", "B": "#FFFFFF", "C": "#00B5F3" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xDD (Water Scythe), Size 110, pixelsPerTile 1000 / 110; RealmEye sage-genji page, Water Scythe (image FekewEU.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-small-water-bolt-90": {
+      "template": "genji-small-water-bolt",
+      "pixelsPerTile": 11.11,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#70EBFF", "B": "#00B5F3", "C": "#FFFFFF" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE1 (Small Water Bolt), Size 90, pixelsPerTile 1000 / 90; RealmEye sage-genji page, Small Water Bolt (image SweVp8t.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "genji-ice-shard-105": {
+      "template": "genji-ice-shard",
+      "pixelsPerTile": 9.52,
+      "rotationOffsetDegrees": 45,
+      "palette": { "A": "#88EFFF", "B": "#FFFFFF", "C": "#00B5F3" },
+      "source": "Exalted Sanctum extract, moonlightVillageObjects8x8Embed_.png cell 0xE0 (Ice Shard), Size 105, pixelsPerTile 1000 / 105; RealmEye sage-genji page, Ice Shard (image 3zSJqKK.png), read 2026-12-19; grid and colours equal the sheet cell for cell"
+    },
+    "umi-foxfire-90": {"template": "umi-foxfire", "pixelsPerTile": 11.1111, "rotationOffsetDegrees": 45, "palette": {"A": "#F7FF71", "B": "#FF0000", "C": "#FF7426", "D": "#FFBC38", "E": "#FFFFFF"}, "source": "umi-foxfire at Size 90"},
+    "umi-foxfire-80": {"template": "umi-foxfire", "pixelsPerTile": 12.5, "rotationOffsetDegrees": 45, "palette": {"A": "#F7FF71", "B": "#FF0000", "C": "#FF7426", "D": "#FFBC38", "E": "#FFFFFF"}, "source": "umi-foxfire at Size 80"},
+    "umi-wall-110": {"template": "umi-wall", "spinDegreesPerSecond": 239, "pixelsPerTile": 9.0909, "palette": {"A": "#FF7426", "B": "#FFBC38", "C": "#FFFF5E", "D": "#FFFFFF", "E": "#FF0000"}, "source": "umi-wall at Size 110"},
+    "umi-cage-90": {"template": "umi-cage", "pixelsPerTile": 11.1111, "rotationOffsetDegrees": 45, "palette": {"A": "#F7FF71", "B": "#FF7426", "C": "#FFBC38"}, "source": "umi-cage at Size 90"},
+    "umi-star-125": {"template": "umi-star", "spinDegreesPerSecond": 159, "pixelsPerTile": 8, "tintChoices": ["#5EC3FF", "#FFFF87", "#66FF69", "#FF7513"], "palette": {"A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF"}, "source": "umi-star at Size 125"},
+    "umi-curse-180": {"template": "umi-curse", "pixelsPerTile": 11.1111, "rotationOffsetDegrees": 45, "tintCycle": {"secondsPerColor": 0.2, "colors": ["#FF7837", "#FFB923", "#FFE018", "#B5E446", "#6EE663", "#63CFDC", "#5EC3FF", "#B6BFE8", "#ECBDC5", "#FF916B"]}, "palette": {"A": "#A0A0A0", "B": "#D6D6D6", "C": "#FFFFFF"}, "source": "umi-curse at Size 180"}
   }
 }

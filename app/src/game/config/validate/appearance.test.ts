@@ -108,6 +108,21 @@ test("validateAppearances keeps a tint cycle and rejects a bad one", () => {
   expect(withCycle({ ...tintCycle, colors: ["red"] })).toThrow(/tintCycle\.colors/);
 });
 
+test("validateAppearances keeps tint choices and rejects a bad list", () => {
+  const withChoices = (value: unknown) => {
+    const copy = JSON.parse(JSON.stringify(appearancesData)) as {
+      appearances: Record<string, Record<string, unknown>>;
+    };
+    copy.appearances["umi-curse"]!.tintChoices = value;
+    return () => validateAppearances(copy);
+  };
+  const tintChoices = ["#102030", "#405060"];
+  expect(withChoices(tintChoices)()).toMatchObject({ appearances: { "umi-curse": { tintChoices } } });
+  expect(withChoices([])).toThrow(/tintChoices/);
+  expect(withChoices(["red"])).toThrow(/tintChoices/);
+  expect(withChoices("#102030")).toThrow(/tintChoices/);
+});
+
 test("validateAppearances rejects a grid that uses an undeclared palette letter", () => {
   const bad = {
     pixelsPerTile: 12.8,
@@ -150,6 +165,33 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
       "miko-petal": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "miko-bolt": { widthPixels: 1, heightPixels: 1, rows: ["."] },
       "miko-leaf": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "miko-petal-small": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "miko-petal-scythe": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "miko-flower-star": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "miko-flower-star-variant": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "miko-petal-bolt": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "miko-petal-spike": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "miko-autumn-leaves": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "mv-warning": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "kaguya-white-sonic-boom": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "kaguya-static-ball": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "kaguya-lightning-spike": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "kaguya-gold-sonic-boom": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "kaguya-electric-spike": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "kaguya-long-lightning": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "kaguya-warning-variant": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "kaguya-short-lightning": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "kaguya-small-static-ball": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "genji-water-bolt": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "genji-wave": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "genji-water-twirl": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "genji-water-spinner": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "genji-bubble": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "genji-bolt-variant": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "genji-rain-drop": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "genji-water-scythe": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "genji-small-water-bolt": { widthPixels: 1, heightPixels: 1, rows: ["."] },
+      "genji-ice-shard": { widthPixels: 1, heightPixels: 1, rows: ["."] },
     },
     appearances: Object.fromEntries(
       [
@@ -194,4 +236,17 @@ test("validateAppearances rejects a grid that uses an undeclared palette letter"
     ),
   };
   expect(() => validateAppearances(bad)).toThrow(/missing colour B/);
+});
+
+test("validateAppearances keeps a finite nonzero spin and rejects anything else", () => {
+  const withSpin = (value: unknown) => {
+    const copy = JSON.parse(JSON.stringify(appearancesData)) as {
+      appearances: Record<string, Record<string, unknown>>;
+    };
+    copy.appearances["umi-curse"]!.spinDegreesPerSecond = value;
+    return () => validateAppearances(copy);
+  };
+  expect(withSpin(239)()).toMatchObject({ appearances: { "umi-curse": { spinDegreesPerSecond: 239 } } });
+  expect(withSpin(-90)()).toMatchObject({ appearances: { "umi-curse": { spinDegreesPerSecond: -90 } } });
+  for (const bad of [0, Number.NaN, Infinity, "fast", null]) expect(withSpin(bad), String(bad)).toThrow(/spinDegreesPerSecond/);
 });

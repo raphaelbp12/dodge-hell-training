@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { validateAttack } from "../data";
+import { drawGroupProblem } from "./attack";
 import { CATALOG_IDS, VALID_ATTACK } from "./test-support";
 
 test("validateAttack accepts the authored spiral-shards attack", () => {
@@ -249,4 +250,85 @@ test.each([
 test("validateAttack keeps random origins with a companion that always fires", () => {
   const random = { ...ORIGINS, selection: "random", companion: { chance: 1, stepChoices: [1, -2] } };
   expect(authoredWith(random).volleyOrigins).toEqual(random);
+});
+
+const GROUPED = { ...ORIGINS, jitterTiles: 0, randomSets: [{ weight: 3, indices: [0] }, { weight: 1, indices: [] }], drawGroup: "corner" };
+const MARKED_ATTACK = { ...VALID_ATTACK, cadence: undefined, marks: { bursts: [[0]], periodSeconds: 2.4 } };
+const GROUP_MEMBER = validateAttack({ ...MARKED_ATTACK, volleyOrigins: GROUPED }, "attacks[0]", CATALOG_IDS, new Set());
+/** Two attacks of one group, the second changed. */
+const groupOf = (change: object = {}, origins: object = {}) => [
+  GROUP_MEMBER,
+  { ...GROUP_MEMBER, ...change, volleyOrigins: { ...GROUP_MEMBER.volleyOrigins!, ...origins } },
+];
+
+test("validateAttack keeps a draw group, whose sets alone may be empty", () => {
+  expect(GROUP_MEMBER.volleyOrigins).toEqual(GROUPED);
+  expect(Object.isFrozen(GROUP_MEMBER.volleyOrigins!.randomSets![1].indices)).toBe(true);
+  expect(() => authoredWith({ ...GROUPED, drawGroup: undefined })).toThrow("randomSets[1].indices must be a nonempty array");
+  expect(() => authoredWith({ ...GROUPED, drawGroup: " " })).toThrow("attacks[0].volleyOrigins.drawGroup must be a nonempty string");
+  expect(() => authoredWith({ ...GROUPED, randomSets: [{ weight: 1, indices: "0" }] })).toThrow("randomSets[0].indices must be a nonempty array");
+  expect(() => authoredWith({ ...GROUPED, randomSets: [{ weight: 1, indices: [2] }] })).toThrow("randomSets[0].indices[0] must index positionsTiles");
+});
+
+test("drawGroupProblem accepts a warning and its shots, silent sets, other places, stops and other groups", () => {
+  expect(drawGroupProblem(groupOf())).toBeUndefined();
+  expect(drawGroupProblem(groupOf({ marks: { bursts: [[1.2, 1.6]], periodSeconds: 2.4, stopAfterSeconds: 20 } }))).toBeUndefined();
+  expect(drawGroupProblem(groupOf({}, { positionsTiles: [{ x: 1, y: 1 }], randomSets: [{ weight: 3, indices: [] }, { weight: 1, indices: [0] }] }))).toBeUndefined();
+  expect(drawGroupProblem([...groupOf(), authoredWith(ORIGINS)], groupOf().map((attack) => ({ ...attack, volleyOrigins: { ...attack.volleyOrigins!, drawGroup: "other" } })))).toBeUndefined();
+});
+
+test.each([
+  ["no random sets", 1, groupOf({}, { randomSets: undefined }), "needs randomSets"],
+  ["a jitter", 1, groupOf({}, { jitterTiles: 0.5 }), "needs jitterTiles 0"],
+  ["a cadence", 1, groupOf({ cadence: VALID_ATTACK.cadence, marks: undefined }), "needs an attack timed by marks"],
+  ["one attack", 0, groupOf().slice(0, 1), "is used by one attack only"],
+  ["a set missing", 1, groupOf({}, { randomSets: GROUPED.randomSets.slice(0, 1) }), "needs the same number of randomSets with the same weights"],
+  ["another weight", 1, groupOf({}, { randomSets: [GROUPED.randomSets[0], { weight: 2, indices: [1] }] }), "needs the same number of randomSets with the same weights"],
+  ["another period", 1, groupOf({ marks: { bursts: [[0]], periodSeconds: 2 } }), "needs the same marks.periodSeconds and the same number of bursts"],
+  ["another burst count", 1, groupOf({ marks: { bursts: [[0], [1]], periodSeconds: 2.4 } }), "needs the same marks.periodSeconds and the same number of bursts"],
+])("drawGroupProblem reports a group with %s", (_name, index, attacks, reason) => {
+  expect(drawGroupProblem(attacks)).toEqual({ index, reason: expect.stringContaining(reason) });
+});
+
+test("drawGroupProblem reports a sub-phase that reuses a name of its phase", () => {
+  expect(drawGroupProblem(groupOf(), groupOf())).toEqual({ index: 0, reason: expect.stringContaining("already used by the phase's own attacks") });
+});
+
+const ONE_SHOT = { ...VALID_ATTACK, pattern: { ...VALID_ATTACK.pattern, arms: 1 } };
+const gated = (extra: object) => () => validateAttack({ ...ONE_SHOT, playerWithinDegrees: 25, ...extra }, "attacks[0]", CATALOG_IDS, new Set());
+
+test("validateAttack keeps the player gate of a cadence that fires one shot", () => {
+  expect(gated({})()).toMatchObject({ playerWithinDegrees: 25 });
+  expect(validateAttack(ONE_SHOT, "attacks[0]", CATALOG_IDS, new Set())).not.toHaveProperty("playerWithinDegrees");
+});
+
+test.each([
+  ["no angle", { playerWithinDegrees: 0 }, "must be positive"],
+  ["half a turn", { playerWithinDegrees: 180 }, "must be below 180"],
+  ["marks", { cadence: undefined, marks: { bursts: [[0]] } }, "needs a cadence with bursts"],
+  ["random attempts", { cadence: { kind: "probabilistic", initialDelaySeconds: 0, attemptEverySeconds: 1, successChance: 0.5, shotDelaySeconds: 0.5 } }, "needs a cadence with bursts"],
+  ["origins of its own", { volleyOrigins: ORIGINS }, "cannot be used with volleyOrigins"],
+])("validateAttack rejects a player gate with %s", (_name, extra, reason) => {
+  expect(gated(extra)).toThrow(`attacks[0].playerWithinDegrees ${reason}`);
+});
+
+test("neverRepeats is kept as true only, and only with a drawGroup", () => {
+  const never = { ...GROUPED, randomSets: [{ weight: 1, indices: [0] }, { weight: 1, indices: [0] }], neverRepeats: true };
+  expect(authoredWith(never).volleyOrigins).toEqual(never);
+  expect(authoredWith(GROUPED).volleyOrigins).not.toHaveProperty("neverRepeats");
+  expect(() => authoredWith({ ...never, neverRepeats: false })).toThrow("volleyOrigins.neverRepeats must be true");
+  expect(() => authoredWith({ ...never, drawGroup: undefined })).toThrow("volleyOrigins.neverRepeats needs a drawGroup");
+});
+
+test("drawGroupProblem needs neverRepeats alike on every attack of a group and at least two sets", () => {
+  const two = [{ weight: 1, indices: [0] }, { weight: 1, indices: [1] }];
+  const never = { randomSets: two, neverRepeats: true as const };
+  const member = { ...GROUP_MEMBER, volleyOrigins: { ...GROUP_MEMBER.volleyOrigins!, ...never } };
+  expect(drawGroupProblem([member, member])).toBeUndefined();
+  expect(drawGroupProblem([member, { ...member, volleyOrigins: { ...member.volleyOrigins, neverRepeats: undefined } }])).toEqual({
+    index: 1,
+    reason: expect.stringContaining("neverRepeats on every attack or on none"),
+  });
+  const one = { ...member, volleyOrigins: { ...member.volleyOrigins, randomSets: [two[0]] } };
+  expect(drawGroupProblem([one, one])).toEqual({ index: 0, reason: expect.stringContaining("at least two randomSets") });
 });

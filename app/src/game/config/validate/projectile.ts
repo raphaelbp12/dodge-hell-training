@@ -25,8 +25,6 @@ export type AuthoredProjectileMotion =
   | Readonly<{
       kind: "linear";
       rangeTiles: number;
-      /** Clockwise spin of the body from world angle 0; without it the body keeps its heading. */
-      spinDegreesPerSecond?: number;
     }>
   | Readonly<{
       kind: "turning";
@@ -239,6 +237,10 @@ export type AuthoredBullet = AuthoredProjectileCommon &
     type: "bullet";
     speedTilesPerSecond: number;
     motion: AuthoredProjectileMotion;
+    /** The shot is a point: it hits while its position is at most this far from the player's position on each arena axis. Replaces body and player outline. */
+    hitSquareHalfTiles?: number;
+    /** The same, for a round area: at most this far from the player's position in a straight line. */
+    hitCircleRadiusTiles?: number;
   }>;
 
 /**
@@ -262,6 +264,7 @@ function validateProjectileMotion(
   path: string,
 ): AuthoredProjectileMotion {
   const motion = record(value, path);
+  rejectAuthoredFields(motion, path, ["spinDegreesPerSecond"], "is the drawing's: author spinDegreesPerSecond on the appearance");
   if (motion.kind === "path") {
     rejectAuthoredFields(
       motion,
@@ -325,7 +328,6 @@ function validateProjectileMotion(
       return Object.freeze({
         kind: "linear",
         rangeTiles,
-        ...optionalField(motion, "spinDegreesPerSecond", path, finiteNumber),
       });
     if (kindLabel === "turning") {
       const turnRateDegreesPerSecond = finiteNumber(
@@ -380,6 +382,23 @@ function validateProjectileMotion(
   );
 }
 
+/** A bullet whose position is tested against an area around the player's position has one of these and no `body`. */
+export const POINT_HIT_FIELDS = ["hitSquareHalfTiles", "hitCircleRadiusTiles"] as const;
+/** The source looks for targets at most 2 tiles from a shot, so a larger area has no meaning there. */
+export const MAXIMUM_POINT_HIT_TILES = 2;
+
+function validatePointHit(projectile: Record<string, unknown>, path: string, motion: AuthoredProjectileMotion) {
+  const fields = POINT_HIT_FIELDS.filter((field) => field in projectile);
+  if (fields.length === 0) return {};
+  const [field] = fields;
+  if (fields.length > 1) reject(`${path}.${fields[1]}`, `must not be authored with ${field}`);
+  if (motion.kind === "staged") reject(`${path}.${field}`, "must not be authored on a staged projectile");
+  if ("body" in projectile) reject(`${path}.body`, `must not be authored with ${field}`);
+  const tiles = positiveNumber(projectile[field], `${path}.${field}`);
+  if (tiles > MAXIMUM_POINT_HIT_TILES) reject(`${path}.${field}`, `must be at most ${MAXIMUM_POINT_HIT_TILES}`);
+  return { [field]: tiles };
+}
+
 /** A single catalog entry, validated in isolation so a test can pass a literal. */
 export function validateProjectile(
   value: unknown,
@@ -392,7 +411,7 @@ export function validateProjectile(
   const hasBody = "body" in projectile;
   const hasAppearance = "appearance" in projectile;
   // A body plus an appearance: the body collides, the appearance only draws (plan V40 DC-V40-4).
-  if (!hasBody && !hasAppearance)
+  if (!hasBody && !hasAppearance && !POINT_HIT_FIELDS.some((field) => field in projectile))
     reject(path, "must define a body, an appearance or both");
   const appearance = hasAppearance
     ? text(projectile.appearance, `${path}.appearance`)
@@ -417,7 +436,7 @@ export function validateProjectile(
     rejectAuthoredFields(
       projectile,
       path,
-      ["speedTilesPerSecond", "motion"],
+      ["speedTilesPerSecond", "motion", ...POINT_HIT_FIELDS],
       "must not be authored on a bomb",
     );
     return Object.freeze({
@@ -484,7 +503,8 @@ export function validateProjectile(
         `would deviate ${deviationTiles} tiles from its chord per step, over the ${MAXIMUM_PATH_DEVIATION_TILES}-tile bound`,
       );
   }
-  return Object.freeze({ ...common, type: "bullet", speedTilesPerSecond, motion });
+  const pointHit = validatePointHit(projectile, path, motion);
+  return Object.freeze({ ...common, type: "bullet", speedTilesPerSecond, motion, ...pointHit });
 }
 
 export function validateProjectiles(

@@ -1,6 +1,6 @@
 """Convert Exalted Sanctum projectiles (object XML) into projectiles.json entries.
 
-    python -I tools/exalted-sanctum/convert_shot.py <objects.xml> "<object id>" <projectile id> [...]
+    python -I tools/exalted-sanctum/convert_shot.py <objects.xml> "<object id>" <projectile id> [...] [--mirrored]
 
 The motion maths is written from the game's rules, not copied from its client:
 speed/10 tiles per second, lifetime in ms, a shot that turns or circles is
@@ -54,7 +54,10 @@ def ramp(accel, target, start):
 
 
 class Shot:
-    def __init__(self, element):
+    def __init__(self, element, mirrored=False):
+        # The client waves with phase pi for odd bullet ids (ProjectilePath.Position): the mirror image.
+        self.mirrored = mirrored
+
         def f(name, default=0.0):
             return float(element.findtext(name, default))
 
@@ -122,6 +125,9 @@ def position(s, ms):
             d, a = distance(s, ms), 0.0
     else:
         d, a = distance(s, ms), 0.0
+        if s.amp:  # sideways wave: Amplitude * sin(phase + age / life * Frequency * 2 pi), +y is clockwise
+            phase = math.pi if s.mirrored else 0.0
+            return d, s.amp * math.sin(phase + ms / max(s.life, 1) * s.freq * 2 * math.pi)
     return d * math.cos(a), d * math.sin(a)
 
 
@@ -146,20 +152,22 @@ def wrap180(degrees):
     return (degrees + 180) % 360 - 180
 
 
-def build_legs(s, n, kinks):
-    legs, heading, speed, prev = [], 0.0, r(s.v0), 0.0
+def build_legs(s, n, kinks, launch=0.0, v_start=None):
+    """Legs in a frame turned by `launch` degrees; the first leg starts at `v_start` (default: the launch speed)."""
+    v_start = s.v0 if v_start is None else v_start
+    legs, heading, speed, prev = [], 0.0, r(v_start), 0.0
     for lo, hi in zip(kinks, kinks[1:]):
         cuts = sorted({lo + round(i * (hi - lo) / n) for i in range(n + 1)})
         for a, b in zip(cuts, cuts[1:]):
             if a == 0:
-                start, sp_start = 0.0, s.v0
+                start, sp_start = 0.0, v_start
             else:
                 h, sp_start = sample(s, a, "fwd" if a in kinks else "mid", prev)
-                start = prev + wrap180(h - prev)
+                start = prev + wrap180(h - launch - prev)
             prev = start
             for k in range(a + 1, b + 1):
                 h, sp_end = sample(s, k, "bwd" if k == b and b in kinks else "mid", prev)
-                prev += wrap180(h - prev)
+                prev += wrap180(h - launch - prev)
             seconds = round((b - a) * STEP, 10)
             leg = {"seconds": r(seconds, 10)}
             jump = wrap180(start - heading)
@@ -224,15 +232,21 @@ def kink_times(s):
 
 
 def fit_path(s):
+    """(legs, worst error in tiles, launch heading in degrees, launch speed). A wave starts along its tangent."""
+    launch, v_start = 0.0, s.v0
+    if s.amp:
+        launch, v_start = sample(s, 0, "fwd", 0.0)
+    turn = rad(-launch)
     total = round(s.life / 1000 / STEP)
     kinks = sorted({0, total} | {k for k in (round(t / STEP) for t in kink_times(s)) if 0 < k < total})
     ages = [k * STEP for k in range(total + 1)]
-    truth = [true_pos(s, t) for t in ages]
+    truth = [(x * math.cos(turn) - y * math.sin(turn), x * math.sin(turn) + y * math.cos(turn))
+             for x, y in (true_pos(s, t) for t in ages)]
     for n in range(1, max(b - a for a, b in zip(kinks, kinks[1:])) + 1):
-        legs = build_legs(s, n, kinks)
-        error = max(math.dist(p, q) for p, q in zip(path_points(legs, r(s.v0), ages), truth))
+        legs = build_legs(s, n, kinks, launch, v_start)
+        error = max(math.dist(p, q) for p, q in zip(path_points(legs, r(v_start), ages), truth))
         if error <= FIT_TOLERANCE_TILES:
-            return legs, error
+            return legs, error, launch, v_start
     raise Refused(f"path fit never came within {FIT_TOLERANCE_TILES} tiles (best {error:.4f})")
 
 
@@ -243,17 +257,21 @@ def motion_of(s, name):
     """(speedTilesPerSecond, motion) for the shot."""
     unsupported = sorted(s.tags & {"Wavy", "Parametric", "Laser"})
     curved = s.has_turn or s.has_circle
-    if s.amp and (curved or s.accel or "Boomerang" in s.tags):
-        unsupported += ["Amplitude"] + sorted(s.tags & {"Acceleration", "Boomerang", "TurnRate", "CircleTurnDelay"})
+    if s.amp and (curved or "Boomerang" in s.tags):
+        unsupported += ["Amplitude"] + sorted(s.tags & {"Boomerang", "TurnRate", "CircleTurnDelay"})
+    elif s.mirrored and not s.amp:
+        raise Refused("nothing to mirror: the shot has no Amplitude")
     elif "Boomerang" in s.tags and not s.has_circle and (s.has_turn or s.accel):
         unsupported += ["Boomerang"] + sorted(s.tags & {"Acceleration", "TurnRate"})
     if unsupported:
         raise Refused("unsupported tags: " + ", ".join(unsupported))
     life, v0 = s.life / 1000, r(s.v0)
-    if curved:
-        legs, error = fit_path(s)
+    if curved or (s.amp and (s.accel or s.mirrored)):
+        legs, error, launch, v_start = fit_path(s)
         warn(f"{name}: path, {len(legs)} legs, max fit error {error:.4f} tiles")
-        speed = v0
+        if launch:
+            warn(f"{name}: launch heading {launch:+.1f} degrees from the volley's angle: add it to the attack's heading")
+        v0 = speed = r(v_start)
         for leg in legs:
             speed = leg.get("speedTilesPerSecond", speed)
             end = leg.get("endSpeedTilesPerSecond", speed)
@@ -262,8 +280,9 @@ def motion_of(s, name):
                 warn(f"{name}: WARNING a leg deviates {sagitta:.4f} tiles per step, over the app's {DEVIATION_BOUND_TILES} bound")
             speed = end
         return v0, {"kind": "path", "legs": legs}
-    if s.v0 == 0 and not s.accel:
-        raise Refused("launch speed 0 without acceleration: the app needs a positive speed")
+    steps = round(life / STEP)
+    if s.v0 == 0 and (not s.accel or s.accel_delay >= life):  # it stands still: `path` needs one moving leg
+        return 0, {"kind": "path", "legs": [{"seconds": r(steps * STEP, 10), "endSpeedTilesPerSecond": 0.001}]}
     reach = r(distance(s, s.life))
     change = ramp(s.accel, s.clamp, s.v0)[0] if s.accel else 0
     if "Boomerang" in s.tags:
@@ -275,9 +294,14 @@ def motion_of(s, name):
         return v0, {"kind": "wavy", "rangeTiles": reach, "amplitudeTiles": r(s.amp), "frequencyHz": r(s.freq / life)}
     if change and s.accel_delay < life:
         final = s.v0 + change
-        if final <= 0:
-            final = MIN_FINAL_SPEED
-            warn(f"{name}: final speed is 0; wrote {MIN_FINAL_SPEED} because the app needs it above zero")
+        if final <= 0:  # `accelerating` ends when the shot stops; `path` keeps it standing until its life is over
+            ramp_steps = round(ramp(s.accel, s.clamp, s.v0)[1] / STEP)
+            delay_steps = round(s.accel_delay / STEP)
+            legs = [{"seconds": r(delay_steps * STEP, 10)}] if delay_steps else []
+            legs.append({"seconds": r(min(ramp_steps, steps - delay_steps) * STEP, 10), "endSpeedTilesPerSecond": 0})
+            if steps - delay_steps - ramp_steps > 0:
+                legs.append({"seconds": r((steps - delay_steps - ramp_steps) * STEP, 10)})
+            return v0, {"kind": "path", "legs": legs}
         return v0, {"kind": "accelerating", "rangeTiles": reach, "delaySeconds": r(s.accel_delay),
                     "accelerationTilesPerSecondSquared": r(abs(s.accel)), "finalSpeedTilesPerSecond": r(final)}
     return v0, {"kind": "linear", "rangeTiles": reach}
@@ -300,9 +324,9 @@ def conditions_of(element, name):
     return out
 
 
-def convert(element, object_id, projectile_id, file_name):
-    name = f"{object_id.lower().replace(' ', '-')}-{projectile_id}"
-    speed, motion = motion_of(Shot(element), name)
+def convert(element, object_id, projectile_id, file_name, mirrored=False):
+    name = f"{object_id.lower().replace(' ', '-')}-{projectile_id}" + ("-mirrored" if mirrored else "")
+    speed, motion = motion_of(Shot(element, mirrored), name)
     damage = element.findtext("Damage")
     if damage is None:
         damage = element.findtext("MinDamage")
@@ -326,6 +350,8 @@ def main(argv):
     if len(argv) < 4:
         warn('usage: convert_shot.py <objects.xml> "<object id>" <projectile id> [...]')
         return 2
+    mirrored = "--mirrored" in argv
+    argv = [a for a in argv if a != "--mirrored"]
     path, object_id, wanted = argv[1], argv[2], argv[3:]
     with open(path, encoding="utf-8-sig") as handle:
         text = handle.read()
@@ -348,7 +374,7 @@ def main(argv):
     result, failed = {}, False
     for projectile_id in wanted:
         try:
-            name, entry = convert(shots[projectile_id], object_id, projectile_id, os.path.basename(path))
+            name, entry = convert(shots[projectile_id], object_id, projectile_id, os.path.basename(path), mirrored)
             result[name] = entry
         except (Refused, ValueError) as error:
             warn(f"{object_id} projectile {projectile_id}: {error}")

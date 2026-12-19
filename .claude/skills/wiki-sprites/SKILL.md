@@ -36,7 +36,7 @@ Copy the projectile sprites of `$ARGUMENTS` (if that reads as a literal placehol
 
 `pixelsPerTile` says how many cells make one tile; a larger number draws a smaller sprite. Use the first source that exists:
 
-1. **The object XML's `Size`:** `1057 / Size` for a sprite of an 8x8 sheet, `2079 / Size` for a 16x16 sheet. A cell of the larger sheet is drawn half as large, which is easy to miss.
+1. **The object XML's `Size`:** `1000 / Size` for a sprite of an 8x8 sheet, `2000 / Size` for a 16x16 sheet (Moonlight Village; the recreation's client draws one 8x8 cell 0.1 tiles wide at Size 100). A cell of the larger sheet is drawn half as large, which is easy to miss.
 2. **A screenshot of the fight:** for a sprite that nothing overlaps, the square root of (its area in pixels / its number of art cells) is the size of one cell, whichever way it is turned. Divide the pixels of one tile by it. One tile is the width of a character without its weapon, divided by 0.556.
 3. **Neither:** ask the user for a screenshot. Do not guess from the wiki.
 
@@ -45,7 +45,7 @@ The size of the drawing is not the hitbox. Keep the projectile's `body` as it is
 ## Direction And Edges
 
 - **Turned 45 degrees on the wiki:** the sprite is stored pointing north-east, and the page turns it to fly right. Set `rotationOffsetDegrees: 45`.
-- **It spins** (`Rotation` in the object XML): leave the offset out and set `spinDegreesPerSecond` on the shot's `linear` motion.
+- **It spins** (`Rotation` in the object XML): leave the offset out and set `spinDegreesPerSecond` on the appearance (57295.78 / `Rotation`, whatever the shot's motion).
 - **Thin ghost lines beside the sprite:** a texture whose sides are both powers of two (8x8, 4x4) repeats at its edges. `createTexture` in `app/src/game/phaser/projectile-textures.ts` stops that for the id prefixes it lists: add the new fight's prefix.
 
 ## Permission

@@ -212,6 +212,8 @@ export type AttackClockState = {
   /** Cached random volley-origin indices for the burst group that most recently drew them. */
   volleyOriginGroupIndex?: number;
   volleyOriginIndices?: readonly number[];
+  /** Only with `playerWithinDegrees`: a shot of the current burst was held back, so the rest of it is too. */
+  burstEnded?: boolean;
   /**
    * Plan V23 Q03: only on a marked attack. Its volleys count from the
    * segment's entry, and every volley up to `throughOffsetSeconds` has fired.
@@ -221,6 +223,8 @@ export type AttackClockState = {
     throughOffsetSeconds: number;
     /** The attack's marks with the segment's effective period resolved at entry (plan V30 D-30-6). */
     resolved: AttackMarks;
+    /** Only on the first attack of a `drawGroup` that has fired: beat n of the whole group draws value n of this seed's stream. */
+    drawGroupSeed?: number;
   };
 };
 
@@ -259,6 +263,8 @@ export type EnemyState = {
   phaseEnteredAtSeconds: number;
   /** DC-V59-26: the survive clock's tick count when the phase was entered. */
   phaseEnteredAtClockTicks: number;
+  /** Gap E19: set only while the enemy rests after `phaseIndex`: the tick its next phase starts at. */
+  restUntilTick?: number;
   /** Index into the active phase's `subPhases`; 0 and unused for a phase with none. */
   subPhaseIndex: number;
   subPhaseEnteredAtSeconds: number;
@@ -266,6 +272,8 @@ export type EnemyState = {
   spawnedByEnemyId: number | null;
   /** Removed when `spawnedByEnemyId`'s owner leaves the phase or sub-phase that spawned it. */
   despawnOnExit: boolean;
+  /** True: a change of sub-phase of the owner does not remove this `despawnOnExit` minion; only the phase's end does. */
+  staysThroughSubPhases?: boolean;
   /** Resolved once at spawn for a `square-loop` enemy: initial owner distance times the authored factor. */
   squareLoopSpeedTilesPerSecond?: number;
   /** The spawn-time distance to the owner, kept so a later phase entry can re-resolve owner-derived values. */

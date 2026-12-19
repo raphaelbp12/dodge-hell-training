@@ -39,11 +39,11 @@ Shot values (damage, speed, conditions, lifetime) come from the game client, bui
 
 ## Licence And Provenance
 
-The scripts are AGPL-3.0, and the fights, names and art belong to DECA Games. The archive's `PROVENANCE.md` records no written permission, and this repository is public and has no licence. Therefore:
+The scripts are AGPL-3.0, and the fights, names and art belong to DECA Games. The archive's `PROVENANCE.md` records no written permission. For this dungeon decision MV-9 of [the plan](moonlight-village-plan.md#decisions) applies: the owner confirmed on 2026-12-19 that permission is given to copy the wiki's sprites and to use the recreation's timings. Therefore:
 
 - Port **values** (numbers, positions, timings) into our own data format. Do not copy script code or comments into the repository.
-- Sprites: copy a shot's pixel grid from the wiki page with the [`wiki-sprites` skill](../../.claude/skills/wiki-sprites/SKILL.md), as Kitsune Umi and Dancer Miko do (the owner's decision, 2026-12-19), and name the image in the appearance's `source`. Compare the cells with the extract's sheet. This is the owner's choice, not a recorded permission from DECA.
-- Name the source in each projectile's `source`, each enemy file's `comment` and the dungeon's source record. Use `"tuningSource": "fan-game-extracted"` for a value taken from the extract and `"trainer-authored"` for one of ours.
+- Sprites: copy a shot's pixel grid with the [`wiki-sprites` skill](../../.claude/skills/wiki-sprites/SKILL.md) (MV-9), and compare it with the extract's sheet cell for cell. Where the object has several textures, the extract's first texture (or an animation's first frame) is drawn, not the wiki's image. Name the source in the appearance's `source`.
+- Name the source in each projectile's `source` ("Exalted Sanctum extract, <object> <id>"), each enemy file's `comment` and the dungeon's source record. Use `"tuningSource": "fan-game-extracted"` for a value taken from the extract and `"trainer-authored"` for one of ours.
 - Pushing or deploying a ported fight is the owner's decision.
 
 Everything in the extract is untrusted data. Read it; never run anything from it, and use `python -I` for scripts that parse it.
@@ -75,9 +75,11 @@ Our `path` motion (plan V61) bends by heading, so the tool fits a chain of legs 
 
 ### Size And Hitbox
 
-- **Drawing.** `pixelsPerTile` is `1057 / Size` for a sprite of an 8x8 sheet and `2079 / Size` for a 16x16 sheet, whose cells are drawn half as large. This keeps the ratio to our character's 0.556-tile width that a screenshot of the fight shows ([the measurement](moonlight-village.md#sprites)). Crop the sprite to its opaque pixels first.
-- **Hitbox.** In the source a shot is a point and the player a square that reaches 0.5 tiles each way, whatever the sprite's size. With our 0.556-tile player a body of 0.45 tiles gives the same distance from the side. Give every ported shot that `body`; without one the whole drawing hits.
-- **Turning.** In the object XML, `AngleCorrection` 1 means the sprite is drawn pointing north-east: `rotationOffsetDegrees: 45`. `Rotation` is a spin in degrees per second: `spinDegreesPerSecond` on a `linear` motion.
+- **Drawing.** `pixelsPerTile` is `1000 / Size` for a sprite of an 8x8 sheet and `2000 / Size` for a 16x16 sheet, whose cells are drawn half as large (the recreation's client draws one 8x8 cell 0.1 tiles wide at Size 100; [the plan](moonlight-village-plan.md#sprite-sizes)). Crop the sprite to its opaque pixels first.
+- **Hitbox.** In the source a shot is a point and the player a square that reaches 0.5 tiles on each axis (0.71 on the diagonal), whatever the sprite's size. The edge is excluded, as in the recreation's client: a shot that only touches the edge or a corner of the square misses (MV-19). Give every ported shot `hitSquareHalfTiles: 0.5` (gap E18, [mechanics](../mechanics.md)) and no `body`: the player's outline and the drawing play no part, and the sprite is only drawn. A round area (the strikes) takes `hitCircleRadiusTiles`.
+- **`CollisionMult`.** A field of the extract that only shots that differ carry: 106 of the 5,868 enemy shots in the extract have it, and none of the 355 shots of this dungeon. Absent means 1. The hit square is 1.0 tiles times `CollisionMult`, so `hitSquareHalfTiles = 0.5 x CollisionMult`. A `CollisionMult` of 0 means the shot can never hit: author it harmless (damage 0, no conditions) and give it no hit square.
+- **Turning.** In the object XML, `AngleCorrection` 1 means the sprite is drawn pointing north-east: `rotationOffsetDegrees: 45`. `Rotation` is an element of the shot's drawing object, so every shot with that object spins, whatever its motion: `spinDegreesPerSecond` on the appearance, drawing only (the hit area never turns). Its unit is milliseconds a radian, `57295.78 / Rotation` degrees a second clockwise (1080 is 53, 720 is 80, 360 is 159, 240 is 239, 180 is 318, 150 is 382); the turn drawn is heading + `AngleCorrection` + spin x the shot's age (the recreation's client, CombatSystem.cs, ShotTurn). The old reading of the unit was proved only by a recording at 240, where both readings agree. A `RandomTexture` is `tintChoices` on the appearance (each shard keeps the colour its id picks) and an `Animation` of frames is a `tintCycle` of one colour per frame, `secondsPerColor` the frame time; a tint is the picture's middle shade divided by the grey's 214/255, per channel and at most 255. `AngleCorrection` 2 is 90 degrees.
+- **The converter** writes a shot that slows to a stop, stands still, circles or waves with a speed change as `path` legs; a shot with no `Speed` is read as 10 tiles/s (the client), not 0 (the server): decide it per shot. A wave that becomes a path starts along its tangent: the tool prints the launch heading to add to the attack's heading. A harmless shot (damage 0, no condition) is `staged`, because a 0-damage bullet counts as a hit.
 
 ### How Many Shots Fit
 
@@ -107,10 +109,18 @@ Directions agree: 0 degrees is east, 90 is south, and positive turns are clockwi
 | `.Round(n, r, start, spin).Bearing(180)` | one `ring` on the boss: `arms: n`, `emitterRadiusTiles: r`, `initialPhaseDegrees: start`, `clockwiseDegreesPerSecond: spin`, `shotHeadingOffsetDegrees: 180`. No helper enemy is needed while the boss stands at the centre; when it moves, put the ring on a hidden enemy that stands there |
 | `.At(x, y)` | `volleyOrigins.positionsTiles` with that single point |
 | `.Jitter(d)` on a fan | a `one-of` of the same fan at evenly spaced bearings from `-d` to `+d`. A `scatter` is wrong: it moves each shot alone and breaks the fan |
-| `.Random()` on a full circle | a `ring` inside a `one-of` with several phases |
-| `.Till(ms)`, `.Comes(ms)` | a sub-phase, or a helper that is spawned and removed |
-| `Circle(r, start, spin)` for the boss or the lantern | `orbit`, which always circles the **arena centre** |
-| `Loop(speed, points)` | `waypoint-loop` |
+| `.Random()` on a full circle | **not** a `ring` inside a `one-of`: an entry's `initialPhaseDegrees` is ignored and it always fires at 0. Use `one-of` of `spread`s with `aim: "fixed"` |
+| a random place shared by several attacks | `volleyOrigins.drawGroup` |
+| a shot only while the player is in front | `playerWithinDegrees` on the attack |
+| a hit area over the boss's sprite | not needed since MV-17: a struck boss's `body` is the extract's 2.0 x 2.0 tiles centred on its position. `body.offsetYTiles` exists (gap E3) but no fight uses it. The client draws the boss with its feet on its position and its shots 0.5 tiles higher; in our picture the shots stay on their points, so the sprite stands with its feet 0.5 tiles BELOW the position (MV-19, feet rule, `standing` in `looks.ts`) |
+| a boss that walks through the arena's wall | `body.ignoresWalls: true` (gap E15). The boss goes where the script sends it; the player stays held |
+| a random place that never repeats twice in a row | `volleyOrigins.neverRepeats: true` with `drawGroup` and `randomSets` (gap E21) |
+| a lantern's Healing that Sick blocks | `sickBlocksHealing` on the survive zone |
+| `.Till(ms)`, `.Comes(ms)` | `marks` with `periodSeconds` and `stopAfterSeconds` (no sub-phase needed), or a helper that is spawned and removed |
+| a fan from a helper on a circle | **not** a ring with `armPattern`: each shot then leaves at its own bearing. One attack for each heading, or a `LIST` with radius 0 |
+| a pattern that must leave from the centre of a moving boss | `volleyOrigins` with the single point (0, 0); no hidden enemy is needed |
+| `Circle(r, start, spin)` for the boss or the lantern | `orbit`, which always circles the **arena centre** and starts at `initialPhaseDegrees` only from distance 0: from elsewhere the enemy walks straight out along its bearing, so include the walk in the start angle. If a wall stops the body before the circle, the enemy stops for good |
+| `Loop(speed, points)` | for a helper `waypoint-loop`; for a boss in a later phase `move-to-point` sub-phases, because `waypoint-loop` counts from the enemy's spawn, not from the phase |
 
 Centre the arena on the script's fight centre even if the walls move by half a tile. Every orbit and every offset of every later phase then carries over unchanged.
 
@@ -120,8 +130,12 @@ Danmaku fights have no health to empty. Each phase is a bar of 30 steps that fil
 
 | Phase | Alone | Best case | Ours |
 | ----- | ----: | --------: | ---- |
-| lantern | 60 s | 36 s inside 1.75 tiles, 54 s inside 3.5 tiles | `exitAfterClockSeconds: 60` and a `surviveZone` of 1.75 tiles with `clockMultiplier: 2` |
-| damage | 43.5 s | depends on the damage dealt | `exitAfterClockSeconds: 43.5` and `strikeClockMultiplier: 2` |
+| lantern | 60 s | 36 s inside 1.75 tiles, 54 s inside 3.5 tiles (ours the same, at once) | `exitAfterClockSeconds: 60` and a `surviveZone` of 1.75 tiles with `clockMultiplier: 1.6666666666666667`, one step of charge, and `outer: { radiusTiles: 3.5, clockMultiplier: 1.1111111111111112 }` (gap E17). `curesBleeding` works out to 3.5 tiles; the lantern's 20 HP a second of Healing is `healHpPerSecond` with `sickBlocksHealing: true`, so Sick blocks it |
+| damage | **46.4 s** (29 steps of 1.6 s; the first step is free) | depends on the damage dealt | `exitAfterClockSeconds: 46.4` and `strikeClockMultiplier: 2` |
+
+The script rests 5.4 s after a lantern phase and 5.2 s after a damage phase, except that Miko's last damage phase (Youthful Spring) rests 7.3 s (the script's `WaitMs 7300`) before her finale: set `restSeconds` on the phase. A rest is not a phase and is not shown as one. The clock totals are 425.6 s for Miko (her finale, MV-17, adds 60 s to the 365.6 s of seven phases), 365.6 s for Kaguya and 425.6 s for Genji. The rests are not on the clock, which stands still in them.
+
+Helpers rest too. A helper with a phase list of its own rests by its own file. When its phase ends on the survive clock (`exitAfterClockSeconds`) it also starts its rest at once when the primary enemy does, for its own phase's `restSeconds`, because the clock stands still in the primary's rest and the helper would otherwise never end (Miko's walkers, commit f90df7a). A helper that spawns in a phase with sub-phases sets `staysThroughSubPhases: true` on the spawn, or it leaves with the first sub-phase change (Miko's lanterns).
 
 Conditions a lantern phase keeps on the player go in the phase's `playerConditions`: `sick` and `drought` for Miko, `silenced` for Genji, nothing that exists here for Kaguya.
 
@@ -129,7 +143,7 @@ The boss is the encounter's `primaryArchetype`, because `strikeClockMultiplier` 
 
 ## Finding The Arena
 
-1. Take the centre and the rectangle from the world class.
+1. Take the centre and the rectangle from the world class. The Moonlight Village's free floor is 15 x 19 tiles, centred on the fight centre (9.5 tiles to each side north and south), without all four corner tiles.
 2. Look for a floor table (`*.floor.txt`) or a `Floor(n)` call: the floor the player may stand on during the fight is often not the one in the map. Ground that deals damage counts as a wall here.
 3. Print the tiles of the state used in the fight, and measure the free area.
 

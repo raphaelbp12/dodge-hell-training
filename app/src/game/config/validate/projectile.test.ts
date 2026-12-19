@@ -336,3 +336,41 @@ test("validateProjectile rejects a negative bullet speed on a path", () => {
 test("validateProjectile names path among the kinds it accepts", () => {
   expect(() => validateProjectile({ ...VALID_PROJECTILE, motion: { kind: "bent" } }, "x", TEST_STEP_SECONDS)).toThrow(/or "path"/);
 });
+
+const { body: _body, ...BODYLESS_PROJECTILE } = VALID_PROJECTILE;
+const POINT_PROJECTILE = { ...BODYLESS_PROJECTILE, motion: { kind: "linear", rangeTiles: 4 }, hitSquareHalfTiles: 0.5 };
+
+test("validateProjectile accepts a point shot with a square or a circle, with no body and no appearance", () => {
+  expect(validateProjectile(POINT_PROJECTILE, "shard", TEST_STEP_SECONDS)).toMatchObject({ hitSquareHalfTiles: 0.5 });
+  expect(validateProjectile({ ...POINT_PROJECTILE, hitSquareHalfTiles: 2 }, "shard", TEST_STEP_SECONDS)).toMatchObject({ hitSquareHalfTiles: 2 });
+  const { hitSquareHalfTiles: _half, ...noSquare } = POINT_PROJECTILE;
+  expect(validateProjectile({ ...noSquare, hitCircleRadiusTiles: 0.8 }, "shard", TEST_STEP_SECONDS)).toMatchObject({ hitCircleRadiusTiles: 0.8 });
+});
+
+test.each([
+  ["a zero square", { hitSquareHalfTiles: 0 }, "p.hitSquareHalfTiles"],
+  ["a square over 2", { hitSquareHalfTiles: 2.01 }, "hitSquareHalfTiles must be at most 2"],
+  ["a body", { body: { shape: "rectangle", widthTiles: 1, heightTiles: 1 } }, "body must not be authored with hitSquareHalfTiles"],
+  ["both fields", { hitCircleRadiusTiles: 0.8 }, "hitCircleRadiusTiles must not be authored with hitSquareHalfTiles"],
+  ["a circle over 2", { hitSquareHalfTiles: undefined, hitCircleRadiusTiles: 2.5 }, "hitCircleRadiusTiles must be at most 2"],
+  ["a staged motion", { motion: { kind: "staged", firstStageSeconds: 1, nextProjectileId: "q" } }, "hitSquareHalfTiles must not be authored on a staged projectile"],
+  ["a bomb", { type: "bomb", speedTilesPerSecond: undefined, motion: undefined }, "bomb"],
+])("validateProjectile rejects a point shot with %s", (_name, extra, message) => {
+  const entry = Object.fromEntries(Object.entries({ ...POINT_PROJECTILE, ...extra }).filter(([, value]) => value !== undefined));
+  expect(() => validateProjectile(entry, "p", TEST_STEP_SECONDS)).toThrow(message);
+});
+
+test("validateProjectile still needs a body or an appearance when a shot has no area", () => {
+  const { hitSquareHalfTiles: _half, ...none } = POINT_PROJECTILE;
+  expect(() => validateProjectile(none, "p", TEST_STEP_SECONDS)).toThrow("must define a body, an appearance or both");
+});
+
+test.each([
+  { kind: "linear", rangeTiles: 6 },
+  { kind: "accelerating", delaySeconds: 0, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 2, rangeTiles: 3 },
+  { kind: "turning", delaySeconds: 0, accelerationTilesPerSecondSquared: 1, finalSpeedTilesPerSecond: 2, rangeTiles: 3, turnRateDegreesPerSecond: 10 },
+])("validateProjectile rejects an authored motion spin on a $kind shot and names the appearance", (motion) => {
+  expect(() =>
+    validateProjectile({ ...VALID_PROJECTILE, motion: { ...motion, spinDegreesPerSecond: 240 } }, "spin", TEST_STEP_SECONDS),
+  ).toThrow(/motion\.spinDegreesPerSecond.*spinDegreesPerSecond on the appearance/);
+});

@@ -8,6 +8,8 @@ import type {
 import type { AttackClockState, EnemyState, Vector2 } from "../models";
 import { nextUnitRandom, pickRandom } from "./state";
 import type { SimulationState } from "./state";
+import { seedFromUnit, unitAt } from "./random";
+import { wrapDegrees } from "../math";
 import { activeAttacks } from "./phase-queries";
 import { archetypeOf, projectileOf } from "../config/encounter/lookup";
 import { createBomb } from "./bombs";
@@ -21,6 +23,7 @@ import {
   scatterDrawCount,
   shotSpawnTiles,
 } from "./patterns";
+import type { ResolvedBearing } from "./patterns";
 
 /**
  * Advances every enemy's attack clocks and fires each one's volley when due.
@@ -226,6 +229,41 @@ function emitSelected(
   });
 }
 
+type RandomSets = NonNullable<NonNullable<AttackSpec["volleyOrigins"]>["randomSets"]>;
+
+/** The number of the set that `unit`, a value in [0, 1), picks in proportion to the weights, never the set `skip`. */
+function weightedSet(randomSets: RandomSets, unit: number, skip = -1): number {
+  const weightOf = (index: number) => (index === skip ? 0 : randomSets[index].weight);
+  let left = unit * randomSets.reduce((sum, _set, index) => sum + weightOf(index), 0);
+  let drawn = 0;
+  while (drawn < randomSets.length - 1 && left >= weightOf(drawn)) left -= weightOf(drawn++);
+  return drawn;
+}
+
+const weightedIndices = (randomSets: RandomSets, unit: number): readonly number[] => randomSets[weightedSet(randomSets, unit)].indices;
+
+/**
+ * Gap E21: the set beat `beat` of a `neverRepeats` group draws, from the group's seed alone: beat 0 among all sets,
+ * every later beat among all but the one before. Replayed from beat 0 on each call, so the answer never depends on
+ * which attack asks first. shortcut: O(beat) per volley, fine for a fight's few dozen beats; memoise if one runs thousands.
+ */
+function neverRepeatingSet(randomSets: RandomSets, seed: number, beat: number): readonly number[] {
+  let drawn = weightedSet(randomSets, unitAt(seed, 0));
+  for (let n = 1; n <= beat; n++) drawn = weightedSet(randomSets, unitAt(seed, n), drawn);
+  return randomSets[drawn].indices;
+}
+
+/**
+ * The seed of one `drawGroup`, kept on the marks of the group's first attack and drawn by whichever
+ * of its volleys fires first. A seed and not a list of draws, so beats may overlap, end early or run
+ * for ever; the marks carry it across sub-phases and into every copy of the state.
+ */
+function drawGroupSeed(state: SimulationState, enemy: EnemyState, drawGroup: string): number {
+  const attacks = activeAttacks(archetypeOf(state.config, enemy.archetypeId), enemy);
+  const first = attacks.findIndex((attack) => attack.volleyOrigins?.drawGroup === drawGroup);
+  return (enemy.attackClocks[first].marks!.drawGroupSeed ??= seedFromUnit(nextUnitRandom(state)));
+}
+
 /**
  * DC-V51-3: which entries of `positionsTiles` this volley fires from. A cycling
  * origin uses `volleysFired mod positionsTiles.length` and draws nothing. A
@@ -233,28 +271,32 @@ function emitSelected(
  * companion chance (if authored), then the companion step choice when it
  * succeeds; the drawn indices are reused by every volley of that group.
  * `randomSets` also draws once per group: one set, in proportion to its weight.
+ * With a `drawGroup` that set belongs to the beat, the burst's index, for every
+ * attack of the group.
  */
 function volleyOriginIndices(
   state: SimulationState,
+  enemy: EnemyState,
   attack: AttackSpec,
   clock: AttackClockState,
   groupIndex: number,
 ): readonly number[] {
   const origins = attack.volleyOrigins!;
   const count = origins.positionsTiles.length;
-  const { randomSets } = origins;
+  const { randomSets, drawGroup } = origins;
   if (origins.selection !== "random" && randomSets === undefined)
     return [clock.volleysFired % count];
+  if (randomSets !== undefined && drawGroup !== undefined)
+    return origins.neverRepeats
+      ? neverRepeatingSet(randomSets, drawGroupSeed(state, enemy, drawGroup), groupIndex)
+      : weightedIndices(randomSets, unitAt(drawGroupSeed(state, enemy, drawGroup), groupIndex));
   if (
     clock.volleyOriginGroupIndex !== groupIndex ||
     clock.volleyOriginIndices === undefined
   ) {
     if (randomSets !== undefined) {
-      let left = nextUnitRandom(state) * randomSets.reduce((sum, set) => sum + set.weight, 0);
-      let drawn = 0;
-      while (drawn < randomSets.length - 1 && left >= randomSets[drawn].weight) left -= randomSets[drawn++].weight;
       clock.volleyOriginGroupIndex = groupIndex;
-      clock.volleyOriginIndices = randomSets[drawn].indices;
+      clock.volleyOriginIndices = weightedIndices(randomSets, nextUnitRandom(state));
       return clock.volleyOriginIndices;
     }
     const primary = Math.min(count - 1, Math.floor(nextUnitRandom(state) * count));
@@ -290,7 +332,7 @@ function volleyOriginTilesList(
   const drawStep = () =>
     Math.floor(nextUnitRandom(state) * (2 * jitterSteps + 1)) - jitterSteps;
   const scale = jitterTiles / jitterSteps;
-  return volleyOriginIndices(state, attack, clock, groupIndex).map((index) => {
+  return volleyOriginIndices(state, enemy, attack, clock, groupIndex).map((index) => {
     const position = positionsTiles[index]!;
     const jitterX = drawStep();
     const jitterY = drawStep();
@@ -299,6 +341,31 @@ function volleyOriginTilesList(
       y: centre.y + position.y + jitterY * scale,
     };
   });
+}
+
+/**
+ * Whether a `playerWithinDegrees` attack may fire this volley. The gate is read at every shot of a burst,
+ * and once it is false the burst is over. The cadence and the random draws go on as if it had fired.
+ */
+function playerGateOpen(
+  clock: AttackClockState,
+  shotIndex: number,
+  withinDegrees: number,
+  playerTiles: Vector2,
+  originTiles: Vector2,
+  bearings: readonly ResolvedBearing[],
+): boolean {
+  const open =
+    (shotIndex === 0 || !clock.burstEnded) &&
+    bearings.every((bearing) => {
+      const from = shotSpawnTiles(originTiles, bearing);
+      const toPlayerRadians = Math.atan2(playerTiles.y - from.y, playerTiles.x - from.x);
+      const heading = bearing.headingRadians ?? bearing.bearingRadians;
+      const turnDegrees = wrapDegrees(((toPlayerRadians - heading) * 180) / Math.PI);
+      return Math.min(turnDegrees, 360 - turnDegrees) <= withinDegrees;
+    });
+  clock.burstEnded = !open;
+  return open;
 }
 
 /** Fires one volley of `attack` from `enemy` at the current simulation time. */
@@ -365,6 +432,11 @@ function fireVolley(
       secondsSinceEpoch: Math.max(0, state.elapsedSeconds - clock.epochSeconds),
       drawnUnitRandoms,
     });
+    if (
+      attack.playerWithinDegrees !== undefined &&
+      !playerGateOpen(clock, shotIndex, attack.playerWithinDegrees, state.player.positionTiles, originTiles, bearings)
+    )
+      continue;
     for (const bearing of bearings) {
       const spawnTiles = shotSpawnTiles(originTiles, bearing);
       const headingRadians = bearing.headingRadians ?? bearing.bearingRadians;

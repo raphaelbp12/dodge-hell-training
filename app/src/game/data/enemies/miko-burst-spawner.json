@@ -1,0 +1,90 @@
+{
+  "comment": "Dancer Miko's Floral Burst (sheet section 6): a hidden, stationary spawner at the centre. Every 6.4 s it places the fan's caster and, 3.6 s into the cycle, the wall's caster, each at its own draw of three bearings. It is gone after 22.7 s, so the fourth wall's caster, due at 22.8 s, never comes (the source's last warning has no wall).",
+  "drawAs": "hidden",
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 1,
+    "heightTiles": 1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "despawnAfterSeconds": 22.7,
+  "spawnWaves": [
+    {
+      "archetype": "miko-fan-caster",
+      "firstSpawnSeconds": 0.0166667,
+      "everySeconds": 6.4,
+      "maxConcurrent": 1,
+      "patterns": [
+        [
+          {
+            "x": 0.5,
+            "y": 0
+          }
+        ],
+        [
+          {
+            "x": 0.433013,
+            "y": 0.25
+          }
+        ],
+        [
+          {
+            "x": 0.25,
+            "y": 0.433013
+          }
+        ]
+      ],
+      "patternSelection": "random"
+    },
+    {
+      "archetype": "miko-wall-caster",
+      "firstSpawnSeconds": 3.6,
+      "everySeconds": 6.4,
+      "maxConcurrent": 1,
+      "patterns": [
+        [
+          {
+            "x": 0.5,
+            "y": 0
+          }
+        ],
+        [
+          {
+            "x": 0.433013,
+            "y": 0.25
+          }
+        ],
+        [
+          {
+            "x": 0.25,
+            "y": 0.433013
+          }
+        ]
+      ],
+      "patternSelection": "random"
+    }
+  ],
+  "phases": [
+    {
+      "id": "wait",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "attacks": []
+    }
+  ]
+}

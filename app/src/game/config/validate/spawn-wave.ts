@@ -1,4 +1,5 @@
 import type { Vector2 } from "../../models";
+import type { AuthoredArchetype } from "./monster";
 import {
   finiteNumber,
   frozenList,
@@ -121,5 +122,27 @@ export function validateSpawnWaves(
           ),
         ),
       });
+  });
+}
+
+/** DC-V60-8 (added after review): the early exit counts by owner and archetype, so no other source may spawn it alive. */
+export function rejectUncountedSpawnSources(id: string, archetype: AuthoredArchetype): void {
+  archetype.phases.forEach((phase, index) => {
+    if (!phase.exitWhenSpawnsDestroyed) return;
+    const path = `enemies.archetypes.${id}.phases[${index}].exitWhenSpawnsDestroyed`;
+    // `validatePhase` has already refused the field without phase-level spawns.
+    for (const { archetype: spawned } of phase.spawns!) {
+      if (phase.subPhases?.some((sub) => sub.spawns?.some((spawn) => spawn.archetype === spawned)))
+        reject(path, `cannot be used when a sub-phase of the same phase also spawns ${spawned}`);
+      if (archetype.spawnWaves?.some((wave) => wave.archetype === spawned))
+        reject(path, `cannot be used when a spawn wave also spawns ${spawned}`);
+      const keptByEarlier = archetype.phases.slice(0, index).some((earlier) =>
+        [...(earlier.spawns ?? []), ...(earlier.subPhases ?? []).flatMap((sub) => sub.spawns ?? [])].some(
+          (spawn) => spawn.archetype === spawned && !spawn.despawnOnExit,
+        ),
+      );
+      if (keptByEarlier)
+        reject(path, `cannot be used when an earlier phase keeps ${spawned} alive on exit`);
+    }
   });
 }
