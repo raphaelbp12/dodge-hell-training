@@ -91,7 +91,7 @@ test("only Orrery, Kitsune Umi, Switchyard and Dancer Miko ship zones, and they 
 test("only Orrery, Kitsune Umi, Leucoryx, Switchyard and Dancer Miko carry their own normal-fight survive goals", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
     expect(config.surviveSeconds, id).toBe(
-      id === "orrery" ? 210 : id === "kitsune-umi" ? 288 : id === "switchyard" ? 240 : id === "leucoryx" ? 60 : id === "dancer-miko" ? 272.8 : undefined, // Miko: 60 + 46.4 + 60 + 46.4 + 60 s of her five phases
+      id === "orrery" ? 210 : id === "kitsune-umi" ? 288 : id === "switchyard" ? 240 : id === "leucoryx" ? 60 : id === "dancer-miko" ? 425.6 : undefined, // Miko: the sum of her eight phases
     );
 });
 

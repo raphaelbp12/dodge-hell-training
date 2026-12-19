@@ -116,6 +116,10 @@ export const LOOKS: Readonly<Record<string, Look>> = {
   "miko-edge-spawner": { kind: "none", accent: c.ink },
   "miko-walker-1": { kind: "none", accent: c.ink },
   "miko-walker-2": { kind: "none", accent: c.ink },
+  // Floral Burst: a hidden spawner and its two hidden casters, which only give the fans their heading.
+  "miko-burst-spawner": { kind: "none", accent: c.ink },
+  "miko-fan-caster": { kind: "none", accent: c.ink },
+  "miko-wall-caster": { kind: "none", accent: c.ink },
 };
 
 /** A shadow only, so an archetype added later is still grounded. */

@@ -134,7 +134,42 @@ The owner asked on 2026-12-19 for the wiki's projectile sprites. Each was read f
 
 The character is about 26 pixels wide without its sword, and ours is 0.556 tiles wide. Its 35 pixels of height are the 0.778 tiles our character had before its hitbox, and with it its drawing, was cut to 0.467. Both give about 45 screenshot pixels for one of our tiles, so a petal (34 pixels, 0.75 tiles) keeps its ratio to the character's width. It looks larger next to our character's height than in the original, because of that cut. The bolts are not in the screenshot; they take the leaf's scale, as both come from an 8x8 sheet. At equal size a cell of the 16x16 sheet is drawn half as large as a cell of an 8x8 sheet, within 2%.
 
-Miko herself is our own drawing, on the boss card and in the fight. In the screenshot one of her cells is 6.19 pixels, which is 7.27 cells for one of our tiles, so she stands 2.2 tiles tall; her shots leave from 86% of the way down, near her feet. Her 1.4-tile body is not drawn. It never matters in this phase: she deals no contact damage and cannot be hurt.
+Miko herself is our own drawing, on the boss card and in the fight. The client draws a character with its feet on its position and a shot 0.5 tiles above its point; we draw shots on their points, so her feet stand 0.5 tiles below her position, at 1000 / 140 = 7.143 cells a tile (16 rows, 2.24 tiles; `positionShare` 0.777). Her 2.0 x 2.0 struck area is centred on her position and she can pass the walls (`ignoresWalls`).
+
+### Floral Burst
+
+Sheet section 6 (damage, 46.4 s on the clock, `strikeClockMultiplier` 2, 5.2 s of rest after it). She walks to the centre at 8 tiles/s and stays. Eighteen fires, 35 attacks, all tested in `dancer-miko-floral-burst.test.ts` against the sheet's check values.
+
+| Fire | How it is built | Difference from the script |
+| ---- | --------------- | -------------------------- |
+| P1 to P8 (warnings, fans, walls) | A hidden `miko-burst-spawner` (22.7 s) places `miko-fan-caster` every 6.4 s and `miko-wall-caster` 3.6 s into each cycle, each at its own draw of 0.5 tiles from the centre at bearing 0, 30 or 60. A caster walks to the centre at 0.1 tiles/s, so its heading is its bearing + 180; its four-arm rings use `aim: "front"` and leave from the centre (`volleyOrigins`), so all fires of one half-cycle share one random angle | The first warning of each cycle leaves two steps late (one for the caster's birth, one for its first heading). This stays: the first cycle starts with the phase, so the caster cannot be born earlier, and a caster's first heading needs a step of its own (a `front` ring reads it); a later cycle could start two steps early, but then the cycles would not be the same as the first. Caster times are written from its birth: the fan at 1.9833 s, the second warning at 0.7833 s |
+| P6 at 22.8 s | A boss attack, a `one-of` of three turned rings | None. The wall caster of that cycle is never born because the spawner is gone at 22.7 s |
+| P9 to P16 | The eight leaf fires, copied from Beauty is Solitary | A fan takes one of 15 bearings 2.5 degrees apart instead of any within 17.5 |
+| P17, P18 | Two attacks each, `FROM-LIST` of the 12 places of the two helpers on a turning circle | None |
+
+Gap G6: the warning is a harmless moving shot; `staged` makes it harmless while it flies. The spin of the drawings (gap G7) and the hit area (the point rule of `projectiles.json`) are as in every phase.
+
+### Youthful Spring
+
+Sheet section 7 (damage, 46.4 s, 5.2 s of rest after it). She follows the circle of 4.9 tiles at 31.6 degrees/s; fourteen fires, 23 attacks, tested in `dancer-miko-youthful-spring.test.ts`.
+
+| Fire | How it is built | Difference from the script |
+| ---- | --------------- | -------------------------- |
+| Y1, Y2 | Rings of one arm that turn as fast as she does (no heading is read), `ARM(6, 18)` and a single mine | For the first 0.65 s she is up to 0.60 tiles off the source's place; she shoots first at 3.0 s |
+| Y3, Y4 | Five attacks of full circles on a wheel turning back 8.6 degrees/s, from the centre, marks on a period of 4.8 s | The path of the blossoms is within 0.027 tiles |
+| Y5, Y6 | Eight attacks, a warning and a triple for each corner, with `drawGroup`: one draw per 2.4 s picks the corner, so the warning and its four triples leave the same corner | The triple takes one of 19 angles 5 degrees apart instead of any within 45. A corner never comes twice in a row (`neverRepeats`); the warning flies at an even 2.66 tiles/s (gap G6) |
+| Y7 to Y14 | The eight leaf fires | As in Floral Burst |
+
+The marker that circles at radius 5 never shoots and is not built: it has no shot, no hit and no drawing, so nothing a player can see or meet differs, and it would use one of the four minion places (the cap of the fight, reached in Vestiges of Bygone Seasons).
+
+### Finale
+
+The extract's script repeats Beauty is Solitary for 60 s with the title "Finale" and, in that phase, the conditions of all three dancers: Sick, Drought, Pet Stasis and Silenced (`phase-8-finale`). The phase is a copy of phase 1 made by script (`dancer-miko-finale.test.ts` proves that its fifteen attacks equal phase 1's and that its first 20 s fire the same shots step for step), so every difference listed for Beauty Is Solitary above holds here too.
+
+| Ours | Source | Why |
+| ---- | ------ | --- |
+| She walks to the centre at 8 tiles/s at the start, and the lantern starts at the arena centre | She is where the previous phase left her, the lantern at her side | The attacks that leave from her place (the two petal spirals) must leave from the centre, as in phase 1 |
+| The wiki describes a fight of its own ("Petals carried by the Wind") | The extract repeats her first lantern phase | Owner decision 2026-12-19: the extract is followed |
 
 ## Shots Against The Wiki
 
