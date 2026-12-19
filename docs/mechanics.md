@@ -991,6 +991,10 @@ Kitsune Umi is a survive encounter in the 20 x 22 tile `umi-room` rectangle; its
 - **Rules.** Every attack of a group needs `marks` with the same `periodSeconds` and the same number of bursts, and `jitterTiles` 0. `stopAfterSeconds` may differ. A name used by one attack only is an error, and so is a name used both by a phase's own attacks and by one of its sub-phases.
 - **Randomness.** The first volley of a group takes one number from the seeded stream, and beat n is value n of a stream of its own that starts there. The number is kept with the marks of the group's first attack, so it lasts across sub-phases, is drawn afresh when the phase is entered again, and is part of every copy of the state. Draws are independent: the same place can come twice in a row. An attack without a `drawGroup` draws as before.
 
+### Never The Same Place Twice (`drawGroup` with `neverRepeats`)
+
+`volleyOrigins.neverRepeats: true` (gap E16 of [the engine gaps](exalted-sanctum/engine-gaps.md); only `true`, only with `randomSets` and a `drawGroup`) changes how a group draws: beat 0 draws among all sets, and beat n draws, by weight, among all sets except the one beat n-1 drew. Every attack of the group must author it alike and the group needs at least two sets (the validator rejects it otherwise). The answer for a beat is derived from the group's seed alone, replayed from beat 0, so it never depends on which attack asks first or when. Without the field the drawn places are exactly as before.
+
 ### A Shot Only With The Player In Front (`playerWithinDegrees`)
 
 An attack may set `playerWithinDegrees` (gap E2 of [the engine gaps](exalted-sanctum/engine-gaps.md)), above 0 and below 180. At each shot of a burst the engine takes the direction from the place the shot would leave to the player. The shot leaves only if that direction is at most this many degrees, to either side, from the shot's heading. A shot held back ends its burst: the later shots of the same burst stay out even if the player comes back in front.
