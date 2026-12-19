@@ -375,4 +375,49 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 - Random circles step by 10 degrees in rows 1 and 3 (up to 5 off) and 7.5 in row 2 (up to 3.75 off).
 - He is up to 1.1 s late on his circle at the start.
 
+## Phase 8: Tears In The Rain (finale, lantern, 60 s)
+
+**MV-5 variant: "drops in turn".** The script draws one of five drop sets per drop; here they come as 0, 1, 2, 3, 4, 0, ... The rows of the two side streams stay random.
+
+**Boss**: (0, -3.5), (1.6, -3.5), (-1.6, -3.5) and back at 1 tile/s, a lap of 6.4 s. Engine: 30 `move-to-point` sub-phases written out one after the other: (1.6, -3.5) in 1.6 s at 8 tiles/s, (-1.6, -3.5) in 3.2 s at 1 tile/s, (0, -3.5) in 1.6 s, and so on. Do not loop three sub-phases: the fast first one would come back every lap.
+
+**Lantern**: the loop (0, 3), (-3.6, 3), (3.6, 3) at 2 tiles/s, a lap of 7.2 s, chased at 3 tiles/s and caught at 1.8 s at (-3.6, 3). Engine: 29 `move-to-point` sub-phases, first at 0.6, 1.2 and 1.8 s: (-0.441, 1.723), (-1.828, 2.808), (-3.6, 3), then end to end at 2 tiles/s.
+
+| # | Shooter | Shot | Count x gap | Period | First | Angle | Place | Stops | Engine (rig, rows 5 to 7 on the boss) |
+| - | ------- | ---- | ----------- | -----: | ----: | ----- | ----- | ----- | ------ |
+| 1 | H3 | H3:14 | 1 | 0.8 and 0.6 in turn | 0.6 | 0 | (-8.5, y), y random 0 to 6 | end | two attacks: `ONE(0)`, `volleyOrigins` with the 7 places and `selection: "random"`, `MARKS([0.6], 1.4)` and `MARKS([1.4], 1.4)` |
+| 2 | H4 | H4:5 | 1 | 0.8 and 1.0 in turn | 0.6 | 0 | the same 7 places | end | four attacks because the wave changes side (**G4**): `ONE(0)` at 0.6 and 1.4, the mirrored shot `ONE(-39.9802)` at 2.4 and 3.2, all with period 3.6 |
+| 3 | H1 x 18 | H1:28 | 1 each | 0.4 | 0.4 | 0 | (-8.5, b + v), v = -12.5 to -1.5 and 7.5 to 12.5 | end | 30 attacks, one per beat of a 12 s cycle (**G4**): beat k = 0 to 29 is `ONE(0)` for even k and the mirrored shot `ONE(-51.3167)` for odd k, `ALL(18 places)`, `MARKS([0.4 + 0.4 k], 12)` |
+| 4 | H2 | H2:27, H2:28, H2:29 | 4 in all | 1.41, then 1.2, then 1.0 | 0 | 90 | (x, -10), one random set | end | 14 attacks, one per set and shot: `ONE(90)`, `ALL(its places)`, `marks.bursts`: one inner burst per time, period 120 |
+| 5 | G | G:10 | 8 x 45 | 2.8 | 24.3 | random | the moving boss | 35.5: five volleys | boss: `RANDOM(8, 0, 45, 12)`, `MARKS([24.3], 2.8, 35.5)` |
+| 6 | G | G:10 | 9 x 40 | 1.4 | 35.7 | random | the moving boss | end | boss: `RANDOM(9, 0, 40, 12)`, `MARKS([35.7], 1.4)` |
+| 7 | G | G:9 | 4 x 17, 16 or 15 in each of 5 arms 72 apart | nine times | 14.3 | 12 | the moving boss | 39.8 | boss: three attacks `RING(5, 0, 12 + 1.5 gap, 0, 0)` with `FAN(4, 3 gap)`: gap 17 at 14.3, 17.3, 20.3; gap 16 at 25.7, 28.5, 31.4, 34.1; gap 15 at 37.0, 39.8 |
+| 8 | HD | HD:2, invisible | 60 x 6 | 13.67 | 0.2 | random | (0, 0) | end | **left out**: 0 damage, and its only effect stops pets for 10 s |
+
+- **The rain's b**: 1.875 - 1.25 min(u, 6 - u), held within ±1.76, with u = (T - 1.6) mod 6. From 0.4, every 0.4 s: 0.375, 0.875, 1.375, 1.76, 1.375, 0.875, 0.375, -0.125, -0.625, -1.125, -1.625, -1.625, -1.125, -0.625, -0.125, and again. So the open band between v = -1.5 and 7.5 moves up and down by 1.76 tiles.
+- **Drop times**: the next one is 1.41 s later while T < 22.5, 1.2 s while T < 35.6, then 1.0 s. That is 52 drops: 0, 1.41, 2.82, .. 22.56, 23.76, .. 34.56, 35.76, 36.76, .. 59.76.
+- **Drop sets** (x and shot): 0: -6 H2:29, 0 H2:28, 1 H2:27, 4 H2:28. 1: -4 H2:27, -3 H2:28, 1 H2:27, 6 H2:28. 2: -7 H2:27, -5 H2:28, 3 H2:29, 5 H2:28. 3: -2 H2:27, -1 H2:28, 3 H2:29, 6 H2:27. 4: -5 H2:27, -2 H2:28, 2 H2:29, 7 H2:29. Set 1 has no H2:29.
+- **Stages**: the script names four, at 0, 13.3, 23.0 and 35.8 s (Gentle, Moderate, Intense, Climax). They only show a message; the fires above already hold their own times.
+
+**Check values**
+
+| Row | First three volleys |
+| --- | ------------------- |
+| 1 | 0.6, 1.4, 2.0 (then 2.8): heading 0, x -8.5 |
+| 2 | 0.6, 1.4, 2.4 (then 3.2): the first two bend clockwise first (south), the next two the other way |
+| 3 | 0.4: y -12.125 to -1.125 and 7.875 to 12.875; 0.8: 0.5 further south, mirrored; 1.2: 0.5 further again |
+| 4 | 0 at x -6, 0, 1, 4; 1.41 at -4, -3, 1, 6; 2.82 at -7, -5, 3, 5 |
+| 5, 6 | 24.3 (-1.3, -3.5), 27.1 (1.5, -3.5), 29.9 (-1.1, -3.5); 35.7 (-0.5, -3.5), 37.1 (-1.3, -3.5), 38.5 (0.1, -3.5) |
+| 7 | 14.3 (1.5, -3.5): 12, 29, 46, 63 and + 72 a; 17.3 (-1.3, -3.5); 20.3 (1.1, -3.5) |
+
+**Remaining differences**
+
+- The drop sets come in a known order, so a player can learn them. Random sets would let the three shots of one drop come from different sets (**G3**).
+- In row 2 each of the seven rows changes its side on its own in the script; ours changes by volley. Each shot still bends to one of the two sides, but not always the same one.
+- The mirrored waves are within 0.048 tiles of the script's curves.
+- One rain volley leaves at exactly 60.0 s in ours and ends with the phase.
+- Random circles step by 3.75 and 3.33 degrees (under 1.9 off).
+- Genji is up to 0.5 tiles off during his first 1.6 s, the lantern up to 0.16 tiles during its first second.
+- The sky turns almost black in the script (tint 0x0A0F14). That is the arena's drawing, not this sheet's.
+
 <!-- NEXT -->
