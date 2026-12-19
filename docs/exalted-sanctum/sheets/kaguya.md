@@ -1,0 +1,74 @@
+# Drummer Kaguya: Phase Sheet
+
+Unit A2 of [the plan](../moonlight-village-plan.md). Read from the extract's script (`MoonlightVillage.cs` and `MoonlightVillage.Festival.cs`), its object XML and its dungeon document, and checked against the engine's validators and simulation. Where the dungeon document and the script differ, **the script wins** and the row says so. Values only: no script code is copied. Nothing here is decided: each choice is labelled "pick" and can be overturned.
+
+## How To Read This Sheet
+
+- **Time** is seconds from the start of the phase. The script ticks every 0.2 s, so every time is a multiple of 0.2 s unless a row says otherwise. A fire that is "due" runs on the first tick at or after its time.
+- **Angles** agree with ours: 0 is east, 90 is south, positive is clockwise on screen. **Places** are offsets from the fight centre in tiles (x east, y south). The fight centre is the arena centre of `moonlight-courtyard` (rectangle, half-width 7.5, half-height 9).
+- **Shooter**: `K` is Kaguya (her own projectile table), `H1` to `H4`, `HA` to `HD` are "MV Pattern Helper <x>", each with its own table. `K-4` means shot 4 of the table. The [Shots](#shots) section converts each one once.
+- **Volley** `n, gap`: `n` shots at `first`, `first + gap`, ... degrees, **not centred**. A full circle is a ring.
+- **Engine field** names our JSON. `gap` means no data-only way exists, or the nearest one loses something; the [Gaps](#gaps) section says what. A hidden helper is an archetype with `drawAs: "hidden"` spawned by the phase's `spawns`; a helper cannot stand outside the arena (its body is clamped), so a ring with `emitterRadiusTiles` on a hidden enemy at the centre is used for every helper that stood outside it.
+- Phases are listed in the plan's order: 1 Rhythm of an Empty Heart (lantern), 2 Thunder Dome (damage), 3 Chorus of Thundering Drums (lantern), 4 Lightning Rod (damage), 5 Sonic Projection (damage), 6 Unfaltering Drums (damage), 7 Light within the Storm (finale, lantern).
+- Rules shared by every row of the same kind:
+  - **Lantern phase**: `exitAfterClockSeconds: 60`, `surviveZone` as Miko's (1.75 tiles, `clockMultiplier: 2`). The script gives each lantern phase 30 steps of 10 ticks of 0.2 s: 60 s alone, 36 s close (within 1.75 tiles), 54 s near (within 3.5 tiles). **The finale is the same rule: 60 s.** Only its notices (at 0, 12.1, 27.3 and 39.4 s), tint and flame timers differ.
+  - **Damage phase**: `exitAfterClockSeconds: 43.5` and `strikeClockMultiplier: 2` (43.5 s alone).
+  - **Player conditions** a lantern phase keeps: Kaguya's own aura is Pet Stasis and In Combat. Neither exists here, so her six non-finale phases keep **nothing** (`playerConditions: []`, a recorded difference). The finale keeps every aura of the dungeon: Sick, Drought, Silenced, In Combat and Pet Stasis; ours are `playerConditions: ["sick", "drought", "silenced"]`.
+  - **Projectile conditions** that do not exist here are dropped, each named in the Shots table: Stunned, In Combat and the pet-only Stasis (the converter skips the last by itself).
+  - **Lantern movement** is placed directly by the script on the circle named in each phase. Ours is a hidden `orbit` archetype spawned by the boss's phase (`spawns`, `startPhaseIndex`) with `radiusTiles`, `degreesPerSecond` (the script's spin), `direction: "cw"` for positive spin, `approachSpeedTilesPerSecond: 3` and `initialPhaseDegrees`. `initialPhaseDegrees` only applies when the lantern is born exactly on the ring (or at distance 0 from the centre); otherwise its start bearing is the bearing of its birth point. So each lantern is born by `offsets-from-owner` at the ring's start point, relative to an owner standing at the centre.
+
+## 1. Rhythm Of An Empty Heart (lantern)
+
+| Item | Value |
+| ---- | ----- |
+| Kind, clock | lantern, `exitAfterClockSeconds: 60` |
+| Conditions kept on the player | none that exist here (script: Pet Stasis, In Combat) |
+| MV-5 variant | none: the script has one version of this phase |
+| Lantern | placed directly on a circle of radius 3, start angle 180 (born at (-3, 0)), spin +360/21 = 17.142857 degrees per second clockwise (one lap in 21 s). `orbit {radiusTiles 3, degreesPerSecond 17.142857, direction "cw", approachSpeedTilesPerSecond 3, initialPhaseDegrees 180}`, born by `offsets-from-owner` at (-3, 0) |
+| Boss | walks at 6 tiles per second to a station on a circle of radius 7 around the centre. Until 7.9 s the station angle `s0` is one random value. From 7.9 s the stations come in windows of 5.83 s: she holds at `b = s0 - 86.3 * m` for 3.0 s (m = 0, 1, 2 ...), then slides along the circle by -86.3 degrees (counter-clockwise) over 2.83 s, which is the next window's `b`. All five ring fires of a station happen while she holds (0.5 to 2.92 s into the window). |
+| Boss, our fields | nearest exact way: two sub-phases per window (`subPhases` with `durationSeconds` 3.0 and 2.83), each with `movement: move-to-point {target: {x, y} at radius 7 and angle b, speedTilesPerSecond}` (the slide is a chord of 9.58 tiles at 3.4 tiles per second: it cuts up to 1.9 tiles inside the circle) and the ring attacks inside the holding sub-phase, whose clocks restart on entry. `s0` is random in the script; one fixed pick is fine (north, 270). Smaller: one `orbit {radiusTiles 7, degreesPerSecond 14.8, direction "ccw"}`: the boss then never holds still, and the rings leave from a point up to 4.3 tiles from the script's. Neither is a gap. |
+
+### Fires
+
+| # | Shooter | Shot | Shots, gap | Every | First | Angle | Place | Engine field |
+| - | ------- | ---- | ---------- | ----- | ----- | ----- | ----- | ------------ |
+| R1 | H4 | H4-0 | 4 single shots (a pinwheel) | 0.2 | 0 | headings 0, 90, 180, 270 | from the points (0, 11), (-11, 0), (0, -11), (11, 0) in that order, fixed | on a hidden enemy at the centre: `ring {arms 4, emitterRadiusTiles 11, initialPhaseDegrees 90, clockwiseDegreesPerSecond 0, shotHeadingOffsetDegrees -90}`, `cadence {shotsPerBurst 1, cooldownAfterLastShotSeconds 0.2, initialDelaySeconds 0}` |
+| R2 | H2 | H2-13 | same pinwheel | 0.2 | 2.2 (helper made at 2.0, fires from the next tick) | same | same, radius 9 | same with `emitterRadiusTiles 9`, `initialDelaySeconds 2.2` |
+| R3 | H3 at (ax, ay + 10 sy) | H3-19 | 9 single shots at x = ax + 2.8 i, i = -4..4 | one wall every 2.82 s from 0; five volleys per wall | wall start + 0.18, 0.38, 0.58, 0.8, 1.0 (the script's timers round up to the next 0.2 s tick) | heading 90 if sy < 0, else 270 | the row lies across the arena at y = ay + 10 sy, 10 tiles from the anchor, so outside the arena | `volleyOrigins.randomSets` of 9 indices each, `marks {bursts [[0.18, 0.38, 0.58, 0.8, 1.0]], periodSeconds 2.82}` (one draw per burst: all five volleys use the same row), `ring {arms 1, emitterRadiusTiles 0, initialPhaseDegrees 90 or 270}`; **gap** for the random anchor and side, see G5 |
+| R4 | H3 at (ax + 10 sx, ay) | H3-19 | 9 single shots at y = ay + 2.8 i | same wall, same five times | same | heading 0 if sx < 0, else 180 | column at x = ax + 10 sx, outside the arena | same, `initialPhaseDegrees 0 or 180`; gap G5 |
+| R5 | H3 (both rows) | H3-20, the harmless warning | the same 9 positions of R3 and of R4 | with each wall | wall start + 0.18 only | as R3, R4 | as R3, R4 | the same attacks with a second projectile, `damageHp 0`; gap G2 (a zero-damage shot still counts as a hit) |
+| R6 | K | K-20 | two full rings of 10 (gap 36): angles 183 and 177 | 5.83 | 8.4, 8.81, 10.82 (station time + 0, 0.41, 2.42) | 183 and 177 (the second ring is 6 degrees back) | her own place at the station | two attacks `ring {arms 10, emitterRadiusTiles 0, initialPhaseDegrees 183 / 177}`, `marks {bursts [[8.4, 8.81, 10.82]], periodSeconds 5.83}`; nine stations fit in 60 s (8.4 to 55.04) |
+| R7 | K | K-21 | two full rings of 10: 201 and 195 | 5.83 | 9.61, 10.02 (station time + 1.21, 1.62) | 201 and 195 | her own place | two attacks, `initialPhaseDegrees 201 / 195`, `marks {bursts [[9.61, 10.02]], periodSeconds 5.83}` |
+| R8 | HD at centre | HD-2 (invisible, only a pet Stasis) | 60 shots gap 6, random start | 13.7 | 0.2 | random | centre | **omit**: nothing a player can see or feel (zero damage, pet-only condition) |
+| R9 | the arena | strike L | lightning rows, see "Beat strikes" below | 3.6 | 0 | vertical lines | see below | `bomb` attacks L1 to L4, gap G1 (data only, long) |
+| R10 | the arena | strike L | lightning crosses | 3.6 | 1.0 | vertical and horizontal lines | see below | `bomb` attacks C1 to C4, gap G1 |
+
+The dungeon document's per-station rings and wall counts agree with the script. The document says streams "cut the arena to a triangle": in the script R1 and R2 are four fixed single-shot lines each (a tangent square), with no turn.
+
+**Wall anchor.** The anchor is a point on the circle of radius 3 at angle `A`. The first wall uses a random `A0`; each later wall adds 23 degrees times the direction chosen (plus or minus one, equal chance) at the wall before. Between walls the anchor slides to the next angle in eight steps of 0.2 s, from 1.4 s after a wall (it is there when the next wall comes). `sx`, `sy` are drawn again, equal chance, for every wall, and independently. The rows of R3 and R4 are made at the same time from the same anchor.
+
+**Beat strikes.** A strike is a telegraph at the point at time `t`, a circle drawn from `t + 0.2`, and at `t + 1.2` an area of radius 0.8: damage 90, Slowed 2.0 s, armor-piercing; the lightning picture stays until `t + 3.2`. One `bomb` per strike: `rangeTiles 0` (detonates where it is made), `travelSeconds 1.2`, `detonationRadiusTiles 0.8`, `damageHp 90`, `conditions [{slowed, 2}]`, `armorPiercing true` (see Shots, "Strike L"). A beat makes **runners** that step every 0.2 s by 1.5 tiles; the first strike of a runner is on the tick the beat is made. Each runner has an inner part (inside the arena) and an outer part outside it (vertical: from |y| = 11 outward, 3 or 4 strikes, 15.5 or 14 at the edge; horizontal: from |x| = 9 outward, 3 to 5 strikes). **Outer strikes are outside the arena (half-width 7.5, half-height 9) and cannot touch the player: omit them** (462 strikes). Inner part, per runner, start and direction:
+
+- vertical line at `x = offset`, side s (-1 or +1): 13 strikes at `y = 9 s - 1.5 s k`, k = 0..12, at `t0 + 0.2 k`. The two sides strike the same 13 points in opposite orders.
+- horizontal line at `y = offset`, side s: 10 strikes at `x = 7 s - 1.5 s k`, k = 0..9, at `t0 + 0.2 k`.
+
+| Beat | Times | What it makes |
+| ---- | ----- | ------------- |
+| Line beats | 0, 3.6, 7.2 ... 57.6 (17) | at 0: vertical lines at x = -8 and x = 8, both sides each (4 runners, 52 strikes). Later: vertical lines at `d = round(sweep x, 1)` on both sides and at `-d` on side -1 (3 runners, 39 strikes) |
+| Cross beats | 1.0, 4.6, ... 58.6 (17) | a vertical line at `x = round(sweep x, 1)` on both sides and a horizontal line at `y = round(sweep y, 1)` on both sides (4 runners, 46 strikes) |
+
+Sweep values are not random: `sweep x` is a triangle wave of speed 2.8 tiles per second between -6.4 and 7.0 that is 0 at 1.0 s and first moves west to -6.4; `sweep y` is a triangle wave of speed 3.8 between -3.3 and 10 that is 0 at 1.0 s and first moves to -3.3. Both are 0 before 1.0 s. Computed at each beat time `T` as `u = T - 1.0` (0 before 1.0):
+
+| Line beat T: d | |
+| -------------- | - |
+| 3.6: -5.5, 7.2: 4.6, 10.8: -0.6, 14.4: -2.1, 18.0: 6.0, 21.6: -4.1, 25.2: 1.4, 28.8: 2.6, 32.4: -5.3, 36.0: 4.8, 39.6: -0.9, 43.2: -1.8, 46.8: 5.8, 50.4: -4.3, 54.0: 1.6, 57.6: 2.3 | |
+
+| Cross beat T: (x, y) | |
+| -------------------- | - |
+| 1.0: (0.0, 0.0), 4.6: (-2.7, 7.1), 8.2: (6.6, -0.8), 11.8: (-3.4, 7.8), 15.4: (0.7, -1.5), 19.0: (3.2, 8.6), 22.6: (-5.9, -2.3), 26.2: (4.2, 9.4), 29.8: (-0.2, -3.0), 33.4: (-2.5, 9.9), 37.0: (6.4, -2.8), 40.6: (-3.7, 9.1), 44.2: (1.0, -2.0), 47.8: (3.0, 8.4), 51.4: (-5.7, -1.3), 55.0: (4.4, 7.6), 58.6: (-0.5, -0.5) | |
+
+(These values come from a recomputation of the script's formula, not from running it. B's test types them again from the formula.)
+
+Engine fields of R9 and R10, nearest exact way (each attack is one runner kind, so that simultaneous strikes need separate attacks): `pattern ring {arms 1, emitterRadiusTiles 0}`, `projectile` the strike bomb, `volleyOrigins {positionsTiles [...], jitterTiles 0, jitterSteps 1, selection "cycle"}` holding the strike points of every beat one after another (13 or 10 per beat), `marks {bursts [[0, 0.2, ... 2.4]] (13 offsets; 10 offsets to 1.8 for horizontal), periodSeconds 3.6}` so that beat `n` takes points `13 n .. 13 n + 12`. R9: L1 (side -1 at d), L2 (side +1 at d), L3 (side -1 at -d), each with a first chunk of beat 0 (L1: x = -8 side -1, L2: x = -8 side +1, L3: x = 8 side -1), plus L4 (x = 8, side +1, beat 0 only, no period). R10: C1 (vertical, side -1), C2 (vertical, side +1), C3 (horizontal side -1), C4 (horizontal side +1), each starting at 1.0. In total 8 attacks and 1,458 strike points (676 + 782). Nothing a player would notice is lost; the cost is size. **This is gap G1** (listed in the plan's Suspected Gaps).
+
+<!-- END -->
