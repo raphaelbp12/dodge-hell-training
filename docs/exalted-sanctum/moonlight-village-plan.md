@@ -67,7 +67,7 @@ The critic's approval does not replace the independent `/code-review high <numbe
 | -- | -------- | --- |
 | MV-1 | Kaguya and Genji are encounters of their own, like Miko | each can be practised alone |
 | MV-2 | Phases come in the fixed order of the table below | random order is deferred item D46 |
-| MV-3 | Miko's finale is left out | the extract repeats one of her lantern phases, while the wiki describes a different fight |
+| MV-3 | **Replaced by MV-17.** Miko's finale is left out | the extract repeats one of her lantern phases, while the wiki describes a different fight |
 | MV-4 | The previous dancer does not join in during damage phases | a second boss on screen is a feature of its own |
 | MV-5 | Where the original draws one of several variants for a phase, each phase always uses one, and a boss's phases use different ones | the player meets most variants without an engine change |
 | MV-6 | Pull request #7 (the Queen rebuild) waits until this is merged | it changes the same engine files |
@@ -75,12 +75,13 @@ The critic's approval does not replace the independent `/code-review high <numbe
 | MV-8 | New bosses are Training only and marked Unpolished | the owner plays them before they enter a Challenge |
 | MV-9 | Wiki sprites may be copied and the recreation's timings used for this dungeon | the owner confirmed on 2026-12-19 that permission is given |
 | MV-10 | An engine change is allowed only for a row of "Suspected Gaps" or for MV-11, and only when the data-only way loses something the player would notice. Every other gap takes the data-only way | no one can approve more during the run |
-| MV-11 | A boss that can be struck has a hit area that covers her sprite. B adds an optional vertical offset to an enemy's body for this | Miko's shots leave from near her feet, so a centred body misses her head |
+| MV-11 | **Replaced by MV-17.** A boss that can be struck has a hit area that covers her sprite. B adds an optional vertical offset to an enemy's body for this | Miko's shots leave from near her feet, so a centred body misses her head |
 | MV-12 | Sizes follow "Sprite Sizes" and are never chosen by eye | the owner asked for fixed ratios |
 | MV-13 | In a study nothing is read as known. Every value of ours, every rule of these documents and every earlier explanation is challenged against the sources and recordings, and every difference is listed, however small | the owner's instruction during the run, 2026-12-19 |
 | MV-14 | The extract is the main source of truth and the wiki complements it. Where the extract gives a value, it wins. Only where both are silent does a recording of the real fight decide, then Umi Practice, then Umi Simulator, and the row says so | the owner's instruction during the run, 2026-12-19. The extract has Umi's shots but no script of her fight |
 | MV-15 | B also builds a rest between phases, `restSeconds`, as a general feature. It is never shown or counted as a phase | the owner's instruction during the run, 2026-12-19. An exception to MV-10 |
 | MV-16 | The extract's hitbox is used exactly: a shot is a point that hits within 0.5 tiles of the player on both axes. B adds an optional projectile field for it, `hitSquareHalfTiles`, and every harmful bullet of the four bosses uses it, Beauty is Solitary included | the owner's instruction during the run, 2026-12-19. An exception to MV-10; it replaces the 0.45-tile body. Best evidence, not proven for the current client: [hitbox-evidence.md](hitbox-evidence.md) |
+| MV-17 | The extracted data is always followed. Where a recording, the wiki or an earlier decision disagrees with it, the extract wins, and the engine is changed where data cannot say what it says about how a fight plays. In this run: (a) the lantern clock runs 5/3 times within 1.75 tiles and 10/9 times within 3.5, at once, and Bleeding is cured within 3.5; (b) bosses walk where the script sends them, through the arena's wall; (c) a boss's struck area is 2.0 x 2.0 tiles centred on its position, for all three, and the 35% rule of `looks.test.ts` is replaced for these three by a test for exactly that area; (d) the corner attack never draws the same corner twice in a row; (e) Miko gets the script's finale: her first lantern phase, Beauty is Solitary, once more for 60 s with the title "Finale" and the conditions of all three dancers (Sick, Drought, Pet Stasis, Silenced), so 8 phases and 425.6 s of clock. Umi is unchanged: the extract has her shots but no script of her fight, so recordings fill only what it does not say | the owner's instruction during the run, 2026-12-19. It replaces MV-3 and MV-11 and is an exception to MV-10 for the gaps E15 and E17 and for "never the same corner twice in a row" |
 
 ## Sprite Sizes
 
@@ -97,14 +98,14 @@ Everything keeps the ratio the original has between the player, the bosses and t
 1. **Crop first.** Cut a sprite to its opaque cells before its width in tiles is calculated.
 2. **One drawing, many sizes.** The three dancers and their helpers use 141 combinations of drawing and size. Store one appearance for each combination that is really fired, with the same pixels and its own `pixelsPerTile`.
 3. **A redrawn boss keeps the original's height.** If our grid has another number of rows, use `cellsPerTile = our rows / (the original's opaque rows / 7.27)`.
-4. **The hit area follows its own rule.** A shot hits by MV-16, whatever its drawing. A struck boss follows MV-11: her sprite is at least as large as her hit area and at most 35% larger, as `looks.test.ts` checks; the extract's struck area is 2.0 x 2.0 tiles. If the two disagree, change the hit area, not the sprite.
+4. **The hit area follows its own rule.** A shot hits by MV-16, whatever its drawing. A struck boss follows MV-17: her struck area is exactly the extract's 2.0 x 2.0 tiles centred on her position, and for the three dancers a test for exactly that area replaces the 35% rule of `looks.test.ts`. The sprite is not resized to fit it.
 5. **Invisible shots stay invisible.** A drawing named `Invisible` or a `Size` of 0 is not given a sprite. The sheet says what the shot is for.
 6. **Prove it.** A test holds a table of each shot's sheet and `Size`, typed from the XML, and checks every `pixelsPerTile` within 1%. In step 4, one comparison image for each dancer shows the player, the boss and each of her shots at the game's scale. Measure them in pixels: each ratio to the player's width is within 5%, or one pixel, of the calculated one. If one is off, correct its number and never its pixels.
 7. **The ratio wins over taste.** A shot that looks too small or too large stays as calculated and is listed in the final report.
 
 ## The Phases
 
-A lantern phase lasts 60 s and a damage phase 46.4 s on the clock (43.5 s until A2 corrected it), or half of that when the player does what the phase asks. The kinds alternate while both remain, and the finale comes last.
+A lantern phase lasts 60 s and a damage phase 46.4 s on the clock (43.5 s until A2 corrected it), or half of that when the player does what the phase asks. The kinds alternate while both remain, and the finale comes last. Miko's finale (MV-17) carries the conditions of all three dancers.
 
 | # | Miko | Kaguya | Genji |
 | - | ---- | ------ | ----- |
@@ -115,10 +116,10 @@ A lantern phase lasts 60 s and a damage phase 46.4 s on the clock (43.5 s until 
 | 5 | Life's Everlasting Bloom (lantern) | Sonic Projection (damage) | Downpour on the Barren Fields (lantern) |
 | 6 | Floral Burst (damage) | Unfaltering Drums (damage) | Converging Tides (damage) |
 | 7 | Youthful Spring (damage) | Light within the Storm (finale, lantern) | Surging Rapids (damage) |
-| 8 | - | - | Tears in the Rain (finale, lantern) |
-| Clock | 365.6 s | 365.6 s | 425.6 s |
+| 8 | Beauty is Solitary again (finale, lantern, titled "Finale", MV-17) | - | Tears in the Rain (finale, lantern) |
+| Clock | 425.6 s | 365.6 s | 425.6 s |
 
-That is 21 phases to port: 6, 7 and 8. The finales are counted as 60 s. If A2 finds another length, the sheet's value is used and the clock totals follow.
+That is 22 phases to port: 6, 7 and 8, plus Miko's finale. The finales are counted as 60 s. If A2 finds another length, the sheet's value is used and the clock totals follow.
 
 ## Units
 
@@ -166,7 +167,7 @@ The Stunned condition of Sonic Projection does not exist in this game. It is lef
 
 ### B - Shared Foundation
 
-1. Build the engine changes MV-10 allows and the body offset of MV-11, each with a failing test first and its documentation in `docs/mechanics.md`.
+1. Build the engine changes MV-10 allows and those of MV-17 (E15, E17, the corner rule; the body offset of MV-11 is built but unused), each with a failing test first and its documentation in `docs/mechanics.md`.
 2. Add every converted shot the sheets fire to `projectiles.json` and `projectile-appearances.json`, with pixel grids copied through the `wiki-sprites` skill and sizes from "Sprite Sizes". Name them `miko-`, `kaguya-` and `genji-`, and add the last two to the edge clamp in `projectile-textures.ts`.
 3. Update the "Licence And Provenance" section of the porting guide to MV-9.
 
@@ -174,9 +175,9 @@ If Chrome or the wiki cannot be reached, copy the pixels from the extract's spri
 
 **Accepted when** each engine change has a test that fails without it, existing encounters keep their rules versions and fingerprints, the size test of "Sprite Sizes" passes for every added shot, and each shot's damage, conditions and range equal its wiki row or the difference is recorded.
 
-### C1 - Miko, Six Phases
+### C1 - Miko, Seven More Phases
 
-Owns `enemies/miko-*.json`. Adds phases 2 to 7, gives her body the offset of MV-11, and raises `surviveSeconds` to the clock total and `rulesVersion` to `dancer-miko-paladin-v2`, once for the whole unit.
+Owns `enemies/miko-*.json`. Adds phases 2 to 8 (phase 8 is the finale of MV-17), gives her the 2.0 x 2.0 struck area of MV-17, and raises `surviveSeconds` to the clock total and `rulesVersion` to `dancer-miko-paladin-v2`, once for the whole unit.
 
 ### C2 - Genji, Eight Phases
 
@@ -251,3 +252,4 @@ The orchestrator fills this in during the run.
 | Decision taken in the run | decided | - | Umi and her lantern stay visible and idle during a rest (engine change in C4), because they are helpers of a hidden controller and would otherwise vanish for 4.5 s |
 | Decision taken in the run | decided | - | The test that a shot hits where its pixels are drawn is kept for the engine's rule, although no Umi shot uses that rule any more |
 | Dancers' footage study | done | 03e1842 | All 21 phases seen. It disagrees with the extract's choreography in about 20 places and measures the size constants as 1000, 2000 and 1000. MV-14 keeps the extract; decisions 4, 22 and 23 of owner-decisions.md |
+| MV-17: exact clock, walls, corners, finale, struck area | running | - | - |
