@@ -15,6 +15,7 @@ import { firstArmCollisionDegrees, sectorWidthDegrees, totalCoverageDegrees } fr
 import { projectileOf } from "./lookup";
 import { shortestCooldownSeconds, shotsPerVolley } from "./bounds";
 import { pathLegsProblem } from "../validate/projectile";
+import { playerGateProblem } from "../validate/attack";
 import { transformBodyVertices, validateConvexParts } from "../../simulation/geometry";
 
 export function assertPositive(value: number, name: string): void {
@@ -237,6 +238,13 @@ export function validateAttackSpec(
     throw new RangeError("An attack must have exactly one of marks and cadence");
   }
   validatePatternShape(pattern);
+  if (attack.playerWithinDegrees !== undefined) {
+    assertPositive(attack.playerWithinDegrees, "playerWithinDegrees");
+    const problem =
+      playerGateProblem(attack) ??
+      (shotsPerVolley(pattern) === 1 ? undefined : "needs a pattern of one shot: author one attack for each shooter");
+    if (problem) throw new RangeError(`playerWithinDegrees ${problem}`);
+  }
   if (attack.volleyOrigins !== undefined) {
     const { positionsTiles, jitterTiles, jitterSteps, selection, companion, randomSets, drawGroup } =
       attack.volleyOrigins;

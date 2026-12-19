@@ -293,3 +293,21 @@ test.each([
 test("drawGroupProblem reports a sub-phase that reuses a name of its phase", () => {
   expect(drawGroupProblem(groupOf(), groupOf())).toEqual({ index: 0, reason: expect.stringContaining("already used by the phase's own attacks") });
 });
+
+const ONE_SHOT = { ...VALID_ATTACK, pattern: { ...VALID_ATTACK.pattern, arms: 1 } };
+const gated = (extra: object) => () => validateAttack({ ...ONE_SHOT, playerWithinDegrees: 25, ...extra }, "attacks[0]", CATALOG_IDS, new Set());
+
+test("validateAttack keeps the player gate of a cadence that fires one shot", () => {
+  expect(gated({})()).toMatchObject({ playerWithinDegrees: 25 });
+  expect(validateAttack(ONE_SHOT, "attacks[0]", CATALOG_IDS, new Set())).not.toHaveProperty("playerWithinDegrees");
+});
+
+test.each([
+  ["no angle", { playerWithinDegrees: 0 }, "must be positive"],
+  ["half a turn", { playerWithinDegrees: 180 }, "must be below 180"],
+  ["marks", { cadence: undefined, marks: { bursts: [[0]] } }, "needs a cadence with bursts"],
+  ["random attempts", { cadence: { kind: "probabilistic", initialDelaySeconds: 0, attemptEverySeconds: 1, successChance: 0.5, shotDelaySeconds: 0.5 } }, "needs a cadence with bursts"],
+  ["origins of its own", { volleyOrigins: ORIGINS }, "cannot be used with volleyOrigins"],
+])("validateAttack rejects a player gate with %s", (_name, extra, reason) => {
+  expect(gated(extra)).toThrow(`attacks[0].playerWithinDegrees ${reason}`);
+});

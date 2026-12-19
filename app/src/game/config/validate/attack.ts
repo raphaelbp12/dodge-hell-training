@@ -123,6 +123,11 @@ type AuthoredAttackBase = Readonly<{
   minimumOwnerDistanceTiles?: number;
   /** Fires every volley from a cycling arena-relative origin instead of the enemy's position. */
   volleyOrigins?: AuthoredVolleyOrigins;
+  /**
+   * Fires a shot only while the player is within this many degrees, to either side, of the shot's heading,
+   * seen from the place it leaves. A shot held back ends its burst; the next burst starts when it would have.
+   */
+  playerWithinDegrees?: number;
 }>;
 
 /** DC-V47-16: exactly one of a singular projectile and a list of independent choices. */
@@ -295,6 +300,9 @@ export function validateAttack(
   const origins = optionalField(attack, "volleyOrigins", path, validateVolleyOrigins);
   if (origins.volleyOrigins?.warningSeconds !== undefined && !hasOneFixedCooldown(timing))
     reject(`${path}.volleyOrigins.warningSeconds`, "warningSeconds needs a cadence with one fixed cooldown");
+  const gate = optionalField(attack, "playerWithinDegrees", path, positiveNumber);
+  const gateProblem = playerGateProblem({ ...gate, ...timing, ...origins });
+  if (gateProblem) reject(`${path}.playerWithinDegrees`, gateProblem);
   return Object.freeze({
     id,
     ...selection,
@@ -304,8 +312,22 @@ export function validateAttack(
     ...timing,
     ...optionalField(attack, "minimumOwnerDistanceTiles", path, nonnegativeNumber),
     ...origins,
+    ...gate,
     ...optionalField(attack, "target", path, validateAttackTarget),
   });
+}
+
+/** What is wrong with an attack's player gate, if it has one; shared by the authored and the runtime validator. */
+export function playerGateProblem({
+  playerWithinDegrees: degrees,
+  cadence,
+  volleyOrigins,
+}: Pick<AuthoredAttack, "playerWithinDegrees" | "cadence" | "volleyOrigins">): string | undefined {
+  if (degrees === undefined) return undefined;
+  if (degrees >= 180) return "must be below 180, which is every direction";
+  if (cadence === undefined || cadence.kind === "probabilistic") return "needs a cadence with bursts";
+  if (volleyOrigins !== undefined) return "cannot be used with volleyOrigins";
+  return undefined;
 }
 
 /**

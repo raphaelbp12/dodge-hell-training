@@ -342,6 +342,8 @@ type AttackSpecBase = Readonly<{
   minimumOwnerDistanceTiles?: number;
   /** DC-V51-3: each volley fires from the next arena-relative origin, with seeded discrete jitter. */
   volleyOrigins?: AuthoredVolleyOrigins;
+  /** Gap E2: a shot leaves only while the player is this near its heading; a shot held back ends its burst. */
+  playerWithinDegrees?: number;
 }>;
 
 /** An attack timed by its cadence (Q11). */

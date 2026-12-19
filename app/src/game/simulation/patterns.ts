@@ -44,7 +44,7 @@ export type PatternContext = Readonly<{
   drawnUnitRandoms?: readonly number[];
 }>;
 
-type ResolvedBearing = Readonly<{
+export type ResolvedBearing = Readonly<{
   bearingRadians: number;
   emitterRadiusTiles: number;
   /** Orientation given to the fired shard when it differs from its outward bearing. */

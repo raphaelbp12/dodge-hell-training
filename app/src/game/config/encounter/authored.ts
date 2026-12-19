@@ -81,6 +81,7 @@ export function attackSpecFromAuthored(attack: AuthoredAttack): AttackSpec {
       ? {}
       : { minimumOwnerDistanceTiles: attack.minimumOwnerDistanceTiles }),
     ...(attack.volleyOrigins === undefined ? {} : { volleyOrigins: attack.volleyOrigins }),
+    ...(attack.playerWithinDegrees === undefined ? {} : { playerWithinDegrees: attack.playerWithinDegrees }),
   });
 }
 

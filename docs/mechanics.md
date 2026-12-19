@@ -991,6 +991,12 @@ Kitsune Umi is a survive encounter in the 20 x 22 tile `umi-room` rectangle; its
 - **Rules.** Every attack of a group needs `marks` with the same `periodSeconds` and the same number of bursts, and `jitterTiles` 0. `stopAfterSeconds` may differ. A name used by one attack only is an error, and so is a name used both by a phase's own attacks and by one of its sub-phases.
 - **Randomness.** The first volley of a group takes one number from the seeded stream, and beat n is value n of a stream of its own that starts there. The number is kept with the marks of the group's first attack, so it lasts across sub-phases, is drawn afresh when the phase is entered again, and is part of every copy of the state. Draws are independent: the same place can come twice in a row. An attack without a `drawGroup` draws as before.
 
+### A Shot Only With The Player In Front (`playerWithinDegrees`)
+
+An attack may set `playerWithinDegrees` (gap E2 of [the engine gaps](exalted-sanctum/engine-gaps.md)), above 0 and below 180. At each shot of a burst the engine takes the direction from the place the shot would leave to the player. The shot leaves only if that direction is at most this many degrees, to either side, from the shot's heading. A shot held back ends its burst: the later shots of the same burst stay out even if the player comes back in front.
+
+The cadence does not change. The next burst starts when it would have started, random waits included, and the random numbers drawn are the same. The attack needs a `cadence` with bursts (not `marks`, not `probabilistic`), a pattern of one shot and no `volleyOrigins`; a ring of four shooters is four attacks, so that each one decides for itself.
+
 ## The Orrery Encounter (Plan V59)
 
 Plan V59 (phases 163-167) added Orrery; its rules version is `orrery-paladin-v5` since the Transit phase (DC-V59-30), which breaks comparison with v4 results. Every value below is trainer-authored (the plan's Value Sheet) and a first build awaiting its play test; nothing is a ROTMG fidelity claim.

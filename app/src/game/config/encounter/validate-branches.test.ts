@@ -247,3 +247,12 @@ test("a survive zone must name an archetype this encounter can spawn, not anothe
     validateEncounterConfig({ ...foreign, surviveZone: { ...orrery.surviveZone!, archetype: encounterConfigOf("loom").primaryArchetypeId } }),
   ).toThrow("surviveZone.archetype must name an archetype of the encounter");
 });
+
+test("a player gate needs an angle below half a turn, a cadence with bursts and one shot from the pattern's own place", () => {
+  const gate = (extra: object = {}) => unsafeFixture<AttackSpec>({ ...ring({ arms: 1 }), playerWithinDegrees: 25, ...extra });
+  expect(() => validateAttackSpec(base, gate())).not.toThrow();
+  rejects(gate({ playerWithinDegrees: 0 }), "playerWithinDegrees must be positive");
+  rejects(gate({ playerWithinDegrees: 180 }), "playerWithinDegrees must be below 180");
+  rejects(gate({ cadence: undefined, marks: { bursts: [[0]] } }), "playerWithinDegrees needs a cadence with bursts");
+  rejects(gate({ pattern: ring({}).pattern }), "playerWithinDegrees needs a pattern of one shot");
+});

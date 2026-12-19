@@ -212,6 +212,8 @@ export type AttackClockState = {
   /** Cached random volley-origin indices for the burst group that most recently drew them. */
   volleyOriginGroupIndex?: number;
   volleyOriginIndices?: readonly number[];
+  /** Only with `playerWithinDegrees`: a shot of the current burst was held back, so the rest of it is too. */
+  burstEnded?: boolean;
   /**
    * Plan V23 Q03: only on a marked attack. Its volleys count from the
    * segment's entry, and every volley up to `throughOffsetSeconds` has fired.

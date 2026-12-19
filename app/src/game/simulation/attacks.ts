@@ -9,6 +9,7 @@ import type { AttackClockState, EnemyState, Vector2 } from "../models";
 import { nextUnitRandom, pickRandom } from "./state";
 import type { SimulationState } from "./state";
 import { seedFromUnit, unitAt } from "./random";
+import { wrapDegrees } from "../math";
 import { activeAttacks } from "./phase-queries";
 import { archetypeOf, projectileOf } from "../config/encounter/lookup";
 import { createBomb } from "./bombs";
@@ -22,6 +23,7 @@ import {
   scatterDrawCount,
   shotSpawnTiles,
 } from "./patterns";
+import type { ResolvedBearing } from "./patterns";
 
 /**
  * Advances every enemy's attack clocks and fires each one's volley when due.
@@ -325,6 +327,31 @@ function volleyOriginTilesList(
   });
 }
 
+/**
+ * Whether a `playerWithinDegrees` attack may fire this volley. The gate is read at every shot of a burst,
+ * and once it is false the burst is over. The cadence and the random draws go on as if it had fired.
+ */
+function playerGateOpen(
+  clock: AttackClockState,
+  shotIndex: number,
+  withinDegrees: number,
+  playerTiles: Vector2,
+  originTiles: Vector2,
+  bearings: readonly ResolvedBearing[],
+): boolean {
+  const open =
+    (shotIndex === 0 || !clock.burstEnded) &&
+    bearings.every((bearing) => {
+      const from = shotSpawnTiles(originTiles, bearing);
+      const toPlayerRadians = Math.atan2(playerTiles.y - from.y, playerTiles.x - from.x);
+      const heading = bearing.headingRadians ?? bearing.bearingRadians;
+      const turnDegrees = wrapDegrees(((toPlayerRadians - heading) * 180) / Math.PI);
+      return Math.min(turnDegrees, 360 - turnDegrees) <= withinDegrees;
+    });
+  clock.burstEnded = !open;
+  return open;
+}
+
 /** Fires one volley of `attack` from `enemy` at the current simulation time. */
 function fireVolley(
   state: SimulationState,
@@ -389,6 +416,11 @@ function fireVolley(
       secondsSinceEpoch: Math.max(0, state.elapsedSeconds - clock.epochSeconds),
       drawnUnitRandoms,
     });
+    if (
+      attack.playerWithinDegrees !== undefined &&
+      !playerGateOpen(clock, shotIndex, attack.playerWithinDegrees, state.player.positionTiles, originTiles, bearings)
+    )
+      continue;
     for (const bearing of bearings) {
       const spawnTiles = shotSpawnTiles(originTiles, bearing);
       const headingRadians = bearing.headingRadians ?? bearing.bearingRadians;
