@@ -246,4 +246,57 @@ A spot that fires H1:21 warns with H1:47, one that fires H2:20 with H2:35.
 - Genji stands 0.7 tiles nearer the centre at the west and east and **2.2 tiles nearer at the north and south**. He reaches his place up to 0.9 s early.
 - The sides come in a known order.
 
+## Phase 5: Downpour On The Barren Fields (lantern, 60 s)
+
+**MV-5 variant: "masks in turn".** The script draws one of three wall masks per wall; here they come as 0, 1, 2, 0, ...
+
+**Boss**: from the centre to (7, 0) in 2.9 s, then the diamond (7, 0), (0, 7), (-7, 0), (0, -7) at 2.47 tiles/s, 4.0079 s per edge. Engine: 16 `move-to-point` sub-phases, one per corner; round each corner's **running** time to whole steps, or the error adds up. He is stopped at x ±6.8, 0.2 tiles short of two corners.
+
+**Lantern**: still at the centre. Engine: `stationary`.
+
+| # | Shooter | Shot | Count x gap | Period | First | Angle | Place | Stops | Engine (rig, row 9 on the boss) |
+| - | ------- | ---- | ----------- | -----: | ----: | ----- | ----- | ----- | ------ |
+| 1 | HB | HB:13, warning | 1 | 6.0 | 2.0 | 270 | (0, 5.5) | end | `ONE(270)`, `AT((0, 5.5))`, `MARKS([2], 6)` |
+| 2 | HD | HD:3, warning | 1 | 6.0 | 2.0 | 90 | (0, -5.5) | end | as row 1 |
+| 3 | HB | HB:1 | 16 x 22.5 | 6.0 | 3.0 | random | (0, 7) | end | `RANDOM(16, 0, 22.5, 9)`, `AT((0, 7))`, `MARKS([3], 6)` |
+| 4 | HD | HD:0 | 16 x 22.5 | 6.0 | 3.0 | random | (0, -7) | end | as row 3 |
+| 5 | HA | HA:40, warning | 1 | 6.0 | 5.0 | 180 | (5.5, 0) | end | as row 1, `MARKS([5], 6)` |
+| 6 | HC | HC:3, warning | 1 | 6.0 | 5.0 | 0 | (-5.5, 0) | end | as row 5 |
+| 7 | HA | HA:3 | 16 x 22.5 | 6.0 | 6.0 | random | (7, 0) | end | as row 3, `MARKS([6], 6)` |
+| 8 | HC | HC:0 | 16 x 22.5 | 6.0 | 6.0 | random | (-7, 0) | end | as row 7 |
+| 9 | G | G:8 | 1, stands still for 11 s | 0.4 | 3.0 | 0 | the moving boss | end | boss: `ONE(0)`, `MARKS([3], 0.4)`; see the standing shot in [Shots](#shots) |
+| 10 | G | G:7, walls | below | 4.0 | 16.6 | a and a + 180 | a line through the boss | end, 11 walls | rig: two attacks per wall, `ONE(a)` and `ONE(a + 180)`, `ALL(points)`, `MARKS([t], 120)` |
+
+**The walls of row 10.** A wall is a line of 26 places, 1 tile apart, through the boss and at right angles to its heading a. It does not follow him. Place i is g + (i - 12.5) u, with g the boss's place, n = (cos a, sin a) and u = (-sin a, cos a). Each `#` of the mask fires **four** shots: from its place in both directions, from its place + n in direction a, and from its place - n in direction a + 180. So two walls, each two rows thick, leave in opposite directions.
+
+| Mask | Places | `#` | Shots |
+| ---- | ------ | --: | ----: |
+| 0 | `#######.#.#.#.#.#.#######.` | 19 | 76 |
+| 1 | `.######..###...###..######` | 18 | 72 |
+| 2 | `#########..###..#########.` | 21 | 84 |
+
+| t | g | a | Mask | t | g | a | Mask |
+| -: | - | -: | ---: | -: | - | -: | ---: |
+| 16.6 | (2.928, -4.072) | 130 | 0 | 40.6 | (-2.845, 4.155) | 130 | 0 |
+| 20.6 | (4.086, 2.914) | 40 | 1 | 44.6 | (-4.169, -2.831) | 40 | 1 |
+| 24.6 | (-2.900, 4.100) | 130 | 2 | 48.6 | (2.818, -4.182) | 130 | 2 |
+| 28.6 | (-4.114, -2.886) | 40 | 0 | 52.6 | (4.196, 2.804) | 40 | 0 |
+| 32.6 | (2.873, -4.127) | 130 | 1 | 56.6 | (-2.790, 4.210) | 130 | 1 |
+| 36.6 | (4.141, 2.859) | 40 | 2 | | | | |
+
+**Check values**
+
+| Row | First three volleys |
+| --- | ------------------- |
+| 1, 2, 5, 6 | 2, 8, 14 and 5, 11, 17 |
+| 3, 4, 7, 8 | 3, 9, 15 and 6, 12, 18: 16 shots each |
+| 9 | 3.0 (6.825, 0.175) (6.800 for us); 3.4 (6.127, 0.873); 3.8 (5.428, 1.572) |
+| 10 | the first `#`: 16.6 (12.504, 3.963) at 130 and 310, (11.861, 4.729) at 130, (13.146, 3.197) at 310; 20.6 (11.478, -5.896) at 40 and 220; 24.6 (6.676, 12.135) at 130 and 310 |
+
+**Remaining differences**
+
+- The masks come in a known order. Kept random, the two walls of one event would draw different masks (**G3**).
+- Random circles step by 2.5 degrees (1.25 off at most). The angles differ between the two circles of a pair, as in the script.
+- A standing shot drifts 0.011 tiles in its life, and is laid up to 0.2 tiles off near the west and east corners.
+
 <!-- NEXT -->
