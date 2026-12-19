@@ -200,6 +200,8 @@ export const MUTATION_SHARDS = {
       "src/game/simulation/step-ramp.ts",
       // Plan V59 DC-V59-29: the read-only query for announced volley origins.
       "src/game/simulation/volley-warnings.ts",
+      // Plan V61 phase 172: the pose of a `path` bullet, called from projectiles.ts.
+      "src/game/simulation/path-motion.ts",
     ],
     break: 89,
   },
