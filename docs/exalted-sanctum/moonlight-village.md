@@ -101,7 +101,7 @@ The bolts are named by their launch speed. All shot values match the wiki's Beau
 
 ### Phases 2 To 5 (Lane C1)
 
-Sheet: [sheets/miko.md](sheets/miko.md), sections 2 to 5. Every fire of these phases is tested against its check values in `dancer-miko-natures-cycle.test.ts`, `dancer-miko-vestiges.test.ts`, `dancer-miko-falling-petals.test.ts` and `dancer-miko-everlasting-bloom.test.ts`. A phase rests 5.4 s (lantern phases) or 5.2 s (damage phases) before the next one. Her struck area is the extract's 2.0 x 2.0 tiles centred on her position, (`ignoresWalls`, no `offsetYTiles`); her sprite stands with its feet 0.5 tiles below that position (the client draws her shots 0.5 tiles above their points). The zone is the source's: 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5, at once, with the cure of Bleeding out to 3.5. Her lantern is born with the phase at the source's time and walks the source's path (`staysThroughSubPhases`), and the corner attack never repeats a corner (`neverRepeats`). The variants of MV-5: Nature's Cycle 1, Falling Petals 2.
+Sheet: [sheets/miko.md](sheets/miko.md), sections 2 to 5. Every fire of these phases is tested against its check values in `dancer-miko-natures-cycle.test.ts`, `dancer-miko-vestiges.test.ts`, `dancer-miko-falling-petals.test.ts` and `dancer-miko-everlasting-bloom.test.ts`. A phase rests 5.4 s (lantern phases) or 5.2 s (damage phases) before the next one, except phase 7, which rests 7.3 s before the finale (MoonlightVillage.cs.txt sets WaitMs 7300 when the last dancer's last phase comes next). Her struck area is the extract's 2.0 x 2.0 tiles centred on her position, (`ignoresWalls`, no `offsetYTiles`); her sprite stands with its feet 0.5 tiles below that position (the client draws her shots 0.5 tiles above their points). The zone is the source's: 1.67 times as fast within 1.75 tiles and 1.11 times within 3.5, at once, with the cure of Bleeding out to 3.5. Her lantern is born with the phase at the source's time and walks the source's path (`staysThroughSubPhases`), and the corner attack never repeats a corner (`neverRepeats`). The variants of MV-5: Nature's Cycle 1, Falling Petals 2.
 
 Differences that these phases keep, besides those of Beauty is Solitary:
 
@@ -155,7 +155,7 @@ Gap G6: the warning is a harmless moving shot; `staged` makes it harmless while 
 
 ### Youthful Spring
 
-Sheet section 7 (damage, 46.4 s, 5.2 s of rest after it). She follows the circle of 4.9 tiles at 31.6 degrees/s; fourteen fires, 23 attacks, tested in `dancer-miko-youthful-spring.test.ts`.
+Sheet section 7 (damage, 46.4 s, 7.3 s of rest after it, the script's WaitMs 7300 before the finale). She follows the circle of 4.9 tiles at 31.6 degrees/s; fourteen fires, 23 attacks, tested in `dancer-miko-youthful-spring.test.ts`.
 
 | Fire | How it is built | Difference from the script |
 | ---- | --------------- | -------------------------- |
