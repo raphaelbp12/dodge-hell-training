@@ -47,7 +47,7 @@ Each was checked against the script, the client formula or our engine's code.
 | 2 | "`Random()` on a full circle is a `ring` inside a `one-of` with several phases" (porting guide; the other sheets use it) | **It is not random at all.** The engine takes a `one-of` entry's ring phase from the attack, not from the entry, so every `initialPhaseDegrees` and `clockwiseDegreesPerSecond` of an entry is ignored. In a test of 39 volleys every one left at 0. Use `RANDOM(n, k)`, or `spread` entries with `aim "fixed"` |
 | 3 | A fan from a helper on a circle is a ring with `armPattern` | Each shot of the fan then leaves the circle at its own bearing. A 3-shot fan of 32 degrees on radius 7.5 starts 2.1 tiles apart instead of at one point. Use one attack for each heading, or `LIST` with radius 0 |
 | 4 | "The script ticks every 0.2 s" (earlier draft of this sheet) | Only the bars, the aura of 0.5 s and some other dungeons count in 0.2 s. The dance runs on every server tick, whose length is not in the extract. An event runs on the first tick at or after its time, and a repeated event keeps its average period |
-| 5 | A warning is a shot with `damageHp 0` | Ours then counts as a hit (`hitsTaken` rises; 7 of 8 in a test). `LEAD` is harmless and flies straight at any speed, also 0, so it is the right form |
+| 5 | A warning is a shot with `damageHp 0` | Ours then counts as a hit (`hitsTaken` rose for each of 7 shots in a test). `LEAD` is harmless and flies straight at any speed, also 0, so it is the right form |
 | 6 | Attacks of a phase carry on through its sub-phases | Only `marks` keep their times. The ring's turn, `perVolleyAdvanceDegrees` and the place in `LIST` start again at each sub-phase. A `cadence` also restarts its clock |
 | 7 | `orbit` at any radius | If the wall stops the body before the circle, the enemy stops for good: at radius 7 with a 1.4-tile body it stood at (-6.8, -1.66) from 5 s on. Her body must be at most 1.0 wide in Rhythm of an Empty Heart, and no helper can circle at 7.5 or more |
 | 8 | A `bomb` of radius `r` hits within `r` | Ours hits when the player's **body** touches the circle: radius 0.8 reaches 1.07 sideways and 1.03 up or down. The script's area is measured to the player's position (the routine itself is not in the extract), so a faithful 0.8 needs 0.54, and 0.9 needs 0.64 |
@@ -149,5 +149,53 @@ Data-only way *: **one attack on C for all 1,458 strikes**: `RING(1, 0, 0, 0, 0)
 | Strikes outside the arena (left out) | their pictures, up to 15.5 tiles from the centre |
 | Scenery: helpers at (±8, ±10), (±8, ±3.3) and on the edges at the bouncing points | invisible in the script too, as no picture style is set: no loss |
 | 1.1: 3.917 s of life instead of 3.927; 1.2: 3.133 instead of 3.140 | the last 0.04 and 0.03 tiles of flight |
+
+## Phase 2: Thunder Dome (damage)
+
+| Item | Value |
+| ---- | ----- |
+| Clock | 46.4 s |
+| Conditions kept | none |
+| MV-5 variant | none drawn for the phase. Each dome's opening and shot are random |
+| Boss | on a circle of radius 1.15, from 0 degrees, 35.8 degrees/s counter-clockwise. She follows the point at up to 8 tiles/s |
+| Boss, ours | `JOIN`: sub-phase 1 `move-to-point` to her place at 1.1 s, (0.89, -0.73), at 8 tiles/s for 1.1 s; sub-phase 2 `orbit {radiusTiles 1.15, degreesPerSecond 35.8, direction "ccw", approachSpeedTilesPerSecond 8}` **without** `initialPhaseDegrees`, for 100 s: it goes on from the bearing she has. A plain `orbit` would walk to the nearest point of the circle and stay up to 180 degrees (2.3 tiles) away from the script for the whole phase |
+| Lantern | none |
+| Helpers | C, and one dome helper at a time: `maxConcurrentMinions` at least 3 |
+
+`JOIN` is used the same way in phases 3, 5 and 6. Because her place is known at every time, a fire that needs a counter is put on C with a `LIST` of her places.
+
+| # | Shooter | Shot | Shots | Period | First | Angle and place | Stops | Engine |
+| - | ------- | ---- | ----- | -----: | ----: | --------------- | ----- | ------ |
+| 2.1 | K | K-4 | 3 x 120 | 0.8 | 0 | from 270, then +60 and -30 by turns: 270, 330, 300, 360, 330, 390, ... From her place | end | two attacks on C, `EVERY(1.6, 0)` from 270 and `EVERY(1.6, 0.8)` from 330: `RING(3, 0, 270 or 330, 0, 0)`, `perVolleyAdvanceDegrees 30`, `LIST` of `1.15` at `-35.8 T` (29 places each) |
+| 2.2 | K | K-2 **or** K-3, equal chance | 18 | 1.8; 2.8 after every 7th | 2.6 | slots `k` = 0 to 23 at `a = 15 k` on a circle of radius 12 around her place. Heading `a + 135` (K-2) or `a + 225` (K-3). Two openings of 3 slots, opposite each other, at an even slot: 6 different openings | end | dome helper, below, at 0.0167 |
+| 2.3 | K | the same shot | 18 | as 2.2 | 2.8 | `a = 15 k + 7.5`, the same openings and shot, around the place of 2.2 | end | dome helper at 0.2167 |
+| 2.4 | HA | HA-12 | 10 | 2.81 | 9.83 | five pairs of 2 x 15 from `-15 + 72 p`, at mark `j` = 0, 1, ...: radius 6, `30 + 100 j` | end | C: `RING(5, 0, -7.5, 0, 0)` with `FAN(2, 15)`, `EVERY(2.81, 9.83)`, `LIST` of 18 places |
+| 2.5 | HA | HA-13 | 12 x 30 | 2.81 | 10.03 | from 180, at the same mark | end | C: `RING(12, 0, 180, 0, 0)`, `EVERY(2.81, 10.03)`, the same `LIST` |
+
+**Domes.** 23 fit: 2.6, 4.4, 6.2, 8.0, 9.8, 11.6, 13.4, then the same plus 13.6 and plus 27.2, then 43.4 and 45.2. Slot `g` is the first slot of an opening (`g` = 0, 2, ... 10, and `g + 12`): the shots that remain are two arcs of 9, centred at `15 g + 105` and `15 g + 285`.
+
+Data-only way *: a hidden dome helper is spawned at her place one step before each dome by seven `spawnWaves` on C (`firstSpawnSeconds` 2.5833 + 1.8 i, `everySeconds 13.6`, `patternSelection "cycle"`, four places each). Its movement is `drift-rest-orbit-cycle` with `driftSpeedTilesPerSecond 0.0001`, which draws one random heading, and both rings read it: `ring {arms 2, emitterRadiusTiles 12, FRONT(105) and FRONT(112.5), shotHeadingOffsetDegrees 135 or 225}` with `FAN(9, 15)`, `TIMES(0.016)` and `TIMES(0.216)`, `despawnAfterSeconds 0.4`. (The fan stays on the circle here, which is what the script does.) K-2 and K-3 need an archetype each, so the kind is fixed for each wave: proposed K-3, K-2, K-2, K-3, K-2, K-3, K-3.
+
+**Marks.** A helper is shown at `8.45 + 2.81 j` for 1.8 s with the picture "KaguyaHelper" (four 16x16 cells). It fires 1.38 and 1.58 s later. The mark stands on the circle of radius 6, **not where the boss is**, as the plan's table of suspected gaps says.
+
+### Check Values
+
+| # | First three volleys |
+| - | ------------------- |
+| 2.1 | 0 from (1.15, 0): 270, 30, 150. 0.8 from (1.01, -0.55): 330, 90, 210. 1.6 from (0.62, -0.97): 300, 60, 180 |
+| 2.2 | 2.6 around (-0.06, -1.15), 4.4 around (-1.06, -0.44), 6.2 around (-0.86, 0.77). With `g` = 0: slots 3 to 11 and 15 to 23; slot 3 starts at centre + (8.49, 8.49) and flies at 270 (K-3) or 180 (K-2) |
+| 2.3 | 2.8, 4.6, 6.4 around the same three places, 7.5 degrees on |
+| 2.4 | 9.83 at (5.2, 3.0), 12.64 at (-3.86, 4.6), 15.45 at (-3.86, -4.6): -15, 0, 57, 72, 129, 144, 201, 216, 273, 288 |
+| 2.5 | 10.03, 12.84, 15.65 at the same places: 180, 210, ... |
+
+### Differences That Remain
+
+| What | Size |
+| ---- | ---- |
+| The opening of a dome | any angle instead of one of 6 (30 degrees apart); the slots turn with it. The width is exact |
+| K-2 or K-3 | a fixed order instead of a draw |
+| Her first 1.1 s | she walks straight to her place at 1.1 s instead of chasing: at most about 1 tile |
+| The picture of a mark, 1.38 s of warning before 2.4 | missing unless it is drawn: a `LEAD(1.38, ...)` cannot end without a hit (G2). The place is predictable: 100 degrees on every time |
+| K-2, K-3 path | 4 legs, at most 0.05 tiles from the curve |
 
 <!-- END -->
