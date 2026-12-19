@@ -114,22 +114,22 @@ describe("existing encounter bounds", () => {
     // Plan V61 phase 177: the eleven Switchyard projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Dancer Miko: the eight Miko projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Moonlight Village foundation: the 173 shots of the three dancers join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
-    loom: [175710, 10191180],
-    miasma: [456868, 26498344],
-    patience: [1059960, 61477680],
-    "killer-bee-queen": [75570, 4383060],
-    celestial: [311268, 18053544],
-    orrery: [373774, 21678892],
-    "kitsune-umi": [17262, 1001196],
-    leucoryx: [3966017, 230028986],
+    loom: [181730, 10540340],
+    miasma: [472520, 27406160],
+    patience: [1096080, 63572640],
+    "killer-bee-queen": [79182, 4592556],
+    celestial: [322104, 18682032],
+    orrery: [387018, 22447044],
+    "kitsune-umi": [17864, 1036112],
+    leucoryx: [4101166, 237867628],
     // Plan V60 phase 169: Foundry's own figures. Its wheels fire every 0.25 s and its longest shot lives 2.75 s.
-    foundry: [26385, 1530330],
+    foundry: [27288, 1582704],
     // Plan V61 phase 177: Switchyard's own figures. Its fastest source is a rail every 0.1 s, and its longest shot lives 22 tiles at 6 tiles/s.
-    switchyard: [26303, 1525574],
+    switchyard: [27206, 1577948],
     // Dancer Miko's own figures. Its two petal fans fire five shots every 0.6 s.
-    "dancer-miko": [8833, 512314],
+    "dancer-miko": [9134, 529772],
     // Sage Genji's own figures; each phase of his raises them.
-    "sage-genji": [27172, 1575976],
+    "sage-genji": [28376, 1645808],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

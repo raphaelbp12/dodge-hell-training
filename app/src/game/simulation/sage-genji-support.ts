@@ -35,7 +35,7 @@ export const polar = (radius: number, degrees: number): Vector2 => ({
 
 /** Runs phase `phase` (0-based; later phases through a drill) for `seconds` of the fight, the player parked at `start`. */
 export function watch(phase: number, seconds: number, start: Vector2 = { x: -6.5, y: 8 }, input: (state: ReturnType<typeof createSimulation>) => SimulationInput = () => idle): Run {
-  const state = createSimulation(CONFIG, 20261219, phase === 0 ? undefined : { drill: { phaseIndices: [phase], loop: false } });
+  const state = createSimulation(CONFIG, 20261219, phase < 0 ? undefined : { drill: { phaseIndices: [phase], loop: false } });
   state.player.positionTiles = { ...start };
   const run: Run = { shots: [], boss: [], lantern: [], silenced: true, seconds: 0, end: "" };
   const seen = new Set<number>();
@@ -89,3 +89,17 @@ export function expectTimes(volleys: Shot[][], times: number[]): void {
 }
 
 export const atTime = (rows: Tracked[], time: number): Vector2 => rows.reduce((best, row) => (Math.abs(row.time - time) < Math.abs(best.time - time) ? row : best)).position;
+
+/** A full circle of `n` shots whose start angle is one of `k` evenly spaced values from `lo` (the sheet's random circle). */
+export function expectRandomCircle(volley: Shot[], n: number, lo: number, span: number, k: number): number {
+  expect(volley).toHaveLength(n);
+  const rest = volley.map((shot) => wrap(shot.bearing - lo)).sort((a, b) => a - b);
+  // The start is the one shot within `span` of `lo`; the others are 360 / n further round each.
+  const start = rest.find((angle) => angle < span - 1e-6 || angle > 360 - 1e-6) ?? Number.NaN;
+  expect(start, "a start angle inside the range").not.toBeNaN();
+  const onGrid = (start * k) / span;
+  expect(Math.abs(onGrid - Math.round(onGrid)), "a start angle on the grid").toBeLessThan(0.01);
+  const heads = volley.map((shot) => wrap(shot.bearing - lo - start)).sort((a, b) => a - b);
+  heads.forEach((angle, index) => expect(Math.min(Math.abs(angle - (360 * index) / n), 360 - Math.abs(angle - (360 * index) / n))).toBeLessThan(0.01));
+  return start;
+}

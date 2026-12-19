@@ -147,6 +147,16 @@ Lantern phase, 60 s, Silenced. Rows of the sheet, each its own attack: row 1 (68
 | Genji starts at the centre | first runs from (0, -3) | he is spawned at the centre |
 | The volley due at 60.0 s still leaves, as the phase ends | the phase ends at 60 s | marks due at a phase's end fire |
 
+### Phase 2: Bursting Fountain
+
+Damage phase, 46.4 s (the strike doubles the clock). Genji wanders along x = 2.8 sin(0.83 T), y = 2.8 sin(1.21 T + 1) as a chain of 59 chords of 0.8 s, within 0.4 tiles of the curve from 3 s on. The rig fires four circles of 6, 5, 3 and 4 bubbles from the centre (random start from 13 angles in -165 to -105), a twirl of four from each corner every 1.81 s in two interleaved series, three twirl crosses that follow his path, and two columns of bolts from the north wall.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| A twirl's random turn is always 0 | a random turn | a shot's own turn is not random here |
+| The columns' x is one of 15 values, the same for both volleys of a burst | the same | one draw for each burst |
+| The wander is a chain of straight chords | a smooth curve | `move-to-point` only; the error stays under 0.4 tiles |
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.
