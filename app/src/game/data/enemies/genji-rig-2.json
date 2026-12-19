@@ -1,0 +1,1519 @@
+{
+  "comment": "The hidden helpers of Sage Genji's phase 2, Bursting Fountain (docs/exalted-sanctum/sheets/genji.md): one enemy at the fight centre that fires what the script's pattern helpers fire, from their own places, and goes quiet when the phase ends on the survive clock. Spawned by the boss when the phase starts, so a drill of the phase has it too.",
+  "drawAs": "hidden",
+  "despawnAfterSeconds": 47.4,
+  "spawnTiles": {
+    "x": 0,
+    "y": 0
+  },
+  "body": {
+    "shape": "beveled-octagon",
+    "widthTiles": 1,
+    "heightTiles": 1
+  },
+  "contactDamageHp": 0,
+  "contactConditions": [],
+  "contactArmorPiercing": false,
+  "contactCooldownSeconds": 0,
+  "blocksPlayer": false,
+  "phases": [
+    {
+      "id": "work",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "exitAfterClockSeconds": 46.4,
+      "restSeconds": 5.2,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": null,
+      "spawns": null,
+      "attacks": [
+        {
+          "id": "circle-6",
+          "projectile": "genji-h2-6",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 6,
+                "arcDegrees": 300,
+                "aim": "fixed",
+                "fixedBearingDegrees": -15,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 6,
+                "arcDegrees": 300,
+                "aim": "fixed",
+                "fixedBearingDegrees": -10.3846,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 6,
+                "arcDegrees": 300,
+                "aim": "fixed",
+                "fixedBearingDegrees": -5.7692,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 6,
+                "arcDegrees": 300,
+                "aim": "fixed",
+                "fixedBearingDegrees": -1.1538,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 6,
+                "arcDegrees": 300,
+                "aim": "fixed",
+                "fixedBearingDegrees": 3.4615,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 6,
+                "arcDegrees": 300,
+                "aim": "fixed",
+                "fixedBearingDegrees": 8.0769,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 6,
+                "arcDegrees": 300,
+                "aim": "fixed",
+                "fixedBearingDegrees": 12.6923,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 6,
+                "arcDegrees": 300,
+                "aim": "fixed",
+                "fixedBearingDegrees": 17.3077,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 6,
+                "arcDegrees": 300,
+                "aim": "fixed",
+                "fixedBearingDegrees": 21.9231,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 6,
+                "arcDegrees": 300,
+                "aim": "fixed",
+                "fixedBearingDegrees": 26.5385,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 6,
+                "arcDegrees": 300,
+                "aim": "fixed",
+                "fixedBearingDegrees": 31.1538,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 6,
+                "arcDegrees": 300,
+                "aim": "fixed",
+                "fixedBearingDegrees": 35.7692,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 6,
+                "arcDegrees": 300,
+                "aim": "fixed",
+                "fixedBearingDegrees": 40.3846,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          },
+          "marks": {
+            "bursts": [
+              [
+                0
+              ]
+            ],
+            "periodSeconds": 4
+          }
+        },
+        {
+          "id": "circle-5",
+          "projectile": "genji-h2-7",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 5,
+                "arcDegrees": 288,
+                "aim": "fixed",
+                "fixedBearingDegrees": -21,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 5,
+                "arcDegrees": 288,
+                "aim": "fixed",
+                "fixedBearingDegrees": -16.3846,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 5,
+                "arcDegrees": 288,
+                "aim": "fixed",
+                "fixedBearingDegrees": -11.7692,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 5,
+                "arcDegrees": 288,
+                "aim": "fixed",
+                "fixedBearingDegrees": -7.1538,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 5,
+                "arcDegrees": 288,
+                "aim": "fixed",
+                "fixedBearingDegrees": -2.5385,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 5,
+                "arcDegrees": 288,
+                "aim": "fixed",
+                "fixedBearingDegrees": 2.0769,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 5,
+                "arcDegrees": 288,
+                "aim": "fixed",
+                "fixedBearingDegrees": 6.6923,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 5,
+                "arcDegrees": 288,
+                "aim": "fixed",
+                "fixedBearingDegrees": 11.3077,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 5,
+                "arcDegrees": 288,
+                "aim": "fixed",
+                "fixedBearingDegrees": 15.9231,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 5,
+                "arcDegrees": 288,
+                "aim": "fixed",
+                "fixedBearingDegrees": 20.5385,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 5,
+                "arcDegrees": 288,
+                "aim": "fixed",
+                "fixedBearingDegrees": 25.1538,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 5,
+                "arcDegrees": 288,
+                "aim": "fixed",
+                "fixedBearingDegrees": 29.7692,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 5,
+                "arcDegrees": 288,
+                "aim": "fixed",
+                "fixedBearingDegrees": 34.3846,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.8
+              ]
+            ],
+            "periodSeconds": 3.4
+          }
+        },
+        {
+          "id": "circle-3",
+          "projectile": "genji-h2-9",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 240,
+                "aim": "fixed",
+                "fixedBearingDegrees": -45,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 240,
+                "aim": "fixed",
+                "fixedBearingDegrees": -40.3846,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 240,
+                "aim": "fixed",
+                "fixedBearingDegrees": -35.7692,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 240,
+                "aim": "fixed",
+                "fixedBearingDegrees": -31.1538,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 240,
+                "aim": "fixed",
+                "fixedBearingDegrees": -26.5385,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 240,
+                "aim": "fixed",
+                "fixedBearingDegrees": -21.9231,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 240,
+                "aim": "fixed",
+                "fixedBearingDegrees": -17.3077,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 240,
+                "aim": "fixed",
+                "fixedBearingDegrees": -12.6923,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 240,
+                "aim": "fixed",
+                "fixedBearingDegrees": -8.0769,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 240,
+                "aim": "fixed",
+                "fixedBearingDegrees": -3.4615,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 240,
+                "aim": "fixed",
+                "fixedBearingDegrees": 1.1538,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 240,
+                "aim": "fixed",
+                "fixedBearingDegrees": 5.7692,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 3,
+                "arcDegrees": 240,
+                "aim": "fixed",
+                "fixedBearingDegrees": 10.3846,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          },
+          "marks": {
+            "bursts": [
+              [
+                1.6
+              ]
+            ],
+            "periodSeconds": 2.2
+          }
+        },
+        {
+          "id": "circle-4",
+          "projectile": "genji-h2-8",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "one-of",
+            "patterns": [
+              {
+                "kind": "spread",
+                "shots": 4,
+                "arcDegrees": 270,
+                "aim": "fixed",
+                "fixedBearingDegrees": -30,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 4,
+                "arcDegrees": 270,
+                "aim": "fixed",
+                "fixedBearingDegrees": -25.3846,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 4,
+                "arcDegrees": 270,
+                "aim": "fixed",
+                "fixedBearingDegrees": -20.7692,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 4,
+                "arcDegrees": 270,
+                "aim": "fixed",
+                "fixedBearingDegrees": -16.1538,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 4,
+                "arcDegrees": 270,
+                "aim": "fixed",
+                "fixedBearingDegrees": -11.5385,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 4,
+                "arcDegrees": 270,
+                "aim": "fixed",
+                "fixedBearingDegrees": -6.9231,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 4,
+                "arcDegrees": 270,
+                "aim": "fixed",
+                "fixedBearingDegrees": -2.3077,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 4,
+                "arcDegrees": 270,
+                "aim": "fixed",
+                "fixedBearingDegrees": 2.3077,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 4,
+                "arcDegrees": 270,
+                "aim": "fixed",
+                "fixedBearingDegrees": 6.9231,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 4,
+                "arcDegrees": 270,
+                "aim": "fixed",
+                "fixedBearingDegrees": 11.5385,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 4,
+                "arcDegrees": 270,
+                "aim": "fixed",
+                "fixedBearingDegrees": 16.1538,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 4,
+                "arcDegrees": 270,
+                "aim": "fixed",
+                "fixedBearingDegrees": 20.7692,
+                "emitterRadiusTiles": 0
+              },
+              {
+                "kind": "spread",
+                "shots": 4,
+                "arcDegrees": 270,
+                "aim": "fixed",
+                "fixedBearingDegrees": 25.3846,
+                "emitterRadiusTiles": 0
+              }
+            ]
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          },
+          "marks": {
+            "bursts": [
+              [
+                2.4
+              ]
+            ],
+            "periodSeconds": 2.8
+          }
+        },
+        {
+          "id": "twirl-corners-a",
+          "projectile": "genji-h1-37",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -8,
+                "y": -10
+              },
+              {
+                "x": -8,
+                "y": 10
+              },
+              {
+                "x": 8,
+                "y": -10
+              },
+              {
+                "x": 8,
+                "y": 10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.6
+              ]
+            ],
+            "periodSeconds": 1.81
+          }
+        },
+        {
+          "id": "twirl-corners-b",
+          "projectile": "genji-h1-37",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -8,
+                "y": -10
+              },
+              {
+                "x": -8,
+                "y": 10
+              },
+              {
+                "x": 8,
+                "y": -10
+              },
+              {
+                "x": 8,
+                "y": 10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                2
+              ]
+            ],
+            "periodSeconds": 1.81
+          }
+        },
+        {
+          "id": "twirl-cross-near-0",
+          "projectile": "genji-h1-37",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 2.1,
+                "y": 2.3561
+              },
+              {
+                "x": 2.7109,
+                "y": -0.9766
+              },
+              {
+                "x": -0.5743,
+                "y": 2.5158
+              },
+              {
+                "x": 3.6951,
+                "y": 0.229
+              },
+              {
+                "x": 0.5153,
+                "y": 0.2549
+              },
+              {
+                "x": 0.9566,
+                "y": 2.9641
+              },
+              {
+                "x": 3.8352,
+                "y": -2.2513
+              },
+              {
+                "x": -1.6505,
+                "y": 4.5971
+              },
+              {
+                "x": 4.713,
+                "y": -2.5914
+              },
+              {
+                "x": -0.4568,
+                "y": 3.5568
+              },
+              {
+                "x": 1.9133,
+                "y": -0.4381
+              },
+              {
+                "x": 2.8575,
+                "y": 0.8441
+              },
+              {
+                "x": -0.6236,
+                "y": 2.1367
+              },
+              {
+                "x": 3.628,
+                "y": -0.9309
+              },
+              {
+                "x": 0.6727,
+                "y": 2.6556
+              },
+              {
+                "x": 0.7702,
+                "y": -0.0604
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.6
+              ]
+            ],
+            "periodSeconds": 3.02
+          }
+        },
+        {
+          "id": "twirl-cross-near-1",
+          "projectile": "genji-h1-37",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -1.05,
+                "y": 4.1748
+              },
+              {
+                "x": -0.4391,
+                "y": -2.7953
+              },
+              {
+                "x": -3.7243,
+                "y": 4.3345
+              },
+              {
+                "x": 0.5451,
+                "y": -1.5897
+              },
+              {
+                "x": -2.6347,
+                "y": 2.0736
+              },
+              {
+                "x": -2.1934,
+                "y": 1.1454
+              },
+              {
+                "x": 0.6852,
+                "y": -0.4326
+              },
+              {
+                "x": -4.8005,
+                "y": 2.7785
+              },
+              {
+                "x": 1.563,
+                "y": -0.7727
+              },
+              {
+                "x": -3.6068,
+                "y": 1.7381
+              },
+              {
+                "x": -1.2367,
+                "y": 1.3805
+              },
+              {
+                "x": -0.2925,
+                "y": -0.9746
+              },
+              {
+                "x": -3.7736,
+                "y": 3.9553
+              },
+              {
+                "x": 0.478,
+                "y": -2.7496
+              },
+              {
+                "x": -2.4773,
+                "y": 4.4743
+              },
+              {
+                "x": -2.3798,
+                "y": -1.879
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.6
+              ]
+            ],
+            "periodSeconds": 3.02
+          }
+        },
+        {
+          "id": "twirl-cross-near-2",
+          "projectile": "genji-h1-37",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -1.05,
+                "y": 0.5375
+              },
+              {
+                "x": 2.7109,
+                "y": -4.6139
+              },
+              {
+                "x": -3.7243,
+                "y": 0.6972
+              },
+              {
+                "x": 3.6951,
+                "y": -3.4084
+              },
+              {
+                "x": -2.6347,
+                "y": -1.5637
+              },
+              {
+                "x": 0.9566,
+                "y": -0.6732
+              },
+              {
+                "x": 0.6852,
+                "y": -4.07
+              },
+              {
+                "x": -1.6505,
+                "y": 0.9598
+              },
+              {
+                "x": 1.563,
+                "y": -4.41
+              },
+              {
+                "x": -0.4568,
+                "y": -0.0805
+              },
+              {
+                "x": -1.2367,
+                "y": -2.2568
+              },
+              {
+                "x": 2.8575,
+                "y": -2.7932
+              },
+              {
+                "x": -3.7736,
+                "y": 0.318
+              },
+              {
+                "x": 3.628,
+                "y": -4.5682
+              },
+              {
+                "x": -2.4773,
+                "y": 0.837
+              },
+              {
+                "x": 0.7702,
+                "y": -3.6977
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          },
+          "marks": {
+            "bursts": [
+              [
+                0.6
+              ]
+            ],
+            "periodSeconds": 3.02
+          }
+        },
+        {
+          "id": "twirl-cross-far-0",
+          "projectile": "genji-h1-37",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 7,
+                "y": 2.3561
+              },
+              {
+                "x": 5.1609,
+                "y": 3.2669
+              },
+              {
+                "x": 4.3257,
+                "y": 2.5158
+              },
+              {
+                "x": 6.1451,
+                "y": 4.4725
+              },
+              {
+                "x": 5.4153,
+                "y": 0.2549
+              },
+              {
+                "x": 3.4066,
+                "y": 7.2076
+              },
+              {
+                "x": 8.7352,
+                "y": -2.2513
+              },
+              {
+                "x": 0.7995,
+                "y": 8.8406
+              },
+              {
+                "x": 9.613,
+                "y": -2.5914
+              },
+              {
+                "x": 1.9932,
+                "y": 7.8003
+              },
+              {
+                "x": 6.8133,
+                "y": -0.4381
+              },
+              {
+                "x": 5.3075,
+                "y": 5.0876
+              },
+              {
+                "x": 4.2764,
+                "y": 2.1367
+              },
+              {
+                "x": 6.078,
+                "y": 3.3126
+              },
+              {
+                "x": 5.5727,
+                "y": 2.6556
+              },
+              {
+                "x": 3.2202,
+                "y": 4.1831
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          },
+          "marks": {
+            "bursts": [
+              [
+                2
+              ]
+            ],
+            "periodSeconds": 3.02
+          }
+        },
+        {
+          "id": "twirl-cross-far-1",
+          "projectile": "genji-h1-37",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -3.5,
+                "y": 8.4183
+              },
+              {
+                "x": -5.3391,
+                "y": -2.7953
+              },
+              {
+                "x": -6.1743,
+                "y": 8.578
+              },
+              {
+                "x": -4.3549,
+                "y": -1.5897
+              },
+              {
+                "x": -5.0847,
+                "y": 6.3171
+              },
+              {
+                "x": -7.0934,
+                "y": 1.1454
+              },
+              {
+                "x": -1.7648,
+                "y": 3.8109
+              },
+              {
+                "x": -9.7005,
+                "y": 2.7785
+              },
+              {
+                "x": -0.887,
+                "y": 3.4708
+              },
+              {
+                "x": -8.5068,
+                "y": 1.7381
+              },
+              {
+                "x": -3.6867,
+                "y": 5.6241
+              },
+              {
+                "x": -5.1925,
+                "y": -0.9746
+              },
+              {
+                "x": -6.2236,
+                "y": 8.1989
+              },
+              {
+                "x": -4.422,
+                "y": -2.7496
+              },
+              {
+                "x": -4.9273,
+                "y": 8.7178
+              },
+              {
+                "x": -7.2798,
+                "y": -1.879
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          },
+          "marks": {
+            "bursts": [
+              [
+                2
+              ]
+            ],
+            "periodSeconds": 3.02
+          }
+        },
+        {
+          "id": "twirl-cross-far-2",
+          "projectile": "genji-h1-37",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 4,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -3.5,
+                "y": -3.7061
+              },
+              {
+                "x": 5.1609,
+                "y": -8.8574
+              },
+              {
+                "x": -6.1743,
+                "y": -3.5463
+              },
+              {
+                "x": 6.1451,
+                "y": -7.6519
+              },
+              {
+                "x": -5.0847,
+                "y": -5.8073
+              },
+              {
+                "x": 3.4066,
+                "y": -4.9168
+              },
+              {
+                "x": -1.7648,
+                "y": -8.3135
+              },
+              {
+                "x": 0.7995,
+                "y": -3.2837
+              },
+              {
+                "x": -0.887,
+                "y": -8.6535
+              },
+              {
+                "x": 1.9932,
+                "y": -4.324
+              },
+              {
+                "x": -3.6867,
+                "y": -6.5003
+              },
+              {
+                "x": 5.3075,
+                "y": -7.0367
+              },
+              {
+                "x": -6.2236,
+                "y": -3.9255
+              },
+              {
+                "x": 6.078,
+                "y": -8.8117
+              },
+              {
+                "x": -4.9273,
+                "y": -3.4065
+              },
+              {
+                "x": 3.2202,
+                "y": -7.9412
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          },
+          "marks": {
+            "bursts": [
+              [
+                2
+              ]
+            ],
+            "periodSeconds": 3.02
+          }
+        },
+        {
+          "id": "shown-corners",
+          "projectile": "genji-twirl",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 0,
+            "emitterRadiusTiles": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -8,
+                "y": -10
+              },
+              {
+                "x": -8,
+                "y": 10
+              },
+              {
+                "x": 8,
+                "y": -10
+              },
+              {
+                "x": 8,
+                "y": 10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                0
+              ]
+            ],
+            "periodSeconds": 1.81
+          }
+        },
+        {
+          "id": "shown-cross",
+          "projectile": "genji-twirl-moving",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "ring",
+            "arms": 3,
+            "emitterRadiusTiles": 0,
+            "initialPhaseDegrees": 0,
+            "clockwiseDegreesPerSecond": 0,
+            "perVolleyAdvanceDegrees": 60
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": 0,
+                "y": 2.3561
+              },
+              {
+                "x": 1.6609,
+                "y": -2.7953
+              },
+              {
+                "x": -2.6743,
+                "y": 2.5158
+              },
+              {
+                "x": 2.6451,
+                "y": -1.5897
+              },
+              {
+                "x": -1.5847,
+                "y": 0.2549
+              },
+              {
+                "x": -0.0934,
+                "y": 1.1454
+              },
+              {
+                "x": 1.7352,
+                "y": -2.2513
+              },
+              {
+                "x": -2.7005,
+                "y": 2.7785
+              },
+              {
+                "x": 2.613,
+                "y": -2.5914
+              },
+              {
+                "x": -1.5068,
+                "y": 1.7381
+              },
+              {
+                "x": -0.1867,
+                "y": -0.4381
+              },
+              {
+                "x": 1.8075,
+                "y": -0.9746
+              },
+              {
+                "x": -2.7236,
+                "y": 2.1367
+              },
+              {
+                "x": 2.578,
+                "y": -2.7496
+              },
+              {
+                "x": -1.4273,
+                "y": 2.6556
+              },
+              {
+                "x": -0.2798,
+                "y": -1.879
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1
+          },
+          "marks": {
+            "bursts": [
+              [
+                0
+              ]
+            ],
+            "periodSeconds": 3.02
+          }
+        },
+        {
+          "id": "columns",
+          "projectile": "genji-ha-0",
+          "tuningSource": "fan-game-extracted",
+          "pattern": {
+            "kind": "spread",
+            "shots": 1,
+            "arcDegrees": 0,
+            "aim": "fixed",
+            "fixedBearingDegrees": 90,
+            "emitterRadiusTiles": 0
+          },
+          "volleyOrigins": {
+            "positionsTiles": [
+              {
+                "x": -7,
+                "y": -10
+              },
+              {
+                "x": -6,
+                "y": -10
+              },
+              {
+                "x": -5,
+                "y": -10
+              },
+              {
+                "x": -4,
+                "y": -10
+              },
+              {
+                "x": -3,
+                "y": -10
+              },
+              {
+                "x": -2,
+                "y": -10
+              },
+              {
+                "x": -1,
+                "y": -10
+              },
+              {
+                "x": 0,
+                "y": -10
+              },
+              {
+                "x": 1,
+                "y": -10
+              },
+              {
+                "x": 2,
+                "y": -10
+              },
+              {
+                "x": 3,
+                "y": -10
+              },
+              {
+                "x": 4,
+                "y": -10
+              },
+              {
+                "x": 5,
+                "y": -10
+              },
+              {
+                "x": 6,
+                "y": -10
+              },
+              {
+                "x": 7,
+                "y": -10
+              }
+            ],
+            "jitterTiles": 0,
+            "jitterSteps": 1,
+            "randomSets": [
+              {
+                "weight": 1,
+                "indices": [
+                  7,
+                  0
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  8,
+                  1
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  9,
+                  2
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  10,
+                  3
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  11,
+                  4
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  12,
+                  5
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  13,
+                  6
+                ]
+              },
+              {
+                "weight": 1,
+                "indices": [
+                  14,
+                  7
+                ]
+              }
+            ]
+          },
+          "marks": {
+            "bursts": [
+              [
+                6.86,
+                7.06
+              ]
+            ],
+            "periodSeconds": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "quiet",
+      "enterAtHpFraction": 1,
+      "exitAfterSeconds": null,
+      "telegraphSeconds": 0,
+      "invulnerableOnEnterSeconds": 0,
+      "telegraphColor": "amber",
+      "movement": {
+        "kind": "stationary"
+      },
+      "progression": null,
+      "subPhases": null,
+      "spawns": null,
+      "attacks": []
+    }
+  ]
+}

@@ -18,7 +18,7 @@ test("Loom, Orrery, Foundry and Switchyard are Custom, Oryx 3 holds its three fi
   expect(ids(BOSS_CARDS.filter((card) => card.group === "Custom"))).toEqual(["loom", "orrery", "foundry", "switchyard"]);
   expect(cardOf("foundry")).toMatchObject({ displayName: "Foundry", accent: "#E58B4A", encounterIds: ["foundry"] });
   expect(cardOf("switchyard")).toMatchObject({ displayName: "Switchyard", accent: "#6FE0C0", encounterIds: ["switchyard"] });
-  expect(ids(BOSS_CARDS.filter((card) => card.unpolished))).toEqual(["killer-bee-queen", "dancer-miko"]);
+  expect(ids(BOSS_CARDS.filter((card) => card.unpolished))).toEqual(["killer-bee-queen", "dancer-miko", "sage-genji"]);
   for (const id of ["miasma", "leucoryx", "celestial"]) expect(cardOf(id).displayName).toBe("Oryx 3");
   expect(() => cardOf("nope")).toThrow(/nope/);
 });

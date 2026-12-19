@@ -53,7 +53,7 @@ test("an encounter without a zone adds one tick per step and clears as before", 
 
 test("only Orrery, Kitsune Umi, Switchyard and Dancer Miko ship zones, and they are their own carriers'", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
-    if (id !== "orrery" && id !== "kitsune-umi" && id !== "switchyard" && id !== "dancer-miko") expect("surviveZone" in config).toBe(false);
+    if (id !== "orrery" && id !== "kitsune-umi" && id !== "switchyard" && id !== "dancer-miko" && id !== "sage-genji") expect("surviveZone" in config).toBe(false);
   expect(ENCOUNTER_CONFIGS["orrery"].surviveZone).toEqual({
     archetype: "orrery-lamp",
     radiusTiles: 2.5,
@@ -88,12 +88,23 @@ test("only Orrery, Kitsune Umi, Switchyard and Dancer Miko ship zones, and they 
     sickBlocksHealing: true,
     curesBleeding: true,
   });
+  expect(ENCOUNTER_CONFIGS["sage-genji"].surviveZone).toEqual({
+    archetype: "genji-lantern",
+    radiusTiles: 1.75,
+    chargeSeconds: 0.016666666666666666,
+    maxChargeSeconds: 0.016666666666666666,
+    clockMultiplier: 1.6666666666666667,
+    outer: { radiusTiles: 3.5, clockMultiplier: 1.1111111111111112 },
+    healHpPerSecond: 20,
+    sickBlocksHealing: true,
+    curesBleeding: true,
+  });
 });
 
 test("only Orrery, Kitsune Umi, Leucoryx, Switchyard and Dancer Miko carry their own normal-fight survive goals", () => {
   for (const [id, config] of Object.entries(ENCOUNTER_CONFIGS))
     expect(config.surviveSeconds, id).toBe(
-      id === "orrery" ? 210 : id === "kitsune-umi" ? 288 : id === "switchyard" ? 240 : id === "leucoryx" ? 60 : id === "dancer-miko" ? 425.6 : undefined, // Miko: the sum of her eight phases
+      id === "orrery" ? 210 : id === "kitsune-umi" ? 288 : id === "switchyard" ? 240 : id === "leucoryx" ? 60 : id === "dancer-miko" ? 425.6 : id === "sage-genji" ? 425.6 : undefined, // Miko: the sum of her eight phases
     );
 });
 

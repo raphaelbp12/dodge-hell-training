@@ -51,6 +51,16 @@ import mikoLanternData from "../data/enemies/miko-lantern.json";
 import mikoEdgeSpawnerData from "../data/enemies/miko-edge-spawner.json";
 import mikoWalker1Data from "../data/enemies/miko-walker-1.json";
 import mikoWalker2Data from "../data/enemies/miko-walker-2.json";
+import genjiLanternData from "../data/enemies/genji-lantern.json";
+import genjiSageData from "../data/enemies/genji-sage.json";
+import genjiRig1Data from "../data/enemies/genji-rig-1.json";
+import genjiRig2Data from "../data/enemies/genji-rig-2.json";
+import genjiRig3Data from "../data/enemies/genji-rig-3.json";
+import genjiRig4Data from "../data/enemies/genji-rig-4.json";
+import genjiRig5Data from "../data/enemies/genji-rig-5.json";
+import genjiRig6Data from "../data/enemies/genji-rig-6.json";
+import genjiRig7Data from "../data/enemies/genji-rig-7.json";
+import genjiRig8Data from "../data/enemies/genji-rig-8.json";
 import mikoWallCasterData from "../data/enemies/miko-wall-caster.json";
 import patienceKingData from "../data/enemies/patience-king.json";
 import patienceShadeData from "../data/enemies/patience-shade.json";
@@ -246,6 +256,16 @@ export const AUTHORED_MONSTER_FILES: Readonly<Record<string, unknown>> = Object.
   "miko-edge-spawner": mikoEdgeSpawnerData,
   "miko-walker-1": mikoWalker1Data,
   "miko-walker-2": mikoWalker2Data,
+  "genji-lantern": genjiLanternData,
+  "genji-sage": genjiSageData,
+  "genji-rig-1": genjiRig1Data,
+  "genji-rig-2": genjiRig2Data,
+  "genji-rig-3": genjiRig3Data,
+  "genji-rig-4": genjiRig4Data,
+  "genji-rig-5": genjiRig5Data,
+  "genji-rig-6": genjiRig6Data,
+  "genji-rig-7": genjiRig7Data,
+  "genji-rig-8": genjiRig8Data,
   "miko-wall-caster": mikoWallCasterData,
 });
 

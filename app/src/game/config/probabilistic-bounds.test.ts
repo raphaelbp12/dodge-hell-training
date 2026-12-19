@@ -114,20 +114,23 @@ describe("existing encounter bounds", () => {
     // Plan V61 phase 177: the eleven Switchyard projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Dancer Miko: the eight Miko projectiles join the shared catalog, which raised every figure below; no existing encounter's data or behaviour changed.
     // Kitsune Umi takes the real fight's shots (rules version v7), which changed every figure below; no other encounter's data or behaviour changed.
-    loom: [116690, 6768020],
-    miasma: [303416, 17598128],
-    patience: [705840, 40938720],
-    "killer-bee-queen": [40158, 2329164],
-    celestial: [205032, 11891856],
-    orrery: [243930, 14147940],
-    "kitsune-umi": [11460, 664680],
-    leucoryx: [2641018, 153179044],
+    // Sage Genji's phases 1 to 8 (lane C2): his projectiles raise the shared figures of every encounter, as the largest body of the catalog sets them; no other encounter's data or behaviour changed.
+    loom: [334670, 19410860],
+    miasma: [870164, 50469512],
+    patience: [2013720, 116795760],
+    "killer-bee-queen": [170946, 9914868],
+    celestial: [597396, 34648968],
+    orrery: [723486, 41962188],
+    "kitsune-umi": [33258, 1928964],
+    leucoryx: [7534669, 437010802],
     // Plan V60 phase 169: Foundry's own figures. Its wheels fire every 0.25 s and its longest shot lives 2.75 s.
-    foundry: [17532, 1016856],
+    foundry: [50229, 2913282],
     // Plan V61 phase 177: Switchyard's own figures. Its fastest source is a rail every 0.1 s, and its longest shot lives 22 tiles at 6 tiles/s.
-    switchyard: [17450, 1012100],
+    switchyard: [50147, 2908526],
     // Dancer Miko's own figures. Its two petal fans fire five shots every 0.6 s.
-    "dancer-miko": [22199, 1287542],
+    "dancer-miko": [65795, 3816110],
+    // Sage Genji's own figures; each phase of his raises them.
+    "sage-genji": [58964, 3419912],
   };
   test.each(Object.keys(encounterData.encounters))("%s keeps its derived shard and collision-part bounds", (id) => {
     const encounter = encounterConfigOf(id as never);

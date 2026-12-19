@@ -175,6 +175,117 @@ The extract's script repeats Beauty is Solitary for 60 s with the title "Finale"
 | She walks to the centre at 8 tiles/s at the start, and the lantern starts at the arena centre | She is where the previous phase left her, the lantern at her side | The attacks that leave from her place (the two petal spirals) must leave from the centre, as in phase 1 |
 | The wiki describes a fight of its own ("Petals carried by the Wind") | The extract repeats her first lantern phase | Owner decision 2026-12-19: the extract is followed |
 
+## Sage Genji: Encounter `sage-genji`
+
+Built from [the sheet](sheets/genji.md), in the plan's order. Training only and marked Unpolished (MV-8). Genji is the primary enemy and the only one drawn. His shots that leave from his own place are his; every other shot of the script leaves a hidden **rig**, `genji-rig-N`, one for each phase, which stands at the arena centre and is spawned when the phase starts. A lantern phase's rig also spawns the lantern, `genji-lantern`, which carries the survive zone and leaves when the rig's phase ends. `surviveSeconds` is the sum of the phases' clocks, without the rests (60 s for a lantern phase, 46.4 s for a damage phase). The player starts 4 tiles south, as in the script.
+
+### Differences From The Sheet's Design And The Source
+
+| Ours | Source or the sheet | Why |
+| ---- | ------------------- | --- |
+| One rig for each phase, spawned by the boss when the phase starts, quiet after the phase's clock exit and removed a second later | one rig for the whole fight, with eight phases | a drill of a later phase has its rig, and no rest has to be kept in step. A rig stands 0.00075 tiles from the centre (`arena-ring`, the smallest fraction that is allowed) except in phase 1, where the boss is at the centre and the rig is spawned on him |
+| `maxConcurrentMinions` 4 | 2 | the previous phase's rig stays up to a second after its phase, and a short phase can end before the one before it is removed |
+| The warning flies as a harmless `staged` shot | a shot of 0 damage | our engine counts a 0-damage shot as a hit |
+| The player is Silenced in the lantern phases; In Combat is left out | Silenced and In Combat every 0.5 s | In Combat does not exist here |
+| Shots are points that hit within 0.5 tiles of the player on both axes | the same | `hitSquareHalfTiles: 0.5` on every shot |
+| The 1.0 s wait before the first phase is left out | the script waits 1.0 s | the fight starts at once; the 3 s countdown is ours |
+| A drill loop of phase 1 starts him where he stands, not at the centre | he starts at the centre | his path and his rig are laid out from the centre |
+
+### Phase 1: Unyielding Water On Stone
+
+Lantern phase, 60 s, Silenced. Rows of the sheet, each its own attack: row 1 (68 rings, one for each angle of the list, `rain-<j>` on Genji), row 2 (`warning`), rows 3 to 5 (`bolt-18/19/20-<spot>`), rows 6 and 7 (`line-west/east/north/south`). Genji walks north at 1.40625 tiles/s to 4.5 tiles and then clockwise at 19.1 deg/s; the lantern is on radius 4.3 from 1.7 s.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The sides of events 1, 2 and 3 of rows 6 and 7 are north, east, and west, east and south | each is a coin toss | MV-5: a fixed side for each, as the sheet says; the triples of places stay random |
+| The lantern is up to 0.74 tiles off in its first 1.5 s | exact | `orbit` walks straight |
+| Genji starts at the centre | first runs from (0, -3) | he is spawned at the centre |
+| The volley due at 60.0 s still leaves, as the phase ends | the phase ends at 60 s | marks due at a phase's end fire |
+
+### Phase 2: Bursting Fountain
+
+Damage phase, 46.4 s (the strike doubles the clock). Genji wanders along x = 2.8 sin(0.83 T), y = 2.8 sin(1.21 T + 1) as a chain of 59 chords of 0.8 s, within 0.4 tiles of the curve from 3 s on. The rig fires four circles of 6, 5, 3 and 4 bubbles from the centre (random start from 13 angles in -165 to -105), a twirl of four from each corner every 1.81 s in two interleaved series, three twirl crosses that follow his path, and two columns of bolts from the north wall.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| A twirl's random turn is always 0 | a random turn | a shot's own turn is not random here |
+| The columns' x is one of 15 values, the same for both volleys of a burst | the same | one draw for each burst |
+| The wander is a chain of straight chords | a smooth curve | `move-to-point` only; the error stays under 0.4 tiles |
+
+### Phase 3: Torrent Of Memories
+
+Lantern phase, 60 s, Silenced. Genji stands at the centre; his three fans (rows 7 to 9) turn by a fixed 45.8 degrees a volley (MV-5, G3). The rig fires the walls of four from eight places (rows 2 and 3), four turning helpers on radius 12 (rows 4 to 6), random opposite pairs (rows 10 to 12) and twelve stars with their warnings (rows 13 and 14). The lantern is chased from the centre for 4.6 s in six legs and then runs the loop at 2.6 tiles/s in 14 legs.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| Genji's fan always starts at angle 0 and turns by 45.8 degrees a volley | a random angle for each fan | three separate draws would break the fan apart (G3) |
+| The random pairs start from 1 of 12 angles, 15 degrees apart | any angle | a `one-of` of fixed bearings; up to 7.5 degrees off |
+| The lantern is up to 0.32 tiles off until 3.4 s | exact | its legs are straight |
+| The rig of phase 1 is removed when a drill enters a later phase, and so is the lantern of phase 1, which belongs to Genji | one rig that persists | a drill of a later phase would otherwise carry the first phase's shots; phases 2 on need no such removal, as only phase 1 is entered by the fight itself |
+
+### Phase 4: Crashing Waves
+
+Damage phase, 46.4 s. Genji walks to the west, north, east, south, west and north in turn at 2.6 tiles/s (six `move-to-point` sub-phases of 4.7, 6.8 x 4 and 60 s) to the script's real points (-7.5, 0), (0, -10.5), (7.5, 0), (0, 10.5). The rig fires the walls (rows 1 to 4), their loose shots (rows 5 to 8) and four helpers on radius 11.5 (row 9, `playerWithinDegrees` 25, bursts of 3).
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The sides come in the order west, north, east, south, west, north | the same | MV-5 |
+| Row 9 uses the player gate of the engine, 25 degrees, for each of its four helpers | the same | the sheet's G5 is closed |
+| The first side is always west, then north, east, south, west, north | the script draws the first side at random (west or east, then north or south) | MV-5 |
+| Dodge check: survivable by a player who plans about 2 s ahead and stays within 3 x 4 tiles of the centre; a greedy bot that looks 1 s ahead takes 5 to 13 hits | - | the Opus study of the phase: every shot is ported correctly and 6 of 6 seeds were cleared with 0 hits on replayed routes |
+
+### Phase 5: Downpour On The Barren Fields
+
+Lantern phase, 60 s, Silenced. Genji walks from the centre to (7, 0) in 2.9 s and then round the diamond (7, 0), (0, 7), (-7, 0), (0, -7) at 2.47 tiles/s, in 16 `move-to-point` sub-phases whose running times are rounded to whole steps. He fires a standing shot east every 0.4 s from 3 s. The rig fires four warnings, four random circles of 16 from the diamond's corners, and eleven pairs of walls (rows 1 to 8 and 10). The lantern stays at the centre.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The masks of the walls come in the order 0, 1, 2 | a draw for each wall | MV-5 / G3: two walls of one event would draw different masks |
+| The random circles start from 1 of 9 angles, 2.5 degrees apart | any angle | up to 1.25 degrees off |
+| A wall's four shots of a place are two attacks: the place and its place + n forward, the place and its place - n back | one shooter in four directions | `ONE` fires from every origin in a set |
+| The bot clears the phase with 3 to 5 hits (HP 550 to 577 of 775) | - | the dodge check |
+
+### Phase 6: Converging Tides
+
+Damage phase, 46.4 s, nothing random. Genji runs to (3.459, 2.009) in 1.5 s and orbits radius 4 at 20.1 deg/s clockwise (two sub-phases). The rig fires the converging waves of four helpers on radius 12 (the wave and its mirror on alternate volleys), the turning helpers of radius 6, ten shots from six places in turn, and the outward helpers of radius 9.8.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The mirrored wave leaves at 180 - 42.5 = 137.5 degrees from the volley's angle | 136.7812 (43.2188 less) | the shot's own note in `projectiles.json` says 42.5 and its path was fitted with that launch heading; the test allows 1 degree |
+| Genji is up to 0.8 tiles off during his first 1.5 s | exact | two sub-phases: a straight run and then the orbit |
+| A volley whose time is not a whole step leaves one step late | exact | 60 Hz steps |
+| The bot clears the phase with 0 hits | - | the dodge check |
+
+### Phase 7: Surging Rapids
+
+Damage phase, 46.4 s, no conditions. Genji's path is authored with the script's real points: 46 chords of the circle of radius 9 at -73 - 16.25 T degrees (the first of 1.5 s at 8 tiles/s, the others of 1 s), and his own shots (row 6, `rapids-<arm>-<j>`, nine attacks) leave the rig from that circle. The rig also fires three random circles from the centre on three lists of times (rows 1 to 3), two turning spirals of three arms (rows 4 and 5, 5 degrees a volley, never reset) and the two columns of bolts (row 7, `columns`).
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| Row 6 (`rapids-<arm>-<j>`) leaves the rig from the circle, not from Genji | G:2 leaves Genji | a ring restarts with every sub-phase, and his 46 chords are 46 sub-phases, so a ring on him would lose its spin; the rig's ring at radius 9 is on his circle within 0.1 tiles |
+| The random circles start from 12 angles, 10 degrees apart in rows 1 and 3 and 7.5 apart in row 2 | any angle | a `one-of` of fixed bearings (G2); up to 5 and 3.75 degrees off |
+| The volleys due at exactly 46.4 s still leave | the phase ends at 46.4 s | marks due at a phase's end fire |
+| Genji is not on the circle at the start, up to 1.1 s late | exact | the first chord is 1.5 s long, from where he stood |
+
+### Phase 8: Tears In The Rain
+
+Finale, lantern phase, 60 s. The player holds all three dancers' conditions in it, as the script's `AllAuras` gives them: Sick, Drought, Pet Stasis and Silenced (`playerConditions`; a test checks that they hold from the start to the end of the phase and that the phase before sets none). Genji walks (0, -3.5), (1.6, -3.5), (-1.6, -3.5) and back, a lap of 6.4 s, as 30 sub-phases, and fires rows 5 to 7 (`circle-8`, `circle-9`, `fan-<gap>`) from his place. The rig fires the two west streams (rows 1 and 2), the wall of 18 shots on 30 beats (row 3, `rain-h1-28-<k>`) and the 52 drops (row 4, `drop-<set>-h2-<shot>`, 14 attacks). The lantern is chased for 1.8 s and then runs its loop at 2 tiles/s; its phase is the last entry of `genji-lantern`, and the rig of phase 8 enters it through `startPhaseIndex`.
+
+| Difference | Source | Why |
+| ---------- | ------ | --- |
+| The drops fall in the fixed order of sets 0, 1, 2, 3, 4, 0, ... | one of five sets drawn for each drop | MV-5, G3: three shots of one drop must come from one set, and the draws cannot be shared |
+| Each stream of row 2 changes its side by volley (two to one side, two to the other) | each of the seven rows changes on its own | G4: mirrored shots and attacks on alternate volleys |
+| The mirrored waves are within 0.048 tiles of the script's | exact | G4: mirrored shots |
+| The volley due at exactly 60.0 s still leaves | the phase ends at 60 s | marks due at a phase's end fire |
+| The random circles start from 12 angles, 3.75 degrees (row 5) and 3.33 degrees (row 6) apart | any angle | a `one-of` of fixed bearings (G2); under 1.9 degrees off |
+| Row 8 (HD:2, 60 invisible shots of 0 damage, which only stops pets for 10 s) is left out | fired | no damage, and its only effect stops pets (Pet Stasis does nothing here) |
+| Genji is up to 0.5 tiles off during his first 1.6 s, the lantern up to 0.16 tiles during its first second | exact | the first chord and legs are straight |
+| The sky does not turn almost black | tint 0x0A0F14 | the arena's drawing, not this phase's |
+
+### The Circling Shots
+
+`genji-h1-19/20/21` and `genji-h2-18/19/20` fly straight for 0.333 s at their own speed and then circle the point they left (radius 1.0, 2.0, 3.0, 1.0, 2.0 and 2.33 tiles). `sage-genji-circles.test.ts` follows one shot of each in the fight at four ages (0.2, 1.0, 2.5, 5.0 s). The straight leg matches the formula to 1e-6 tiles. On the circle the engine's path wanders from the ideal one by up to 4 percent of the radius and 3.6 degrees round it (the largest seen is 0.07 tiles at radius 1.0 and 0.19 tiles at radius 3.0), because the engine turns once a step; the test accepts 6 percent and 4 degrees.
+
 ## Shots Against The Wiki
 
 Read on 2026-12-19 in Chrome from the wiki pages of the three dancers (Exalt 5.2.0.0). Every wiki row was matched by damage, conditions, launch speed and range against the shots in `projectiles.json`, which equal the object XML (checked by `dancer-shots.test.ts`). **The extract's value stays** in every case below. Nothing in the extract's shot data was changed because of the wiki.

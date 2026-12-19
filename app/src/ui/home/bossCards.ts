@@ -66,6 +66,16 @@ export const BOSS_CARDS: readonly BossCard[] = [
     unpolished: true,
   },
   {
+    id: "sage-genji",
+    displayName: "Sage Genji",
+    group: "RotMG",
+    place: "Moonlight Village",
+    portal: "moonlight-village",
+    accent: "#4FA3D9",
+    encounterIds: ["sage-genji"],
+    unpolished: true,
+  },
+  {
     id: "patience",
     displayName: "Shatters: Patience",
     group: "RotMG",
