@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { SLOW, TIME_SLACK, apart, distance, expectBearings, expectHasBearings, phaseOf, placeAt, polar, record, shotsAt, volleysOf, wrap } from "./miko-test-support";
+import { SLOW, TIME_SLACK, apart, distance, expectBearings, phaseOf, placeAt, polar, record, shotsAt, volleysOf, wrap } from "./miko-test-support";
 
 // Life's Everlasting Bloom (lantern phase) against docs/exalted-sanctum/sheets/miko.md, section 5. Numbers typed from the sheet.
 const ID = "phase-5-lifes-everlasting-bloom";
@@ -92,7 +92,10 @@ test("B4, B5: every 2.4 s a warning flies from one of the four corners toward th
     }
   }
   expect(seen.size).toBeGreaterThanOrEqual(2);
-  expectHasBearings(shotsAt(rec, "miko-corner-warning", 0), [rec.shots.find((shot) => shot.projectile === "miko-corner-warning")!.bearing]);
+  // The sheet (section B4) types the bearing of each corner: A (-8, 10) 308.66, B (8, 10) 231.34, C (-8, -10) 51.34, D (8, -10) 128.66.
+  const sheet: Record<string, number> = { "-1,1": 308.66, "1,1": 231.34, "-1,-1": 51.34, "1,-1": 128.66 };
+  for (const shot of rec.shots.filter((one) => one.projectile === "miko-corner-warning"))
+    expect(shot.bearing, `warning at ${shot.time}`).toBeCloseTo(sheet[`${Math.sign(shot.position.x)},${Math.sign(shot.position.y)}`]!, 1);
 });
 
 test("B4: the corner is never the same twice in a row, over 20 beats (neverRepeats, gap E16)", { timeout: SLOW }, () => {
