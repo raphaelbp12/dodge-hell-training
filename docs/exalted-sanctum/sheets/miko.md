@@ -120,4 +120,37 @@ Notes:
 - Walkers stand at y = -10, one tile above the wall (arena half-height 9); the origins above are arena-relative points, so the shots start there as in the script.
 - V1 stops by `MARKS`; no sub-phase is needed, so no clock restarts on the dancer's other attacks.
 
+## 4. Falling Petals (damage, 43.5 s)
+
+MV-5 variant of `MikoRing`: **variant 2** (HA 22, a ring of two).
+
+Conditions on the player: none.
+
+**Boss movement.** The script gives her no lead path: she walks at 2.5 tiles per second to a random point `Off(r, a)` from the centre with `r` drawn in 1.8..3.6 and `a` in 0..360, and picks the next point on arrival. Engine (nearest): `movement {kind: "wander", speedTilesPerSecond: 2.5, retargetSeconds: 60, radiusTiles: 3.6}`. The engine draws the radius uniformly in 0..3.6 instead of 1.8..3.6, so some legs are shorter than the script's (G5). `retargetSeconds: 60` leaves arrival as the only trigger.
+
+**Hosts needed:** one `miko-petal-spawner` (hidden, stationary, spawned like `HOST`, with archetype-level `spawnWaves` for the columns, F4 and F5) which also carries the ring F14. Minions: the spawner and up to 28 columns, so set the encounter's `maxConcurrentMinions` to at least 30 (it is 1 now; each Miko phase then needs only its own hosts below that). Lantern: none.
+
+| # | Shooter | Shot | Count x gap | Period | First | Angle | Place | Stops | Engine |
+| - | ------- | ---- | ----------- | -----: | ----: | ----- | ----- | ----- | ------ |
+| F1 | dancer | Miko 21 `miko-d21` | 5 x 72 (a full circle) | 0.8, 0.8, 0.8, 1.4, repeating | 2.2 | first shot at her heading `+ 18 (1 + n mod 4)`, n = the volley's number (18, 36, 54, 72, then again) | the dancer | end of phase | four boss attacks, one per angle: `pattern {kind: "ring", arms: 5, emitterRadiusTiles: 0, initialPhaseDegrees: 0, clockwiseDegreesPerSecond: 0, aim: "front", offsetDegrees: X}` with `X` = 18, 36, 54, 72 and `CAD(3.8, f)` with `f` = 2.2, 3.0, 3.8, 4.6. The volleys land at 2.2, 3.0, 3.8, 4.6, 6.0, 6.8, 7.6, 8.4, 9.8, ... exactly. Her heading is the direction she is walking (`aim: "front"` follows displacement, as the script's `heading`, which keeps the last direction when she stands) |
+| F2 | dancer | Miko 19 `miko-d19` (warning) | 8, one per point | 3.8 | 5.0 | point `k` at bearing `45 k` and the shot's angle `45 k` | eight points on radius 2 around her position at that moment | not applicable | `pattern {kind: "ring", arms: 8, emitterRadiusTiles: 2, initialPhaseDegrees: 0, clockwiseDegreesPerSecond: 0, shotHeadingOffsetDegrees: 180}`, `CAD(3.8, 5.0)`, projectile `miko-d19` with `motion {kind: "staged", firstStageSeconds: 0.6, nextProjectileId: "miko-d20"}` (F3). The marker does not move (speed 0), lives 0.6 s and is replaced in place. Heading 180 off the bearing, so the replacement flies inward as F3 does. The sprite stays upright (`rotatesWithHeading: false` on its appearance). The script's heading for the marker is outward (45 k), which no player can tell, as the marker does not move |
+| F3 | dancer | Miko 20 `miko-d20` | 8, one per point | 3.8 | 5.6 (0.6 after F2) | angle `45 k + 180`: back toward her position of F2 | the same eight points as F2, not her new position | not applicable | no attack of its own: it is the `nextProjectileId` of F2, which replaces each marker where it stands, 0.6 s after it, with the shot's own speed and acceleration (`miko-d20`) |
+| F4 | Helper 1 columns, set 1 | Helper 1:15 `miko-h1-15` | 1 east per shot | 0.4 | 0 | 0 (east) | four columns at x = -6.6, -2.2, 2.2, 6.6, moving down at 2 tiles per second from y = -10 to 10; a new set every 2.4 s | each column ends at the bottom after 10 s | `spawnWaves {archetype: "miko-petal-column", firstSpawnSeconds: 0.8, everySeconds: 1.2, patterns: [[(-6.6, -8.4), (-2.2, -8.4), (2.2, -8.4), (6.6, -8.4)], [(-4.4, -8.4), (0, -8.4), (4.4, -8.4)]], patternSelection: "cycle", maxConcurrent: 28}` on the spawner. Column archetype: hidden, `movement {kind: "waypoint-loop", speedTilesPerSecond: 2, offsetsTiles: [{x: 0, y: 0}, {x: 0, y: 16.8}]}`, `despawnAfterSeconds: 8.4`, one attack `miko-h1-15`, `pattern {kind: "spread", shots: 1, arcDegrees: 0, aim: "fixed", fixedBearingDegrees: 0, emitterRadiusTiles: 0}`, `CAD(0.4, 0)`. Why y = -8.4 and 0.8 s: the script's helper starts at y = -10 and drops a petal every 0.8 tiles; its third petal (0.8 s) is the first inside the wall (-9) at y = -8.4, and our column starts there at 0.8 s, so every petal inside the arena is at the same place at the same time. Petals past y = 8.4 (the last tile before the wall at 9) are lost. The shot itself is G6 |
+| F5 | Helper 1 columns, set 2 | Helper 1:15 | 1 east per shot | 0.4 | 1.2 | 0 | three columns at x = -4.4, 0, 4.4, same movement | as F4 | the second `patterns` entry of F4's wave: with `cycle` selection the two sets alternate every 1.2 s, set 2 first spawning at 2.0 s (script 1.2 s plus the 0.8 s shift above) |
+| F6 | Helper 2 | Helper 2:16 `miko-leaf` (exists) | 3 x 15 | 0.8 | 0 | first shot `30 +- 17.5` (random), so the fan centre is `45 +- 17.5` | (4.8, -10) | end of phase | copy phase 1's attack `leaves-north-east-top` unchanged (a `one-of` of five fans, `volleyOrigins` with that point, `cooldownAfterLastShotSeconds: 0.8`, `initialDelaySeconds: 0`) |
+| F7 | Helper 2 | Helper 2:16 | 3 x 15 | 0.8 | 0 | first shot `120 +- 17.5` | (-4.8, -10) | end of phase | copy `leaves-north-west-top` |
+| F8 | Helper 2 | Helper 2:16 | 3 x 15 | 0.8 | 0 | first shot `210 +- 17.5` | (-4.8, 10) | end of phase | copy `leaves-south-west-bottom` |
+| F9 | Helper 2 | Helper 2:16 | 3 x 15 | 0.8 | 0 | first shot `300 +- 17.5` | (4.8, 10) | end of phase | copy `leaves-south-east-bottom` |
+| F10 | Helper 3 | Helper 3:5 (= `miko-leaf`) | 3 x 15 | 1.0 | 1.0 | first shot `210 +- 17.5` | (8, -6.8) | end of phase | copy `leaves-north-east-side` |
+| F11 | Helper 3 | Helper 3:5 | 3 x 15 | 1.0 | 1.0 | first shot `300 +- 17.5` | (-8, -6.8) | end of phase | copy `leaves-north-west-side` |
+| F12 | Helper 3 | Helper 3:5 | 3 x 15 | 1.0 | 1.0 | first shot `30 +- 17.5` | (-8, 6.8) | end of phase | copy `leaves-south-west-side` |
+| F13 | Helper 3 | Helper 3:5 | 3 x 15 | 1.0 | 1.0 | first shot `120 +- 17.5` | (8, 6.8) | end of phase | copy `leaves-south-east-side` |
+| F14 | Helper A (ring of two, variant 2) | HA 22 `miko-ha22` | 1 | 0.6 | 7.0 | the helper's bearing from the centre plus 180: inward | two helpers on radius 12 at `180 + 180 i + 38.2 s` (clockwise 38.2 degrees per second, s since the phase began) | end of phase | spawner attack: `RING(2, 12, 180, 38.2)` with `shotHeadingOffsetDegrees: 180`, `CAD(0.6, 7.0)` |
+
+Script fires: 14 (F1 to F14). Engine attacks: 4 (F1) + 1 (F2, with F3 inside) + 1 wave (F4, F5) + 8 copies + 1 = 15 attacks and one wave entry.
+
+Notes:
+- The eight `leaves-*` rows are the same eight volleys phase 1 already runs. The `+- 17.5` is the script's random jitter on the fan; phase 1 expressed it as a `one-of` of five fans 8.75 degrees apart, and the copy does the same.
+- F1: the engine keeps the first volley at 2.2 s even when she is mid-turn; the script reads `heading` at that tick, the engine at its step, which can differ by one step.
+
 <!-- NEXT -->
